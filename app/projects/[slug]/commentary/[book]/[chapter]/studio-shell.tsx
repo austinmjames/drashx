@@ -267,7 +267,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
             </div>
           </aside>
         )}
-        <dialog ref={sheet} aria-labelledby={title} onClose={onSheetClose} onCancel={event=>{event.preventDefault();void closeSheet();}}
+        <dialog ref={sheet} aria-labelledby={title} onClose={event=>{if(event.target===event.currentTarget)onSheetClose();}} onCancel={event=>{if(event.target!==event.currentTarget)return;/* a menu inside the sheet closes only itself */event.preventDefault();void closeSheet();}}
           onClick={event=>{if(event.target===event.currentTarget)void closeSheet();}}
           className="studio-commentary-surface studio-commentary-sheet fixed right-0 left-auto m-0 max-h-none w-[min(100%,30rem)] max-w-full overflow-y-auto overscroll-contain rounded-s-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden">
           {mobile && <div className="grid min-h-full content-start gap-2">

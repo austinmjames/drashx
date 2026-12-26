@@ -105,4 +105,45 @@ begin
  reset role;
  if has_function_privilege('anon','public.my_notifications(bigint,bigint,boolean,boolean,text,uuid,timestamptz,text,integer)','EXECUTE') or has_function_privilege('anon','public.open_my_notification(text)','EXECUTE') or has_function_privilege('anon','private.my_notification_updates(bigint)','EXECUTE') then raise exception 'Signed-out access';end if;
 end $$;
+-- An article thread resolved while branches were on, then branches switched off: the reply, what is under it and a mention under it stay settled, and the count is still the badge.
+do $$
+declare owner uuid:='70000000-0000-4000-8000-000000000001';friend uuid:='70000000-0000-4000-8000-000000000002';p1 bigint;c bigint;a bigint;n1 bigint;root bigint;child bigint;mine bigint;under bigint;tagged bigint;beside bigint;own bigint;tags jsonb;s jsonb;badge bigint;mode text;
+begin
+ update private.review_filter_controls set enabled=true;update private.reply_branch_controls set enabled=true;update private.reply_thread_controls set enabled=true,article_mentions_enabled=true;
+ select id into p1 from public.projects where slug='notify-one';select ch.id into c from public.chapters ch join public.books b on b.id=ch.book_id where b.slug='genesis' and ch.number=1;
+ select id into n1 from public.commentaries where project_id=p1;
+ insert into public.chapter_intro_articles(project_id,scope,chapter_id,title,body) values(p1,'chapter',c,'Settled article','x') returning id into a;
+ select jsonb_build_array(jsonb_build_object('user_id',owner,'label','@'||u.handle)) into tags from private.usernames u where u.user_id=owner;
+ set local role authenticated;
+ perform set_config('request.jwt.claim.sub',owner::text,true);insert into public.chapter_intro_notes(article_id,body) values(a,'root') returning id into root;
+ perform set_config('request.jwt.claim.sub',friend::text,true);insert into public.chapter_intro_notes(article_id,parent_id,body) values(a,root,'child') returning id into child;
+ perform set_config('request.jwt.claim.sub',owner::text,true);insert into public.chapter_intro_notes(article_id,parent_id,body) values(a,child,'mine') returning id into mine;
+ perform set_config('request.jwt.claim.sub',friend::text,true);
+ insert into public.chapter_intro_notes(article_id,parent_id,body) values(a,mine,'under') returning id into under;
+ insert into public.chapter_intro_notes(article_id,parent_id,body,mention_targets) values(a,child,(tags->0->>'label')||' look',tags) returning id into tagged;
+ insert into public.chapter_intro_notes(article_id,parent_id,body) values(a,root,'beside') returning id into beside;
+ insert into public.project_commentary_discussions(commentary_id,author_id,body) values(n1,friend,'editable') returning id into own;
+ update public.project_commentary_discussions set body='edited' where id=own;
+ perform set_config('request.jwt.claim.sub',owner::text,true);
+ if (select count(*) from jsonb_array_elements(pg_temp.list(p1,true,null,null,50)->'items') i where i->>'kind'='article')<>4 then raise exception 'Article fixture wrong: %',pg_temp.list(p1,true,null,null,50);end if;
+ update public.chapter_intro_notes set resolved_at=now() where id=child;
+ foreach mode in array array['branches on','branches off'] loop
+  if mode='branches off' then reset role;update private.reply_branch_controls set enabled=false;set local role authenticated;end if;
+  s:=pg_temp.list(null,false,null,null,50);
+  if mode='branches on' then select coalesce(sum(attention),0) into badge from public.review_branch_project_attention();else select coalesce(sum(attention),0) into badge from public.review_activity_project_attention();end if;
+  if (s->>'waiting')::bigint<>badge then raise exception '%: count % and badge % differ',mode,s->>'waiting',badge;end if;
+  if (select array_agg(i->>'key') from jsonb_array_elements(s->'items') i where i->>'kind'='article')<>array['article:'||beside] then raise exception '%: a settled article reply is listed: %',mode,s;end if;
+  if public.open_my_notification('article:'||child) is not null or public.open_my_notification('article:'||tagged) is not null then raise exception '%: a settled article reply opened',mode;end if;
+ end loop;
+ -- A resolved reply, and one under it, is read-only even for its author. Reopened, it can be edited again.
+ update public.project_commentary_discussions set resolved_at=now() where id=own;
+ perform set_config('request.jwt.claim.sub',friend::text,true);
+ begin update public.project_commentary_discussions set body='late' where id=own;raise exception 'not blocked';exception when invalid_parameter_value then if sqlerrm<>'This reply is resolved' then raise;end if;end;
+ begin update public.project_commentary_discussions set body='late' where body='under settled';raise exception 'not blocked';exception when invalid_parameter_value then if sqlerrm<>'This reply is resolved' then raise;end if;end;
+ perform set_config('request.jwt.claim.sub',owner::text,true);
+ update public.project_commentary_discussions set resolved_at=null where id=own;
+ perform set_config('request.jwt.claim.sub',friend::text,true);update public.project_commentary_discussions set body='edited again' where id=own;
+ if (select body from public.project_commentary_discussions where id=own)<>'edited again' then raise exception 'Reopened reply not editable';end if;
+ reset role;
+end $$;
 rollback;

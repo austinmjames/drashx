@@ -8,6 +8,7 @@ import { accountControlClass, accountSecondaryButtonClass } from "@/app/componen
 import { anchoredSurfaceClass } from "@/app/components/dialog-surface";
 import { focusInCommentaryPane } from "./commentary-pane-focus";
 import { OtherAuthorEditDialog } from "./other-author-edit-dialog";
+import { ResolvedPill, unresolveConfirmation } from "@/app/components/reply-sections";
 import { StudioActionForm } from "./studio-editor";
 import { MentionTextarea } from "./mention-textarea";
 import type { MentionTarget } from "@/lib/personal-review";
@@ -63,15 +64,11 @@ export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDele
       <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">{avatar}{time}</div>
       <div className="flex shrink-0 items-center">
         {thread&&canReply&&targetLabel&&<button type="button" data-reply-action="hover" disabled={thread.pending} aria-label={`Reply to ${targetLabel}`} title={`Reply to ${targetLabel}`} className={iconButton} onClick={event=>thread.choose({id:reply,label:targetLabel},event.currentTarget)}><Reply aria-hidden="true" className="size-4"/></button>}
-        {canResolve ? <StudioActionForm action={action}>
+        {canResolve ? <StudioActionForm key={resolved ? "resolved" : "open"} action={action} confirm={resolved ? unresolveConfirmation : undefined}>
           {fields("resolve-reply")}
           <input type="hidden" name="resolution" value={resolved ? "reopen" : "resolve"} />
-          <button type="submit" data-reply-action={resolved ? "resolved" : "hover"} aria-pressed={resolved}
-            className={`${iconButton} ${resolved ? "bg-md-secondary-container text-status-confirm" : ""}`}
-            aria-label={resolved ? "Reopen reply" : "Resolve reply"} title={resolved ? "Resolved · reopen reply" : "Resolve reply"}>
-            <Check aria-hidden="true" className="size-4" />
-          </button>
-        </StudioActionForm> : resolved ? <span className="inline-flex size-11 items-center justify-center text-status-confirm" title={inheritedResolution?"Resolved with parent":"Resolved"} aria-label={inheritedResolution?"Resolved with parent":"Resolved"}><Check aria-hidden="true" className="size-4" /></span> : null}
+          {resolved ? <ResolvedPill button type="submit" /> : <button type="submit" data-reply-action="hover" className={iconButton} aria-label="Resolve reply" title="Resolve reply"><Check aria-hidden="true" className="size-4" /></button>}
+        </StudioActionForm> : resolved && !inheritedResolution ? <ResolvedPill /> : null}
         {(canEdit || canDelete) && <button ref={trigger} type="button" data-reply-action="hover" aria-expanded={open} aria-haspopup="dialog" aria-controls={popupId}
           aria-label="Reply options" title="Reply options" className={iconButton} onClick={() => setOpen(true)}><Ellipsis aria-hidden="true" className="size-5" /></button>}
       </div>

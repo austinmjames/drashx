@@ -1,6 +1,8 @@
 "use client";
-import { CircleCheck, MessageCircle } from "lucide-react";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Check, CircleCheck, MessageCircle } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ComponentProps, type ReactNode } from "react";
+import type { ActionConfirmation } from "./action-confirmation";
+import { infoPillClass } from "./neutral-pill";
 
 type Section = "open" | "resolved";
 const toggle = "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-3 text-sm text-fg-secondary-elevated hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-focus-ring aria-expanded:bg-md-secondary-container aria-expanded:text-md-on-secondary-container";
@@ -35,6 +37,13 @@ export function ReplySections({ count, resolvedCount, noun = ["reply", "replies"
     {resolvedCount > 0 && <div id={`${id}-resolved`} data-reply-section="resolved" hidden={shown !== "resolved"}>{resolved}</div>}
   </div>;
 }
+
+/** Marks a resolved reply. As a button it asks first, then marks it unresolved; without permission it is only a label. */
+export function ResolvedPill({ button, ...props }: { button?: boolean } & Pick<ComponentProps<"button">, "type" | "disabled" | "onClick">) {
+  const face = <span className={infoPillClass}><Check aria-hidden="true" className="size-4 text-status-confirm" />Resolved</span>;
+  return button ? <button {...props} aria-label="Resolved, mark as unresolved" title="Mark as unresolved" className="inline-flex min-h-11 shrink-0 items-center rounded-full hover:opacity-80 focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45">{face}</button> : face;
+}
+export const unresolveConfirmation: ActionConfirmation = { title: "Do you want to mark this as unresolved?", description: "It returns to the open replies, with everything under it.", action: "Mark as unresolved" };
 
 /** One line of the message a resolved subreply answered, since that message stays in the open list. */
 export function ReplyContext({ body }: { body?: string }) {

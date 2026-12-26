@@ -4,7 +4,7 @@
 begin;
 -- Resolving a reply settles everything under it (#449), whether or not reply
 -- branches are on: those replies are no longer unresolved in any count, and no
--- new reply can be added under it until it is reopened. Nothing stored changes.
+-- new reply can be added under it, or its text changed, until it is reopened. Nothing stored changes.
 create or replace function private.review_activity_candidates(p_project bigint)
 returns table(source_kind text,reply_id bigint,project_id bigint,created_at timestamptz,read_at timestamptz,
  unresolved_on_mine boolean,mentioned boolean,direct_reply boolean)
@@ -37,6 +37,30 @@ as $$
  left join private.article_activity_receipts rr on rr.reply_id=n.id and rr.user_id=auth.uid()
  where auth.uid() is not null and coalesce((select s.reply_id from private.article_resolution_source(n.id) s),n.id)=n.id and not private.interaction_blocked(n.author_id) and private.can_read(a.project_id) and (p_project is null or a.project_id=p_project)
 $$;
+-- An article reply keeps its resolution in every mode, so a reply resolved while
+-- branches were on is still resolved after they are switched off.
+create or replace function private.review_activity_rows(p_project bigint)
+returns table(source_kind text,reply_id bigint,project_id bigint,project_slug text,project_title text,book_slug text,
+ book_title text,chapter_number integer,verse_number integer,commentary_id bigint,article_id bigint,item_title text,
+ reply_author_id uuid,reply_snippet text,created_at timestamptz,resolved_at timestamptz,read_at timestamptz,
+ unresolved_on_mine boolean,mentioned boolean,direct_reply boolean,can_resolve boolean)
+language sql stable security invoker set search_path=''
+as $$
+ select x.source_kind,d.id,c.project_id,p.slug,p.title,b.slug,b.title,ch.number,v.number,c.id,null::bigint,
+ left(coalesce(nullif(btrim(c.title),''),c.body),120),d.author_id,left(d.body,320),d.created_at,d.resolved_at,x.read_at,
+ x.unresolved_on_mine,x.mentioned,x.direct_reply,private.project_post_access(c.project_id,c.author_id,'resolve_replies')
+ from private.review_activity_candidates(p_project) x
+ join public.project_commentary_discussions d on x.source_kind='commentary' and d.id=x.reply_id
+ join public.commentaries c on c.id=d.commentary_id join public.projects p on p.id=c.project_id
+ join public.verses v on v.id=c.verse_id join public.chapters ch on ch.id=v.chapter_id join public.books b on b.id=ch.book_id
+ union all
+ select x.source_kind,n.id,a.project_id,p.slug,p.title,null::text,null::text,null::integer,null::integer,null::bigint,a.id,
+ left(coalesce(nullif(btrim(a.title),''),'Untitled article'),120),n.author_id,left(n.body,320),n.created_at,n.resolved_at,x.read_at,
+ false,x.mentioned,x.direct_reply,false
+ from private.review_activity_candidates(p_project) x
+ join public.chapter_intro_notes n on x.source_kind='article' and n.id=x.reply_id
+ join public.chapter_intro_articles a on a.id=n.article_id join public.projects p on p.id=a.project_id
+$$;
 create or replace function private.personal_review_candidates(p_project bigint default null)
 returns table(reply_id bigint,read_at timestamptz,unresolved_on_mine boolean,mentioned boolean)
 language sql stable security invoker set search_path=''
@@ -67,6 +91,11 @@ begin
         or new.author_id is distinct from old.author_id
         or new.id is distinct from old.id then
       raise exception 'Reply thread identity cannot be changed' using errcode='42501';
+    end if;
+    -- A resolved reply is read-only, and so is everything under it. One update may still reopen a reply and change it.
+    if (new.body is distinct from old.body or new.mention_targets is distinct from old.mention_targets)
+        and exists(select 1 from private.commentary_resolution_source(old.id) s where s.reply_id<>old.id or new.resolved_at is not null) then
+      raise exception 'This reply is resolved' using errcode='22023';
     end if;
     return new;
   end if;
@@ -164,13 +193,13 @@ language sql stable security invoker set search_path='' as $$
   from private.review_branch_rows(p_project) r
   where r.resolved_at is null or (r.own_commentary and r.resolved_ancestor_id=r.reply_id)
   union all
-  -- An article reply cannot be resolved in this mode, so reading it is enough.
+  -- An article reply cannot be resolved in this mode, so reading it is enough. One resolved earlier is left out, as with branches on.
   select r.source_kind,r.reply_id,r.project_id,r.project_slug,r.project_title,r.book_slug,r.book_title,r.chapter_number,r.verse_number,r.commentary_id,r.article_id,
    r.item_title,r.reply_author_id,r.reply_snippet,r.created_at,r.resolved_at,r.read_at,r.mentioned,r.direct_reply and m.threads,
    r.resolved_at is null and (r.source_kind='commentary' or r.read_at is null),
    r.resolved_at is null and (r.unresolved_on_mine or ((r.mentioned or (r.direct_reply and m.threads)) and r.read_at is null))
   from mode m cross join private.review_activity_rows(p_project) r
-  where not m.branches and (m.threads or (r.source_kind='commentary' and (r.unresolved_on_mine or r.mentioned)))
+  where not m.branches and (r.source_kind='commentary' or r.resolved_at is null) and (m.threads or (r.source_kind='commentary' and (r.unresolved_on_mine or r.mentioned)))
   union all
   -- Resolved replies to the caller's own commentary, which the rows above leave out.
   select 'commentary',d.id,c.project_id,p.slug,p.title,b.slug,b.title,ch.number,v.number,c.id,null,

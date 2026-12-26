@@ -13,6 +13,9 @@ Branch `claude/one-notifications-list`, from main. **Run migration `202612260200
 - Each row shows who, their picture with a small reply or mention icon, the place, and how long ago. All projects adds each project's icon.
 - Resolving a reply settles every reply under it: none of them count as unresolved, in the list or the badge, whichever switches are on. No one can add a reply under it until it is reopened, in commentary or articles. (#449)
 - Resolved replies leave the list and sit behind a check icon with their count, beside the open count, in commentary and article notes. Resolving one subreply moves only it and what is under it, with one line of the message it answered; the rest of the thread stays open. (#449)
+- A resolved reply shows a Resolved pill. Pressing it asks before marking it unresolved. Until then it and everything under it are read-only, enforced in the database. (#449)
+- What was resolved stays resolved, keeps its place in the thread and never counts, even if nested replies or article resolving are later switched off.
+- Escape in a menu inside the phone commentary panel closes only that menu, not the whole panel.
 - Opening a row marks it read and goes to the exact reply; the way back returns to the same view.
 - Removed: the separate All people menu, Show resolved, and four older versions of the page kept for databases that no longer exist. (#700)
 

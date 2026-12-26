@@ -180,7 +180,7 @@ function FootnoteMarker({ anchor, number }: { anchor: string; number: number }) 
 function Avatar({ id, me, initials, name, style, username }: { id: string; me: string; initials?: string; name?:string; style?:Avatar; username?:string }) {
   return <div className={`${commentaryAuthorClass} min-w-0`}>
     {style?<ProfileAvatar style={style}/>:initials ? <ProfileInitials initials={initials} /> :
-      <span className="inline-flex size-8 items-center justify-center rounded-full bg-surface-elevated"><UserRound className="size-4" aria-hidden="true" /></span>}
+      <span className="inline-flex size-8 shrink-0 items-center justify-center rounded-full bg-surface-elevated"><UserRound className="size-4" aria-hidden="true" /></span>}
     <IdentityCardTrigger username={username} className="min-w-0"><span dir="auto" className="block min-w-0 truncate">{name??(id === me ? "You" : "Project collaborator")}</span></IdentityCardTrigger>
   </div>;
 }
@@ -189,14 +189,16 @@ type StudioAction = (form: FormData) => Promise<StudioResult>;
 function ReplyCard({ action, reply, commentary, verse, me, access, initials, name, style, mentionCandidates, threaded=false, parentLabel, nested=false, eligible=true,inherited=false }:
   { action: StudioAction; reply: Reply; commentary: Entry; verse: number; me: string; access: ReturnType<typeof projectAccessFor>; initials?: string; name?:string; style?:Avatar; mentionCandidates:readonly MentionTarget[]; threaded?:boolean; parentLabel?:string; nested?:boolean; eligible?:boolean;inherited?:boolean }) {
 
-  const canEdit = canEditVersePost(access, reply.author_id, me);
+  const resolved = Boolean(reply.resolved_at)||inherited;
+  // Read-only until it is marked unresolved; the database refuses the edit too.
+  const canEdit = !resolved&&canEditVersePost(access, reply.author_id, me);
   const canDelete = canChangeProjectPost(access, "delete_replies", reply.author_id, me);
   const canResolve = !inherited&&canChangeProjectPost(access, "resolve_replies", commentary.author_id, me);
   const posted = reply.created_at && new Date(reply.created_at);
   return <CommentaryReply avatar={<Avatar id={reply.author_id} me={me} initials={initials} name={name} style={style} username={mentionCandidates.find(x=>x.user_id===reply.author_id)?.label} />}
     time={posted && Number.isFinite(posted.getTime()) ? <time dateTime={reply.created_at} className="text-xs text-fg-secondary">· {new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(posted)}</time> : undefined}
-    body={reply.body} resolved={Boolean(reply.resolved_at)||inherited} inheritedResolution={inherited} canEdit={canEdit} canDelete={canDelete} canResolve={canResolve}
-    adminEdit={reply.author_id !== me} verse={verse} entry={commentary.id} reply={reply.id} action={action} mentionTargets={parseMentionTargets(reply.mention_targets)??[]} mentionCandidates={mentionCandidates} canReply={threaded&&eligible&&!inherited&&!reply.resolved_at&&access.allows("add_replies")} targetLabel={mentionCandidates.find(x=>x.user_id===reply.author_id)?.label??"Project collaborator"} parentLabel={parentLabel} nested={nested} />;
+    body={reply.body} resolved={resolved} inheritedResolution={inherited} canEdit={canEdit} canDelete={canDelete} canResolve={canResolve}
+    adminEdit={reply.author_id !== me} verse={verse} entry={commentary.id} reply={reply.id} action={action} mentionTargets={parseMentionTargets(reply.mention_targets)??[]} mentionCandidates={mentionCandidates} canReply={threaded&&eligible&&!resolved&&access.allows("add_replies")} targetLabel={mentionCandidates.find(x=>x.user_id===reply.author_id)?.label??"Project collaborator"} parentLabel={parentLabel} nested={nested} />;
 }
 
 function Footnotes({ notes, anchor }: { notes: Footnote[]; anchor: string }) {
@@ -264,11 +266,9 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   async function loadComments(){
     if(!verseIds.length)return {result:null,threaded:false};
     const fetch=(mentions:boolean,threaded=false)=>supabase.from("commentaries").select(`id,author_id,verse_id,end_verse_id,kind,title,body,body_doc,commentary_footnotes(sort_order,body),project_commentary_discussions(id,author_id,body,created_at,resolved_at${mentions?",mention_targets":""}${threaded?",reply_to_id,thread_root_id":""})`).eq("project_id",project.id).in("verse_id",verseIds).order("sort_order").order("id");
-    if(await nestedRepliesAvailable(supabase)){
-      const result=await fetch(true,true);
-      if(!result.error)return {result,threaded:true};
-      if(!["42703","PGRST204"].includes(result.error.code))return {result,threaded:false};
-    }
+    // Saved threads keep their shape and resolution even while new nested replies are switched off.
+    const [threaded,nested]=await Promise.all([nestedRepliesAvailable(supabase),fetch(true,true)]);
+    if(!nested.error||!["42703","PGRST204"].includes(nested.error.code))return {result:nested,threaded:threaded&&!nested.error};
     const result=await fetch(true);
     return {result:result.error&&["42703","PGRST204"].includes(result.error.code)?await fetch(false):result,threaded:false};
   }

@@ -107,7 +107,7 @@ export async function addIntroNote(route: CommentaryRoute, id: number, input: Fo
   }
   const result = await ctx.supabase.from("chapter_intro_notes")
     .insert({ article_id: id, parent_id: parent, quote: quote || null, body, ...(mentionTargets?.length?{mention_targets:mentionTargets}:{}) });
-  if(result.error?.message==="This reply is resolved")return {error:"That reply is resolved. Reopen it to reply."};
+  if(result.error?.message==="This reply is resolved")return {error:"That reply is resolved. Mark it as unresolved to reply."};
   if(result.error&&mentionTargets?.length&&["22023","42501","55000","42703","PGRST204"].includes(result.error.code))return {error:"Choose available tagged project members and reply target again. Your draft is still here."};
   if(parent&&result.error?.code==="42501")return {error:"This reply is unavailable. Your draft is still here."};
   if (result.error) return { error: parent&&result.error.code==="22023"?"That reply target is no longer available. Choose another note.":"Your note could not be saved." };

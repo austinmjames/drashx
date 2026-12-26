@@ -102,7 +102,7 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
       if(form.has("replyTo")&&(!await nestedRepliesAvailable(supabase)||!replyTo))return error("Choose an available reply target.");
       const result = await supabase.from("project_commentary_discussions").insert({ commentary_id: entry, author_id: user.id, body, ...(mentionTargets?{mention_targets:mentionTargets}:{}), ...(replyTo?{reply_to_id:replyTo}:{}) });
       if(result.error?.code==="42501")return error("This reply is unavailable. Your draft is still here.");
-      if(result.error?.message==="This reply is resolved")return error("That reply is resolved. Reopen it to reply.");
+      if(result.error?.message==="This reply is resolved")return error("That reply is resolved. Mark it as unresolved to reply.");
       if(replyTo&&result.error&&["22023","42703","PGRST204"].includes(result.error.code))return error("That reply target is no longer available. Cancel or choose another reply.");
       failed = Boolean(result.error);
       message = "Reply posted.";
@@ -116,6 +116,7 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
         if (!canEditVersePost(access, reply.author_id, user.id)) return error("Only the reply author or an admin can edit it.");
         if (reply.author_id !== user.id && field("adminEditConfirmed") !== "1") return error("Confirm that you want to edit another author’s reply.");
         const result = await supabase.from("project_commentary_discussions").update({ body, ...(mentionTargets?{mention_targets:mentionTargets}:{}) }).eq("id", replyId).eq("commentary_id", entry).eq("author_id", reply.author_id).select("id");
+        if (result.error?.message === "This reply is resolved") return error("That reply is resolved. Mark it as unresolved to edit it.");
         failed = Boolean(result.error || !result.data?.length);
         message = "Reply updated.";
       } else if (op === "delete-reply") {
@@ -128,7 +129,7 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
         const resolvedAt = field("resolution") === "reopen" ? null : new Date().toISOString();
         const result = await supabase.from("project_commentary_discussions").update({ resolved_at: resolvedAt }).eq("id", replyId).select("id");
         failed = Boolean(result.error || !result.data?.length);
-        message = resolvedAt ? "Reply resolved." : "Reply reopened.";
+        message = resolvedAt ? "Marked as resolved." : "Marked as unresolved.";
       }
     }
   } else if (op === "reorder") {
