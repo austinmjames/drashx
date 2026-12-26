@@ -56,6 +56,9 @@
 [3][p2] [Planned] #084 (x1): Automatic travel paths on project maps, with distance and travel time
 [3][p2] [Planned] #102 (x1): More map types for project maps, with more or less detail
 [3][p3] [In Progress] #031 (x1): Talmud-style sections of any depth
+[3][p4] [Backlog] #695 (x1): Timeline: 2,300 more events, search and jump, calendar switch, region and religion filters (GitHub #695)
+[3][p4] [Backlog] #696 (x1): Maps: 1,400 more places, modern borders and markers, Temple-era Jewish sites (GitHub #696)
+[3][p4] [Backlog] #701 (x1): Old code audit: remove unused and leftover code after launch (GitHub #701)
 [4][p2] [Planned] #011 (x1): Meet mobile Core Web Vitals budgets
 [5][p2] [In Progress] #028 (x1): Free and Pro tiers and pricing page
 [5][p2] [Planned] #032 (x1): Pro subscription billed per author
@@ -67,6 +70,7 @@
 [5][p3] [Backlog] #076 (x1): Remove 2nd Opinion posts after 30 days
 [5][p4] [Backlog] #077 (x1): Calculate user rank from community engagement
 [5][p4] [Backlog] #078 (x1): Show earned rank on the public profile
+[5][p4] [Backlog] #647 (x1): Profile badges for Founder, Staff, VIP and Pro, shown by choice (GitHub #647)
 [5][p5] [Backlog] #079 (x1): Link Amazon accounts for Pro users
 [5][p5] [Backlog] #080 (x1): Multiply rank using Amazon sales data
 [5][p5] [Backlog] #081 (x1): Notify followers when an author publishes
