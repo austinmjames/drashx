@@ -83,10 +83,12 @@ Extends #182. Project maps have one style today: a world outline with lakes and 
 
 ## GitHub #695 — Timeline expansion (backlog, not for launch)
 
-2,300 events: 300 Jewish by the Orthodox dating, 300 Christian (6 BCE to 600 CE), 300 Islamic, 300 Book of Mormon, 400 on councils, schisms, denominations, wars and major figures, 100 each Roman (300 BCE to 300 CE), Greek, Persian, Indian and Asian, and Babylonian, and 200 ancient American to early settlers.
+2,300 events: 300 Jewish by the Orthodox dating (year 0 is Creation, to 300 CE), 300 Christian (6 BCE to 600 CE), 300 Islamic, 300 Book of Mormon, 400 on councils, schisms, denominations, wars and major figures, 100 each Roman (300 BCE to 300 CE), Greek, Persian, Indian and Asian, and Babylonian, and 200 ancient American to early settlers.
 
 - Search and jump to a year, event or person. Switch between Gregorian and Hebrew years. Filter by region and religion.
 - Differing dates, such as Herod's death in 4 BCE or 1 BCE, are separate linked cards.
+- A section before creation shows ∞ in place of a year, with Jewish and Latter-day Saint teachings first.
+- Religious claims carry a "{religion} theology" pill, such as "Jewish theology" or "Mormon theology".
 - Every event has a source and is marked historical, traditional or approximate. Format first, then search and filters, then the events in reviewed batches.
 
 ## GitHub #696 — Map places (backlog, not for launch)
