@@ -1,3 +1,4 @@
+import { noindexPublicMetadata, unavailablePublicMetadata } from "@/lib/public-page-metadata";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
@@ -9,8 +10,13 @@ import { loadAccountShell } from "@/lib/account-shell";
 import { parseSpan } from "@/lib/related-passages";
 import { findTopic } from "@/lib/related-passages-server";
 
-export const metadata: Metadata = { title: "Topic · DrashX", robots: { index: false, follow: false } };
+
 type Props = { params: Promise<{ id: string }> };
+export async function generateMetadata({params}:Props):Promise<Metadata>{
+ const topic=findTopic((await params).id);
+ if(!topic)return unavailablePublicMetadata("Topic unavailable · DrashX");
+ return noindexPublicMetadata(topic.label+" · DrashX","Explore Scripture passages about "+topic.label+".","/research/topics/"+encodeURIComponent(topic.id));
+}
 
 export default function Page({ params }: Props) {
   return <main className="mx-auto grid w-full min-w-0 max-w-3xl grid-cols-[minmax(0,1fr)] content-start gap-4 px-4 py-5 sm:px-6">

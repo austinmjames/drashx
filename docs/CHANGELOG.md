@@ -13,6 +13,13 @@ Branch `claude/collection-translations`, from main. **Run migration `20261226030
 - A direct request can no longer store an edit on a read-only text. The editor never offered this, but the database accepted it.
 - Not included yet: Find & Replace for other collections, and starting a project from one (#670). (#502)
 
+### Start a project from your own translation, awaiting review
+Branch `claude/start-from-translation`, from main. **Run migration `20261226010000_start_from_translation.sql` after `20261226000000` first**; without it New project is unchanged. It appears only while import (#280) and named translations (#456) are both on, and only with Pro.
+
+- New project has an optional "Start from" list of the named translations in projects you own.
+- It copies the verses you wrote, their footnotes, the name and the original base. Verses others worked on are left out, and the form says how many.
+- The new project is private and separate. The old one does not change. (#670)
+
 ### Search opens a collection by name, awaiting review
 Branch `claude/collection-search`, from main. No migration.
 

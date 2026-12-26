@@ -1,11 +1,19 @@
+import { noindexPublicMetadata, unavailablePublicMetadata } from "@/lib/public-page-metadata";
+import { clipShareText } from "@/lib/public-work-sharing";
 import { PageHeader } from "@/app/components/page-header";
 import {Suspense} from "react";
 import {LockKeyhole} from "lucide-react";
 import {readPublicResearch} from "@/lib/public-research-data";
 import {ResearchPublicationView} from "@/app/components/research-publication-view";
 import {Skeleton} from "@/app/components/skeleton";
-export const metadata={title:"Published research · DrashX",robots:{index:false,follow:false}};
+
 type Props={params:Promise<{publicId:string}>};
+export async function generateMetadata({params}:Props){
+ const result=await readPublicResearch((await params).publicId);
+ if(!result)return unavailablePublicMetadata("Published research unavailable · DrashX");
+ const title=clipShareText(result.snapshot.title,100);
+ return noindexPublicMetadata(title+" · DrashX", "Explore this reviewed public "+result.snapshot.kind+" on DrashX.", "/published-research/"+result.publicId);
+}
 async function Content({params}:Props){
  const {publicId}=await params, result=await readPublicResearch(publicId);
  if(!result)return <main className="mx-auto grid w-full max-w-3xl justify-items-center gap-3 px-4 py-12 text-center"><LockKeyhole aria-hidden className="size-8 text-fg-secondary"/><h1 className="text-lg font-medium">This research is private or unavailable.</h1></main>;

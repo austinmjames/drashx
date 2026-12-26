@@ -1,3 +1,4 @@
+import { noindexPublicMetadata } from "@/lib/public-page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -14,7 +15,7 @@ import { parseWordQuery, parseWordResults, wordQueryState, type WordQuery, type 
 import { WordSearchForm } from "./search-form";
 import { WordSearchResults } from "./results";
 
-export const metadata: Metadata = { title: "Word search · DrashX", robots: { index: false, follow: false } };
+export const metadata: Metadata = noindexPublicMetadata("Word search · DrashX", "Look up Scripture words and explore original-language references.", "/research/words");
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 const wait = <div aria-busy="true" aria-label="Searching" className="grid gap-3"><Skeleton className="h-28 w-full" />{[0, 1, 2, 3].map(i => <Skeleton key={i} className="h-24 w-full" />)}</div>;
 

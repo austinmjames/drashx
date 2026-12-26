@@ -22,6 +22,8 @@ import { SkipToMain } from "./components/skip-to-main";
 import { greekFont, hebrewFont } from "@/lib/fonts";
 import { readerPrefsInitScript } from "@/lib/reader-prefs";
 import { siteUrl } from "@/lib/site-url";
+import { publicMetadata } from "@/lib/public-page-metadata";
+import { homeDescription } from "@/lib/home-share-brand";
 import "./globals.css";
 
 const roboto = Roboto({
@@ -43,12 +45,10 @@ export const viewport: Viewport = { viewportFit: "cover" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: "DrashX",
+  ...publicMetadata("DrashX", homeDescription, "/"),
   ...((process.env.GOOGLE_SITE_VERIFICATION || "RWHuu2KQgsJlR3iEq59d2mAznwvjUYv575kNmgsq-vc")
     ? { verification: { google: (process.env.GOOGLE_SITE_VERIFICATION || "RWHuu2KQgsJlR3iEq59d2mAznwvjUYv575kNmgsq-vc") } }
     : {}),
-  description:
-    "Collaborative Bible commentary: original-language text, an editable English translation, and notes that export to a print book.",
 };
 
 async function FooterWithVerifiedMetrics() {

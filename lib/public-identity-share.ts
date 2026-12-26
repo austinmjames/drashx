@@ -6,14 +6,7 @@ import type { ProjectBadgeStyle } from "./project-badge";
 import { publicProjectPreview } from "./public-project-preview";
 
 export const shareVersion = "4";
-// Home artwork may change without invalidating existing public identity cards.
-export const homeShareVersion = "5";
-export const homeShareHeading = "Turn biblical notes into publishable books";
-export const homeShareSubheading = "Research. Collaborate. Create.";
-export const homeShareAlt = `${homeShareHeading}. ${homeShareSubheading}`;
-export const homeShareImage = `/share/home-v${homeShareVersion}.png`;
-export const homeTitle = "DrashX | Research Scripture, Collaborate & Write Books";
-export const homeDescription = "Study Scripture, collaborate on translations and commentary, and turn your writing into a print-ready book.";
+export { homeShareVersion, homeShareHeading, homeShareSubheading, homeShareAlt, homeShareImage, homeTitle, homeDescription } from "./home-share-brand";
 
 export type IdentityShare = {kind:"profile"|"project";title:string;description:string;detail:string;path:string;avatar?:Avatar;photo?:string;badge?:ProjectBadgeStyle|null};
 export const isShareHandle=(handle:string)=>/^[a-z][a-z0-9-]{2,29}$/.test(handle);

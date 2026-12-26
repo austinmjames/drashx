@@ -1,3 +1,4 @@
+import { noindexPublicMetadata } from "@/lib/public-page-metadata";
 import {Suspense} from "react";
 import {Skeleton} from "@/app/components/skeleton";
 import {researchCatalog} from "@/lib/research-entity-catalog";
@@ -10,7 +11,7 @@ import {readerBookName} from "@/lib/reader-names";
 import mapLand from "@/data/research/map-land.json";
 import mapWorld from "@/data/research/map-world.json";
 import {MapsTimelines} from "./workspace";
-export const metadata={title:"Biblical maps and timelines · DrashX",robots:{index:false,follow:false}};
+export const metadata = noindexPublicMetadata("Biblical maps and timelines · DrashX", "Explore biblical places and historical events with maps and timelines.", "/research/maps-timelines");
 type Props={searchParams:Promise<{place?:string|string[];view?:string|string[]}>};
 async function Content({searchParams}:Props){
  const [query,account]=await Promise.all([searchParams,loadAccountShell()]);

@@ -1,3 +1,4 @@
+import { publicMetadata, unavailablePublicMetadata } from "@/lib/public-page-metadata";
 import { StatusNotice } from "@/app/components/status-notice";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -21,11 +22,8 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const doc = documentBySlug(slug);
-  if (!doc) return { title: "Legal · DrashX" };
-  return {
-    title: `${doc.title} · DrashX`,
-    description: doc.sections[0]?.paragraphs[0] ?? doc.title,
-  };
+  if (!doc) return unavailablePublicMetadata("Legal · DrashX");
+  return publicMetadata(`${doc.title} · DrashX`, `Read DrashX’s ${doc.title.toLowerCase()}.`, `/legal/${doc.slug}`);
 }
 
 export default async function LegalDocumentPage({

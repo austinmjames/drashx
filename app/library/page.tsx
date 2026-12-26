@@ -1,13 +1,11 @@
+import { publicMetadata } from "@/lib/public-page-metadata";
 import type { Metadata } from "next";
 import { ChevronRight } from "lucide-react";
 import { GuardedWorkspaceLink } from "@/app/components/guarded-workspace-link";
 import { PageHeader } from "@/app/components/page-header";
 import { semanticIcons } from "@/app/components/semantic-icons";
 
-export const metadata: Metadata = {
-  title: "Library · DrashX",
-  description: "Browse sacred books and research resources in DrashX.",
-};
+export const metadata: Metadata = publicMetadata("Library · DrashX", "Browse sacred books and research resources in DrashX.", "/library");
 
 const sections = [
   { title: "Books", href: "/browse", Icon: semanticIcons.books, detail: "Scripture and other texts" },
