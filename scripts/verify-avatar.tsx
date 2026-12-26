@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { GET } from "../app/avatars/[code]/route";
 import { ProfileAvatar } from "../app/components/profile-avatar";
-import { avatarCode, avatarFields, avatarOptions, avatarSrc, ownerAvatar, parseAvatar, readAvatarCode, shuffleAvatar, startingAvatar, type Avatar } from "../lib/avatar";
+import { avatarCode, avatarFields, avatarOptions, avatarSrc, ownerAvatar, parseAvatar, readAvatarCode, selectableAvatarExtras, shuffleAvatar, startingAvatar, type Avatar } from "../lib/avatar";
 import { avatarSvg, avatarNavigationSvg } from "../lib/avatar-svg";
 
 async function main() {
@@ -63,6 +63,26 @@ async function main() {
   for (const bad of ["", "2", avatarCode(startingAvatar).slice(1), `0${avatarCode(startingAvatar).slice(1)}`, `${avatarCode(startingAvatar)}0`, avatarCode(startingAvatar).replace(/.$/u, "z"), avatarCode(startingAvatar).toUpperCase().replace(/\d/gu, "_")]) assert.equal(readAvatarCode(bad), null, bad);
   assert.equal(ownerAvatar({ avatar_look: { background: "blue", foreground: "navy", icon: "book", letter: null } }), null);
 
+  // Retired wing art stays decodable at its original immutable address; it
+  // cannot be selected again or kept/introduced by Surprise me.
+  assert.deepEqual(avatarOptions.extra, ["none", "bow-tie", "rose", "name-tag", "monocle", "glow", "angel-wings", "demon-wings", "rubber-duck", "party-horn", "cigar", "black-name-tag"]);
+  assert.deepEqual(selectableAvatarExtras, ["none", "bow-tie", "rose", "name-tag", "monocle", "glow", "rubber-duck", "party-horn", "cigar", "black-name-tag"]);
+  const extraPosition=avatarFields.indexOf("extra")+1;
+  for(const [extra,index] of [["angel-wings","6"],["demon-wings","7"]] as const){
+    const old={...startingAvatar,extra},code=avatarCode(old);
+    assert.equal(code[extraPosition],index);
+    assert.deepEqual(parseAvatar(old),old);
+    assert.deepEqual(readAvatarCode(code),old);
+    assert.notEqual(avatarSvg(old),avatarSvg(startingAvatar),"legacy wing still renders");
+    assert.equal(await (await GET(new Request("https://example.org"),{params:Promise.resolve({code:code+".svg"})})).text(),avatarSvg(old));
+    for(const random of [0,.1,.79,.8,.99]){
+      const next=shuffleAvatar(old,()=>random);
+      assert(["none","bow-tie","rose"].includes(next.extra),"retired wing cannot survive randomization");
+      assert.deepEqual(parseAvatar(next),next);
+    }
+  }
+  assert.equal(avatarCode({...startingAvatar,extra:"rubber-duck"})[extraPosition],"8","later extra codes must not shift");
+
   // Shuffling never decides skin, face, age or anything religious for someone.
   const own: Avatar = { ...startingAvatar, skin: "deep" in avatarOptions.skin ? startingAvatar.skin : avatarOptions.skin[4], face: "slim", age: "5", hat: "hijab", necklace: "gold-cross", outfit: "tallit", sidelocks: "long", extra: "glow" };
   for (let i = 0; i < 400; i++) {
@@ -70,6 +90,7 @@ async function main() {
     assert.deepEqual(parseAvatar(next), next);
     for (const field of ["skin", "face", "age", "hat", "necklace", "outfit", "sidelocks", "extra", "beard", "mustache"] as const) assert.equal(next[field], own[field], field);
     const plain = shuffleAvatar(startingAvatar);
+    assert(selectableAvatarExtras.includes(plain.extra));
     assert(!["kippah", "knit-kippah", "kufi", "knit-kufi", "turban", "tichel", "long-tichel", "hijab", "veil", "crown", "tiara"].includes(plain.hat) && !["thobe", "clerical", "tallit"].includes(plain.outfit) && plain.necklace === "none" && plain.sidelocks === "none");
   }
 
