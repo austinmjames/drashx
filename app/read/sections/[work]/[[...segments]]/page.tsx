@@ -1,3 +1,6 @@
+import { publicMetadata, unavailablePublicMetadata } from "@/lib/public-page-metadata";
+import { readSectionMetadata } from "@/lib/section-reader";
+import { clipShareText } from "@/lib/public-work-sharing";
 import { pageTitleClass } from "@/app/components/page-header";
 import {SectionDisplayRegistration} from "@/app/components/section-display-registration";
 import { LanguageAvailabilityBadge,LanguageAvailabilityDetails } from "@/app/components/language-availability";
@@ -20,7 +23,13 @@ type Query = { page?: string | string[] };
 
 const tapLink = "inline-flex min-h-11 min-w-0 items-center py-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
-export const metadata: Metadata = { title:"Read sections · DrashX" };
+export async function generateMetadata({params}:{params:Promise<Params>}):Promise<Metadata>{
+ const {work,segments=[]}=await params;
+ const info=await readSectionMetadata(work,segments);
+ if(!info)return unavailablePublicMetadata("Section unavailable · DrashX");
+ const title=clipShareText(info.title,100),workTitle=clipShareText(info.workTitle,100);
+ return publicMetadata(title+" · DrashX","Read "+title+(title===workTitle?"":" in "+workTitle)+" in the public section reader.",info.path);
+}
 
 export default function WorkSectionPage({params,searchParams}: {params: Promise<Params>; searchParams: Promise<Query>}) {
   return <Suspense fallback={<LoadingSections/>}><WorkSection params={params} searchParams={searchParams}/></Suspense>;

@@ -1,3 +1,4 @@
+import { noindexPublicMetadata, unavailablePublicMetadata } from "@/lib/public-page-metadata";
 import { pageTitleClass } from "@/app/components/page-header";
 import {actionButtonClass} from "@/app/components/action-button";
 import {Suspense} from "react";
@@ -14,8 +15,14 @@ import {findCatalogBook} from "@/lib/scripture";
 import {readerBookName} from "@/lib/reader-names";
 import {loadAccountShell} from "@/lib/account-shell";
 const size=24,nav=actionButtonClass("tonal");
-export const metadata={title:"Biblical entity · DrashX",robots:{index:false,follow:false}};
+
 type Props={params:Promise<{entityId:string}>;searchParams:Promise<{page?:string|string[]}>};
+export async function generateMetadata({params}:Props){
+ const entity=readResearchEntity(entityIdFromSlug((await params).entityId));
+ if(!entity)return unavailablePublicMetadata("Biblical entity unavailable · DrashX");
+ const name=researchNameLabel(entity.name);
+ return noindexPublicMetadata(name+" · DrashX", "Explore public biblical references for "+name+".",entityHref(entity.id));
+}
 async function Content({params,searchParams}:Props){
  await connection();
  const [{entityId},query,account]=await Promise.all([params,searchParams,loadAccountShell()]);

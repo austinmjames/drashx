@@ -1,3 +1,4 @@
+import { publicMetadata } from "@/lib/public-page-metadata";
 import { pageTitleClass } from "@/app/components/page-header";
 import { LanguageAvailabilityBadge } from "@/app/components/language-availability";
 import { PageBackLink, pageTitleRowClass } from "@/app/components/page-back-link";
@@ -11,10 +12,7 @@ import { BookOpen, ChevronRight } from "lucide-react";
 import { listSectionWorks, sectionReaderHref } from "@/lib/section-reader";
 import LoadingSections from "./loading";
 
-export const metadata: Metadata = {
-  title:"Section reader · DrashX",
-  description:"Find and read works organized into editions, tractates, and other nested sections.",
-};
+export const metadata: Metadata = publicMetadata("Section reader · DrashX", "Find and read works organized into editions, tractates, and other nested sections.", "/read/sections");
 
 export default function SectionsHome() {
   return <Suspense fallback={<LoadingSections/>}><SectionWorks/></Suspense>;

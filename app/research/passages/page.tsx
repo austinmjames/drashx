@@ -1,3 +1,4 @@
+import { noindexPublicMetadata } from "@/lib/public-page-metadata";
 import { SearchField } from "@/app/components/search-field";
 import type { Metadata } from "next";
 import Form from "next/form";
@@ -13,7 +14,7 @@ import { parseReference } from "@/lib/references";
 import { spanHref, spanLabel, type Span } from "@/lib/related-passages";
 import { passageText, relatedPassages } from "@/lib/related-passages-server";
 
-export const metadata: Metadata = { title: "Related passages · DrashX", robots: { index: false, follow: false } };
+export const metadata: Metadata = noindexPublicMetadata("Related passages · DrashX", "Find linked Scripture passages and cross-references.", "/research/passages");
 type Props = { searchParams: Promise<{ q?: string | string[] }> };
 const heading = "text-sm font-medium text-fg-secondary", link = "underline underline-offset-4";
 const wait = <div aria-busy="true" className="grid gap-3"><Skeleton className="h-11 w-full" /><Skeleton className="h-24 w-full" /><Skeleton className="h-64 w-full" /></div>;

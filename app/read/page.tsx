@@ -1,8 +1,11 @@
+import { noindexPublicMetadata } from "@/lib/public-page-metadata";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { ReaderSkeleton } from "@/app/components/reader-skeleton";
 import { parseReference, referenceHref } from "@/lib/references";
 import { findCatalogBook } from "@/lib/scripture";
+
+export const metadata = noindexPublicMetadata("Read Scripture · DrashX","Open a Scripture passage in DrashX.","/read");
 
 export default function ReadIndex({ searchParams }: { searchParams: Promise<{ q?: string | string[] }> }) {
   return (

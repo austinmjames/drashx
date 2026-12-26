@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const chapter = seo ? chapterSeo(seo.book.slug, seo.book.chapters[0]) : null;
   return publicMetadata(
     seo?.title ?? `${title} | DrashX`,
-    seo?.description ?? (target.kind === "index" ? "Browse the Hebrew Tanakh and Greek New Testament by book and chapter."
+    seo?.description ?? (target.kind === "index" ? "Browse sacred texts, including the Hebrew Bible, New Testament, Quran and Book of Mormon, by collection and passage."
       : target.kind === "book" ? `Browse the chapters of ${title} and read alongside an English translation.`
       : `Browse books in ${title} on DrashX.`),
     browseCrumbs(target).at(-1)!.path,

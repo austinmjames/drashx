@@ -1,3 +1,4 @@
+import { noindexPublicMetadata } from "@/lib/public-page-metadata";
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHeader } from "@/app/components/page-header";
@@ -8,7 +9,7 @@ import { parseReference } from "@/lib/references";
 import { findCatalogBook } from "@/lib/scripture";
 import { ResearchPanels } from "./research-panels";
 
-export const metadata: Metadata = { title: "Two passages · DrashX", robots: { index: false, follow: false } };
+export const metadata: Metadata = noindexPublicMetadata("Two passages · DrashX", "Read and compare two Scripture passages side by side.", "/research/panels");
 type Query = Record<string, string | string[] | undefined>;
 const text = (value: string | string[] | undefined) => typeof value === "string" ? value.slice(0, 100) : "";
 
