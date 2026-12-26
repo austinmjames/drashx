@@ -13,7 +13,7 @@ import { ChevronLeft, MessageSquare, FolderPlus } from "lucide-react";
 import Link from "next/link";
 import { GuardedWorkspaceLink, useWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
 import { Link2 } from "lucide-react";
-import { createContext, useCallback, useContext, useDeferredValue, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, startTransition, useCallback, useContext, useDeferredValue, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { accountButtonClass } from "@/app/components/account-fields";
 import { bindMobileStudioModal } from "@/app/components/mobile-studio-modal";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
@@ -21,7 +21,7 @@ import { IntroPanel, type IntroPanelTab } from "./introductions/intro-panel";
 import { readProjectVersePanel } from "./chapter-batch";
 import {resolveCoverageColor,type ReaderCoveragePrefs} from "@/lib/reader-coverage";
 import { CommentaryRefresh } from "./commentary-refresh";
-import { PROJECT_READER_SELECTION, projectCreationHref } from "@/lib/project-passage";
+import { PROJECT_READER_SELECTION, projectCreationHref, projectPassageHref } from "@/lib/project-passage";
 
 export type ReaderSelection = { id: string; book: string; chapter: number; verse: number; title: string; translationEditing?: ProjectTranslationEditingStatus };
 const query = "(max-width: 767px)";
@@ -73,7 +73,8 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
     if (!result) throw new Error("Commentary panel unavailable");
     if (panelRequests.current[passage.id] === generation) {
       const baseline = latestPanels.current?.[passage.id];
-      setUpdatedPanels(before => ({...before,[passage.id]:{baseline,panel:result.panel,count:result.commentaryCount}}));
+      // Keep what is on screen until the new panel is ready, instead of blinking to the loading page.
+      startTransition(() => setUpdatedPanels(before => ({...before,[passage.id]:{baseline,panel:result.panel,count:result.commentaryCount}})));
     }
   }
   const [open, setOpen] = useState(false);
@@ -88,6 +89,12 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   const sheetReturn = useRef<{ url: string; y: number; key?: string; top?: number; focus: HTMLElement | null } | null>(null);
   const releaseScroll = useRef<(() => void) | null>(null);
   useEffect(() => () => releaseScroll.current?.(), []);
+  // Next keeps a page you leave in the document, hidden. A sheet left open there still blocks every tap.
+  // Not a layout effect: those also clean up while the page waits for a reloaded panel, and would close it mid-reply.
+  useEffect(() => {
+    const dialog = sheet.current;
+    return () => { if (dialog?.open) dialog.close(); };
+  }, []);
   const title = useId();
   useOverlayScroll(sheet, open);
   const panel = !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : allPanels ? Object.entries(allPanels).filter(([id]) => mounted.has(id)).map(([id, content]) => (
@@ -140,6 +147,8 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
     sheetReturn.current = null;
     requestAnimationFrame(() => {
       if (!shell?.isConnected || sheet.current?.open) return;
+      // A page left behind must not move the one now showing.
+      if (!shell.getClientRects().length) { shell.removeAttribute("data-studio-sheet-active"); return; }
       if (anchor && window.location.href === anchor.url) {
         if (anchor.focus?.isConnected && shell.contains(anchor.focus)) anchor.focus.focus({ preventScroll: true });
         const chapter = anchor.key ? shell.querySelector<HTMLElement>(`[data-reader-key="${CSS.escape(anchor.key)}"]`) : null;
@@ -259,7 +268,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
 
   return (
     <StudioProjectTitle.Provider value={projectIdentity?{selected:projectIdentity,projects:projectDirectory,resumeSlug,resumeHref}:undefined}><RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={{ open: openIntro, chapterActions }}><Selection.Provider value={{ selected, select }}>
-      <div ref={readerShell} data-reader-workspace data-project-panel-open={project && desktopOpen ? "true" : undefined} className={`grid w-full min-w-0 grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? (desktopOpen ? "md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]" : "md:grid-cols-[minmax(0,1fr)_3.75rem]") : ""}`}>
+      <div ref={readerShell} data-reader-workspace data-opened-path={project && initialKey ? projectPassageHref(project, initialKey.split(":")[0], Number(initialKey.split(":")[1])) : undefined} data-project-panel-open={project && desktopOpen ? "true" : undefined} className={`grid w-full min-w-0 grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? (desktopOpen ? "md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]" : "md:grid-cols-[minmax(0,1fr)_3.75rem]") : ""}`}>
         <section aria-label="Scripture reader" className="min-w-0"><FreshCommentary.Provider value={freshCommentary}>{reader}</FreshCommentary.Provider></section>
         {!mobile && (project || selected) && (
           <aside aria-label={`${heading} panel`} className={`studio-commentary-surface hidden min-w-0 self-start md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:me-4 md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain ${desktopOpen ? "rounded-3xl bg-md-surface-container" : ""}`}>
