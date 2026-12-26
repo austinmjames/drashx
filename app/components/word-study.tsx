@@ -461,34 +461,30 @@ function StudyCard({
           {status === "loading" ? <EntrySkeleton /> : null}
           {status === "error" ? <StatusNotice tone="error" retry={onRetry}>The lexicon entry could not be loaded.</StatusNotice> : null}
           {status === "ready" && !tokenHasEntry(token) ? (
-            <p className="text-[13px] leading-snug text-fg-secondary">No lexicon entry for this word.</p>
+            <p className="pt-2 text-[13px] leading-snug text-fg-secondary">No lexicon entry for this word.</p>
           ) : null}
           {status !== "loading" ? (
             <>
-              <CardSection title="Pronunciation">
+              {/* A field the lexicon does not have is left out, heading and all. */}
+              {segments.some(segment => segment.transliteration.length > 0) && <CardSection title="Pronunciation">
                 <SegmentedTransliteration segments={segments} />
-              </CardSection>
-              <CardSection title="Structure">
+              </CardSection>}
+              {(grammar || affixes.length > 0) && <CardSection title="Structure">
                 {grammar ? <p>{grammar}</p> : null}
                 {affixes.map((affix) => (
                   <p key={`${affix.role}-${affix.form}-${affix.description}`}>
                     {formatAffix(affix.role, affix.form, affix.description)}
                   </p>
                 ))}
-                {!grammar && affixes.length === 0 ? <p className="text-fg-secondary">Not available.</p> : null}
-              </CardSection>
-              <CardSection title="Gloss">
-                <p className={token?.gloss ? "" : "text-fg-secondary"}>{token?.gloss || "Not available."}</p>
-              </CardSection>
-              <CardSection title="Lexicon IDs">
-                {references ? (
+              </CardSection>}
+              {token?.gloss && <CardSection title="Gloss"><p>{token.gloss}</p></CardSection>}
+              {references && <CardSection title="Lexicon IDs">
                   <ul className="space-y-1 text-fg-secondary">
                     {token.lemma ? <li>Lemma: <bdi lang={word.lang} dir={script.dir}>{token.lemma}</bdi></li> : null}
                     {token.root ? <li>Root: <bdi lang={word.lang} dir={script.dir}>{token.root}</bdi></li> : null}
                     {token.lexiconId ? <li>{strongIds.length ? <>Strong’s: {strongIds.map(id=><Link key={id} href={strongConcordanceHref(id)!} prefetch={false} className="inline-flex min-h-11 items-center rounded-lg px-1 text-md-primary underline focus-visible:outline-2 focus-visible:outline-focus-ring">{id}</Link>)}</> : <>Lexicon: {token.lexiconId}</>}</li> : null}
                   </ul>
-                ) : <p className="text-fg-secondary">Not available.</p>}
-              </CardSection>
+              </CardSection>}
             </>
           ) : null}
         </>
@@ -499,7 +495,7 @@ function StudyCard({
 
 function CardSection({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="mt-2 space-y-1 border-t border-border-control pt-2 text-[13px] leading-snug">
+    <section className="mt-2 space-y-1 border-t border-border-subtle pt-2 text-[13px] leading-snug">
       <h3 className="font-semibold text-fg-primary">{title}</h3>
       {children}
     </section>
@@ -514,7 +510,6 @@ function SegmentedText({ segments }: { segments: DisplaySegment[] }) {
 
 function SegmentedTransliteration({ segments }: { segments: DisplaySegment[] }) {
   const parts = segments.filter((segment) => segment.transliteration.length > 0);
-  if (parts.length === 0) return <p className="text-fg-secondary">Not available.</p>;
   return (
     <p dir="ltr" className="text-[13px] leading-snug text-fg-secondary">
       {parts.map((segment, index) => (

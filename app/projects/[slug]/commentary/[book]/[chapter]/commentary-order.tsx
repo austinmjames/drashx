@@ -10,7 +10,8 @@ import { SelectMenu } from "@/app/components/select-menu";
 import { commentaryGaps, placementKey, placementLabel, type CommentaryPlacement } from "@/lib/commentary-placement";
 import type { findCommentaryArticles } from "./article-reference-actions";
 import { useCommentaryRefresh } from "./commentary-refresh";
-import { StudioEditor } from "./studio-editor";
+import { StudioEditor, warmStudioEditor } from "./studio-editor";
+import { useWarmOnUse } from "@/app/components/on-demand";
 import { showActionToast } from "@/app/components/action-toast";
 import { consistentOrder } from "@/lib/commentary-order-realtime";
 import { useLiveCommentaryOrder } from "./order-live";
@@ -27,7 +28,7 @@ function CommentaryInsertButton({ index, count, placement, saving, onInsert }: {
   return <div data-commentary-gap className="flex h-11 items-center justify-center md:h-6">
     <button type="button" title={label} aria-label={label} data-commentary-insert={placementKey(placement)}
       disabled={saving} onClick={event => onInsert(placement, event.currentTarget)}
-      className="group dx-commentary-gap-action relative z-[1] inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45">
+      className="group dx-commentary-gap-action relative z-[1] inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50">
       <span className="inline-flex size-6 items-center justify-center rounded-full border border-border-strong bg-surface-elevated transition-colors motion-reduce:transition-none group-hover:bg-md-secondary-container">
         <Plus aria-hidden="true" className="size-3.5" />
       </span>
@@ -57,6 +58,7 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
   const signature = original.join(",");
   const ids = local?.base === signature ? local.ids : original;
   const byId = new Map(items.map(item => [item.id, item.content]));
+  useWarmOnUse(warmStudioEditor, canEdit);
   const gaps = commentaryGaps(ids);
   const activeGap = draft ? gaps.findIndex(gap => placementKey(gap) === placementKey(draft)) : -1;
   const needsChoice = Boolean(draft && (positionNeedsChoice || activeGap < 0));
@@ -237,7 +239,7 @@ export function CommentaryMoveButtons({ id, menu, className = "" }: { id: number
     const boundary = order.ids[index + step] === undefined;
     return <button key={step} type="button" title={label} aria-label={label} data-commentary-move={step}
       disabled={boundary} aria-disabled={boundary || order.saving}
-      className={menu ? `${menu.className} disabled:opacity-40` : `inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:enabled:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring aria-disabled:opacity-40 ${className}`}
+      className={menu ? `${menu.className} disabled:opacity-50` : `inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:enabled:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring aria-disabled:opacity-50 ${className}`}
       onClick={() => { menu?.onMove(); order.move(id, step); }}><Icon aria-hidden="true" className="size-4" />{menu && (step === -1 ? "Move up" : "Move down")}</button>;
   });
 }

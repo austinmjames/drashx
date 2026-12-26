@@ -77,7 +77,7 @@ try {
     }
     await page.getByRole("tab",{name:"Help",exact:true}).click();
     await page.getByRole("link", { name: "Keyboard shortcuts", exact: true }).click();
-    await page.getByRole("heading", { name: "Keyboard Shortcut Guide" }).waitFor();
+    await page.getByRole("heading", { name: "Keyboard shortcuts" }).waitFor();
     await page.getByRole("heading", { name: "Word study", exact: true }).waitFor();
     assert.equal(await page.getByText("Down Arrow", { exact: true }).count(), 1);
     await page.goto(base + "/help/user-guide");

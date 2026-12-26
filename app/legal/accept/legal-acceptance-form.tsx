@@ -15,7 +15,7 @@ function AcceptanceButton({ agreed }: { agreed: boolean }) {
       type="submit"
       disabled={!agreed || pending}
       aria-busy={pending || undefined}
-      className={`${accountButtonClass} disabled:cursor-not-allowed disabled:before:bg-md-surface-container disabled:hover:before:bg-md-surface-container disabled:text-foreground/60`}
+      className={accountButtonClass}
     >
       <ButtonProgress pending={pending}><Check aria-hidden="true" className="size-4" />Accept terms</ButtonProgress>
     </button>

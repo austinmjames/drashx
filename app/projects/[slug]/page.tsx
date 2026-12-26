@@ -1,3 +1,5 @@
+import { DisclosureSummary } from "@/app/components/disclosure-summary";
+import { pageFrame } from "@/app/components/page-frame";
 import { SaveSelect } from "@/app/components/save-select";
 import { segmentClass, segmentStackedClass, segmentTrackClass } from "@/app/components/segment-class";
 import { pageTitleClass } from "@/app/components/page-header";
@@ -109,7 +111,7 @@ async function ProjectDetail({
   const activeSection = projectSections.find(section => section.id === query.tab)?.id ?? "details";
   if (!supabaseEnv().configured) {
     return (
-      <main className="mx-auto w-full max-w-2xl px-6 py-16">
+      <main className={pageFrame()}>
         <NotConfigured />
       </main>
     );
@@ -214,7 +216,7 @@ async function ProjectDetail({
   const memberMessage = error === "role" ? "Choose a valid access level." : "Could not change this collaborator’s access. Refresh and try again.";
 
   return (
-    <main className={`mx-auto flex w-full min-w-0 flex-1 flex-col gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-6 ${activeSection==="details"?"max-w-5xl":"max-w-4xl"}`}>
+    <main className={pageFrame("split")}>
       <header className="flex min-w-0 items-center justify-between gap-2">
         <div className="-ms-3 flex min-w-0 flex-1 items-center gap-1">
           <PageBackLink href="/projects" label="Back to projects" />
@@ -459,7 +461,7 @@ async function ProjectDetail({
               </ul>
             ) : null}
             {(pastUsernames.length>0||expiredEmails.length>0||declinedEmails.length>0||pastSingles.length>0)&&<details className="rounded-xl bg-surface p-3 text-sm">
-              <summary className="cursor-pointer font-medium">Previous invitations</summary>
+              <DisclosureSummary>Previous invitations</DisclosureSummary>
               <ul className="mt-2 grid gap-2 text-fg-secondary">{pastSingles.map(invite=><li key={`single-${invite.id}`}>Single-use link · {invite.state}</li>)}{pastUsernames.map(invite=><li key={`username-${invite.id}`} className="wrap-anywhere">@{invite.requestedUsername} · {invite.state}</li>)}{declinedEmails.map(invite=><li key={`declined-${invite.id}`} className="wrap-anywhere">{invite.email} · Declined</li>)}{expiredEmails.map(invite=><li key={`email-${invite.id}`} className="flex flex-wrap items-center justify-between gap-2"><span className="wrap-anywhere">{invite.email} · Expired</span><form action={revokeInvite}><input type="hidden" name="slug" value={project.slug}/><input type="hidden" name="inviteId" value={invite.id}/><PendingSubmitButton pendingLabel="Removing…" aria-label={`Remove expired invite for ${invite.email}`} className="min-h-11 rounded-full px-3 font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Remove</PendingSubmitButton></form></li>)}</ul>
             </details>}
         </section>

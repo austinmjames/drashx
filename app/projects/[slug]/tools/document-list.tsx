@@ -133,14 +133,13 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
 
   return <section aria-label={`Project ${words.one}s`} className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
     {confirmationDialog}
-    <div className="flex min-w-0 flex-wrap items-end justify-between gap-2">
-      {kind === "sources" && saved.body.length > 0 ? <div className={`${fieldClass} w-52 max-w-full`}><span>Citation style</span><SelectMenu fullWidth label="Citation style" value={style} options={BIBLIOGRAPHY_STYLES} onChange={setStyle} /></div> : <p className="text-sm text-fg-secondary">{saved.body.length ? `${saved.body.length} ${words.one}${saved.body.length === 1 ? "" : "s"}` : ""}</p>}
+    <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+      {kind === "sources" && saved.body.length > 0 ? <div className={`${fieldClass} w-52 max-w-full`}><span>Citation style</span><SelectMenu fullWidth label="Citation style" value={style} options={BIBLIOGRAPHY_STYLES} onChange={setStyle} /></div> : <p className="text-sm text-fg-secondary">{saved.body.length ? `${saved.body.length} ${words.one}${saved.body.length === 1 ? "" : "s"}` : words.empty}</p>}
       {initial.canEdit && !editing && <AddAction ref={addButton} label={words.add} variant="primary" disabled={pending} onClick={() => { setError(""); setEditing({ index: null, values: toValues(kind, null) }); }} />}
     </div>
     {editing?.index === null && form}
     {!editing && error && <StatusNotice tone="error">{error}</StatusNotice>}
     {saved.body.length > 8 && <SearchField live label={words.search} value={query} onChange={event => setQuery(event.target.value)} />}
-    {!saved.body.length && !editing && <p className="rounded-2xl bg-md-surface-container p-4 text-sm text-fg-secondary">{words.empty}</p>}
     {saved.body.length > 0 && !shown.length && <p role="status" className="text-sm text-fg-secondary">Nothing matches your search.</p>}
     {shown.length > 0 && <ul className="min-w-0 divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">
       {shown.map(index => {

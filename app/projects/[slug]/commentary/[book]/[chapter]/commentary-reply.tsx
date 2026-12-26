@@ -8,8 +8,8 @@ import { accountControlClass, accountSecondaryButtonClass } from "@/app/componen
 import { anchoredSurfaceClass } from "@/app/components/dialog-surface";
 import { focusInCommentaryPane } from "./commentary-pane-focus";
 import { OtherAuthorEditDialog } from "./other-author-edit-dialog";
+import { StudioActionForm } from "./studio-action-form";
 import { ResolvedPill, unresolveConfirmation } from "@/app/components/reply-sections";
-import { StudioActionForm } from "./studio-editor";
 import { MentionTextarea } from "./mention-textarea";
 import type { MentionTarget } from "@/lib/personal-review";
 import { useReplyTarget } from "./reply-thread-composer";

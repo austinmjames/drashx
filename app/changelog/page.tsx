@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import {infoPillClass} from "@/app/components/neutral-pill";
 import Link from "next/link";
 import { BookOpen, Rss } from "lucide-react";
@@ -24,7 +25,7 @@ export const metadata = {
 
 export default function ChangelogPage() {
   return (
-    <main id="main" className="mx-auto grid w-full min-w-0 max-w-3xl flex-1 content-start gap-5 px-4 py-5 sm:px-6 sm:py-8">
+    <main id="main" className={pageFrame()}>
       <InformationPageHeading title="What’s new in DrashX">
         <a href={releaseFeedPath} className={`${informationLinkClass} w-fit`}><Rss aria-hidden="true" className="size-4 shrink-0" /> Subscribe via RSS</a>
       </InformationPageHeading>

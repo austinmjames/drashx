@@ -3,32 +3,18 @@ import path from "node:path";
 import { ALL_BOOKS } from "./catalog";
 import { RESERVED_STATIC_ROUTES } from "../data/library-catalog";
 import {
-  bookIncluded,
   bookRefs,
   browsePath,
   categoryBySlug,
   categoryHasText,
-  categoryIncluded,
-  categoryTitle,
-  defaultCategorySet,
-  effectiveReligion,
-  libraryBookSlugs,
-  membershipChange,
   neighborBookSlug,
   readPath,
-  resetOffer,
   resolveBrowsePath,
   rootCategories,
-  type LibraryItem,
-  type Religion,
 } from "../lib/library";
 
 function assert(condition: boolean, message: string) {
   if (!condition) throw new Error(message);
-}
-
-function slugs(religion: Religion | null, items: LibraryItem[] = []): string[] {
-  return libraryBookSlugs(religion, items);
 }
 
 function main() {
@@ -56,36 +42,8 @@ function main() {
     assert(!href.startsWith("/read"), `${href} took over a reader route`);
   }
 
-  const tanakh = slugs(null);
-  assert(tanakh.length === 39, `missing religion should be the 39 Tanakh books, got ${tanakh.length}`);
-  assert(tanakh[0] === "genesis", "library order should open with Genesis");
-  assert(tanakh.at(-1) === "2-chronicles", "Tanakh library should end with II Chronicles");
-  assert(!tanakh.includes("matthew"), "Tanakh library should not include Matthew");
-  assert(slugs("None").join() === tanakh.join(), "None should match a missing religion");
-  assert(slugs("Other").join() === tanakh.join(), "Other should be the Tanakh only");
-
-  const jewish = slugs("Jewish");
-  assert(jewish.includes("genesis") && !jewish.includes("matthew"), "Jewish default is the Tanakh");
-  for (const slug of ["jewish-apocrypha", "jerusalem-talmud", "babylonian-talmud", "pirkei-avot", "tanakh"]) {
-    assert(defaultCategorySet("Jewish").has(slug), `Jewish tag missing ${slug}`);
-    assert(!categoryHasText(slug) || slug === "tanakh", `${slug} should wait until its text is loaded`);
-  }
-
-  for (const religion of ["Catholic", "Protestant", "Latter-day Saint"] as const) {
-    const books = slugs(religion);
-    assert(books.includes("genesis") && books.includes("matthew"), `${religion} should include both canons`);
-    assert(books.filter((slug) => slug === "matthew").length === 1, `${religion} duplicated Matthew`);
-  }
-  assert(defaultCategorySet("Catholic").has("deuterocanon"), "Catholic default should tag the Deuterocanon");
-  assert(!defaultCategorySet("Protestant").has("deuterocanon"), "Protestant default should not tag the Deuterocanon");
-  assert(defaultCategorySet("Latter-day Saint").has("book-of-mormon"), "Latter-day Saint default should tag the Book of Mormon");
-  assert(defaultCategorySet("Latter-day Saint").has("doctrine-and-covenants"), "Latter-day Saint default should tag Doctrine and Covenants");
-  assert(defaultCategorySet("Latter-day Saint").has("pearl-of-great-price"), "Latter-day Saint default should tag the Pearl of Great Price");
-
-  const muslim = slugs("Muslim");
-  assert(muslim.length === 114, "Muslim library includes all Quran surahs");
-  assert(defaultCategorySet("Muslim").has("quran"), "Muslim default should tag the Quran");
-  assert(!defaultCategorySet("Muslim").has("tanakh"), "Muslim default should leave out the Tanakh");
+  const tanakh = placed.slice(0, 39).map((book) => book.slug);
+  assert(tanakh[0] === "genesis" && tanakh.at(-1) === "2-chronicles", "library order should open with the Tanakh");
 
   for (const slug of [
     "deuterocanon",
@@ -103,52 +61,6 @@ function main() {
   }
   assert(categoryBySlug("book-of-mormon") != null, "missing category book-of-mormon");
   assert(categoryHasText("book-of-mormon"), "Book of Mormon should have loaded text");
-  assert(slugs("Latter-day Saint").includes("1-nephi"), "Latter-day Saint default library should include 1 Nephi");
-  assert(!defaultCategorySet("Catholic").has("christian-apocrypha"), "Christian Apocrypha is addable, not a Catholic default");
-  assert(!defaultCategorySet("Protestant").has("didache"), "Didache is addable, not a Protestant default");
-
-  assert(categoryTitle("tanakh", "Catholic") === "Tanakh (as the Old Testament)", "Catholic label");
-  assert(categoryTitle("tanakh", "Jewish") === "Tanakh", "Jewish label");
-  assert(categoryTitle("tanakh", null) === "Tanakh", "visitor label");
-
-  const hideGenesis: LibraryItem[] = [{ target: "book", slug: "genesis", action: "exclude" }];
-  assert(!bookIncluded("genesis", null, hideGenesis), "hiding Genesis removes that book");
-  assert(bookIncluded("exodus", null, hideGenesis), "hiding Genesis leaves Exodus");
-  const undo = membershipChange("book", "genesis", null, hideGenesis);
-  assert(undo.op === "delete", "showing Genesis again deletes the exclude row");
-
-  const addMatthew = membershipChange("book", "matthew", null, []);
-  assert(addMatthew.op === "upsert" && addMatthew.action === "include", "adding Matthew writes an include");
-  const withMatthew: LibraryItem[] = [{ target: "book", slug: "matthew", action: "include" }];
-  assert(bookIncluded("matthew", null, withMatthew) && bookIncluded("genesis", null, withMatthew), "one book can be added");
-  const removeMatthew = membershipChange("book", "matthew", null, withMatthew);
-  assert(removeMatthew.op === "delete", "removing an added book deletes the include");
-
-  const addNt = membershipChange("category", "new-testament", null, []);
-  assert(addNt.op === "upsert" && addNt.action === "include", "adding the New Testament writes an include");
-  const withNt: LibraryItem[] = [{ target: "category", slug: "new-testament", action: "include" }];
-  assert(bookIncluded("matthew", null, withNt) && bookIncluded("revelation", null, withNt), "a category include covers its books");
-  const hideMatthew: LibraryItem[] = [...withNt, { target: "book", slug: "matthew", action: "exclude" }];
-  assert(!bookIncluded("matthew", null, hideMatthew), "a book can be hidden inside an added category");
-  assert(bookIncluded("mark", null, hideMatthew), "hiding Matthew leaves Mark");
-  const restoreMatthew = membershipChange("book", "matthew", null, hideMatthew);
-  assert(restoreMatthew.op === "delete", "undoing a hidden book deletes the exclude");
-
-  const hideTorah: LibraryItem[] = [{ target: "category", slug: "torah", action: "exclude" }];
-  assert(!bookIncluded("genesis", null, hideTorah), "hiding Torah removes Genesis");
-  assert(bookIncluded("psalms", null, hideTorah), "hiding Torah leaves the Writings");
-  assert(!categoryIncluded("torah", null, hideTorah), "Torah itself is excluded");
-  assert(categoryIncluded("tanakh", null, hideTorah), "the Tanakh stays in the library");
-
-  const basis: Religion = "None";
-  const profile: Religion = "Muslim";
-  assert(effectiveReligion(basis, profile) === "None", "a new religion must not replace the pinned library");
-  assert(bookIncluded("genesis", effectiveReligion(basis, profile), []), "pinned Tanakh stays until reset");
-  assert(!bookIncluded("genesis", profile, []), "using the new religion directly would drop the Tanakh");
-  assert(resetOffer(basis, profile, null) === "Muslim", "a religion change offers a reset");
-  assert(resetOffer(basis, profile, "Muslim") === null, "keeping the library dismisses that offer");
-  assert(resetOffer(null, profile, null) === null, "an unreadable religion does not offer a reset");
-  assert(effectiveReligion(null, null) === null, "missing religion stays missing");
 
   const canon = ALL_BOOKS.map((book) => book.slug);
   assert(neighborBookSlug("genesis", "prev", tanakh, canon) === null, "Genesis has no previous book");

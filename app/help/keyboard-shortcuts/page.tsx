@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { publicMetadata } from "@/lib/public-page-metadata";
 import { InformationPageHeading } from "@/app/components/information-page-heading";
 import type { Metadata } from "next";
@@ -50,13 +51,13 @@ const shortcutGroups = [
 
 export default function KeyboardShortcutsPage() {
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-4 py-5 sm:px-6 sm:py-8">
-      <InformationPageHeading title="Keyboard Shortcut Guide">
+    <main className={pageFrame()}>
+      <InformationPageHeading title="Keyboard shortcuts" back={{ href: "/help/user-guide", label: "Back to User Guide" }}>
         <p className="text-sm leading-relaxed text-fg-secondary">
           Use Ctrl on Windows and Linux, or Command on Mac. Press keys joined by + together.
         </p>
       </InformationPageHeading>
-      <div className="mt-5 space-y-6">
+      <div className="space-y-6">
         {shortcutGroups.map(({ title, shortcuts }) => (
           <section key={title} className="space-y-3">
             <h2 className="text-xl font-semibold">{title}</h2>

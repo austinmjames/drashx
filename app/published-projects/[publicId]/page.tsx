@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import {PublicResearchList} from "@/app/components/public-research-list";
 import {PublishedProjectScope} from "@/app/components/project-public-scope";
 import {ProjectCommunity,PublicProjectFollow} from "@/app/components/project-community";
@@ -32,7 +33,7 @@ async function PublicProject({params}:Props){
  if(!project)return <main className="mx-auto grid w-full max-w-3xl place-content-center justify-items-center gap-3 px-4 py-12 text-center"><LockKeyhole className="size-8 text-fg-secondary" aria-hidden="true"/><h1 className="text-lg font-medium">This project is private.</h1></main>;
  // A one-line description sits in the header; a longer one keeps its own section. Never both.
  const brief=project.about.length<=140&&!/\n/.test(project.about.trim()),about=brief?"":project.about;
- return <main className="mx-auto grid w-full max-w-6xl min-w-0 content-start gap-3 px-4 py-4 sm:gap-4 sm:px-6 sm:py-6">
+ return <main className={pageFrame("wide")}>
   <PublicIdentityHeader label="Public project header" art={<ProjectBadge slug={project.title} badge={project.badge} size="header"/>} title={project.title} summary={brief?project.about:null}
    actions={<><Suspense fallback={null}><ManagerEdit publicId={project.publicId}/></Suspense><PublicProjectFollow publicId={project.publicId}/><PublicShareButton url={siteUrl()+publicProjectPath(project.publicId)} title={project.title} label="Share project"/></>}
    facts={[...project.startDate?[["Started",<time key="started" dateTime={project.startDate}>{publicProjectDate(project.startDate)}</time>] as const]:[],...project.collaboratorCount!==null?[["Collaborators",project.collaboratorCount] as const]:[]]}/>
@@ -51,4 +52,4 @@ async function PublicProject({params}:Props){
   </div></div>
  </main>;
 }
-export default function Page(props:Props){return <Suspense fallback={<main aria-busy="true" className="mx-auto w-full max-w-3xl p-4"><Skeleton className="h-48 w-full"/></main>}><PublicProject {...props}/></Suspense>;}
+export default function Page(props:Props){return <Suspense fallback={<main aria-busy="true" className={pageFrame()}><Skeleton className="h-48 w-full"/></main>}><PublicProject {...props}/></Suspense>;}

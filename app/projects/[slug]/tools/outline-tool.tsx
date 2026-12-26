@@ -1,4 +1,5 @@
 "use client";
+import { EmptyState } from "@/app/components/empty-state";
 import { IconAction } from "@/app/components/icon-action";
 import { inputClass as input } from "@/app/components/form-field";
 import { Pencil, Trash2 } from "lucide-react";
@@ -24,7 +25,7 @@ export function OutlineTool({ project, initial }: { project: number; initial: Pr
     addEventListener("beforeunload", warn);
     return () => removeEventListener("beforeunload", warn);
   }, [changed]);
-  if (!initial.canEdit) return draft.length ? <ReadOnly nodes={draft} parent={null} /> : <p className="rounded-2xl bg-md-surface-container p-4 text-sm text-fg-secondary">No sections yet.</p>;
+  if (!initial.canEdit) return draft.length ? <ReadOnly nodes={draft} parent={null} /> : <EmptyState>No sections yet.</EmptyState>;
 
   function add() {
     const name = title.replace(/\s+/gu, " ").trim();
@@ -61,7 +62,7 @@ export function OutlineTool({ project, initial }: { project: number; initial: Pr
       <div className="flex flex-wrap gap-2">
         <button type="button" className={actionButtonClass("tonal")} onClick={() => setRenaming({ id: node.id, title: node.title })}><Pencil aria-hidden="true" className="size-4" />Rename section</button>
         <button type="button" className={actionButtonClass("quiet")} onClick={() => void remove(node)}><Trash2 aria-hidden="true" className="size-4" />Delete section</button>
-      </div>} /> : <p className="rounded-2xl bg-md-surface-container p-4 text-sm text-fg-secondary">No sections yet.</p>}
+      </div>} /> : <EmptyState>No sections yet.</EmptyState>}
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
     <div className="flex flex-wrap items-center gap-3"><IconAction type="button" action="save" label="Save outline" pending={pending} disabled={!changed} onClick={() => void save()} />
       <p role="status" className="text-sm text-fg-secondary">{changed ? "You have unsaved changes." : ""}</p></div>

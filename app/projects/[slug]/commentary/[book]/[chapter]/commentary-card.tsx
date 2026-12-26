@@ -8,7 +8,8 @@ import { useId, useLayoutEffect, useRef, useState, type ComponentProps, type Rea
 import { commentaryFrameClass } from "@/app/components/commentary-card-frame";
 import { CommentaryMoveButtons } from "./commentary-order";
 import { OtherAuthorEditDialog } from "./other-author-edit-dialog";
-import { StudioActionForm, StudioEditor } from "./studio-editor";
+import { StudioActionForm } from "./studio-action-form";
+import { StudioEditor } from "./studio-editor";
 import { focusInCommentaryPane } from "./commentary-pane-focus";
 import { actionButtonClass } from "@/app/components/action-button";
 import { anchoredSurfaceClass } from "@/app/components/dialog-surface";

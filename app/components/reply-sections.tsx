@@ -41,7 +41,7 @@ export function ReplySections({ count, resolvedCount, noun = ["reply", "replies"
 /** Marks a resolved reply. As a button it asks first, then marks it unresolved; without permission it is only a label. */
 export function ResolvedPill({ button, ...props }: { button?: boolean } & Pick<ComponentProps<"button">, "type" | "disabled" | "onClick">) {
   const face = <span className={infoPillClass}><Check aria-hidden="true" className="size-4 text-status-confirm" />Resolved</span>;
-  return button ? <button {...props} aria-label="Resolved, mark as unresolved" title="Mark as unresolved" className="inline-flex min-h-11 shrink-0 items-center rounded-full hover:opacity-80 focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-45">{face}</button> : face;
+  return button ? <button {...props} aria-label="Resolved, mark as unresolved" title="Mark as unresolved" className="inline-flex min-h-11 shrink-0 items-center rounded-full hover:opacity-80 focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50">{face}</button> : face;
 }
 export const unresolveConfirmation: ActionConfirmation = { title: "Do you want to mark this as unresolved?", description: "It returns to the open replies, with everything under it.", action: "Mark as unresolved" };
 

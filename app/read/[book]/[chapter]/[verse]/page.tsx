@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import type { Metadata } from "next";
 import { BookOpen } from "lucide-react";
 import Link from "next/link";
@@ -22,7 +23,7 @@ export default async function ReadVerse({params}: Params) {
   if (!info) notFound();
   if (book !== info.book.slug || chapter !== String(info.chapter) || verse !== String(info.number)) permanentRedirect(info.path);
   return (
-    <main id="main" className="mx-auto grid w-full min-w-0 max-w-3xl flex-1 content-start gap-6 px-4 py-8 sm:px-6 sm:py-12">
+    <main id="main" className={pageFrame()}>
       <JsonLd value={breadcrumbsData(info.crumbs)} />
       <PublicBreadcrumbs trail={info.crumbs} />
       <header className="grid gap-2">

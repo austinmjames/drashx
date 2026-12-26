@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { pageTitleClass } from "@/app/components/page-header";
 import {RememberProject} from "@/app/components/remember-project";
 import {projectResumeCookie} from "@/lib/project-resume";
@@ -38,7 +39,7 @@ async function Content({params,searchParams}:Props){
  const hasOriginal=result.texts.some(text=>text.body.trim()&&sectionTextRole(result.work.language_code,text.language_code)==="original");
  const hasSourceText=result.texts.some(text=>text.body.trim());
  const canExport=result.node?hasOriginal&&(sourceAvailable||!!state?.items.length||hasProjectSource):hasProjectSource&&!!result.workAvailability?.readableUnits;
- return <main className="mx-auto grid w-full min-w-0 max-w-4xl content-start gap-4 p-4 sm:p-6"><header><div className={pageBackTitleRowClass}><PageBackLink guarded href={segments.length?sectionProjectHref(slug,work,segments.slice(0,-1)):`/projects/${slug}`} label="Back"/><h1 className={pageTitleClass}>{result.node?.title??result.work.title}</h1><LanguageAvailabilityBadge availability={availability}/></div><p className="text-sm text-fg-secondary">{found.data.title} · {result.work.title}</p><LanguageAvailabilityDetails availability={availability}/></header>
+ return <main className={pageFrame()}><header><div className={pageBackTitleRowClass}><PageBackLink guarded href={segments.length?sectionProjectHref(slug,work,segments.slice(0,-1)):`/projects/${slug}`} label="Back"/><h1 className={pageTitleClass}>{result.node?.title??result.work.title}</h1><LanguageAvailabilityBadge availability={availability}/></div><p className="text-sm text-fg-secondary">{found.data.title} · {result.work.title}</p><LanguageAvailabilityDetails availability={availability}/></header>
  <RememberProject cookie={projectResumeCookie(user.id)} project={slug} section={[work,...segments].join("/")}/>
  <SectionDisplayRegistration path={sectionProjectHref(slug,work,segments)} hasOriginal={hasOriginal} hasTranslation={!!state?.items.length||result.texts.some(text=>text.body.trim()&&sectionTextRole(result.work.language_code,text.language_code)==="translation")}/>
  {result.texts.map(text=>{const lang=canonicalLanguageTag(text.language_code)??"und";return <section key={lang} lang={lang} dir={languageDirection(lang,text.direction)} className="min-w-0"><h2 className="text-sm font-medium text-fg-secondary">{languageName(lang)} · Source</h2><p data-section-text-role={sectionTextRole(result.work.language_code,lang)} className={"scripture-section whitespace-pre-wrap wrap-anywhere "+(["ar","fa","ur"].includes(lang.split("-")[0])?"scripture-ar":["he","hbo"].includes(lang.split("-")[0])?"scripture-he":lang.startsWith("grc")?"scripture-grc":"scripture-en")}>{text.body}</p></section>;})}
@@ -52,4 +53,4 @@ async function Content({params,searchParams}:Props){
  <p className="text-xs text-fg-secondary">{result.work.attribution} · {result.work.license}</p>
  </main>;
 }
-export default function Page(props:Props){return <Suspense fallback={<main className="mx-auto w-full max-w-4xl p-4"><Skeleton className="h-48 w-full"/></main>}><Content {...props}/></Suspense>;}
+export default function Page(props:Props){return <Suspense fallback={<main className={pageFrame()}><Skeleton className="h-48 w-full"/></main>}><Content {...props}/></Suspense>;}

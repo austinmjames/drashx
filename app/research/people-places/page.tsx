@@ -1,4 +1,5 @@
 import { noindexPublicMetadata } from "@/lib/public-page-metadata";
+import { pageFrame } from "@/app/components/page-frame";
 import {Suspense} from "react";
 import {Skeleton} from "@/app/components/skeleton";
 import {PeoplePlacesSearch} from "./results";
@@ -9,5 +10,5 @@ async function Content(){
  return <PeoplePlacesSearch sourceUrl={sources.step.url}/>;
 }
 export default function Page(){
- return <Suspense fallback={<main aria-busy="true" className="mx-auto grid w-full max-w-4xl gap-4 p-4"><Skeleton className="h-10 w-56"/><Skeleton className="h-44 w-full"/></main>}><Content/></Suspense>;
+ return <Suspense fallback={<main aria-busy="true" className={pageFrame()}><Skeleton className="h-10 w-56"/><Skeleton className="h-44 w-full"/></main>}><Content/></Suspense>;
 }

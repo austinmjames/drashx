@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { PageHeader } from "@/app/components/page-header";
 import { PageLoading } from "@/app/components/page-loading";
 import {Suspense} from "react";
@@ -23,7 +24,7 @@ async function Content({params,searchParams}:Props){
  const query=await searchParams,action=changeWorkPublication.bind(null,slug,kind,id);
  const canSubmit=state.canAuthor&&state.enabled&&state.projectVisible;
  const showApproval=state.canOwner&&state.state==="pending"&&state.enabled&&state.projectVisible&&!state.sourceChanged;
- return <main className="mx-auto grid min-w-0 w-full max-w-3xl content-start gap-4 px-4 py-6">
+ return <main className={pageFrame()}>
  <PageHeader title="Review publication" back={{href:"/projects/"+encodeURIComponent(slug)+"/publication",label:"Back to publications"}}/>
  {query.saved==="1"&&<StatusNotice tone="success">Publication status updated.</StatusNotice>}
  {query.error==="1"&&<StatusNotice tone="error">Publication was not changed. Review the latest version and try again.</StatusNotice>}

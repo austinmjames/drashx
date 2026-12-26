@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { FormLock } from "@/app/components/form-lock";
 import { ImportMyWorkLink } from "../import/import-link";
 import { PageHeader } from "@/app/components/page-header";
@@ -40,7 +41,7 @@ async function NewProject({
   const params = await searchParams;
   if (!supabaseEnv().configured) {
     return (
-      <main className="mx-auto w-full max-w-2xl px-6 py-16">
+      <main className={pageFrame()}>
         <NotConfigured />
       </main>
     );
@@ -57,7 +58,7 @@ async function NewProject({
   const starts = sectionRequested || !supabase ? [] : decodeStartTranslations((await supabase.rpc("my_start_translations")).data);
 
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col gap-5 px-4 py-8 sm:px-6 sm:py-16">
+    <main className={pageFrame()}>
       <PageHeader title="New project" back={{href:"/projects",label:"Back to projects"}} actions={!sectionRequested&&<Suspense fallback={null}><ImportMyWorkLink/></Suspense>}/>
       {sectionRequested&&!eligible&&<LegalFormError>The requested original source is not available for a translation project.</LegalFormError>}
       {eligible&&<p className="text-sm text-fg-secondary">Starting source: {eligible.work.title} · {eligible.node?.title}</p>}

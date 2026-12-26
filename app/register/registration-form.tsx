@@ -90,7 +90,7 @@ export function RegistrationForm({ next, configured, initial, revision, referral
     <div className="flex flex-col gap-1 text-sm">
       <label htmlFor="registration-collaboration-name" className="font-medium">Name</label>
       <input id="registration-collaboration-name" name="collaboration_name" autoComplete="nickname" required maxLength={80} className={accountControlClass} aria-describedby="registration-display-help"/>
-      <span id="registration-display-help" className="text-xs text-fg-secondary">Your project collaborators see this. Your profile stays private.</span>
+      <span id="registration-display-help" className="text-xs text-fg-secondary">Shown to people in your projects.</span>
     </div>
     {avatarEnabled&&<RegistrationAvatar disabled={pending||navigating}/>}
     <label className="flex flex-col gap-1 text-sm font-medium">
@@ -105,7 +105,7 @@ export function RegistrationForm({ next, configured, initial, revision, referral
     <LegalAgreement revision={revision} />
     </FormLock>
     <button type="submit" disabled={!configured || pending || navigating || seconds > 0} aria-busy={pending || navigating || undefined}
-      className={`${authenticationButtonClass} disabled:cursor-not-allowed disabled:opacity-70`}>
+      className={`${authenticationButtonClass} disabled:cursor-not-allowed`}>
       <ButtonProgress pending={pending || navigating}><UserPlus aria-hidden="true" className="size-4" />
       {seconds > 0 ? <>Try again in <span aria-hidden="true">{seconds}s</span><span className="sr-only">after the cooldown</span></> : "Create account"}</ButtonProgress>
     </button>

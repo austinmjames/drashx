@@ -87,10 +87,6 @@ export function getReaderPrefs(): ReaderPrefs {
   return cache;
 }
 
-export function readerPrefsSnapshot(): ReaderPrefs {
-  return getReaderPrefs();
-}
-
 function emit() {
   window.dispatchEvent(new Event("drashx-reader-prefs"));
 }
