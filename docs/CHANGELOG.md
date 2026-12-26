@@ -10,6 +10,13 @@ Branch `claude/start-from-translation`, from main. **Run migration `202612260100
 - New project has an optional "Start from" list of the named translations in projects you own.
 - It copies the verses you wrote, their footnotes, the name and the original base. Verses others worked on are left out, and the form says how many.
 - The new project is private and separate. The old one does not change. (#670)
+
+### Search opens a collection by name, awaiting review
+Branch `claude/collection-search`, from main. No migration.
+
+- Typing "Book of Mormon", "Torah", "New Testament", "Quran" and similar names offers that collection at its first chapter, and Enter opens it. Inside a project it stays in the project.
+- Common other names work, including Hebrew and Arabic. A book, verse or Torah portion still comes first, and texts that are not loaded are not offered.
+
 ### Public page headers, awaiting review
 Branch `claude/public-headers`, from main. **Run migration `20261225210000_public_headers.sql` first**; without it the pages work, but show no joined date and no project Edit.
 

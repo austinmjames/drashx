@@ -35,6 +35,11 @@ on:
         required: false
         default: false
         type: boolean
+      verify_start_from:
+        description: Also start a project from an own translation, in new disposable synthetic projects (manual cleanup required)
+        required: false
+        default: false
+        type: boolean
       verify_public_header:
         description: Read the synthetic owner's public profile header as owner and guest (changes nothing; fails if missing)
         type: boolean
@@ -77,6 +82,7 @@ jobs:
           DRASHX_QA_NAV_HEAD: ${{ inputs.verify_nav_head }}
           DRASHX_QA_FIND_REPLACE: ${{ inputs.verify_find_replace }}
           DRASHX_QA_EDITION_METADATA: ${{ inputs.verify_edition_metadata }}
+          DRASHX_QA_START_FROM: ${{ inputs.verify_start_from }}
           DRASHX_QA_PUBLIC_HEADER: ${{ inputs.verify_public_header }}
           DRASHX_QA_EMAIL: ${{ secrets.DRASHX_STAGING_QA_EMAIL }}
           DRASHX_QA_PASSWORD: ${{ secrets.DRASHX_STAGING_QA_PASSWORD }}
