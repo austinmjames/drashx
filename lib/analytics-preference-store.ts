@@ -1,10 +1,14 @@
-import { analyticsPreferenceKey, makeAnalyticsPreference, readAnalyticsPreference, type AnalyticsChoice } from "./analytics-privacy";
+import { analyticsPreferenceKey, makeAnalyticsPreference, readAnalyticsPreference, type AnalyticsChoice, type AnalyticsPreference } from "./analytics-privacy";
+import { choiceCookie, cookieValue, decodeChoice, encodeChoice, latestChoice } from "./analytics-choice";
 
 const localChange = "drashx:analytics-preference";
 const failedWithdrawalKey = "drashx:analytics-withdrawal";
 const withdrawalChannelName = "drashx:analytics-withdrawal";
 const withdrawalMessage = "decline";
 let declinedForTab = false;
+let accountChoice: AnalyticsPreference | null = null;
+/** The answer saved with a signed-in account, so a second device does not ask again. */
+export function rememberAccountChoice(choice: AnalyticsPreference | null) { accountChoice = choice; }
 export type AnalyticsChoiceSnapshot = AnalyticsChoice | "unselected" | "protected";
 
 function privacyPreferenceEnabled() {
@@ -38,12 +42,14 @@ export function getAnalyticsChoice(): AnalyticsChoiceSnapshot {
   if (tabHasDenial()) return "decline";
   try {
     const raw = window.localStorage.getItem(analyticsPreferenceKey);
-    const choice = readAnalyticsPreference(raw)?.choice ?? "unselected";
-    if (choice === "allow" && raw !== null) {
+    const kept = latestChoice(readAnalyticsPreference(raw), decodeChoice(cookieValue(document.cookie, choiceCookie)), accountChoice);
+    const choice = kept?.choice ?? "unselected";
+    if (choice === "allow") {
       // A readable old allowance is not enough when the browser cannot persist a
       // withdrawal. The identical value does not create a new storage entry or
-      // fire cross-tab events in browsers that permit preferences normally.
-      try { window.localStorage.setItem(analyticsPreferenceKey, raw); }
+      // fire cross-tab events in browsers that permit preferences normally. This
+      // also puts back an answer the browser cleared but the cookie or account kept.
+      try { window.localStorage.setItem(analyticsPreferenceKey, JSON.stringify(kept)); }
       catch { return "decline"; }
     }
     return choice;
@@ -52,8 +58,11 @@ export function getAnalyticsChoice(): AnalyticsChoiceSnapshot {
 
 export function setAnalyticsChoice(choice: AnalyticsChoice): boolean {
   if (typeof window === "undefined" || (choice === "allow" && privacyPreferenceEnabled())) return false;
+  const preference = makeAnalyticsPreference(choice);
   try {
-    window.localStorage.setItem(analyticsPreferenceKey, JSON.stringify(makeAnalyticsPreference(choice)));
+    window.localStorage.setItem(analyticsPreferenceKey, JSON.stringify(preference));
+    // The server repeats this with a cookie the browser keeps; until then the new answer already counts.
+    document.cookie = `${choiceCookie}=${encodeChoice(preference)}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
     declinedForTab = false;
     try { window.sessionStorage.removeItem(failedWithdrawalKey); } catch { /* never work around a blocked storage API */ }
     window.dispatchEvent(new Event(localChange));

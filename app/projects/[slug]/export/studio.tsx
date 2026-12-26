@@ -1,5 +1,6 @@
 "use client";
 
+import { countEvent } from "@/lib/analytics-tag";
 import { StatusLine } from "@/app/components/status-line";
 import { ButtonProgress } from "@/app/components/button-progress";
 import { ExportCreditsFields } from "./credits-fields";
@@ -125,6 +126,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
     requestRef.current = controller;
     setPending(format); setMessage("");
     try {
+      countEvent("export_started");
       const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({intent:format,options:values}),signal:controller.signal});
       if (!response.ok) { setMessage((await response.json()).error || "The file could not be built."); return; }
       const url = URL.createObjectURL(await response.blob());
@@ -159,6 +161,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       setMessage(text);
     }
     try {
+      if (intent === "preview") countEvent("export_started");
       const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({intent,options:values}),signal:controller.signal});
       if (response.ok && intent === "preview" && response.headers.get("content-type")?.startsWith("application/pdf")) {
         const warning = response.headers.get("X-DrashX-KDP-Warning");

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { dailyVerseSequence } from "../data/daily-verse-refs";
 import { dailyVerse, dailyVerseEpoch, dailyVersePath, dailyVerseReference, dailyVerseReligion, dailyVerseReferences, utcVerseDate } from "../lib/daily-verse";
 import { findCatalogBook, publicReferenceVerse } from "../lib/scripture";
-import {publicAnalyticsPage} from "../lib/analytics-privacy";
+import {analyticsPage} from "../lib/analytics-tag";
 import { sitemapEntries } from "../lib/sitemap";
 
 const dayMs = 86_400_000;
@@ -37,7 +37,7 @@ assert.equal(dailyVerseReference("2026-12-21","Christianity",later), null);
 assert.ok(dailyVerseReference("2028-02-29","Christianity",later));
 for (const value of ["2027-02-29","2027-02-30","2027-13-01","2027-1-01","2027-01-1","2027-01-01T00:00:00Z","2027-01-01/../../private","", "9999-12-31"])
   assert.equal(dailyVerseReference(value,"Christianity",later), null, value);
-assert.equal(publicAnalyticsPage(dailyVersePath),null);assert.equal(publicAnalyticsPage(dailyVersePath+"/2026-12-22"),null);
+assert.equal(analyticsPage(dailyVersePath)?.path,"/browse");assert.equal(analyticsPage(dailyVersePath+"/2026-12-22")?.path,"/browse");
 const pages = sitemapEntries("/sitemap-pages.xml");
 assert.equal(pages.filter(page => page.path === dailyVersePath).length, 0);
 assert.equal(pages.filter(page => page.path.startsWith(dailyVersePath + "/")).length, 0);

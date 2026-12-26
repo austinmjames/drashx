@@ -3,6 +3,7 @@ import { Arimo, Geist, Geist_Mono, Roboto } from "next/font/google";
 import { Suspense } from "react";
 import { AnalyticsConsent } from "./components/analytics-preferences";
 import { verifiedAnalyticsControls } from "@/lib/analytics-controls";
+import { analyticsVisitor } from "@/lib/analytics-visitor";
 import { WorkspaceFooter } from "./components/workspace-footer";
 import { headers } from "next/headers";
 import { currentUser } from "@/lib/supabase/server";
@@ -53,7 +54,8 @@ export const metadata: Metadata = {
 
 async function FooterWithVerifiedMetrics() {
   const [metrics,{user},requestHeaders]=await Promise.all([verifiedAnalyticsControls(),currentUser(),headers()]);
-  return <><WorkspaceFooter signedIn={Boolean(user)} initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"}><SiteFooter metrics={metrics}/></WorkspaceFooter>{metrics && <AnalyticsConsent />}</>;
+  const visitor=metrics?await analyticsVisitor():null;
+  return <><WorkspaceFooter signedIn={Boolean(user)} initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"}><SiteFooter metrics={metrics}/></WorkspaceFooter>{visitor && <AnalyticsConsent {...visitor} />}</>;
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
