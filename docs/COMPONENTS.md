@@ -58,19 +58,19 @@ Check for dynamic use before deleting.
 - `app/components/project-passage-picker.tsx`
 - `app/components/writing-goal.tsx`
 
-## Every shared component (129)
+## Every shared component (131)
 
 "Used by" counts files that import it directly. Routes include indirect use.
 
 | File | Exports | Used by | Routes |
 | --- | --- | --- | --- |
-| `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 81 | every page |
+| `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 82 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 74 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 77 | every page |
 | `action-confirmation.tsx` | `useActionConfirmation` | 25 | every page |
-| `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 45 | every page |
+| `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 46 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
-| `button-progress.tsx` | `ButtonProgress` | 30 | every page |
+| `button-progress.tsx` | `ButtonProgress` | 31 | every page |
 | `carousel.tsx` | `CarouselArrow`, `Carousel` | 2 | `/profile`, `/projects/[slug]`, `/projects/[slug]/commentary/[book]/[chapter]` and 4 more |
 | `citation-insert.tsx` | `CitationInsert` | 5 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
 | `citation-picker.tsx` | `CitationPicker` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
@@ -93,7 +93,7 @@ Check for dynamic use before deleting.
 | `home-book-covers.tsx` | `HomeBookCovers` | 0 | none |
 | `home-book-preview.tsx` | `HomeBookPreview` | 0 | none |
 | `home-manual-gallery.tsx` | `HomeManualGallery` | 0 | none |
-| `icon-action.tsx` | `IconAction` | 15 | `/messages/[id]`, `/messages/new`, `/profile` and 12 more |
+| `icon-action.tsx` | `IconAction` | 14 | `/messages/[id]`, `/messages/new`, `/profile` and 12 more |
 | `identity-card-provider.tsx` | `useIdentityCard`, `IdentityCardTrigger`, `IdentityMentionText`, `IdentityCardProvider` | 13 | every page |
 | `information-page-heading.tsx` | `InformationPageHeading`, `informationLinkClass` | 8 | `/browse/verse-of-the-day`, `/browse/verse-of-the-day/[date]`, `/changelog` and 5 more |
 | `invite-credit-fields.tsx` | `InviteCreditFields` | 2 | `/invite/[token]`, `/join`, `/projects` |
@@ -140,8 +140,10 @@ Check for dynamic use before deleting.
 | `project-support-manager.tsx` | `ProjectSupportManager` | 1 | `/projects/[slug]` |
 | `project-support-settings.tsx` | `ProjectSupportSettings` | 1 | `/projects/[slug]` |
 | `public-breadcrumbs.tsx` | `PublicBreadcrumbs` | 3 | `/browse/[[...path]]`, `/read/[book]/[chapter]`, `/read/[book]/[chapter]/[verse]` |
+| `public-identity-header.tsx` | `PublicIdentityHeader`, `PublicEditLink` | 2 | `/people/[handle]`, `/published-projects/[publicId]` |
 | `public-original-source.tsx` | `useOriginalSource`, `OriginalSourceScope`, `originalDefaultTitle`, `OriginalSourceSelector`, `OriginalSourceLabel`, `OriginalSourceVerse` | 2 | every page |
 | `public-research-list.tsx` | `PublicResearchList` | 1 | `/published-projects/[publicId]` |
+| `public-share-button.tsx` | `PublicShareButton` | 2 | `/people/[handle]`, `/published-projects/[publicId]` |
 | `public-translation-choice.tsx` | `usePublicTranslation`, `PublicVerseTranslation`, `PublicTranslationSelector` | 3 | every page |
 | `public-work-list.tsx` | `PublicWorkList` | 1 | `/published-projects/[publicId]` |
 | `public-work-reading.tsx` | `WorkReading` | 4 | `/projects/[slug]/link-share/[kind]/[sourceId]`, `/projects/[slug]/publication/[kind]/[sourceId]`, `/published-works/[publicId]`, `/shared-works/[publicId]` |
@@ -168,7 +170,7 @@ Check for dynamic use before deleting.
 | `segment-class.ts` | `segmentTrackClass`, `segmentClass`, `segmentStackedClass` | 13 | every page |
 | `segmented.tsx` | `Segmented` | 2 | every page |
 | `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 33 | every page |
-| `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 15 | every page |
+| `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 16 | every page |
 | `site-footer.tsx` | `SiteFooter` | 1 | every page |
 | `site-header-frame.tsx` | `SiteHeaderFrame` | 1 | every page |
 | `site-header-placeholder.tsx` | `SiteHeaderPlaceholder` | 1 | every page |

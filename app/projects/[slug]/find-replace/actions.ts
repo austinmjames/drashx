@@ -2,16 +2,24 @@
 import {createHash} from 'node:crypto';
 import {currentUser} from '@/lib/supabase/server';
 import {readNamedProjectTranslations} from '@/lib/named-project-translations-server';
-import {rowMatches,replaceRow,type StoredReplaceRow,type ReplaceScope,type LocatedMatch} from '@/lib/manuscript-replacement';
+import {normalizeNamedTranslation,parseNamedTranslationMetadata,type NamedTranslationMetadata} from '@/lib/named-project-translations';
+import {parseProjectTranslationBase,type ProjectTranslationBase} from '@/lib/project-translation-base';
+import {rowMatches,replaceRow,type StoredReplaceRow,type ReplaceScope,type ReplaceKind,type LocatedMatch} from '@/lib/manuscript-replacement';
 import type {ReplaceOptions} from '@/lib/find-replace';
 import {projectPassageHref} from '@/lib/project-passage';
 import {revalidatePath} from 'next/cache';
-export type ReplaceRequest={workId:number;editionId:number;bookId:number|null;scope:ReplaceScope;query:string;replacement:string;options:ReplaceOptions};
+import catalog from '@/data/texts/catalog.json';
+
+export type ReplaceRequest={workId:number;editionId:number|null;revision:number;baseEdition:ProjectTranslationBase;bookId:number|null;scope:ReplaceScope;query:string;replacement:string;options:ReplaceOptions};
+export type ReplaceReceiptRequest={workId:number;editionId:number};
 export type PreviewMatch={id:string;kind:StoredReplaceRow['kind'];place:string;field:string;context:string;before:string;after:string;href:string};
-export type PreviewResult={ok:true;matches:PreviewMatch[];digest:string;truncated:boolean}|{ok:false;error:string};
+export type PreviewResult={ok:true;matches:PreviewMatch[];digest:string;truncated:boolean;editedOnly:boolean}|{ok:false;error:string};
+const MAX_MATCHES=4000, MAX_RECORDS=2000, PAGE_SIZE=600, MAX_PAGES=200;
+const kinds:ReplaceKind[]=['article','commentary','translation'];
 const hash=(data:unknown)=>createHash('sha256').update(JSON.stringify(data)).digest('hex');
-const positive=(n:unknown)=>typeof n==='number'&&Number.isSafeInteger(n)&&n>0;
-function validRequest(p:ReplaceRequest){return p&&positive(p.workId)&&positive(p.editionId)&&(p.bookId===null||positive(p.bookId))&&['translation','commentary','article','all'].includes(p.scope)&&typeof p.query==='string'&&p.query.trim()&&p.query.length<=500&&typeof p.replacement==='string'&&p.replacement.length<=500&&!/[\r\n{}]/u.test(p.replacement)&&!/[\ud800-\udfff]/u.test(p.query+p.replacement)&&p.options&&['matchCase','wholeWord','preserveCase'].every(k=>typeof p.options[k as keyof ReplaceOptions]==='boolean');}
+const positive=(n:unknown):n is number=>typeof n==='number'&&Number.isSafeInteger(n)&&n>0;
+const uuid=(value:unknown):value is string=>typeof value==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+function validRequest(p:ReplaceRequest){return p&&positive(p.workId)&&(p.editionId===null?p.revision===0:positive(p.editionId)&&positive(p.revision))&&parseProjectTranslationBase(p.baseEdition)&&(p.bookId===null||positive(p.bookId))&&['translation','commentary','article','all'].includes(p.scope)&&typeof p.query==='string'&&p.query.trim()&&p.query.length<=500&&typeof p.replacement==='string'&&p.replacement.length<=500&&!/[\r\n{}]/u.test(p.replacement)&&!/[\ud800-\udfff]/u.test(p.query+p.replacement)&&p.options&&['matchCase','wholeWord','preserveCase'].every(k=>typeof p.options[k as keyof ReplaceOptions]==='boolean');}
 async function context(slug:string){
  if(process.env.DRASHX_MANUSCRIPT_REPLACE_ENABLED!=='1'||typeof slug!=='string'||slug.length>150)throw Error('Find & Replace unavailable');
  const {supabase,user}=await currentUser();if(!supabase||!user)throw Error('Sign in to continue');
@@ -20,45 +28,85 @@ async function context(slug:string){
  return {supabase,project};
 }
 async function makePreview(slug:string,p:ReplaceRequest){
- if(!validRequest(p))throw Error('Enter valid literal text and select a named translation');
+ if(!validRequest(p))throw Error('Enter valid literal text and select a translation');
  const {supabase,project}=await context(slug);
  const edition=await readNamedProjectTranslations(supabase,project.id,p.workId);
- if(edition.state!=='ready'||!edition.items.some(e=>e.workId===p.workId&&e.editionId===p.editionId&&e.consistent))throw Error('Selected category or edition unavailable');
- const {data,error}=await supabase.rpc('manuscript_replace_preview',{p_project:project.id,p_work:p.workId,p_edition:p.editionId,p_kind:p.scope,p_book:p.bookId});
- if(error||!data||!Array.isArray(data.rows))throw Error('Cannot preview this manuscript');
- const rows=data.rows as StoredReplaceRow[];
- const matches:PreviewMatch[]=[], located=new Map<string,{row:StoredReplaceRow;match:LocatedMatch}>();
- let truncated=data.truncated===true;
- for(const row of rows){
-  for(const m of rowMatches(row,p.query,p.replacement,p.options)){
-   if(matches.length>=500){truncated=true;break;}
-   const id=hash([project.id,p,row.record,row.kind,row.id,m]);
-   const href=row.kind==='article'?`/projects/${encodeURIComponent(slug)}/articles?article=${row.id}`:projectPassageHref(slug,row.book_slug,row.chapter??1,row.verse??undefined);
-   matches.push({id,kind:row.kind,place:row.place,field:m.field==='body_doc'?'body':m.field,context:m.context,before:m.before,after:m.after,href});located.set(id,{row,match:m});
+ const selected=edition.state==='ready'&&edition.items.find(e=>e.workId===p.workId&&e.editionId===p.editionId&&e.revision===p.revision&&e.baseEdition===p.baseEdition&&e.consistent);
+ if(!selected||edition.state!=='ready')throw Error('Selected translation changed. Reload and preview again.');
+ if(p.editionId===null&&(p.scope!=='translation'||p.baseEdition!=='standard'||!edition.editable))throw Error('Start a new translation from the standard base before replacing text.');
+ if(p.scope==='translation'&&!edition.editable)throw Error('You cannot edit this translation.');
+ const searchedKinds=p.scope==='all'?kinds.filter(k=>k!=='translation'||edition.editable):[p.scope];
+ const editedOnly=p.baseEdition==='asv-1901'&&searchedKinds.includes('translation');
+ let expectedSourceCount:number|null=null;
+ if(p.baseEdition==='standard'&&searchedKinds.includes('translation')){
+  const sourceBooks=catalog.books.filter(b=>b.work===selected.workSlug);
+  if(p.bookId===null)expectedSourceCount=sourceBooks.reduce((sum,b)=>sum+b.verses,0);
+  else{
+   const {data:book,error}=await supabase.from('books').select('slug,work_id').eq('id',p.bookId).eq('work_id',p.workId).maybeSingle();
+   const native=!error&&book&&sourceBooks.find(b=>b.slug===book.slug);
+   if(!native)throw Error('Selected book unavailable.');
+   expectedSourceCount=native.verses;
   }
-  if(truncated)break;
  }
- return {supabase,project,matches,located,truncated,digest:hash([project.id,p,edition.items[0]?.revision,matches.map(m=>m.id),truncated])};
+ const matches:PreviewMatch[]=[], located=new Map<string,{row:StoredReplaceRow;match:LocatedMatch}>();
+ let truncated=false,records=0;
+ outer:for(const kind of searchedKinds){
+  let after:number|null=null;
+  for(let page=0;page<MAX_PAGES;page++){
+   const {data,error}:{data:{rows:unknown[];next:unknown;sourceCount:unknown}|null;error:unknown}=await supabase.rpc('manuscript_replace_preview_page_v2',{p_project:project.id,p_work:p.workId,p_edition:p.editionId,p_revision:p.revision,p_base:p.baseEdition,p_kind:kind,p_book:p.bookId,p_after:after,p_limit:PAGE_SIZE});
+   if(error||!data||!Array.isArray(data.rows)||data.rows.length>PAGE_SIZE)throw Error('Cannot preview this manuscript. No text was replaced.');
+   if(after===null&&kind==='translation'&&expectedSourceCount!==null&&data.sourceCount!==expectedSourceCount)throw Error('The native translation is incomplete. Matches could not be verified.');
+   const rows=data.rows as StoredReplaceRow[];
+   let last:number=after??0;
+   for(const row of rows){
+    if(!row||row.kind!==kind||!positive(row.id)||row.id<=last||!row.record||typeof row.record.body!=='string')throw Error('Incomplete preview. Try again.');
+    last=row.id;
+    const found=rowMatches(row,p.query,p.replacement,p.options);
+    if(!found.length)continue;
+    if(records>=MAX_RECORDS){truncated=true;break outer;}
+    records++;
+    for(const m of found){
+     if(matches.length>=MAX_MATCHES){truncated=true;break outer;}
+     const id=hash([project.id,p,row.record,row.kind,row.id,m]);
+     const href=row.kind==='article'?`/projects/${encodeURIComponent(slug)}/articles?article=${row.id}`:projectPassageHref(slug,row.book_slug,row.chapter??1,row.verse??undefined);
+     matches.push({id,kind:row.kind,place:row.place,field:m.field==='body_doc'?'body':m.field,context:m.context,before:m.before,after:m.after,href});located.set(id,{row,match:m});
+    }
+   }
+   if(data.next===null)break;
+   if(!positive(data.next)||data.next!==last||!rows.length)throw Error('Incomplete preview. Try again.');
+   after=data.next;
+   if(page===MAX_PAGES-1)throw Error('The search could not be completed. Select one book and try again.');
+  }
+ }
+ return {supabase,project,matches,located,truncated,editedOnly,metadataAvailable:selected.metadataAvailable===true,digest:hash([project.id,p,matches.map(m=>m.id),truncated,editedOnly])};
 }
 export async function previewManuscriptReplacement(slug:string,p:ReplaceRequest):Promise<PreviewResult>{
- try{const {matches,digest,truncated}=await makePreview(slug,p);return {ok:true,matches,digest,truncated};}catch(e){return {ok:false,error:e instanceof Error?e.message:'Preview unavailable'};}
+ try{const {matches,digest,truncated,editedOnly}=await makePreview(slug,p);return {ok:true,matches,digest,truncated,editedOnly};}catch(e){return {ok:false,error:e instanceof Error?e.message:'Preview unavailable'};}
 }
-export async function commitManuscriptReplacement(slug:string,p:ReplaceRequest,digest:string,selected:string[]){
+export async function commitManuscriptReplacement(slug:string,p:ReplaceRequest,digest:string,selected:string[],name:string|null=null,metadata?:NamedTranslationMetadata){
  try {
-  if(!Array.isArray(selected)||!selected.length||selected.length>500||new Set(selected).size!==selected.length||selected.some(s=>typeof s!=='string'||! /^[0-9a-f]{64}$/.test(s)))throw Error('Select reviewed matches');
+  const cleanName=p?.editionId===null&&typeof name==='string'?normalizeNamedTranslation(name):null;
+  const cleanMetadata=metadata===undefined?undefined:parseNamedTranslationMetadata(metadata?.abbreviation,metadata?.editionYear);
+  if(metadata!==undefined&&(!metadata||!cleanMetadata||p?.editionId!==null||metadata.abbreviation!==cleanMetadata.abbreviation||metadata.editionYear!==cleanMetadata.editionYear))throw Error('Enter valid edition details.');
+  if(p?.editionId===null?!cleanName:name!==null)throw Error('Name the new translation.');
+  if(!Array.isArray(selected)||!selected.length||selected.length>MAX_MATCHES||new Set(selected).size!==selected.length||selected.some(s=>typeof s!=='string'||! /^[0-9a-f]{64}$/.test(s)))throw Error('Select reviewed matches');
   const current=await makePreview(slug,p);
+  if(cleanMetadata&&!current.metadataAvailable)throw Error("Edition details are unavailable. Reload and try again.");
   if(current.truncated||digest!==current.digest||selected.some(id=>!current.located.has(id)))throw Error('Preview changed or incomplete. Preview again; no text was replaced.');
   const groups=new Map<string,{row:StoredReplaceRow;matches:LocatedMatch[]}>();
   for(const id of selected){const {row,match}=current.located.get(id)!;const k=`${row.kind}:${row.id}`;const group=groups.get(k)??{row,matches:[]};group.matches.push(match);groups.set(k,group);}
   const changes=[...groups.values()].map(({row,matches})=>({kind:row.kind,id:row.id,before:row.record,after:replaceRow(row,matches)}));
-  const {data,error}=await current.supabase.rpc('manuscript_replace_commit',{p_project:current.project.id,p_work:p.workId,p_edition:p.editionId,p_kind:p.scope,p_book:p.bookId,p_changes:changes});
-  if(error||typeof data!=='string')throw Error('A record changed or replacement was rejected. No text was replaced.');
-  revalidatePath(`/projects/${slug}`,'layout');return {ok:true as const,batch:data,count:selected.length};
+  if(groups.size>MAX_RECORDS||Buffer.byteLength(JSON.stringify(changes),'utf8')>7_500_000)throw Error('Too much text selected. Select fewer matches and try again.');
+  const {data,error}=await current.supabase.rpc(cleanMetadata?'manuscript_replace_commit_named_v3':'manuscript_replace_commit_v2',{...(cleanMetadata?{p_abbreviation:cleanMetadata.abbreviation,p_edition_year:cleanMetadata.editionYear}:{}),p_project:current.project.id,p_work:p.workId,p_edition:p.editionId,p_revision:p.revision,p_base:p.baseEdition,p_kind:p.scope,p_book:p.bookId,p_name:cleanName,p_changes:changes});
+  if(error&&/^[0-9A-Z]{5}$/.test(error.code??'')&&!error.code.startsWith('PGRST'))throw Error('A record changed or replacement was rejected. No text was replaced.');
+  if(error||!data||!uuid(data.batch)||!positive(data.editionId))throw Error('Could not confirm replacement. Reload and check the recent replacement before retrying.');
+  revalidatePath(`/projects/${slug}`,'layout');return {ok:true as const,batch:data.batch as string,editionId:data.editionId as number,count:selected.length};
  }catch(e){return {ok:false as const,error:e instanceof Error?e.message:'Replacement unavailable'};}
 }
-export async function undoManuscriptReplacement(slug:string,p:Pick<ReplaceRequest,'workId'|'editionId'>,batch:string){
- try{if(!p||!positive(p.workId)||!positive(p.editionId)||typeof batch!=='string'||! /^[0-9a-f-]{36}$/.test(batch))throw Error('Undo unavailable');const {supabase,project}=await context(slug);
-  const {data,error}=await supabase.rpc('manuscript_replace_undo',{p_project:project.id,p_work:p.workId,p_edition:p.editionId,p_batch:batch});
-  if(error||data!==true)throw Error('Undo could not complete because a record changed or access ended. No text was restored.');revalidatePath(`/projects/${slug}`,'layout');return {ok:true as const};
+export async function undoManuscriptReplacement(slug:string,p:ReplaceReceiptRequest,batch:string){
+ try{if(!p||!positive(p.workId)||!positive(p.editionId)||!uuid(batch))throw Error('Undo unavailable');const {supabase,project}=await context(slug);
+  const {data,error}=await supabase.rpc('manuscript_replace_undo_v2',{p_project:project.id,p_work:p.workId,p_edition:p.editionId,p_batch:batch});
+  if(error&&/^[0-9A-Z]{5}$/.test(error.code??'')&&!error.code.startsWith('PGRST'))throw Error('Undo could not complete because a record changed or access ended. No text was restored.');
+  if(error||data!==true)throw Error('Could not confirm Undo. Reload and check the recent replacement before retrying.');revalidatePath(`/projects/${slug}`,'layout');return {ok:true as const};
  }catch(e){return {ok:false as const,error:e instanceof Error?e.message:'Undo unavailable'};}
 }

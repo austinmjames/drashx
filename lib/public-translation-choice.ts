@@ -1,4 +1,4 @@
-export type PublicTranslationChoice = { slug: string; title: string; /** English unless named. */ language?: "ar" | "de" | "es" | "fr"; kind?: "named-base"; workingTitle?: string; sourceTitle?: string; category?: string };
+export type PublicTranslationChoice = { slug: string; title: string; compactTitle?:string; compactWorkingTitle?:string; /** English unless named. */ language?: "ar" | "de" | "es" | "fr"; kind?: "named-base"; workingTitle?: string; sourceTitle?: string; category?: string };
 export type PublicTranslationTexts = Record<string, string>;
 
 const translationSlug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;

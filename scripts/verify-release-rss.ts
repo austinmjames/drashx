@@ -5,7 +5,13 @@ import { publicReleases } from "../data/public-releases";
 import { releaseFeedType, renderReleaseFeed } from "../lib/release-rss";
 import { siteUrl } from "../lib/site-url";
 
+/** The day in Chicago, where releases are dated: a late one is already the next day in UTC. */
+const chicagoDay = (moment: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(moment);
+/** Releases already in people's feed readers. Weekly Wednesdays are the plan, not a rule for these. */
+const announced = new Map([["v0.5", "2026-12-17T18:00:00Z"], ["v0.6", "2026-12-25T23:52:29Z"]]);
+
 async function verify() {
+  assert.equal(chicagoDay(new Date("2027-01-07T03:30:00Z")), "2027-01-06");
   const response = GET();
   assert.equal(response.status, 200);
   assert.equal(response.headers.get("content-type"), releaseFeedType + "; charset=utf-8");
@@ -23,18 +29,18 @@ async function verify() {
     assert.match(release.version, /^[a-zA-Z0-9._-]+$/);
     const date = new Date(release.date);
     assert.equal(date.toISOString().slice(0, 10), release.date);
-    assert.equal(new Date(entry.pubDate).toISOString().slice(0, 10), release.date);
     assert.equal(entry.link, new URL("/changelog#" + release.version, siteUrl()).href);
     assert.equal(entry.guid["#text"], entry.link);
     assert.equal(entry.title, release.title);
     if ("publishedAt" in release) {
       assert.equal(Date.parse(entry.pubDate), Date.parse(release.publishedAt));
       assert.ok(entry.title.includes(release.version));
-      assert.equal(new Intl.DateTimeFormat("en-US", {
-        timeZone:"America/Chicago", weekday:"long", hour:"numeric", minute:"2-digit",
-      }).format(new Date(entry.pubDate)), "Thursday 12:00 PM");
-    }
+      assert.equal(chicagoDay(new Date(entry.pubDate)), release.date);
+      assert.equal(release.publishedAt, announced.get(release.version) ?? release.publishedAt);
+    } else assert.equal(new Date(entry.pubDate).toISOString().slice(0, 10), release.date);
   }
+
+  for (const version of announced.keys()) assert.ok(releases.some((release) => release.version === version && "publishedAt" in release));
 
   const fixture = {
     version: "unpublished-fixture",

@@ -1,4 +1,4 @@
-import {startingAvatar} from "../lib/avatar.ts";
+import {startingAvatar,avatarSrc} from "../lib/avatar.ts";
 import {selectMenuValue,readMenuValue} from "./select-menu-test-helper.mjs";
 import {documentBySlug,documentBody} from "../lib/legal.ts";
 import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
@@ -36,7 +36,7 @@ const roundtrip=process.argv.includes("--profile-roundtrip");
 const focusFixture=process.argv.includes("--dec23-focus");
 const delayedFixture=process.argv.includes("--delayed-interaction");
 const mobileProjectHeaderFixture=process.argv.includes("--mobile-project-header");
-const contextFixture=mobileProjectHeaderFixture||delayedFixture||focusFixture||process.argv.includes("--mobile-parity")||process.argv.includes("--sidebar-edge")||process.argv.includes("--resources-directory")||process.argv.includes("--project-resume");
+const contextFixture=mobileProjectHeaderFixture||delayedFixture||focusFixture||process.argv.includes("--mobile-parity")||process.argv.includes("--mobile-avatar")||process.argv.includes("--sidebar-edge")||process.argv.includes("--resources-directory")||process.argv.includes("--project-resume");
 // Model the expanded profile schema while remaining compatible with the
 // legacy release candidate, which never requests these columns/RPCs.
 const profileSchemaDefaults=()=>({show_bio_public:false,show_status_public:false,
@@ -113,7 +113,7 @@ const api=createServer(async(req,res)=>{
     case "review_activity_summary": return send(delayedFixture?[{unresolved:0,activity:0,unread:0,attention:0}]:[]);
     case "review_filtered_authors": return send([]);
     case "review_filtered_page": return send([]);
-    case "personal_review_summary": return process.argv.includes("--sidebar-edge")&&authorized?send([{unresolved:1,mentions:0,unread:1,attention:1}]):send([]);
+    case "personal_review_summary": return (process.argv.includes("--sidebar-edge")||process.argv.includes("--mobile-avatar"))&&authorized?send([{unresolved:1,mentions:0,unread:1,attention:1}]):send([]);
     case "project_books": return send([{book_id:1}]);
     case "project_progress": return send(process.argv.includes("--project-menus")?{books:[{id:1,slug:"joel",title:"Joel",work:"tanakh",chapter:1,total:20,covered:2,translated:1},{id:2,slug:"genesis",title:"Genesis",work:"tanakh",chapter:1,total:10,covered:5,translated:4}],commentaries:5,unresolvedReplies:0}: {books:[{id:1,covered:2,translated:1}]});
     case "chapters": {
@@ -475,6 +475,60 @@ if(process.argv.includes("--project-resume")){
   await p.goto(base+"/projects/search-fixture/commentary/genesis/1");await p.locator("[data-reader-sticky-header]").getByRole("button",{name:"Reader options",exact:true}).click();const readerOptions=p.getByRole("dialog",{name:"Reader options"});await readerOptions.waitFor();
   assert.equal(await readerOptions.getByRole("group",{name:"Layout",exact:true}).count(),width<1024?0:1);await p.keyboard.press("Escape");assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await c.close();console.log(width,"grouped project selector, authenticated header, project religion, valid layout controls PASS");
  }
+}else if(process.argv.includes("--mobile-avatar")){
+ const beard={...startingAvatar,hat:"fedora",beard:"bushy",mustache:"classic",glasses:"round",outfitColor:"red",background:"blue"};
+ const crown={...startingAvatar,face:"slim",hair:"long-waves",hat:"tiara",outfitColor:"green",background:"gray"};
+ for(const [width,height,theme,look] of [[320,720,"light",beard],[390,850,"dark",beard],[430,860,"sepia",crown],[844,390,"dark",crown],[390,850,"light",null]]){
+  railAvatar=look;
+  const c=await browser.newContext({viewport:{width,height},deviceScaleFactor:3,hasTouch:true,isMobile:true,colorScheme:theme==="dark"?"dark":"light",reducedMotion:"reduce",serviceWorkers:"block"});
+  if(theme==="sepia")await c.addInitScript(()=>{localStorage.setItem("drashx-reader-prefs",JSON.stringify({theme:"sepia"}));});
+  await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+  const p=await c.newPage();p.setDefaultTimeout(20000);const faults=[],requests=[];p.on("pageerror",e=>faults.push(e.message));p.on("request",r=>{const path=new URL(r.url()).pathname;if(path.startsWith("/avatars/"))requests.push(path);});
+  try{
+   const nav=p.getByRole("navigation",{name:"Workspace navigation",exact:true}).filter({visible:true}),profile=nav.getByRole("button",{name:"Profile",exact:true});
+   const verify=async active=>{
+    await nav.waitFor();await profile.waitFor();
+    if(active){
+     await p.waitForFunction(()=>document.querySelector('[data-mobile-workspace-bar] button[title="Profile"]')?.getAttribute("aria-current")==="page");
+     assert.equal(await profile.getAttribute("aria-current"),"page");
+     assert.notEqual(await profile.evaluate(el=>getComputedStyle(el).backgroundColor),"rgba(0, 0, 0, 0)","selected pill, not portrait, carries active state");
+    }else assert.equal(await profile.getAttribute("aria-current"),null);
+    const portrait=profile.locator('[data-avatar="custom"]');
+    if(look){
+     await portrait.waitFor();
+     await portrait.evaluate(img=>img.decode());
+     const box=await portrait.boundingBox();
+     assert(box&&box.width===36&&box.height===36,"full 36px square portrait "+JSON.stringify(box));
+     assert.equal(await portrait.getAttribute("src"),avatarSrc(look,"navigation"));
+     assert.equal(await portrait.getAttribute("alt"),"");
+     assert.deepEqual(await portrait.evaluate(img=>{const s=getComputedStyle(img);return [s.filter,s.opacity,s.backgroundColor,s.borderTopLeftRadius]}),["none","1","rgba(0, 0, 0, 0)","0px"],"portrait is full color and transparent in both states");
+     // Both mounted rails use one immutable SVG URL, including the hidden desktop image.
+     const all=await p.locator('[data-project-navigation] [data-avatar="custom"]').evaluateAll(images=>images.map(i=>i.getAttribute("src")));
+     assert.equal(all.length,2);assert.deepEqual([...new Set(all)],[avatarSrc(look,"navigation")]);
+    }else{
+     assert.equal(await portrait.count(),0);const glyph=await profile.locator("svg").first().boundingBox();assert(glyph&&glyph.width===20&&glyph.height===20);
+    }
+    const bar=await nav.boundingBox(),tabs=await nav.locator(":scope > a,:scope > button").evaluateAll(nodes=>nodes.map(n=>{const r=n.getBoundingClientRect();return [r.width,r.height,r.x,r.y];}));
+    assert(bar&&bar.height>=50&&bar.height<=56&&height-(bar.y+bar.height)>=7,"stable floating bar with bottom clearance");
+    assert.equal(tabs.length,5);assert(tabs.every(([w,h])=>w>=44&&h>=44));assert(Math.max(...tabs.map(x=>x[0]))-Math.min(...tabs.map(x=>x[0]))<=1,"five symmetric hit targets");
+    const badge=nav.locator('[data-review-badge="icon"]'),b=await badge.boundingBox(),profileBox=await profile.boundingBox();assert(b&&profileBox&&b.x+b.width<profileBox.x,"review badge stays away from portrait");
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));return tabs;
+   };
+   await p.goto(base+"/projects/search-fixture");const inactive=await verify(false);
+   if(process.env.DRASHX_NAV_SHOTS)await nav.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/mobile-avatar-inactive-${width}-${theme}-${Boolean(look)}.png`});
+   if(look){assert.deepEqual([...new Set(requests)],[avatarSrc(look,"navigation")],"one navigation SVG, no full-art request");assert.equal(requests.length,1,"shared nav SVG fetched once");}
+   await profile.focus();await profile.press("Enter");const sheet=p.getByRole("dialog",{name:"Profile",exact:true});await sheet.waitFor();
+   if(look){const regular=sheet.getByRole("link",{name:"View profile",exact:true}).locator('[data-avatar="custom"]');await regular.waitFor();assert.equal(await regular.getAttribute("src"),avatarSrc(look),"full avatar retained outside the icon bar");}
+   await p.keyboard.press("Escape");await sheet.waitFor({state:"hidden"});await p.waitForFunction(()=>document.activeElement===document.querySelector('[data-mobile-workspace-bar] button[title="Profile"]'));
+   await p.goto(base+"/profile/view");const active=await verify(true);
+   assert.deepEqual(active,inactive,"active profile does not move or resize the bar");
+   if(theme==="sepia")assert.equal(await p.evaluate(()=>document.documentElement.dataset.theme),"sepia");assert.deepEqual(faults,[]);
+   if(process.env.DRASHX_NAV_SHOTS)await nav.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/mobile-avatar-${width}-${theme}-${Boolean(look)}.png`});
+   console.log(width,height,theme,look?"custom":"default","36px transparent nav-only SVG, active/inactive, shared request, keyboard, target geometry PASS");
+  }finally{await c.close();}
+ }
+ assert.equal(profileWrites,0,"navigation never saves a profile recipe");
 }else if(process.argv.includes("--sidebar-edge")){
  for(const [width,theme,forced,userId,custom,height=860] of [[1280,"light","none",jewish,true],[1440,"dark","none",jewish,true],[1280,"light","active",jewish,false],[1280,"light","none",null,false],[390,"light","none",jewish,true],[1280,"dark","none",jewish,true,360]]){
   railAvatar=custom?startingAvatar:null;
@@ -536,13 +590,13 @@ if(process.argv.includes("--project-resume")){
   await open(p,"More profile details");await p.getByRole("textbox",{name:"Status update",exact:true}).fill("Saved status");await selectMenuValue(form.getByRole("combobox",{name:"Primary language",exact:true}),"en");
   await open(p,"Websites");await form.getByRole("textbox",{name:"Author website",exact:true}).fill("https://example.test/");await form.getByRole("textbox",{name:"Organization name",exact:true}).fill("Fixture organization");
   await open(p,"Religion and project visibility");await selectMenuValue(form.getByRole("combobox",{name:"Religion",exact:true}),"Judaism");await form.getByLabel("Show religion when published",{exact:true}).check();await form.getByLabel("Show selected project titles when published",{exact:true}).check();await form.getByLabel("Search fixture",{exact:true}).check();
-  await open(p,"Areas of interest");await form.getByLabel("History",{exact:true}).check();if(width<1024){const jump=form.getByRole("button",{name:"Live preview",exact:true}).or(form.getByRole("link",{name:"Live preview",exact:true}));await jump.click();assert.deepEqual(await p.evaluate(()=>[location.pathname,location.hash]),["/profile",""]);assert.equal(profileWrites,0,"preview must not submit");await open(p,"More profile details");assert.equal(await readMenuValue(form.getByRole("combobox",{name:"Primary language",exact:true})),"en");assert.equal(await p.getByRole("textbox",{name:"Status update",exact:true}).inputValue(),"Saved status");await open(p,"Areas of interest");assert(await form.getByLabel("History",{exact:true}).isChecked());}await p.getByRole("button",{name:"Save profile",exact:true}).click();const pending=p.getByRole("button",{name:"Saving profile…",exact:true});await pending.waitFor();assert.equal(await pending.getAttribute("aria-disabled"),"true");await p.waitForURL(/\/people\/fixture-author/);await p.getByRole("article",{name:"Public profile",exact:true}).getByRole("heading",{name:"Saved Fixture Author",exact:true}).waitFor();await p.getByRole("article",{name:"Public profile",exact:true}).getByText("English",{exact:true}).waitFor();assert.equal(profileWrites,1);assert.equal(savedProfile.primary_language,"en");assert.equal(savedProfile.bio,"Saved synthetic biography");
+  await open(p,"Areas of interest");await form.getByLabel("History",{exact:true}).check();if(width<1024){const jump=form.getByRole("button",{name:"Live preview",exact:true}).or(form.getByRole("link",{name:"Live preview",exact:true}));await jump.click();assert.deepEqual(await p.evaluate(()=>[location.pathname,location.hash]),["/profile",""]);assert.equal(profileWrites,0,"preview must not submit");await open(p,"More profile details");assert.equal(await readMenuValue(form.getByRole("combobox",{name:"Primary language",exact:true})),"en");assert.equal(await p.getByRole("textbox",{name:"Status update",exact:true}).inputValue(),"Saved status");await open(p,"Areas of interest");assert(await form.getByLabel("History",{exact:true}).isChecked());}await p.getByRole("button",{name:"Save changes",exact:true}).click();const pending=p.getByRole("button",{name:"Saving…",exact:true});await pending.waitFor();assert.equal(await pending.getAttribute("aria-disabled"),"true");await p.waitForURL(/\/people\/fixture-author/);await p.getByRole("article",{name:"Public profile",exact:true}).getByRole("heading",{name:"Saved Fixture Author",exact:true}).waitFor();await p.getByRole("article",{name:"Public profile",exact:true}).getByText("English",{exact:true}).waitFor();assert.equal(profileWrites,1);assert.equal(savedProfile.primary_language,"en");assert.equal(savedProfile.bio,"Saved synthetic biography");
   await p.getByRole("link",{name:/^Edit( profile)?$/}).click();await p.waitForURL(url=>url.pathname==="/profile");await form.waitFor();await open(p,"Privacy");assert.equal(await p.locator('input[name="public_name"]').inputValue(),"Saved Fixture Author");assert.equal(await p.locator('textarea[name="bio"]').inputValue(),"Saved synthetic biography");
   await open(p,"More profile details");assert.equal(await p.getByRole("textbox",{name:"Status update",exact:true}).inputValue(),"Saved status");assert.equal(await readMenuValue(form.getByRole("combobox",{name:"Primary language",exact:true})),"en");
   await open(p,"Websites");assert.equal(await form.getByRole("textbox",{name:"Author website",exact:true}).inputValue(),"https://example.test/");assert.equal(await form.getByRole("textbox",{name:"Organization name",exact:true}).inputValue(),"Fixture organization");
   await open(p,"Religion and project visibility");assert.equal(await readMenuValue(form.getByRole("combobox",{name:"Religion",exact:true})),"Judaism");assert(await form.getByLabel("Show religion when published",{exact:true}).isChecked());assert(await form.getByLabel("Search fixture",{exact:true}).isChecked());await open(p,"Areas of interest");assert(await form.getByLabel("History",{exact:true}).isChecked());
-  await stale.getByLabel("Bio",{exact:true}).fill("Typed in the older tab");await stale.getByRole("button",{name:"Save profile",exact:true}).click();await stale.getByRole("alert").filter({hasText:"Your profile changed elsewhere"}).waitFor();assert.equal(await stale.getByLabel("Bio",{exact:true}).inputValue(),"Typed in the older tab","a refused save keeps what was typed");assert.equal(profileWrites,1,"stale editor must not overwrite a more recent saved profile");assert.equal(savedProfile.primary_language,"en");
-  await p.reload();await open(p,"More profile details");assert.equal(await readMenuValue(form.getByRole("combobox",{name:"Primary language",exact:true})),"en");if(width<1024){await form.getByRole("button",{name:"Live preview",exact:true}).click();await open(p,"More profile details");assert.equal(await p.getByRole("textbox",{name:"Status update",exact:true}).inputValue(),"Saved status");assert.equal(await readMenuValue(form.getByRole("combobox",{name:"Primary language",exact:true})),"en");}await p.getByRole("textbox",{name:"Status update",exact:true}).fill("");await p.getByRole("button",{name:"Save profile",exact:true}).click();const pendingClear=p.getByRole("button",{name:"Saving profile…",exact:true});await pendingClear.waitFor();assert.equal(await pendingClear.getAttribute("aria-disabled"),"true");await p.waitForURL(/\/people\/fixture-author/);assert.equal(savedProfile.status,"");assert.equal(savedProfile.primary_language,"en");assert.equal(savedProfile.bio,"Saved synthetic biography");profileReadError=true;await p.goto(editor);await p.getByText(/Your saved profile could not be loaded/).waitFor();assert.equal(await p.getByRole("button",{name:"Save profile",exact:true}).count(),0);profileReadError=false;assert.deepEqual(errors,[]);await c.close();console.log(width,"save/public/reopen, text and selection restored, stale save refused, intentional clear PASS");
+  await stale.getByLabel("Bio",{exact:true}).fill("Typed in the older tab");await stale.getByRole("button",{name:"Save changes",exact:true}).click();await stale.getByRole("alert").filter({hasText:"Your profile changed elsewhere"}).waitFor();assert.equal(await stale.getByLabel("Bio",{exact:true}).inputValue(),"Typed in the older tab","a refused save keeps what was typed");assert.equal(profileWrites,1,"stale editor must not overwrite a more recent saved profile");assert.equal(savedProfile.primary_language,"en");
+  await p.reload();await open(p,"More profile details");assert.equal(await readMenuValue(form.getByRole("combobox",{name:"Primary language",exact:true})),"en");if(width<1024){await form.getByRole("button",{name:"Live preview",exact:true}).click();await open(p,"More profile details");assert.equal(await p.getByRole("textbox",{name:"Status update",exact:true}).inputValue(),"Saved status");assert.equal(await readMenuValue(form.getByRole("combobox",{name:"Primary language",exact:true})),"en");}await p.getByRole("textbox",{name:"Status update",exact:true}).fill("");await p.getByRole("button",{name:"Save changes",exact:true}).click();const pendingClear=p.getByRole("button",{name:"Saving…",exact:true});await pendingClear.waitFor();assert.equal(await pendingClear.getAttribute("aria-disabled"),"true");await p.waitForURL(/\/people\/fixture-author/);assert.equal(savedProfile.status,"");assert.equal(savedProfile.primary_language,"en");assert.equal(savedProfile.bio,"Saved synthetic biography");profileReadError=true;await p.goto(editor);await p.getByText(/Your saved profile could not be loaded/).waitFor();assert.equal(await p.getByRole("button",{name:"Save changes",exact:true}).count(),0);profileReadError=false;assert.deepEqual(errors,[]);await c.close();console.log(width,"save/public/reopen, text and selection restored, stale save refused, intentional clear PASS");
  }
 } else if(process.argv.includes("--workspace-footer")){
  for(const [width,colorScheme] of [[320,"light"],[390,"dark"],[1280,"light"]]){
@@ -715,9 +769,9 @@ if(process.argv.includes("--project-resume")){
     await visibility.getByLabel("Show religion when published",{exact:true}).uncheck();await preview.getByText("Christianity",{exact:true}).waitFor({state:"detached"});
     const websites=await open("Websites");await websites.getByLabel("Author website",{exact:true}).fill("invalid");
     await open("Public identity");assert.equal(await name.inputValue(),"Preview Alice");assert.equal(await handle.inputValue(),"preview-alice");
-    await p.getByRole("button",{name:"Save profile"}).click();await websites.waitFor();assert.equal(await websites.getAttribute("open"),"");assert.equal(profileWrites,0);
+    await p.getByRole("button",{name:"Save changes"}).click();await websites.waitFor();assert.equal(await websites.getAttribute("open"),"");assert.equal(profileWrites,0);
     await websites.getByLabel("Author website",{exact:true}).fill("https://example.test");
-    await p.getByRole("button",{name:"Save profile"}).click();await p.waitForURL(url=>url.pathname==="/profile/view");
+    await p.getByRole("button",{name:"Save changes"}).click();await p.waitForURL(url=>url.pathname==="/profile/view");
     await p.getByText("Only you can see this.",{exact:true}).waitFor();await p.getByRole("article",{name:"Profile preview",exact:true}).getByText("Edited private preview bio",{exact:true}).waitFor();assert.equal(profileWrites,1);assert.equal(ownerPublished,false);
     assert.deepEqual(errors,[],"profile hydration must not depend on browser ICU labels");
     console.log(width,"exclusive accordions, real-time private profile, language/religion, image, validation, save PASS");
@@ -765,7 +819,7 @@ if(process.argv.includes("--project-resume")){
  assert.equal(await p.getByText("sample@example.test",{exact:true}).count(),0);
  await p.getByRole("link",{name:"Edit profile",exact:true}).click();await p.getByRole("textbox",{name:"Name",exact:true}).waitFor();
  await p.getByRole("link",{name:"Back to Profile",exact:true}).click();await p.getByText(/Only you can see/).waitFor();
- await p.getByRole("link",{name:"Edit profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile");await p.locator('textarea[name="bio"]').fill("Updated synthetic private draft");await p.getByRole("button",{name:"Save profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile/view");await p.getByText("Only you can see this.",{exact:true}).waitFor();await p.getByRole("article",{name:"Profile preview",exact:true}).getByText("Updated synthetic private draft",{exact:true}).waitFor();assert.equal(profileWrites,1);assert.equal(ownerPublished,false);
+ await p.getByRole("link",{name:"Edit profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile");await p.locator('textarea[name="bio"]').fill("Updated synthetic private draft");await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile/view");await p.getByText("Only you can see this.",{exact:true}).waitFor();await p.getByRole("article",{name:"Profile preview",exact:true}).getByText("Updated synthetic private draft",{exact:true}).waitFor();assert.equal(profileWrites,1);assert.equal(ownerPublished,false);
  const guest=await browser.newContext({viewport:{width,height:860}});await guest.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
  const other=await guest.newPage();other.setDefaultTimeout(12000);await other.goto(base+"/people/fixture-author");assert.equal(await other.getByText("Synthetic private draft",{exact:true}).count(),0);assert.equal(await other.getByRole("link",{name:"Edit",exact:true}).count(),0);
  ownerPublished=true;await p.goto(base+"/profile/view");await p.waitForURL(url=>url.pathname==="/people/fixture-author");await p.getByRole("heading",{name:"Fixture Author",exact:true}).waitFor();await p.getByRole("link",{name:"Edit",exact:true}).waitFor();

@@ -59,7 +59,9 @@ done
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/security_definer_grants.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/translation_draft_checked_save.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/named_project_translation_editions.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/named_translation_metadata.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/manuscript_find_replace.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/effective_manuscript_replace.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_support_links.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_timelines.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_maps.sql"
@@ -86,6 +88,7 @@ done
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_icons.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/public_project_icons.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/one_name.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/public_headers.sql"
 # Last, because it changes the current policy: the owner-run publishing step, then a second run that must refuse.
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/publish/2026-12-24.1-privacy.sql"
 if "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/publish/2026-12-24.1-privacy.sql" >/dev/null 2>&1; then echo "The privacy policy was published twice."; exit 1; fi

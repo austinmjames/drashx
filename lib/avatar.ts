@@ -67,7 +67,8 @@ export function readAvatarCode(code: string): Avatar | null {
   const entries = avatarFields.map((field, index) => [field, avatarOptions[field][digits.indexOf(code[index + 1])]]);
   return entries.every(([, value]) => value !== undefined) ? Object.fromEntries(entries) as Avatar : null;
 }
-export const avatarSrc = (avatar: Avatar) => `/avatars/${avatarCode(avatar)}.svg`;
+/** Navigation uses the same portrait without its saved background. Separate immutable addresses prevent cache mixing. */
+export const avatarSrc = (avatar: Avatar, variant: "default" | "navigation" = "default") => `/avatars/${avatarCode(avatar)}${variant === "navigation" ? "-nav" : ""}.svg`;
 
 /** The owner's avatar as every shell shows it. */
 export const ownerAvatar = (row: { avatar_look?: unknown } | null | undefined): Avatar | null => parseAvatar(row?.avatar_look);

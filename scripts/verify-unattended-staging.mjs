@@ -1,6 +1,9 @@
 import {verifyStagedProjectIcon,verifyStagedRegistrationAvatar} from "./staging-project-icon-qa.mjs";
 import {verifyStagedProfileSave} from "./staging-profile-qa.mjs";
 import {verifyStagedOneName,verifyStagedRegistrationLinks} from "./staging-one-name-qa.mjs";
+import {verifyStagedPublicHeader} from "./staging-public-header-qa.mjs";
+import {verifyStagedEditionMetadata} from "./staging-edition-metadata-qa.mjs";
+import {verifyStagedFindReplace} from "./staging-find-replace-qa.mjs";
 import {verifySettledPhoneCommentary} from "./staging-qa-layout.mjs";
 // Local or GitHub-hosted execution. No static bypass URL, no secrets printed.
 // Vercel Trusted Sources validates short-lived OIDC tokens issued to this exact workflow.
@@ -15,6 +18,9 @@ if(expected&&!/^[a-f0-9]{40}$/.test(expected))throw Error("Expected SHA must be 
 if(process.env.GITHUB_EVENT_NAME==="workflow_dispatch"&&!expected)throw Error("Manual dispatch requires exact deployment commit");
 const email=process.env.DRASHX_QA_EMAIL,password=process.env.DRASHX_QA_PASSWORD;
 if(email!=="qa-writer@drashx-staging.example.invalid"||!password)throw Error("Synthetic staging account secrets required");
+const verifyNavAvatar=process.env.DRASHX_QA_NAV_AVATAR==="true",verifyNavHead=process.env.DRASHX_QA_NAV_HEAD==="true";
+if(verifyNavHead&&!verifyNavAvatar)throw Error("Head-only navigation avatar QA requires the navigation avatar check");
+if(verifyNavAvatar&&process.env.DRASHX_QA_PROJECT_ICON!=="true")throw Error("Navigation avatar QA requires the existing synthetic project icon/avatar save and restore check");
 let step="OIDC authentication",browser;
 try{
  const issuer=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL??"https://invalid.invalid");
@@ -93,15 +99,20 @@ try{
     await actions.getByRole("button",{name:"Edit",exact:true}).click();
    }else{await edit.click();}
    const translationEditor=verse.locator("[data-dx-authoring-editor]");
-   const lock=page.getByRole("dialog",{name:/first edit locks this project/i});
+   // With named translations on, the same first edit asks for a name instead. Neither is saved: the edit is canceled below.
+   const lock=page.getByRole("dialog",{name:/first edit locks this project|^Name this edited translation$/i});
    await translationEditor.or(lock).first().waitFor();
    if(await lock.isVisible())await lock.getByRole("button",{name:"Continue editing",exact:true}).click();
    await translationEditor.waitFor();await translationEditor.getByRole("button",{name:"Cancel",exact:true}).click();
    await translationEditor.waitFor({state:"detached"});
-   if(process.env.DRASHX_QA_PROJECT_ICON==="true"){step=`${width} verify synthetic owner project icon and restore`;await verifyStagedProjectIcon(page,origin,width);}
+   if(process.env.DRASHX_QA_PROJECT_ICON==="true"){step=`${width} verify synthetic owner project icon and restore`;await verifyStagedProjectIcon(page,origin,width,{verifyNavAvatar,verifyNavHead});}
+   if(process.env.DRASHX_QA_FIND_REPLACE==="true")await verifyStagedFindReplace(page,origin,width,process.env.GITHUB_RUN_ID,part=>{step=`${width} Find & Replace, ${part}`;});
+   if(process.env.DRASHX_QA_EDITION_METADATA==="true")await verifyStagedEditionMetadata(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`,part=>{step=`${width} Edition metadata, ${part}`;});
    // Neither needs the avatar maker, so neither depends on the icon check.
    step=`${width} verify synthetic profile save and restore`;await verifyStagedProfileSave(page,origin,width);
    step=`${width} verify synthetic Name save and restore`;await verifyStagedOneName(page,origin,width);
+   // Last, because it signs this browser out.
+   if(process.env.DRASHX_QA_PUBLIC_HEADER==="true"){step=`${width} read the public profile header`;await verifyStagedPublicHeader(page,origin,width);}
    assert.deepEqual(faults,[]);console.log(`${width}: protected sign-in/search/commentary/save/cleanup and reader/translation controls PASS`);
   }finally{if(createdTitle){
     try{
