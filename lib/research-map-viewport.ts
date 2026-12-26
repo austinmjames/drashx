@@ -28,3 +28,9 @@ export function fitMapViewport(points:readonly (readonly [number,number])[],widt
 export function inMapViewport(v:MapViewport,width:number,height:number,[x,y]:readonly [number,number]){
  return x>=v.x&&x<=v.x+width/v.zoom&&y>=v.y&&y<=v.y+height/v.zoom;
 }
+/** The points covering `point`, when closing in on them would pull them apart; otherwise null. */
+export function spreadViewport(v:MapViewport,point:readonly [number,number],points:readonly (readonly [number,number])[],reach:number,width:number,height:number){
+ const pile=points.filter(p=>Math.hypot(p[0]-point[0],p[1]-point[1])<reach);
+ if(!pile.some(p=>p[0]!==point[0]||p[1]!==point[1]))return null;
+ return fitMapViewport(pile,width,height).zoom>v.zoom*1.2?pile:null;
+}
