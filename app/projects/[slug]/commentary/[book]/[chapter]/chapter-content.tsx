@@ -247,7 +247,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const studio = mutateStudio.bind(null, route);
   const searchArticles = (access.allows("add_commentary") || access.allows("edit_commentary")) ? findCommentaryArticles.bind(null, route) : undefined;
   const names = parshahNames(catalog.osis,number);
-  const [{ data: verseRows }, sections] = await Promise.all([
+  const [{ data: verseRows, error: verseError }, sections] = await Promise.all([
     supabase.from("verses").select("id,osis_id,number").eq("chapter_id", chapter.id),
     names.length ? supabase.from("sections").select("id,title").eq("work_id", book.work_id).eq("kind", "parashah").in("title", names) : null,
   ]);
@@ -297,7 +297,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const collaborationNames=memberNames(identities.error?null:identities.data),styles=memberAvatars(avatars.error?null:avatars.data);
   const mentionCandidates: MentionTarget[]=enrichMentionCandidates(!candidates.error&&Array.isArray(candidates.data)?candidates.data.flatMap(value=>parseMentionTargets([value])??[]):[],collaborationNames,styles);
   const nameFor=(id:string)=>collaborationNames.get(id)??mentionCandidates.find(x=>x.user_id===id)?.label;
-  const loadedError = [projectIntro, bookIntro, chapterIntro, comments, translations, translationsNotes, portions].some((result) => result?.error) || (articles.error && !fallback);
+  const loadedError = verseError || [projectIntro, bookIntro, chapterIntro, comments, translations, translationsNotes, portions].some((result) => result?.error) || (articles.error && !fallback);
   const avatarIds = new Map<string, string>((profiles.data ?? []).map((profile: { user_id: string; initials: string }) => [profile.user_id, profile.initials]));
   const panels: Record<string, ReactNode> = {};
   const coverage: ChapterCoverage = {};

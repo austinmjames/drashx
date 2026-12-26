@@ -62,13 +62,18 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
     .filter(([id, entry]) => entry.count !== undefined && entry.baseline === allPanels?.[id])
     .map(([id, entry]) => [id, entry.count!]));
   const panelRequests = useRef<Record<string,number>>({});
-  async function reloadPanel(passage: ReaderSelection) {
-    if (!project) return;
+  const latestPanels = useRef(allPanels);
+  useEffect(() => { latestPanels.current = allPanels; });
+  async function reloadPanel(passage: ReaderSelection, pageRefreshed = false) {
+    if (!project || (pageRefreshed && panels && Object.hasOwn(panels, passage.id))) return;
     const generation = (panelRequests.current[passage.id] ?? 0) + 1;
     panelRequests.current[passage.id] = generation;
     const result = await readProjectVersePanel({slug:project,book:passage.book,chapter:String(passage.chapter)},passage.id);
-    if (panelRequests.current[passage.id] === generation && result) {
-      setUpdatedPanels(before => ({...before,[passage.id]:{baseline:allPanels?.[passage.id],panel:result.panel,count:result.commentaryCount}}));
+    // Never leave the earlier panel up as if it were current: the caller says the save worked and offers Reload.
+    if (!result) throw new Error("Commentary panel unavailable");
+    if (panelRequests.current[passage.id] === generation) {
+      const baseline = latestPanels.current?.[passage.id];
+      setUpdatedPanels(before => ({...before,[passage.id]:{baseline,panel:result.panel,count:result.commentaryCount}}));
     }
   }
   const [open, setOpen] = useState(false);
@@ -87,7 +92,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   useOverlayScroll(sheet, open);
   const panel = !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : allPanels ? Object.entries(allPanels).filter(([id]) => mounted.has(id)).map(([id, content]) => (
     <div key={id} hidden={id !== selected?.id}>
-      <CommentaryRefresh.Provider value={project && selected?.id === id ? () => reloadPanel(selected) : null}>
+      <CommentaryRefresh.Provider value={project && selected?.id === id ? pageRefreshed => reloadPanel(selected, pageRefreshed) : null}>
         <div className="grid min-w-0 gap-2">{(updatedPanels[id] && updatedPanels[id].baseline === content) ? updatedPanels[id].panel : content}</div>
       </CommentaryRefresh.Provider>
     </div>

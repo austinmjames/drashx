@@ -15,7 +15,7 @@ import { canChangeProjectPost, canEditVersePost, canDeleteProjectCommentary, can
 import { normalizeStudioDocument, studioFootnotes } from "@/lib/studio-document";
 import { commentaryContext, commentaryHref, type CommentaryRoute } from "./context";
 
-export type StudioResult = { ok: boolean; message: string; positionConflict?: boolean; commentaryId?: number;translationCoverage?:import("@/lib/reader-coverage").TranslationCoverageChange };
+export type StudioResult = { ok: boolean; message: string; positionConflict?: boolean; commentaryId?: number;/** The response carries the refreshed page. */pageRefreshed?:boolean;translationCoverage?:import("@/lib/reader-coverage").TranslationCoverageChange };
 
 export async function mutateStudio(route: CommentaryRoute, form: FormData): Promise<StudioResult> {
   const { supabase, user, project, book, chapter, access, catalog, number } = await commentaryContext(route);
@@ -256,5 +256,5 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
     revalidatePath(`/projects/${encodeURIComponent(route.slug)}/english/${catalog.slug}/${number}`);
   }
   if(replyOps.includes(op))revalidatePath("/review");
-  return { ok: true, message, commentaryId, ...((op==="translation"||op==="reset-translation")?{translationCoverage:{project:route.slug,verseId,edited:op==="translation"}}:{}) };
+  return { ok: true, message, commentaryId, ...(replyOps.includes(op)?{pageRefreshed:true}:{}), ...((op==="translation"||op==="reset-translation")?{translationCoverage:{project:route.slug,verseId,edited:op==="translation"}}:{}) };
 }

@@ -86,7 +86,7 @@ const publicScopeFixture=process.env.DRASHX_PUBLIC_SCOPE_FIXTURE==="1";
 const wordContributionFixture=process.env.DRASHX_WORD_CONTRIBUTION_FIXTURE==="1";
 const identityCardFixture=process.env.DRASHX_IDENTITY_CARD_FIXTURE==="1";
 const identityFixture=process.env.DRASHX_COLLABORATION_IDENTITY_FIXTURE==="1";
-let failThreadCounts=false;
+let failThreadCounts=false,hideVerses=null;
 const branchFixture=process.env.DRASHX_REPLY_BRANCH_FIXTURE==="1";
 // The live site has reply branches off; the list must work the same way there.
 const notificationsFlat=process.env.DRASHX_NOTIFICATIONS_FLAT==="1";
@@ -246,6 +246,7 @@ const referralConfirmationTokens=new Map();
 const socialCodes=new Map();let socialScenario="new",socialFacebookAvailable=true,socialGoogleAvailable=true,latestSocialCallback="",latestSocialUser=null,socialExchanges=0,socialSettingsReads=0;
 const fixtureAuthSession=id=>({access_token:[enc({alg:"HS256"}),enc({sub:id,exp:Math.floor(Date.now()/1000)+3600}),"fixture"].join("."),refresh_token:"fixture",expires_in:3600,token_type:"bearer",user:users.get(id)});
 const api=createServer(async(req,res)=>{
+ if(hideVerses&&req.method==="PATCH"&&req.url.includes("project_commentary_discussions"))res.on("finish",()=>{if(hideVerses)hideVerses.saved=true;});
  const url=new URL(req.url,"http://localhost"),name=url.pathname.split("/").at(-1);
  let id;try{id=JSON.parse(Buffer.from(req.headers.authorization.split(".")[1],"base64url")).sub;if(!users.has(id))id=null;}catch{}
  const send=(data,status=200)=>{if(req.headers.accept?.includes("object")&&Array.isArray(data))data=data[0]??null;res.writeHead(status,{"Content-Type":"application/json"}).end(JSON.stringify(data));};
@@ -512,9 +513,10 @@ const api=createServer(async(req,res)=>{
     if((comparisonFixture||translationFamilyFixture||findReplaceFixture)&&name==="work_base_translations")return rows("select w.*,jsonb_build_object('title',t.title) translations from public.work_base_translations w join public.translations t on t.id=w.translation_id where work_id=$1",[eq(url,"work_id")]);
     if((comparisonFixture||translationFamilyFixture||findReplaceFixture)&&name==="translations")return rows("select * from public.translations where ($1::text is null or slug=$1) and ($2::bigint is null or id=$2)",[eq(url,"slug"),eq(url,"id")]);
     if(name==="project_books")return rows("select book_id from public.project_books where project_id=$1",[eq(url,"project_id")]);
-    if(name==="books")return rows("select b.*,jsonb_build_object('title',w.title,'language_code',w.language_code,'sort_order',w.sort_order) works,jsonb_build_array(jsonb_build_object('number',1)) chapters from public.books b join public.works w on w.id=b.work_id where b.slug='genesis'");
-    if(name==="chapters")return rows("select id,book_id,number from public.chapters where book_id=$1",[book.id]);
-    if(name==="verses")return rows("select v.*,coalesce((select jsonb_agg(jsonb_build_object('body',t.body,'translation_id',t.translation_id)) from public.verse_translations t where t.verse_id=v.id),'[]') verse_translations from public.verses v where v.chapter_id=$1 and ($2::bigint is null or v.id=$2) and ($3::integer is null or v.number=$3)",[chapter.id,eq(url,"id"),eq(url,"number")]);
+    if(name==="books")return rows("select b.*,jsonb_build_object('title',w.title,'language_code',w.language_code,'sort_order',w.sort_order) works,(select jsonb_agg(jsonb_build_object('number',c.number) order by c.number) from public.chapters c where c.book_id=b.id) chapters from public.books b join public.works w on w.id=b.work_id where b.slug='genesis'");
+    if(name==="chapters")return rows("select id,book_id,number from public.chapters where book_id=$1 and ($2::int is null or number=$2) and ($3::bigint is null or id=$3)",[book.id,eq(url,"number"),eq(url,"id")]);
+    if(name==="verses"&&hideVerses?.saved&&eq(url,"chapter_id")===String(hideVerses.chapter))throw Object.assign(new Error("Verses unavailable"),{code:"57014"});
+    if(name==="verses")return rows("select v.*,coalesce((select jsonb_agg(jsonb_build_object('body',t.body,'translation_id',t.translation_id)) from public.verse_translations t where t.verse_id=v.id),'[]') verse_translations from public.verses v where v.chapter_id=$1 and ($2::bigint is null or v.id=$2) and ($3::integer is null or v.number=$3)",[eq(url,"chapter_id")??chapter.id,eq(url,"id"),eq(url,"number")]);
     if(name==="work_base_translations")return rows("select * from public.work_base_translations where work_id=$1",[book.work_id]);
     if(name==="translations")return rows("select * from public.translations where id=$1",[translation.id]);
     if(name==="project_verse_translations")return rows("select verse_id,body,is_edited,updated_at::text updated_at from public.project_verse_translations where project_id=$1",[eq(url,"project_id")]);
@@ -2184,7 +2186,8 @@ try{
    console.log(width,scheme,"one Name for profile and collaborators, older tab refused, differing names kept until chosen, private account preservation, People identity and exact @mention insertion PASS");
   }
  }else if(branchFixture){
-  if(process.env.DRASHX_STAGED_NOTIFICATIONS==="1"){await stagedNotifications(make);
+  if(process.env.DRASHX_REPLY_REFRESH==="1"){await replyRefresh(make);
+  }else if(process.env.DRASHX_STAGED_NOTIFICATIONS==="1"){await stagedNotifications(make);
   }else
   for(const [width,scheme] of (process.env.DRASHX_BRANCH_WIDTHS??"390,1280").split(",").map((w,i)=>[Number(w),i%2?"dark":"light"])){
    const root=await actor(recipient,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body) values($1,$2,$3) returning id",[commentary.id,recipient,"Branch root "+width]));
@@ -2778,4 +2781,28 @@ async function stagedNotifications(make){
    if(!branches){const badge=p.locator('nav a[aria-label*="need review"]:visible');await p.goto(base+"/review");await badge.first().waitFor();
     failThreadCounts=true;await p.goto(base+"/review");await p.getByRole("list",{name:"Notifications",exact:true}).waitFor();await p.waitForLoadState("networkidle");assert.equal(await badge.count(),0,"a fallback count is shown");failThreadCounts=false;console.log(width+": no badge number when the exact count fails PASS");}
    await c.close();}}
+}
+// What a saved reply loads again: nothing extra in the chapter the page opened on, one panel in a chapter added by
+// scrolling, and a message with Reload, never the earlier state in silence, when that panel cannot be read. (#700)
+async function replyRefresh(make){
+ await q("update private.reply_branch_controls set enabled=true",[]);
+ const next=await first("insert into public.chapters(book_id,number) values($1,2) returning id",[book.id]),two=await first("insert into public.verses(chapter_id,number,osis_id,original_text) values($1,1,'Gen.2.1','ויכלו') returning id",[next.id]);
+ await q("insert into public.verse_translations(verse_id,translation_id,body) select $1,translation_id,'And the heaven and the earth were finished' from public.verse_translations where verse_id=$2",[two.id,verse.id]);
+ const note=await first("insert into public.commentaries(project_id,verse_id,author_id,kind,body,sort_order) values($1,$2,$3,'note','Second chapter note',0) returning id",[project.id,two.id,owner]);
+ for(const width of [390,1280]){
+  const reply=(id,body)=>actor(recipient,()=>first("insert into public.project_commentary_discussions(commentary_id,author_id,body) values($1,$2,$3) returning id",[id,recipient,body]));
+  const near=await reply(commentary.id,"Near reply "+width),far=await reply(note.id,"Far reply "+width),lost=await reply(note.id,"Lost reply "+width);
+  const c=await make(owner,width),p=await c.newPage(),actions=[];p.setDefaultTimeout(20000);p.on("request",r=>{if(r.method()==="POST"&&r.headers()["next-action"])actions.push(r.headers()["next-action"]);});
+  const pane=width<768?p.getByRole("dialog",{name:"Commentary"}):p.getByRole("complementary",{name:"Commentary panel"}),row=id=>pane.locator(`[data-commentary-reply="${id}"]`);
+  const resolve=async id=>{await row(id).waitFor();if(width>=768)await row(id).hover();actions.length=0;await row(id).getByRole("button",{name:"Resolve reply",exact:true}).click();};
+  await p.goto(base+"/projects/review-fixture/commentary/genesis/1?v=1&commentary="+commentary.id+"&reply="+near.id);
+  await resolve(near.id);await row(near.id).waitFor({state:"hidden"});await p.waitForTimeout(600);assert.equal(actions.length,1,"a reply loaded its chapter twice");
+  if(width<768)await pane.getByRole("button",{name:"Back to reader",exact:true}).click();
+  const verseTwo=p.getByRole("button",{name:"Open commentary for Genesis 2:1",exact:true});for(let i=0;i<30&&!await verseTwo.count();i++){await p.mouse.move(200,400);await p.mouse.wheel(0,900);await p.waitForTimeout(250);}
+  await verseTwo.click();await pane.locator('button[aria-controls$="-open"]:visible').first().click();
+  await resolve(far.id);await row(far.id).waitFor({state:"hidden"});assert.equal(actions.length,2,"an added chapter was not refreshed");assert(await row(lost.id).isVisible());
+  hideVerses={chapter:next.id};await resolve(lost.id);await p.getByText("Saved. Reload this page to refresh the commentary.",{exact:true}).waitFor();assert(await row(lost.id).isVisible(),"the open panel was replaced by a failed read");hideVerses=null;
+  assert((await first("select resolved_at from public.project_commentary_discussions where id=$1",[lost.id])).resolved_at);
+  await c.close();console.log(width+": a reply loads once in the opened chapter, once more in an added one, and says so when that fails PASS");
+ }
 }

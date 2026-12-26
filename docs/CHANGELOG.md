@@ -16,6 +16,8 @@ Branch `claude/one-notifications-list`, from main. **Run migration `202612260200
 - A resolved reply shows a Resolved pill. Pressing it asks before marking it unresolved. Until then it and everything under it are read-only, enforced in the database. (#449)
 - What was resolved stays resolved, keeps its place in the thread and never counts, even if nested replies or article resolving are later switched off.
 - Escape in a menu inside the phone commentary panel closes only that menu, not the whole panel.
+- Saving or resolving a reply no longer loads the whole chapter twice. If the panel cannot be read again, what was open stays, with a message and Reload, instead of looking as if there were no commentary.
+- The badge counts from the database, like the list, and shows no number when that count cannot be read.
 - Opening a row marks it read and goes to the exact reply; the way back returns to the same view.
 - Removed: the separate All people menu, Show resolved, and four older versions of the page kept for databases that no longer exist. (#700)
 
