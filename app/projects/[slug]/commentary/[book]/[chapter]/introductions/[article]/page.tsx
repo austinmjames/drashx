@@ -8,7 +8,8 @@ import {siteUrl} from "@/lib/site-url";
 import {enrichMentionCandidates,memberNames,memberAvatars} from "@/lib/collaboration-identity";
 import { projectReplyAvailability } from "@/lib/project-reply-availability";
 import { nestedRepliesAvailable, articleMentionsAvailable, replyBranchesAvailable } from "@/lib/reply-thread-feature";
-import { parseMentionTargets, scopedReviewReturn, validReviewId, type MentionTarget } from "@/lib/personal-review";
+import { notificationReturn } from "@/lib/notifications";
+import { parseMentionTargets, validReviewId, type MentionTarget } from "@/lib/personal-review";
 import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -75,7 +76,7 @@ async function Content({ params,searchParams }: {params:Promise<CommentaryRoute 
     const mentionAliases: MentionTarget[]=enrichMentionCandidates(!candidates.error&&Array.isArray(candidates.data)?candidates.data.flatMap(value=>parseMentionTargets([value])??[]):[],memberNames(identities.error?null:identities.data),memberAvatars(avatars.error?null:avatars.data));
     const replyAvailability=ctx.access.allows("add_replies")?await projectReplyAvailability(ctx.supabase,ctx.project.id,(notes.data??[]).map(n=>n.author_id)):null;
     const requestedNote=threaded?validReviewId(query.note):null;
-    const returnToReview=requestedNote?scopedReviewReturn(query.reviewReturn,route.slug,requestedNote,"article"):undefined;
+    const returnToReview=requestedNote?notificationReturn(query.reviewReturn,"article",requestedNote):undefined;
     const hasTarget=requestedNote&&notes.data?.some(note=>note.id===requestedNote);
     const fallback=commentaryDocument(data.body) as IntroNode;
     child=<>{linkState&&(linkState.enabled||linkState.state!=="none")&&<GuardedWorkspaceLink className="self-start rounded-full px-3 py-2 text-sm text-fg-primary hover:bg-md-surface-container" href={linkShareReviewPath(route.slug,"article",id)}>Share article</GuardedWorkspaceLink>}{linkState?.visible&&linkState.state==="shared"&&linkState.id&&<div className="self-start"><PublishedWorkShareButton url={siteUrl()+linkSharePath(linkState.id)} workKind="article"/></div>}{publication&&(publication.enabled||publication.state!=="none")&&<GuardedWorkspaceLink className="self-start rounded-full px-3 py-2 text-sm text-fg-primary hover:bg-md-surface-container" href={workReviewPath(route.slug,"article",id)}>Review publication</GuardedWorkspaceLink>}{publication?.enabled&&publication.projectVisible&&publication.state==="published"&&publication.id&&<div className="self-start"><PublishedWorkShareButton url={siteUrl()+publicWorkPath(publication.id)} workKind="article"/></div>}{notes.error&&<StatusNotice tone="warning">Private notes could not be loaded.</StatusNotice>}{requestedNote&&!hasTarget&&<StatusNotice tone="warning">That article reply is no longer available.</StatusNotice>}

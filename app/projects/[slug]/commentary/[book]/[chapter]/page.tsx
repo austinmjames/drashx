@@ -1,4 +1,5 @@
-import { scopedReviewReturn,validReviewId } from "@/lib/personal-review";
+import { notificationReturn } from "@/lib/notifications";
+import { validReviewId } from "@/lib/personal-review";
 import { loadAccountShell } from "@/lib/account-shell";
 import { currentReaderProjects } from "@/lib/reader-projects";
 import { Suspense } from "react";
@@ -24,7 +25,7 @@ async function ProjectCommentary({params,searchParams}:{params:Promise<Commentar
   const [data, account, {user},projects,resume] = await Promise.all([loadProjectChapterContent(route,query),loadAccountShell(),currentUser(),currentReaderProjects(),currentProjectResume()]);
   const requestedCommentary = typeof query.commentary === "string" && /^[1-9]\d{0,14}$/.test(query.commentary) ? query.commentary : undefined;
   const requestedReply=requestedCommentary?validReviewId(query.reply):null;
-  const reviewReturn=requestedReply?scopedReviewReturn(query.reviewReturn,route.slug,requestedReply,"commentary"):undefined;
+  const reviewReturn=requestedReply?notificationReturn(query.reviewReturn,"commentary",requestedReply):undefined;
   return <main className="flex w-full min-w-0 flex-1 flex-col">
     <RememberProject cookie={data.cookie} project={route.slug} book={data.chapter.slug} chapter={data.chapter.chapter} verse={data.selection?.verse} end={data.highlight?.end} continuous/>
     {query.created === "1" ? <RedirectSuccessToast message="Project created." parameter="created" /> : null}
