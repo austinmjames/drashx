@@ -11,7 +11,7 @@ for(const token of ["bg-md-dialog","text-fg-primary","border-border-control","ba
 for(const file of [
   "app/components/action-confirmation.tsx",
   "app/components/manuscript-footnote-controls.tsx",
-  "app/projects/[slug]/commentary/[book]/[chapter]/studio-editor.tsx",
+  "app/projects/[slug]/commentary/[book]/[chapter]/studio-editor-form.tsx",
   "app/projects/[slug]/export/article-selection.tsx",
   "app/components/citation-picker.tsx"
 ]){
