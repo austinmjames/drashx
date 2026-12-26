@@ -196,7 +196,7 @@ function ReplyCard({ action, reply, commentary, verse, me, access, initials, nam
   return <CommentaryReply avatar={<Avatar id={reply.author_id} me={me} initials={initials} name={name} style={style} username={mentionCandidates.find(x=>x.user_id===reply.author_id)?.label} />}
     time={posted && Number.isFinite(posted.getTime()) ? <time dateTime={reply.created_at} className="text-xs text-fg-secondary">· {new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" }).format(posted)}</time> : undefined}
     body={reply.body} resolved={Boolean(reply.resolved_at)||inherited} inheritedResolution={inherited} canEdit={canEdit} canDelete={canDelete} canResolve={canResolve}
-    adminEdit={reply.author_id !== me} verse={verse} entry={commentary.id} reply={reply.id} action={action} mentionTargets={parseMentionTargets(reply.mention_targets)??[]} mentionCandidates={mentionCandidates} canReply={threaded&&eligible&&access.allows("add_replies")} targetLabel={mentionCandidates.find(x=>x.user_id===reply.author_id)?.label??"Project collaborator"} parentLabel={parentLabel} nested={nested} />;
+    adminEdit={reply.author_id !== me} verse={verse} entry={commentary.id} reply={reply.id} action={action} mentionTargets={parseMentionTargets(reply.mention_targets)??[]} mentionCandidates={mentionCandidates} canReply={threaded&&eligible&&!inherited&&!reply.resolved_at&&access.allows("add_replies")} targetLabel={mentionCandidates.find(x=>x.user_id===reply.author_id)?.label??"Project collaborator"} parentLabel={parentLabel} nested={nested} />;
 }
 
 function Footnotes({ notes, anchor }: { notes: Footnote[]; anchor: string }) {
@@ -336,7 +336,10 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
         const endVerse = verseRows?.find(row => row.id === entry.end_verse_id)?.number ?? verse.number;
         const replies = [...(entry.project_commentary_discussions ?? [])].sort((a, b) => a.id - b.id);
         const threadRows=replies.map(row=>({...row,discussionId:entry.id,parentId:row.reply_to_id??null,rootId:row.thread_root_id??null,createdAt:row.created_at,resolvedAt:row.resolved_at}));
-        const partition=branchResolution?partitionReplyResolution(entry.id,threadRows):null;
+        const resolution=threaded?partitionReplyResolution(entry.id,threadRows):null;
+        const partition=branchResolution?resolution:null;
+        // A resolved reply settles everything under it, and takes no new replies.
+        const settledBy=(id:number)=>resolution?.effective.get(id)??null;
         const groups=partition?.unresolved??(threaded?groupReplyThreads(entry.id,threadRows):[]);
         const resolvedBranches=partition?.resolved??[];
         const replyById=new Map(replies.map(row=>[row.id,row]));
@@ -383,7 +386,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
                 {threaded?groups.map(group=><li key={group.rootId} data-reply-thread-root={group.rootId}>
                   <ul className="grid gap-1" aria-label="Reply thread">
                     {group.root?renderReply(group.root):<li className="text-xs text-fg-secondary py-2">Original reply unavailable</li>}
-                    {group.replies.map(row=>renderReply(row,true,row.parentId))}
+                    {group.replies.map(row=>renderReply(row,true,row.parentId,(settledBy(row.id)??row.id)!==row.id))}
                   </ul>
                 </li>):replies.map(row=>renderReply(row))}
                 {resolvedBranches.length>0&&<li className="grid gap-1 border-t border-border-subtle pt-2">
@@ -398,7 +401,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
                   </li>)}</ul>
                 </li>}
               </ul>}
-              {access.allows("add_replies")&&<ThreadReplyComposer action={studio} verse={verseId} entry={entry.id} mentionCandidates={mentionCandidates} rootReplyAllowed={replyAllowed(entry.author_id)} hasEligibleNested={threaded&&replies.some(r=>replyAllowed(r.author_id))}/>}
+              {access.allows("add_replies")&&<ThreadReplyComposer action={studio} verse={verseId} entry={entry.id} mentionCandidates={mentionCandidates} rootReplyAllowed={replyAllowed(entry.author_id)} hasEligibleNested={threaded&&replies.some(r=>settledBy(r.id)===null&&replyAllowed(r.author_id))}/>}
             </ReplyThreadProvider>
           </details>} /> };
       })} />}

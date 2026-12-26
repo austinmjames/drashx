@@ -2,6 +2,139 @@
 -- under the caller's own RLS. Project updates keep their existing visibility
 -- rules. Changes no stored content, setting or receipt.
 begin;
+-- Resolving a reply settles everything under it (#449), whether or not reply
+-- branches are on: those replies are no longer unresolved in any count, and no
+-- new reply can be added under it until it is reopened. Nothing stored changes.
+create or replace function private.review_activity_candidates(p_project bigint)
+returns table(source_kind text,reply_id bigint,project_id bigint,created_at timestamptz,read_at timestamptz,
+ unresolved_on_mine boolean,mentioned boolean,direct_reply boolean)
+language sql stable security invoker set search_path=''
+as $$
+ with article_ids as (
+   select t.reply_id from private.article_direct_reply_targets t
+   union
+   select t.reply_id from private.article_mention_targets t
+ ), commentary_ids as (
+   select r.reply_id from private.personal_review_candidates(p_project) r
+   union
+   select t.reply_id from private.commentary_direct_reply_targets t
+ )
+ select 'commentary'::text,d.id,c.project_id,d.created_at,
+   case when rr.read_at>=coalesce(d.edited_at,d.created_at) then rr.read_at end,
+   c.author_id=auth.uid() and d.author_id<>auth.uid() and d.resolved_at is null,
+   d.mention_targets @> jsonb_build_array(jsonb_build_object('user_id',auth.uid()::text)),
+   exists(select 1 from private.commentary_direct_reply_targets t where t.reply_id=d.id)
+ from commentary_ids x join public.project_commentary_discussions d on d.id=x.reply_id
+ join public.commentaries c on c.id=d.commentary_id
+ left join public.review_reply_receipts rr on rr.reply_id=d.id and rr.user_id=auth.uid()
+ where auth.uid() is not null and coalesce((select s.reply_id from private.commentary_resolution_source(d.id) s),d.id)=d.id and not private.interaction_blocked(d.author_id) and private.can_read(c.project_id) and (p_project is null or c.project_id=p_project)
+ union all
+ select 'article'::text,n.id,a.project_id,n.created_at,rr.read_at,false,
+   exists(select 1 from private.article_mention_targets mt where mt.reply_id=n.id),
+   exists(select 1 from private.article_direct_reply_targets dt where dt.reply_id=n.id)
+ from article_ids t join public.chapter_intro_notes n on n.id=t.reply_id
+ join public.chapter_intro_articles a on a.id=n.article_id
+ left join private.article_activity_receipts rr on rr.reply_id=n.id and rr.user_id=auth.uid()
+ where auth.uid() is not null and coalesce((select s.reply_id from private.article_resolution_source(n.id) s),n.id)=n.id and not private.interaction_blocked(n.author_id) and private.can_read(a.project_id) and (p_project is null or a.project_id=p_project)
+$$;
+create or replace function private.personal_review_candidates(p_project bigint default null)
+returns table(reply_id bigint,read_at timestamptz,unresolved_on_mine boolean,mentioned boolean)
+language sql stable security invoker set search_path=''
+as $$
+  with candidates as (
+    select d.id from public.commentaries c join public.project_commentary_discussions d on d.commentary_id=c.id
+      where c.author_id=(select auth.uid()) and d.author_id<>(select auth.uid()) and d.resolved_at is null
+        and (p_project is null or c.project_id=p_project)
+    union
+    select d.id from public.project_commentary_discussions d where d.mention_targets @> jsonb_build_array(jsonb_build_object('user_id',(select auth.uid())::text))
+  )
+  select d.id,case when rr.read_at>=coalesce(d.edited_at,d.created_at) then rr.read_at end,
+    c.author_id=(select auth.uid()) and d.author_id<>(select auth.uid()) and d.resolved_at is null,
+    d.mention_targets @> jsonb_build_array(jsonb_build_object('user_id',(select auth.uid())::text))
+  from candidates x join public.project_commentary_discussions d on d.id=x.id join public.commentaries c on c.id=d.commentary_id
+  left join public.review_reply_receipts rr on rr.reply_id=d.id and rr.user_id=(select auth.uid())
+  where auth.uid() is not null and coalesce((select s.reply_id from private.commentary_resolution_source(d.id) s),d.id)=d.id and not private.interaction_blocked(d.author_id) and private.can_read(c.project_id) and (p_project is null or c.project_id=p_project)
+$$;
+create or replace function private.guard_commentary_reply_thread() returns trigger
+language plpgsql security invoker set search_path=''
+as $$
+declare parent record;
+begin
+  if tg_op='UPDATE' then
+    if new.reply_to_id is distinct from old.reply_to_id
+        or new.thread_root_id is distinct from old.thread_root_id
+        or new.commentary_id is distinct from old.commentary_id
+        or new.author_id is distinct from old.author_id
+        or new.id is distinct from old.id then
+      raise exception 'Reply thread identity cannot be changed' using errcode='42501';
+    end if;
+    return new;
+  end if;
+  if new.thread_root_id is not null then
+    raise exception 'Thread root is derived from the immediate parent' using errcode='22023';
+  end if;
+  if new.reply_to_id is null then return new; end if;
+  if not private.reply_threads_enabled() then raise exception 'Nested replies are not enabled' using errcode='55000'; end if;
+  if new.reply_to_id=new.id then raise exception 'A reply cannot target itself' using errcode='22023'; end if;
+  select d.id,d.thread_root_id into parent
+  from public.project_commentary_discussions d
+  where d.id=new.reply_to_id and d.commentary_id=new.commentary_id;
+  if not found then
+    raise exception 'Reply target is unavailable in this discussion' using errcode='22023';
+  end if;
+  if private.commentary_effective_resolution(parent.id) is not null then raise exception 'This reply is resolved' using errcode='22023'; end if;
+  new.thread_root_id:=coalesce(parent.thread_root_id,parent.id);
+  return new;
+end $$;
+create or replace function private.guard_article_reply_thread() returns trigger
+language plpgsql security invoker set search_path=''
+as $$
+declare parent record;
+begin
+  if tg_op='UPDATE' then
+    if new.parent_id is distinct from old.parent_id
+      or new.thread_root_id is distinct from old.thread_root_id
+      or new.id is distinct from old.id or new.article_id is distinct from old.article_id
+      or (new.author_id is distinct from old.author_id and new.author_id is not null) then
+      raise exception 'Article reply thread identity cannot be changed' using errcode='42501';
+    end if;
+    -- Existing auth-user deletion may null the author_id: preserve anonymity.
+    return new;
+  end if;
+  if new.thread_root_id is not null then
+    raise exception 'Thread root is derived from the immediate parent' using errcode='22023';
+  end if;
+  if new.parent_id is null then return new; end if;
+  if new.parent_id=new.id then raise exception 'A reply cannot target itself' using errcode='22023'; end if;
+  select n.id,n.thread_root_id into parent from public.chapter_intro_notes n
+  where n.id=new.parent_id and n.article_id=new.article_id;
+  if not found then raise exception 'Reply target is unavailable in this article' using errcode='22023'; end if;
+  -- Historical root-level article replies remain available while disabled.
+  if parent.thread_root_id is not null and not private.reply_threads_enabled() then raise exception 'Nested replies are not enabled' using errcode='55000'; end if;
+  if private.article_effective_resolution(parent.id) is not null then raise exception 'This reply is resolved' using errcode='22023'; end if;
+  new.thread_root_id:=coalesce(parent.thread_root_id,parent.id);
+  return new;
+end $$;
+
+-- The badge: a resolved reply no longer counts, even when it mentions someone.
+create or replace function public.review_activity_project_attention()
+returns table(project_id bigint,attention bigint)
+language sql stable security invoker set search_path=''
+as $$ select c.project_id,count(*) filter(where c.unresolved_on_mine or ((c.mentioned or c.direct_reply) and c.read_at is null
+   and case c.source_kind when 'commentary' then private.commentary_effective_resolution(c.reply_id) else private.article_effective_resolution(c.reply_id) end is null))
+ from private.review_activity_candidates(null) c where private.reply_threads_enabled() group by c.project_id $$;
+create or replace function public.personal_review_project_attention()
+returns table(project_id bigint, attention bigint)
+language sql stable security invoker set search_path=''
+as $$
+ select c.project_id,count(*) filter(where r.unresolved_on_mine or (r.mentioned and r.read_at is null and private.commentary_effective_resolution(r.reply_id) is null))
+ from private.personal_review_candidates(null) r
+ join public.project_commentary_discussions d on d.id=r.reply_id
+ join public.commentaries c on c.id=d.commentary_id
+ where auth.uid() is not null and private.can_read(c.project_id)
+ group by c.project_id
+$$;
+
 -- The existing update rows, with the project they belong to.
 create function private.my_notification_updates(p_project bigint)
 returns table(id uuid,project_id bigint,kind text,public_id uuid,announcement_id uuid,project_title text,announcement_title text,created_at timestamptz,read_at timestamptz)
@@ -15,7 +148,8 @@ grant execute on function private.my_notification_updates(bigint) to authenticat
 
 -- Every reply, mention, project update and public comment for the caller.
 -- With reply branches on, a resolved branch shows once, as the reply that was
--- resolved. With them off, each reply stands alone, as it does in Review today.
+-- resolved. With them off, each unresolved reply stands alone. Either way a
+-- reply under a resolved one is folded into it.
 -- `counts` repeats the badge for the mode in use, so the two always agree.
 create function private.my_notification_rows(p_project bigint)
 returns table(key text,kind text,project_id bigint,project_slug text,project_title text,book_slug text,book_title text,chapter_number integer,verse_number integer,
@@ -34,7 +168,7 @@ language sql stable security invoker set search_path='' as $$
   select r.source_kind,r.reply_id,r.project_id,r.project_slug,r.project_title,r.book_slug,r.book_title,r.chapter_number,r.verse_number,r.commentary_id,r.article_id,
    r.item_title,r.reply_author_id,r.reply_snippet,r.created_at,r.resolved_at,r.read_at,r.mentioned,r.direct_reply and m.threads,
    r.resolved_at is null and (r.source_kind='commentary' or r.read_at is null),
-   r.unresolved_on_mine or ((r.mentioned or (r.direct_reply and m.threads)) and r.read_at is null)
+   r.resolved_at is null and (r.unresolved_on_mine or ((r.mentioned or (r.direct_reply and m.threads)) and r.read_at is null))
   from mode m cross join private.review_activity_rows(p_project) r
   where not m.branches and (m.threads or (r.source_kind='commentary' and (r.unresolved_on_mine or r.mentioned)))
   union all
@@ -43,7 +177,7 @@ language sql stable security invoker set search_path='' as $$
    left(coalesce(nullif(btrim(c.title),''),c.body),120),d.author_id,left(d.body,320),d.created_at,d.resolved_at,null,false,false,false,false
   from mode m cross join public.commentaries c join public.project_commentary_discussions d on d.commentary_id=c.id
   join public.projects p on p.id=c.project_id join public.verses v on v.id=c.verse_id join public.chapters ch on ch.id=v.chapter_id join public.books b on b.id=ch.book_id
-  where not m.branches and c.author_id=auth.uid() and d.author_id<>auth.uid() and d.resolved_at is not null and (p_project is null or c.project_id=p_project)
+  where not m.branches and c.author_id=auth.uid() and d.author_id<>auth.uid() and d.resolved_at is not null and (select s.reply_id from private.commentary_resolution_source(d.id) s)=d.id and (p_project is null or c.project_id=p_project)
    and private.can_read(c.project_id) and not private.interaction_blocked(d.author_id)
    and not exists(select 1 from private.review_activity_candidates(p_project) x where x.source_kind='commentary' and x.reply_id=d.id and (m.threads or x.mentioned))
  )

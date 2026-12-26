@@ -2224,7 +2224,7 @@ try{
   assert.equal((await actor(owner,()=>first("select public.set_project_announcement($1,null,0,'publish','A new chapter is out','Public body') data",[project.id]))).data,true);
   const post=await first("select id from private.project_announcements where project_id=$1",[project.id]);
   assert.equal((await actor(recipient,()=>first("select public.set_project_announcement_comment($1,$2,$3,0,'create','Good news',true) data",[publicId,post.id,crypto.randomUUID()]))).data,true);
-  const total=notificationsFlat?23:22;
+  const total=22;
   const widths=process.env.DRASHX_FILTER_WIDTH?[Number(process.env.DRASHX_FILTER_WIDTH)]:[320,390,768,1280];
   for(const width of widths)for(const scheme of ["light","dark"]){
    await serial(async()=>{for(const t of ["public.review_reply_receipts","private.article_activity_receipts","private.project_community_event_reads"])await q("delete from "+t+" where user_id=$1",[owner]);});
@@ -2237,8 +2237,8 @@ try{
    // Everything, newest first, with the count that the badge shows.
    assert.equal(await scope.getByRole("link",{name:`All projects (${total})`,exact:true}).getAttribute("aria-current"),"page");await badge(total);await fits();
    let shown=await keys();assert.equal(shown.length,20);assert(shown[0].startsWith("notification-comment-"),shown[0]);
-   const expected=["notification-commentary-"+elsewhere.id,"notification-article-"+articleReply.id,...(notificationsFlat?["notification-commentary-"+under.id]:[]),"notification-commentary-"+done.id,"notification-commentary-"+open.id];assert.deepEqual(shown.slice(1,1+expected.length),expected);
-   assert.equal(shown.includes("notification-commentary-"+under.id),notificationsFlat,"with branches on, a reply under a resolved one stays folded");
+   const expected=["notification-commentary-"+elsewhere.id,"notification-article-"+articleReply.id,"notification-commentary-"+done.id,"notification-commentary-"+open.id];assert.deepEqual(shown.slice(1,1+expected.length),expected);
+   assert(!shown.includes("notification-commentary-"+under.id),"a reply under a resolved one is settled with it");
    await row("commentary-"+done.id).getByText("Resolved").waitFor();await row("commentary-"+elsewhere.id).getByText("Unshared fixture",{exact:true}).waitFor();
    assert.equal(await p.locator("main").getByRole("combobox").count(),0);assert.equal(await p.getByText("Project updates",{exact:true}).count(),0);
    for(const target of [sw.locator("xpath=ancestor::label"),scope.getByRole("link").first(),row("commentary-"+open.id).getByRole("button")]){const box=await target.boundingBox();assert(box&&box.height>=(width<1024?44:32),JSON.stringify(box));}
@@ -2274,6 +2274,9 @@ try{
    // A reply opens at the exact place, is marked read, and comes back to the same view.
    await row("commentary-"+open.id).getByRole("button").click();await p.waitForURL(url=>url.pathname==="/projects/review-fixture/commentary/genesis/1"&&url.searchParams.get("reply")===String(open.id));
    const pane=width<768?p.getByRole("dialog",{name:"Commentary"}):p.getByRole("complementary",{name:"Commentary panel"});await p.waitForFunction(id=>document.activeElement?.getAttribute("data-commentary-reply")===String(id),open.id);
+   // A resolved reply, and anything under it, takes no new replies.
+   const canReplyTo=id=>pane.locator('[data-commentary-reply="'+id+'"]').first().locator('button[aria-label^="Reply to"]').count();
+   assert.equal(await canReplyTo(open.id),1);assert.equal(await canReplyTo(done.id),0);assert.equal(await canReplyTo(under.id),0);assert.equal(await pane.locator('[data-commentary-reply="'+under.id+'"] [aria-label="Resolved with parent"]').count(),1);
    await pane.getByRole("link",{name:"Return to review queue"}).click();await p.waitForURL(url=>url.pathname==="/review"&&url.searchParams.get("scope")==="project"&&url.searchParams.get("attention")==="1"&&url.hash==="#notification-commentary-"+open.id);
    await row("commentary-"+open.id).waitFor();assert.equal(await row("commentary-"+open.id).getByLabel("Unread").count(),0);
    await row("article-"+articleReply.id).getByRole("button").click();await p.waitForURL(url=>url.searchParams.get("note")===String(articleReply.id));await p.waitForFunction(id=>document.activeElement?.getAttribute("data-article-note")===String(id),articleReply.id);

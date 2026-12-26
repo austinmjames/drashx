@@ -74,19 +74,32 @@ begin
  perform set_config('request.jwt.claim.sub',outsider::text,true);
  if jsonb_array_length(pg_temp.list(null,false,null,null,50)->'items')<>0 or jsonb_array_length(pg_temp.list(p1,false,null,null,50)->'items')<>0 or public.open_my_notification('commentary:'||r1) is not null then raise exception 'Outsider saw a notification';end if;
  reset role;
- -- Reply branches off, as on the live site: each reply stands alone, and the count is still the badge.
+ -- Reply branches off, as on the live site: each open reply stands alone, one under a resolved reply is still settled, and the count is still the badge.
  update private.reply_branch_controls set enabled=false;delete from public.review_reply_receipts where user_id=owner;set local role authenticated;perform set_config('request.jwt.claim.sub',owner::text,true);
  s:=pg_temp.list(null,false,null,null,50);
- if (select array_agg(i->>'key' order by i->>'key' collate "C") from jsonb_array_elements(s->'items') i)<>(select array_agg(x order by x collate "C") from unnest(array['commentary:'||r1,'commentary:'||r2,'commentary:'||r3,'commentary:'||r4]) x) then raise exception 'Flat list wrong: %',s;end if;
+ if (select array_agg(i->>'key' order by i->>'key' collate "C") from jsonb_array_elements(s->'items') i)<>(select array_agg(x order by x collate "C") from unnest(array['commentary:'||r1,'commentary:'||r2,'commentary:'||r4]) x) then raise exception 'Flat list wrong: %',s;end if;
  select coalesce(sum(attention),0) into badge from public.review_activity_project_attention();
- if (s->>'waiting')::bigint<>3 or badge<>3 then raise exception 'Flat count and badge differ: % %',s->>'waiting',badge;end if;
- if jsonb_array_length(pg_temp.list(null,true,null,null,50)->'items')<>3 or exists(select 1 from jsonb_array_elements(pg_temp.list(null,true,null,null,50)->'items') i where (i->>'resolved')::boolean) then raise exception 'Flat attention shows a resolved reply';end if;
+ if (s->>'waiting')::bigint<>2 or badge<>2 then raise exception 'Flat count and badge differ: % %',s->>'waiting',badge;end if;
+ if jsonb_array_length(pg_temp.list(null,true,null,null,50)->'items')<>2 or exists(select 1 from jsonb_array_elements(pg_temp.list(null,true,null,null,50)->'items') i where (i->>'resolved')::boolean) then raise exception 'Flat attention shows a resolved reply';end if;
  s2:=public.open_my_notification('commentary:'||r2);
  if s2->>'reply_id'<>r2::text or (select count(*) from public.review_reply_receipts where user_id=owner)<>1 then raise exception 'Flat open failed';end if;
+ -- Nothing new goes under a resolved reply, at any depth, until it is reopened. The commentary itself still takes replies.
+ perform set_config('request.jwt.claim.sub',friend::text,true);
+ foreach a in array array[r2,r3] loop
+  begin insert into public.project_commentary_discussions(commentary_id,author_id,body,reply_to_id) values(n1,friend,'late',a);raise exception 'not blocked';
+  exception when invalid_parameter_value then if sqlerrm<>'This reply is resolved' then raise;end if;end;
+ end loop;
+ insert into public.project_commentary_discussions(commentary_id,author_id,body) values(n1,friend,'fresh') returning id into a;
+ perform set_config('request.jwt.claim.sub',owner::text,true);
+ update public.project_commentary_discussions set resolved_at=null where id=r2;
+ if (pg_temp.list(null,false,null,null,50)->>'waiting')::int<>5 then raise exception 'Reopening did not bring back the replies under it: %',pg_temp.list(null,false,null,null,50);end if;
+ insert into public.project_commentary_discussions(commentary_id,author_id,body,reply_to_id) values(n1,owner,'after reopening',r3);
+ update public.project_commentary_discussions set resolved_at=now() where id=r2;
+ delete from public.project_commentary_discussions where id=a;
  -- Reply threads off too, the oldest mode.
  reset role;update private.reply_thread_controls set enabled=false;set local role authenticated;
  s:=pg_temp.list(null,false,null,null,50);select coalesce(sum(attention),0) into badge from public.personal_review_project_attention();
- if jsonb_array_length(s->'items')<>4 or (s->>'waiting')::bigint<>badge then raise exception 'Oldest mode wrong: % %',badge,s;end if;
+ if jsonb_array_length(s->'items')<>3 or (s->>'waiting')::bigint<>badge then raise exception 'Oldest mode wrong: % %',badge,s;end if;
  perform set_config('request.jwt.claim.sub',outsider::text,true);
  if jsonb_array_length(pg_temp.list(null,false,null,null,50)->'items')<>0 or public.open_my_notification('commentary:'||r2) is not null then raise exception 'Outsider saw a flat notification';end if;
  reset role;

@@ -102,6 +102,7 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
       if(form.has("replyTo")&&(!await nestedRepliesAvailable(supabase)||!replyTo))return error("Choose an available reply target.");
       const result = await supabase.from("project_commentary_discussions").insert({ commentary_id: entry, author_id: user.id, body, ...(mentionTargets?{mention_targets:mentionTargets}:{}), ...(replyTo?{reply_to_id:replyTo}:{}) });
       if(result.error?.code==="42501")return error("This reply is unavailable. Your draft is still here.");
+      if(result.error?.message==="This reply is resolved")return error("That reply is resolved. Reopen it to reply.");
       if(replyTo&&result.error&&["22023","42703","PGRST204"].includes(result.error.code))return error("That reply target is no longer available. Cancel or choose another reply.");
       failed = Boolean(result.error);
       message = "Reply posted.";
