@@ -24,7 +24,11 @@ import { MoreProfileActions } from "./block-profile";
 import { readProfileRecommendations, RecommendationList } from "./profile-recommendations";
 import { Skeleton } from "@/app/components/skeleton";
 
-export const metadata: Metadata={title:"Public profile · DrashX",robots:{index:false,follow:true}};
+import {readPublicProfileShare} from "@/lib/public-identity-share-data";
+import {identityShareMetadata} from "@/lib/public-identity-share-metadata";
+export async function generateMetadata({params}:{params:Promise<{handle:string}>}):Promise<Metadata>{
+  return identityShareMetadata("profile",await readPublicProfileShare((await params).handle));
+}
 
 /** Edit for the person themselves; Message, Follow and the rest for everyone else. Share is for all: the page is already public. */
 async function ProfileActions({handle,name,saved}:{handle:string;name:string;saved:boolean}){

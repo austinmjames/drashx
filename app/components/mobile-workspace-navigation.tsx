@@ -39,12 +39,12 @@ export function MobileWorkspaceNavigation({primary,pathname,profileCurrent,setti
   useEffect(()=>{dialog.current?.close();},[pathname]);
   useEffect(()=>{const media=matchMedia("(min-width:1280px)");const change=()=>{if(media.matches)dialog.current?.close();};media.addEventListener("change",change);return()=>media.removeEventListener("change",change);},[]);
   const tabContent=(Icon:LucideIcon,label:string,current?:boolean,disabled?:boolean,badge?:number)=><>
-    <span className={`relative flex size-8 items-center justify-center rounded-full ${current?"[--review-badge-keyline:var(--md-sys-color-surface-high)]":"[--review-badge-keyline:var(--md-sys-color-surface-container)] group-hover:[--review-badge-keyline:var(--md-sys-color-surface-high)]"}`}>
+    {label==="Profile"&&ownerAvatar?<ProfileAvatar style={ownerAvatar} variant="navigation" className="size-9"/>:<span className={`relative flex size-8 items-center justify-center rounded-full ${current?"[--review-badge-keyline:var(--md-sys-color-surface-high)]":"[--review-badge-keyline:var(--md-sys-color-surface-container)] group-hover:[--review-badge-keyline:var(--md-sys-color-surface-high)]"}`}>
       <span data-review-icon={label==="Notifications"?"":undefined} className="relative inline-flex size-5 items-center justify-center">
-        {label==="Profile"&&ownerAvatar?<ProfileAvatar style={ownerAvatar} className="size-7"/>:<Icon className="size-5" aria-hidden="true"/>}<ReviewCountBadge count={badge} overIcon/>
+        <Icon className="size-5" aria-hidden="true"/><ReviewCountBadge count={badge} overIcon/>
       </span>
       {disabled&&<LockKeyhole className="absolute end-0 top-0 size-3" aria-hidden="true"/>}
-    </span><span className={hint}>{label}</span>
+    </span>}<span className={hint}>{label}</span>
   </>;
   const direct=(d:ProjectDestination)=> d.href?<GuardedWorkspaceLink href={d.href} prefetch={false} title={d.label} className={tab} aria-label={d.attentionLabel??(d.badge?`${d.label}, ${d.badge} items need review`:undefined)} aria-current={d.current?"page":undefined}>{tabContent(guest&&d.id==="reader"?semanticIcons.books:d.id==="review"?semanticIcons.notifications:icons[d.id],d.label,d.current,false,d.badge)}</GuardedWorkspaceLink>:<button type="button" className={tab+" opacity-60"} disabled aria-disabled="true" title={d.label} aria-label={`${d.label} unavailable`}>{tabContent(icons[d.id],d.label,false,true)}</button>;
   return <>

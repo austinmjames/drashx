@@ -118,6 +118,8 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
     options.translation && sources.has("he") && "Base English for the Hebrew Bible: JPS 1917, public domain.",
     options.translation && sources.has("grc") && "Base English for the New Testament: World English Bible, public domain.",
   ].filter((credit): credit is string => Boolean(credit)).map(credit => ({ html: `<p>${escapePrint(credit)}</p>`, notes: [] }));
+  // Edition metadata supplements, never replaces, the existing original attribution.
+  if(options.translation)sourceCredits.push(...(data.namedTranslationCredits??[]).map(credit=>({html:`<p>${isolatedText(credit)}</p>`,notes:[]})));
   const contributed = options.credits?.map(credit => `${exportCreditLabel(credit)}: ${credit.name}`);
   const titleText = f.title || data.title;
   const titleMain = (lines: string[]): PrintBlock => ({

@@ -6,14 +6,15 @@ import assert from "node:assert/strict";
 // to delete; their id, address and title are in the log. (#671)
 const applied=count=>`${count} replacements applied.`;
 
-/** `run` is the workflow run, `mark` names the step for the log if something fails. */
-export async function verifyStagedFindReplace(page,origin,width,run,mark) {
+/** Writes only a run-specific synthetic project; identity verified by trusted caller. */
+export async function createStagedQaProject(page,origin,width,run,tag,mark) {
  assert.match(String(run??""),/^\d{1,20}(-\d{1,3})?$/,"a workflow run is needed for a project of its own");
- const title=`QA 671 ${run} ${width}`,main=page.getByRole("main"),fits=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
+ assert.match(tag,/^(671|672 bulk|672 manual)$/,"only approved synthetic project prefixes");
+ const title=`QA ${tag} ${run} ${width}`,main=page.getByRole("main");
  mark("own project");
  await page.goto(origin+"/projects/new");await main.getByLabel("Project name",{exact:true}).fill(title);
  await main.getByRole("button",{name:"Create project",exact:true}).click();
- await page.waitForURL(url=>url.origin===origin&&/^\/projects\/qa-671-[a-z0-9-]+$/.test(url.pathname));
+ await page.waitForURL(url=>url.origin===origin&&url.pathname===`/projects/${title.toLowerCase().replaceAll(" ","-")}`);
  const slug=new URL(page.url()).pathname.split("/")[2];
  assert(slug===title.toLowerCase().replaceAll(" ","-"),"not this run's own project");
  console.log(`${width}: created synthetic project "${title}", address ${slug}`);
@@ -23,6 +24,12 @@ export async function verifyStagedFindReplace(page,origin,width,run,mark) {
  await page.locator('input[name="public_name"]').waitFor();
  console.log(`${width}: synthetic project id ${await own.count()===1?await own.locator('input[name="project"]').getAttribute("value"):"not shown, use the address"}`);
 
+ return {slug,title};
+}
+/** `run` is the workflow run, `mark` names the step for the log if something fails. */
+export async function verifyStagedFindReplace(page,origin,width,run,mark) {
+ const {slug,title}=await createStagedQaProject(page,origin,width,run,"671",mark);
+ const main=page.getByRole("main"),fits=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
  const find=main.getByRole("textbox",{name:"Find",exact:true}),translation=main.getByRole("combobox",{name:"Translation",exact:true}),results=main.getByRole("region",{name:"Matches",exact:true});
  const undoLast=main.getByRole("button",{name:/^Undo last replacement/}),undone=main.getByText("Replacement undone.",{exact:true});
  const tool=async()=>{await page.goto(`${origin}/projects/${slug}/find-replace`);await find.waitFor();};
