@@ -50,6 +50,28 @@ $$;
 revoke all on function public.editable_translation_works() from public, anon, service_role;
 grant execute on function public.editable_translation_works() to authenticated;
 
+-- The same rule at the tables, so a direct write cannot go around the functions.
+-- Deleting stays allowed, and so do changes that leave the wording alone (such as
+-- clearing the editor's name when an account is deleted).
+create function private.guard_editable_collection() returns trigger
+language plpgsql security definer set search_path='' as $$
+begin
+  if tg_op='UPDATE' and tg_table_name='project_verse_translations'
+     and (to_jsonb(new)-array['updated_by','updated_at','base_translation_id'])=(to_jsonb(old)-array['updated_by','updated_at','base_translation_id']) then
+    return new;
+  end if;
+  if not exists (select 1 from public.verses v join public.chapters c on c.id=v.chapter_id join public.books b on b.id=c.book_id
+     join public.works w on w.id=b.work_id where v.id=new.verse_id and private.editable_translation(w.slug) is not null) then
+    raise exception 'This text cannot be edited' using errcode='42501';
+  end if;
+  return new;
+end $$;
+revoke all on function private.guard_editable_collection() from public, anon, authenticated, service_role;
+create trigger editable_collection_only before insert or update on public.project_verse_translations
+for each row execute function private.guard_editable_collection();
+create trigger editable_collection_only before insert or update on public.project_verse_translation_footnotes
+for each row execute function private.guard_editable_collection();
+
 -- The functions below are unchanged apart from asking the rule above.
 -- The two unnamed saves at the end now also refuse a work with no editable base;
 -- before, a direct request could store an edit on a read-only text.

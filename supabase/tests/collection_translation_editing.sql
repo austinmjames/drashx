@@ -25,6 +25,7 @@ select set_config('dx.c.p',(select id::text from public.projects where slug='col
  set_config('dx.c.base',(select md5(string_agg(x.body,'|' order by x.verse_id)) from public.verse_translations x join public.verses v on v.id=x.verse_id where v.osis_id like 'TestNe.%'),true);
 create function pg_temp.refused(q text) returns boolean language plpgsql as $$begin execute q;return false;
 exception when undefined_function or undefined_column or undefined_table or syntax_error then raise;when others then return true;end$$;
+create function pg_temp.why(q text) returns text language plpgsql as $$begin execute q;return null;exception when others then return sqlerrm;end$$;
 
 -- Editions that forbid changes, or are not loaded, cannot be switched on.
 do $$begin
@@ -34,12 +35,24 @@ end$$;
 
 -- Off, as shipped: every way in is closed and leaves nothing behind.
 set local role authenticated;select set_config('request.jwt.claim.sub','72000000-0000-4000-8000-000000000001',true);
-do $$declare p bigint:=current_setting('dx.c.p')::bigint;w bigint:=current_setting('dx.c.w')::bigint;v bigint:=current_setting('dx.c.v1')::bigint;begin
+do $$declare p bigint:=current_setting('dx.c.p')::bigint;w bigint:=current_setting('dx.c.w')::bigint;v bigint:=current_setting('dx.c.v1')::bigint;g bigint:=current_setting('dx.c.g')::bigint;begin
  if public.editable_translation_works()<>'[{"work":"nt","translation":"web"},{"work":"tanakh","translation":"jps-1917"}]'::jsonb then raise exception 'Shipped list wrong: %',public.editable_translation_works();end if;
  if not pg_temp.refused(format($q$select public.studio_save_translation_base(%s,'test-nephi',1,%s,'Mine','[]','standard')$q$,p,v))
   or not pg_temp.refused(format($q$select public.studio_save_translation_checked(%s,'test-nephi',1,%s,'Mine','[]','standard',null,'[]')$q$,p,v))
   or not pg_temp.refused(format($q$select public.studio_save_named_translation_checked(%s,%s,null,'Mine','test-nephi',1,%s,'Mine','[]','standard',null,'[]')$q$,p,w,v))
   or not pg_temp.refused(format($q$select public.studio_save_named_translation_metadata_checked(%s,%s,'Mine','test-nephi',1,%s,'Mine','[]','standard',null,'[]',null,null)$q$,p,w,v)) then raise exception 'A closed collection was edited';end if;
+ -- The tables themselves refuse too, for an editor writing past the functions, but the Bible stays open.
+ if pg_temp.why(format($q$insert into public.project_verse_translations(project_id,verse_id,body,is_edited,updated_by) values(%s,%s,'Mine',true,auth.uid())$q$,p,v)) is distinct from 'This text cannot be edited'
+  or pg_temp.why(format($q$insert into public.project_verse_translations(project_id,verse_id,body,is_edited,updated_by) values(%s,%s,'Mine',false,auth.uid())$q$,p,v)) is distinct from 'This text cannot be edited' then raise exception 'A direct insert reached a closed collection';end if;
+ insert into public.project_verse_translations(project_id,verse_id,body,is_edited,updated_by) values(p,g,'Direct',true,auth.uid());
+ insert into public.project_verse_translation_footnotes(project_id,verse_id,sort_order,body) values(p,g,1,'Note');
+ update public.project_verse_translations set body='Direct again' where project_id=p and verse_id=g;
+ if not found then raise exception 'A direct Bible edit was refused';end if;
+ if pg_temp.why(format($q$update public.project_verse_translations set verse_id=%s where project_id=%s and verse_id=%s$q$,v,p,g)) is distinct from 'This text cannot be edited'
+  or pg_temp.why(format($q$update public.project_verse_translation_footnotes set verse_id=%s where project_id=%s and verse_id=%s$q$,v,p,g)) is distinct from 'This text cannot be edited' then raise exception 'A Bible edit was moved to a closed collection';end if;
+ perform public.studio_save_translation_base(p,'genesis',1,g,null,'[]','standard');
+ if exists(select 1 from public.project_verse_translations where project_id=p and verse_id=g and is_edited) then raise exception 'Resetting a Bible verse failed';end if;
+ delete from public.project_verse_translation_footnotes where project_id=p;delete from public.project_verse_translations where project_id=p;
  if jsonb_array_length(public.my_project_named_translations(p,w)->'items')<>0 then raise exception 'A closed collection is offered';end if;
  if exists(select 1 from public.project_verse_translations where project_id=p) then raise exception 'A refused save left a row';end if;
 end$$;
@@ -71,6 +84,9 @@ do $$begin
  -- Switching it off closes editing and keeps the work.
  update private.editable_translations set enabled=false where work_slug='book-of-mormon';
  if not exists(select 1 from public.project_verse_translations where verse_id=current_setting('dx.c.v1')::bigint and body='My wording') then raise exception 'Switching off lost work';end if;
+ -- Work kept from before cannot be reworded, but its editor's account can still go.
+ if pg_temp.why(format($q$update public.project_verse_translations set body='Changed' where verse_id=%s$q$,current_setting('dx.c.v1'))) is distinct from 'This text cannot be edited' then raise exception 'A closed row was reworded';end if;
+ update public.project_verse_translations set updated_by=null where verse_id=current_setting('dx.c.v1')::bigint;
  if has_table_privilege('authenticated','private.editable_translations','select') or has_function_privilege('anon','public.editable_translation_works()','execute') then raise exception 'Rule is exposed';end if;
 end$$;
 rollback;

@@ -27,7 +27,7 @@ Branch `claude/collection-translations`, from main. **Run migration `20261226030
 - One list now says which texts a project can translate and from which edition. It replaces the Bible-only checks repeated in thirteen database functions.
 - Only the Tanakh and New Testament are on, so nothing changes for anyone yet. The Book of Mormon (1920 edition) is listed and off.
 - An edition whose license forbids changes, such as ClearQuran, cannot be switched on. Base texts are never written.
-- A direct request can no longer store an edit on a read-only text. The editor never offered this, but the database accepted it.
+- A direct request can no longer store an edit on a read-only text. The editor never offered this, but the database accepted it. The translation and footnote tables now refuse it too, not only the save functions.
 - Not included yet: Find & Replace for other collections, and starting a project from one (#670). (#502)
 
 ### Start a project from your own translation, awaiting review
