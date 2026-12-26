@@ -92,9 +92,9 @@ begin
         or new.id is distinct from old.id then
       raise exception 'Reply thread identity cannot be changed' using errcode='42501';
     end if;
-    -- A resolved reply is read-only, and so is everything under it. One update may still reopen a reply and change it.
+    -- A resolved reply is read-only, and so is everything under it. Reopening is always its own step.
     if (new.body is distinct from old.body or new.mention_targets is distinct from old.mention_targets)
-        and exists(select 1 from private.commentary_resolution_source(old.id) s where s.reply_id<>old.id or new.resolved_at is not null) then
+        and private.commentary_effective_resolution(old.id) is not null then
       raise exception 'This reply is resolved' using errcode='22023';
     end if;
     return new;

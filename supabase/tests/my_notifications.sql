@@ -135,12 +135,13 @@ begin
   if (select array_agg(i->>'key') from jsonb_array_elements(s->'items') i where i->>'kind'='article')<>array['article:'||beside] then raise exception '%: a settled article reply is listed: %',mode,s;end if;
   if public.open_my_notification('article:'||child) is not null or public.open_my_notification('article:'||tagged) is not null then raise exception '%: a settled article reply opened',mode;end if;
  end loop;
- -- A resolved reply, and one under it, is read-only even for its author. Reopened, it can be edited again.
+ -- A resolved reply, and one under it, is read-only even for its author, and even in the update that reopens it. Reopened, it can be edited again.
  update public.project_commentary_discussions set resolved_at=now() where id=own;
  perform set_config('request.jwt.claim.sub',friend::text,true);
  begin update public.project_commentary_discussions set body='late' where id=own;raise exception 'not blocked';exception when invalid_parameter_value then if sqlerrm<>'This reply is resolved' then raise;end if;end;
  begin update public.project_commentary_discussions set body='late' where body='under settled';raise exception 'not blocked';exception when invalid_parameter_value then if sqlerrm<>'This reply is resolved' then raise;end if;end;
  perform set_config('request.jwt.claim.sub',owner::text,true);
+ begin update public.project_commentary_discussions set body='late',resolved_at=null where id=own;raise exception 'not blocked';exception when invalid_parameter_value then if sqlerrm<>'This reply is resolved' then raise;end if;end;
  update public.project_commentary_discussions set resolved_at=null where id=own;
  perform set_config('request.jwt.claim.sub',friend::text,true);update public.project_commentary_discussions set body='edited again' where id=own;
  if (select body from public.project_commentary_discussions where id=own)<>'edited again' then raise exception 'Reopened reply not editable';end if;

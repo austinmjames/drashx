@@ -57,7 +57,9 @@ do $$ declare
  other_id bigint;
 begin
  perform public.studio_save_commentary(pid,v,note_id,'lemma','Permission note','Admin revised commentary','{"type":"doc"}',null,'[]');
- update public.project_commentary_discussions set body='Admin revised reply', resolved_at=null where body='Consultant edit';
+ -- Reopening is its own step (#449).
+ update public.project_commentary_discussions set resolved_at=null where body='Consultant edit';
+ update public.project_commentary_discussions set body='Admin revised reply' where body='Consultant edit';
  if not exists(select 1 from public.commentaries where id=note_id and body='Admin revised commentary'
    and author_id='22222222-2222-4222-8222-222222222222') then raise exception 'Admin edit changed or failed to preserve commentary authorship'; end if;
  if not exists(select 1 from public.project_commentary_discussions where body='Admin revised reply' and resolved_at is null
