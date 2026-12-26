@@ -140,7 +140,14 @@ try {
       if(process.env.DRASHX_SEARCH_SHOTS)await page.screenshot({path:process.env.DRASHX_SEARCH_SHOTS+"/resources-menu-"+width+".png"});
       await page.keyboard.press("End");await page.keyboard.press("ArrowUp");assert(await menu.getByRole("menuitemradio",{name:"Resources",exact:true}).evaluate(el=>el===document.activeElement));await page.keyboard.press("Enter");
       await menu.waitFor({state:"hidden"});assert.equal(await selector.getAttribute("aria-label"),"Search type: Resources");assert.equal((await selector.textContent()).trim(),"");
-      await input.fill("map Jerusalem");const place=results.getByRole("option").filter({hasText:"Jerusalem"}).first();await place.waitFor();
+      // A collection's name leads to its first chapter, inside the current project when there is one.
+      for(const [words,title,detail,path] of [["new testament","New Testament",/^Matthew 1$/,owner?"/projects/search-fixture/commentary/matthew/1":"/read/matthew/1"],...(owner?[]:[["Book of Mormon","Book of Mormon",/^1 Nephi 1$/,"/read/1-nephi/1"]])]){
+        await type("All");await input.fill(words);const top=results.getByRole("option").first();await top.getByText(title,{exact:true}).waitFor();await top.getByText(detail).waitFor();
+        if(process.env.SHOTS)await page.screenshot({path:`${process.env.SHOTS}/collection-${width}-${words.split(" ")[0].toLowerCase()}${owner?"-project":""}.png`});
+        await input.press("Enter");await page.waitForURL(url=>url.pathname===path);
+        await page.goto(base+(owner?"/projects/search-fixture/commentary/genesis/1":"/read/genesis/1"));
+      }
+      await type("Resources");await input.fill("map Jerusalem");const place=results.getByRole("option").filter({hasText:"Jerusalem"}).first();await place.waitFor();
       assert(await results.getByRole("group",{name:"Resources",exact:true}).isVisible());assert.equal(await results.getByRole("group",{name:"Verse",exact:true}).count(),0);
       assert(await results.getByRole("option").evaluateAll(nodes=>nodes.length<=4&&nodes.every(n=>n.getBoundingClientRect().height>=44)));
       if(width<768)await place.tap();else{await input.press("ArrowDown");await input.press("Enter");}

@@ -4,6 +4,12 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 25, 2026
 
+### Search opens a collection by name, awaiting review
+Branch `claude/collection-search`, from main. No migration.
+
+- Typing "Book of Mormon", "Torah", "New Testament", "Quran" and similar names offers that collection at its first chapter, and Enter opens it. Inside a project it stays in the project.
+- Common other names work, including Hebrew and Arabic. A book, verse or Torah portion still comes first, and texts that are not loaded are not offered.
+
 ### Public page headers, awaiting review
 Branch `claude/public-headers`, from main. **Run migration `20261225210000_public_headers.sql` first**; without it the pages work, but show no joined date and no project Edit.
 
