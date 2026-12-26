@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { StatusNotice } from "@/app/components/status-notice";
 import { PageHeader } from "@/app/components/page-header";
 import {Suspense} from "react";
@@ -39,7 +40,7 @@ async function Content({params,searchParams}:Props){
   const {data,error}=await supabase.rpc("set_research_publication",{p_project:projectId,p_kind:kind,p_id:id,p_revision:revision,p_reviewed:mode==="publish"?reviewed:null,p_publish:mode==="publish"});
   redirect(path+"?result="+(!error&&data===true?(mode==="publish"?"published":"withdrawn"):"failed"));
  }
- return <main className="mx-auto grid w-full min-w-0 max-w-4xl gap-4 px-4 py-5 sm:px-6"><PageHeader title={`Publish ${kind}`} back={{href:back,label:"Back to research"}}/>
+ return <main className={pageFrame()}><PageHeader title={`Publish ${kind}`} back={{href:back,label:"Back to research"}}/>
  {result&&(result==="failed"?<StatusNotice tone="error" retry>Could not update publication. Reload and review the latest version.</StatusNotice>:<StatusNotice tone="success">{result==="published"?"Public snapshot saved.":"Public access removed."}</StatusNotice>)}
  <section className="grid gap-3 rounded-2xl bg-md-surface-container p-4"><h2 className="font-semibold">{publicId?"Publication":"Private research"}</h2>{publicId&&<><Link prefetch={false} className="min-h-11 wrap-anywhere underline text-fg-primary" href={`/published-research/${publicId}`}>{siteUrl()}/published-research/{publicId}</Link>{published&&preview&&published.sourceRevision!==preview.sourceRevision&&<p className="text-sm">The public snapshot is an earlier version. Review and publish again to update it.</p>}<form action={publish}><ResearchPublishButton mode="withdraw" label="Remove public access"/></form></>}
  {!canPublish&&<p className="text-sm text-fg-secondary">Publishing is unavailable until the feature and public project page are enabled and the source evidence is valid.</p>}</section>

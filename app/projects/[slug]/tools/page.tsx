@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { PageHeader } from "@/app/components/page-header";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
@@ -14,7 +15,7 @@ export default function Page({ params }: Props) {
 }
 async function Tools({ params }: Props) {
   const { slug } = await params, { canEdit } = await requireProjectTools(slug), base = `/projects/${encodeURIComponent(slug)}`;
-  return <main className="mx-auto grid w-full min-w-0 max-w-3xl content-start gap-4 px-4 py-5 sm:px-6">
+  return <main className={pageFrame()}>
     <PageHeader title="Project tools" back={{href:base,label:"Back to project"}}/>
     <ul className="min-w-0 divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">
       {PROJECT_TOOLS.filter(tool => tool.key !== "history" || canEdit).map(tool => { const Icon = toolIcons[tool.key]; return <li key={tool.key}>

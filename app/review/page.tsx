@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
+import { pageFrame } from "@/app/components/page-frame";
 import { PageHeader } from "@/app/components/page-header";
 import { PageLoading } from "@/app/components/page-loading";
 import { PendingRouteLink } from "@/app/components/pending-route-link";
@@ -67,7 +68,7 @@ async function Notifications({ searchParams }: { searchParams: Search }) {
   const authors = (page?.people ?? []).flatMap(({ id, projectId }) => { const name = people.get(`${projectId}:${id}`)?.name; return name ? [{ value: id, label: name }] : []; }).sort((a, b) => a.label.localeCompare(b.label));
   const narrow = query.unread || query.type || query.person || query.only;
   const scopes = [{ scope: "project", label: "This project" }, { scope: "all", label: "All projects" }] as const;
-  return <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-6">
+  return <main className={pageFrame()}>
     <PageHeader title="Notifications" actions={messages && <MessagesLink unread={messages.unread} />} />
     {current && <nav aria-label="Notification projects" className={`${segmentTrackClass} flex`}>
       {scopes.map(({ scope, label }) => <PendingRouteLink key={scope} className={`${segmentClass} flex-1`} href={notificationsHref({ ...first, scope, ...(scope === "project" ? { only: undefined } : {}) })} prefetch={false} aria-current={query.scope === scope ? "page" : undefined}>

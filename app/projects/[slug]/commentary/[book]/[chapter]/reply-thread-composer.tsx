@@ -6,7 +6,7 @@ import type { MentionTarget } from "@/lib/personal-review";
 import { focusInCommentaryPane } from "./commentary-pane-focus";
 import { ReplyComposer } from "./reply-composer";
 import type { StudioResult } from "./studio-actions";
-import { StudioActionForm } from "./studio-editor";
+import { StudioActionForm } from "./studio-action-form";
 
 type Target={id:number;label:string};
 type ThreadContext={

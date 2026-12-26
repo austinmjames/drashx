@@ -81,8 +81,8 @@ export function ExportCreditsFields({ credits, onChange, catalog, canManage=true
                 }}><X aria-hidden="true" className="size-4" /></button>}
             </fieldset>
             {canManage&&credits.length>1&&<div className="flex justify-end gap-1">
-              <button type="button" aria-label={`Move credit ${index+1} up`} disabled={index===0} onClick={()=>move(index,-1)} className="size-11 inline-flex items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronUp aria-hidden="true" className="size-4"/></button>
-              <button type="button" aria-label={`Move credit ${index+1} down`} disabled={index===credits.length-1} onClick={()=>move(index,1)} className="size-11 inline-flex items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronDown aria-hidden="true" className="size-4"/></button>
+              <button type="button" aria-label={`Move credit ${index+1} up`} disabled={index===0} onClick={()=>move(index,-1)} className="size-11 inline-flex items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronUp aria-hidden="true" className="size-4"/></button>
+              <button type="button" aria-label={`Move credit ${index+1} down`} disabled={index===credits.length-1} onClick={()=>move(index,1)} className="size-11 inline-flex items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronDown aria-hidden="true" className="size-4"/></button>
             </div>}
           </li>
         ))}

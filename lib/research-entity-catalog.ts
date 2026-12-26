@@ -27,7 +27,6 @@ function loaded(){
 }
 export function researchCatalog(){return loaded().data;}
 export function readResearchEntity(id:unknown){return typeof id==="string"&&entityIdPattern.test(id)?loaded().byId.get(id)??null:null;}
-export const researchPageSize=pageSize;
 export type ResearchSearchKind="all"|EntityKind;
 function summarize(entity:ResearchEntity):ResearchEntitySummary{
  return {id:entity.id,kind:entity.kind,name:entity.name,aliases:entity.aliases.slice(0,6),forms:entity.forms.slice(0,4),

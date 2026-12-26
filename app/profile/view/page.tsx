@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { PageHeader } from "@/app/components/page-header";
 import { infoPillClass } from "@/app/components/neutral-pill";
 import { actionButtonClass } from "@/app/components/action-button";
@@ -22,7 +23,7 @@ async function OwnerProfile({searchParams}:{searchParams:Promise<{saved?:string}
   const [result,query,usernameResult,bookstoreResult]=await Promise.all([supabase.from("public_profile_drafts").select(fields).eq("user_id",user.id).maybeSingle().returns<ProfileDraft|null>(),searchParams,supabase.rpc("my_username_status"),supabase.from("public_profile_drafts").select("bookstore_url,show_bookstore_public").eq("user_id",user.id).maybeSingle()]);
   const href=result.error?null:publicProfileHref(result.data??emptyDraft);
   if(href)redirect(href+(query.saved==="1"?"?saved=1":""));
-  return <main className="mx-auto grid w-full max-w-3xl min-w-0 flex-1 content-start gap-3 px-4 py-6 sm:px-6">
+  return <main className={pageFrame()}>
     <PageHeader title="Profile" status={<span className={infoPillClass}><LockKeyhole aria-hidden="true" className="size-3.5"/>Private</span>} actions={<Link href="/profile" prefetch={false} aria-label="Edit profile" title="Edit profile" className={actionButtonClass("quiet",true)}><Pencil className="size-5" aria-hidden="true"/></Link>}/>
     {query.saved==="1"&&<RedirectSuccessToast message="Profile saved." parameter="saved"/>}
     {result.error?<StatusNotice tone="warning" retry>Your profile could not be loaded.</StatusNotice>:<>
@@ -31,4 +32,4 @@ async function OwnerProfile({searchParams}:{searchParams:Promise<{saved?:string}
     </>}
   </main>;
 }
-export default function Page(props:Parameters<typeof OwnerProfile>[0]){return <Suspense fallback={<main aria-busy="true" className="mx-auto w-full max-w-3xl p-4"><Skeleton className="h-48 w-full"/></main>}><OwnerProfile {...props}/></Suspense>;}
+export default function Page(props:Parameters<typeof OwnerProfile>[0]){return <Suspense fallback={<main aria-busy="true" className={pageFrame()}><Skeleton className="h-48 w-full"/></main>}><OwnerProfile {...props}/></Suspense>;}

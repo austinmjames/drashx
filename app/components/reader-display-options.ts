@@ -26,10 +26,6 @@ function subscribe(listener: () => void) {
 }
 const serverSnapshot = () => null;
 
-export function useChapterDisplayOptions(path: string) {
-  return useSyncExternalStore(subscribe, () => optionsByPath.get(path.replace(/\/$/, "")) ?? null, serverSnapshot);
-}
-
 export function chapterDisplayOptions(chapter: ReaderChapter): ChapterDisplayOptions {
   const available = new Set(chapter.verses.flatMap(verse => Object.keys(verse.publicTranslationTexts ?? {})));
   return {

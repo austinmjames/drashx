@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { Skeleton } from "@/app/components/skeleton";
 
 const variants = {
@@ -10,7 +11,7 @@ const variants = {
 /** Same shapes for streamed navigation and the page's Suspense boundary. */
 export function ProjectLoading({ view }: { view: keyof typeof variants }) {
   return <main aria-busy="true" aria-label={variants[view]}
-    className={`mx-auto grid w-full min-w-0 flex-1 content-start px-4 sm:px-6 ${view==="detail"?"max-w-4xl gap-3 py-3 sm:gap-4 sm:py-6":view==="invite"?"max-w-md gap-4 py-8 sm:py-12":"max-w-2xl gap-4 py-8 sm:py-12"}`}>
+    className={pageFrame(view === "detail" ? "split" : view === "invite" ? "narrow" : "reading")}>
     <div className="flex flex-wrap items-center justify-between gap-3">
       <Skeleton className="h-9 w-40 max-w-full" />
       {view === "list" && <Skeleton className="h-12 w-36 max-w-full !rounded-full" />}{view==="detail"&&<Skeleton className="h-11 w-32 max-w-full !rounded-full"/>}

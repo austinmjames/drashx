@@ -1,4 +1,5 @@
 "use client";
+import { EmptyState } from "@/app/components/empty-state";
 
 import { Switch } from "@/app/components/switch";
 import { Segmented } from "@/app/components/segmented";
@@ -90,7 +91,7 @@ export function MapEditor({project,maps,evidence,world,regions,canEdit,slug="",c
  {selected&&!editing&&canPublish&&slug&&<Link href={`/projects/${encodeURIComponent(slug)}/research-publication/map/${selected.id}`} className={button+" w-fit"} prefetch={false}>Public map settings</Link>}
  {editing&&<div className="grid gap-2"><FormLock pending={busy}><label className={fieldClass}>Map title<input className={inputClass} maxLength={120} value={title} onChange={e=>setTitle(e.target.value)}/></label></FormLock><div className="flex flex-wrap gap-2"><IconAction type="button" action="save" label="Save map" pending={busy} disabled={!title.trim()} onClick={()=>void persist()}/><button className={button} disabled={busy} onClick={()=>choose(selected)}>Cancel</button><button className={button} disabled={busy||!history.length} onClick={undo}><Undo2 size={16}/>Undo edit</button></div></div>}
  {message&&(error?<StatusNotice tone="error">{message}</StatusNotice>:<StatusLine>{message}</StatusLine>)}
- {!selected&&!editing?<p className="rounded-2xl bg-md-surface-container p-4">No maps yet.</p>:<FormLock pending={busy}><div className="grid min-w-0 items-start gap-4 lg:grid-cols-2"><div className="grid min-w-0 gap-3">
+ {!selected&&!editing?<EmptyState>No maps yet.</EmptyState>:<FormLock pending={busy}><div className="grid min-w-0 items-start gap-4 lg:grid-cols-2"><div className="grid min-w-0 gap-3">
  {editing&&<div className="flex flex-wrap items-center gap-2"><button type="button" className={actionButtonClass(placing?"primary":"tonal")} aria-pressed={placing} disabled={doc.points.length>=80} onClick={()=>setPlacing(v=>!v)} onKeyDown={e=>{if(e.key==="Escape")setPlacing(false);}}><MapPin size={16} aria-hidden="true"/>Drop pin</button>{placing&&<><button type="button" className={button} onClick={()=>dropPin([viewport.view.x+world.width/viewport.view.zoom/2,viewport.view.y+world.height/viewport.view.zoom/2])}>Place in center</button><span role="status" className="text-sm text-fg-secondary">Tap the map to place the pin.</span></>}</div>}
  <MapPreview doc={doc} positions={positions} regions={regions} viewport={viewport} placing={editing?{active:placing,onPlace:dropPin,onMove:movePin,onSelect:setPinId,selected:pinId,draggable:p=>p.kind==="custom"}:undefined}/>
  {pin&&<section aria-label="Selected point" className="grid gap-2 rounded-2xl bg-md-surface-container p-3 text-sm"><label className={fieldClass}>Point label<input ref={pinLabel} className={inputClass} maxLength={120} value={pin.label} onChange={e=>changePoint(pin,{label:e.target.value})}/></label>

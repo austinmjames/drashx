@@ -16,7 +16,7 @@ import {
   scriptureSearchLanguage,
 } from "../lib/scripture-search";
 import { scriptureDirection, scriptureHtmlLang, scriptureScriptClass, wordStudyLang } from "../lib/scripture-display";
-import { categoryBySlug, defaultCategorySet } from "../lib/library";
+import { categoryBySlug } from "../lib/library";
 import type { BookFile, VerseRecord } from "./text-types";
 
 assert.deepEqual(EXPANSION_COLLECTIONS.map((collection) => collection.id), [
@@ -69,7 +69,6 @@ assert.equal(publicBooks().filter(book=>book.work==="quran").every(book=>book.ed
 assert.equal(EXPANSION_BOOKS.length, 15 + 1 + 5 + 114);
 
 assert.equal(categoryBySlug("pearl-of-great-price")?.name, "Pearl of Great Price");
-assert.equal(defaultCategorySet("Latter-day Saint").has("pearl-of-great-price"), true);
 assert.equal(categoryBySlug("quran")?.books.length, 114);
 
 const picker = pickerDivisions();

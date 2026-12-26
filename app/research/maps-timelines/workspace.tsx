@@ -1,7 +1,8 @@
 "use client";
+import { PageHeader } from "@/app/components/page-header";
+import { pageFrame } from "@/app/components/page-frame";
 import { SearchField } from "@/app/components/search-field";
 import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
-import { pageTitleClass } from "@/app/components/page-header";
 import {useState,useMemo,useRef,useEffect} from "react";
 import {researchNameLabel} from "@/lib/research-display";
 import Link from "next/link";
@@ -63,5 +64,5 @@ function Timeline({events,narratives,places,openMap}:{events:Event[];narratives:
 export function MapsTimelines(props:Props){
  const [view,setView]=useState(props.initialView),[initialPlace,setInitialPlace]=useState(props.initialPlace),[mapKey,setMapKey]=useState(0);
  const openMap=(p:string)=>{setInitialPlace(p);setMapKey(key=>key+1);setView("map");};
- return <main className="mx-auto flex w-full min-w-0 max-w-7xl flex-1 flex-col gap-4 px-4 py-5 sm:px-6"><Link href="/research/people-places" className={link+" w-fit no-underline"}><ChevronLeft className="size-4 rtl:rotate-180" aria-hidden="true"/>People and places</Link><h1 className={pageTitleClass}>Maps and timelines</h1><div role="group" aria-label="Research view" className={`${segmentTrackClass} grid grid-cols-2 sm:max-w-md`}><button type="button" aria-pressed={view==="map"} className={seg+" inline-flex items-center justify-center gap-2"} onClick={()=>setView("map")}><Map className="size-4" aria-hidden="true"/>Maps</button><button type="button" aria-pressed={view==="timeline"} className={seg+" inline-flex items-center justify-center gap-2"} onClick={()=>setView("timeline")}><CalendarRange className="size-4" aria-hidden="true"/>Timelines</button></div><div hidden={view!=="map"}><PlaceMap key={mapKey} world={props.world} regions={props.regions} places={props.places} initialPlace={initialPlace}/></div><div hidden={view!=="timeline"}><Timeline events={props.events} narratives={props.narratives} places={props.places} openMap={openMap}/></div></main>;
+ return <main className={pageFrame("full")}><PageHeader title="Maps and timelines" back={{href:"/research/resources",label:"Back to Resources"}}/><div role="group" aria-label="Research view" className={`${segmentTrackClass} grid grid-cols-2 sm:max-w-md`}><button type="button" aria-pressed={view==="map"} className={seg+" inline-flex items-center justify-center gap-2"} onClick={()=>setView("map")}><Map className="size-4" aria-hidden="true"/>Maps</button><button type="button" aria-pressed={view==="timeline"} className={seg+" inline-flex items-center justify-center gap-2"} onClick={()=>setView("timeline")}><CalendarRange className="size-4" aria-hidden="true"/>Timelines</button></div><div hidden={view!=="map"}><PlaceMap key={mapKey} world={props.world} regions={props.regions} places={props.places} initialPlace={initialPlace}/></div><div hidden={view!=="timeline"}><Timeline events={props.events} narratives={props.narratives} places={props.places} openMap={openMap}/></div></main>;
 }

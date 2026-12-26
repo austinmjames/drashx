@@ -1,6 +1,6 @@
-import { pageTitleClass } from "@/app/components/page-header";
+import { PageHeader } from "@/app/components/page-header";
+import { pageFrame } from "@/app/components/page-frame";
 import type { Metadata } from "next";
-import { MailCheck } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 import { authenticationButtonClass } from "@/app/components/account-fields";
@@ -16,16 +16,10 @@ export const metadata: Metadata = {
 type Props = { searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 export default function CheckEmailPage(props: Props) {
-  return <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-start gap-5 px-4 py-10 sm:px-6 sm:py-16">
-    <div className="inline-grid size-12 place-items-center rounded-2xl bg-md-primary-container text-md-on-primary-container">
-      <MailCheck aria-hidden="true" className="size-6" />
-    </div>
-    <h1 className={pageTitleClass}>Confirm your email</h1>
+  return <main className={pageFrame("narrow")}>
+    <PageHeader title="Confirm your email" />
     <p className="leading-6 text-fg-secondary">
-      Open the confirmation email from DrashX and follow the link to finish setting up your account.
-    </p>
-    <p className="text-sm leading-6 text-fg-secondary">
-      Don’t see it? Check spam or junk. If you entered the wrong email address, you can go back and use a different one.
+      Open the link in the email from DrashX. Check spam if you don’t see it.
     </p>
     <Suspense fallback={<div className="grid w-full gap-3" aria-busy="true"><Skeleton className="h-12 w-48" /><Skeleton className="h-11 w-44" /></div>}>
       <CheckEmailLinks {...props} />

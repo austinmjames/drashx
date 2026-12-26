@@ -1,3 +1,5 @@
+import { DisclosureSummary } from "@/app/components/disclosure-summary";
+import { pageFrame } from "@/app/components/page-frame";
 import { pageTitleClass } from "@/app/components/page-header";
 import { FootnoteText } from "@/app/components/footnote-text";
 import {GuardedWorkspaceLink} from "@/app/components/guarded-workspace-link";
@@ -83,15 +85,15 @@ async function Content({ params,searchParams }: {params:Promise<CommentaryRoute 
 
         manager={manager} save={ctx.canEdit?(manager?saveManagerIntro:saveIntro).bind(null,route,id,choice.key):undefined} remove={ctx.canEdit?(manager?deleteManagerIntro:deleteIntro).bind(null,route,id):undefined}
         addNote={ctx.access.allows("add_replies") ? addIntroNote.bind(null,route,id) : undefined}><ArticleProse node={data.body_doc??fallback}/>
-        {footnotes.length>0 && <details><summary className="cursor-pointer text-sm font-medium">Footnotes ({footnotes.length})</summary>
+        {footnotes.length>0 && <details><DisclosureSummary>Footnotes ({footnotes.length})</DisclosureSummary>
           <ol className="mt-2 grid gap-2">{footnotes.map(note=><li key={note.number} className="whitespace-pre-wrap text-sm"><span className="me-2 font-mono">{`{${note.number}}`}</span><FootnoteText body={note.body}/></li>)}</ol>
         </details>}</IntroArticle></>;
   }
-  return <main className="mx-auto flex w-full max-w-6xl min-w-0 flex-1 flex-col gap-5 px-4 py-6 md:px-8">
+  return <main className={pageFrame("wide")}>
     <p className="text-sm text-fg-secondary">{ctx.catalog.title} {ctx.number}</p>
     {child}
   </main>;
 }
 export default function Page(props:Parameters<typeof Content>[0]) {
-  return <Suspense fallback={<main aria-busy="true" className="mx-auto grid w-full max-w-6xl gap-5 p-5"><Skeleton className="h-10 w-52"/><Skeleton className="h-72 w-full"/></main>}><Content {...props}/></Suspense>;
+  return <Suspense fallback={<main aria-busy="true" className={pageFrame("wide")}><Skeleton className="h-10 w-52"/><Skeleton className="h-72 w-full"/></main>}><Content {...props}/></Suspense>;
 }

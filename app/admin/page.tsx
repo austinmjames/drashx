@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -28,7 +29,7 @@ async function Content({ searchParams }: Props) {
   const closed = show === "closed", before = typeof rawBefore === "string" && /^[1-9]\d{0,14}$/.test(rawBefore) ? Number(rawBefore) : null;
   const { data, error } = await supabase.rpc("admin_message_reports", { p_closed: closed, p_before: before });
   const rows = error ? null : decodeMessageReports(data), reports = rows?.slice(0, REPORT_PAGE);
-  return <main className="mx-auto grid w-full max-w-3xl min-w-0 flex-1 content-start gap-4 px-4 py-4 sm:px-6 sm:py-6">
+  return <main className={pageFrame()}>
     <PageHeader title="Admin" back={{ href: "/settings", label: "Back to Settings" }} />
     <h2 className="text-base font-semibold">Message reports</h2>
     <nav aria-label="Message reports" className={`${segmentTrackClass} flex w-fit`}>

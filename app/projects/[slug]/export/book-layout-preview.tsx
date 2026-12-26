@@ -37,7 +37,7 @@ const spreadLabels: Record<Spread, string> = {
   back: "Back matter",
 };
 
-const control = "inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-border-control bg-surface text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring aria-disabled:cursor-default aria-disabled:opacity-40 aria-disabled:hover:bg-surface";
+const control = "inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-border-control bg-surface text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring aria-disabled:cursor-default aria-disabled:opacity-50 aria-disabled:hover:bg-surface";
 
 function Lines({ count, end = false }: { count: number; end?: boolean }) {
   return <div className={`grid gap-1 ${end ? "justify-items-end" : ""}`}>

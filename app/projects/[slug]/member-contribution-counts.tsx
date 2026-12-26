@@ -6,16 +6,6 @@ const info={
  commentary:{label:"Commentary entries",Icon:BookOpen},
  translations:{label:"Verses with latest translation edits",Icon:Languages},
 } as const;
-export function ContributionLegend(){
- return <div className="grid gap-1 text-xs text-fg-secondary">
-  <p>Current contributions in this project. Shares compare with the whole project, including retained work.</p>
-  <div className="flex flex-wrap gap-x-3 gap-y-1">
-   <span className="inline-flex items-center gap-1"><MessageCircle className="size-3.5" aria-hidden="true"/> Replies and article discussion</span>
-   <span className="inline-flex items-center gap-1"><BookOpen className="size-3.5" aria-hidden="true"/> Commentary</span>
-   <span className="inline-flex items-center gap-1"><Languages className="size-3.5" aria-hidden="true"/> Latest saved translation edits</span>
-  </div>
- </div>;
-}
 export function MemberContributionCounts({counts,totals}:{counts:ContributionCounts;totals:ContributionCounts}){
  return <ul aria-label="Contribution counts" data-member-contribution-counts className="flex flex-wrap gap-1.5 px-3 pb-2 text-xs text-fg-secondary">
   {CONTRIBUTION_CATEGORIES.map(category=>{

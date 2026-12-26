@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { PageHeader } from "@/app/components/page-header";
 import {actionButtonClass} from "@/app/components/action-button";
 import type { Metadata } from "next";
@@ -40,7 +41,7 @@ async function SettingsBody({ searchParams }: { searchParams: Promise<AccountSea
   const initial: SettingsSectionId = result.password || params.section === "security" ? "security" : accountOpen ? "account" : params.section === "help" || params.section === "legal" ? params.section : "account";
 
   return (
-    <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-3 px-4 py-4 sm:px-6 sm:py-6">
+    <main className={pageFrame("split")}>
       <PageHeader title="Settings"/>
       <SettingsSegments initial={initial} signedIn={account.signedIn}
         account={account.signedIn ? <><AccountSettings account={account} params={params}/><Suspense fallback={null}><FollowConnections/></Suspense><Suspense fallback={null}><Referrals/></Suspense><Suspense fallback={null}><AdminLink/></Suspense></> : (

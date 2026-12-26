@@ -81,13 +81,13 @@ export type WorldViewport=ReturnType<typeof useWorldViewport>;
 export function WorldMapSvg({viewport,regions,label,className="",children,...rest}:{viewport:WorldViewport;regions:MapRegion[];label:string;className?:string;children:React.ReactNode;onClick?:(e:React.MouseEvent<SVGSVGElement>)=>void}){
  const {world,view,ref,handlers}=viewport,clip=useId(),layers=useMemo(()=>geographyLayers(world,regions,view),[world,regions,view]);
  return <svg {...rest} ref={ref} {...handlers} width={world.width} height={world.height} viewBox={`${view.x} ${view.y} ${world.width/view.zoom} ${world.height/view.zoom}`} role="application" tabIndex={0} aria-label={`${label}. Arrow keys move, plus and minus zoom, 0 goes back to the start.`}
-  className={`h-auto w-full select-none rounded-xl bg-md-primary-container focus-visible:outline-2 focus-visible:outline-focus-ring ${view.zoom>1&&!className?"cursor-grab active:cursor-grabbing":""} ${className}`} style={{touchAction:view.zoom>1?"none":"pan-y"}} data-zoom={view.zoom.toFixed(2)}>
+  className={`h-auto w-full select-none rounded-xl bg-surface focus-visible:outline-2 focus-visible:outline-focus-ring ${view.zoom>1&&!className?"cursor-grab active:cursor-grabbing":""} ${className}`} style={{touchAction:view.zoom>1?"none":"pan-y"}} data-zoom={view.zoom.toFixed(2)}>
   {layers.map(({region,place,box},index)=><g key={region.id} clipPath={index?`url(#${clip}-${region.id})`:undefined} aria-hidden="true">
-   {index>0&&<><clipPath id={`${clip}-${region.id}`}><rect x={box.x+.3} y={box.y+.3} width={box.width-.6} height={box.height-.6}/></clipPath><rect x={box.x} y={box.y} width={box.width} height={box.height} fill="var(--md-sys-color-primary-container)"/></>}
+   {index>0&&<><clipPath id={`${clip}-${region.id}`}><rect x={box.x+.3} y={box.y+.3} width={box.width-.6} height={box.height-.6}/></clipPath><rect x={box.x} y={box.y} width={box.width} height={box.height} fill="var(--bg-surface)"/></>}
    <g transform={`translate(${place[2]} ${place[3]}) scale(${place[0]} ${place[1]})`} fillRule="evenodd" stroke="var(--border-control)">
     <g fill="var(--md-sys-color-surface-high)">{region.paths.map((d,i)=><path key={i} d={d} vectorEffect="non-scaling-stroke"/>)}</g>
-    <g fill="var(--md-sys-color-primary-container)">{region.lakes.map((d,i)=><path key={i} d={d} vectorEffect="non-scaling-stroke"/>)}</g>
-    <g fill="none" stroke="var(--md-sys-color-primary)" strokeOpacity=".5">{region.rivers.map((d,i)=><path key={i} d={d} vectorEffect="non-scaling-stroke"/>)}</g>
+    <g fill="var(--bg-surface)">{region.lakes.map((d,i)=><path key={i} d={d} vectorEffect="non-scaling-stroke"/>)}</g>
+    <g fill="none" stroke="var(--border-control)" strokeOpacity=".7">{region.rivers.map((d,i)=><path key={i} d={d} vectorEffect="non-scaling-stroke"/>)}</g>
    </g>
   </g>)}
   {children}

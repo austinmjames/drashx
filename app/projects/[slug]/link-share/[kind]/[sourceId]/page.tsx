@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import { PageHeader } from "@/app/components/page-header";
 import { PageLoading } from "@/app/components/page-loading";
 import {Suspense} from "react";
@@ -21,7 +22,7 @@ async function Content({params,searchParams}:Props){
  const r=await supabase.rpc("my_link_share",{p_project:project.id,p_kind:kind,p_source:id}),state=r.error?null:decodeLinkShareState(r.data);
  if(!state||(!state.canOwner&&!state.canAuthor))notFound();
  const query=await searchParams,action=changeLinkShare.bind(null,slug,kind,id);
- return <main className="mx-auto grid min-w-0 w-full max-w-3xl content-start gap-4 px-4 py-6">
+ return <main className={pageFrame()}>
  <PageHeader title={`Share ${kind}`} back={{href:"/projects/"+encodeURIComponent(slug),label:"Back to project"}}/>
  {query.saved==="1"&&<StatusNotice tone="success">Share updated.</StatusNotice>}{query.error==="1"&&<StatusNotice tone="error">The share was not changed. Check the latest version and try again.</StatusNotice>}
  <p className="text-sm text-fg-secondary">Anyone with the link can read this one approved copy, even if your project is hidden. Your other work, project details and private replies stay private. This link is not listed in DrashX search. Social sites may retain their preview after withdrawal.</p>

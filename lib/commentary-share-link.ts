@@ -22,14 +22,3 @@ export function decodePublishedCommentaryLinks(value:unknown,siteOrigin:string):
  for(const id of duplicates)result.delete(id);
  return result;
 }
-export function xShareUrl(publicUrl:string){
- const url=new URL("https://twitter.com/intent/tweet");
- url.searchParams.set("url",publicUrl);
- return url.toString();
-}
-export async function nativeCommentaryShare(share:((data:ShareData)=>Promise<void>)|undefined,url:string):Promise<"shared"|"cancelled"|"fallback">{
- if(!share)return "fallback";
- try{await share({url});return "shared";}catch(error){
-  return error!==null&&typeof error==="object"&&"name" in error&&error.name==="AbortError"?"cancelled":"fallback";
- }
-}
