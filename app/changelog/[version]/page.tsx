@@ -1,3 +1,4 @@
+import { pageFrame } from "@/app/components/page-frame";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { publicReleases } from "@/data/public-releases";
@@ -14,7 +15,7 @@ export async function generateMetadata({params}:Props){
 export default async function Page({params}:Props){
  const {version}=await params,entry=publicReleases.find(r=>r.version===version);
  if(!entry)notFound();
- return <main id="main" className="mx-auto grid w-full min-w-0 max-w-3xl flex-1 content-start gap-5 px-4 py-5 sm:px-6 sm:py-8">
+ return <main id="main" className={pageFrame()}>
   <InformationPageHeading title={entry.title} back={{href:"/changelog",label:"All releases"}}><time dateTime={"publishedAt" in entry?entry.publishedAt:entry.date}>{entry.displayDate}</time></InformationPageHeading>
   <p>{entry.summary}</p><ul className="ms-5 list-disc space-y-2 leading-relaxed text-fg-secondary">{entry.highlights.map(h=><li key={h}>{h}</li>)}</ul>
   <Link className={informationLinkClass} href="/changelog">See all releases</Link>
