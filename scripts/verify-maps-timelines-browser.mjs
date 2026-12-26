@@ -12,13 +12,13 @@ try{
  for(let i=0;i<100;i++){try{if((await fetch(base+"/research/maps-timelines")).ok)break;}catch{}await new Promise(r=>setTimeout(r,100));}
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:process.env.DRASHX_TEST_DISABLE_GPU==="1"?[...bundled.args.filter(arg=>!/^--(?:in-process-gpu|use-gl=|use-angle=|enable-unsafe-swiftshader)/.test(arg)),"--disable-gpu","--disable-software-rasterizer"]:bundled.args});
  for(const [width,scheme] of [[320,"dark"],[390,"light"],[768,"dark"],[1280,"light"]]){
-  const page=await browser.newPage({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,colorScheme:scheme});const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  const page=await browser.newPage({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,colorScheme:scheme});const errors=[];let terrainRequests=0;page.on("request",r=>{if(r.url().includes("/maps/terrain/"))terrainRequests++;});page.on("pageerror",e=>errors.push(e.message));
   await page.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
   await page.goto(base+"/research/resources");await page.getByRole("link",{name:/^Maps & timelines/}).last().click();
   await page.getByRole("heading",{name:"Maps and timelines"}).waitFor();
   const svg=page.getByRole("application",{name:/Map of possible modern locations/});await svg.waitFor();
   assert(await svg.locator("path").count()>10);assert.equal(await svg.getAttribute("data-zoom"),"1.00","opens on the whole world");assert(await svg.locator("g[data-marker]").count()>1);
-  const firstMarker=svg.locator("g[data-marker] circle").first();const markerWidth=await firstMarker.evaluate(el=>el.getBoundingClientRect().width);const originalView=await svg.getAttribute("viewBox"),key=async k=>{await svg.focus();await page.keyboard.press(k);},fit=()=>key("0"),moved=v=>page.waitForFunction(old=>document.querySelector("svg[data-zoom]").getAttribute("viewBox")!==old,v);
+  const early=terrainRequests;const firstMarker=svg.locator("g[data-marker] circle").first();const markerWidth=await firstMarker.evaluate(el=>el.getBoundingClientRect().width);const originalView=await svg.getAttribute("viewBox"),key=async k=>{await svg.focus();await page.keyboard.press(k);},fit=()=>key("0"),moved=v=>page.waitForFunction(old=>document.querySelector("svg[data-zoom]").getAttribute("viewBox")!==old,v);
   assert.equal(await page.getByRole("button",{name:/^(Zoom|Pan|World|Levant)/}).count(),0,"no map buttons");
   await key("+");await moved(originalView);assert(Math.abs((await firstMarker.evaluate(el=>el.getBoundingClientRect().width))-markerWidth)<2);
   const zoomed=await svg.getAttribute("viewBox");await key("ArrowRight");await moved(zoomed);
@@ -33,6 +33,12 @@ try{
   const svgFill=await svg.locator("g[fill]").first().evaluate(g=>getComputedStyle(g).fill);assert.notEqual(svgFill,"rgb(0, 0, 0)");
   const input=page.getByRole("searchbox",{name:"Find a place"});await input.fill("Capernaum");await input.press("Enter");
   const placeList=page.getByRole("region",{name:"Map place list"});const choice=placeList.getByRole("button",{name:/^Capernaum /});await choice.waitFor();assert(Number(await svg.getAttribute("data-zoom"))>20,"search moves to the place");
+  // Measured terrain (#716): nothing downloaded before now; pictures, names and distance appear; one button hides them.
+  assert.equal(early,0,"no terrain for the world view");await svg.locator("[data-terrain] image").first().waitFor();assert(await svg.locator("[data-terrain-name]").count()>0);
+  const loaded=await svg.locator("[data-terrain] image").evaluateAll(async all=>Promise.all(all.map(async el=>{const r=await fetch(el.getAttribute("href"));return r.ok&&r.headers.get("cache-control")?.includes("immutable");})));assert(loaded.length&&loaded.every(Boolean),"every picture exists and is kept");
+  await page.getByText(/measured in 2000, not in antiquity/).waitFor();const terrain=page.getByRole("button",{name:"Terrain",exact:true}),hit=await terrain.boundingBox();assert(hit.width>=44&&hit.height>=44);
+  assert.equal(await terrain.getAttribute("aria-pressed"),"true");await terrain.focus();await terrain.press("Enter");assert.equal(await svg.locator("[data-terrain],[data-terrain-name]").count(),0);await terrain.press("Enter");await svg.locator("[data-terrain]").waitFor();
+  const barAt=()=>svg.locator("[data-map-scale]").getAttribute("data-map-scale").then(Number),far=await barAt();for(let i=0;i<9;i++)await key("+");assert.equal(await svg.getAttribute("data-zoom"),"1200.00","closer where there is measured detail");assert(await barAt()<far/10);
   if(width<768)await choice.tap();else{await choice.focus();await choice.press("Enter");}const selected=page.getByRole("region",{name:"Selected place"});await selected.getByRole("heading",{name:"Capernaum"}).waitFor();
   await selected.getByText("Tell Hum",{exact:true}).waitFor();await selected.getByText("Khirbet Minyeh",{exact:true}).waitFor();
   assert.equal(await svg.locator("g[data-marker]").count(),2);assert.match(await selected.getByRole("link",{name:/View 16 verse references/}).getAttribute("href"),/\/research\/people-places\/place-/);

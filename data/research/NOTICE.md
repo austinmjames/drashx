@@ -30,3 +30,9 @@ Built by `scripts/import-related-passages.ts` from files downloaded 24 December 
 | Gospel parallels | A. T. Robertson, *A Harmony of the Gospels* (1922), [Project Gutenberg 36264](https://www.gutenberg.org/ebooks/36264) | Public domain in the United States |
 
 Changes: links with fewer than 3 votes were dropped, at most 12 are kept for each verse, and English verse numbers were converted to DrashX numbering. Topics are a chosen list; five passages voted into topics they do not speak to were removed (`scripts/topic-choices.ts`). Robertson's section titles and notes are not used. He died in 1934.
+
+## Terrain (`public/maps/terrain/v1/`)
+
+Built by `scripts/build-map-terrain.py` on 26 December 2026 from SRTM 1 arc-second heights (NASA/USGS, public domain, [doi:10.5066/F7PR7TFT](https://doi.org/10.5066/F7PR7TFT)), received through the [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) open data set, which also fills the seabed from NOAA ETOPO1; the seabed is not shown. SHA-256 sums of the 15 source files are in `terrain.json`.
+
+Coverage is 34–37°E, 29–34°N at about 62 m a pixel. Shading exaggerates height so hills can be read. The Dead Sea (north basin) and the Sea of Galilee are the level surfaces measured in 2000. The southern evaporation ponds are left as land. Eight rivers follow the measured ground downhill from a chosen point on each; they are approximate, may leave out headwaters, and are not ancient courses. Area names in `lib/map-terrain.ts` are placed by hand for reading and have no boundary. Peaks use Wikidata (CC0) or Natural Earth points.

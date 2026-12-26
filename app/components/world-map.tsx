@@ -6,9 +6,12 @@ import {geographyLayers} from "@/lib/world-map";
 
 /** Drag to move, scroll, pinch or double-tap to zoom, as on any map. At its closest, a double tap goes back to the start,
  * so one finger is enough. With the map focused: arrow keys, plus, minus and 0. */
-/** `home` is where 0 and a cleared search return. */
-export function useWorldViewport(world:MapRegion,initial:MapViewport=mapViewportDefault,home:MapViewport=initial){
+type ZoomLimit=(world:MapRegion,view:MapViewport,at:readonly [number,number])=>number;
+const sameLimit:ZoomLimit=()=>worldZoomMax;
+/** `home` is where 0 and a cleared search return. `limit` lets a map with finer detail in one area go closer there. */
+export function useWorldViewport(world:MapRegion,initial:MapViewport=mapViewportDefault,home:MapViewport=initial,limit:ZoomLimit=sameLimit){
  const {width,height}=world;
+ const zoomed=useCallback((v:MapViewport,factor:number,ax:number,ay:number)=>zoomMapViewport(v,width,height,factor,ax,ay,limit(world,v,[v.x+ax*width/v.zoom,v.y+ay*height/v.zoom])),[world,width,height,limit]);
  const [view,setView]=useState(initial),[markerScale,setMarkerScale]=useState(2);
  const ref=useRef<SVGSVGElement>(null),pointers=useRef(new Map<number,{x:number;y:number;startX:number;startY:number}>()),dragged=useRef(false),lastTap=useRef({at:0,x:0,y:0}),viewZoom=useRef(initial.zoom);
  useEffect(()=>{viewZoom.current=view.zoom;},[view.zoom]);
@@ -19,13 +22,13 @@ export function useWorldViewport(world:MapRegion,initial:MapViewport=mapViewport
    // Fully zoomed out, scrolling down carries on down the page.
    const zoom=viewZoom.current,out=e.deltaY>0;if(!e.deltaY||(out&&zoom<=1&&!e.ctrlKey))return;
    e.preventDefault();const box=el.getBoundingClientRect();if(!box.width||!box.height)return;
-   setView(v=>zoomMapViewport(v,width,height,Math.exp(-Math.max(-60,Math.min(60,e.deltaMode===1?e.deltaY*16:e.deltaY))*(e.ctrlKey?.01:.004)),(e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height,worldZoomMax));
+   setView(v=>zoomed(v,Math.exp(-Math.max(-60,Math.min(60,e.deltaMode===1?e.deltaY*16:e.deltaY))*(e.ctrlKey?.01:.004)),(e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height));
   };
   const observer=new ResizeObserver(resize);observer.observe(el);resize();el.addEventListener("wheel",wheel,{passive:false});
   return ()=>{observer.disconnect();el.removeEventListener("wheel",wheel);};
- },[width,height]);
- const zoom=useCallback((factor:number,x=.5,y=.5)=>setView(v=>zoomMapViewport(v,width,height,factor,x,y,worldZoomMax)),[width,height]);
- const pan=useCallback((dx:number,dy:number)=>setView(v=>panMapViewport(v,width,height,dx,dy,worldZoomMax)),[width,height]);
+ },[width,zoomed]);
+ const zoom=useCallback((factor:number,x=.5,y=.5)=>setView(v=>zoomed(v,factor,x,y)),[zoomed]);
+ const pan=useCallback((dx:number,dy:number)=>setView(v=>panMapViewport(v,width,height,dx,dy,Math.max(worldZoomMax,v.zoom))),[width,height]);
  const fit=useCallback((points:readonly (readonly [number,number])[])=>setView(fitMapViewport(points,width,height)),[width,height]);
  const [start]=useState(home),reset=useCallback(()=>setView(start),[start]);
  /** Map position under a pointer, or null before layout. */
@@ -67,7 +70,7 @@ export function useWorldViewport(world:MapRegion,initial:MapViewport=mapViewport
    if(!held||dragged.current||(e.target as Element).closest("[data-point],.cursor-pointer")||pointers.current.size||!box?.width||!box.height){lastTap.current={at:0,x:0,y:0};return;}
    if(e.timeStamp-before.at>350||Math.hypot(e.clientX-before.x,e.clientY-before.y)>24){lastTap.current={at:e.timeStamp,x:e.clientX,y:e.clientY};return;}
    lastTap.current={at:0,x:0,y:0};
-   if(viewZoom.current>=worldZoomMax)reset();else zoom(3,(e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height);
+   if(viewZoom.current>=limit(world,view,locate(e)??[0,0]))reset();else zoom(3,(e.clientX-box.left)/box.width,(e.clientY-box.top)/box.height);
   },onPointerCancel:release,
   onPointerLeave(e:PointerEvent<SVGSVGElement>){if(!e.currentTarget.hasPointerCapture(e.pointerId))release(e);},
  };
@@ -79,15 +82,17 @@ export function useWorldViewport(world:MapRegion,initial:MapViewport=mapViewport
 }
 export type WorldViewport=ReturnType<typeof useWorldViewport>;
 
+/** Water takes the page surface, or a soft tone where measured terrain is shown. */
+const sea="var(--map-water, var(--bg-surface))";
 export function WorldMapSvg({viewport,regions,label,className="",children,...rest}:{viewport:WorldViewport;regions:MapRegion[];label:string;className?:string;children:React.ReactNode;onClick?:(e:React.MouseEvent<SVGSVGElement>)=>void}){
  const {world,view,ref,handlers}=viewport,clip=useId(),layers=useMemo(()=>geographyLayers(world,regions,view),[world,regions,view]);
  return <svg {...rest} ref={ref} {...handlers} width={world.width} height={world.height} viewBox={`${view.x} ${view.y} ${world.width/view.zoom} ${world.height/view.zoom}`} role="application" tabIndex={0} aria-label={`${label}. Arrow keys move, plus and minus zoom, 0 goes back to the start.`}
-  className={`h-auto w-full select-none rounded-xl bg-surface focus-visible:outline-2 focus-visible:outline-focus-ring ${view.zoom>1&&!className?"cursor-grab active:cursor-grabbing":""} ${className}`} style={{touchAction:view.zoom>1?"none":"pan-y"}} data-zoom={view.zoom.toFixed(2)}>
+  className={`h-auto w-full select-none rounded-xl focus-visible:outline-2 focus-visible:outline-focus-ring ${view.zoom>1&&!className.includes("cursor-")?"cursor-grab active:cursor-grabbing":""} ${className}`} style={{touchAction:view.zoom>1?"none":"pan-y",background:sea}} data-zoom={view.zoom.toFixed(2)}>
   {layers.map(({region,place,box},index)=><g key={region.id} clipPath={index?`url(#${clip}-${region.id})`:undefined} aria-hidden="true">
-   {index>0&&<><clipPath id={`${clip}-${region.id}`}><rect x={box.x+.3} y={box.y+.3} width={box.width-.6} height={box.height-.6}/></clipPath><rect x={box.x} y={box.y} width={box.width} height={box.height} fill="var(--bg-surface)"/></>}
+   {index>0&&<><clipPath id={`${clip}-${region.id}`}><rect x={box.x+.3} y={box.y+.3} width={box.width-.6} height={box.height-.6}/></clipPath><rect x={box.x} y={box.y} width={box.width} height={box.height} fill={sea}/></>}
    <g transform={`translate(${place[2]} ${place[3]}) scale(${place[0]} ${place[1]})`} fillRule="evenodd" stroke="var(--border-control)">
     <g fill="var(--md-sys-color-surface-high)">{region.paths.map((d,i)=><path key={i} d={d} vectorEffect="non-scaling-stroke"/>)}</g>
-    <g fill="var(--bg-surface)">{region.lakes.map((d,i)=><path key={i} d={d} vectorEffect="non-scaling-stroke"/>)}</g>
+    <g fill={sea}>{region.lakes.map((d,i)=><path key={i} d={d} vectorEffect="non-scaling-stroke"/>)}</g>
     <g fill="none" stroke="var(--border-control)" strokeOpacity=".7">{region.rivers.map((d,i)=><path key={i} d={d} vectorEffect="non-scaling-stroke"/>)}</g>
    </g>
   </g>)}
