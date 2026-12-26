@@ -4,6 +4,15 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 25, 2026
 
+### Translating more than the Bible, awaiting review
+Branch `claude/collection-translations`, from main. **Run migration `20261226030000_collection_translation_editing.sql` first**; the number is not yet agreed with Dot.
+
+- One list now says which texts a project can translate and from which edition. It replaces the Bible-only checks repeated in thirteen database functions.
+- Only the Tanakh and New Testament are on, so nothing changes for anyone yet. The Book of Mormon (1920 edition) is listed and off.
+- An edition whose license forbids changes, such as ClearQuran, cannot be switched on. Base texts are never written.
+- A direct request can no longer store an edit on a read-only text. The editor never offered this, but the database accepted it.
+- Not included yet: Find & Replace for other collections, and starting a project from one (#670). (#502)
+
 ### Search opens a collection by name, awaiting review
 Branch `claude/collection-search`, from main. No migration.
 
