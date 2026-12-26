@@ -32,7 +32,7 @@ export function NotificationFilters({ query, people, projects }: { query: Notifi
     {open && <ModalDialog title="Filter" sheet closeLabel="Close" onClose={() => setOpen(false)}>
       <div className="grid gap-3 pb-2">
         {pick("Person", "Everyone", shown.person, people, person => change({ person }))}
-        {shown.scope === "all" && projects.length > 1 && pick("Project", "All projects", shown.only, projects, only => change({ only }))}
+        {shown.scope === "all" && projects.length > 1 && pick("Project", "All projects", shown.only?.toString(), projects, only => change({ only: only ? Number(only) : undefined }))}
         {pick("Type", "All types", shown.type, notificationTypes.map(value => ({ value, label: typeNames[value] })), type => change({ type: type as NotificationType | undefined }))}
         <Switch label="Unread only" checked={!!shown.unread} onChange={unread => change({ unread })} />
         {used > 0 && <button type="button" onClick={() => change({ person: undefined, only: undefined, type: undefined, unread: undefined })} className={`${actionButtonClass("quiet")} justify-self-start -ms-2`}>Clear filters</button>}

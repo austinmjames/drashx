@@ -113,7 +113,7 @@ const api=createServer(async(req,res)=>{
     case "review_activity_summary": return send(delayedFixture?[{unresolved:0,activity:0,unread:0,attention:0}]:[]);
     case "review_filtered_authors": return send([]);
     case "review_filtered_page": return send([]);
-    case "my_notifications": return send(delayedFixture&&authorized?{items:[],waiting:0,people:[]}:null);
+    case "my_notifications": return send(delayedFixture&&authorized?{items:[],waiting:0,people:[],projects:[]}:null);
     case "personal_review_summary": return (process.argv.includes("--sidebar-edge")||process.argv.includes("--mobile-avatar"))&&authorized?send([{unresolved:1,mentions:0,unread:1,attention:1}]):send([]);
     case "project_books": return send([{book_id:1}]);
     case "project_progress": return send(process.argv.includes("--project-menus")?{books:[{id:1,slug:"joel",title:"Joel",work:"tanakh",chapter:1,total:20,covered:2,translated:1},{id:2,slug:"genesis",title:"Genesis",work:"tanakh",chapter:1,total:10,covered:5,translated:4}],commentaries:5,unresolvedReplies:0}: {books:[{id:1,covered:2,translated:1}]});

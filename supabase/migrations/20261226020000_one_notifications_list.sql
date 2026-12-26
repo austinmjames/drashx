@@ -60,8 +60,8 @@ $$;
 revoke all on function private.my_notification_rows(bigint) from public,anon,authenticated,service_role;
 grant execute on function private.my_notification_rows(bigint) to authenticated;
 
--- One page, newest first. `waiting` is the badge count and `people` the possible
--- authors of the whole scope; the filters narrow only the items.
+-- One page, newest first. `waiting` is the badge count and `people` and
+-- `projects` the choices in the whole scope (a followed project by its public title); the filters narrow only the items.
 -- Null means refused input, never an empty list.
 create function public.my_notifications(p_project bigint,p_only bigint,p_attention boolean,p_unread boolean,p_type text,p_author uuid,p_before timestamptz,p_before_key text,p_limit integer)
 returns jsonb language plpgsql stable security invoker set search_path='' as $$
@@ -81,7 +81,9 @@ begin
   'items',(select coalesce(jsonb_agg(to_jsonb(p)-'counts'-'needs_attention' order by p.created_at desc,p.key collate "C" desc),'[]'::jsonb) from page p),
   'waiting',(select count(*) from mine m where m.counts),
   'people',(select coalesce(jsonb_agg(jsonb_build_object('id',a.author_id,'project_id',a.project_id) order by a.author_id),'[]'::jsonb)
-   from (select m.author_id,min(m.project_id) as project_id from mine m where m.author_id is not null group by m.author_id order by m.author_id limit 200) a)) into result;
+   from (select m.author_id,min(m.project_id) as project_id from mine m where m.author_id is not null group by m.author_id order by m.author_id limit 200) a),
+  'projects',(select coalesce(jsonb_agg(jsonb_build_object('id',a.project_id,'title',a.title) order by a.title,a.project_id),'[]'::jsonb)
+   from (select distinct on (m.project_id) m.project_id,m.project_title as title from mine m order by m.project_id,m.reply_id is null,m.created_at desc limit 200) a)) into result;
  return result;
 end $$;
 revoke all on function public.my_notifications(bigint,bigint,boolean,boolean,text,uuid,timestamptz,text,integer) from public,anon,authenticated,service_role;

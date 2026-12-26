@@ -3,12 +3,12 @@ begin;
 alter table auth.users add column if not exists email text, add column if not exists email_confirmed_at timestamptz;
 update private.review_filter_controls set enabled=true;update private.reply_branch_controls set enabled=true;update private.reply_thread_controls set enabled=true;
 update private.project_publication_controls set enabled=true;update private.project_community_controls set enabled=true;update private.project_discussion_controls set enabled=true;
-insert into auth.users(id,email,email_confirmed_at) select ('70000000-0000-4000-8000-00000000000'||n)::uuid,'notify'||n||'@example.test',now() from generate_series(1,3) n;
-insert into public.legal_acceptances(user_id,slug,version) select ('70000000-0000-4000-8000-00000000000'||n)::uuid,slug,version from public.legal_documents,generate_series(1,3) n where requires_acceptance on conflict do nothing;
+insert into auth.users(id,email,email_confirmed_at) select ('70000000-0000-4000-8000-00000000000'||n)::uuid,'notify'||n||'@example.test',now() from generate_series(1,4) n;
+insert into public.legal_acceptances(user_id,slug,version) select ('70000000-0000-4000-8000-00000000000'||n)::uuid,slug,version from public.legal_documents,generate_series(1,4) n where requires_acceptance on conflict do nothing;
 create function pg_temp.list(p bigint,att boolean,b timestamptz,bk text,n integer,only_ bigint default null,un boolean default false,ty text default null,au uuid default null)
 returns jsonb language sql as 'select public.my_notifications(p,only_,att,un,ty,au,b,bk,n)';
 do $$
-declare owner uuid:='70000000-0000-4000-8000-000000000001';friend uuid:='70000000-0000-4000-8000-000000000002';outsider uuid:='70000000-0000-4000-8000-000000000003';
+declare owner uuid:='70000000-0000-4000-8000-000000000001';friend uuid:='70000000-0000-4000-8000-000000000002';outsider uuid:='70000000-0000-4000-8000-000000000003';reader uuid:='70000000-0000-4000-8000-000000000004';
  b bigint;c bigint;v bigint;p1 bigint;p2 bigint;n1 bigint;n2 bigint;r1 bigint;r2 bigint;r3 bigint;r4 bigint;a bigint;s jsonb;s2 jsonb;badge bigint;k text;seen text[]:='{}';
 begin
  select id into b from public.books where slug='genesis';
@@ -22,6 +22,7 @@ begin
  insert into private.project_publications(project_id,published,revision,title,about,consented_by,consented_at) values(p1,true,1,'Public one','x',owner,now());
  perform set_config('request.jwt.claim.sub',friend::text,true);
  perform public.set_project_following((select public_id from private.project_publications where project_id=p1),true);
+ perform set_config('request.jwt.claim.sub',reader::text,true);perform public.set_project_following((select public_id from private.project_publications where project_id=p1),true);
  perform set_config('request.jwt.claim.sub',friend::text,true);set local role authenticated;
  insert into public.project_commentary_discussions(commentary_id,author_id,body) values(n1,friend,'open') returning id into r1;
  insert into public.project_commentary_discussions(commentary_id,author_id,body) values(n1,friend,'settled') returning id into r2;
@@ -42,6 +43,7 @@ begin
  if jsonb_array_length(pg_temp.list(null,false,null,null,50,p2)->'items')<>1 or jsonb_array_length(pg_temp.list(null,false,null,null,50,null,false,'mention')->'items')<>0 or jsonb_array_length(pg_temp.list(null,false,null,null,50,null,false,'update')->'items')<>0
   or jsonb_array_length(pg_temp.list(null,false,null,null,50,null,false,'reply',friend)->'items')<>3 or jsonb_array_length(pg_temp.list(null,false,null,null,50,null,true)->'items')<>2 or jsonb_array_length(pg_temp.list(null,false,null,null,50,null,false,null,outsider)->'items')<>0 then raise exception 'A filter is wrong';end if;
  s2:=pg_temp.list(null,false,null,null,50,p2);if s2->'people'<>s->'people' or s2->'people'->0->>'id'<>friend::text or jsonb_array_length(s2->'people')<>1 or s2->>'waiting'<>'2' then raise exception 'A filter changed the scope: %',s2;end if;
+ if s->'projects'<>jsonb_build_array(jsonb_build_object('id',p1,'title','Notify one'),jsonb_build_object('id',p2,'title','Notify two')) then raise exception 'Project choices wrong: %',s->'projects';end if;
  -- Every row once, whatever the page size, even at one identical time.
  k:=null;
  loop
@@ -63,6 +65,11 @@ begin
  if public.open_my_notification('commentary:'||r1) is not null then raise exception 'Own reply opened as a notification';end if;
  s2:=public.open_my_notification(s->'items'->0->>'key');
  if s2->>'kind'<>'update' or s2->>'announcement_id' is null or (pg_temp.list(null,false,null,null,50)->>'waiting')::int<>0 then raise exception 'Update not read: %',s2;end if;
+ -- A follower who is not a member can choose the project, by its public title only.
+ perform set_config('request.jwt.claim.sub',reader::text,true);
+ s:=pg_temp.list(null,false,null,null,50,p1);
+ if jsonb_array_length(s->'items')<>1 or s->'items'->0->>'project_slug' is not null or s->'projects'<>jsonb_build_array(jsonb_build_object('id',p1,'title','Public one')) or s->'people'<>'[]'::jsonb or s::text like '%Notify one%' then raise exception 'Follower view wrong: %',s;end if;
+ if jsonb_array_length(pg_temp.list(null,false,null,null,50,p2)->'items')<>0 then raise exception 'Follower reached another project';end if;
  -- Someone else gets nothing.
  perform set_config('request.jwt.claim.sub',outsider::text,true);
  if jsonb_array_length(pg_temp.list(null,false,null,null,50)->'items')<>0 or jsonb_array_length(pg_temp.list(p1,false,null,null,50)->'items')<>0 or public.open_my_notification('commentary:'||r1) is not null then raise exception 'Outsider saw a notification';end if;

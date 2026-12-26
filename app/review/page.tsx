@@ -42,14 +42,13 @@ async function Notifications({ searchParams }: { searchParams: Search }) {
   const asked = parseNotificationQuery(params), mine = projects.find(project => project.slug === asked.project);
   const current = mine ?? projects.find(project => project.slug === resume?.project.slug) ?? projects[0];
   // A project the person has left never narrows the list to nothing.
-  const query: NotificationQuery = { ...asked, project: current?.slug, scope: mine ? asked.scope : "all", only: projects.some(project => project.slug === asked.only) ? asked.only : undefined };
+  const query: NotificationQuery = { ...asked, project: current?.slug, scope: mine ? asked.scope : "all" };
 
-  const narrowed = query.scope === "project" ? query.project : query.only;
-  const id = narrowed ? validReviewId((await supabase.from("projects").select("id").eq("slug", narrowed).maybeSingle()).data?.id) : null;
+  const id = query.scope === "project" ? validReviewId((await supabase.from("projects").select("id").eq("slug", query.project!).maybeSingle()).data?.id) : null;
   let page: NotificationPage | null = null;
-  if (!narrowed || id) {
+  if (query.scope === "all" || id) {
     const { data, error } = await supabase.rpc("my_notifications", {
-      p_project: query.scope === "project" ? id : null, p_only: query.scope === "all" ? id : null, p_attention: query.attention, p_unread: !!query.unread,
+      p_project: id, p_only: query.only ?? null, p_attention: query.attention, p_unread: !!query.unread,
       p_type: query.type ?? null, p_author: query.person ?? null, p_before: query.before ?? null, p_before_key: query.beforeKey ?? null, p_limit: pageSize,
     });
     page = error ? null : decodeNotifications(data);
@@ -75,7 +74,7 @@ async function Notifications({ searchParams }: { searchParams: Search }) {
         {label}{query.scope === scope && !!page?.waiting && ` (${page.waiting})`}
       </PendingRouteLink>)}
     </nav>}
-    <NotificationFilters query={first} people={authors} projects={projects.map(project => ({ value: project.slug, label: project.title }))} />
+    <NotificationFilters query={first} people={authors} projects={(page?.projects ?? []).map(project => ({ value: String(project.id), label: project.title }))} />
     {params.notice === "unavailable" && <StatusNotice tone="warning">That notification is no longer available.</StatusNotice>}
     {!page ? <StatusNotice tone="error" retry>Notifications could not be loaded.</StatusNotice>
       : !items.length ? <ReviewStateCard caughtUp>{narrow ? "Nothing matches these filters." : query.attention ? "Nothing needs your attention." : "No notifications yet."}</ReviewStateCard>

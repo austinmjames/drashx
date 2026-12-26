@@ -14,10 +14,10 @@ assert.deepEqual(parseNotificationQuery(Object.fromEntries(new URL(notifications
 assert.equal(notificationsHref({scope:"all",attention:false}),"/review");assert.equal(notificationsHref({project:"example",scope:"all",attention:false}),"/review?project=example");
 for(const bad of ["commentary:0","commentary:1x","update:12","other:1","article:"+uuid,"",null,7])assert.equal(notificationKey(bad),null);
 assert.equal(notificationKey("update:"+uuid),"update:"+uuid);
-const filtered=parseNotificationQuery({project:"example",unread:"1",type:"mention",person:user,only:"other-one"});
-assert.deepEqual(filtered,{project:"example",scope:"all",attention:false,unread:true,type:"mention",person:user,only:"other-one"});
+const filtered=parseNotificationQuery({project:"example",unread:"1",type:"mention",person:user,only:"7"});
+assert.deepEqual(filtered,{project:"example",scope:"all",attention:false,unread:true,type:"mention",person:user,only:7});
 assert.deepEqual(parseNotificationQuery(Object.fromEntries(new URL(notificationsHref(filtered),"https://drashx.com").searchParams)),filtered);
-assert.equal(parseNotificationQuery({project:"example",scope:"project",only:"other-one"}).only,undefined);
+assert.equal(parseNotificationQuery({project:"example",scope:"project",only:"7"}).only,undefined);
 assert.deepEqual(parseNotificationQuery({unread:"yes",type:"likes",person:"me",only:"../x"}),{scope:"all",attention:false});
 
 // Coming back lands on the reply that was opened, and nowhere else.
@@ -31,9 +31,9 @@ assert.equal(url.pathname,"/projects/example/commentary/genesis/4");assert.equal
 // One unreadable row fails the whole page; it is never shown as empty.
 const reply={key:"commentary:2",kind:"commentary",project_id:1,project_title:"Example",item_title:"Note",book_title:"Genesis",chapter_number:4,verse_number:5,author_id:user,snippet:"Why?",created_at:before,unread:true,resolved:true,mentioned:false,direct_reply:true};
 const update={...reply,key:"update:"+uuid,kind:"update",item_title:"News",book_title:null,chapter_number:null,verse_number:null,author_id:null,snippet:null,resolved:false,unread:false,direct_reply:false};
-const page=decodeNotifications({items:[reply,update],waiting:1,people:[{id:user,project_id:1},{id:"bad"}]})!;assert.equal(page.waiting,1);assert.deepEqual(page.people,[{id:user,projectId:1}]);
+const page=decodeNotifications({items:[reply,update],waiting:1,people:[{id:user,project_id:1},{id:"bad"}],projects:[{id:1,title:"Example"},{id:-1,title:"x"}]})!;assert.equal(page.waiting,1);assert.deepEqual(page.projects,[{id:1,title:"Example"}]);assert.deepEqual(page.people,[{id:user,projectId:1}]);
 assert.deepEqual(page.items.map(i=>[i.place,i.unread,i.resolved,i.toMe]),[["Genesis 4:5",true,true,true],[null,false,false,false]]);
-for(const bad of [null,{items:[]},{items:[reply],waiting:-1,people:[]},{items:[reply,reply],waiting:0,people:[]},{items:[{...reply,key:"article:2"}],waiting:0,people:[]},{items:[{...reply,created_at:"soon"}],waiting:0,people:[]},{items:[{...reply,snippet:null}],waiting:0,people:[]},{items:[reply],waiting:1}])assert.equal(decodeNotifications(bad),null);
+for(const bad of [null,{items:[]},{items:[reply],waiting:-1,people:[],projects:[]},{items:[reply,reply],waiting:0,people:[],projects:[]},{items:[{...reply,key:"article:2"}],waiting:0,people:[],projects:[]},{items:[{...reply,created_at:"soon"}],waiting:0,people:[],projects:[]},{items:[{...reply,snippet:null}],waiting:0,people:[],projects:[]},{items:[reply],waiting:1}])assert.equal(decodeNotifications(bad),null);
 const at=Date.parse("2026-12-26T12:00:00Z");
 for(const [iso,shown] of [["2026-12-26T11:59:30Z","just now"],["2026-12-26T11:28:00Z","32 min ago"],["2026-12-26T09:00:00Z","3 hr ago"],["2026-12-25T10:00:00Z","1 day ago"],["2026-12-24T10:00:00Z","last Thursday"],["2026-12-19T10:00:00Z","1 week ago"],["2026-12-10T10:00:00Z","2 weeks ago"],["2026-11-01T10:00:00Z","Nov 1, 2026"],["2026-12-26T12:05:00Z","just now"]])assert.equal(timeAgo(iso,at,"UTC"),shown);
 console.log("Mention selection, notification address, exact return and decoding passed.");

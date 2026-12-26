@@ -5,12 +5,12 @@ export type NotificationItem = {
   key: string; kind: "commentary" | "article" | "update" | "comment"; projectId: number; projectSlug: string | null; projectTitle: string; title: string; place: string | null;
   authorId: string | null; snippet: string | null; createdAt: string; unread: boolean; resolved: boolean; mentioned: boolean; toMe: boolean;
 };
-/** `waiting` is the badge count and `people` the possible authors, both for the whole scope. */
-export type NotificationPage = { items: NotificationItem[]; waiting: number; people: { id: string; projectId: number }[] };
+/** `waiting` is the badge count and `people` and `projects` the choices, all for the whole scope. */
+export type NotificationPage = { items: NotificationItem[]; waiting: number; people: { id: string; projectId: number }[]; projects: { id: number; title: string }[] };
 export const notificationTypes = ["reply", "mention", "update", "comment"] as const;
 export type NotificationType = (typeof notificationTypes)[number];
 /** `project` is the project in use; the list covers every project unless `scope` narrows it. */
-export type NotificationQuery = { project?: string; scope: "all" | "project"; attention: boolean; unread?: boolean; type?: NotificationType; person?: string; /** One project out of all of them. */ only?: string; before?: string; beforeKey?: string };
+export type NotificationQuery = { project?: string; scope: "all" | "project"; attention: boolean; unread?: boolean; type?: NotificationType; person?: string; /** One project out of all of them. */ only?: number; before?: string; beforeKey?: string };
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const count = (value: unknown): value is number => typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
@@ -31,7 +31,7 @@ export function parseNotificationQuery(input: Record<string, unknown>): Notifica
   const scope = input.scope === "project" && project ? "project" : "all", type = notificationTypes.find(item => item === input.type);
   return {
     ...(project ? { project } : {}), scope, attention: input.attention === "1", ...(input.unread === "1" ? { unread: true } : {}), ...(type ? { type } : {}),
-    ...(discussionUuid(input.person) ? { person: input.person as string } : {}), ...(scope === "all" && text(input.only, 160) && slug.test(input.only) ? { only: input.only } : {}),
+    ...(discussionUuid(input.person) ? { person: input.person as string } : {}), ...(scope === "all" && typeof input.only === "string" && /^[1-9]\d{0,14}$/.test(input.only) ? { only: Number(input.only) } : {}),
     ...(time(input.before) && beforeKey ? { before: input.before, beforeKey } : {}),
   };
 }
@@ -43,7 +43,7 @@ export function notificationsHref(query: NotificationQuery, { key, notice = fals
   if (query.unread) params.set("unread", "1");
   if (query.type) params.set("type", query.type);
   if (query.person) params.set("person", query.person);
-  if (query.only && query.scope === "all") params.set("only", query.only);
+  if (query.only && query.scope === "all") params.set("only", String(query.only));
   if (query.before && query.beforeKey) { params.set("before", query.before); params.set("beforeKey", query.beforeKey); }
   if (notice) params.set("notice", "unavailable");
   return "/review" + (params.size ? "?" + params : "") + (key ? "#" + notificationAnchor(key) : "");
@@ -78,10 +78,11 @@ function decodeItem(raw: unknown): NotificationItem | null {
 export function decodeNotifications(raw: unknown): NotificationPage | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
-  if (!Array.isArray(r.items) || r.items.length > 51 || !count(r.waiting) || !Array.isArray(r.people)) return null;
+  if (!Array.isArray(r.items) || r.items.length > 51 || !count(r.waiting) || !Array.isArray(r.people) || !Array.isArray(r.projects)) return null;
   const people = r.people.flatMap(person => discussionUuid(person?.id) && count(person.project_id) ? [{ id: person.id as string, projectId: person.project_id as number }] : []);
+  const projects = r.projects.flatMap(project => count(project?.id) && text(project.title, 400) ? [{ id: project.id as number, title: project.title }] : []);
   const items = r.items.map(decodeItem);
-  return items.every(item => item !== null) && new Set(items.map(item => item.key)).size === items.length ? { items, waiting: r.waiting, people } : null;
+  return items.every(item => item !== null) && new Set(items.map(item => item.key)).size === items.length ? { items, waiting: r.waiting, people, projects } : null;
 }
 
 const minute = 60_000, hour = 60 * minute, day = 24 * hour;
