@@ -6,12 +6,7 @@ import type { ProjectBadgeStyle } from "./project-badge";
 import { publicProjectPreview } from "./public-project-preview";
 
 export const shareVersion = "4";
-export const homeShareHeading = "Turn biblical notes into publishable books";
-export const homeShareSubheading = "Research Scripture. Translate. Write together.";
-export const homeShareAlt = `${homeShareHeading}. ${homeShareSubheading}`;
-export const homeShareImage = `/share/home-v${shareVersion}.png`;
-export const homeTitle = "DrashX | Bible Research, Collaborative Commentary & Bookmaking";
-export const homeDescription = "Research Scripture, compare original-language and English editions, collaborate on commentary, refine editable translations, and export print-ready manuscripts.";
+export { homeShareVersion, homeShareHeading, homeShareSubheading, homeShareAlt, homeShareImage, homeTitle, homeDescription } from "./home-share-brand";
 
 export type IdentityShare = {kind:"profile"|"project";title:string;description:string;detail:string;path:string;avatar?:Avatar;photo?:string;badge?:ProjectBadgeStyle|null};
 export const isShareHandle=(handle:string)=>/^[a-z][a-z0-9-]{2,29}$/.test(handle);

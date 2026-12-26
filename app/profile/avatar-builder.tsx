@@ -3,11 +3,11 @@
 import { useMemo } from "react";
 import { LookBuilder, lookName, type LookField, type LookGroup } from "@/app/components/look-builder";
 import { AvatarImage, ProfileAvatar } from "@/app/components/profile-avatar";
-import { avatarOptions, hatCovers, hatCoversEars, shuffleAvatar, startingAvatar, type Avatar, type AvatarField } from "@/lib/avatar";
+import { avatarOptions, hatCovers, hatCoversEars, selectableAvatarExtras, shuffleAvatar, startingAvatar, type Avatar, type AvatarField } from "@/lib/avatar";
 import { avatarDataUrl, type AvatarView } from "@/lib/avatar-svg";
 import { clothColors, hairColors, hues, lipColors, skins, type Hue } from "@/lib/site-palette";
 
-const tiles = (key: AvatarField, label: string): LookField<Avatar> => ({ key, label, options: avatarOptions[key] });
+const tiles = (key: AvatarField, label: string): LookField<Avatar> => ({ key, label, options: key === "extra" ? selectableAvatarExtras : avatarOptions[key] });
 const slider = (key: AvatarField, label: string): LookField<Avatar> => ({ key, label, options: avatarOptions[key], slider: true });
 const colors = (key: AvatarField, label: string, paint: (value: string) => string): LookField<Avatar> => ({ key, label, options: avatarOptions[key], swatch: paint });
 const cloth = (key: AvatarField, label: string) => colors(key, label, value => clothColors[value as keyof typeof clothColors]);

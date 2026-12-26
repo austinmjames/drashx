@@ -1,9 +1,10 @@
+import { noindexPublicMetadata } from "@/lib/public-page-metadata";
 import { pageTitleClass } from "@/app/components/page-header";
 import type {Metadata} from "next";
 import Link from "next/link";
 import {PUBLIC_SUPPORT_EMAIL,PUBLIC_SUPPORT_MAILTO} from "@/lib/public-support";
 import {accountSecondaryButtonClass} from "@/app/components/account-fields";
-export const metadata:Metadata={title:"Request account and data deletion · DrashX",robots:{index:false,follow:true}};
+export const metadata: Metadata = noindexPublicMetadata("Request account and data deletion · DrashX", "Learn how to request deletion of your DrashX account and data.", "/help/data-deletion", true);
 export default function DataDeletionHelp(){
  return <main className="mx-auto flex w-full max-w-xl flex-1 flex-col gap-4 px-4 py-8 sm:px-6">
   <h1 className={pageTitleClass}>Request account and data deletion</h1>

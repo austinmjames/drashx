@@ -21,5 +21,5 @@ export async function writeAnnouncementComment(publicId:string,post:string,id:st
  const {supabase,user}=await currentUser();if(!supabase||!user)return false;
  const result=await supabase.rpc("set_project_announcement_comment_reply",{p_public_id:publicId,p_post:post,p_comment:id,p_revision:revision,p_mode:mode,p_body:mode==="delete"?"":discussionBody(body),p_consent:consent,p_parent:parent});
  if(result.error||result.data!==true)return false;
- revalidatePath("/review");revalidatePath("/review/project-updates");return true;
+ revalidatePath("/review");return true;
 }

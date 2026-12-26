@@ -37,7 +37,7 @@ export function projectNavigationGroups({slug, pathname, articlesOpen = false, v
     {id:"reader",label:"Editor",href:readerHref,current:readerRoute && !articlesOpen},
     {id:"articles",label:"Articles",href:articleHref,current:!!root && (pathname===root+"/articles" || editingArticle || (readerRoute && articlesOpen))},
     {id:"research",label:"Library",href:"/library",current:isLibraryPath(pathname)||pathname.startsWith("/read")},
-    ...(reviewReady?[{id:"review" as const,label:"Review",href:slug?"/review?project="+encodeURIComponent(slug):typeof communityAttention==="number"?"/review/project-updates":"/review",current:pathname==="/review"||pathname==="/review/project-updates"||pathname==="/messages"||pathname.startsWith("/messages/"),badge:reviewCount,attentionLabel}]:[]),
+    ...(reviewReady?[{id:"review" as const,label:"Review",href:slug?"/review?project="+encodeURIComponent(slug):"/review",current:pathname==="/review"||pathname==="/review/project-updates"||pathname==="/messages"||pathname.startsWith("/messages/"),badge:reviewCount,attentionLabel}]:[]),
     {id:"overview",label:"Projects",href:"/projects",current:pathname==="/projects"||pathname==="/projects/new"||pathname==="/projects/import"||pathname===root},
   ];
   return [{label:"Workspace destinations",destinations:primary}];

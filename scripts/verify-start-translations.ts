@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import { decodeStartTranslations, parseStartValue, startSummary, startValue } from "../lib/start-translations";
+const row = { edition: 4, revision: 2, name: "Numash", work: "New Testament", project: "Source", verses: 1200, shared: 0, digest: "0123456789abcdef0123456789abcdef" };
+assert.deepEqual(decodeStartTranslations([row]), [row]);
+for (const bad of [null, {}, [null], [{ ...row, verses: 0 }], [{ ...row, name: " " }], [{ ...row, digest: "" }], [row, { ...row, edition: "4" }]]) assert.deepEqual(decodeStartTranslations(bad), []);
+assert.deepEqual(parseStartValue(startValue(row)), { edition: 4, revision: 2, digest: row.digest });
+for (const bad of ["", "4", "4:2", "0:2:3", "4:2:1200", `${startValue(row)};`, "4:2:x", null, 4]) assert.equal(parseStartValue(bad), null);
+assert.equal(startSummary(row), "Copies 1,200 verses.");
+assert.equal(startSummary({ ...row, verses: 1, shared: 1 }), "Copies 1 verse. 1 verse others worked on is left out.");
+assert.equal(startSummary({ ...row, shared: 3 }), "Copies 1,200 verses. 3 verses others worked on are left out.");
+console.log("Start from a translation: decoding, choices and wording passed.");

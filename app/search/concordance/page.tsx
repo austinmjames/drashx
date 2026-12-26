@@ -1,10 +1,11 @@
+import { noindexPublicMetadata } from "@/lib/public-page-metadata";
 import {Suspense} from "react";
 import {Skeleton} from "@/app/components/skeleton";
 import {loadAccountShell} from "@/lib/account-shell";
 import {normalizeStrongId} from "@/lib/strongs-lookup";
 import {ConcordanceSearch} from "./results";
 
-export const metadata={title:"Strong’s concordance · DrashX",robots:{index:false,follow:false}};
+export const metadata = noindexPublicMetadata("Strong’s concordance · DrashX", "Explore Strong’s concordance and linked Scripture entries.", "/search/concordance");
 async function Content({searchParams}:{searchParams:Promise<{id?:string|string[]}>}){
  const [params,account]=await Promise.all([searchParams,loadAccountShell()]);
  const id=normalizeStrongId(params.id);
