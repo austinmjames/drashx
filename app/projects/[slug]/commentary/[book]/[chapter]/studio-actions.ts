@@ -255,6 +255,7 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
     revalidatePath(commentaryHref(route));
     revalidatePath(`/projects/${encodeURIComponent(route.slug)}/english/${catalog.slug}/${number}`);
   }
-  if(replyOps.includes(op))revalidatePath("/review");
-  return { ok: true, message, commentaryId, ...(replyOps.includes(op)?{pageRefreshed:true}:{}), ...((op==="translation"||op==="reset-translation")?{translationCoverage:{project:route.slug,verseId,edited:op==="translation"}}:{}) };
+  const refreshPage = replyOps.includes(op) && field("inPlace") !== "1";
+  if (refreshPage) revalidatePath("/review");
+  return { ok: true, message, commentaryId, ...(refreshPage?{pageRefreshed:true}:{}), ...((op==="translation"||op==="reset-translation")?{translationCoverage:{project:route.slug,verseId,edited:op==="translation"}}:{}) };
 }

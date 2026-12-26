@@ -2187,6 +2187,7 @@ try{
   }
  }else if(branchFixture){
   if(process.env.DRASHX_REPLY_REFRESH==="1"){await replyRefresh(make);
+  }else if(process.env.DRASHX_SCROLLED_REPLY==="1"){await scrolledReply(make);
   }else if(process.env.DRASHX_STAGED_NOTIFICATIONS==="1"){await stagedNotifications(make);
   }else
   for(const [width,scheme] of (process.env.DRASHX_BRANCH_WIDTHS??"390,1280").split(",").map((w,i)=>[Number(w),i%2?"dark":"light"])){
@@ -2800,9 +2801,43 @@ async function replyRefresh(make){
   if(width<768)await pane.getByRole("button",{name:"Back to reader",exact:true}).click();
   const verseTwo=p.getByRole("button",{name:"Open commentary for Genesis 2:1",exact:true});for(let i=0;i<30&&!await verseTwo.count();i++){await p.mouse.move(200,400);await p.mouse.wheel(0,900);await p.waitForTimeout(250);}
   await verseTwo.click();await pane.locator('button[aria-controls$="-open"]:visible').first().click();
-  await resolve(far.id);await row(far.id).waitFor({state:"hidden"});assert.equal(actions.length,2,"an added chapter was not refreshed");assert(await row(lost.id).isVisible());
+  await resolve(far.id);await row(far.id).waitFor({state:"hidden"});assert.equal(actions.length,2,"an added chapter was not refreshed");await row(lost.id).waitFor();
   hideVerses={chapter:next.id};await resolve(lost.id);await p.getByText("Saved. Reload this page to refresh the commentary.",{exact:true}).waitFor();assert(await row(lost.id).isVisible(),"the open panel was replaced by a failed read");hideVerses=null;
   assert((await first("select resolved_at from public.project_commentary_discussions where id=$1",[lost.id])).resolved_at);
   await c.close();console.log(width+": a reply loads once in the opened chapter, once more in an added one, and says so when that fails PASS");
+ }
+}
+// #708: replying after scrolling into another chapter must keep the panel, and no page may be left blocked.
+async function scrolledReply(make){
+ await q("update private.reply_branch_controls set enabled=true",[]);
+ const next=await first("insert into public.chapters(book_id,number) values($1,2) returning id",[book.id]);
+ for(let n=1;n<=12;n++){const row=await first("insert into public.verses(chapter_id,number,osis_id,original_text) values($1,$2::int,'Gen.2.'||$2::int,'ויכלו') returning id",[next.id,n]);
+  await q("insert into public.verse_translations(verse_id,translation_id,body) select $1,translation_id,'And the heaven and the earth were finished' from public.verse_translations where verse_id=$2",[row.id,verse.id]);
+  if(n===6)await q("insert into public.commentaries(project_id,verse_id,author_id,kind,body,sort_order) values($1,$2,$3,'note','Second chapter note',0)",[project.id,row.id,owner]);}
+ const opened="/projects/review-fixture/commentary/genesis/1",far="/projects/review-fixture/commentary/genesis/2";
+ for(const width of [320,390,1280])for(const scrolled of [false,true]){
+  const phone=width<768,c=await make(owner,width),p=await c.newPage(),text=`Reply ${width} ${scrolled}`;p.setDefaultTimeout(20000);
+  const pane=phone?p.getByRole("dialog",{name:"Commentary"}):p.getByRole("complementary",{name:"Commentary panel"}),trigger=at=>p.getByRole("button",{name:"Open commentary for Genesis "+at,exact:true});
+  const saved=async()=>Number((await first("select count(*) n from public.project_commentary_discussions where body=$1",[text])).n);
+  const free=async when=>assert.equal(await p.evaluate(()=>[...document.querySelectorAll("dialog")].filter(d=>d.matches(":modal")&&!d.checkVisibility()).length),0,`${width} ${when}: a hidden sheet blocks the page`);
+  await p.goto(base+opened);await trigger("1:1").waitFor();
+  if(scrolled){for(let i=0;i<60&&!p.url().endsWith(far);i++){await p.mouse.move(width/2,400);await p.mouse.wheel(0,300);await p.waitForTimeout(120);}assert(p.url().endsWith(far),"the address did not follow the scroll");}
+  const url=p.url();await trigger(scrolled?"2:6":"1:1").click();await pane.waitFor();
+  const y=phone?await p.evaluate(()=>-parseFloat(document.documentElement.style.getPropertyValue("--studio-reader-locked-y"))):null;
+  await pane.locator('button[aria-controls$="-open"]:visible').first().click();
+  const box=pane.locator("[data-commentary-thread] textarea:visible"),send=box.locator("xpath=ancestor::form").getByRole("button",{name:/Post|Send/});await box.fill(text);
+  const drop=r=>r.request().method()==="POST"?r.fulfill({status:500,contentType:"text/plain",body:"Unavailable"}):r.fallback();await p.route("**/commentary/**",drop);await send.click();
+  await pane.getByText("The change could not be saved. Try again.").waitFor();assert.equal(await box.inputValue(),text,"a failed reply lost its text");assert.equal(await saved(),0);await p.unroute("**/commentary/**",drop);
+  await p.evaluate(()=>{window.blinks=0;const page=document.querySelector("[data-reader-workspace]");const watch=()=>{if(!page.getClientRects().length)window.blinks++;window.watching=requestAnimationFrame(watch);};watch();});
+  await send.click();await p.getByText("Reply posted.",{exact:true}).waitFor();const row=pane.locator("[data-commentary-reply]").filter({hasText:text});await row.waitFor();await p.waitForTimeout(800);
+  assert(await pane.isVisible(),"the panel closed after a reply");assert.equal(await row.count(),1);assert.equal(await saved(),1);assert.equal(await box.inputValue(),"");assert.equal(p.url(),url);await free("after a reply");assert.equal(await p.evaluate(()=>{cancelAnimationFrame(window.watching);return window.blinks;}),0,"the page blinked away after a reply");
+  if(!phone)await row.hover();await row.getByRole("button",{name:"Resolve reply",exact:true}).click();await row.waitFor({state:"hidden"});assert(await pane.isVisible());await free("after resolving");
+  if(phone){await pane.getByRole("button",{name:"Back to reader",exact:true}).click();await pane.waitFor({state:"hidden"});await p.waitForTimeout(300);assert(Math.abs(await p.evaluate(()=>scrollY)-y)<=1,"the reader lost its place");}
+  await trigger(scrolled?"2:5":"1:1").click();await pane.waitFor();
+  // Leaving with the panel open must leave the next page usable.
+  await p.evaluate(()=>window.next.router.push("/review"));await p.getByRole("heading",{name:"Notifications",exact:true}).waitFor();await p.waitForTimeout(300);await free("on the next page");
+  await p.getByRole("button",{name:/filter/i}).first().click({trial:true});
+  await p.goBack();await trigger(scrolled?"2:5":"1:1").click();await pane.waitFor();await free("after going back");
+  await c.close();console.log(width+": reply from "+(scrolled?"a scrolled-to":"the opened")+" chapter: failed send kept, retried once, panel and place kept, resolve, leave and return PASS");
  }
 }
