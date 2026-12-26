@@ -43,7 +43,8 @@ export async function verifyStagedNotifications(page,origin,width,mark,{slug="qa
  const main=reply("QA main reply"),one=reply("QA subreply one"),two=reply("QA subreply two");
  await one.waitFor();assert.equal(await one.count(),1);
  const open=pane.locator('button[aria-controls$="-open"]').first(),settled=pane.getByRole("button",{name:/^\d+ resolved repl(y|ies)$/});
- const counts=async(left,right)=>{for(let i=0;i<40;i++){if(parseInt(await open.getAttribute("aria-label"))===left&&parseInt(await settled.getAttribute("aria-label"))===right)return;await page.waitForTimeout(250);}mark(`reply counts are not ${left} open and ${right} resolved`);assert.fail(`counts are not ${left} and ${right}`);};
+ // Every read behind a save can be slow on staging, and they add up: 0.4 s each has taken 10 s here. The step says how long it took.
+ const counts=async(left,right)=>{const from=Date.now();for(let i=0;i<160;i++){if(parseInt(await open.getAttribute("aria-label"))===left&&parseInt(await settled.getAttribute("aria-label"))===right){if(Date.now()-from>5000)console.log(`${width}: counts took ${Math.round((Date.now()-from)/1000)} s after a save`);return;}await page.waitForTimeout(250);}mark(`reply counts are not ${left} open and ${right} resolved`);assert.fail(`counts are not ${left} and ${right}`);};
  await counts(3,2);
  const press=async(target,name)=>{if(width>=768)await target.hover();await target.getByRole("button",{name,exact:true}).click();};
  const ask=page.getByRole("dialog",{name:"Do you want to mark this as unresolved?",exact:true}),pill="Resolved, mark as unresolved";
