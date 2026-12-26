@@ -76,7 +76,7 @@ These are patterns the app already repeats. Do one at a time and change no other
 | CMT-04 | Mention Autocomplete | One place | `app/projects/[slug]/commentary/[book]/[chapter]/mention-textarea.tsx` | People only |
 | CMT-05 | Resolve / Reopen Status Pill | Partly | `app/projects/[slug]/commentary/[book]/[chapter]/commentary-reply.tsx` |  |
 | CMT-06 | Moderation / Flag Menu | Partly | `app/people/[handle]/block-profile.tsx` | Block and message reports; comments cannot be reported |
-| CMT-07 | Review Notification Filter Item | One place | `app/review/attention-switch.tsx` |  |
+| CMT-07 | Review Notification Filter Item | One place | `app/review/notification-filters.tsx` |  |
 | CMT-08 | Acknowledge / Action Chip | Not built |  |  |
 | ART-01 | Article Header Block | Partly | `app/projects/[slug]/commentary/[book]/[chapter]/introductions/intro-panel.tsx` | No subtitle or reading time |
 | ART-02 | Rich-Text Block Editor Toolbar | One place | `app/projects/[slug]/commentary/[book]/[chapter]/studio-editor.tsx` |  |

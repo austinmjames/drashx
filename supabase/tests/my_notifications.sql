@@ -5,7 +5,8 @@ update private.review_filter_controls set enabled=true;update private.reply_bran
 update private.project_publication_controls set enabled=true;update private.project_community_controls set enabled=true;update private.project_discussion_controls set enabled=true;
 insert into auth.users(id,email,email_confirmed_at) select ('70000000-0000-4000-8000-00000000000'||n)::uuid,'notify'||n||'@example.test',now() from generate_series(1,3) n;
 insert into public.legal_acceptances(user_id,slug,version) select ('70000000-0000-4000-8000-00000000000'||n)::uuid,slug,version from public.legal_documents,generate_series(1,3) n where requires_acceptance on conflict do nothing;
-create temp table t(k text primary key,v bigint) on commit drop;grant all on t to authenticated;
+create function pg_temp.list(p bigint,att boolean,b timestamptz,bk text,n integer,only_ bigint default null,un boolean default false,ty text default null,au uuid default null)
+returns jsonb language sql as 'select public.my_notifications(p,only_,att,un,ty,au,b,bk,n)';
 do $$
 declare owner uuid:='70000000-0000-4000-8000-000000000001';friend uuid:='70000000-0000-4000-8000-000000000002';outsider uuid:='70000000-0000-4000-8000-000000000003';
  b bigint;c bigint;v bigint;p1 bigint;p2 bigint;n1 bigint;n2 bigint;r1 bigint;r2 bigint;r3 bigint;r4 bigint;a bigint;s jsonb;s2 jsonb;badge bigint;k text;seen text[]:='{}';
@@ -30,42 +31,58 @@ begin
  update public.project_commentary_discussions set resolved_at=now() where id=r2;
  if not public.set_project_announcement(p1,null,0,'publish','News','Body') then raise exception 'fixture announcement';end if;
  -- One list: open, resolved branch once, both projects; the count matches the badge.
- s:=public.my_notifications(null,false,null,null,50);
+ s:=pg_temp.list(null,false,null,null,50);
  if (select array_agg(i->>'key' order by i->>'key' collate "C") from jsonb_array_elements(s->'items') i)<>(select array_agg(x order by x collate "C") from unnest(array['commentary:'||r1,'commentary:'||r2,'commentary:'||r4]) x) then raise exception 'All projects list wrong: %',s;end if;
  select coalesce(sum(attention),0) into badge from public.review_branch_project_attention();
  if (s->>'waiting')::bigint<>2 or badge<>2 then raise exception 'Count and badge differ: % %',s->>'waiting',badge;end if;
- s2:=public.my_notifications(p1,true,null,null,50);
- if jsonb_array_length(s2->'items')<>1 or s2->'items'->0->>'key'<>'commentary:'||r1 or s2->'items'->0->>'resolved_at' is not null then raise exception 'Needs attention wrong: %',s2;end if;
+ s2:=pg_temp.list(p1,true,null,null,50);
+ if jsonb_array_length(s2->'items')<>1 or s2->'items'->0->>'key'<>'commentary:'||r1 or (s2->'items'->0->>'resolved')::boolean then raise exception 'Needs attention wrong: %',s2;end if;
  if s2->'items'->0 ? 'counts' or s2->'items'->0 ? 'needs_attention' then raise exception 'Working columns exposed';end if;
+ -- Filters narrow the items, never the count or the choice of people.
+ if jsonb_array_length(pg_temp.list(null,false,null,null,50,p2)->'items')<>1 or jsonb_array_length(pg_temp.list(null,false,null,null,50,null,false,'mention')->'items')<>0 or jsonb_array_length(pg_temp.list(null,false,null,null,50,null,false,'update')->'items')<>0
+  or jsonb_array_length(pg_temp.list(null,false,null,null,50,null,false,'reply',friend)->'items')<>3 or jsonb_array_length(pg_temp.list(null,false,null,null,50,null,true)->'items')<>2 or jsonb_array_length(pg_temp.list(null,false,null,null,50,null,false,null,outsider)->'items')<>0 then raise exception 'A filter is wrong';end if;
+ s2:=pg_temp.list(null,false,null,null,50,p2);if s2->'people'<>s->'people' or s2->'people'->0->>'id'<>friend::text or jsonb_array_length(s2->'people')<>1 or s2->>'waiting'<>'2' then raise exception 'A filter changed the scope: %',s2;end if;
  -- Every row once, whatever the page size, even at one identical time.
  k:=null;
  loop
-  s2:=public.my_notifications(null,false,case when k is null then null else (select (i->>'created_at')::timestamptz from jsonb_array_elements(s->'items') i where i->>'key'=k) end,k,1);
+  s2:=pg_temp.list(null,false,case when k is null then null else (select (i->>'created_at')::timestamptz from jsonb_array_elements(s->'items') i where i->>'key'=k) end,k,1);
   exit when jsonb_array_length(s2->'items')=0;k:=s2->'items'->0->>'key';if k=any(seen) then raise exception 'Row repeated: %',k;end if;seen:=seen||k;
  end loop;
  if cardinality(seen)<>3 then raise exception 'Paging lost a row: %',seen;end if;
  -- Refused input is null, not an empty list.
- if public.my_notifications(null,false,null,null,0) is not null or public.my_notifications(null,false,now(),null,5) is not null or public.my_notifications(null,false,null,null,51) is not null then raise exception 'Bad input accepted';end if;
+ if pg_temp.list(null,false,null,null,0) is not null or pg_temp.list(null,false,now(),null,5) is not null or pg_temp.list(null,false,null,null,51) is not null or pg_temp.list(null,false,null,null,5,null,false,'other') is not null then raise exception 'Bad input accepted';end if;
  -- Opening marks only that reply read, and only for someone who has it in their list.
  s2:=public.open_my_notification('commentary:'||r1);
  if s2->>'project_slug'<>'notify-one' or (s2->>'verse_number')::int<>1 or (select count(*) from public.review_reply_receipts where user_id=owner)<>1 then raise exception 'Open failed: %',s2;end if;
  if public.open_my_notification('commentary:'||r3) is not null or public.open_my_notification('commentary:1 or 1=1') is not null or public.open_my_notification(null) is not null then raise exception 'Opened a row outside the list';end if;
  -- Project updates: the member sees them, by project, and not as needing attention.
  perform set_config('request.jwt.claim.sub',friend::text,true);
- s:=public.my_notifications(p1,false,null,null,50);
+ s:=pg_temp.list(p1,false,null,null,50);
  if jsonb_array_length(s->'items')<>1 or s->'items'->0->>'kind'<>'update' or s->'items'->0->>'item_title'<>'News' or (s->>'waiting')::int<>1 then raise exception 'Update missing: %',s;end if;
- if jsonb_array_length(public.my_notifications(p2,false,null,null,50)->'items')<>0 or jsonb_array_length(public.my_notifications(null,true,null,null,50)->'items')<>0 then raise exception 'Update in the wrong view';end if;
+ if jsonb_array_length(pg_temp.list(p2,false,null,null,50)->'items')<>0 or jsonb_array_length(pg_temp.list(null,true,null,null,50)->'items')<>0 then raise exception 'Update in the wrong view';end if;
  if public.open_my_notification('commentary:'||r1) is not null then raise exception 'Own reply opened as a notification';end if;
  s2:=public.open_my_notification(s->'items'->0->>'key');
- if s2->>'kind'<>'update' or s2->>'announcement_id' is null or (public.my_notifications(null,false,null,null,50)->>'waiting')::int<>0 then raise exception 'Update not read: %',s2;end if;
+ if s2->>'kind'<>'update' or s2->>'announcement_id' is null or (pg_temp.list(null,false,null,null,50)->>'waiting')::int<>0 then raise exception 'Update not read: %',s2;end if;
  -- Someone else gets nothing.
  perform set_config('request.jwt.claim.sub',outsider::text,true);
- if jsonb_array_length(public.my_notifications(null,false,null,null,50)->'items')<>0 or jsonb_array_length(public.my_notifications(p1,false,null,null,50)->'items')<>0 or public.open_my_notification('commentary:'||r1) is not null then raise exception 'Outsider saw a notification';end if;
+ if jsonb_array_length(pg_temp.list(null,false,null,null,50)->'items')<>0 or jsonb_array_length(pg_temp.list(p1,false,null,null,50)->'items')<>0 or public.open_my_notification('commentary:'||r1) is not null then raise exception 'Outsider saw a notification';end if;
  reset role;
- -- Switched off is null, so the page can say it failed.
- update private.reply_branch_controls set enabled=false;set local role authenticated;perform set_config('request.jwt.claim.sub',owner::text,true);
- if public.my_notifications(null,false,null,null,50) is not null then raise exception 'Empty list while switched off';end if;
+ -- Reply branches off, as on the live site: each reply stands alone, and the count is still the badge.
+ update private.reply_branch_controls set enabled=false;delete from public.review_reply_receipts where user_id=owner;set local role authenticated;perform set_config('request.jwt.claim.sub',owner::text,true);
+ s:=pg_temp.list(null,false,null,null,50);
+ if (select array_agg(i->>'key' order by i->>'key' collate "C") from jsonb_array_elements(s->'items') i)<>(select array_agg(x order by x collate "C") from unnest(array['commentary:'||r1,'commentary:'||r2,'commentary:'||r3,'commentary:'||r4]) x) then raise exception 'Flat list wrong: %',s;end if;
+ select coalesce(sum(attention),0) into badge from public.review_activity_project_attention();
+ if (s->>'waiting')::bigint<>3 or badge<>3 then raise exception 'Flat count and badge differ: % %',s->>'waiting',badge;end if;
+ if jsonb_array_length(pg_temp.list(null,true,null,null,50)->'items')<>3 or exists(select 1 from jsonb_array_elements(pg_temp.list(null,true,null,null,50)->'items') i where (i->>'resolved')::boolean) then raise exception 'Flat attention shows a resolved reply';end if;
+ s2:=public.open_my_notification('commentary:'||r2);
+ if s2->>'reply_id'<>r2::text or (select count(*) from public.review_reply_receipts where user_id=owner)<>1 then raise exception 'Flat open failed';end if;
+ -- Reply threads off too, the oldest mode.
+ reset role;update private.reply_thread_controls set enabled=false;set local role authenticated;
+ s:=pg_temp.list(null,false,null,null,50);select coalesce(sum(attention),0) into badge from public.personal_review_project_attention();
+ if jsonb_array_length(s->'items')<>4 or (s->>'waiting')::bigint<>badge then raise exception 'Oldest mode wrong: % %',badge,s;end if;
+ perform set_config('request.jwt.claim.sub',outsider::text,true);
+ if jsonb_array_length(pg_temp.list(null,false,null,null,50)->'items')<>0 or public.open_my_notification('commentary:'||r2) is not null then raise exception 'Outsider saw a flat notification';end if;
  reset role;
- if has_function_privilege('anon','public.my_notifications(bigint,boolean,timestamptz,text,integer)','EXECUTE') or has_function_privilege('anon','public.open_my_notification(text)','EXECUTE') or has_function_privilege('anon','private.my_notification_updates(bigint)','EXECUTE') then raise exception 'Signed-out access';end if;
+ if has_function_privilege('anon','public.my_notifications(bigint,bigint,boolean,boolean,text,uuid,timestamptz,text,integer)','EXECUTE') or has_function_privilege('anon','public.open_my_notification(text)','EXECUTE') or has_function_privilege('anon','private.my_notification_updates(bigint)','EXECUTE') then raise exception 'Signed-out access';end if;
 end $$;
 rollback;

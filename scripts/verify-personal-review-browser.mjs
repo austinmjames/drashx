@@ -87,6 +87,8 @@ const wordContributionFixture=process.env.DRASHX_WORD_CONTRIBUTION_FIXTURE==="1"
 const identityCardFixture=process.env.DRASHX_IDENTITY_CARD_FIXTURE==="1";
 const identityFixture=process.env.DRASHX_COLLABORATION_IDENTITY_FIXTURE==="1";
 const branchFixture=process.env.DRASHX_REPLY_BRANCH_FIXTURE==="1";
+// The live site has reply branches off; the list must work the same way there.
+const notificationsFlat=process.env.DRASHX_NOTIFICATIONS_FLAT==="1";
 let notificationsDelay=0,notificationsFailure=false;
 // Missing-schema invitation fixtures model an older database: dependent later
 // credit/publication migrations cannot have been applied before their prerequisites.
@@ -136,7 +138,7 @@ if(packaged){
   if(blockPackaged&&(blockFixture||followFixture||followGateOffFixture))await db.exec("update private.user_block_controls set enabled=true");
   if(followPackaged&&followFixture)await db.exec("update private.user_follow_controls set enabled=true");
   if(filterPackaged)await db.exec("update private.review_filter_controls set enabled=true");
-  if(branchPackaged&&!gateDisabledFixture)await db.exec("update private.reply_branch_controls set enabled=true");
+  if(branchPackaged&&!gateDisabledFixture&&!notificationsFlat)await db.exec("update private.reply_branch_controls set enabled=true");
 }else{
   if(articleThreadFixture)await db.exec(await readFile("supabase/review/article-reply-thread-prototype.sql","utf8"));
   if(nestedFixture)await db.exec(await readFile("supabase/review/commentary-reply-thread-prototype.sql","utf8"));
@@ -479,7 +481,7 @@ const api=createServer(async(req,res)=>{
     if(name==="review_branch_filtered_page")return rows("select * from public.review_branch_filtered_page($1,$2,$3,$4,$5,$6,$7,$8)",[info.p_mode,info.p_status,info.p_project,info.p_author??null,info.p_before??null,info.p_before_kind??null,info.p_before_id??null,info.p_limit]);
     if(name==="review_branch_filtered_authors")return rows("select * from public.review_branch_filtered_authors($1,$2)",[info.p_mode,info.p_project]);
     if(name==="open_review_branch_reply")return rows("select * from public.open_review_branch_reply($1,$2,$3,$4,$5,$6)",[info.p_mode,info.p_status,info.p_project,info.p_author??null,info.p_kind,info.p_reply]);
-    if(name==="my_notifications")return (await first("select public.my_notifications($1,$2,$3,$4,$5) data",[info.p_project,info.p_attention,info.p_before,info.p_before_key,info.p_limit])).data;
+    if(name==="my_notifications")return (await first("select public.my_notifications($1,$2,$3,$4,$5,$6,$7,$8,$9) data",[info.p_project,info.p_only,info.p_attention,info.p_unread,info.p_type,info.p_author,info.p_before,info.p_before_key,info.p_limit])).data;
     if(name==="open_my_notification")return (await first("select public.open_my_notification($1) data",[info.p_key])).data;
     if(name==="review_filter_capability")return (await first("select public.review_filter_capability() enabled")).enabled;
     if(name==="review_filtered_page")return rows("select * from public.review_filtered_page($1,$2,$3,$4,$5,$6,$7,$8)",[info.p_mode,info.p_status,info.p_project,info.p_author??null,info.p_before??null,info.p_before_kind??null,info.p_before_id??null,info.p_limit]);
@@ -2222,6 +2224,7 @@ try{
   assert.equal((await actor(owner,()=>first("select public.set_project_announcement($1,null,0,'publish','A new chapter is out','Public body') data",[project.id]))).data,true);
   const post=await first("select id from private.project_announcements where project_id=$1",[project.id]);
   assert.equal((await actor(recipient,()=>first("select public.set_project_announcement_comment($1,$2,$3,0,'create','Good news',true) data",[publicId,post.id,crypto.randomUUID()]))).data,true);
+  const total=notificationsFlat?23:22;
   const widths=process.env.DRASHX_FILTER_WIDTH?[Number(process.env.DRASHX_FILTER_WIDTH)]:[320,390,768,1280];
   for(const width of widths)for(const scheme of ["light","dark"]){
    await serial(async()=>{for(const t of ["public.review_reply_receipts","private.article_activity_receipts","private.project_community_event_reads"])await q("delete from "+t+" where user_id=$1",[owner]);});
@@ -2232,10 +2235,10 @@ try{
    const badge=async n=>{const nav=p.getByRole("navigation",{name:"Workspace navigation",exact:true}).filter({visible:true});await nav.locator("[data-review-badge]").filter({hasText:new RegExp("^"+n+"$")}).first().waitFor();};
    await p.goto(base+"/review?project=review-fixture");await list.waitFor();
    // Everything, newest first, with the count that the badge shows.
-   assert.equal(await scope.getByRole("link",{name:"All projects (22)",exact:true}).getAttribute("aria-current"),"page");await badge(22);await fits();
+   assert.equal(await scope.getByRole("link",{name:`All projects (${total})`,exact:true}).getAttribute("aria-current"),"page");await badge(total);await fits();
    let shown=await keys();assert.equal(shown.length,20);assert(shown[0].startsWith("notification-comment-"),shown[0]);
-   assert.deepEqual(shown.slice(1,5),["notification-commentary-"+elsewhere.id,"notification-article-"+articleReply.id,"notification-commentary-"+done.id,"notification-commentary-"+open.id]);
-   assert(!shown.includes("notification-commentary-"+under.id),"a reply under a resolved one stays folded");
+   const expected=["notification-commentary-"+elsewhere.id,"notification-article-"+articleReply.id,...(notificationsFlat?["notification-commentary-"+under.id]:[]),"notification-commentary-"+done.id,"notification-commentary-"+open.id];assert.deepEqual(shown.slice(1,1+expected.length),expected);
+   assert.equal(shown.includes("notification-commentary-"+under.id),notificationsFlat,"with branches on, a reply under a resolved one stays folded");
    await row("commentary-"+done.id).getByText("Resolved").waitFor();await row("commentary-"+elsewhere.id).getByText("Unshared fixture",{exact:true}).waitFor();
    assert.equal(await p.locator("main").getByRole("combobox").count(),0);assert.equal(await p.getByText("Project updates",{exact:true}).count(),0);
    for(const target of [sw.locator("xpath=ancestor::label"),scope.getByRole("link").first(),row("commentary-"+open.id).getByRole("button")]){const box=await target.boundingBox();assert(box&&box.height>=(width<1024?44:32),JSON.stringify(box));}
@@ -2245,10 +2248,21 @@ try{
    const [icon,face]=[await other.locator("[data-project-badge]").boundingBox(),await other.locator("img[data-avatar]").boundingBox()];assert(icon&&face&&icon.x+icon.width<=face.x,"the project icon is first");
    assert.match(await row("commentary-"+open.id).locator("time").innerText(),/^(\d+ (min|hr|day|weeks?) ago|last \w+day|\w+ \d+, \d{4})$/);assert.equal(await list.locator("time").first().innerText(),"just now");
    // Older page, no repeats.
-   await p.getByRole("link",{name:"Older",exact:true}).click();await p.getByRole("link",{name:"Newest",exact:true}).waitFor();const rest=await keys();assert.equal(rest.length,3);assert.equal(new Set([...shown,...rest]).size,23);assert.equal(await p.getByRole("link",{name:"Older",exact:true}).count(),0);
+   await p.getByRole("link",{name:"Older",exact:true}).click();await p.getByRole("link",{name:"Newest",exact:true}).waitFor();const rest=await keys();assert.equal(rest.length,total-19);assert.equal(new Set([...shown,...rest]).size,total+1);assert.equal(await p.getByRole("link",{name:"Older",exact:true}).count(),0);
    await p.getByRole("link",{name:"Newest",exact:true}).click();await p.getByRole("link",{name:"Older",exact:true}).waitFor();
+   // Filters: each choice shows at once, survives a reload, and clears.
+   const filterButton=p.getByRole("button",{name:/^Filter notifications/}),sheet=p.getByRole("dialog",{name:"Filter",exact:true}),pick=async(name,option)=>{await sheet.getByRole("combobox",{name,exact:true}).click();await p.getByRole("option",{name:option,exact:true}).click();};
+   const fb=await filterButton.boundingBox();assert(fb&&fb.height>=44&&fb.width>=44);await filterButton.click();await sheet.waitFor();
+   await pick("Project","Unshared fixture");await p.waitForURL(url=>url.searchParams.get("only")==="unshared-fixture");await p.waitForFunction(()=>document.querySelectorAll('ul[aria-label="Notifications"] > li').length===1);await sheet.getByRole("combobox",{name:"Project",exact:true}).filter({hasText:"Unshared fixture"}).waitFor();
+   if(process.env.DRASHX_NOTIFICATIONS_SHOTS)await p.screenshot({path:process.env.DRASHX_NOTIFICATIONS_SHOTS+"/filter-"+width+"-"+scheme+".png"});
+   await pick("Person","Ezra Halevi");await p.waitForURL(url=>url.searchParams.has("person"));await pick("Project","All projects");await p.waitForURL(url=>!url.searchParams.has("only"));
+   await pick("Person","Everyone");await pick("Type","Comments");await p.waitForURL(url=>url.searchParams.get("type")==="comment"&&!url.searchParams.has("person"));await p.waitForFunction(()=>{const rows=document.querySelectorAll('ul[aria-label="Notifications"] > li');return rows.length===1&&rows[0].dataset.notification==="comment";});
+   await pick("Type","Mentions");await p.getByText("Nothing matches these filters.",{exact:true}).waitFor();
+   await sheet.getByRole("button",{name:"Clear filters",exact:true}).click();await p.waitForURL(url=>!url.searchParams.has("type"));await sheet.getByRole("switch",{name:"Unread only",exact:true}).click();await p.waitForURL(url=>url.searchParams.get("unread")==="1");await row("commentary-"+done.id).waitFor({state:"detached"});
+   await p.keyboard.press("Escape");await sheet.waitFor({state:"detached"});await p.getByRole("button",{name:"Filter notifications, 1 on",exact:true}).waitFor();await p.reload();await list.waitFor();assert.equal(await row("commentary-"+done.id).count(),0);await fits();
+   await filterButton.click();await sheet.getByRole("button",{name:"Clear filters",exact:true}).click();await p.waitForURL(url=>!url.searchParams.has("unread"));await sheet.getByRole("button",{name:"Close",exact:true}).click();await row("commentary-"+done.id).waitFor();
    // This project.
-   await scope.getByRole("link",{name:"This project",exact:true}).focus();await p.keyboard.press("Enter");await p.waitForURL(url=>url.searchParams.get("scope")==="project");await scope.getByRole("link",{name:"This project (21)",exact:true}).waitFor();
+   await scope.getByRole("link",{name:"This project",exact:true}).focus();await p.keyboard.press("Enter");await p.waitForURL(url=>url.searchParams.get("scope")==="project");await scope.getByRole("link",{name:`This project (${total-1})`,exact:true}).waitFor();
    assert.equal(await list.locator("[data-project-badge]").count(),0,"one project needs no icon");if(process.env.DRASHX_NOTIFICATIONS_SHOTS)await p.screenshot({path:process.env.DRASHX_NOTIFICATIONS_SHOTS+"/project-"+width+"-"+scheme+".png"});
    assert.equal(await row("commentary-"+elsewhere.id).count(),0);await row("commentary-"+done.id).waitFor();
    // Needs attention: unresolved replies only, turned with the keyboard, at once.
@@ -2264,15 +2278,15 @@ try{
    await p.getByRole("link",{name:"Return to review queue",exact:true}).click();await p.waitForURL(url=>url.hash==="#notification-article-"+articleReply.id);
    // A reply from another project, opened from All projects, still returns to All projects.
    await sw.click();await p.waitForURL(url=>!url.searchParams.has("attention"));await scope.getByRole("link",{name:"All projects",exact:true}).click();await row("commentary-"+elsewhere.id).getByRole("button").click();await p.waitForURL(url=>url.pathname.startsWith("/projects/unshared-fixture/"));
-   await pane.getByRole("link",{name:"Return to review queue"}).click();await p.waitForURL(url=>url.pathname==="/review"&&!url.searchParams.has("scope"));await badge(21);
+   await pane.getByRole("link",{name:"Return to review queue"}).click();await p.waitForURL(url=>url.pathname==="/review"&&!url.searchParams.has("scope"));await badge(total-1);
    // Reading the project update clears it from the count.
-   await list.getByRole("button",{name:/New comment/}).click();await p.waitForURL(url=>url.searchParams.get("discussion")===post.id);await p.goto(base+"/review/project-updates");await p.waitForURL(url=>url.pathname==="/review");await badge(20);
+   await list.getByRole("button",{name:/New comment/}).click();await p.waitForURL(url=>url.searchParams.get("discussion")===post.id);await p.goto(base+"/review/project-updates");await p.waitForURL(url=>url.pathname==="/review");await badge(total-2);
    // Failure is never an empty list, and can be retried.
    notificationsFailure=true;await p.goto(base+"/review?project=review-fixture");await p.getByText("Notifications could not be loaded.").waitFor();assert.equal(await p.getByText("No notifications yet.").count(),0);await p.getByRole("button",{name:"Try again",exact:true}).click();await list.waitFor();
    // A row that no longer exists says so.
    const gone=await serial(()=>reply(recipient,"Deleted before it is opened"));await p.goto(base+"/review?project=review-fixture");await row("commentary-"+gone.id).waitFor();await serial(()=>q("delete from public.project_commentary_discussions where id=$1",[gone.id]));
    await row("commentary-"+gone.id).getByRole("button").click();await p.waitForURL(url=>url.searchParams.get("notice")==="unavailable");await p.getByText("That notification is no longer available.").waitFor();assert.equal(await row("commentary-"+gone.id).count(),0);
-   assert.deepEqual(errors,[]);await c.close();console.log(width,scheme,"one list, projects, needs attention, exact place and return, updates, paging, retry PASS");
+   assert.deepEqual(errors,[]);await c.close();console.log(width,scheme,notificationsFlat?"branches off:":"","one list, projects, needs attention, filters, exact place and return, updates, paging, retry PASS");
   }
  }else if(followFixture||followGateOffFixture){
   await q("insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) select version,published_at,title,encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version=$1 on conflict do nothing",[privacy.version]);

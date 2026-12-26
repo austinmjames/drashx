@@ -5,13 +5,14 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 25, 2026
 
 ### One notifications list, awaiting review
-Branch `claude/one-notifications-list`, from main. **Run migration `20261226020000_one_notifications_list.sql` first**; it adds functions only. The page needs the reply branches and review filters switched on, as they are today.
+Branch `claude/one-notifications-list`, from main. **Run migration `20261226020000_one_notifications_list.sql` first**; it adds functions only. It works with the reply branch and review filter switches on or off, and changes neither.
 
 - Replies, mentions, project updates and public comments are one list, newest first. The separate Project updates page now leads here.
 - This project or All projects, and a Needs attention switch for replies that are not resolved. All projects opens first and shows the same number as the badge.
+- A filter icon opens Person, Project, Type and Unread only. Each choice applies at once.
 - Each row shows who, their picture with a small reply or mention icon, the place, and how long ago. All projects adds each project's icon.
 - Opening a row marks it read and goes to the exact reply; the way back returns to the same view.
-- Removed: the All people filter, Show resolved, and four older versions of the page kept for databases that no longer exist. (#700)
+- Removed: the separate All people menu, Show resolved, and four older versions of the page kept for databases that no longer exist. (#700)
 
 ### Public page headers, awaiting review
 Branch `claude/public-headers`, from main. **Run migration `20261225210000_public_headers.sql` first**; without it the pages work, but show no joined date and no project Edit.

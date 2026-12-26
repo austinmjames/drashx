@@ -66,7 +66,7 @@ Check for dynamic use before deleting.
 | --- | --- | --- | --- |
 | `account-fields.tsx` | `accountControlClass`, `accountButtonClass`, `accountSecondaryButtonClass`, `authenticationButtonClass`, `ProfileInitials` | 82 | every page |
 | `account-prefs-sync.tsx` | `AccountPrefsSync` | 1 | every page |
-| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 78 | every page |
+| `action-button.tsx` | `actionButtonClass`, `AddAction`, `AddActionLink` | 79 | every page |
 | `action-confirmation.tsx` | `useActionConfirmation` | 25 | every page |
 | `action-toast.tsx` | `captureToastReturnFocus`, `findDialogFocusFallback`, `resolveToastDurationMs`, `getActionToastSnapshot`, `getActionToastHoldState`, `dismissActionToast`, `dismissActionToastFromEscape`, `pauseActionToastTimer`, `resumeActionToastTimer`, `setActionToastHovered`, `setActionToastFocused`, `triggerActionToastAction`, `showActionToast`, `ActionToastViewport`, `RedirectSuccessToast`, `RedirectErrorToast` | 47 | every page |
 | `analytics-preferences.tsx` | `AnalyticsConsent`, `AnalyticsPreferences` | 3 | every page |
@@ -112,7 +112,7 @@ Check for dynamic use before deleting.
 | `mobile-header-actions.tsx` | `restoreHeaderControlFocus` | 2 | every page |
 | `mobile-studio-modal.ts` | `bindMobileStudioModal` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `mobile-workspace-navigation.tsx` | `MobileWorkspaceNavigation`, `GuestMobileWorkspaceNavigation` | 2 | every page |
-| `modal-dialog.tsx` | `ModalDialog` | 10 | every page |
+| `modal-dialog.tsx` | `ModalDialog` | 11 | every page |
 | `named-edition-metadata-fields.tsx` | `NamedEditionMetadataFields` | 3 | `/projects/[slug]`, `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/find-replace`, `/read/[book]/[chapter]` |
 | `neutral-pill.ts` | `neutralControlSurfaceClass`, `neutralPillSurfaceClass`, `infoPillClass` | 15 | every page |
 | `not-configured.tsx` | `NotConfigured` | 11 | `/`, `/account/details`, `/invite/[token]` and 7 more |
@@ -170,8 +170,8 @@ Check for dynamic use before deleting.
 | `section-export-button.tsx` | `SectionExportButton` | 2 | `/projects/[slug]/export`, `/projects/[slug]/sections/[work]/[[...segments]]` |
 | `segment-class.ts` | `segmentTrackClass`, `segmentClass`, `segmentStackedClass` | 13 | every page |
 | `segmented.tsx` | `Segmented` | 2 | every page |
-| `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 32 | every page |
-| `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 16 | every page |
+| `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 33 | every page |
+| `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 17 | every page |
 | `site-footer.tsx` | `SiteFooter` | 1 | every page |
 | `site-header-frame.tsx` | `SiteHeaderFrame` | 1 | every page |
 | `site-header-placeholder.tsx` | `SiteHeaderPlaceholder` | 1 | every page |
