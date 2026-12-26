@@ -1,3 +1,5 @@
+import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
+import {namedTranslationPublicationCredit} from "@/lib/named-project-translations";
 import {loadResearchPrintAppendices,type ResearchPrintAppendix} from "./project-research-export-server";
 import { bundledEdition } from "@/lib/bundled-translation-editions";
 import { findCatalogBook, publicReferenceVerse } from "@/lib/scripture";
@@ -22,7 +24,7 @@ export type PrintIntro = { key?: string; title?: string; hide_title?: boolean; b
 export type PrintArticleGroup = { title: string; articles: PrintIntro[] };
 export type PrintChapter = { book: ExportBook; number: number; verses: PrintVerse[]; bookIntro?: PrintIntro; bookIntros?: PrintIntro[]; chapterIntro?: PrintIntro; chapterIntros?: PrintIntro[]; parshahArticleGroups?: PrintArticleGroup[] };
 export type PrintMatter = { id: number; section: "front" | "back"; kind: string; position: number; title: string; content: unknown; start_on_recto: boolean; project_page_footnotes: Footnote[] };
-export type ExportData = { researchAppendices?:ResearchPrintAppendix[]; title: string; chapters: PrintChapter[]; matter: PrintMatter[]; projectIntro?: PrintIntro; projectIntros?: PrintIntro[]; notices: string[] };
+export type ExportData = { namedTranslationCredits?:string[]; researchAppendices?:ResearchPrintAppendix[]; title: string; chapters: PrintChapter[]; matter: PrintMatter[]; projectIntro?: PrintIntro; projectIntros?: PrintIntro[]; notices: string[] };
 
 function data<T>(result: Result): T {
   if (result.error) throw new Error("Project data could not be read. Try again.");
@@ -196,8 +198,12 @@ export async function loadExportData(db: DB, project: {id: number; title: string
   const grouping = numbering === "english" ? groupEnglishExport(printed, range) : null;
   const notices = notice ? [notice] : [];
   if (grouping?.withheld) notices.push("Some verses retain Hebrew numbering because this numbering system does not provide an exact match.");
+  const printedWorks=new Set(printed.map(c=>c.book.work));
+  const named=options.translation&&!texts?await readNamedProjectTranslations(db,project.id):{state:"off" as const};
+  const namedTranslationCredits=named.state==="ready"?named.items.filter(e=>e.editionId!==null&&e.name&&e.consistent&&printedWorks.has(e.workId)).map(namedTranslationPublicationCredit):[];
+  if(named.state==="unavailable")notices.push("The project translation edition name could not be read. Review publication credits before exporting.");
   const researchAppendices=options.researchArtifacts?.length?await loadResearchPrintAppendices(db,project.id,options.researchArtifacts):undefined;
-  return { title: project.title, chapters: grouping?.chapters ?? printed, matter: printedMatter, projectIntros: articles.filter(article => article.scope === "project"), notices,...(researchAppendices?{researchAppendices}:{}) };
+  return { ...(namedTranslationCredits.length?{namedTranslationCredits}:{}),title: project.title, chapters: grouping?.chapters ?? printed, matter: printedMatter, projectIntros: articles.filter(article => article.scope === "project"), notices,...(researchAppendices?{researchAppendices}:{}) };
 }
 
 type ScopedArticle = PrintIntro & {

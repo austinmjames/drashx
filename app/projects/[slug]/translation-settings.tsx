@@ -2,7 +2,8 @@ import { SaveSelect } from "@/app/components/save-select";
 import {readProjectTranslationFamilies} from "@/lib/project-translation-families-server";
 import {TranslationFamilySettings} from "./translation-family-settings";
 import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
-import {normalizeNamedTranslation,positiveNamedId,type NamedProjectTranslation,type NamedTranslationState} from "@/lib/named-project-translations";
+import {normalizeNamedTranslation,positiveNamedId,parseNamedTranslationMetadata,type NamedTranslationMetadata,type NamedProjectTranslation,type NamedTranslationState} from "@/lib/named-project-translations";
+import {NamedTranslationMetadataDetails} from "./named-translation-metadata-details";
 import {NamedTranslationName,type NameSaveResult} from "./named-translation-names";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -44,6 +45,24 @@ async function saveTranslationName(slug:string,expected:NamedProjectTranslation,
   return {ok:true,item:{...current,name,editionId:savedId,legacy:false,revision:current.revision+1}};
 }
 
+async function saveTranslationMetadata(slug:string,expected:NamedProjectTranslation,raw:NamedTranslationMetadata):Promise<NameSaveResult>{
+  "use server";
+  const metadata=parseNamedTranslationMetadata(raw?.abbreviation,raw?.editionYear),work=positiveNamedId(expected?.workId),id=positiveNamedId(expected?.editionId);
+  if(!raw||!metadata||raw.abbreviation!==metadata.abbreviation||raw.editionYear!==metadata.editionYear||!work||!id||!Number.isSafeInteger(expected?.revision)||expected.revision<1)return {ok:false,message:"Enter valid edition details."};
+  const {supabase,user}=await currentUser();
+  if(!supabase||!user)return {ok:false,message:"Sign in to edit edition details."};
+  const {data:project}=await supabase.from("projects").select("id").eq("slug",slug).maybeSingle();
+  if(!project)return {ok:false,message:"Project unavailable."};
+  const state=await readNamedProjectTranslations(supabase,project.id,work);
+  if(state.state!=="ready"||!state.editable||!state.items[0]?.consistent||!state.items[0].metadataAvailable)return {ok:false,message:"Edition details are unavailable for editing."};
+  const current=state.items[0];
+  if(current.editionId!==id||current.revision!==expected.revision||current.name!==expected.name||!current.name)return {ok:false,message:"Edition changed. Reload Project Settings before editing again."};
+  const saved=await supabase.rpc("name_project_translation_metadata",{p_project:project.id,p_work:work,p_edition_id:id,p_name:current.name,p_revision:current.revision,p_abbreviation:metadata.abbreviation,p_edition_year:metadata.editionYear});
+  if(saved.error||positiveNamedId(saved.data)!==id)return {ok:false,message:saved.error?.code==="40001"?"Edition changed. Reload Project Settings before editing again.":"Could not confirm edition details. Reload and check before trying again."};
+  revalidatePath("/projects/"+encodeURIComponent(slug));revalidatePath("/projects/[slug]/commentary/[book]/[chapter]","page");
+  return {ok:true,item:{...current,...metadata,revision:current.revision+1}};
+}
+
 export async function TranslationSettings({ slug, settings, owner, result, named }: {
   slug: string; settings: ProjectTranslationSettings; owner: boolean; result: unknown; named?:NamedTranslationState;
 }) {
@@ -65,7 +84,7 @@ export async function TranslationSettings({ slug, settings, owner, result, named
     {result === "error" && <StatusNotice tone="error">The base translation could not be changed.</StatusNotice>}
     {named?.state==="ready"&&<section aria-label="Edited translations" className="mt-2 grid min-w-0 gap-3">
       <h3 className="font-semibold">Edited translations</h3>
-      {named.items.length===0?<p className="text-sm text-fg-secondary">You name a translation when you save its first edit.</p>:named.items.map(item=>{const family=families.state==="ready"?families.items.find(e=>e.editionId===item.editionId&&e.familyId!==null):undefined;return <NamedTranslationName key={family?`${item.workId}:${family.familyId}:${family.familyRevision}`:item.workId} initial={item} save={named.editable&&!family&&families.state!=="unavailable"?saveTranslationName.bind(null,slug):undefined}/>;})}
+      {named.items.length===0?<p className="text-sm text-fg-secondary">You name a translation when you save its first edit.</p>:named.items.map(item=>{const family=families.state==="ready"?families.items.find(e=>e.editionId===item.editionId&&e.familyId!==null):undefined;return <div key={family?`${item.workId}:${family.familyId}:${family.familyRevision}`:item.workId} className="grid min-w-0 gap-1"><NamedTranslationName key={JSON.stringify([item.abbreviation??null,item.editionYear??null])} initial={item} save={named.editable&&!family&&families.state!=="unavailable"?saveTranslationName.bind(null,slug):undefined}/><NamedTranslationMetadataDetails key={`${item.editionId}:${item.revision}`} initial={item} save={named.editable&&item.consistent&&families.state!=="unavailable"?saveTranslationMetadata.bind(null,slug):undefined}/></div>;})}
       {families.state==="ready"&&<TranslationFamilySettings slug={slug} items={families.items} editable={families.editable}/>} {families.state==="unavailable"&&<p className="text-sm text-fg-secondary">Shared translation names are temporarily unavailable.</p>}
     </section>}
     {named?.state==="unavailable"&&<p className="text-sm text-fg-secondary">Edited translation names are temporarily unavailable.</p>}

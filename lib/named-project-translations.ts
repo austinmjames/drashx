@@ -5,6 +5,8 @@ export type NamedProjectTranslation = {
   editionId:number|null; name:string|null; revision:number;
   baseEdition:ProjectTranslationBase; originalSlug:"jps-1917"|"web"|"asv-1901";
   legacy:boolean; consistent:boolean;
+  /** Optional explicitly saved metadata for this work edition. */
+  abbreviation?:string|null; editionYear?:number|null; metadataAvailable?:boolean;
 };
 export type NamedTranslationState={state:"off"|"unavailable"}|{state:"ready";editable:boolean;items:NamedProjectTranslation[]};
 
@@ -12,6 +14,38 @@ export function normalizeNamedTranslation(raw:unknown):string|null{
   if(typeof raw!=="string")return null;
   const name=raw.trim();
   return name&&[...name].length<=120&&!/[\u0000-\u001f\u007f-\u009f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/u.test(name)?name:null;
+}
+export const MAX_TRANSLATION_ABBREVIATION=24;
+export type NamedTranslationMetadata={abbreviation:string|null;editionYear:number|null};
+/** Blank input clears an optional value; invalid input is not silently discarded. */
+export function parseNamedTranslationMetadata(abbreviation:unknown,editionYear:unknown):NamedTranslationMetadata|null{
+  let short:string|null=null,year:number|null=null;
+  if(abbreviation!==null&&abbreviation!==undefined){
+    if(typeof abbreviation!=="string"||/[\u0000-\u001f\u007f-\u009f\u061c\u200b\u200e\u200f\u2028-\u202e\u2060\u2066-\u2069\ufeff]/u.test(abbreviation))return null;
+    const trimmed=abbreviation.trim();
+    if(trimmed){if([...trimmed].length>MAX_TRANSLATION_ABBREVIATION||!/[\p{L}\p{N}]/u.test(trimmed))return null;short=trimmed;}
+  }
+  if(editionYear!==null&&editionYear!==undefined&&editionYear!==""){
+    const value=typeof editionYear==="string"&&/^[1-9][0-9]{0,3}$/u.test(editionYear)?Number(editionYear):editionYear;
+    if(typeof value!=="number"||!Number.isInteger(value)||value<1||value>9999)return null;year=value;
+  }
+  return {abbreviation:short,editionYear:year};
+}
+type IdentityLabel=Pick<NamedProjectTranslation,"name"|"workTitle"|"abbreviation"|"editionYear">;
+export function fullNamedTranslationLabel(edition:IdentityLabel):string{
+  const name=edition.name??"",short=edition.abbreviation&&edition.abbreviation!==name?edition.abbreviation:null;
+  return [name,short?("(" + short + (edition.editionYear?" "+edition.editionYear:"") + ")"):edition.editionYear?String(edition.editionYear):""].filter(Boolean).join(" ");
+}
+export function compactNamedTranslationLabel(edition:IdentityLabel):string{
+  return [edition.abbreviation||edition.name||"",edition.editionYear?String(edition.editionYear):""].filter(Boolean).join(" ");
+}
+/** Include work context even when names/abbreviations are identical; no label is an ID. */
+export function namedTranslationCitationLabel(edition:IdentityLabel):string{
+  return [compactNamedTranslationLabel(edition),edition.workTitle].filter(Boolean).join(" · ");
+}
+/** Publication credits keep full name, optional abbreviation/year and scope; source attribution remains separate. */
+export function namedTranslationPublicationCredit(edition:IdentityLabel):string{
+  return `Project translation (${edition.workTitle}): ${fullNamedTranslationLabel(edition)}.`;
 }
 export function positiveNamedId(value:unknown):number|null{
   if(typeof value==="number")return Number.isSafeInteger(value)&&value>0?value:null;
@@ -25,15 +59,18 @@ export function decodeNamedTranslations(raw:unknown):NamedTranslationState{
   const items:NamedProjectTranslation[]=[];
   for(const item of root.items){
     if(!item||typeof item!=="object")return {state:"unavailable"};
-    const {workId,workSlug,workTitle,editionId,name,revision,baseEdition,originalSlug,legacy,consistent}=item as Record<string,unknown>;
+    const {workId,workSlug,workTitle,editionId,name,revision,baseEdition,originalSlug,legacy,consistent,abbreviation,editionYear}=item as Record<string,unknown>;
     const normalizedWork=positiveNamedId(workId),normalizedEdition=editionId===null?null:positiveNamedId(editionId);
     const base=parseProjectTranslationBase(baseEdition);
+    const metadataAvailable=root.metadataAvailable===true;
+    const metadata=parseNamedTranslationMetadata(abbreviation,editionYear);
     if(!normalizedWork||(workSlug!=="tanakh"&&workSlug!=="nt")||typeof workTitle!=="string"||!workTitle.trim()
       ||(editionId!==null&&normalizedEdition===null)||typeof revision!=="number"||!Number.isSafeInteger(revision)||revision<0
       ||(normalizedEdition===null?(name!==null||revision!==0):(!normalizeNamedTranslation(name)||revision<1))
+      ||!metadata||metadataAvailable&&(abbreviation===undefined||editionYear===undefined||abbreviation!==metadata.abbreviation||editionYear!==metadata.editionYear)||!normalizedEdition&&(metadata.abbreviation!==null||metadata.editionYear!==null)
       ||!base||originalSlug!==(base==="asv-1901"?"asv-1901":workSlug==="tanakh"?"jps-1917":"web")
       ||typeof legacy!=="boolean"||typeof consistent!=="boolean"||items.some(x=>x.workId===normalizedWork||x.workSlug===workSlug))return {state:"unavailable"};
-    items.push({workId:normalizedWork,workSlug,workTitle,editionId:normalizedEdition,name:name as string|null,revision,baseEdition:base,originalSlug:originalSlug as NamedProjectTranslation["originalSlug"],legacy,consistent});
+    items.push({workId:normalizedWork,workSlug,workTitle,editionId:normalizedEdition,name:name as string|null,revision,baseEdition:base,originalSlug:originalSlug as NamedProjectTranslation["originalSlug"],legacy,consistent,...(metadataAvailable?{...metadata,metadataAvailable:true}:{})});
   }
   return {state:"ready",editable:root.editable,items};
 }
