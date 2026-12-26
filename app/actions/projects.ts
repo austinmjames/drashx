@@ -16,6 +16,7 @@ import { parseVerseNumbering } from "@/lib/verse-numbering";
 import { parseProjectAccess, projectAccessFor } from "@/lib/project-access";
 import { loadProjectMembership } from "@/lib/project-membership";
 import { slugify } from "@/lib/slug";
+import { parseStartValue } from "@/lib/start-translations";
 import { createClient } from "@/lib/supabase/server";
 
 async function requireEditorClient() {
@@ -42,12 +43,17 @@ export async function createProject(formData: FormData) {
   }
   if (!title) redirect(section?sectionProjectCreationHref(section.work,section.segments,"invalid"):projectCreationHref({ ...from, error: "invalid" }));
 
+  // An unclear choice is never treated as "Original text".
+  const startFrom = section ? "" : String(formData.get("startFrom") ?? ""), start = parseStartValue(startFrom);
+  if (startFrom && !start) redirect(projectCreationHref({ ...from, error: "changed" }));
+
   const base = slugify(title);
   for (let attempt = 0; attempt < 6; attempt += 1) {
     const slug = attempt === 0 ? base : `${base}-${attempt + 1}`;
     // Keep owner-membership creation in the existing insert trigger.
-    const result=section&&sourceId?await supabase.rpc("create_section_translation_project",{p_slug:slug,p_title:title,p_description:description,p_section:sourceId}):await supabase.from("projects").insert({ slug, title, description, owner_id: userId });
+    const result=section&&sourceId?await supabase.rpc("create_section_translation_project",{p_slug:slug,p_title:title,p_description:description,p_section:sourceId}):start?await supabase.rpc("create_project_from_translation",{p_slug:slug,p_title:title,p_description:description,p_edition:start.edition,p_revision:start.revision,p_digest:start.digest}):await supabase.from("projects").insert({ slug, title, description, owner_id: userId });
     const {error}=result;
+    if (start && !error && result.data !== slug) redirect(projectCreationHref({ ...from, error: "changed" }));
     if (!error&&(!section||result.data===slug)) {
       revalidatePath("/projects");
       if(section)redirect(sectionProjectHref(slug,section.work,section.segments));
