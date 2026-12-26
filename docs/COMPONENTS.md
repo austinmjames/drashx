@@ -170,7 +170,7 @@ Check for dynamic use before deleting.
 | `section-export-button.tsx` | `SectionExportButton` | 2 | `/projects/[slug]/export`, `/projects/[slug]/sections/[work]/[[...segments]]` |
 | `segment-class.ts` | `segmentTrackClass`, `segmentClass`, `segmentStackedClass` | 13 | every page |
 | `segmented.tsx` | `Segmented` | 2 | every page |
-| `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 33 | every page |
+| `select-menu.tsx` | `SelectMenu`, `FormSelectMenu` | 34 | every page |
 | `semantic-icons.ts` | `semanticIcons`, `projectDestinationIcons` | 16 | every page |
 | `site-footer.tsx` | `SiteFooter` | 1 | every page |
 | `site-header-frame.tsx` | `SiteHeaderFrame` | 1 | every page |
