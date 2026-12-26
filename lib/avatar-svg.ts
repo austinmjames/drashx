@@ -51,7 +51,7 @@ const paint = (defs: string, id: string, shades: string[]) => {
 };
 const fabric = (color: string) => [lighter(color, .16), color, darker(color, .12), darker(color, .26)];
 
-export function avatarSvg(avatar: Avatar, view: AvatarView = "all"): string {
+export function avatarSvg(avatar: Avatar, view: AvatarView = "all", background: "solid" | "transparent" = "solid"): string {
   const rig: Rig = avatar.face === "slim" ? "female" : "male", male = rig === "male", covered = hatCovers(avatar.hat), earless = hatCoversEars(avatar.hat), hatRig = avatar.hat === "none" ? "unisex" : hatParts[avatar.hat][0];
   const skin = skins[avatar.skin], deep = brightness(skin) < .55, hair = hairColors[avatar.hairColor], hat = clothColors[avatar.hatColor], hatSecond = clothColors[avatar.hatSecond], outfit = clothColors[avatar.outfitColor], trim = clothColors[avatar.outfitSecond], beard = hairColors[avatar.beardColor], lip = lipColors[avatar.lipColor];
   const part = (id: string) => { const found = parts[id]; if (found === undefined) throw new Error(`Unknown avatar part ${id}`); return found; };
@@ -130,6 +130,6 @@ export function avatarSvg(avatar: Avatar, view: AvatarView = "all"): string {
   // Only the gradients and patterns this picture uses.
   const used = (text: string) => new Set([...text.matchAll(/url\(#([\w-]+)\)/gu)].map(match => match[1])), wanted = used(markup);
   const kept = defs.replaceAll("var(--beard, #32231e)", darker(beard, .3)).split(/(?=<(?:linearGradient|radialGradient|pattern|filter|clipPath) id=)/u).filter(item => wanted.has(/id="([\w-]+)"/u.exec(item)?.[1] ?? "")).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${avatarViews[view]}"><defs>${kept}</defs><rect width="256" height="256" fill="${hues[avatar.background][0]}"/>${markup}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${avatarViews[view]}"><defs>${kept}</defs>${background === "solid" ? `<rect width="256" height="256" fill="${hues[avatar.background][0]}"/>` : ""}${markup}</svg>`;
 }
 export const avatarDataUrl = (avatar: Avatar, view?: AvatarView) => `data:image/svg+xml,${encodeURIComponent(avatarSvg(avatar, view))}`;

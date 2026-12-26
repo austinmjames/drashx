@@ -2,7 +2,7 @@
 import { editorCardClass } from "@/app/components/editor-chrome";
 import { StudioProjectTitle,StudioProjectSwitcher } from "@/app/components/studio-project-title";
 import { TranslationEditAffordance } from "./translation-edit-affordance";
-import { originalNamedTranslationLabel,type NamedProjectTranslation } from "@/lib/named-project-translations";
+import { originalNamedTranslationLabel,type NamedProjectTranslation,type NamedTranslationMetadata } from "@/lib/named-project-translations";
 import { TranslationLockDialog } from "./translation-lock-dialog";
 import type { ProjectTranslationBase } from "@/lib/project-translation-base";
 
@@ -28,7 +28,7 @@ import type { StudioAction } from "./studio-action-form";
 import type { TranslationFamilyEdition } from "@/lib/project-translation-families";
 
 type TranslationRevision={updatedAt:string|null;notes:StudioFootnote[];baseline:string};
-export type EditorProps = {/** The project whose earlier wording may be offered while translating. */ memoryProject?:string; sources?:ProjectSources; namedEdition?:NamedProjectTranslation; familyChoices?:TranslationFamilyEdition[]; proposedFamilyChoice?:TranslationFamilyEdition|null; suggestedTranslationName?:string; proposedTranslationName?:string; translationDraftScope?:TranslationDraftScope;translationRevision?:TranslationRevision;draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: StudioAction; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
+export type EditorProps = {/** The project whose earlier wording may be offered while translating. */ memoryProject?:string; sources?:ProjectSources; namedEdition?:NamedProjectTranslation; familyChoices?:TranslationFamilyEdition[]; proposedFamilyChoice?:TranslationFamilyEdition|null; suggestedTranslationName?:string; proposedTranslationName?:string; proposedTranslationMetadata?:NamedTranslationMetadata; translationDraftScope?:TranslationDraftScope;translationRevision?:TranslationRevision;draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: StudioAction; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
   entry?: number; document?: CommentaryNode; value?: string; style?: string; end?: number; endChoices?: {value: number; label: string}[];
   footnotes: StudioFootnote[]; label: string; targetReference: string; open?: boolean; edited?: boolean; hideTrigger?: boolean; lockFullPanel?: boolean; placement?: CommentaryPlacement; positionNeedsChoice?: boolean; composerHeader?: ReactNode; onPositionConflict?: () => void; onDismiss?: (result?: StudioResult) => void };
 
@@ -41,6 +41,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
   const naming=props.namedEdition?.editionId===null?props.namedEdition:undefined;
   const requiresConfirmation = props.op === "translation" && Boolean(props.firstEditEdition||naming);
   const [proposedTranslationName,setProposedTranslationName]=useState<string>();
+  const [proposedTranslationMetadata,setProposedTranslationMetadata]=useState<NamedTranslationMetadata>();
   const [proposedFamilyChoice,setProposedFamilyChoice]=useState<TranslationFamilyEdition|null|undefined>();
   const [confirmLock,setConfirmLock] = useState(Boolean(props.open && requiresConfirmation));
   const rootRef = useRef<HTMLDivElement>(null);
@@ -98,9 +99,9 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
   const cancel = translation || props.hideTrigger || fullPanel ? () => { setState(undefined); setOpened(false); close(); } : undefined;
 
   return <div ref={rootRef} className="min-w-0" onPointerDownCapture={translation ? warmStudioEditor : undefined} onFocusCapture={translation ? warmStudioEditor : undefined}>
-    {confirmLock && requiresConfirmation && <TranslationLockDialog edition={props.firstEditEdition} naming={naming?{category:naming.workTitle,original:originalNamedTranslationLabel(naming),initial:proposedTranslationName??props.suggestedTranslationName??"My "+naming.workTitle+" translation",familyChoices:props.familyChoices}:undefined}
+    {confirmLock && requiresConfirmation && <TranslationLockDialog edition={props.firstEditEdition} naming={naming?{category:naming.workTitle,original:originalNamedTranslationLabel(naming),initial:proposedTranslationName??props.suggestedTranslationName??"My "+naming.workTitle+" translation",familyChoices:props.familyChoices,metadataAvailable:naming.metadataAvailable,initialMetadata:proposedTranslationMetadata}:undefined}
       onCancel={() => {setConfirmLock(false);requestAnimationFrame(() => trigger.current?.focus());}}
-      onContinue={(name,choice) => {setProposedTranslationName(name);setProposedFamilyChoice(choice);setConfirmLock(false);setState(undefined);setOpened(true);setExpanded(true);}} />}
+      onContinue={(name,choice,metadata) => {setProposedTranslationName(name);setProposedFamilyChoice(choice);setProposedTranslationMetadata(metadata);setConfirmLock(false);setState(undefined);setOpened(true);setExpanded(true);}} />}
     {!props.hideTrigger && (translation ? !expanded && <TranslationEditAffordance label={props.label} onEdit={toggle} triggerRef={trigger}>{children}</TranslationEditAffordance> : <button type="button" aria-expanded={expanded} aria-label={props.label} title={props.label}
       className={`${accountSecondaryButtonClass} w-fit ${props.entry != null ? "min-w-11 px-0" : ""}`} onClick={toggle}>
       {props.entry != null ? <Pencil aria-hidden="true" className="size-4" /> : <><MessageSquare aria-hidden="true" className="size-4 shrink-0" />
@@ -118,7 +119,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
       {props.composerHeader}
       <Form fallback={<div role="status" className={editorCardClass}><span className="sr-only">Opening the editor…</span><Skeleton className="m-3 h-44" /></div>}
         onLeave={cancel}
-        {...props} proposedTranslationName={proposedTranslationName} proposedFamilyChoice={proposedFamilyChoice} fullPanel={fullPanel} toggleFullPanel={() => setFullPanel(value => !value)}
+        {...props} proposedTranslationName={proposedTranslationName} proposedTranslationMetadata={proposedTranslationMetadata} proposedFamilyChoice={proposedFamilyChoice} fullPanel={fullPanel} toggleFullPanel={() => setFullPanel(value => !value)}
         onResult={result} onCancel={cancel} />
       {state && (!state.positionConflict || props.positionNeedsChoice) && <div className="my-2"><StatusNotice tone="error">{state.message}</StatusNotice></div>}
     </div>}

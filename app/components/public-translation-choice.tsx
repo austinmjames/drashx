@@ -62,7 +62,7 @@ export function PublicVerseTranslation({ book, osis, project, alternatives, choi
   const retry = edition && <button type="button" className="inline-flex min-h-11 items-center gap-1 rounded-full px-1 font-medium text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring" onClick={event => { event.stopPropagation(); retryEditionTexts(book, osis.split(".")[1], edition.slug); }}>Try again</button>;
   if(project&&edition?.kind==="named-base")return <div className="grid min-w-0 gap-2 rounded-xl bg-md-surface-container p-2 md:grid-cols-2" data-translation-comparison role="group" aria-label="Named translation comparison">
     <div className="grid min-w-0 gap-1">
-      <p className="text-xs font-medium text-fg-secondary wrap-anywhere" dir="auto">{edition.workingTitle} · {namedCell?.status==="edited"?"Edited":namedCell?.status==="unedited"?"Unedited — original shown":"Unavailable"}</p>
+      <p className="text-xs font-medium text-fg-secondary wrap-anywhere" dir="auto">{edition.compactWorkingTitle?<><span aria-hidden="true" title={edition.workingTitle}>{edition.compactWorkingTitle}</span><span className="sr-only">{edition.workingTitle}</span></>:edition.workingTitle} · {namedCell?.status==="edited"?"Edited":namedCell?.status==="unedited"?"Unedited — original shown":"Unavailable"}</p>
       {namedCell?.status==="edited"?children:namedCell?.status==="unedited"?<p lang="en" dir="auto" className="scripture-en whitespace-pre-wrap wrap-anywhere">{namedCell.source}</p>:<p className="text-xs text-fg-secondary">Working translation unavailable for this verse.</p>}
     </div>
     <div className="grid min-w-0 gap-1 border-t border-border-subtle pt-2 md:border-s md:border-t-0 md:ps-2 md:pt-0">
@@ -103,7 +103,7 @@ export function PublicTranslationSelector({ book, project, defaultTitle, choices
       <span className="flex items-center gap-1.5">{project && <ArrowLeftRight className="size-4 shrink-0" aria-hidden="true"/>}{project ? "Compare translation" : "Translation edition"}</span>
       <SelectMenu label={project ? "Compare translation" : "Translation edition"} descriptionId={`${id}-hint`} fullWidth
         value={choices.some(choice => choice.slug === selected) ? selected! : ""}
-        options={[{value:"",label:project ? "No comparison" : `${defaultTitle} (default)`},...choices.map(choice=>({value:choice.slug,label:choice.title}))]}
+        options={[{value:"",label:project ? "No comparison" : `${defaultTitle} (default)`},...choices.map(choice=>({value:choice.slug,label:choice.title,compactLabel:choice.compactTitle}))]}
         onChange={value=>{const edition=value||null;setSelected(edition);onChoose?.(edition);}}/>
       <p id={`${id}-hint`} className="text-xs font-normal leading-snug text-fg-secondary">{project ? "Only you see this." : "Uncovered verses use the default."}</p>
       {choices.find(c=>c.slug===selected)?.kind==="named-base"&&<p className="text-xs text-fg-secondary">{choices.find(c=>c.slug===selected)?.category} · <Link href="/legal/attributions" prefetch={false} className="text-md-primary underline">Sources and credits</Link></p>}

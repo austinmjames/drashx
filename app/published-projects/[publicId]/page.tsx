@@ -10,7 +10,8 @@ import { Suspense } from "react";
 import { ExternalLink,HeartHandshake,LockKeyhole } from "lucide-react";
 import { siteUrl } from "@/lib/site-url";
 import { publicProjectPath,publicProjectDate } from "@/lib/public-project-publication";
-import {publicProjectPreview} from "@/lib/public-project-preview";
+import {projectShare} from "@/lib/public-identity-share";
+import {identityShareMetadata} from "@/lib/public-identity-share-metadata";
 import { ProjectBadge } from "@/app/components/project-badge";
 import { Skeleton } from "@/app/components/skeleton";
 import {PublicEditLink,PublicIdentityHeader} from "@/app/components/public-identity-header";
@@ -19,11 +20,7 @@ import {currentUser} from "@/lib/supabase/server";
 import {accountSecondaryButtonClass} from "@/app/components/account-fields";
 type Props={params:Promise<{publicId:string}>};
 export async function generateMetadata({params}:Props):Promise<Metadata>{
- const {publicId}=await params,project=await readPublishedProjectIdentity(publicId);
- if(!project)return {title:"Private project · DrashX",description:"This project is private.",robots:{index:false,follow:false},openGraph:null,twitter:null,alternates:null};
- const canonical=siteUrl()+publicProjectPath(project.publicId),preview=publicProjectPreview(project.title,project.about),image=canonical+"/card.png";
- const images=[{url:image,width:1200,height:630,alt:preview.title+" · DrashX project"}];
- return {title:preview.title+" · DrashX",description:preview.description,alternates:{canonical},robots:{index:true,follow:true},openGraph:{type:"website",title:preview.title,description:preview.description,url:canonical,siteName:"DrashX",images},twitter:{card:"summary_large_image",title:preview.title,description:preview.description,images:[image]}};
+ return identityShareMetadata("project",projectShare(await readPublishedProjectIdentity((await params).publicId)));
 }
 /** The database tells a project's own address only to its managers. */
 async function ManagerEdit({publicId}:{publicId:string}){
