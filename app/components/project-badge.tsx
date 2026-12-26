@@ -49,7 +49,7 @@ export const badgeLetter = (style: ProjectBadgeStyle, plain = false) => {
   return { middle: middle / 256, size: .42 * Math.min(scale, 1.25) };
 };
 
-const sizes = { normal: ["size-7", 2.2], switcher: ["size-9", 2], header: ["size-10 sm:size-16", 1.6], preview: ["size-16", 1.4], fill: ["size-full", 1.4] } as const;
+const sizes = { normal: ["size-7", 2.2], switcher: ["size-9", 2], header: ["size-18 sm:size-24", 1.4], preview: ["size-16", 1.4], fill: ["size-full", 1.4] } as const;
 /** Decorative: the project's name is always next to it. */
 export function ProjectBadge({ slug, name, badge, size = "normal" }: { slug: string; name?: string; badge?: ProjectBadgeStyle | null; size?: keyof typeof sizes }) {
   const style = badge ?? automaticProjectBadge(name ?? slug);

@@ -1,3 +1,4 @@
+import {checkArt,checkShare,stubShare} from "./public-share-checks.mjs";
 import {documentBySlug,documentBody} from "../lib/legal.ts";
 import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
 const legacy=documentBySlug("privacy");
@@ -68,7 +69,8 @@ const api=createServer(async(req,res)=>{
     case "translations": return send([{id:1,slug:"jps-1917",title:"JPS 1917"}]);
     case "commentaries": return send(authorized?[{id:22,verse_id:301,title:"בְּרֵאשִׁית λόγος Fixture commentary",kind:"note",body:"The matching private commentary. בְּרֵאשִׁית λόγος %_",sort_order:0,author_id:jewish,project_commentary_discussions:[],commentary_footnotes:[]}]:[]);
     case "chapter_intro_articles": return send(authorized?[{id:18,scope:"chapter",book_id:null,section_id:null,chapter_id:3,project_id:10,title:"Fixture article",body:"The matching private article.",body_doc:null,position:0}]:[]);
-    case "read_published_project": return send(visible?{public_id:publicId,title:project.title,about:project.description,badge:null,start_date:"2026-01-01",collaborator_count:2,progress:null,show_public_works:false,scope_summary:scopeSummary}:null);
+    case "read_published_project": return send(visible?{public_id:publicId,title:project.title,about:project.description,icon:null,start_date:"2026-01-01",collaborator_count:2,progress:null,show_public_works:false,scope_summary:scopeSummary}:null);
+    case "managed_public_project": return send(visible&&(id===jewish||id===admin)?project.slug:null);
     case "my_project_publication": return send(id===jewish?publication:null);
     case "read_project_community": return send(enabled&&visible?{announcements:entries.filter(e=>e.active).map(({id,title,body,updated_at})=>({id,title,body,updated_at})),can_follow:!!accounts[id],following:following.has(id)}:null);
     case "my_project_community": return send(enabled&&(id===jewish||id===admin)?{published:visible,announcements:entries}:null);
@@ -127,15 +129,21 @@ try{
   assert.deepEqual(errors,[]);await c.close();console.log("Delayed public social actions: immediate pending labels, single writes, edit/delete confirmation and cleanup PASS");
  }else if(process.argv.includes("--compact-public-only")){
   project.description="";scopeSummary={scope:true,completion:true,names:true,items:[{title:"Matthew",total:1071,covered:89,translation:"Fixture New Testament"},{title:"Luke",total:1150,covered:1,translation:"Fixture New Testament"}],total:{total:2221,covered:90}};
-  for(const [width,scheme,signedIn] of [[320,"light",false],[390,"dark",true],[390,"light",false],[1280,"light",true]]){
+  for(const [width,scheme,signedIn] of [[320,"light",false],[390,"dark",true],[390,"light",false],[768,"dark",false],[1280,"light",true]]){
+   project.description=width===390?"A verse by verse study of Matthew and Luke.":"";
    const c=await browser.newContext({viewport:{width,height:880},colorScheme:scheme,hasTouch:width<768,isMobile:width<768});
    if(signedIn)await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
-   const p=await c.newPage();const errors=[];p.on("pageerror",e=>errors.push(e.message));
+   await stubShare(c);const p=await c.newPage();const errors=[];p.on("pageerror",e=>errors.push(e.message));
    await p.goto(base+"/published-projects/"+publicId);
    await p.getByRole("heading",{name:project.title,exact:true}).waitFor();
    assert.equal(await p.locator('header[aria-label="Public project header"]').getByText("Started",{exact:true}).count(),1);
    assert.equal(await p.locator('header[aria-label="Public project header"]').getByText("Collaborators",{exact:true}).count(),1);
+   const edit=p.getByRole("link",{name:"Edit project",exact:true});if(signedIn){await edit.waitFor();assert.equal(await edit.getAttribute("href"),"/projects/search-fixture#project-details");
+    const follow=await p.getByRole("button",{name:"Follow project",exact:true}).boundingBox(),box=await edit.boundingBox();assert(box.height>=44&&box.y===follow.y&&box.x+box.width<=follow.x,"Edit sits just before Follow");}
+   else assert.equal(await edit.count(),0,"Guests see no Edit");
    assert.equal(await p.getByRole("heading",{name:"About",exact:true}).count(),0);
+   const top=p.locator('header[aria-label="Public project header"]');await checkArt(top,"[data-project-badge]",width);if(project.description){assert.equal(await top.getByText(project.description,{exact:true}).count(),1);assert.equal(await p.getByRole("main").getByText(project.description,{exact:true}).count(),1);}
+   const followed=await top.getByRole("button",{name:"Follow project",exact:true}).boundingBox(),shared=await top.getByRole("button",{name:"Share project",exact:true}).boundingBox();assert(followed.x+followed.width<=shared.x&&Math.abs(followed.y-shared.y)<2,"Share sits just after Follow");
    assert.equal(await p.getByRole("region",{name:"Project announcements"}).count(),0);
    const scope=p.getByRole("region",{name:"Project scope and completion"});await scope.waitFor();
    const expand=scope.getByRole("button",{name:"Expand project scope breakdown",exact:true});assert.equal(await expand.getAttribute("aria-expanded"),"false");assert.equal(await scope.getByRole("progressbar").count(),1);assert.equal(await scope.getByRole("heading",{name:"Matthew",exact:true}).count(),0);assert(await expand.evaluate(el=>el.getBoundingClientRect().height>=44));
@@ -149,11 +157,14 @@ try{
    assert(styles.height<=8&&styles.height>=4,"compact progress");if(width<768)assert(styles.top<420,"scope no longer buried beneath empty placeholders");
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await scope.getByRole("button",{name:"Collapse project scope breakdown"}).click();assert.equal(await scope.getByRole("progressbar").count(),1);assert.equal(await scope.getByRole("heading",{name:"Luke",exact:true}).count(),0);
-   await p.screenshot({path:"/tmp/public-project-condensed-"+width+"-"+scheme+"-"+(signedIn?"member":"guest")+".png"});
-   visible=false;await p.reload();await p.getByRole("heading",{name:"This project is private."}).waitFor();assert.equal(await p.getByRole("progressbar").count(),0);visible=true;
+   await p.screenshot({path:(process.env.SHOTS??"/tmp")+"/public-project-condensed-"+width+"-"+scheme+"-"+(signedIn?"member":"guest")+".png"});
+   await checkShare(p,{label:"Share project",path:"/published-projects/"+publicId,title:project.title});assert.equal(await p.locator('link[rel="canonical"]').getAttribute("href").then(href=>new URL(href).pathname),"/published-projects/"+publicId);
+   visible=false;await p.reload();await p.getByRole("heading",{name:"This project is private."}).waitFor();assert.equal(await p.getByRole("progressbar").count(),0);assert.equal(await p.getByRole("button",{name:"Share project"}).count(),0,"Nothing to share when private");visible=true;
    assert.deepEqual(errors,[]);await c.close();console.log(width+"px "+scheme+" condensed public project, compact progress and private isolation PASS",styles);
   }
  }else{
+ // Longer than one line, so it keeps its own About section below the header.
+ project.description="Public description\nof a verse by verse study.";
  for(const width of [320,390,1280]){
   entries=[];following.clear();enabled=true;visible=true;
   const c=await browser.newContext({viewport:{width,height:860},hasTouch:width<768,isMobile:width<768,colorScheme:width===390?'dark':'light',forcedColors:width===390?'active':'none',serviceWorkers:'block'});
@@ -165,6 +176,6 @@ try{
   await p.goto(base+'/projects/search-fixture');await p.getByText('Announcements',{exact:true}).click();await p.getByRole('button',{name:'Delete Revised note'}).click();await p.keyboard.press('Escape');assert.equal(entries.length,1);await p.getByRole('button',{name:'Delete Revised note'}).click();await p.getByRole('dialog').getByRole('button',{name:'Delete',exact:true}).click();await p.getByText('No announcements yet.').waitFor();assert.equal(entries.length,0);assert.deepEqual(errors,[]);await c.close();console.log(width+'px owner CRUD/cancel, public read, follow/unfollow PASS');
  }
  for(const [user,expected] of [[christian,false],[admin,true]]){const c=await browser.newContext({viewport:{width:390,height:860}});await c.addCookies([{name:'sb-127-auth-token',value:session(user),url:base}]);const p=await c.newPage();await p.goto(base+'/projects/search-fixture');await p.getByRole('region',{name:'Project details',exact:true}).waitFor();assert.equal(await p.getByText('Announcements',{exact:true}).count(),Number(expected));if(expected){await p.getByText('Announcements',{exact:true}).click();await p.getByRole('button',{name:'New announcement'}).waitFor();}await c.close();}console.log('Granular project Admin vs viewer controls PASS');
- const anon=await browser.newContext({viewport:{width:390,height:850}});const p=await anon.newPage();await p.goto(base+'/published-projects/'+publicId);await p.getByRole('link',{name:'Sign in to follow'}).waitFor();enabled=false;await p.reload();await p.getByRole('heading',{name:project.title}).waitFor();assert.equal(await p.getByRole('region',{name:'Project announcements'}).count(),0);visible=false;await p.reload();assert.equal(await p.getByRole('heading',{name:project.title}).count(),0);await anon.close();console.log('Anonymous sign-in CTA, gate-off and hidden fail-closed PASS');
+ const anon=await browser.newContext({viewport:{width:390,height:850}});const p=await anon.newPage();await p.goto(base+'/published-projects/'+publicId);await p.getByRole('button',{name:'Follow project'}).waitFor();assert.equal(await p.getByRole('link',{name:'Edit project'}).count(),0);enabled=false;await p.reload();await p.getByRole('heading',{name:project.title}).waitFor();assert.equal(await p.getByRole('region',{name:'Project announcements'}).count(),0);visible=false;await p.reload();assert.equal(await p.getByRole('heading',{name:project.title}).count(),0);await anon.close();console.log('Anonymous sign-in CTA, gate-off and hidden fail-closed PASS');
  }
 }finally{await browser?.close();app.kill();api.close();}
