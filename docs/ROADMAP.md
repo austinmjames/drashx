@@ -56,6 +56,8 @@
 [3][p2] [Planned] #084 (x1): Automatic travel paths on project maps, with distance and travel time
 [3][p2] [Planned] #102 (x1): More map types for project maps, with more or less detail
 [3][p3] [In Progress] #031 (x1): Talmud-style sections of any depth
+[3][p4] [Backlog] #695 (x1): Timeline: 2,300 more events, search and jump, calendar switch, region and religion filters (GitHub #695)
+[3][p4] [Backlog] #696 (x1): Maps: 1,400 more places, modern borders and markers, Temple-era Jewish sites (GitHub #696)
 [4][p2] [Planned] #011 (x1): Meet mobile Core Web Vitals budgets
 [5][p2] [In Progress] #028 (x1): Free and Pro tiers and pricing page
 [5][p2] [Planned] #032 (x1): Pro subscription billed per author

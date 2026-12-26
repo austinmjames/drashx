@@ -80,3 +80,19 @@ Extends #182. Project maps have one style today: a world outline with lakes and 
 - The chosen type is used on screen, in the public snapshot and in the PDF. Every type reads clearly in light, dark, sepia and grayscale print.
 - Detailed data loads only when that type is chosen, so other maps do not get slower.
 - Each type records its data source, version, license and attribution. Only public-domain or compatible openly licensed data is used.
+
+## GitHub #695 — Timeline expansion (backlog, not for launch)
+
+2,300 events: 300 Jewish by the Orthodox dating, 300 Christian (6 BCE to 600 CE), 300 Islamic, 300 Book of Mormon, 400 on councils, schisms, denominations, wars and major figures, 100 each Roman (300 BCE to 300 CE), Greek, Persian, Indian and Asian, and Babylonian, and 200 ancient American to early settlers.
+
+- Search and jump to a year, event or person. Switch between Gregorian and Hebrew years. Filter by region and religion.
+- Differing dates, such as Herod's death in 4 BCE or 1 BCE, are separate linked cards.
+- Every event has a source and is marked historical, traditional or approximate. Format first, then search and filters, then the events in reviewed batches.
+
+## GitHub #696 — Map places (backlog, not for launch)
+
+900 fixed places, 500 places tied to regions whose outlines changed (needs #475), modern borders and markers, and Jewish sites from David's kingdom and both Temple periods.
+
+- Every place has a source, coordinates and a certainty: certain, probable, traditional or disputed. Disputed sites show each proposed location.
+- Modern borders are a separate, dated layer, off by default. The year control from #475 also filters places.
+- Existing places are reused. No invented coordinates or outlines, and no paid services.
