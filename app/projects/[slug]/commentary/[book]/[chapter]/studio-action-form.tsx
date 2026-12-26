@@ -29,6 +29,9 @@ export function StudioActionForm({ action, children, confirm, reset = false, clo
     if(pending||running.current)return;
     const form = event.currentTarget;
     const data = new FormData(form);
+    // After scrolling into another chapter, a page refresh would replace this reader and close the panel.
+    const openedPath = form.closest<HTMLElement>("[data-opened-path]")?.dataset.openedPath;
+    if (openedPath && openedPath !== window.location.pathname) data.set("inPlace", "1");
     if (confirm && !await confirmation.confirm(typeof confirm!=="string"?confirm:{title:confirm,description:"This changes the saved content. You cannot undo this action.",action:confirm.startsWith("Delete")?"Delete reply":"Reset translation",destructive:true},(event.nativeEvent as SubmitEvent).submitter as HTMLElement|null)) return;
     if(running.current||!form.isConnected)return;
     running.current=true;
