@@ -2,6 +2,25 @@
 // Keep published version IDs stable; they are the public links and feed IDs.
 export const publicReleases = [
   {
+    version: "v0.6",
+    date: "2026-12-25",
+    displayDate: "December 25, 2026",
+    publishedAt: "2026-12-25T23:52:29Z",
+    title: "DrashX v0.6: A better workspace for Scripture study and writing",
+    summary: "Our biggest update yet brings together a cleaner design, deeper research, more powerful translation and publishing tools, and new ways to connect with other authors.",
+    highlights: [
+      "Experience a refreshed, compact interface across mobile and desktop, with consistent controls, streamlined navigation and Light, Dark and Sepia themes.",
+      "Explore a broader interfaith library, including the Quran, Book of Mormon and Prophetic Hadith collection, alongside expanded Bible translation choices and offline Scripture reading.",
+      "Study in greater depth with interlinear Hebrew and Greek glosses where available, dictionary entries, related passages, parallel readings, topic guides, concordance, and people and places.",
+      "Create custom project maps and timelines, add travel routes and alternative interpretations, and include reviewed research in your manuscript.",
+      "Name and compare custom translations, reuse wording with Translation Memory, and find and replace across the complete native WEB/JPS text, including verses you have not edited yet. Undo protects your work.",
+      "Write with improved commentary and article editors, live word counts, draft recovery, clearer review tools and expanded manuscript export formats and layout options.",
+      "Build a public profile or project page, follow authors and projects, share approved progress and project announcements, and join discussions. New avatar and project icon builders make your workspace personal.",
+      "Enjoy dozens of reliability, accessibility and usability fixes, faster native Scripture loading, stronger privacy controls, password recovery and safer saves. Paid Pro subscriptions remain coming soon.",
+      "Versioned changelog updates will now appear every Wednesday. Subscribe via RSS to keep up.",
+    ],
+  },
+  {
     version: "v0.5",
     date: "2026-12-17",
     displayDate: "December 17, 2026",

@@ -29,14 +29,14 @@ const hatParts: Record<Exclude<Avatar["hat"], "none">, [Rig | "unisex", string]>
 };
 const outfitParts: Record<Avatar["outfit"], string> = {
   sweater: "knit-sweater", striped: "striped-sweater", vest: "sweater-vest", turtleneck: "turtleneck", hoodie: "hoodie", cardigan: "cardigan", "shirt-and-tie": "white-shirt-tie", blazer: "blazer-open-shirt", suit: "suit-jacket", denim: "denim-jacket", "utility-jacket": "utility-jacket",
-  "zip-jacket": "zip-collar-jacket", "winter-coat": "winter-coat", plain: "modest-top", thobe: "thobe", clerical: "clerical-shirt", tallit: "shirt-with-tallit",
+  "zip-jacket": "zip-collar-jacket", "winter-coat": "winter-coat", plain: "modest-top", thobe: "thobe", clerical: "clerical-shirt", tallit: "shirt-with-tallit", "open-jacket": "open-jacket",
 };
-const beardParts: Record<Exclude<Avatar["beard"], "none">, string> = { shadow: "stubble", goatee: "goatee", "chin-strap": "chin-strap", trimmed: "trimmed-beard", gruff: "gruff", boxed: "boxed-beard", full: "full-beard", bushy: "lumberjack-beard", long: "scholar-long-beard" };
-const mouthParts: Record<Avatar["mouth"], string> = { smile: "smile", gentle: "gentle", grin: "grin", calm: "calm", "big-laugh": "big-laugh", surprised: "surprised", straight: "straight-face", smirk: "cigar-smirk", kiss: "kissy-lips" };
+const beardParts: Record<Exclude<Avatar["beard"], "none">, string> = { shadow: "stubble", goatee: "goatee", "chin-strap": "chin-strap", trimmed: "trimmed-beard", gruff: "gruff", boxed: "boxed-beard", full: "full-beard", bushy: "lumberjack-beard", scruffy: "scruffy-beard", long: "scholar-long-beard" };
+const mouthParts: Record<Avatar["mouth"], string> = { smile: "smile", gentle: "gentle", grin: "grin", calm: "calm", "big-laugh": "big-laugh", surprised: "surprised", straight: "straight-face", smirk: "cigar-smirk", kiss: "kissy-lips", "full-lips": "full-lips" };
 const glassesParts: Record<Exclude<Avatar["glasses"], "none">, string> = { round: "round-dark", rectangular: "rectangular", browline: "browline", "cat-eye": "cat-eye", aviator: "aviator-shades", sport: "sport-shades", goggles: "snow-goggles" };
 const necklaceParts: Record<Exclude<Avatar["necklace"], "none">, string> = { "silver-star": "star-of-david-silver", "gold-star": "star-of-david-gold", "silver-cross": "cross-silver", "gold-cross": "cross-gold", "silver-crescent": "crescent-silver", "gold-crescent": "crescent-gold" };
 const extraParts: Record<Exclude<Avatar["extra"], "none">, string> = {
-  "bow-tie": "bowtie-red", rose: "rose-tuck", "name-tag": "name-tag", monocle: "monocle", glow: "glow", "angel-wings": "angel-wings", "demon-wings": "demon-wings", "rubber-duck": "shoulder-duck", "party-horn": "party-horn", cigar: "cigar",
+  "bow-tie": "bowtie-red", rose: "rose-tuck", "name-tag": "name-tag", "black-name-tag": "black-name-tag", monocle: "monocle", glow: "glow", "angel-wings": "angel-wings", "demon-wings": "demon-wings", "rubber-duck": "shoulder-duck", "party-horn": "party-horn", cigar: "cigar",
 };
 
 /** Which part of the picture a small preview shows. */
@@ -68,7 +68,7 @@ export function avatarSvg(avatar: Avatar, view: AvatarView = "all"): string {
   const hairLayer = (at: "front" | "back") => { const drawn = layer(at, "hair"); return drawn && pressed ? `<g clip-path="url(#hairClip${male ? "Male" : "Female"}ClosedHat)">${drawn}</g>` : drawn; };
   // With no hair under it, a kippah sits lower.
   const bare = avatar.hair === "none" && avatar.hat.endsWith("kippah");
-  const extra = avatar.extra, prop = extra === "none" ? "" : part(`prop--unisex--${extraParts[extra]}`), behind = extra === "glow" || extra.endsWith("-wings"), worn = extra === "bow-tie" || extra === "name-tag";
+  const extra = avatar.extra, prop = extra === "none" ? "" : part(`prop--unisex--${extraParts[extra]}`), behind = extra === "glow" || extra.endsWith("-wings"), worn = extra === "bow-tie" || extra.endsWith("name-tag");
   // Sliders. The ranges are the artwork's safe ones: larger parts would leave a beard or run into the brows.
   const size = (step: string, least: number, most: number) => +step < 3 ? least + (1 - least) * +step / 3 : 1 + (most - 1) * (+step - 3) / 3;
   const scaled = (drawn: string, x: number, y: number, scale: number) => scale === 1 ? drawn : `<g transform="translate(${+(x * (1 - scale)).toFixed(2)} ${+(y * (1 - scale)).toFixed(2)}) scale(${+scale.toFixed(3)})">${drawn}</g>`;
@@ -82,10 +82,10 @@ export function avatarSvg(avatar: Avatar, view: AvatarView = "all"): string {
   // The highlights on the cheeks turn chalky on deeper skin.
   const head = deep ? part(`head--${rig}`).replace(/opacity="0\.(?:12|08)"/gu, 'opacity="0.04"').replace('opacity="0.16"', 'opacity="0.1"') : part(`head--${rig}`);
 
-  // Lipstick goes under an open mouth and takes the place of a drawn line. A kiss is all lips already.
+  // Lipstick goes under an open mouth and takes the place of a drawn line. A kiss and full lips are all lips already.
   // A cigar is held in an open mouth.
   const held = extra === "cigar" && !["smile", "grin", "big-laugh"].includes(avatar.mouth);
-  const mouth = held ? "clench" : mouthParts[avatar.mouth], painted = avatar.lipColor !== "natural" && mouth !== "kissy-lips";
+  const mouth = held ? "clench" : mouthParts[avatar.mouth], painted = avatar.lipColor !== "none" && !["kissy-lips", "full-lips"].includes(mouth);
   const drawnMouth = `${painted ? part(`lips--unisex--${mouth}`) : ""}${painted && !held && ["gentle", "calm", "straight", "smirk"].includes(avatar.mouth) ? part(`mouth--unisex--${mouth}`).replace(/stroke-width="2\.\d"/gu, 'stroke-width="1.3"') : part(`mouth--unisex--${mouth}`)}`;
 
   let defs = art.defs;
@@ -94,7 +94,9 @@ export function avatarSvg(avatar: Avatar, view: AvatarView = "all"): string {
   defs = paint(defs, "earGrad", [skin, shade, shadow]);
   defs = paint(defs, "neckGrad", [shadow, shade, skin]);
   defs = paint(defs, "noseGrad", [light, skin, shade]);
-  defs = paint(defs, "blushGrad", [deep ? mix(skin, "#c0392b", .5) : "#ef8a8b"]);
+  // Further along the slider the cheeks are larger, redder and stronger.
+  const blush = +avatar.blush / 6;
+  defs = paint(defs, "blushGrad", [deep ? mix(skin, "#d22f3a", .4 + .5 * blush) : mix("#f09a96", "#e8354f", blush)]).replace(/(<radialGradient id="blushGrad"[\s\S]*?stop-opacity=")0\.55/u, "$11");
   defs = paint(defs, "hairGrad", fabric(hair));
   defs = paint(defs, "hairDarkGrad", [darker(hair, .2), darker(hair, .42)]);
   defs = paint(defs, "clothGrad", fabric(outfit));
@@ -107,19 +109,20 @@ export function avatarSvg(avatar: Avatar, view: AvatarView = "all"): string {
   defs = paint(defs, "hwAccentGrad", [lighter(hatSecond, .12), hatSecond, darker(hatSecond, .18)]);
 
   // The neck goes behind the clothes and shows again inside the neckline, under the collar.
-  const neck = part(`neck--${rig}`), drawnOutfit = avatar.outfit === "tallit" ? fit("male", "outfit--male--shirt-with-tallit") : own("outfit", outfitParts[avatar.outfit]);
+  const neck = part(`neck--${rig}`), oneDrawing = ["tallit", "open-jacket"].includes(avatar.outfit), drawnOutfit = oneDrawing ? fit("male", `outfit--male--${outfitParts[avatar.outfit]}`) : own("outfit", outfitParts[avatar.outfit]);
   // A bow tie takes the place of a necktie.
-  const outfitLayer = (extra === "bow-tie" ? drawnOutfit.replace(/<path data-tie=""[^>]*>/gu, "") : drawnOutfit).replace(/<path data-neckline="" d="([^"]*)" fill="none"\/>/u, (_, opening: string) => `<clipPath id="neckline"><path d="${opening}"/></clipPath><g clip-path="url(#neckline)">${avatar.outfit === "tallit" ? part("neck--male") : neck}</g>`);
+  const outfitLayer = (extra === "bow-tie" ? drawnOutfit.replace(/<path data-tie=""[^>]*>/gu, "") : extra.endsWith("name-tag") ? drawnOutfit.replace(/<g data-pocket="">[^]*?<\/g>/gu, "") : drawnOutfit).replace(/<path data-neckline="" d="([^"]*)" fill="none"\/>/u, (_, opening: string) => `<clipPath id="neckline"><path d="${opening}"/></clipPath><g clip-path="url(#neckline)">${oneDrawing ? part("neck--male") : neck}</g>`);
   const body = [
     behind && prop, hairLayer("back"), layer("back", "hat"), neck, outfitLayer,
     avatar.necklace !== "none" && own("necklace", necklaceParts[avatar.necklace]), worn && prop,
-    !earless && part(`ears--${rig}`), head, avatar.blush !== "0" && `<g opacity="${(+avatar.blush / 6 * .85).toFixed(2)}">${part(`blush--${rig}`)}</g>`, marks, age,
+    !earless && part(`ears--${rig}`), head, avatar.blush !== "0" && `<g opacity="${(.2 + .6 * blush).toFixed(2)}">${part(`blush--${rig}`).replace(/r([xy])="([\d.]+)"/gu, (_, axis: string, size: string) => `r${axis}="${(+size * (.8 + .75 * blush)).toFixed(1)}"`)}</g>`, marks, age,
     avatar.beard !== "none" && `<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="100" x2="0" y2="122"><stop offset="0" stop-color="#ffffff" stop-opacity="0.1"/><stop offset="1" stop-color="#ffffff"/></linearGradient><mask id="sideburns" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="url(#fade)"/></mask><g mask="url(#sideburns)">${fit("male", `facialhair--male--${beardParts[avatar.beard]}`)}</g>`, eyes, browLift ? `<g transform="translate(0 ${browLift})">${brows}</g>` : brows,
     scaled(part(`nose--${rig}`), 128, male ? 133.5 : 134.4, size(avatar.noseSize, .85, 1.15)), scaled(drawnMouth, 128, male ? 154 : 154.5, size(avatar.mouthSize, .75, 1.2)),
     avatar.mustache !== "none" && fit("male", `mustache--male--${avatar.mustache}`), hairLayer("front"),
     avatar.sidelocks !== "none" && !covered && fit("male", `peyot--male--peyot-${avatar.sidelocks}`),
     avatar.ears !== "none" && !earless && own(["earbuds", "headphones"].includes(avatar.ears) ? "audio" : "earrings", avatar.ears),
-    avatar.glasses !== "none" && own("glasses", glassesParts[avatar.glasses]), hatRig && (bare ? `<g transform="translate(0 9)">${layer("front", "hat")}</g>` : layer("front", "hat")), !behind && !worn && prop,
+    // The arms go behind the ears, so they end where the head does.
+    avatar.glasses !== "none" && `<g clip-path="url(#headClip${male ? "Male" : "Female"})">${own("glasses", glassesParts[avatar.glasses])}</g>`, hatRig && (bare ? `<g transform="translate(0 9)">${layer("front", "hat")}</g>` : layer("front", "hat")), !behind && !worn && prop,
   ].filter(Boolean).join("").replaceAll("var(--brow-color, #2b1f1a)", darker(mix(hair, "#4a3a34", brightness(hair) > .6 ? .45 : 0), .3))
     .replaceAll("var(--lip, #d96b75)", lip).replaceAll("var(--lip-low, #c95a66)", darker(lip, .12)).replaceAll("var(--lip-line, #5f2c27)", painted ? darker(lip, .3) : "#5f2c27")
     .replaceAll("var(--frame, #23262e)", clothColors[avatar.glassesColor]).replaceAll("var(--frame-second, #23262e)", clothColors[avatar.glassesSecond]);
