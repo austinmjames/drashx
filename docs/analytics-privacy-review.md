@@ -1,25 +1,34 @@
-# Public page metrics: unapproved release draft
+# Google Analytics: how it works and how to turn it on
 
-Do not enable this candidate on a connected environment. The currently published privacy policy still says analytics are off. Target policy version `2026-12-16.1` is reserved for QA only and may need rebasing before release.
+Issues #388, #142, #242. This replaces the earlier server-only page counter, which sent no country, device or returning-visitor details, so Google could show only page counts.
 
-## Proposed Privacy Policy replacement
+## What happens
 
-- When you choose **Allow analytics**, DrashX counts visits to a limited set of public pages using Google Analytics 4. DrashX sends a generic page category and a random, temporary visit identifier. We do not send your account information, search terms, the passage you are reading, project contents, URL query text, or referring page. We do not use these metrics for advertising.
-- Your choice is stored on this browser for up to six months. We do not start measurement unless you opt in. **Analytics preferences** in the footer lets you change your choice. Turning analytics off stops new measurements; it does not remove counts already sent. A browser Global Privacy Control signal keeps analytics off.
-- The cookie that keeps you signed in is separate from analytics. This analytics approach does not use a Google client-side script or analytics cookie.
-- If the separately staged profile registration change ships with this policy, say: “We ask for your private account name and a separate display name when you register. Your collaborator display name and any built-in avatar you choose are visible to people in the same project. This does not publish your profile or expose your private account name or sign-in email.” Replace only the conflicting optional-name bullets and preserve the opt-in rules for individual profile details.
+- **Google's tag** (`G-95391PP058`) loads in the browser after someone chooses **Allow analytics**. Nothing is requested from Google before that, except below.
+- **United States outside California:** basic counting starts on arrival, with a notice and **No thanks**. Google signals, advertising storage and the account code stay off until Allow. The place comes from Vercel's country and region headers. An unknown place waits for an answer.
+- **California, the United Kingdom, the European Union and everywhere else:** asks first. The UK's 2026 exception for statistics does not cover a provider that may use or link the data for its own purposes, so Google Analytics still asks there.
+- **Global Privacy Control** keeps analytics off everywhere.
+- **Ad personalization is always off**, and no audiences may be built from this data. Most US state laws treat religious belief as sensitive, and Google restricts it for advertising.
+- **Only the kind of page is sent** (`lib/analytics-tag.ts`), never a book, passage, search, project, person or address. Invitation, sign-in confirmation, private link, message and admin pages load nothing.
+- **The answer is remembered** in a cookie set by the server (Safari clears what a page stores itself after seven days), and in `analytics_choices` for members. Allow lasts 12 months, No thanks 6. The visitor number lasts 13 months.
+- **Events:** page_view, sign_up, login, project_created, export_started, share, search_used. No details are attached.
 
-## Release gates
+This is a product summary, not legal advice. A lawyer should review the policy before paid plans launch.
 
-1. Reconcile the application policy, matching versioned Supabase legal document and profile publication/search consent checks. Preserve the accepted previous text and existing consent records. Document the new copy before users see the controls.
-2. Verify approved GA4 stream `G-95391PP058`: Google signals, ads personalization, user-provided data, and unrelated enhanced measurement must not be added by another integration. Confirm provider retention and transfer disclosures. If the setup is unavailable, do not collect or guess at those settings. Confirm the Measurement Protocol API secret using the approved project-owner process (server-only), with instrumentation disabled until testing passes.
-3. Measurement Protocol-only reporting is intentionally limited to basic public page counts, not exact visitor totals, attribution, private product events, device/location reports, or user journeys. The random visit ID belongs to one browser tab: it is kept in session storage only after someone allows analytics, survives a reload, is removed on withdrawal or when the tab closes, and is never an account or project ID. Its first half is also sent as the GA4 session number, with a fixed engagement value of 1, because GA4 reports page views without visitors when either is missing (#388). Validate the payload with a disposable stream before production cutover; successful HTTP status alone is not proof GA accepted the event. First require empty validation messages from the Measurement Protocol debug endpoint on a disposable stream, then check a sanitized test event in that stream’s reporting. Never use the live property for synthetic tests.
-4. Review deployed HTML and requests for any active Vercel Web Analytics, Speed Insights, Google Tag Manager or other telemetry; do not infer behavior from a dashboard checkbox, and do not add telemetry alongside the opted-in relay or change project settings without permission.
-5. Before turning on the first-party endpoint, confirm an approved host-side abuse limit for the route. Origin/Fetch Metadata, bounded JSON, and payload enumeration are not protection against a scripted HTTP client. Validate cutoff, CSP/policy, safe URLs, no network before permission, withdrawal/cross-tab, storage failure, GPC, signed-in and anonymous flows, and production origin handling in isolated staging.
-6. Only after these gates: use `DRASHX_PUBLIC_METRICS_ENABLED=1` with server-only `DRASHX_GA4_MEASUREMENT_SECRET`, the matching deployed policy version, and the exact canonical origin. No Vercel setting, secret, live property, or legal-acceptance change has been made by this candidate.
+## Turning it on, in order
 
-Official references: [GA4 Measurement Protocol and partial reporting](https://developers.google.com/analytics/devguides/collection/protocol/ga4), [Measurement Protocol reference](https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference), [Google consent modes](https://developers.google.com/tag-platform/security/concepts/consent-mode).
+1. Apply `supabase/migrations/20261226040000_analytics_choices.sql`.
+2. Release the app. Analytics stays off, because the live policy does not describe it yet.
+3. Publish the policy: `supabase/publish/2026-12-26.1-privacy.sql`. Never before step 2. Everyone is asked to accept it once.
+4. `DRASHX_PUBLIC_METRICS_ENABLED=1` stays. `DRASHX_GA4_MEASUREMENT_SECRET`, `DRASHX_METRICS_BUDGET_PASSWORD` and `DRASHX_METRICS_BUDGET_POOL_HOST` are no longer used and can be removed.
 
-## Compatibility checkpoint before publishing the new version
+## Settings in Google Analytics (owner)
 
-The database invite gate selects the latest row marked required immediately, regardless of the publication timestamp, while the application currently derives its version from release source. Do not seed a new required policy before the deployed acceptance flow can display and record it. First stage a transition that supports reading the required version from the database and falls back safely. Route signup, re-acceptance, profile-publication checks, and acceptance metadata through the same effective version. Verify existing accepted users can still use invitations before cutover and see exactly one updated acceptance afterward; accepting the privacy notice does not turn analytics on. Rehearse an invite sent before rollout and accepted afterward. Existing intentionally published profiles and their opt-in search visibility should be preserved across this version bump; do not auto-publish profiles or change search opt-in. Coordinate rollout with the registration identity feature only if intentionally in the same qualified release.
+- **Data collection:** turn on Google signals. Age, gender and interests appear only from then on, only for people signed in to Google with ads personalization on, and only once there are enough visitors.
+- **Data retention:** 14 months.
+- **Enhanced measurement:** turn off "Page changes based on browser history events", site search, outbound clicks, form interactions and file downloads. The site counts pages itself, and those could send real addresses or searches.
+- **Do not** link Google Ads or build audiences.
+
+## Checks
+
+`npm test` covers places, page names, campaign tags and stored answers. `scripts/verify-analytics-browser.mjs` runs the real app with Google's script replaced by a recorder. Real reports can only be confirmed in Google Analytics Realtime after release.

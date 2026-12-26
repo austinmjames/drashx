@@ -44,7 +44,7 @@ export function messagesNotice(previous: LegalDocument): LegalDocument | null {
   };
 }
 
-export const analyticsTagPublication: ApprovedPublication = { version: "2026-12-26.1", publishedAt: "2026-12-26T18:00:00.000Z", title: "Privacy Policy", sha256: "2bd575a44d94722c5e9896343efeef11781bd729800364e0005cb15d4f26659f" };
+export const analyticsTagPublication: ApprovedPublication = { version: "2026-12-26.1", publishedAt: "2026-12-26T15:00:00.000Z", title: "Privacy Policy", sha256: "2bd575a44d94722c5e9896343efeef11781bd729800364e0005cb15d4f26659f" };
 export const analyticsTagText = [
   "A Supabase cookie is necessary to keep you signed in.",
   "We use Google Analytics to learn how many people visit, where they are, and how the site is used. If you choose Allow analytics, Google’s tag runs in your browser and sets cookies that last up to 13 months, so we can tell new visitors from returning ones. Google receives your IP address, which it uses to estimate your city, region, and country, along with your device, browser, and language, how long you stay, the site or campaign that brought you here, and general actions such as creating a project or starting an export. If you are signed in, we also send a code that stands for your account. It is not your name, email address, or account number.",

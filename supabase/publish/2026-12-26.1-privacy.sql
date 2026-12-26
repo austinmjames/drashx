@@ -12,7 +12,7 @@ do $check$ declare active public.legal_documents%rowtype;begin
   raise exception 'Nothing was published. The current privacy version is %.',active.version;
  end if;
 end $check$;
-insert into public.legal_documents(slug,version,published_at,title,body,requires_acceptance) values('privacy','2026-12-26.1','2026-12-26T18:00:00.000Z','Privacy Policy',$legal_privacy$Privacy Policy
+insert into public.legal_documents(slug,version,published_at,title,body,requires_acceptance) values('privacy','2026-12-26.1','2026-12-26T15:00:00.000Z','Privacy Policy',$legal_privacy$Privacy Policy
 
 Who we are
 
@@ -111,7 +111,7 @@ If this policy's version changes, we ask you to accept the new version the next 
 Contact
 
 Privacy questions, deletion requests, and copy requests: email support@drashx.com.$legal_privacy$,true);
-insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) values('2026-12-26.1','2026-12-26T18:00:00.000Z','Privacy Policy','2bd575a44d94722c5e9896343efeef11781bd729800364e0005cb15d4f26659f');
+insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) values('2026-12-26.1','2026-12-26T15:00:00.000Z','Privacy Policy','2bd575a44d94722c5e9896343efeef11781bd729800364e0005cb15d4f26659f');
 do $check$ begin
  if (select encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version='2026-12-26.1') is distinct from '2bd575a44d94722c5e9896343efeef11781bd729800364e0005cb15d4f26659f' then raise exception 'Nothing was published. The text was altered while pasting.';end if;
 end $check$;

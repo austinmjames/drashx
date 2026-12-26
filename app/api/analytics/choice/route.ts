@@ -7,11 +7,17 @@ import { cookies } from "next/headers";
 
 const reply = (status: number) => new Response(null, { status, headers: { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex" } });
 
+/** Only our own pages may record an answer. A browser may leave Origin out, but then it must say the request came from this site. */
+function fromHere(request: Request) {
+  const origin = request.headers.get("origin"), site = request.headers.get("sec-fetch-site");
+  if (!origin || origin === "null") return site === "same-origin";
+  try { return new URL(origin).host === request.headers.get("host") && site !== "cross-site"; } catch { return false; }
+}
+
 /** Keeps an analytics answer in a cookie the browser does not clear after a week, and with the account when signed in. Nothing is sent to Google. */
 export async function POST(request: Request) {
   if (!analyticsSettings()) return reply(404);
-  const origin = request.headers.get("origin");
-  if (origin !== new URL(request.url).origin || !isJsonRequest(request)) return reply(403);
+  if (!fromHere(request) || !isJsonRequest(request)) return reply(403);
   let input: unknown;
   try { input = await readSmallJson(request, 200); } catch { return reply(400); }
   // null: no answer yet, in a place where basic counting does not wait for one.

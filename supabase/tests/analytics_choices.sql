@@ -1,5 +1,5 @@
 begin;
-insert into auth.users(id,email) values('a1000000-0000-4000-8000-000000000001','analytics-one@example.test'),('a1000000-0000-4000-8000-000000000002','analytics-two@example.test');
+insert into auth.users(id) values('a1000000-0000-4000-8000-000000000001'),('a1000000-0000-4000-8000-000000000002');
 set local role authenticated;
 select set_config('request.jwt.claim.sub','a1000000-0000-4000-8000-000000000001',true),set_config('request.jwt.claims','{"sub":"a1000000-0000-4000-8000-000000000001","role":"authenticated"}',true);
 insert into public.analytics_choices values('a1000000-0000-4000-8000-000000000001','allow',2,now());
