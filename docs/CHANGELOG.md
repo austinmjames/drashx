@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Islamic and Latter-day Saint events on the timeline, for after launch
+Branch `claude/timeline-events`, stacked on `claude/map-view`. No migration. Austin approved the 17 researched events (8 Islamic, 9 Latter-day Saint). They now show with a tradition filter, traditional dates are marked, and `DRASHX_TIMELINE_INVENTORY_ENABLED` is gone, so there is nothing to switch on. (#695, #495)
+
 ### Map layers, full screen and remembered view, for after launch
 Branch `claude/map-view`, stacked on `claude/timeline-search`. No migration. The research map has one Layers button in place of the Terrain button: Terrain, Place names, Regions, Mountains and Water names each have a switch. Listed and added places are now named on the map where there is room. Full screen gives the map the whole window; on a phone the list keeps to the bottom part. The map opens where it was left, with the same layers, in this browser only. Checked with the map and project map browser tests at 320/390/768/1280. (#724)
 
