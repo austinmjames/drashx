@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### No empty Copyright page in exports, awaiting review
+Branch `claude/export-empty-copyright`, from main. No migration. PDF, Word and EPUB leave the Copyright page out when it has no credits or rights to print, as with a Book of Mormon project. Bible exports keep their source credits. (#193, #195)
+
 ### Public page reflow at enlarged text, awaiting review
 Branch `dot/26-public-text-reflow` from main. No migration. On phones with text at 200%, the footer community links, homepage, Library loading placeholders and User Guide now wrap within the viewport without losing actions, links or keyboard access. Real optimized browser regression: five guest routes at 320/390/1280, 100/200% and LTR/RTL; baseline failed 27 assertions, corrected candidate passes all 60 cases. (#26, #332)
 

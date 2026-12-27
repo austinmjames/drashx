@@ -28,6 +28,9 @@ const fixture: ExportData = {
 
 async function main() {
   const inline = defaultsForExport(fixture.title, [book.id]);
+  // The copyright page prints its credits or the author's rights, never a heading alone.
+  const pages = (language: string, rights = "") => sectionsForPrint({ ...fixture, chapters: fixture.chapters.map(c => ({ ...c, book: { ...book, language } })) }, { ...inline, fields: { ...inline.fields, rights } }).filter(s => s.title === "Copyright").length;
+  assert.deepEqual([pages("he"), pages("en"), pages("en", "All rights reserved")], [1, 0, 1]);
   assert.equal(inline.articlePlacement, "inline");
   const old = {...inline, articlePlacement:undefined};
   assert.deepEqual(parseExportOptions(old, [book], true), inline);

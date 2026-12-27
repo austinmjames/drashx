@@ -128,6 +128,7 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
   const titleLine = (text: string): PrintBlock => ({
     html: `<p style="text-align:center;overflow-wrap:anywhere">${isolatedText(text)}</p>`, notes:[],
   });
+  const rights = [[f.year,f.copyrightHolder].filter(Boolean).join(" "),f.isbn && `ISBN ${f.isbn}`,f.rights].filter(Boolean);
   const sections: PrintSection[] = [
     title ? {...matter(title), folio:"none", startOnRecto:true, blocks:[...matter(title).blocks,
       ...(contributed ?? []).map(credit => ({html:`<p>${isolatedText(credit)}</p>`,notes:[]}))]} : {
@@ -136,10 +137,11 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
         ? [titleMain([f.subtitle]), ...[...contributed,f.edition,f.year].filter(Boolean).map(titleLine)]
         : [titleMain([f.subtitle,f.author,f.translator && `Translated by ${f.translator}`,f.edition,f.publisher,f.year])],
     },
-    copyright ? {...matter(copyright), folio:"none", startOnRecto:false, blocks:[...matter(copyright).blocks,...sourceCredits]} : {
-      title:"Copyright", folio:"none", startOnRecto:false,
-      blocks:[{html:`<h1>Copyright</h1>${[[f.year,f.copyrightHolder].filter(Boolean).join(" "),f.isbn && `ISBN ${f.isbn}`,f.rights].filter(Boolean).map(t=>`<p>${isolatedText(t)}</p>`).join("")}`,notes:[]},...sourceCredits],
-    },
+    // A heading with nothing under it is not a page worth printing.
+    ...(copyright ? [{...matter(copyright), folio:"none" as const, startOnRecto:false, blocks:[...matter(copyright).blocks,...sourceCredits]}] : rights.length || sourceCredits.length ? [{
+      title:"Copyright", folio:"none" as const, startOnRecto:false,
+      blocks:[{html:`<h1>Copyright</h1>${rights.map(t=>`<p>${isolatedText(t)}</p>`).join("")}`,notes:[]},...sourceCredits],
+    }] : []),
     ...front.filter(p=>p !== title && p !== copyright).map(matter),
   ];
   {
