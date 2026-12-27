@@ -116,7 +116,8 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   const openPanel = useCallback(() => {
     const shell = readerShell.current;
     const dialog = sheet.current;
-    if (!mobile || !shell || !dialog || dialog.open) return;
+    // Ask the screen, not the last render: a tap right after loading still sees the server’s desktop guess and would do nothing.
+    if (!screen() || !shell || !dialog || dialog.open) return;
     releaseScroll.current?.();
     releaseScroll.current = null;
     const focus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -135,7 +136,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
     dialog.querySelector<HTMLElement>("[data-studio-sheet-heading]")?.focus({preventScroll:true});
     releaseScroll.current = bindMobileStudioModal(dialog, anchor);
     setOpen(true);
-  }, [mobile, setOpen]);
+  }, [setOpen]);
 
   function onSheetClose() {
     if (sheet.current?.open) return;
@@ -236,7 +237,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   },[focusCommentary,focusReply,focusedInitialId,mobile,openPanel]);
 
   useEffect(() => {
-    if (!mobile && sheet.current?.open) sheet.current.close();
+    if (!screen() && sheet.current?.open) sheet.current.close();
     if (!mobile || !introductions?.initial) return;
     const frame=requestAnimationFrame(openPanel);
     return ()=>cancelAnimationFrame(frame);
@@ -284,14 +285,14 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
         <dialog ref={sheet} aria-labelledby={title} onClose={event=>{if(event.target===event.currentTarget)onSheetClose();}} onCancel={event=>{if(event.target!==event.currentTarget)return;/* a menu inside the sheet closes only itself */event.preventDefault();void closeSheet();}}
           onClick={event=>{if(event.target===event.currentTarget)void closeSheet();}}
           className="studio-commentary-surface studio-commentary-sheet fixed right-0 left-auto m-0 max-h-none w-[min(100%,30rem)] max-w-full overflow-y-auto overscroll-contain rounded-s-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden">
-          {mobile && <div className="grid min-h-full content-start gap-2">
-            <div className="sticky top-0 z-10 grid gap-0 bg-md-dialog px-3 py-2"><div className="flex items-center gap-2">
-              <h2 id={title} data-studio-sheet-heading tabIndex={-1} autoFocus className="order-2 min-w-0 flex-1 inline-flex items-center gap-2 font-semibold outline-none">{titleContent}</h2>
+          {mobile && <div className="grid min-h-full grid-cols-1 content-start gap-2">
+            <div className="sticky top-0 z-10 grid grid-cols-1 bg-md-dialog px-3 py-2">{/* At very large text sizes the project moves to its own line instead of widening the panel. */}<div className="flex flex-wrap items-center gap-2">
+              <h2 id={title} data-studio-sheet-heading tabIndex={-1} autoFocus className="order-2 min-w-0 flex-auto inline-flex items-center gap-2 font-semibold outline-none">{titleContent}</h2>
               {reviewReturn?<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" onNavigate={()=>sheet.current?.close()} className={`order-1 ${pageBackControlClass}`}><PageBackChevron/></GuardedWorkspaceLink>:<button type="button" aria-label="Back to reader" title="Back to reader" onClick={()=>void closeSheet()} className={`order-1 ${pageBackControlClass}`}><PageBackChevron /></button>}
-              {projectIdentity&&<div data-studio-project-context className="order-3 shrink-0"><StudioProjectSwitcher compact/></div>}
+              {projectIdentity&&<div data-studio-project-context className="order-3 ms-auto shrink-0"><StudioProjectSwitcher compact/></div>}
               </div>
             </div>
-            <div className="grid gap-2 px-3 pb-[max(1rem,env(safe-area-inset-bottom))]">{contents}</div>
+            <div className="grid grid-cols-1 gap-2 px-3 pb-[max(1rem,env(safe-area-inset-bottom))]">{contents}</div>
           </div>}
         </dialog>
       </div>
