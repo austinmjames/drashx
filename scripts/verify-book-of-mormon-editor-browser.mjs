@@ -187,7 +187,9 @@ try{
   if(actor===jewish){
    const add=page.getByRole("button",{name:"Add commentary",exact:true}).filter({visible:true});
    await add.waitFor();
-   const row=page.locator("[data-commentary-heading]").filter({visible:true}),heading=await row.getByRole("heading",{name:/1 Nephi 1:1$/}).boundingBox(),target=await add.boundingBox();
+   const row=page.locator("[data-commentary-heading]").filter({visible:true}),title=row.getByRole("heading",{name:/1 Nephi 1:1$/});
+   // Measured in one go: the panel can still be settling, and two separate reads would catch it in two places.
+   const [heading,target]=await title.evaluate((element,button)=>[element,button].map(item=>{const {x,y,width,height}=item.getBoundingClientRect();return {x,y,width,height};}),await add.elementHandle());
    assert.equal(await add.count(),1);
    assert(target.height>=44&&Math.abs(heading.y+heading.height/2-target.y-target.height/2)<3&&target.x>heading.x+heading.width,"Add commentary sits beside the verse (#721)");
    // At double text size the phone panel must wrap, not run off the side (#731).

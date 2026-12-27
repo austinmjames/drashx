@@ -20,8 +20,13 @@ const enc=v=>Buffer.from(JSON.stringify(v)).toString("base64url");
 const exp=Math.floor(Date.now()/1000)+3600;
 const session="base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:user.id,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user});
 let mode="current",published=true,profileComplete=true,failAcceptances=0;
-const api=createServer((req,res)=>{
+// Holds the agreement, acceptance and profile reads until all three have been asked for. One that has to be let go early was waiting for the others.
+const asked=[],together=new Set();let holding=false,early=0,letGo=()=>{},allThere=Promise.resolve();
+const hold=()=>{together.clear();early=0;holding=true;allThere=new Promise(done=>{letGo=()=>{holding=false;done();};});};
+const api=createServer(async(req,res)=>{
  const name=new URL(req.url,"http://localhost").pathname.split("/").at(-1);
+ asked.push(name);
+ if(holding&&["legal_documents","legal_acceptances","profiles"].includes(name)){together.add(name);if(together.size===3)letGo();else await Promise.race([allThere,sleep(3000).then(()=>{if(holding)early++;})]);}
  const signedIn=req.headers.authorization?.split(".").length===3;
  const send=(value,status=200)=>{if(req.headers.accept?.includes("object")&&Array.isArray(value))value=value[0]??null;res.writeHead(status,{"Content-Type":"application/json"}).end(JSON.stringify(value));};
  if(name==="user")return signedIn?send(user):send({message:"Not signed in"},401);
@@ -33,7 +38,7 @@ const api=createServer((req,res)=>{
    if(mode==="current"||mode==="both"||mode==="transient")rows.push({slug:"privacy",version:future.version});
    return send(rows);
  }
- if(name==="profiles")return send([{id:user.id,full_name:"Fixture Account",details_prompted_at:profileComplete?"2026-01-01":null}]);
+ if(name==="profiles")return send([{id:user.id,full_name:profileComplete?"Fixture Account":null,details_prompted_at:profileComplete?"2026-01-01":null}]);
  return send([]);
 });
 const apiPort=Number(process.env.DRASHX_TEST_API_PORT??"4567"), port=process.env.DRASHX_TEST_PORT??"4568",base="http://127.0.0.1:"+port;
@@ -56,7 +61,7 @@ try{
    }else if(m==="transient"){
     await page.goto(base+"/projects");await page.getByRole("heading",{name:"Projects",exact:true}).waitFor();assert.equal(failAcceptances,0);assert.equal(documentRequests.includes("/legal/accept"),false);
    }else if(m==="current"||m==="both"){
-    await page.goto(base+"/projects");await page.getByRole("heading",{name:"Projects",exact:true}).waitFor();assert.equal(new URL(page.url()).pathname,"/projects");
+    hold();await page.goto(base+"/projects");assert.equal(early,0,"the page checks wait for each other");assert.equal(together.size,3);await page.getByRole("heading",{name:"Projects",exact:true}).waitFor();assert.equal(new URL(page.url()).pathname,"/projects");
     await page.goto(base+"/legal/accept?next=%2Fprojects");await page.getByRole("heading",{name:"Projects",exact:true}).waitFor();
    }else{
     await page.goto(base+"/projects");await page.getByRole("heading",{name:m==="unavailable"?"Privacy check unavailable":"Accept the terms",exact:true}).waitFor();
@@ -80,5 +85,33 @@ try{
    const distinct=redirects.filter((path,i)=>!i||path!==redirects[i-1]);assert(distinct.length<=4,JSON.stringify({m,distinct}));console.log(width,m,"PASS",distinct.join(" → "));
    await context.close();
   }
+ }
+ // The page checks alone, without a browser: where each account is sent, and what the checks read to decide.
+ // Redirects are followed by hand, so a loop shows as a repeated address.
+ const visit=async path=>{const trail=[path];let read=[];
+  for(let at=path;;){asked.length=0;const answer=await fetch(base+at,{redirect:"manual",headers:{cookie:"sb-127-auth-token="+session}});read=[...asked];await answer.body?.cancel();
+   if(answer.status<300||answer.status>=400)return {status:answer.status,trail,read};
+   const next=new URL(answer.headers.get("location"),base);assert.equal(next.origin,base);at=next.pathname+next.search;assert(!trail.includes(at)&&trail.length<4,"redirect loop: "+[...trail,at].join(" → "));trail.push(at);}};
+ const accept="/legal/accept?next=%2Fprojects",details="/account/details?next=%2Fprojects";
+ for(const [m,complete,path,want] of [
+  ["current",false,"/projects",["/projects",details]],["current",true,"/projects",["/projects"]],["transient",false,"/projects",["/projects",details]],
+  ["legacy",false,"/projects",["/projects",accept]],["neither",false,"/projects",["/projects",accept]],["unavailable",false,"/projects",["/projects",accept]],
+  ["current",false,details,[details]],["legacy",false,details,[details,"/legal/accept?next="+encodeURIComponent(details)]],
+ ]){
+  mode=m;published=m!=="unavailable";profileComplete=complete;failAcceptances=m==="transient"?1:0;
+  const {status,trail}=await visit(path);assert.equal(status,200);assert.deepEqual(trail,want,m+" "+path);console.log(m,complete?"complete":"incomplete",trail.join(" → "),"PASS");
+ }
+ // The check on its own, so a page's own reads are not mistaken for it: which records it asks for on each path.
+ {const {default:loader}=await import("node:module"),load=loader._load;loader._load=function(id,...rest){return id==="server-only"?{}:load.call(this,id,...rest);}; // `server-only` has no plain Node build.
+  process.env.NEXT_PUBLIC_SUPABASE_URL="http://127.0.0.1:"+apiPort;process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="fixture";
+  const {proxy}=await import("../proxy.ts"),{NextRequest}=await import("next/server.js");
+  mode="current";published=true;profileComplete=false;failAcceptances=0;
+  // Pages opened above may still be reading. Start once nothing has been asked for a while.
+  for(let seen=-1;seen!==asked.length;){seen=asked.length;await sleep(500);}
+  const reads=async path=>{asked.length=0;const answer=await proxy(new NextRequest(base+path,{headers:{cookie:"sb-127-auth-token="+session}}));const to=answer.headers.get("location");return [to&&new URL(to).pathname+new URL(to).search,[...asked].sort()];};
+  for(const path of ["/join","/legal/privacy","/legal/accept?next=%2Fprojects","/login","/register","/auth/confirmed","/api/health"])assert.deepEqual(await reads(path),[null,["user"]],path);
+  assert.deepEqual(await reads(details),[null,["legal_acceptances","legal_documents","user"]]);
+  assert.deepEqual(await reads("/projects"),[details,["legal_acceptances","legal_documents","profiles","user"]]);
+  console.log("exempt paths read no agreement or profile, the details page reads no profile PASS");
  }
 }finally{await browser?.close();app.kill();api.close();}
