@@ -5,7 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## December 27, 2026
 
 ### Word search finds words beside punctuation, awaiting review
-Branch `claude/word-search-punctuation`, from main. Migration `20261227050000_word_search_punctuation.sql` rebuilds three indexes, about 10 seconds on a full local copy. Exact spelling now finds the 19,623 Greek New Testament words stored with a comma, full stop or bracket beside them, and the spelling list no longer repeats a word for its punctuation, chant marks or Greek grave. Word search itself stays off until the owner turns it on. (#174, #175)
+Branch `claude/word-search-punctuation`, from main. Migration `20261227060000_word_search_punctuation.sql` rebuilds three indexes, about 10 seconds on a full local copy. Exact spelling now finds the 19,623 Greek New Testament words stored with a comma, full stop or bracket beside them, and the spelling list no longer repeats a word for its punctuation, chant marks or Greek grave. Word search itself stays off until the owner turns it on. (#174, #175)
 
 ### Public page reflow at enlarged text, awaiting review
 Branch `dot/26-public-text-reflow` from main. No migration. On phones with text at 200%, the footer community links, homepage, Library loading placeholders and User Guide now wrap within the viewport without losing actions, links or keyboard access. Real optimized browser regression: five guest routes at 320/390/1280, 100/200% and LTR/RTL; baseline failed 27 assertions, corrected candidate passes all 60 cases. (#26, #332)
