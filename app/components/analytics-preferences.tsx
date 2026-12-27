@@ -64,7 +64,8 @@ function signUp(now: boolean) {
   } catch { return false; }
 }
 
-export function AnalyticsConsent({ signal, member, saved }: AnalyticsVisitor) {
+/** `verified`: the published policy was confirmed for this page. Without that nothing is asked and Google is never reached. */
+export function AnalyticsConsent({ signal, member, saved, verified }: AnalyticsVisitor & { verified: boolean }) {
   const pathname = usePathname();
   rememberPrivacySignal(signal);
   rememberAccountChoice(saved);
@@ -77,7 +78,7 @@ export function AnalyticsConsent({ signal, member, saved }: AnalyticsVisitor) {
   useLayoutEffect(() => {
     if (choice === null) return;
     if (choice !== "allow" && choice !== "basic") { stopAnalytics(); counted.current = null; return; }
-    const page = pathname && window.location.pathname === pathname ? analyticsPage(pathname) : null;
+    const page = verified && pathname && window.location.pathname === pathname ? analyticsPage(pathname) : null;
     if (!page) {
       pauseAnalytics();
       // Coming back to the same page afterwards is a new view.
@@ -109,9 +110,9 @@ export function AnalyticsConsent({ signal, member, saved }: AnalyticsVisitor) {
     void run();
     // Silent before the next page is known; it speaks again only if that page may be counted.
     return () => { stopped = true; pauseAnalytics(); };
-  }, [choice, member, pathname]);
+  }, [choice, member, pathname, verified]);
 
-  if (!pathname || !mayAskAboutAnalytics(pathname) || (choice !== "unselected" && !error)) return null;
+  if (!verified || !pathname || !mayAskAboutAnalytics(pathname) || (choice !== "unselected" && !error)) return null;
   return <aside aria-labelledby={headingId}
     className="fixed inset-x-3 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-20 mx-auto grid gap-2 rounded-2xl bg-md-dialog p-4 text-fg-primary shadow-xl ring-1 ring-border-subtle sm:max-w-md xl:bottom-4 md:m-0 md:start-auto md:end-4">
     <h2 id={headingId} className="text-sm font-semibold">Optional analytics</h2>

@@ -16,7 +16,8 @@ function fromHere(request: Request) {
 
 /** Keeps an analytics answer in a cookie the browser does not clear after a week, and with the account when signed in. Nothing is sent to Google. */
 export async function POST(request: Request) {
-  if (!analyticsSettings()) return reply(404);
+  const settings = analyticsSettings();
+  if (!settings) return reply(404);
   if (!fromHere(request) || !isJsonRequest(request)) return reply(403);
   let input: unknown;
   try { input = await readSmallJson(request, 200); } catch { return reply(400); }
@@ -24,6 +25,8 @@ export async function POST(request: Request) {
   if (!answer) return reply(400);
   // A yes given under a privacy signal is not kept anywhere.
   if (request.headers.get("sec-gpc")?.trim() === "1" && answer.choice !== "decline") return reply(403);
+  // A yes needs the policy that describes it to be the published one. A no is always kept.
+  if (answer.choice !== "decline" && !await settings.policyIsCurrent()) return reply(403);
   const jar = await cookies(), keep = { path: "/", sameSite: "lax", secure: true } as const;
   // A slow request must not bring back an answer the visitor has since changed.
   const newer = decodeChoice(jar.get(choiceCookie)?.value);

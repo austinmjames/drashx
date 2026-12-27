@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { BookOpen, ChevronRight, Keyboard, Mail, ScrollText, Tag } from "lucide-react";
 import { PUBLIC_SUPPORT_MAILTO } from "@/lib/public-support";
-import { verifiedAnalyticsControls } from "@/lib/analytics-controls";
+import { analyticsControls } from "@/lib/analytics-controls";
 import { loadAccountShell } from "@/lib/account-shell";
 import { accountResult, settingsAccountLoginHref, type AccountSearchParams } from "@/lib/settings-account";
 import { NotConfigured } from "@/app/components/not-configured";
@@ -35,7 +35,7 @@ export default function SettingsPage({ searchParams }: { searchParams: Promise<A
 }
 
 async function SettingsBody({ searchParams }: { searchParams: Promise<AccountSearchParams> }) {
-  const [account, params, metrics] = await Promise.all([loadAccountShell(), searchParams, verifiedAnalyticsControls()]);
+  const [account, params, metrics] = await Promise.all([loadAccountShell(), searchParams, analyticsControls()]);
   const result = accountResult(params);
   const accountOpen = params.section === "account" || Boolean(result.error || result.saved || result.password);
   const initial: SettingsSectionId = result.password || params.section === "security" ? "security" : accountOpen ? "account" : params.section === "help" || params.section === "legal" ? params.section : "account";
@@ -52,7 +52,7 @@ async function SettingsBody({ searchParams }: { searchParams: Promise<AccountSea
         )}
         security={account.signedIn?<><SecuritySettings params={params}/><Suspense fallback={null}><MessageSettings/></Suspense><Suspense fallback={null}><BlockedProfiles/></Suspense></>:<Link href={settingsAccountLoginHref()} className={settingsLink}>Log in to change your password</Link>}
         help={<HelpSettings />}
-        legal={<LegalSettings analytics={account.signedIn&&metrics} />}
+        legal={<LegalSettings analytics={account.signedIn&&metrics.shown} />}
       />
     </main>
   );

@@ -20,8 +20,9 @@ const api = createServer(async (req, res) => {
   const name = new URL(req.url, "http://localhost").pathname.split("/").at(-1), member = req.headers.authorization?.split(".").length === 3;
   const send = (value, status = 200) => { if (req.headers.accept?.includes("object") && Array.isArray(value)) value = value[0] ?? null; res.writeHead(status, { "Content-Type": "application/json" }).end(JSON.stringify(value)); };
   if (name === "user") return member ? send(user) : send({ message: "Sign in required" }, 401);
+  if (name === "legal_documents" && !published) return send({ message: "Fixture outage" }, 500);
   if (name === "legal_documents") return send([{ slug: "privacy", version: published.version, published_at: published.publishedAt, title: published.title, body: documentBody(published), requires_acceptance: true }]);
-  if (name === "legal_acceptances") return send([...requiredDocuments().filter(doc => doc.slug !== "privacy"), published].map(({ slug, version }) => ({ slug, version })));
+  if (name === "legal_acceptances") return send([...requiredDocuments().filter(doc => doc.slug !== "privacy"), published ?? current].map(({ slug, version }) => ({ slug, version })));
   if (name === "profiles") return send([{ id, full_name: "Private Fixture Name", details_prompted_at: "2026-01-01" }]);
   if (name === "analytics_choices") {
     if (req.method === "GET") return send(saved.has(id) ? [saved.get(id)] : []);
@@ -129,9 +130,29 @@ try {
     await one.context.close(); await two.context.close();
     const shut = await visitor({ blocked: true }); await shut.page.goto(base + "/browse"); await shut.question.waitFor(); await shut.question.getByRole("button", { name: "Allow all", exact: true }).click(); await shut.question.getByText("Your choice couldn’t be saved. Analytics is off.").waitFor(); assert.deepEqual(shut.google, []); await shut.context.close();
     const link = await visitor({ place: ["US", "TX"] }); await link.page.goto(base + "/join#token=abc"); await sleep(800); assert.deepEqual(link.google, [], "an invitation page loaded Google"); await link.context.close();
-    published = messages; const old = await visitor({ place: ["US", "TX"] }); await old.page.goto(base + "/legal/privacy"); await sleep(600); assert.equal((await old.page.request.post(base + "/api/analytics/choice", { headers: { origin: base }, data: { version: 2, choice: "allow", chosenAt: Date.now() } })).status() < 500, true);
+    published = messages; const old = await visitor({ place: ["US", "TX"] }); await old.page.goto(base + "/legal/privacy"); await sleep(600); assert.equal((await old.page.request.post(base + "/api/analytics/choice", { headers: { origin: base }, data: { version: 2, choice: "allow", chosenAt: Date.now() } })).status(), 403);
     await old.context.close();
     console.log("Member choice on two devices, account code only, private addresses, blocked storage and invitation pages PASS");
+  }
+  {
+    // The published policy cannot be confirmed: a kept yes must not reach Google, even just after it could.
+    published = current; saved.clear();
+    const v = await visitor(), preferences = page => page.getByRole("button", { name: "Analytics preferences", exact: true });
+    const post = (page, choice) => page.evaluate(async choice => (await fetch("/api/analytics/choice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ version: 2, choice, chosenAt: Date.now() }) })).status, choice);
+    await v.page.goto(base + "/browse"); await v.question.getByRole("button", { name: "Allow all", exact: true }).click(); await v.until("no first count", async () => named(await v.hits(), "page_view") === 1);
+    const unknown = { ...current, version: "2099-01-01.1", publishedAt: "2099-01-01T00:00:00.000Z" };
+    for (const [what, state] of [["unavailable", null], ["unknown", unknown], ["rolled back", messages]]) {
+      // A page that is already open goes silent when it learns of it.
+      published = state; await v.page.evaluate(() => window.next.router.refresh()); await v.until(what + ": the open page kept counting", () => v.page.evaluate(() => window["ga-disable-G-95391PP058"] === true));
+      v.google.length = 0;
+      for (const path of ["/browse", "/read/genesis/1"]) { await v.page.goto(base + path); await preferences(v.page).waitFor(); await sleep(600); assert.deepEqual(v.google, [], what + " reached Google"); assert.deepEqual(await v.hits(), []); }
+      assert.equal(await post(v.page, "allow"), 403); assert.equal(await post(v.page, "basic"), 403);
+      const fresh = await visitor(); await fresh.page.goto(base + "/browse"); await preferences(fresh.page).waitFor(); await sleep(400); assert.equal(await fresh.question.count(), 0, what + ": asked without a confirmed policy"); assert.deepEqual(fresh.google, []);
+      assert.equal(await post(fresh.page, "decline"), 204, "a no was refused"); await fresh.context.close();
+      // Confirmed again: the kept answer counts without being asked again.
+      published = current; await v.page.goto(base + "/browse"); await v.until(what + ": did not come back", async () => named(await v.hits(), "page_view") === 1); assert.equal(await v.question.count(), 0);
+    }
+    await v.context.close(); console.log("Policy unavailable, unknown or rolled back: nothing reaches Google, no yes is saved, a no is, and it comes back PASS");
   }
   if (process.env.DRASHX_GOOGLE_TAG_FILE) {
     // Google's real script, saved to a file first. Everything it tries to send is captured here and never leaves.
