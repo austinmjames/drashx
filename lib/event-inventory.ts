@@ -1,5 +1,5 @@
 /** Checks the researched event inventory (#495). The owner approved showing its events on the timeline. */
-export const EVENT_TRADITIONS = ["jewish", "islamic", "latter-day-saint"] as const;
+export const EVENT_TRADITIONS = ["jewish", "christian", "islamic", "latter-day-saint"] as const;
 /** recorded: dated by records. traditional: dated by a tradition's own account. approximate: sources differ. undated: no year claimed. */
 export const EVENT_DATINGS = ["recorded", "traditional", "approximate", "undated"] as const;
 export type InventoryEvent = { id: string; tradition: (typeof EVENT_TRADITIONS)[number]; title: string; startYear: number | null; endYear: number | null; dating: (typeof EVENT_DATINGS)[number]; place: string | null; description: string; refs: string[]; evidence: ({ source: string; text: string } | { verse: string; text: string })[];

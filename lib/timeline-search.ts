@@ -7,7 +7,7 @@ export type TimelineSource={label:string;url:string};
 /** Years follow the usual signs: -1 is 1 BCE, 1 is 1 CE, and there is no 0. Null means no year is claimed. */
 export type TimelineEvent={id:string;title:string;startYear:number|null;endYear:number|null;approximate:boolean;/** A tradition's own dating, not settled history. */traditional:boolean;tradition:string|null;period:string|null;description:string;placeName:string|null;sources:TimelineSource[];
  /** Years from creation, where the tradition counts them itself. */hebrewYear?:number;/** Known only as a matter of belief. */theology?:boolean;/** Shown apart, with no date and no order. */beforeCreation?:boolean;/** Ids of the same event as others date it. */differs?:readonly string[]};
-const traditions={jewish:"Jewish",islamic:"Islamic","latter-day-saint":"Latter-day Saint"} as const;
+const traditions={jewish:"Jewish",christian:"Christian",islamic:"Islamic","latter-day-saint":"Latter-day Saint"} as const;
 
 /** Reviewed inventory events (#495) in the shape of the timeline. */
 export function inventoryEvents({sources,events}:EventInventory):(TimelineEvent&{refs:string[]})[]{
