@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 26, 2026
+
+### First tap on a verse, awaiting review
+Branch `claude/first-tap`, from main. No migration. On a phone, a tap on a verse just after a chapter opens now always opens Commentary. Before, about 3 in 25 quick taps only selected the verse. (#734)
+
 ## December 25, 2026
 
 ### One notifications list, awaiting review
