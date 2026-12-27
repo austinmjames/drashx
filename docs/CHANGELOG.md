@@ -64,6 +64,7 @@ Branch `claude/avatar-refresh`, from main. **Run migration `20261225190000_avata
 ### Local candidate, awaiting review
 Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
 
+- Printed maps with numbered places no longer stack the numbers. A crowded number moves to clear space, with a thin line back to its place. No migration. (#494)
 - Library > Resources > Maps shows measured hills, valleys, lakes and rivers around Israel and Jordan, with their names, and zooms ten times closer there. A distance bar shows on every map view past the first zoom, and one Terrain button hides the ground. The pictures load only when someone zooms in: about 250 KB from the region down to the closest view of Jerusalem, 2 MB for everything. Heights are NASA/USGS SRTM, public domain, measured in 2000; the map says the ground is modern, rivers are approximate and area names have no exact borders. Built by `scripts/build-map-terrain.py`. No migration. (#716)
 - On desktop, the reader, project reader and Browse no longer jump aside when the side rail arrives: its place is kept while the page streams. The logo row no longer jumps with it. The homepage, which has no rail, is unchanged. `scripts/verify-page-frame.ts` guards it. No migration. (#713)
 - Library > Resources > Maps opens on the whole world, and 0 or an empty search returns there. Choosing or searching a place still moves to it. Pins that cover each other spread out on the first press. No migration. (#492)
