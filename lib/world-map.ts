@@ -66,9 +66,10 @@ export function spreadMapNumbers(points:readonly (readonly [number,number]|null)
   if(!at||out[i])return;
   const crowd=points.filter((other):other is [number,number]=>!!other&&near(at,other,apart*3)),middle=[0,1].map(axis=>crowd.reduce((sum,point)=>sum+point[axis],0)/crowd.length);
   const away=Math.hypot(at[0]-middle[0],at[1]-middle[1])<.5?i*2.4:Math.atan2(at[1]-middle[1],at[0]-middle[0]);
-  for(let distance=apart;distance<=width/2&&!out[i];distance+=radius/2)for(let step=0;step<24;step++){
+  // The whole map is searched, first keeping other places uncovered, then only the other numbers and names.
+  for(const uncovered of [true,false])for(let distance=apart;distance<=width+height&&!out[i];distance+=radius/2)for(let step=0;step<24;step++){
    const angle=away+(step%2?1:-1)*Math.ceil(step/2)*Math.PI/12,x=at[0]+Math.cos(angle)*distance,y=at[1]+Math.sin(angle)*distance;
-   if(!inside(x,y)||covers(x,y)||out.some(other=>other&&near([x,y],other,apart))||points.some(other=>other&&near([x,y],other,radius+dot)))continue;
+   if(!inside(x,y)||covers(x,y)||out.some(other=>other&&near([x,y],other,apart))||uncovered&&points.some(other=>other&&near([x,y],other,radius+dot)))continue;
    out[i]=[x,y];break;
   }
   out[i]??=[...at] as [number,number];

@@ -93,4 +93,18 @@ for(const display of [undefined,"labels"] as const){
  assert.equal(map.includes(">Rome</text>"),display==="labels");assert.equal(map.includes(">3</text>"),display!=="labels");
  assert(["1. ","2. ","3. ","4. "].every(n=>html.includes(`<strong>${n}`)),"legend lists every point");
 }
+// The most points a map can hold (80), as printed: every number is whole and clear of the other numbers and names.
+const full:Record<string,(i:number)=>[number,number]>={"one place":()=>[31.78,35.23],"tight cluster":i=>[31.7+i%9*.01,35.2+i%7*.01],"far corners":i=>[[84,-179],[84,179],[-84,-179],[-84,179]][i%4].map((v,axis)=>v-Math.sign(v)*(i>>2)*(axis?.2:.1)) as [number,number],"along one edge":i=>[-80+i*2,i?179.9:-179.9],spread:i=>[-60+i*37%130,-170+i*53%340]};
+for(const [name,place] of Object.entries(full))for(const display of [undefined,"labels"] as const){
+ const crowd=Array.from({length:80},(_,i)=>print(String(i),i%3?`Place ${i}`:`A long name for place number ${i}`,...place(i)));
+ const html=printProjectMap({id:"m",title:"Full",points:crowd,routes:[],display},regions,world).join(""),svg=html.slice(0,html.indexOf("</svg>")),[,w,h]=svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/u)!.map(Number);
+ const numbers=[...svg.matchAll(/<circle cx="([\d.-]+)" cy="([\d.-]+)" r="13"/gu)].map(m=>[Number(m[1]),Number(m[2])]);
+ const names=[...svg.matchAll(/<text x="([\d.-]+)" y="([\d.-]+)" font-size="15"/gu)].map(m=>[Number(m[1]),Number(m[2])-5]);
+ assert.equal(numbers.length+names.length,80,`${name}: every place is marked`);if(!display)assert.equal(numbers.length,80);
+ numbers.forEach(([x,y],i)=>{
+  assert(x>=13&&y>=13&&x<=w-13&&y<=h-13,`${name}: number is not cut off`);
+  numbers.slice(i+1).forEach(b=>assert(Math.hypot(x-b[0],y-b[1])>=27.9,`${name}: numbers do not overlap`));
+  names.forEach(b=>assert(Math.hypot(x-b[0],y-b[1])>=20,`${name}: number is clear of names`));
+ });
+}
 console.log("World map frame, fit, detail layers, pin coordinates, collision-free names and grayscale print PASS");
