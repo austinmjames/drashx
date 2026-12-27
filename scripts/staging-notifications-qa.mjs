@@ -69,7 +69,9 @@ export async function verifyStagedNotifications(page,origin,width,mark,{slug="qa
  await open.click();await main.waitFor();await press(main,"Resolve reply");await counts(0,5);
  await inbox();await list.waitFor();await settle("count with the thread settled",waiting,unread);await settle("replies under a resolved one left out",()=>row("QA subreply").count(),0);
  mark("mark the whole thread unresolved");
- await page.goto(`${origin}/projects/${slug}/commentary/${address}`);await page.getByRole("button",{name:/Open commentary for .*1:1/}).first().click();await pane.waitFor();
+ await page.goto(`${origin}/projects/${slug}/commentary/${address}`);const trigger=page.getByRole("button",{name:/Open commentary for .*1:1/}).first();await trigger.click();
+ // Rarely, on a very busy machine, a press during page start is lost. Press once more, as a person would, and say so.
+ if(!await pane.waitFor({timeout:6000}).then(()=>true,()=>false)){console.log(`${width}: NOTE the first press on Open commentary was lost`);await trigger.click();await pane.waitFor();}
  await settled.click();await main.waitFor();await press(main,pill);await ask.getByRole("button",{name:"Mark as unresolved",exact:true}).click();await counts(3,2);
  console.log(`${width}: whole thread settled with nothing under it counted, back again PASS`);
 
