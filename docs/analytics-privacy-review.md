@@ -21,17 +21,17 @@ This is a product summary, not legal advice. A lawyer should review the policy b
 
 1. Apply `supabase/migrations/20261226050000_analytics_choices.sql`.
 2. Release the app. Analytics stays off, because the live policy does not describe it yet.
-3. Publish the policy: `supabase/publish/2026-12-26.1-privacy.sql`. Never before step 2. Everyone is asked to accept it once.
+3. Publish the policy: `supabase/publish/2026-12-26.1-privacy.sql`. Never before step 2. Everyone is asked to accept it once. The owner approved the text on 26 December 2026 (recorded by Dot).
 4. `DRASHX_PUBLIC_METRICS_ENABLED=1` stays. `DRASHX_GA4_MEASUREMENT_SECRET`, `DRASHX_METRICS_BUDGET_PASSWORD` and `DRASHX_METRICS_BUDGET_POOL_HOST` are no longer used and can be removed.
 
 ## Settings in Google Analytics (owner)
 
-Found on 26 December 2026 by reading the script Google serves for this property. **The first two are needed for any country, city, device or demographic report.**
+Confirmed by the owner on 26 December 2026.
 
-- **Admin > Data collection > Granular location and device data:** it is off for every region. Turn it on.
-- **Admin > Data collection > Google signals:** it is off for every region. Turn it on. Age, gender and interests then appear only for people signed in to Google with ads personalization on, and only once there are enough visitors.
-- **Admin > Data collection > User-provided data:** automatic collection of emails, phone numbers and addresses is on. Turn it off. The site also denies `ad_user_data`, which blocks it.
-- **Admin > Data streams > Enhanced measurement:** turn it off. The site counts pages and actions itself.
+- **Google signals** and **granular location and device data:** on. Country, city, device and demographic reports need them. Age, gender and interests appear only for people signed in to Google with ads personalization on, and only once there are enough visitors.
+- **User-provided data collection:** off. The site also denies `ad_user_data`.
+- **Enhanced measurement:** off. The site counts pages and actions itself.
+- **Read from outside with care:** the script Google serves still contains `__ogt_1p_data_v2` and `__ogt_auto_events`. Those are tag settings (Data streams > Configure tag settings), not the two switches above. Enhanced measurement would appear as `__ccd_em_*`, and there is none. The browser test ran with Google's own script and nothing but the page kind was sent.
 - **Admin > Data retention:** 14 months.
 - **Do not** link Google Ads or build audiences.
 
