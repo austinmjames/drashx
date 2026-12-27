@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 27, 2026
+
+### Faster signed-in pages and chapters, awaiting review
+Branch `claude/faster-page-checks`, from main. No migration. The sign-in checks before every signed-in page now run together instead of one after another, and so do most reads behind a project chapter. What is read, who may read it and what happens when a check fails are unchanged. Opening a reply from Notifications took about 27% less time in local tests (2.6 to 1.9 s, and 6.2 to 4.5 s with slow database answers). (#452)
+
 ## December 26, 2026
 
 ### First tap on a verse, awaiting review
