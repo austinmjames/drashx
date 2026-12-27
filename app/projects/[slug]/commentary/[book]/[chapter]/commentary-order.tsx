@@ -36,7 +36,10 @@ function CommentaryInsertButton({ index, count, placement, saving, onInsert }: {
   </div>;
 }
 
-export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd = canEdit, endChoices, action, readOrder, searchArticles, sources, draftIdentity }: {
+/** A verse's notes in order. Someone who can add also gets the verse heading here, with Add commentary beside it (#721). */
+export function CommentaryOrder({ empty, items, verse, targetReference, canEdit, canAdd = canEdit, endChoices, action, readOrder, searchArticles, sources, draftIdentity }: {
+  /** Shown under the heading while there are no notes. */
+  empty?: ReactNode;
   draftIdentity?: {accountId:string;projectId:number};
   sources?: ProjectSources;
   searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>;
@@ -51,7 +54,7 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
   const positionChoice = useRef<HTMLDivElement>(null);
   const savedId = useRef<number | undefined>(undefined);
   const pending = useRef(false);
-  const list = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLDivElement>(null), add = useRef<HTMLButtonElement>(null);
   const router = useRouter();
   const refreshCommentary = useCommentaryRefresh();
   const original = items.map(item => item.id);
@@ -124,7 +127,7 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
       if (document.activeElement === document.body) {
         const original = origin.current;
         if (original?.isConnected) original.focus({ preventScroll: true });
-        else list.current?.querySelector<HTMLButtonElement>("[data-commentary-add]")?.focus({ preventScroll: true });
+        else add.current?.focus({ preventScroll: true });
       }
     });
   }
@@ -201,11 +204,12 @@ export function CommentaryOrder({ items, verse, targetReference, canEdit, canAdd
     } finally { pending.current = false; setSaving(false); }
   }
   return <OrderContext.Provider value={canEdit && ids.length > 1 ? { ids, saving, move } : null}>
+    {canAdd && <><div data-commentary-heading className="flex min-w-0 flex-wrap items-center justify-between gap-x-2">
+      <h2 className="min-w-0 font-display text-xl font-semibold wrap-anywhere">{targetReference}</h2>
+      <AddAction ref={add} inert={Boolean(draft)} data-commentary-add title={ids.length ? "Add a note after the existing commentary" : undefined}
+        label="Add commentary" className="ms-auto shrink-0" disabled={saving} onClick={event => addAt(gaps[ids.length], event.currentTarget)}/>
+    </div>{empty}</>}
     <div ref={list} inert={Boolean(draft)} aria-label="Commentary notes" aria-busy={saving} className={canAdd ? "grid min-w-0" : "grid min-w-0 gap-3"}>
-      {canAdd && <AddAction data-commentary-add
-        title={ids.length ? "Add a note after the existing commentary" : undefined}
-        label="Add commentary" aria-label="Add commentary" variant="quiet" className="mb-1 w-fit"
-        disabled={saving} onClick={event => addAt(gaps[ids.length], event.currentTarget)}/>}
       {canAdd && ids.length > 0 && <CommentaryInsertButton index={0} count={ids.length} placement={gaps[0]} saving={saving} onInsert={addAt} />}
       {ids.map((id, index) => <Fragment key={id}>
         <div data-commentary-order-item={id} className="min-w-0">{byId.get(id)}</div>
