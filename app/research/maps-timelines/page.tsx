@@ -27,8 +27,7 @@ async function Content({searchParams}:Props){
  const {entities}=researchCatalog();const places=mapPlaces(entities);
  const place=typeof query.place==="string"?entityIdFromSlug(query.place):null;
  const refs=(ids:readonly string[])=>ids.flatMap(id=>{const [code,ch,verse]=id.split("."),book=findCatalogBook(code);return !book?[]:[{id,href:`/read/${book.slug}/${ch}?v=${verse}&resume=0`,label:`${readerBookName(account.readerNaming,book.slug,book.title)} ${ch}:${verse}`}];});
- // Each new batch stays off until the owner has reviewed it (#695).
- const shown=[eventInventory,jewishEvents,moreJewishEvents,christianEvents,islamicEvents,...(process.env.DRASHX_TIMELINE_DRAFTS_ENABLED==="1"?[latterDaySaintEvents]:[])] as EventInventory[];
+ const shown=[eventInventory,jewishEvents,moreJewishEvents,christianEvents,islamicEvents,latterDaySaintEvents] as EventInventory[];
  const events=linkDates(inDateOrder<TimelineEvent&{refs:readonly string[];place:string|null}>([...historicalEvents.map(e=>({id:e.id,title:e.title,startYear:e.startYear,endYear:e.endYear,approximate:"approximate" in e&&e.approximate,traditional:false,tradition:null,period:e.period,description:e.description,placeName:null,place:e.place,sources:[{label:e.citation.attribution,url:e.citation.url}],refs:e.refs as readonly string[]})),
   ...shown.flatMap(inventoryEvents).map(e=>({...e,place:null}))]));
  return <MapsTimelines canSave={process.env.DRASHX_PROJECT_MAPS_ENABLED==="1"} key={JSON.stringify([query.view==="timeline"?"timeline":"map",place])} world={mapWorld.world as MapRegion} regions={mapLand.regions as MapRegion[]} places={places} initialPlace={place&&places.some(p=>p.id===place)?place:null} initialView={query.view==="timeline"?"timeline":"map"} events={events.map(e=>({...e,refs:refs(e.refs)}))} narratives={narrativeSections.map(e=>({...e,refs:refs(e.refs)}))}/>;

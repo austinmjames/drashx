@@ -1,6 +1,6 @@
-# Timeline batch 5: for review
+# Timeline batch 5: approved December 27, 2026
 
-41 Latter-day Saint events: 20 from the Book of Mormon and 21 from church history, beside the 11 already approved. Hidden until approved. "Traditional date" marks a date from the tradition's own account.
+41 Latter-day Saint events: 20 from the Book of Mormon and 21 from church history, beside the 11 already approved. "Traditional date" marks a date from the tradition's own account.
 
 | Date | Event | Place | Says | Source |
 |---|---|---|---|---|
