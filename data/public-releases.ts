@@ -2,6 +2,21 @@
 // Keep published version IDs stable; they are the public links and feed IDs.
 export const publicReleases = [
   {
+    version: "v1.0.0",
+    date: "2026-12-27",
+    displayDate: "December 27, 2026",
+    publishedAt: "2026-12-27T20:15:00Z",
+    title: "DrashX v1.0.0: From Scripture study to a finished manuscript",
+    summary: "DrashX is ready for its first full release, with one workspace to study Scripture, write, collaborate, and prepare your work for print.",
+    highlights: [
+      "Study the available original languages and English editions alongside an expanded research library, including closer atlas views and terrain in Israel and Jordan.",
+      "Work together on translations, commentary and articles, and keep discussions organized with separate Project and Social notifications, followed-author updates, and clear resolved replies.",
+      "Keep writing comfortably on phones and desktops with more dependable commentary, improved accessibility, and simpler editing controls.",
+      "Prepare your manuscript for print, including clearer numbered maps in exported books, and use the updated User Guide to get started.",
+      "DrashX is available to use now. Paid Pro subscriptions are coming soon.",
+    ],
+  },
+  {
     version: "v0.6",
     date: "2026-12-25",
     displayDate: "December 25, 2026",
