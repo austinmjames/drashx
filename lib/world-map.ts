@@ -56,6 +56,7 @@ export function placeMapLabels(points:readonly {text:string;at:readonly [number,
 /**
  * Moves numbered markers apart when they would cover each other, in screen pixels. A marker with room stays on its
  * point; a crowded one goes to the nearest clear spot, leaning away from its neighbors. Null points are skipped.
+ * If the map has no clear spot left the marker is null, never stacked: the caller shows a plain dot and the legend names it.
  */
 export function spreadMapNumbers(points:readonly (readonly [number,number]|null)[],blocked:readonly {x:number;y:number;width:number;height:number}[],width:number,height:number,radius:number):([number,number]|null)[]{
  const apart=radius*2+3,dot=5,near=(a:readonly [number,number],b:readonly [number,number],limit:number)=>Math.hypot(a[0]-b[0],a[1]-b[1])<limit;
@@ -72,11 +73,10 @@ export function spreadMapNumbers(points:readonly (readonly [number,number]|null)
    if(!inside(x,y)||covers(x,y)||out.some(other=>other&&near([x,y],other,apart))||uncovered&&points.some(other=>other&&near([x,y],other,radius+dot)))continue;
    out[i]=[x,y];break;
   }
-  out[i]??=[...at] as [number,number];
  });
  // Trading places whenever that shortens the two lines also uncrosses them. Each trade is shorter, so this ends.
  const reach=(i:number,j:number)=>Math.hypot(points[i]![0]-out[j]![0],points[i]![1]-out[j]![1]);
- const moved=points.flatMap((at,i)=>at&&(out[i]![0]!==at[0]||out[i]![1]!==at[1])?[i]:[]);
+ const moved=points.flatMap((at,i)=>at&&out[i]&&(out[i]![0]!==at[0]||out[i]![1]!==at[1])?[i]:[]);
  for(let trading=true;trading;){
   trading=false;
   for(const i of moved)for(const j of moved)if(i<j&&reach(i,j)+reach(j,i)<reach(i,i)+reach(j,j)-.01){[out[i],out[j]]=[out[j],out[i]];trading=true;}

@@ -69,6 +69,22 @@ seats.forEach((seat,i)=>{
 const many=spreadMapNumbers(Array.from({length:40},(_,i)=>[400+i%7,240+i%5] as [number,number]),[],800,477,13).map(seat=>seat!);
 many.forEach((seat,i)=>many.slice(i+1).forEach(other=>assert(Math.hypot(seat[0]-other[0],seat[1]-other[1])>=28)));
 
+// 78 places in the map's corner beside two names, and 60 in one spot among 20 names.
+const corner=[{x:25,y:25,width:200,height:21},{x:25,y:55,width:200,height:21},{x:1,y:1,width:12,height:12},{x:1,y:31,width:12,height:12}];
+const cornered=[...Array.from({length:78},(_,i)=>[3+i%7,3+i%5] as [number,number]),null,null];
+const spreadOut=Array.from({length:20},(_,i)=>[60+i*37%700,40+i*83%400] as [number,number]),besides=placeMapLabels(spreadOut.map((at,i)=>({text:`A long name for place ${i}`,at})),800,477,15,10);
+const mixed=[...Array.from({length:60},(_,i)=>[400+i%7,240+i%5] as [number,number]),...spreadOut.map((at,i)=>besides[i]?null:at)];
+for(const [spots,boxes] of [[cornered,corner],[mixed,[...besides.filter(name=>!!name),...spreadOut.map(([x,y])=>({x:x-6,y:y-6,width:12,height:12}))]]] as const){
+ const seated=spreadMapNumbers(spots,boxes,800,477,13);
+ seated.forEach((a,i)=>{
+  assert.equal(!!a,!!spots[i],"every number finds a seat");if(!a)return;
+  assert(a[0]>=13&&a[1]>=13&&a[0]<=787&&a[1]<=464&&!boxes.some(b=>a[0]+13>b.x&&a[0]-13<b.x+b.width&&a[1]+13>b.y&&a[1]-13<b.y+b.height));
+  seated.slice(i+1).forEach(b=>assert(!b||Math.hypot(a[0]-b[0],a[1]-b[1])>=28));
+ });
+}
+// With no clear space at all a number is left to the legend instead of being stacked.
+assert.deepEqual(spreadMapNumbers([[100,100],[101,100]],[{x:0,y:0,width:800,height:477}],800,477,13),[null,null]);
+
 // Four neighbors around Jerusalem: no two lines back to their places cross.
 const hills:[number,number][]=[[600,300],[598,303],[606,297],[596,309]],moved=spreadMapNumbers(hills,[],800,477,13).map(seat=>seat!);
 const side=(a:number[],b:number[],c:number[])=>Math.sign((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]));

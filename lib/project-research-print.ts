@@ -38,7 +38,7 @@ function fittedMap(map:PrintProjectMap,points:PrintMapPoint[],world:MapRegion,re
  const seats=spreadMapNumbers(spot.map((xy,i)=>labels[i]?null:xy),[...dots,...labels.filter(label=>!!label)],width,height,13);
  const moved=(i:number)=>{const a=spot[i],b=seats[i];return !!a&&!!b&&(a[0]!==b[0]||a[1]!==b[1]);};
  const leads=spot.map((xy,i)=>{const seat=seats[i];return xy&&seat&&moved(i)?'<line x1="'+num(xy[0])+'" y1="'+num(xy[1])+'" x2="'+num(seat[0])+'" y2="'+num(seat[1])+'" stroke="#111" stroke-width="1"/>':"";}).join("");
- const places=spot.map((xy,i)=>xy&&(labels[i]||moved(i))?'<circle cx="'+num(xy[0])+'" cy="'+num(xy[1])+'" r="'+(labels[i]?5:3.5)+'" fill="#111" stroke="white" stroke-width="'+(labels[i]?1.5:1)+'"/>':"").join("");
+ const places=spot.map((xy,i)=>xy&&(labels[i]||moved(i)||!seats[i])?'<circle cx="'+num(xy[0])+'" cy="'+num(xy[1])+'" r="'+(labels[i]?5:3.5)+'" fill="#111" stroke="white" stroke-width="'+(labels[i]?1.5:1)+'"/>':"").join("");
  const markers=leads+places+seats.map((xy,i)=>xy?'<circle cx="'+num(xy[0])+'" cy="'+num(xy[1])+'" r="13" fill="white" stroke="#111" stroke-width="2"/><text x="'+num(xy[0])+'" y="'+num(xy[1]+5)+'" font-size="14" font-weight="bold" text-anchor="middle" fill="#111">'+(i+1)+'</text>':"").join("");
  const names=labels.map(label=>label?'<text x="'+num(label.x+label.width/2)+'" y="'+num(label.y+label.height/2+5)+'" font-size="15" font-weight="600" text-anchor="middle" fill="#111" stroke="white" stroke-width="3" stroke-linejoin="round" paint-order="stroke">'+e(label.text)+'</text>':"").join("");
  const numbered=labels.some(label=>!label);
