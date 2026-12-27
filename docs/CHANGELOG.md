@@ -2,6 +2,14 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 27, 2026
+
+### Public page reflow at enlarged text, awaiting review
+Branch `dot/26-public-text-reflow` from main. No migration. On phones with text at 200%, the footer community links, homepage, Library loading placeholders and User Guide now wrap within the viewport without losing actions, links or keyboard access. Real optimized browser regression: five guest routes at 320/390/1280, 100/200% and LTR/RTL; baseline failed 27 assertions, corrected candidate passes all 60 cases. (#26, #332)
+
+### Faster signed-in pages and chapters, awaiting review
+Branch `claude/faster-page-checks`, from main. No migration. The sign-in checks before every signed-in page now run together instead of one after another, and so do most reads behind a project chapter. What is read, who may read it and what happens when a check fails are unchanged. Opening a reply from Notifications took about 27% less time in local tests (2.6 to 1.9 s, and 6.2 to 4.5 s with slow database answers). (#452)
+
 ## December 26, 2026
 
 ### First tap on a verse, awaiting review
@@ -10,7 +18,19 @@ Branch `claude/first-tap`, from main. No migration. On a phone, a tap on a verse
 ### Commentary panel at double text size, awaiting review
 Branch `claude/large-text-commentary`, from main. No migration. On a phone with text at 200%, the Commentary panel and its editor now wrap instead of running off the side of the screen. Normal size looks the same. (#731)
 
+### Quran, Book of Mormon and hadith credits, awaiting review
+Branch `claude/text-credits`, from main. No migration, and no new legal version, so nobody is asked to accept anything. The Attributions page now names the exact editions, sources and licenses of the Quran (Arabic and English), the Book of Mormon (1830 and 1920) and, where it is switched on, the hadith collection. The legal test fails if an imported text is ever missing from the page. (#500)
+
 ## December 25, 2026
+
+### Google Analytics with countries, devices and returning visitors, awaiting review
+Branch `claude/analytics-tag`, from main. **Migration `20261226050000_analytics_choices.sql`, then the app, then publish `supabase/publish/2026-12-26.1-privacy.sql`.** Steps and Google settings: [analytics](analytics-privacy-review.md).
+
+- Google's own tag replaces the server-only counter, which could never report country, device, engagement or returning visitors. (#388, #142)
+- The answer is remembered for a year in a longer-lasting cookie, and with a member's account across devices. The earlier answer covered less, so everyone is asked once more. (#388)
+- Everyone is asked first: Allow all, Basic only or No thanks. Only Allow all uses Google signals and advertising cookies. Global Privacy Control keeps it off, and private pages silence it.
+- Google never receives the book, passage, search, project or person. Ad personalization is always off.
+- Removed the server relay, its request budget code and the build step that checked it.
 
 ### One notifications list, awaiting review
 Branch `claude/one-notifications-list`, from main. **Run migration `20261226020000_one_notifications_list.sql` first**; it adds functions only. It works with the reply branch and review filter switches on or off, and changes neither.
@@ -72,6 +92,7 @@ Branch `claude/avatar-refresh`, from main. **Run migration `20261225190000_avata
 ### Local candidate, awaiting review
 Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
 
+- Notifications has two tabs. **Project** holds replies and mentions and starts on the current project, with a line saying what waits in others. **Social** holds status updates from people you follow, project updates and their comments. Needs attention moved into the filter. Migration `20261227010000`, after `20261227000000`. (#727)
 - Add commentary sits beside the verse in the Commentary panel instead of on its own row. It moves below only where there is no room, such as the narrow tablet panel. No migration. (#721)
 - Printed maps with numbered places no longer stack the numbers. A crowded number moves to clear space, with a thin line back to its place. No migration. (#494)
 - Library > Resources > Maps shows measured hills, valleys, lakes and rivers around Israel and Jordan, with their names, and zooms ten times closer there. A distance bar shows on every map view past the first zoom, and one Terrain button hides the ground. The pictures load only when someone zooms in: about 250 KB from the region down to the closest view of Jerusalem, 2 MB for everything. Heights are NASA/USGS SRTM, public domain, measured in 2000; the map says the ground is modern, rivers are approximate and area names have no exact borders. Built by `scripts/build-map-terrain.py`. No migration. (#716)

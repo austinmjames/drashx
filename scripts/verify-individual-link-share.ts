@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {decodeLinkShare,decodeLinkShareState,approvedLinkShareData,decodeManagedLinkShares,linkShareReviewPath} from "../lib/link-share";
 import {composePublicWorkShare} from "../lib/public-work-sharing";
 import {publicWorkPassage} from "../lib/public-work-passage";
-import {publicAnalyticsPage} from "../lib/analytics-privacy";
+import {analyticsPage} from "../lib/analytics-tag";
 const id="72aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa";
 const raw={id,kind:"commentary",title:"A note",body:"A shared note",reference:"Genesis 1:1",footnotes:[],byline:null,book_slug:"genesis",chapter_number:1,shared_at:"2026-12-22T17:00:00Z",project_tag:"ApprovedProject",religion_tag:"Judaism",project_id:123,author_id:"private"};
 const share=decodeLinkShare(raw);assert(share);
@@ -11,7 +11,7 @@ const data=approvedLinkShareData(share,"https://www.drashx.com");assert(data);as
 assert.match(composePublicWorkShare(data,{religion:data.religionTag!,includeProject:true}),/#Judaism #drashx #ApprovedProject/);
 assert.equal(decodeLinkShare({...raw,id:"1"}),null);assert.equal(decodeLinkShare({...raw,project_tag:"bad tag"}),null);
 const article=decodeLinkShare({...raw,kind:"article",reference:"Project article",book_slug:null,chapter_number:null});assert(article);assert.equal(publicWorkPassage(article),null);
-assert.equal(publicAnalyticsPage("/shared-works/"+id),null);
+assert.equal(analyticsPage("/shared-works/"+id),null);
 assert.equal(linkShareReviewPath("one","commentary",2),"/projects/one/link-share/commentary/2");
 assert.equal(decodeManagedLinkShares([{...raw,state:"shared",revision:2,visible:true,source_id:1}])[0].sourceId,1);
 const state=decodeLinkShareState({enabled:true,can_author:true,can_owner:false,source_changed:false,revision:1,state:"pending",id,source_hash:"a".repeat(64),source:raw,snapshot:raw,visible:false});

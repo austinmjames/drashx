@@ -23,17 +23,17 @@ const links = [
   { href: "/legal/attributions", label: "Attributions", icon: BookOpen },
 ] as const;
 
-export function SiteFooter({ metrics = false }: { metrics?: boolean } = {}) {
+export function SiteFooter({ metrics = false, metricsVerified = false }: { metrics?: boolean; metricsVerified?: boolean } = {}) {
   return (
     <footer className="mt-auto bg-md-surface-container">
       <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 md:flex-row md:items-center md:justify-between md:px-6">
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-2">
           <p className="shrink-0 whitespace-nowrap text-sm text-fg-secondary">© 2026 DrashX</p>
-          <nav aria-label="Community links" className="flex gap-1">
+          <nav aria-label="Community links" className="flex min-w-0 flex-wrap gap-1">
             {siteSocials.map(({ id, label, href }) => {
               const mark = socialMarks[id];
               return <a key={id} href={href} aria-label={label} title={label}
-                className="inline-flex size-11 items-center justify-center rounded-full text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
+                className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
                 <svg aria-hidden="true" focusable="false" viewBox={mark.viewBox} fill="currentColor" className={id === "x" ? "size-5" : "size-6"}>
                   <path d={mark.path} />
                 </svg>
@@ -42,7 +42,7 @@ export function SiteFooter({ metrics = false }: { metrics?: boolean } = {}) {
           </nav>
         </div>
         <nav aria-label="Footer" className="grid grid-cols-2 gap-1 sm:flex sm:flex-wrap">
-          {metrics && <AnalyticsPreferences />}
+          {metrics && <AnalyticsPreferences verified={metricsVerified} />}
           {links.map((link) => (
             <Link
               key={link.href}

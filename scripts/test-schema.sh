@@ -94,7 +94,10 @@ bash "$ROOT/scripts/test-followed-status-concurrency.sh"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/public_project_icons.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/one_name.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/public_headers.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/analytics_choices.sql"
 # Last, because it changes the current policy: the owner-run publishing step, then a second run that must refuse.
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/publish/2026-12-24.1-privacy.sql"
 if "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/publish/2026-12-24.1-privacy.sql" >/dev/null 2>&1; then echo "The privacy policy was published twice."; exit 1; fi
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/publish/2026-12-26.1-privacy.sql"
+if "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/publish/2026-12-26.1-privacy.sql" >/dev/null 2>&1; then echo "The privacy policy was published twice."; exit 1; fi
 echo "Schema and RLS smoke test passed."

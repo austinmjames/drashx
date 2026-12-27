@@ -4,6 +4,7 @@ import { Share2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { accountControlClass } from "./account-fields";
 import { AddAction } from "./action-button";
+import { countEvent } from "@/lib/analytics-tag";
 import { showActionToast } from "./action-toast";
 
 /** Shares a page anyone with the link can already open: the device's share sheet, else the copied link, else the link to
@@ -13,6 +14,7 @@ export function PublicShareButton({ url, title, label }: { url: string; title: s
   const input = useRef<HTMLInputElement>(null);
 
   async function share() {
+    countEvent("share");
     if (typeof navigator.share === "function") {
       try { await navigator.share({ title, url }); return; }
       catch (error) { if (error instanceof DOMException && error.name === "AbortError") return; }
