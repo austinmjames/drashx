@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Profile badges, for after launch
+Branch `claude/profile-badges`, from main. Needs `20261227030000_profile_badges.sql`, which only adds tables and functions; without it the pages work as before and show no badges. People can show Founder, Staff, VIP and Pro badges on their public profile. Edit profile lists only the ones they qualify for, all off at first, and the database checks again on every read. Site admins give and remove VIP by username under Admin, VIP. Founder covers accounts registered before May 1, 2027 in any time zone. Checked with the schema test and a browser test at 320/390/768/1280 in light and dark, right to left and 200% text. Not yet run on staging. (#647)
+
 ### Public page reflow at enlarged text, awaiting review
 Branch `dot/26-public-text-reflow` from main. No migration. On phones with text at 200%, the footer community links, homepage, Library loading placeholders and User Guide now wrap within the viewport without losing actions, links or keyboard access. Real optimized browser regression: five guest routes at 320/390/1280, 100/200% and LTR/RTL; baseline failed 27 assertions, corrected candidate passes all 60 cases. (#26, #332)
 

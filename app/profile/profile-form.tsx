@@ -11,6 +11,7 @@ import { profileSaveErrors, type ProfileSaveError } from "@/lib/profile-save-err
 import type { PortfolioState } from "@/lib/profile-portfolio";
 import { liveProfileDraft, type PreviewProject } from "@/lib/profile-live-preview";
 import { profilePreview, type ProfileDraft } from "@/lib/public-profile";
+import { badgesFromForm, type ProfileBadge } from "@/lib/profile-badges";
 import { ProfileCard } from "./profile-card";
 
 /** The saved values as text, to tell whether anything is unsaved. The avatar saves on its own. */
@@ -22,15 +23,18 @@ const restored=(form:HTMLFormElement)=>[...form.elements].some(field=>field inst
 
 const barNote="pointer-events-auto max-w-full rounded-2xl border border-border-subtle bg-md-dialog px-4 py-2 shadow-lg";
 
-export function ProfileForm({ action, children, identity, footer, portfolio, initial, revision, projects,projectBioAvailable=false }: {
+const noBadges:readonly ProfileBadge[]=[];
+
+export function ProfileForm({ action, children, identity, footer, portfolio, badges=noBadges, initial, revision, projects,projectBioAvailable=false }: {
   action: (data: FormData) => Promise<{error:ProfileSaveError}>;
-  /** Links kept above the Save bar. */ footer?:ReactNode; portfolio:PortfolioState|null;
+  /** Links kept above the Save bar. */ footer?:ReactNode; portfolio:PortfolioState|null; badges?:readonly ProfileBadge[];
   children: ReactNode; identity:ReactNode; initial:ProfileDraft;revision:string; projects:readonly PreviewProject[];projectBioAvailable?:boolean;
 }) {
   const form=useRef<HTMLFormElement>(null);
   const identityRef=useRef<HTMLDivElement>(null);
   const [draft,setDraft]=useState(initial),[saving,startSaving]=useTransition(),[dirty,setDirty]=useState(false),[error,setError]=useState("");
   const [counts,setCounts]=useState({projects:portfolio?.showProjects,commentary:portfolio?.showCommentary,articles:portfolio?.showArticles});
+  const [shownBadges,setShownBadges]=useState(badges);
   const baseline=useRef<string|null>(null);
   const [profileRevision,setProfileRevision]=useState(revision);
   const [localImage,setLocalImage]=useState<string|null>(null);
@@ -46,6 +50,7 @@ export function ProfileForm({ action, children, identity, footer, portfolio, ini
       const data=new FormData(current);
       setDraft(liveProfileDraft(data,initial,projects));setDirty(contents(current)!==baseline.current);
       setCounts({projects:data.has("show_project_count"),commentary:data.has("show_commentary_count"),articles:data.has("show_article_count")});
+      setShownBadges(badgesFromForm(data));
       const file=(current.elements.namedItem("image") as HTMLInputElement|null)?.files?.[0];
       const eligible=file&&file.size>0&&file.size<=700_000&&["image/jpeg","image/png","image/webp"].includes(file.type);
       if(eligible&&currentImage.current?.file===file)return;
@@ -112,7 +117,7 @@ export function ProfileForm({ action, children, identity, footer, portfolio, ini
         <h2 id="preview-heading" className="text-sm font-semibold">Preview</h2>
         <p className="text-xs text-fg-secondary">{draft.published?(draft.search_discoverable?"Public after saving.":"Unlisted after saving."):"Only you can see it."}</p>
       </div>
-      <ProfileCard preview={profilePreview(draft)} localImage={localImage}/>
+      <ProfileCard badges={shownBadges} preview={profilePreview(draft)} localImage={localImage}/>
       {projectBioAvailable&&draft.show_bio_project&&<section aria-label="Project collaborator bio preview" className="grid gap-1 rounded-xl border border-border-subtle p-3"><h3 className="text-sm font-semibold">Project collaborator preview</h3><p dir="auto" className="whitespace-pre-wrap wrap-anywhere text-sm text-fg-secondary">{draft.bio||"No bio entered."}</p></section>}
       {shown&&<PublicPortfolio preview value={{works:shown.showWorks?shown.selected.flatMap(id=>shown.candidates.find(work=>work.id===id)??[]):[],projects:counts.projects?shown.eligible.projects:null,commentary:counts.commentary?shown.eligible.commentary:null,articles:counts.articles?shown.eligible.articles:null}}/>}
     </aside>
