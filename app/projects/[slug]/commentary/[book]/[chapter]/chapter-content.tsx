@@ -220,8 +220,16 @@ type ChapterContent = {
 export async function loadProjectChapterContent(route:CommentaryRoute, query:ChapterQuery={}):Promise<ChapterContent> {
   const { error, edit, verse: requestedVerse, v, intro: introScope } = query;
   const { supabase, user, project, book, chapter, catalog, number, canEdit, access } = await commentaryReaderContext(route);
-  const [settings,translationDrafts]=await Promise.all([readProjectTranslationSettings(supabase,project.id),access.allows("edit_translation")?translationDraftAvailable(supabase):false]);
-  const [loaded, account, {value: numbering}] = await Promise.all([loadChapter(catalog.osis, number, undefined, settings !== null),loadAccountShell(),readProjectVerseNumbering(supabase,project.id)]);
+  const names = parshahNames(catalog.osis,number);
+  // Reads that do not need each other start together: on a slow connection every wait in a row adds up.
+  const settingsRead=readProjectTranslationSettings(supabase,project.id);
+  const [settings,loaded,translationDrafts,account,{value: numbering},namedTranslations,verseRead,sections]=await Promise.all([
+    settingsRead,settingsRead.then(found=>loadChapter(catalog.osis, number, undefined, found !== null)),
+    access.allows("edit_translation")?translationDraftAvailable(supabase):false,loadAccountShell(),readProjectVerseNumbering(supabase,project.id),
+    book&&chapter?readNamedProjectTranslations(supabase,project.id,book.work_id):{state:"off" as const},
+    chapter?supabase.from("verses").select("id,osis_id,number").eq("chapter_id", chapter.id):null,
+    book&&chapter&&names.length ? supabase.from("sections").select("id,title").eq("work_id", book.work_id).eq("kind", "parashah").in("title", names) : null,
+  ]);
   if (!loaded) notFound();
   // The American Standard Version covers the Bible only; any other collection keeps its own base.
   const asv = settings?.edition === "asv-1901" && (catalog.work === "tanakh" || catalog.work === "nt");
@@ -240,7 +248,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
       introductionPanel:undefined,fallbackIntro:undefined,notice:error??null,cookie:projectResumeCookie(user.id)};
 
   }
-  const namedTranslations=await readNamedProjectTranslations(supabase,project.id,book.work_id);
+  const verseRows=verseRead?.data,verseError=verseRead?.error;
   const families=namedTranslations.state==="ready"&&namedTranslations.items[0]?.editionId===null?await readProjectTranslationFamilies(supabase,project.id):{state:"off" as const};
   const familyChoices=families.state==="ready"?reuseChoices(families.items,book.work_id):undefined;
   const namedEdition=namedTranslations.state==="ready"&&namedTranslations.items[0]?.consistent?namedTranslations.items[0]:undefined;
@@ -248,20 +256,8 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const notesForm = writeCommentary.bind(null, route);
   const studio = mutateStudio.bind(null, route);
   const searchArticles = (access.allows("add_commentary") || access.allows("edit_commentary")) ? findCommentaryArticles.bind(null, route) : undefined;
-  const names = parshahNames(catalog.osis,number);
-  const [{ data: verseRows, error: verseError }, sections] = await Promise.all([
-    supabase.from("verses").select("id,osis_id,number").eq("chapter_id", chapter.id),
-    names.length ? supabase.from("sections").select("id,title").eq("work_id", book.work_id).eq("kind", "parashah").in("title", names) : null,
-  ]);
   const tabs=introductionTabs(catalog.osis,displayTitle,book.id,chapter.id,
     [...(sections?.data??[])].sort((a,b)=>names.indexOf(a.title)-names.indexOf(b.title)));
-  const articles=await introList(supabase,project.id,tabs);
-  const fallback=legacyIntroFallback(articles.error?.code);
-  const [projectIntro,bookIntro,chapterIntro]=fallback ? await Promise.all([
-    supabase.from("project_introductions").select("body,body_doc").eq("project_id",project.id).maybeSingle(),
-    supabase.from("book_introductions").select("title,body,body_doc").eq("project_id",project.id).eq("book_id",book.id).maybeSingle(),
-    supabase.from("chapter_introductions").select("body,body_doc").eq("project_id",project.id).eq("chapter_id",chapter.id).maybeSingle(),
-  ]) : [];
   const ids = new Map((verseRows ?? []).map((row) => [row.osis_id, row.id]));
   const verseIds = [...ids.values()];
   const sectionIds = (sections?.data ?? []).map(({ id }) => id);
@@ -274,11 +270,10 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const result=await fetch(true);
     return {result:result.error&&["42703","PGRST204"].includes(result.error.code)?await fetch(false):result,threaded:false};
   }
-  const [commentData,candidates, translations, translationsNotes, portions, profiles, identities, avatars,publicationAvailable,linkShareAvailable,linkShareRows,publicationRows,shareRows,toolsAvailable,bulkMarks] = await Promise.all([
-    loadComments(),supabase.rpc("review_mention_candidates",{p_project:project.id}),
+  const [articles,commentData,candidates, translations, translationsNotes, profiles, identities, avatars,publicationAvailable,linkShareAvailable,linkShareRows,publicationRows,shareRows,toolsAvailable,bulkMarks] = await Promise.all([
+    introList(supabase,project.id,tabs),loadComments(),supabase.rpc("review_mention_candidates",{p_project:project.id}),
     verseIds.length ? supabase.from("project_verse_translations").select("verse_id,body,is_edited,updated_at").eq("project_id", project.id).in("verse_id", verseIds) : null,
     verseIds.length ? supabase.from("project_verse_translation_footnotes").select("verse_id,sort_order,body").eq("project_id", project.id).in("verse_id", verseIds) : null,
-    fallback && sectionIds.length ? supabase.from("parashah_introductions").select("section_id,body,body_doc").eq("project_id", project.id).in("section_id", sectionIds) : null,
     supabase.rpc("studio_member_icons", { p_project: project.id }),
     supabase.rpc("studio_member_names",{p_project:project.id}),
     supabase.rpc("studio_member_looks",{p_project:project.id}),
@@ -286,6 +281,13 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     searchArticles?projectToolsAvailable(supabase,project.id):false,
     verseIds.length?supabase.rpc("project_bulk_translation_verses",{p_project:project.id,p_verses:verseIds}):null,
   ]);
+  const fallback=legacyIntroFallback(articles.error?.code);
+  const [projectIntro,bookIntro,chapterIntro,portions]=fallback ? await Promise.all([
+    supabase.from("project_introductions").select("body,body_doc").eq("project_id",project.id).maybeSingle(),
+    supabase.from("book_introductions").select("title,body,body_doc").eq("project_id",project.id).eq("book_id",book.id).maybeSingle(),
+    supabase.from("chapter_introductions").select("body,body_doc").eq("project_id",project.id).eq("chapter_id",chapter.id).maybeSingle(),
+    sectionIds.length ? supabase.from("parashah_introductions").select("section_id,body,body_doc").eq("project_id", project.id).in("section_id", sectionIds) : null,
+  ]) : [];
   const {result:comments,threaded}=commentData;
   const bulkOnly=new Set<number>(!bulkMarks?.error&&Array.isArray(bulkMarks?.data)?bulkMarks.data.filter(Number.isSafeInteger):[]);
   const sources=toolsAvailable?projectSources(project.id,route.slug):undefined;

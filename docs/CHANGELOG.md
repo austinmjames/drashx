@@ -2,6 +2,19 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 27, 2026
+
+### Faster signed-in pages and chapters, awaiting review
+Branch `claude/faster-page-checks`, from main. No migration. The sign-in checks before every signed-in page now run together instead of one after another, and so do most reads behind a project chapter. What is read, who may read it and what happens when a check fails are unchanged. Opening a reply from Notifications took about 27% less time in local tests (2.6 to 1.9 s, and 6.2 to 4.5 s with slow database answers). (#452)
+
+## December 26, 2026
+
+### First tap on a verse, awaiting review
+Branch `claude/first-tap`, from main. No migration. On a phone, a tap on a verse just after a chapter opens now always opens Commentary. Before, about 3 in 25 quick taps only selected the verse. (#734)
+
+### Commentary panel at double text size, awaiting review
+Branch `claude/large-text-commentary`, from main. No migration. On a phone with text at 200%, the Commentary panel and its editor now wrap instead of running off the side of the screen. Normal size looks the same. (#731)
+
 ## December 25, 2026
 
 ### Google Analytics with countries, devices and returning visitors, awaiting review
@@ -73,6 +86,7 @@ Branch `claude/avatar-refresh`, from main. **Run migration `20261225190000_avata
 ### Local candidate, awaiting review
 Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
 
+- Notifications has two tabs. **Project** holds replies and mentions and starts on the current project, with a line saying what waits in others. **Social** holds status updates from people you follow, project updates and their comments. Needs attention moved into the filter. Migration `20261227010000`, after `20261227000000`. (#727)
 - Add commentary sits beside the verse in the Commentary panel instead of on its own row. It moves below only where there is no room, such as the narrow tablet panel. No migration. (#721)
 - Printed maps with numbered places no longer stack the numbers. A crowded number moves to clear space, with a thin line back to its place. No migration. (#494)
 - Library > Resources > Maps shows measured hills, valleys, lakes and rivers around Israel and Jordan, with their names, and zooms ten times closer there. A distance bar shows on every map view past the first zoom, and one Terrain button hides the ground. The pictures load only when someone zooms in: about 250 KB from the region down to the closest view of Jerusalem, 2 MB for everything. Heights are NASA/USGS SRTM, public domain, measured in 2000; the map says the ground is modern, rivers are approximate and area names have no exact borders. Built by `scripts/build-map-terrain.py`. No migration. (#716)

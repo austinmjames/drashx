@@ -41,16 +41,16 @@ async function Notifications({ searchParams }: { searchParams: Search }) {
   const [params, { supabase, user }, projects, resume, messages] = await Promise.all([searchParams, currentUser(), currentReaderProjects(), currentProjectResume(), readMessageSettings()]);
   if (!supabase || !user) redirect("/login?next=%2Freview");
   const asked = parseNotificationQuery(params), mine = projects.find(project => project.slug === asked.project);
+  // The Project tab stays on the current project; one the person has left falls back to the one in use.
   const current = mine ?? projects.find(project => project.slug === resume?.project.slug) ?? projects[0];
-  // A project the person has left never narrows the list to nothing.
-  const query: NotificationQuery = { ...asked, project: current?.slug, scope: mine ? asked.scope : "all" };
+  const query: NotificationQuery = { ...asked, project: current?.slug, scope: current ? asked.scope : "all" }, social = query.tab === "social";
 
   const id = query.scope === "project" ? validReviewId((await supabase.from("projects").select("id").eq("slug", query.project!).maybeSingle()).data?.id) : null;
   let page: NotificationPage | null = null;
   if (query.scope === "all" || id) {
     const { data, error } = await supabase.rpc("my_notifications", {
-      p_project: id, p_only: query.only ?? null, p_attention: query.attention, p_unread: !!query.unread,
-      p_type: query.type ?? null, p_author: query.person ?? null, p_before: query.before ?? null, p_before_key: query.beforeKey ?? null, p_limit: pageSize,
+      p_project: null, p_only: id ?? query.only ?? null, p_attention: query.attention, p_unread: !!query.unread,
+      p_type: query.type ?? query.tab, p_author: query.person ?? null, p_before: query.before ?? null, p_before_key: query.beforeKey ?? null, p_limit: pageSize,
     });
     page = error ? null : decodeNotifications(data);
   }
@@ -66,19 +66,20 @@ async function Notifications({ searchParams }: { searchParams: Search }) {
 
   const first: NotificationQuery = { ...query, before: undefined, beforeKey: undefined };
   const authors = (page?.people ?? []).flatMap(({ id, projectId, publicName }) => { const name = people.get(`${projectId}:${id}`)?.name ?? publicName; return name ? [{ value: id, label: name }] : []; }).sort((a, b) => a.label.localeCompare(b.label));
-  const narrow = query.unread || query.type || query.person || query.only;
-  const scopes = [{ scope: "project", label: "This project" }, { scope: "all", label: "All projects" }] as const;
+  const narrow = query.unread || query.type || query.person || query.only || query.attention;
+  const tabs = [{ tab: "project", label: "Project" }, { tab: "social", label: "Social" }] as const;
   return <main className={pageFrame()}>
     <PageHeader title="Notifications" actions={messages && <MessagesLink unread={messages.unread} />} />
-    {current && <nav aria-label="Notification projects" className={`${segmentTrackClass} flex`}>
-      {scopes.map(({ scope, label }) => <PendingRouteLink key={scope} className={`${segmentClass} flex-1`} href={notificationsHref({ ...first, scope, ...(scope === "project" ? { only: undefined, ...(first.type === "status" ? {type:undefined} : {}) } : {}) })} prefetch={false} aria-current={query.scope === scope ? "page" : undefined}>
-        {label}{query.scope === scope && !!page?.waiting && ` (${page.waiting})`}
+    <nav aria-label="Notification type" className={`${segmentTrackClass} flex`}>
+      {tabs.map(({ tab, label }) => <PendingRouteLink key={tab} className={`${segmentClass} flex-1`} href={notificationsHref({ project: query.project, tab, scope: tab === "social" ? "all" : "project", attention: false })} prefetch={false} aria-current={query.tab === tab ? "page" : undefined}>
+        {label}{!!page?.waiting[tab] && ` (${page.waiting[tab]})`}
       </PendingRouteLink>)}
-    </nav>}
-    <NotificationFilters query={first} statusAvailable={page?.statusAvailable === true} people={authors} projects={(page?.projects ?? []).map(project => ({ value: String(project.id), label: project.title }))} />
+    </nav>
+    <NotificationFilters key={query.tab} query={first} statusAvailable={page?.statusAvailable === true} people={authors} projects={(page?.projects ?? []).map(project => ({ value: String(project.id), label: project.title }))} />
+    {query.scope === "project" && !!page?.elsewhere && <Link className={`${pageLink} -mt-2 -ms-3 justify-self-start text-fg-secondary`} href={notificationsHref({ ...first, scope: "all" })} prefetch={false}>{page.elsewhere} more in other projects <ChevronRight aria-hidden="true" className="size-4 rtl:rotate-180" /></Link>}
     {params.notice === "unavailable" && <StatusNotice tone="warning">That notification is no longer available.</StatusNotice>}
     {!page ? <StatusNotice tone="error" retry>Notifications could not be loaded.</StatusNotice>
-      : !items.length ? <ReviewStateCard caughtUp>{narrow ? "Nothing matches these filters." : query.attention ? "Nothing needs your attention." : "No notifications yet."}</ReviewStateCard>
+      : !items.length ? <ReviewStateCard caughtUp>{narrow ? "Nothing matches these filters." : social ? "No updates yet." : "No notifications yet."}</ReviewStateCard>
       : <ul aria-label="Notifications" className="divide-y divide-border-subtle">{items.map(item => <Row key={item.key} item={item} query={query} now={now} person={people.get(`${item.projectId}:${item.authorId}`)} badge={item.projectSlug ? badges.get(item.projectSlug) : undefined} />)}</ul>}
     {page && (query.before || page.items.length > pageSize) && <nav aria-label="Notification pages" className="flex justify-between gap-2">
       {query.before && <Link className={pageLink} href={notificationsHref(first)} prefetch={false}>Newest</Link>}
@@ -96,10 +97,11 @@ function Row({ item, query, now, person, badge }: { item: NotificationItem; quer
     <input type="hidden" name="key" value={item.key} />
     {[...new URL(notificationsHref(query), "https://drashx.com").searchParams].map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}
     <PendingSubmitButton preserveContent pendingLabel="Opening…" className="flex min-h-14 w-full min-w-0 items-start gap-3 rounded-xl px-2 py-3 text-start hover:bg-md-surface-container focus-visible:outline-2 focus-visible:outline-focus-ring">
-      {!status && query.scope === "all" && <span data-notification-project className="grid h-9 shrink-0 place-items-center"><ProjectBadge slug={item.projectSlug ?? item.projectTitle} name={item.projectTitle} badge={badge} /></span>}
+      {reply && query.scope === "all" && <span data-notification-project className="grid h-9 shrink-0 place-items-center"><ProjectBadge slug={item.projectSlug ?? item.projectTitle} name={item.projectTitle} badge={badge} /></span>}
       {reply || status ? <span className="relative shrink-0"><ProfileAvatar style={status ? item.statusAvatar : person?.avatar} fallback={status ? [...item.title][0] : person?.name && [...person.name][0]} className="size-9" />
         <span data-notification-type className="absolute -bottom-1 -end-1 grid size-5 place-items-center rounded-full border-2 border-canvas bg-md-surface-high text-fg-primary"><Icon className="size-3" aria-hidden="true" /></span></span>
-        : <span data-notification-type className="grid size-9 shrink-0 place-items-center rounded-full bg-md-surface-high text-fg-secondary"><Icon className="size-4" aria-hidden="true" /></span>}
+        : <span data-notification-project className="relative grid size-9 shrink-0 place-items-center"><ProjectBadge slug={item.projectSlug ?? item.projectTitle} name={item.projectTitle} badge={badge} />
+          <span data-notification-type className="absolute -bottom-1 -end-1 grid size-5 place-items-center rounded-full border-2 border-canvas bg-md-surface-high text-fg-primary"><Icon className="size-3" aria-hidden="true" /></span></span>}
       <span className="grid min-w-0 flex-1 gap-0.5">
         <span className="flex items-baseline justify-between gap-3"><span className="min-w-0 text-sm font-semibold wrap-anywhere"><bdi>{what}</bdi>{item.resolved && <span className="text-xs font-normal text-fg-secondary"> · Resolved</span>}</span>
           <span className="shrink-0 text-xs text-fg-secondary"><AgoTime iso={item.createdAt} now={now} /></span></span>

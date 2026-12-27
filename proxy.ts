@@ -74,7 +74,11 @@ export async function proxy(request: NextRequest) {
 
   // Match the acceptance page's authoritative published document versions.
   // An unavailable publication gets the same recovery page, not stale access.
-  const gate = await loadAcceptanceGateForNavigation(supabase, data.user.id);
+  // The profile is read alongside, and only used once the agreement is current.
+  const [gate, profile] = await Promise.all([
+    loadAcceptanceGateForNavigation(supabase, data.user.id),
+    profileExempt(pathname) ? null : loadOwnProfile(supabase, data.user.id),
+  ]);
   if (gate.state !== "current") {
     const acceptUrl = request.nextUrl.clone();
     acceptUrl.pathname = "/legal/accept";
@@ -83,10 +87,7 @@ export async function proxy(request: NextRequest) {
     return redirectKeepingCookies(response, acceptUrl);
   }
 
-  if (profileExempt(pathname)) return response;
-
-  const profile = await loadOwnProfile(supabase, data.user.id);
-  if (!profile.ok || !needsDetailsPrompt(profile.profile)) return response;
+  if (!profile?.ok || !needsDetailsPrompt(profile.profile)) return response;
 
   const detailsUrl = request.nextUrl.clone();
   detailsUrl.pathname = "/account/details";
