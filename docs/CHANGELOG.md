@@ -7,8 +7,8 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Timeline filter and opening religion, for after launch
 Branch `claude/timeline-filter`, stacked on `claude/timeline-latter-day-saint`. No migration. The timeline opens on the current project's religion, then the reader's own, then everything. One filter button holds religion, time, calendar and matters of belief, and stays under the header with the search box. Checked by `scripts/verify-timeline-religion-browser.mjs` and `scripts/verify-maps-timelines-browser.mjs`. Project settings offer only Judaism and Christianity today, so Islam and Latter-day Saint come from the reader's profile until more are added there. (#695)
 
-### More Latter-day Saint events on the timeline, waiting for Austin's review
-Branch `claude/timeline-latter-day-saint`, stacked on `claude/timeline-islamic`. No migration. 41 events in `data/research/latter-day-saint-events.json`: 20 from the Book of Mormon and 21 from church history to 1919, shown only with `DRASHX_TIMELINE_DRAFTS_ENABLED=1`; the list is in `docs/qa/timeline-batch-5.md`. (#695)
+### More Latter-day Saint events on the timeline, for after launch
+Branch `claude/timeline-latter-day-saint`, stacked on `claude/timeline-islamic`. No migration. Austin approved the 41 events in `data/research/latter-day-saint-events.json`, 20 from the Book of Mormon and 21 from church history to 1919, so they show with nothing to switch on; the list is in `docs/qa/timeline-batch-5.md`. (#695)
 
 ### More Islamic events on the timeline, for after launch
 Branch `claude/timeline-islamic`, stacked on `claude/timeline-christian`. No migration. Austin approved the 63 events in `data/research/islamic-events.json`, from 615 to 1610 CE, so they show with nothing to switch on; the list is in `docs/qa/timeline-batch-4.md`. (#695)
