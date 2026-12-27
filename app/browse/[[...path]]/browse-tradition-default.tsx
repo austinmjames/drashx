@@ -23,7 +23,7 @@ export function BrowseTraditionDefault({context,religions,projectTraditions,user
   const {selected,ready}=useWorkspaceProject(context);
   // Account-scoped last selection only exists in browser storage. Do not flash
   // another project's religion before hydration has established the active one.
-  if(!ready)return <div aria-label="Loading project text collections" aria-busy="true" className="grid gap-2"><Skeleton className="h-11 w-40"/><Skeleton className="h-14 w-full"/></div>;
+  if(!ready)return <div aria-label="Loading project text collections" aria-busy="true" className="grid gap-2"><Skeleton className="h-11 w-40 max-w-full"/><Skeleton className="h-14 w-full"/></div>;
   const projectPreference=selected?projectTraditions[selected.slug]:null;
   const preferred=projectPreference??(userReligion==="Muslim"&&religions.some(r=>r.id==="islam")?"islam":userReligion==="Latter-day Saint"&&religions.some(r=>r.id==="latter-day-saint")?"latter-day-saint":preferredBrowseTradition(null,userNaming));
   const religion=religions.find(item=>item.id===preferred);

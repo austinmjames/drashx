@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Public page reflow at enlarged text, awaiting review
+Branch `dot/26-public-text-reflow` from main. No migration. On phones with text at 200%, the footer community links, homepage, Library loading placeholders and User Guide now wrap within the viewport without losing actions, links or keyboard access. Real optimized browser regression: five guest routes at 320/390/1280, 100/200% and LTR/RTL; baseline failed 27 assertions, corrected candidate passes all 60 cases. (#26, #332)
+
 ### Faster signed-in pages and chapters, awaiting review
 Branch `claude/faster-page-checks`, from main. No migration. The sign-in checks before every signed-in page now run together instead of one after another, and so do most reads behind a project chapter. What is read, who may read it and what happens when a check fails are unchanged. Opening a reply from Notifications took about 27% less time in local tests (2.6 to 1.9 s, and 6.2 to 4.5 s with slow database answers). (#452)
 
