@@ -63,6 +63,7 @@ export function decodeEditionChapter(value: unknown): EditionChapter | null {
     }
     if(!ordered(sorts(headingAnchors)))return null;
   }
+  const headingIds = new Set(headingAnchors.map(anchor=>anchor.osisId));
   const ids = new Set<string>(), nums = new Set<number>(), noteIds = new Set<string>();
   const units: EditionUnit[] = [];
   for (const raw of value.units) {
@@ -72,7 +73,7 @@ export function decodeEditionChapter(value: unknown): EditionChapter | null {
         !Array.isArray(raw.anchors) || raw.anchors.length > 128 || !Array.isArray(raw.notes) || raw.notes.length > 500) return null;
     const anchors: EditionAnchor[] = [], seenAnchors = new Set<string>();
     for (const a of raw.anchors) {
-      if (!obj(a) || !validOsis(a.osisId) || seenAnchors.has(a.osisId) || !positive(a.ordinal) ||
+      if (!obj(a) || !validOsis(a.osisId) || headingIds.has(a.osisId) || seenAnchors.has(a.osisId) || !positive(a.ordinal) ||
           typeof a.omitted !== "boolean" || (a.omitted ? a.original !== "" : !str(a.original))) return null;
       seenAnchors.add(a.osisId);
       anchors.push({osisId:a.osisId,ordinal:a.ordinal,original:a.original as string,omitted:a.omitted});

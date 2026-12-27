@@ -35,4 +35,17 @@ reject(x=>x.units[1].anchors=[]);
 reject(x=>x.units[1].anchors=[{osisId:"Gen.1.2",ordinal:1,original:"",omitted:true}]);
 reject(x=>x.units[2].variantNote=null);
 reject(x=>x.units[3].anchors[0].original="invented original");
+const headingFixture={...fixture,chapter:{...fixture.chapter,headingAnchors:[
+ {osisId:"Gen.1.6",ordinal:2,original:"Heading second",omitted:false},
+ {osisId:"Gen.1.5",ordinal:1,original:"Heading first",omitted:false}
+]}};
+assert.deepEqual(decodeEditionChapter(headingFixture)?.chapter.headingAnchors?.map(x=>x.osisId),["Gen.1.5","Gen.1.6"]);
+for(const mutate of [
+ (x:typeof headingFixture)=>{x.chapter.headingAnchors[0].osisId="Gen.1.1";},
+ (x:typeof headingFixture)=>{x.chapter.headingAnchors[0].osisId="Gen.1.5";},
+ (x:typeof headingFixture)=>{x.chapter.headingAnchors[0].ordinal=3;},
+ (x:typeof headingFixture)=>{x.chapter.headingAnchors[0].omitted=true;},
+ (x:typeof headingFixture)=>{x.chapter.headingAnchors[0].original="";}
+]){const test=structuredClone(headingFixture);mutate(test);assert.equal(decodeEditionChapter(test),null);}
+assert.equal(decodeEditionChapter({...headingFixture,chapter:{...headingFixture.chapter,heading:null}}),null);
 console.log("Edition reader: source order, many-to-many anchors, explicit absent source, notes and fail-closed validation PASS");
