@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### More Islamic events on the timeline, waiting for Austin's review
+Branch `claude/timeline-islamic`, stacked on `claude/timeline-christian`. No migration. 63 events in `data/research/islamic-events.json`, from 615 to 1610 CE, shown only with `DRASHX_TIMELINE_DRAFTS_ENABLED=1`; the list is in `docs/qa/timeline-batch-4.md`. (#695)
+
 ### Christian events on the timeline, for after launch
 Branch `claude/timeline-christian`, stacked on `claude/timeline-second-temple`. No migration. Austin approved the 51 events in `data/research/christian-events.json`, from the birth of Jesus to 597 CE, so they show with nothing to switch on; the list is in `docs/qa/timeline-batch-3.md`. (#695)
 

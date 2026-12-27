@@ -1,0 +1,1114 @@
+{
+ "sources": {
+  "muir-1883": {
+   "title": "Annals of the Early Caliphate",
+   "author": "William Muir",
+   "year": 1883,
+   "url": "https://www.gutenberg.org/ebooks/72386",
+   "license": "Public domain in the United States",
+   "standpoint": "British colonial-era history, critical of Islam, that draws on early Muslim accounts"
+  },
+  "nicholson-1907": {
+   "title": "A Literary History of the Arabs",
+   "author": "Reynold A. Nicholson",
+   "year": 1907,
+   "url": "https://www.gutenberg.org/ebooks/37985",
+   "license": "Public domain in the United States",
+   "standpoint": "European academic history that quotes early Muslim accounts"
+  },
+  "arnold-1913": {
+   "title": "The Preaching of Islam",
+   "author": "T. W. Arnold",
+   "year": 1913,
+   "url": "https://www.gutenberg.org/ebooks/66960",
+   "license": "Public domain in the United States",
+   "standpoint": "British academic history of how Islam spread"
+  },
+  "lane-poole-1886": {
+   "title": "The Moors in Spain",
+   "author": "Stanley Lane-Poole",
+   "year": 1886,
+   "url": "https://www.gutenberg.org/ebooks/37223",
+   "license": "Public domain in the United States",
+   "standpoint": "British popular history"
+  }
+ },
+ "events": [
+  {
+   "id": "event:flight-to-abyssinia",
+   "tradition": "islamic",
+   "title": "Muslims find refuge in Abyssinia",
+   "startYear": 615,
+   "endYear": 615,
+   "dating": "approximate",
+   "place": "Abyssinia",
+   "description": "Muhammad sends followers away from persecution in Mecca. A Christian king takes them in.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "in the fifth year of his mission (A.D. 615), eleven men and four women crossed over to Abyssinia"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-khadija",
+   "tradition": "islamic",
+   "title": "Death of Khadija",
+   "startYear": 619,
+   "endYear": 619,
+   "dating": "approximate",
+   "place": "Mecca",
+   "description": "Muhammad’s wife, and the first to believe him.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "Up to her death in A.D. 619"
+    }
+   ]
+  },
+  {
+   "id": "event:night-journey",
+   "tradition": "islamic",
+   "title": "Night Journey and Ascension",
+   "startYear": null,
+   "endYear": null,
+   "dating": "undated",
+   "place": "Jerusalem",
+   "description": "Muhammad is taken from Mecca to Jerusalem and up through the heavens, shortly before the migration to Medina.",
+   "refs": [
+    "S017.17.1"
+   ],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "About the same time, shortly before the Migration, Muḥammad dreamed"
+    }
+   ],
+   "theology": true
+  },
+  {
+   "id": "event:death-of-muhammad",
+   "tradition": "islamic",
+   "title": "Death of Muhammad",
+   "startYear": 632,
+   "endYear": 632,
+   "dating": "recorded",
+   "place": "Medina",
+   "description": "Abu Bakr becomes the first caliph. Shia Muslims hold that Ali was the rightful successor.",
+   "refs": [
+    "S003.3.144"
+   ],
+   "evidence": [
+    {
+     "source": "muir-1883",
+     "text": "June 8, A.D. 632."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-yarmuk",
+   "tradition": "islamic",
+   "title": "Battle of the Yarmuk",
+   "startYear": 634,
+   "endYear": 634,
+   "dating": "approximate",
+   "place": "Yarmuk River",
+   "description": "The Muslims defeat a Byzantine army and open the way into Syria. Many histories date it to 636.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "muir-1883",
+     "text": "Battle of Wacûsa, on the Yermûk. Rajab, A.H. XIII. Sept., A.D. 634."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-qadisiyya",
+   "tradition": "islamic",
+   "title": "Battle of al-Qadisiyya",
+   "startYear": 635,
+   "endYear": 635,
+   "dating": "approximate",
+   "place": "al-Qadisiyya",
+   "description": "A Persian army is defeated in Iraq. Sources differ by a few years.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "muir-1883",
+     "text": "BATTLE OF CADESIYA. A.H. XIV. A.D. 635."
+    }
+   ]
+  },
+  {
+   "id": "event:jerusalem-surrenders-to-umar",
+   "tradition": "islamic",
+   "title": "Jerusalem surrenders to Umar",
+   "startYear": 636,
+   "endYear": 636,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "The caliph comes to the city. Sources differ, up to 638.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "muir-1883",
+     "text": "Capitulation of Jerusalem. A.H. XV. End of A.D. 636."
+    }
+   ]
+  },
+  {
+   "id": "event:basra-and-kufa-founded",
+   "tradition": "islamic",
+   "title": "Basra and Kufa are founded",
+   "startYear": 638,
+   "endYear": 638,
+   "dating": "approximate",
+   "place": "Iraq",
+   "description": "Army camps in Iraq that grow into centers of learning.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Foundation of Baṣra and Kúfa (638 A.D.)."
+    }
+   ]
+  },
+  {
+   "id": "event:conquest-of-egypt",
+   "tradition": "islamic",
+   "title": "Muslim armies take Egypt",
+   "startYear": 641,
+   "endYear": 641,
+   "dating": "approximate",
+   "place": "Egypt",
+   "description": "Led by Amr ibn al-As.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "muir-1883",
+     "text": "CONQUEST OF EGYPT. A.H. XX. A.D. 641."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-umar",
+   "tradition": "islamic",
+   "title": "Umar is killed",
+   "startYear": 644,
+   "endYear": 644,
+   "dating": "recorded",
+   "place": "Medina",
+   "description": "A council chooses Uthman as the third caliph.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "muir-1883",
+     "text": "DEATH OF OMAR. A.H. XXIII. A.D. 644."
+    }
+   ]
+  },
+  {
+   "id": "event:uthman-quran",
+   "tradition": "islamic",
+   "title": "Uthman’s standard Quran",
+   "startYear": 651,
+   "endYear": 651,
+   "dating": "approximate",
+   "place": "Medina",
+   "description": "The caliph has one text prepared and copies sent out.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "In the year 651 A.D. ‘Uthmán ordered Zayd b. Thábit to prepare a Revised Version"
+    }
+   ]
+  },
+  {
+   "id": "event:envoy-to-china",
+   "tradition": "islamic",
+   "title": "A Muslim envoy reaches China",
+   "startYear": 651,
+   "endYear": 651,
+   "dating": "approximate",
+   "place": "China",
+   "description": "The Tang emperor receives him with honor.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "in 651, and this first Muslim envoy was honourably received by the empe"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-uthman",
+   "tradition": "islamic",
+   "title": "Uthman is killed",
+   "startYear": 656,
+   "endYear": 656,
+   "dating": "recorded",
+   "place": "Medina",
+   "description": "Ali becomes caliph, and civil war follows.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "muir-1883",
+     "text": "DEATH OF OTHMAN. A.H. XXXV. A.D. 656."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-the-camel",
+   "tradition": "islamic",
+   "title": "Battle of the Camel",
+   "startYear": 656,
+   "endYear": 656,
+   "dating": "recorded",
+   "place": "Basra",
+   "description": "Ali defeats an army led by Aisha, Talha and Zubayr.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "muir-1883",
+     "text": "BATTLE OF THE CAMEL. JUMAD II., A.H. XXXVI. DECEMBER, A.D. 656."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-siffin",
+   "tradition": "islamic",
+   "title": "Battle of Siffin",
+   "startYear": 657,
+   "endYear": 657,
+   "dating": "recorded",
+   "place": "Siffin",
+   "description": "Ali and Mu‘awiya fight, then agree to arbitration.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "muir-1883",
+     "text": "BATTLE OF SIFFIN. A.H. XXXVI., XXXVII. A.D. 657."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-nahrawan",
+   "tradition": "islamic",
+   "title": "Battle of Nahrawan",
+   "startYear": 658,
+   "endYear": 658,
+   "dating": "approximate",
+   "place": "Nahrawan",
+   "description": "Ali fights the Kharijites, who had left his side.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Battle of Nahrawán (658 A.D.)."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-ali",
+   "tradition": "islamic",
+   "title": "Ali is killed",
+   "startYear": 661,
+   "endYear": 661,
+   "dating": "recorded",
+   "place": "Kufa",
+   "description": "Sunni Muslims honor him as the fourth caliph, Shia Muslims as the first imam.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "muir-1883",
+     "text": "ASSASSINATION OF ALY. A.H. XL. A.D. 661."
+    }
+   ]
+  },
+  {
+   "id": "event:umayyad-caliphate",
+   "tradition": "islamic",
+   "title": "The Umayyad caliphate begins",
+   "startYear": 661,
+   "endYear": 661,
+   "dating": "recorded",
+   "place": "Damascus",
+   "description": "Mu‘awiya rules from Damascus.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "The Umayyad Dynasty (661-750 A.D.)."
+    }
+   ]
+  },
+  {
+   "id": "event:karbala",
+   "tradition": "islamic",
+   "title": "Husayn is killed at Karbala",
+   "startYear": 680,
+   "endYear": 680,
+   "dating": "recorded",
+   "place": "Karbala",
+   "description": "Muhammad’s grandson dies with his companions. Shia Muslims mourn him each year at Ashura.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "muir-1883",
+     "text": "YEZID AND THE TRAGEDY AT KERBALA. A.H. LXI. A.D. 680."
+    }
+   ]
+  },
+  {
+   "id": "event:islam-reaches-spain",
+   "tradition": "islamic",
+   "title": "Muslim rule begins in Spain",
+   "startYear": 711,
+   "endYear": 711,
+   "dating": "recorded",
+   "place": "Spain",
+   "description": "Tariq crosses from North Africa.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "In 711 the victorious Arabs introduced Islam into Spain"
+    }
+   ]
+  },
+  {
+   "id": "event:muslim-rule-in-sind",
+   "tradition": "islamic",
+   "title": "Muslim rule reaches Sind",
+   "startYear": 714,
+   "endYear": 714,
+   "dating": "approximate",
+   "place": "Sind",
+   "description": "Led by Muhammad ibn Qasim.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "when Muḥammad b. Qāsim had established Muhammadan supremacy over Sind (A.D. 714)."
+    }
+   ]
+  },
+  {
+   "id": "event:umar-ii",
+   "tradition": "islamic",
+   "title": "Umar II becomes caliph",
+   "startYear": 717,
+   "endYear": 720,
+   "dating": "approximate",
+   "place": "Damascus",
+   "description": "Remembered for his piety and fairness.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "‘Umar b. ‘Abd al-‘Azíz (717-720 A.D.)."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-tours",
+   "tradition": "islamic",
+   "title": "Battle of Tours",
+   "startYear": 732,
+   "endYear": 732,
+   "dating": "recorded",
+   "place": "Tours",
+   "description": "Charles Martel stops an army from Muslim Spain.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "great victory at Tours (732 A.D.)."
+    }
+   ]
+  },
+  {
+   "id": "event:abbasid-caliphate",
+   "tradition": "islamic",
+   "title": "The Abbasid caliphate begins",
+   "startYear": 750,
+   "endYear": 750,
+   "dating": "recorded",
+   "place": "Iraq",
+   "description": "A new family overthrows the Umayyads.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "The ‘Abbásid Dynasty (750-1258 A.D.)."
+    }
+   ]
+  },
+  {
+   "id": "event:umayyads-in-spain",
+   "tradition": "islamic",
+   "title": "An Umayyad prince reaches Spain",
+   "startYear": 755,
+   "endYear": 755,
+   "dating": "recorded",
+   "place": "Spain",
+   "description": "Abd al-Rahman survives his family’s fall and founds a new state at Cordoba.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1886",
+     "text": "they sailed for Spain in September, 755."
+    }
+   ]
+  },
+  {
+   "id": "event:baghdad-founded",
+   "tradition": "islamic",
+   "title": "Baghdad is founded",
+   "startYear": 762,
+   "endYear": 762,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "Al-Mansur’s new capital.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "in A.D. 762 the walls of the new city began to rise"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-abu-hanifa",
+   "tradition": "islamic",
+   "title": "Death of Abu Hanifa",
+   "startYear": 767,
+   "endYear": 767,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "One of the four Sunni schools of law follows him.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Abú Ḥanífa († 767 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:ibn-ishaq",
+   "tradition": "islamic",
+   "title": "Ibn Ishaq’s life of the Prophet",
+   "startYear": 768,
+   "endYear": 768,
+   "dating": "approximate",
+   "place": "Baghdad",
+   "description": "The oldest biography of Muhammad, known today through Ibn Hisham. The date is the author’s death.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Ibn Isḥáq († 768 A.D.) composed the oldest extant Biography of the Prophet"
+    }
+   ]
+  },
+  {
+   "id": "event:mosque-of-cordoba",
+   "tradition": "islamic",
+   "title": "The Great Mosque of Cordoba",
+   "startYear": 784,
+   "endYear": 784,
+   "dating": "approximate",
+   "place": "Cordoba",
+   "description": "Building begins under Abd al-Rahman I.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1886",
+     "text": "It was begun in 784"
+    }
+   ]
+  },
+  {
+   "id": "event:harun-al-rashid",
+   "tradition": "islamic",
+   "title": "Harun al-Rashid becomes caliph",
+   "startYear": 786,
+   "endYear": 809,
+   "dating": "approximate",
+   "place": "Baghdad",
+   "description": "His reign is remembered as a golden age.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "the glorious reign of Hárún al-Rashíd (786-809 A.D.)."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-malik",
+   "tradition": "islamic",
+   "title": "Death of Malik ibn Anas",
+   "startYear": 795,
+   "endYear": 795,
+   "dating": "recorded",
+   "place": "Medina",
+   "description": "Author of the Muwatta. One of the four Sunni schools of law follows him.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Málik b. Anas (713-795 A.D.)."
+    }
+   ]
+  },
+  {
+   "id": "event:house-of-wisdom",
+   "tradition": "islamic",
+   "title": "Baghdad’s House of Wisdom",
+   "startYear": 813,
+   "endYear": 833,
+   "dating": "approximate",
+   "place": "Baghdad",
+   "description": "Scholars under the caliph al-Ma’mun study the stars and translate Greek works.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "the splendid reign of Ma’mún (813-833 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:bukhari",
+   "tradition": "islamic",
+   "title": "Al-Bukhari’s collection of hadith",
+   "startYear": 870,
+   "endYear": 870,
+   "dating": "approximate",
+   "place": null,
+   "description": "Sunni Muslims prize his Sahih among all reports of the Prophet. The date is the author’s death.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Bukhárí († 870 A.D.) drew up his collection entitled 'The Genuine' (_al-Ṣaḥíḥ_)"
+    }
+   ]
+  },
+  {
+   "id": "event:fatimid-caliphate",
+   "tradition": "islamic",
+   "title": "The Fatimid caliphate begins",
+   "startYear": 909,
+   "endYear": 909,
+   "dating": "recorded",
+   "place": "North Africa",
+   "description": "Ismaili Shia caliphs rise in North Africa.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "The Fáṭimid dynasty founded by the Mahdí ‘Ubaydu’lláh (909 A.D.)."
+    }
+   ]
+  },
+  {
+   "id": "event:tabari",
+   "tradition": "islamic",
+   "title": "Al-Tabari, historian and commentator",
+   "startYear": 923,
+   "endYear": 923,
+   "dating": "approximate",
+   "place": "Baghdad",
+   "description": "His history and his Quran commentary are still used. The date is his death.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Ṭabarí (838-923 A.D.)."
+    }
+   ]
+  },
+  {
+   "id": "event:caliphate-of-cordoba",
+   "tradition": "islamic",
+   "title": "The caliphate of Cordoba",
+   "startYear": 929,
+   "endYear": 929,
+   "dating": "recorded",
+   "place": "Cordoba",
+   "description": "Abd al-Rahman III takes the title of caliph.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1886",
+     "text": "in 929, assumed his title of Khalif"
+    }
+   ]
+  },
+  {
+   "id": "event:buyids-in-baghdad",
+   "tradition": "islamic",
+   "title": "The Buyids take Baghdad",
+   "startYear": 945,
+   "endYear": 945,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "A Shia dynasty from Persia holds power, and the Abbasid caliph stays in name.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "who ruled in Baghdád from 945 to 1055 A.D."
+    }
+   ]
+  },
+  {
+   "id": "event:cairo-founded",
+   "tradition": "islamic",
+   "title": "The Fatimids take Egypt and found Cairo",
+   "startYear": 969,
+   "endYear": 970,
+   "dating": "approximate",
+   "place": "Cairo",
+   "description": "It stays their capital for two centuries.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "they conquered Egypt and Syria as far as Damascus (969-970 A.D.)."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-ibn-sina",
+   "tradition": "islamic",
+   "title": "Death of Ibn Sina (Avicenna)",
+   "startYear": 1037,
+   "endYear": 1037,
+   "dating": "recorded",
+   "place": "Hamadan",
+   "description": "His Canon guides doctors in Asia and Europe for centuries.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Avicenna died in 1037 A.D."
+    }
+   ]
+  },
+  {
+   "id": "event:jenne-founded",
+   "tradition": "islamic",
+   "title": "Jenne is founded",
+   "startYear": 1043,
+   "endYear": 1044,
+   "dating": "approximate",
+   "place": "Jenne",
+   "description": "It becomes a center of trade and Islam in West Africa.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "Jenne, [1043] founded in A.H. 435 (A.D. 1043–1044)"
+    }
+   ]
+  },
+  {
+   "id": "event:seljuqs-in-baghdad",
+   "tradition": "islamic",
+   "title": "The Seljuqs take Baghdad",
+   "startYear": 1055,
+   "endYear": 1055,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "Tughril Beg brings Sunni rule back to the city.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Baghdád was occupied by Ṭughril Beg in 1055 A.D."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-zallaqa",
+   "tradition": "islamic",
+   "title": "Battle of Zallaqa",
+   "startYear": 1086,
+   "endYear": 1086,
+   "dating": "recorded",
+   "place": "Spain",
+   "description": "The Almoravids of Morocco defeat Alfonso VI of Castile.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Battle of Zalláqa (October 23, 1086 A.D.)."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-ghazali",
+   "tradition": "islamic",
+   "title": "Death of al-Ghazali",
+   "startYear": 1111,
+   "endYear": 1111,
+   "dating": "recorded",
+   "place": "Tus",
+   "description": "His Revival of the Religious Sciences joins law and Sufi devotion.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Ghazálí († 1111 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-abd-al-qadir",
+   "tradition": "islamic",
+   "title": "Death of Abd al-Qadir al-Jilani",
+   "startYear": 1166,
+   "endYear": 1166,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "The Qadiri Sufi order bears his name.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "‘Abdu ’l-Qádir al-Jílí († 1166 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:saladin-in-egypt",
+   "tradition": "islamic",
+   "title": "Saladin ends Fatimid rule",
+   "startYear": 1171,
+   "endYear": 1171,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "Egypt returns to Sunni rule.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "maintained themselves in Egypt until 1171 A.D., when the famous Saladin"
+    }
+   ]
+  },
+  {
+   "id": "event:saladin-takes-jerusalem",
+   "tradition": "islamic",
+   "title": "Saladin takes Jerusalem",
+   "startYear": 1187,
+   "endYear": 1187,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "The Third Crusade follows.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "the fall of Jerusalem (in 1187) roused Europe to undertake the Third Crusade."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-ibn-rushd",
+   "tradition": "islamic",
+   "title": "Death of Ibn Rushd (Averroes)",
+   "startYear": 1198,
+   "endYear": 1199,
+   "dating": "approximate",
+   "place": "Marrakesh",
+   "description": "His writings on Aristotle shape Jewish and Christian thinkers too.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "who died at Morocco in 1198-1199 A.D."
+    }
+   ]
+  },
+  {
+   "id": "event:mongols-turn-west",
+   "tradition": "islamic",
+   "title": "The Mongols turn west",
+   "startYear": 1219,
+   "endYear": 1219,
+   "dating": "recorded",
+   "place": "Central Asia",
+   "description": "Genghis Khan invades Central Asia.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "In 1219 A.D. Chingíz Khan, having consolidated his power in the Far East, turned his face westward"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-ibn-arabi",
+   "tradition": "islamic",
+   "title": "Death of Ibn Arabi",
+   "startYear": 1240,
+   "endYear": 1240,
+   "dating": "recorded",
+   "place": "Damascus",
+   "description": "The Sufi teacher known for his writings on the oneness of being.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "in which city he died (638 A.H. = 1240 A.D.)."
+    }
+   ]
+  },
+  {
+   "id": "event:fall-of-baghdad",
+   "tradition": "islamic",
+   "title": "The Mongols destroy Baghdad",
+   "startYear": 1258,
+   "endYear": 1258,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "The Abbasid caliphate there comes to an end.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "The Mongol hordes under Húlágú captured Baghdád in 1258 A.D. and made an end of the Caliphate."
+    }
+   ]
+  },
+  {
+   "id": "event:ayn-jalut",
+   "tradition": "islamic",
+   "title": "Battle of Ayn Jalut",
+   "startYear": 1260,
+   "endYear": 1260,
+   "dating": "recorded",
+   "place": "Ayn Jalut",
+   "description": "The Mamluks of Egypt stop the Mongols.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Battle of ‘Ayn Jálút (September, 1260 A.D.)."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-rumi",
+   "tradition": "islamic",
+   "title": "Death of Rumi",
+   "startYear": 1273,
+   "endYear": 1273,
+   "dating": "recorded",
+   "place": "Konya",
+   "description": "Poet of the Masnavi. The Mevlevi order follows him.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Jalálu ’l-Dín Rúmí († 1273 A.D.)."
+    }
+   ]
+  },
+  {
+   "id": "event:muslims-on-sumatra",
+   "tradition": "islamic",
+   "title": "A Muslim town on Sumatra",
+   "startYear": 1292,
+   "endYear": 1292,
+   "dating": "recorded",
+   "place": "Sumatra",
+   "description": "Marco Polo finds Islam at Perlak, and other islanders not yet Muslim.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "Marco Polo, who spent five months on the north coast of Sumatra in 1292, speaks of all the inhabitants being idolaters, except in the petty kingdom of Parlāk"
+    }
+   ]
+  },
+  {
+   "id": "event:ghazan-becomes-muslim",
+   "tradition": "islamic",
+   "title": "The Mongol ruler of Persia becomes Muslim",
+   "startYear": 1295,
+   "endYear": 1295,
+   "dating": "recorded",
+   "place": "Persia",
+   "description": "Ghazan makes Islam the religion of his state.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "in 1295, Ghāzān, the seventh and greatest of the Īlkhāns, became a Musalman and made Islam the ruling religion of Per"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-ibn-taymiyya",
+   "tradition": "islamic",
+   "title": "Death of Ibn Taymiyya",
+   "startYear": 1328,
+   "endYear": 1328,
+   "dating": "recorded",
+   "place": "Damascus",
+   "description": "A strict critic of practices he saw as additions to Islam. Later reformers look back to him.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Ibn Taymiyya (1263-1328 A.D.)."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-ibn-khaldun",
+   "tradition": "islamic",
+   "title": "Death of Ibn Khaldun",
+   "startYear": 1406,
+   "endYear": 1406,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "His Muqaddimah asks why states rise and fall.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Ibn Khaldún (1332-1406 A.D.)."
+    }
+   ]
+  },
+  {
+   "id": "event:ottomans-take-constantinople",
+   "tradition": "islamic",
+   "title": "The Ottomans take Constantinople",
+   "startYear": 1453,
+   "endYear": 1453,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "The Byzantine Empire ends.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "in 1453 they entered Constantinople"
+    }
+   ]
+  },
+  {
+   "id": "event:fall-of-granada",
+   "tradition": "islamic",
+   "title": "Granada falls",
+   "startYear": 1492,
+   "endYear": 1492,
+   "dating": "recorded",
+   "place": "Granada",
+   "description": "The last Muslim state in Spain surrenders.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "In 1492 A.D. the last stronghold of the European Arabs opened its gates to Ferdinand and Isabella"
+    }
+   ]
+  },
+  {
+   "id": "event:safavid-persia",
+   "tradition": "islamic",
+   "title": "The Safavids rule Persia",
+   "startYear": 1502,
+   "endYear": 1502,
+   "dating": "approximate",
+   "place": "Persia",
+   "description": "Twelver Shia Islam becomes the religion of the state.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Persia became an independent kingdom under the Ṣafawids (1502-1736)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-banned-in-spain",
+   "tradition": "islamic",
+   "title": "Spain bans Islam",
+   "startYear": 1502,
+   "endYear": 1502,
+   "dating": "recorded",
+   "place": "Spain",
+   "description": "Muslims must convert or leave.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "in 1502 an edict of Ferdinand and Isabella forbade the exercise of the Muhammadan religion throughout the kingdom."
+    }
+   ]
+  },
+  {
+   "id": "event:ottomans-rule-arab-lands",
+   "tradition": "islamic",
+   "title": "The Ottomans take Syria, Egypt and Arabia",
+   "startYear": 1517,
+   "endYear": 1517,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "Mecca and Medina come under their rule.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "in 1517 Syria, Egypt, and Arabia were added to their dominions."
+    }
+   ]
+  },
+  {
+   "id": "event:mughal-empire",
+   "tradition": "islamic",
+   "title": "The Mughal empire begins",
+   "startYear": 1525,
+   "endYear": 1525,
+   "dating": "approximate",
+   "place": "India",
+   "description": "Founded in India by Babur.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "while in India the empire of the Great Moguls was founded by Bábur, a descendant of Tímúr, and gloriously maintained by his successors, Akbar and Awrangzíb (1525-1707)."
+    }
+   ]
+  },
+  {
+   "id": "event:moriscos-expelled",
+   "tradition": "islamic",
+   "title": "Spain expels the Moriscos",
+   "startYear": 1610,
+   "endYear": 1610,
+   "dating": "approximate",
+   "place": "Spain",
+   "description": "The descendants of its Muslims are driven out.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "when the last remnant of the Moriscoes was expelled from Spain in 1610"
+    }
+   ]
+  }
+ ]
+}
