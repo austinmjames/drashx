@@ -1,8 +1,16 @@
 import assert from "node:assert/strict";
+import {addToDraft,alreadySaved,draftDocument,mapDraftLimit,parseDraft} from "../lib/map-draft";
 import {removePoint,routeSegments,emptyMap,type MapDocument,type Route} from "../lib/project-maps";
 const doc:MapDocument={points:[{id:"a",kind:"custom",label:"A",note:"",icon:"pin",latitude:31,longitude:35,certainty:"approximate",source:""},{id:"b",kind:"custom",label:"B",note:"",icon:"pin",latitude:32,longitude:35,certainty:"user-entered",source:""}],routes:[{id:"r",label:"Route",waypoints:["a","b"],style:"dash",note:""}]};
 assert.equal(removePoint(doc,"a").routes.length,0);
 assert.equal(doc.points.length,2);assert.deepEqual(emptyMap(),{points:[],routes:[]});
 const route:Route={id:"r",label:"test",style:"dot",note:"",waypoints:["a","b","missing","c","d"]};
 assert.deepEqual(routeSegments(route,new Map([["a",[0,0]],["b",[1,1]],["c",[3,3]],["d",[4,4]]])),[[[0,0],[1,1]],[[3,3],[4,4]]]);
+const place="place:"+"a".repeat(24),uuid=(n:number)=>`00000000-0000-4000-8000-${String(n).padStart(12,"0")}`,pick=(n:number,modernId="m1")=>({id:uuid(n),catalogId:place,modernId});
+assert.deepEqual(parseDraft(null),[]);assert.deepEqual(parseDraft("{"),[]);assert.deepEqual(parseDraft('{"a":1}'),[]);
+assert.deepEqual(parseDraft(JSON.stringify([pick(1),pick(1,"m2"),pick(2),{...pick(3,"m3"),catalogId:"x"},null,pick(4,"m4")])),[pick(1),pick(4,"m4")],"malformed and repeated places are dropped");
+assert.equal(Array.from({length:mapDraftLimit+5},(_,i)=>pick(i,"m"+i)).reduce<ReturnType<typeof parseDraft>>(addToDraft,[]).length,mapDraftLimit);
+const saved=draftDocument([{...pick(1),label:"Capernaum: Tell Hum"}]);assert.deepEqual(saved,{points:[{id:uuid(1),kind:"catalog",catalogId:place,modernId:"m1",label:"Capernaum: Tell Hum",note:"",icon:"pin"}],routes:[]});
+const stored={id:"x",title:"Mine",revision:1,document:saved};
+assert.equal(alreadySaved([stored],"Mine",saved),stored);assert.equal(alreadySaved([stored],"Other",saved),null);assert.equal(alreadySaved([stored],"Mine",draftDocument([{...pick(9),label:"A"}])),null);
 console.log("Project maps: immutable edits and unknown route gap preservation PASS");

@@ -1,4 +1,5 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
+import {readProjectDxtBaseChapter} from "./project-dxt-base";
 import { bundledEdition } from "./bundled-translation-editions";
 import { parseDocument, readingLanguage, type DocumentBodies, type DocumentKind, type ProjectDocument } from "./project-tools";
 import { readProjectTranslationSettings, standardTranslationSlug, workingTranslation } from "./project-translation-base";
@@ -41,9 +42,12 @@ export async function loadToolChapter(db: DB, project: number, book: { id: numbe
   const lemmas = new Map<number, string[]>();
   for (const token of (tokens?.data ?? []) as { verse_id: number; lemma: string }[]) lemmas.set(token.verse_id, [...(lemmas.get(token.verse_id) ?? []), token.lemma]);
   const edition = settings?.edition ?? "standard", asv = catalog && edition === "asv-1901" ? bundledEdition(catalog)?.bodies : undefined;
+  const dxt=edition==="dxt-2026"?await readProjectDxtBaseChapter(db,project,found.data.id,rows):null;
+  if(edition==="dxt-2026"&&!dxt)throw new Error("The selected DXT base could not be read.");
+  const dxtMap=new Map(dxt?.verses.map(v=>[v.osisId,v.body])??[]);
   return { language: readingLanguage(book.language), verses: rows.map(row => {
     const standardBody = row.verse_translations.find(item => item.translation_id === standard?.data?.id)?.body ?? "";
-    const base = workingTranslation(edition, standardBody, asv?.get(row.osis_id));
+    const base = workingTranslation(edition, standardBody, edition==="dxt-2026"?dxtMap.get(row.osis_id):asv?.get(row.osis_id));
     const own = edited.get(row.id);
     return { id: row.id, osis: row.osis_id, label: `${row.number}${row.suffix}`, original: row.original_text, base, translation: own ?? base, edited: own !== undefined, lemmas: lemmas.get(row.id) ?? [] };
   }) };

@@ -2,6 +2,7 @@ import "server-only";
 import {createHash} from "node:crypto";
 import {researchCatalog} from "./research-entity-catalog";
 import {mapEvidence} from "./project-maps";
+import {researchEvent} from "./research-events-server";
 import {timelineCatalog,validTimelineEvent,type TimelineEvent} from "./project-timelines";
 import mapLand from "@/data/research/map-land.json";
 export type Kind="map"|"timeline";
@@ -33,7 +34,7 @@ export function decodeResearchSnapshot(kind:Kind,raw:unknown):ResearchSnapshot|n
    if(!obj(x)||!keys(x,["title","group","opinion","startYear","endYear","hebrewYear","approximate","catalogId"]))return null;
    const value={...x,id:"00000000-0000-0000-0000-000000000000",note:""};
    if(!validTimelineEvent(value))return null;
-   const catalog=timelineCatalog.find(e=>e.id===value.catalogId);
+   const catalog=researchEvent(value.catalogId);
    if(value.catalogId&&!catalog)return null;
    events.push({value,attribution:catalog?catalog.title+" · "+catalog.citation+" · "+catalog.sourceVersion+" · "+catalog.license+" · Catalog reference; dates may be adapted by project.":"Project-entered event",sourceUrl:safeCatalogUrl(catalog?.url??null)});
   }

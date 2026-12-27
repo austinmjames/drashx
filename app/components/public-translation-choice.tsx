@@ -2,6 +2,7 @@
 
 import { ArrowLeftRight } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type {NamedComparisonCell} from "@/lib/named-translation-comparison";
 import { retryEditionTexts, useEditionTexts } from "./edition-texts";
 import { SelectMenu } from "./select-menu";
@@ -96,6 +97,7 @@ export function PublicTranslationSelector({ book, project, defaultTitle, choices
   onChoose?: (edition: string | null) => void;
 }) {
   const [selected, setSelected] = usePublicTranslation(book, project);
+  const router = useRouter();
   const id = useId();
   if (!choices.length) return null;
   return (
@@ -104,8 +106,8 @@ export function PublicTranslationSelector({ book, project, defaultTitle, choices
       <SelectMenu label={project ? "Compare translation" : "Translation edition"} descriptionId={`${id}-hint`} fullWidth
         value={choices.some(choice => choice.slug === selected) ? selected! : ""}
         options={[{value:"",label:project ? "No comparison" : `${defaultTitle} (default)`},...choices.map(choice=>({value:choice.slug,label:choice.title,compactLabel:choice.compactTitle}))]}
-        onChange={value=>{const edition=value||null;setSelected(edition);onChoose?.(edition);}}/>
-      <p id={`${id}-hint`} className="text-xs font-normal leading-snug text-fg-secondary">{project ? "Only you see this." : "Uncovered verses use the default."}</p>
+        onChange={value=>{const choice=choices.find(item=>item.slug===value);if(!project&&choice?.kind==="source-edition"&&choice.editionHref){router.push(choice.editionHref);return;}const edition=value||null;setSelected(edition);onChoose?.(edition);}}/>
+      <p id={`${id}-hint`} className="text-xs font-normal leading-snug text-fg-secondary">{project ? "Only you see this." : choices.some(choice=>choice.kind==="source-edition") ? "Source editions open with their own numbering and footnotes. Other editions use the default for uncovered verses." : "Uncovered verses use the default."}</p>
       {choices.find(c=>c.slug===selected)?.kind==="named-base"&&<p className="text-xs text-fg-secondary">{choices.find(c=>c.slug===selected)?.category} · <Link href="/legal/attributions" prefetch={false} className="text-md-primary underline">Sources and credits</Link></p>}
     </div>
   );

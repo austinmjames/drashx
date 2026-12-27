@@ -267,9 +267,21 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
             })}
           </div>
           {(researchPicker.length>0||!!values.researchArtifacts?.length)&&<fieldset className="grid min-w-0 gap-1 rounded-2xl bg-md-surface-container p-3">
-            <legend className="px-2 text-sm font-medium">Research appendices</legend>
-            <p className="text-xs text-fg-secondary">Printed as appendix pages.</p>
+            <legend className="px-2 text-sm font-medium">Maps and timelines</legend>
+            <p className="text-xs text-fg-secondary">Printed at the back of the book.</p>
             {researchPicker.map(item=><label key={item.key} className="flex min-h-11 items-center gap-2 text-sm"><input className="size-5 shrink-0" type="checkbox" checked={values.researchArtifacts?.includes(item.key)??false} onChange={event=>set("researchArtifacts",event.target.checked?[...new Set([...(values.researchArtifacts??[]),item.key])]:values.researchArtifacts?.filter(key=>key!==item.key)??[])}/><span className="min-w-0 wrap-anywhere"><bdi>{item.title}</bdi> <span className="text-xs text-fg-secondary">{item.kind==="map"?"Map":"Timeline"}</span></span></label>)}
+            <div className={fields}>
+              {values.researchArtifacts?.some(key=>key.startsWith("map:"))&&<div className={field}><span>Map size</span>
+                <SelectMenu fullWidth label="Map size" value={values.researchMapSize??"half"}
+                  options={[{value:"half",label:"Half page"},{value:"page",label:"Full page"},{value:"sideways",label:"Full page, sideways"}] as const}
+                  onChange={value=>set("researchMapSize",value==="half"?undefined:value)}/>
+              </div>}
+              {values.researchArtifacts?.some(key=>key.startsWith("timeline:"))&&<div className={field}><span>Timeline detail</span>
+                <SelectMenu fullWidth label="Timeline detail" value={values.researchTimelineDetail??"titles"}
+                  options={[{value:"titles",label:"Titles and dates"},{value:"full",label:"Full details"}] as const}
+                  onChange={value=>set("researchTimelineDetail",value==="full"?value:undefined)}/>
+              </div>}
+            </div>
             {values.researchArtifacts?.some(key=>!researchPicker.some(item=>item.key===key))&&<button type="button" className={button} onClick={()=>set("researchArtifacts",(values.researchArtifacts??[]).filter(key=>researchPicker.some(item=>item.key===key)))}>Remove unavailable selections</button>}
           </fieldset>}
           <div className={fields}>

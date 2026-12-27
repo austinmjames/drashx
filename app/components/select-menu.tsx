@@ -6,7 +6,7 @@ import { createPortal, useFormStatus } from "react-dom";
 
 type Option<T extends string> = {value:T;label:string;/** Optional visual label on the closed control only; full label remains accessible and in the open list. */compactLabel?:string};
 const base="flex min-h-11 min-w-0 max-w-full items-center gap-1.5 text-start text-sm text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50";
-const control=`${base} rounded-lg border border-border-control px-2.5`;
+const control=`${base} rounded-3xl border border-border-control bg-surface px-4`;
 // No outline until pointed at: for filters and sorting beside content. Form fields keep their outline.
 const quietControl=`${base} rounded-full px-3 font-medium`;
 
@@ -121,14 +121,14 @@ export function SelectMenu<T extends string>({label,descriptionId,value,options,
     </button>
     <span id={valueDescription} className="sr-only">Current selection: {options[selected]?.label??placeholder??"None"}</span>
     <select name={name} aria-label={label} aria-describedby={descriptionId} value={value} onChange={e=>onChange(e.target.value as T)}
-      disabled={disabled||!options.length} className={`dx-select-filter hidden min-h-11 max-w-full rounded-lg border border-border-control bg-canvas text-sm forced-colors:block ${fullWidth?"w-full":""}`}>
+      disabled={disabled||!options.length} className={`dx-select-filter hidden min-h-11 max-w-full rounded-3xl border border-border-control bg-canvas text-sm forced-colors:block ${fullWidth?"w-full":""}`}>
       {placeholder&&<option value="" disabled>{placeholder}</option>}
       {options.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}
     </select>
     {open&&!disabled&&portal&&createPortal(<div id={`${id}-list`} ref={menu} popover="manual" role="listbox" aria-label={label}
-      className="fixed inset-auto z-[70] m-0 overflow-y-auto overscroll-contain rounded-xl border border-border-subtle bg-md-dialog p-1 text-fg-primary shadow-xl">
+      className="fixed inset-auto z-[70] m-0 overflow-y-auto overscroll-contain rounded-2xl border border-border-subtle bg-md-dialog p-1 text-fg-primary shadow-xl">
       {options.map((option,index)=><div role="option" id={optionId(index)} key={option.value} aria-selected={option.value===value}
-        data-value={option.value} data-active={index===current} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-lg px-2.5 py-1.5 text-start text-sm data-[active=true]:bg-md-surface-high aria-selected:bg-md-secondary-container aria-selected:text-md-on-secondary-container"
+        data-value={option.value} data-active={index===current} className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-3 py-1.5 text-start text-sm data-[active=true]:bg-md-surface-high aria-selected:bg-md-secondary-container aria-selected:text-md-on-secondary-container"
         onPointerMove={event=>{if(event.pointerType==="mouse")setActive(index);}}
         onMouseDown={event=>event.preventDefault()} onClick={()=>{choose(index);trigger.current?.focus({preventScroll:true});}}>
         <span className="min-w-0 flex-1 break-words">{option.label}</span>{option.value===value&&<Check aria-hidden="true" className="size-4 shrink-0"/>}

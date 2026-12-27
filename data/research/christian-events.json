@@ -1,0 +1,943 @@
+{
+ "sources": {
+  "schaff-1": {
+   "title": "History of the Christian Church, Volume I",
+   "author": "Philip Schaff",
+   "year": 1882,
+   "url": "https://www.ccel.org/ccel/schaff/hcc1",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "schaff-2": {
+   "title": "History of the Christian Church, Volume II",
+   "author": "Philip Schaff",
+   "year": 1889,
+   "url": "https://www.ccel.org/ccel/schaff/hcc2",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "schaff-3": {
+   "title": "History of the Christian Church, Volume III",
+   "author": "Philip Schaff",
+   "year": 1889,
+   "url": "https://www.ccel.org/ccel/schaff/hcc3",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "ayer-1913": {
+   "title": "A Source Book for Ancient Church History",
+   "author": "Joseph Cullen Ayer",
+   "year": 1913,
+   "url": "https://www.gutenberg.org/ebooks/24979",
+   "license": "Public domain in the United States",
+   "standpoint": "Episcopal academic history with early documents"
+  }
+ },
+ "events": [
+  {
+   "id": "event:birth-of-jesus",
+   "tradition": "christian",
+   "title": "Birth of Jesus",
+   "startYear": -5,
+   "endYear": -4,
+   "dating": "approximate",
+   "place": "Bethlehem",
+   "description": "Near the end of Herod’s reign.",
+   "refs": [
+    "Matt.2.1",
+    "Luke.2.7"
+   ],
+   "evidence": [
+    {
+     "source": "schaff-1",
+     "text": "b.c. 5 or 4 Birth of Christ"
+    }
+   ]
+  },
+  {
+   "id": "event:baptism-of-jesus",
+   "tradition": "christian",
+   "title": "Jesus is baptized",
+   "startYear": 27,
+   "endYear": 27,
+   "dating": "approximate",
+   "place": "Jordan River",
+   "description": "John baptizes him in the Jordan, and his public teaching begins.",
+   "refs": [
+    "Mark.1.9",
+    "Luke.3.23"
+   ],
+   "evidence": [
+    {
+     "source": "schaff-1",
+     "text": "27 Christ's Baptism."
+    }
+   ]
+  },
+  {
+   "id": "event:crucifixion-of-jesus",
+   "tradition": "christian",
+   "title": "Jesus is crucified",
+   "startYear": 30,
+   "endYear": 30,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Under the Roman governor Pontius Pilate.",
+   "refs": [
+    "Mark.15.25",
+    "John.19.18"
+   ],
+   "evidence": [
+    {
+     "source": "schaff-1",
+     "text": "30 His Crucifixion, Resurrection (April), and Ascension (May)."
+    }
+   ]
+  },
+  {
+   "id": "event:resurrection-of-jesus",
+   "tradition": "christian",
+   "title": "Jesus rises from the dead",
+   "startYear": 30,
+   "endYear": 30,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "His followers find the tomb empty and say they have seen him alive.",
+   "refs": [
+    "Mark.16.6",
+    "1Cor.15.4"
+   ],
+   "evidence": [
+    {
+     "source": "schaff-1",
+     "text": "30 His Crucifixion, Resurrection (April), and Ascension (May)."
+    }
+   ],
+   "theology": true
+  },
+  {
+   "id": "event:pentecost",
+   "tradition": "christian",
+   "title": "The Spirit comes at Pentecost",
+   "startYear": 30,
+   "endYear": 30,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "The disciples begin to preach, and thousands join them.",
+   "refs": [
+    "Acts.2.1",
+    "Acts.2.41"
+   ],
+   "evidence": [
+    {
+     "source": "schaff-1",
+     "text": "The founding of the Christian Church on the feast of Pentecost in May a.d. 30."
+    }
+   ],
+   "theology": true
+  },
+  {
+   "id": "event:stephen-killed",
+   "tradition": "christian",
+   "title": "Stephen is killed",
+   "startYear": 37,
+   "endYear": 37,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "The first follower of Jesus put to death for the faith.",
+   "refs": [
+    "Acts.7.59"
+   ],
+   "evidence": [
+    {
+     "source": "schaff-1",
+     "text": "37 Martyrdom of Stephen."
+    }
+   ]
+  },
+  {
+   "id": "event:conversion-of-paul",
+   "tradition": "christian",
+   "title": "Paul turns to Jesus",
+   "startYear": 37,
+   "endYear": 37,
+   "dating": "approximate",
+   "place": "Damascus",
+   "description": "Sources differ, from 31 to 40.",
+   "refs": [
+    "Acts.9.3",
+    "Gal.1.16"
+   ],
+   "evidence": [
+    {
+     "source": "schaff-1",
+     "text": "Paul was probably converted in 37"
+    }
+   ]
+  },
+  {
+   "id": "event:james-son-of-zebedee-killed",
+   "tradition": "christian",
+   "title": "James, son of Zebedee, is killed",
+   "startYear": 44,
+   "endYear": 44,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "King Agrippa I has him put to death.",
+   "refs": [
+    "Acts.12.2"
+   ],
+   "evidence": [
+    {
+     "source": "schaff-1",
+     "text": "44 Persecution of the Church in Jerusalem. James the Elder, the son of Zebedee, beheaded."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-jerusalem",
+   "tradition": "christian",
+   "title": "Council of Jerusalem",
+   "startYear": 50,
+   "endYear": 50,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "The apostles decide that Gentile believers need not be circumcised.",
+   "refs": [
+    "Acts.15.6",
+    "Acts.15.19"
+   ],
+   "evidence": [
+    {
+     "source": "schaff-1",
+     "text": "The Apostolic Council in Jerusalem, a.d. 50"
+    }
+   ]
+  },
+  {
+   "id": "event:paul-in-corinth",
+   "tradition": "christian",
+   "title": "Paul in Corinth",
+   "startYear": 52,
+   "endYear": 53,
+   "dating": "approximate",
+   "place": "Corinth",
+   "description": "He stays a year and a half and writes to the Thessalonians.",
+   "refs": [
+    "Acts.18.11"
+   ],
+   "evidence": [
+    {
+     "source": "schaff-1",
+     "text": "52-53 Paul at Corinth a year and a half."
+    }
+   ]
+  },
+  {
+   "id": "event:letter-to-the-romans",
+   "tradition": "christian",
+   "title": "Paul writes to the Romans",
+   "startYear": 58,
+   "endYear": 58,
+   "dating": "approximate",
+   "place": "Corinth",
+   "description": "Before his last journey to Jerusalem.",
+   "refs": [
+    "Rom.1.7",
+    "Rom.15.25"
+   ],
+   "evidence": [
+    {
+     "source": "schaff-1",
+     "text": "58 Epistle to the Romans from Corinth"
+    }
+   ]
+  },
+  {
+   "id": "event:paul-reaches-rome",
+   "tradition": "christian",
+   "title": "Paul reaches Rome",
+   "startYear": 61,
+   "endYear": 61,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "He arrives as a prisoner, after a shipwreck.",
+   "refs": [
+    "Acts.28.16"
+   ],
+   "evidence": [
+    {
+     "source": "schaff-1",
+     "text": "61 Arrives a prisoner at Rome (in spring)."
+    }
+   ]
+  },
+  {
+   "id": "event:james-brother-of-jesus-killed",
+   "tradition": "christian",
+   "title": "James, brother of Jesus, is killed",
+   "startYear": 62,
+   "endYear": 62,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "He had led the Jerusalem church.",
+   "refs": [
+    "Gal.1.19"
+   ],
+   "evidence": [
+    {
+     "source": "schaff-1",
+     "text": "62 Martyrdom of James, the Lord's brother, at Jerusalem"
+    }
+   ]
+  },
+  {
+   "id": "event:nero-persecutes-christians",
+   "tradition": "christian",
+   "title": "Nero persecutes Christians",
+   "startYear": 64,
+   "endYear": 64,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He blames them for the great fire. Tradition says Peter and Paul died in his reign.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "The Neronian persecution took place A. D. 64."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-john",
+   "tradition": "christian",
+   "title": "Death of the apostle John",
+   "startYear": 98,
+   "endYear": 98,
+   "dating": "traditional",
+   "place": "Ephesus",
+   "description": "The last of the twelve, by church tradition.",
+   "refs": [
+    "John.21.23"
+   ],
+   "evidence": [
+    {
+     "source": "schaff-1",
+     "text": "The death of John after the accession of Trajan, a.d. 98 (according to general ecclesiastical tradition)."
+    }
+   ]
+  },
+  {
+   "id": "event:marcion-in-rome",
+   "tradition": "christian",
+   "title": "Marcion teaches in Rome",
+   "startYear": 140,
+   "endYear": 140,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "He rejects the Hebrew Bible, which pushes churches to say which books they accept.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "Marcion was teaching at Rome, A. D. 140."
+    }
+   ]
+  },
+  {
+   "id": "event:justin-describes-worship",
+   "tradition": "christian",
+   "title": "Justin describes Christian worship",
+   "startYear": 150,
+   "endYear": 150,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "His First Apology explains baptism and the shared meal to outsiders.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "The _First Apology_ of Justin Martyr was written probably about 150."
+    }
+   ]
+  },
+  {
+   "id": "event:polycarp-killed",
+   "tradition": "christian",
+   "title": "Polycarp is killed",
+   "startYear": 155,
+   "endYear": 155,
+   "dating": "approximate",
+   "place": "Smyrna",
+   "description": "The aged bishop of Smyrna refuses to deny Christ.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "Polycarp, Bishop of Smyrna, died at Smyrna February 2, 155"
+    }
+   ]
+  },
+  {
+   "id": "event:martyrs-of-lyons",
+   "tradition": "christian",
+   "title": "Martyrs of Lyons",
+   "startYear": 177,
+   "endYear": 177,
+   "dating": "recorded",
+   "place": "Lyons",
+   "description": "Mobs and officials attack Christians in Gaul.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "At Lyons and Vienne, in Gaul, there was much suffering in 177."
+    }
+   ]
+  },
+  {
+   "id": "event:severus-forbids-conversion",
+   "tradition": "christian",
+   "title": "Rome forbids conversion",
+   "startYear": 202,
+   "endYear": 202,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "Septimius Severus bans becoming a Jew or a Christian.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "The date of the following is A. D. 202. He forbade, under heavy penalties, any to become Jews."
+    }
+   ]
+  },
+  {
+   "id": "event:decian-persecution",
+   "tradition": "christian",
+   "title": "Persecution across the empire",
+   "startYear": 249,
+   "endYear": 251,
+   "dating": "approximate",
+   "place": "Roman Empire",
+   "description": "Decius tries to put down Christianity everywhere.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "systematic effort made to put down Christianity everywhere until the reign of Decius (249-251)."
+    }
+   ]
+  },
+  {
+   "id": "event:cyprian-council-of-carthage",
+   "tradition": "christian",
+   "title": "Cyprian’s council at Carthage",
+   "startYear": 256,
+   "endYear": 256,
+   "dating": "recorded",
+   "place": "Carthage",
+   "description": "Bishops decide about baptism given by heretics.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "The council of Carthage, in 256, was held, under the presidency of Cyprian"
+    }
+   ]
+  },
+  {
+   "id": "event:paul-of-samosata-deposed",
+   "tradition": "christian",
+   "title": "Paul of Samosata is removed",
+   "startYear": 269,
+   "endYear": 269,
+   "dating": "approximate",
+   "place": "Antioch",
+   "description": "A council at Antioch rejects his teaching about Jesus.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Paul of Samosata, who was deposed in 269"
+    }
+   ]
+  },
+  {
+   "id": "event:great-persecution",
+   "tradition": "christian",
+   "title": "The Great Persecution",
+   "startYear": 303,
+   "endYear": 303,
+   "dating": "recorded",
+   "place": "Roman Empire",
+   "description": "Diocletian orders churches destroyed and Scriptures burned.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "In 303 Diocletian issued in rapid succession three edicts, each more severe than its predecessor."
+    }
+   ]
+  },
+  {
+   "id": "event:edict-of-galerius",
+   "tradition": "christian",
+   "title": "Galerius ends the persecution",
+   "startYear": 311,
+   "endYear": 311,
+   "dating": "recorded",
+   "place": "Roman Empire",
+   "description": "Christians may worship again.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "In April, 311, the edict of Galerius, known as the Edict of the Three Emperors, put an official end to the persecution."
+    }
+   ]
+  },
+  {
+   "id": "event:milvian-bridge",
+   "tradition": "christian",
+   "title": "Constantine wins at the Milvian Bridge",
+   "startYear": 312,
+   "endYear": 312,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He goes on to favor Christianity.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "the last in October, 312, at the Milvian bridge, near Rome"
+    }
+   ]
+  },
+  {
+   "id": "event:edict-of-milan",
+   "tradition": "christian",
+   "title": "Edict of Milan",
+   "startYear": 313,
+   "endYear": 313,
+   "dating": "recorded",
+   "place": "Milan",
+   "description": "Constantine and Licinius grant freedom of worship to all.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "published in January, 313, from Milan, an edict of religious toleration"
+    }
+   ]
+  },
+  {
+   "id": "event:arian-controversy",
+   "tradition": "christian",
+   "title": "The Arian dispute begins",
+   "startYear": 318,
+   "endYear": 318,
+   "dating": "approximate",
+   "place": "Alexandria",
+   "description": "Arius teaches that the Son was created and is not eternal.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "The Arian controversy began in Alexandria about 318"
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-nicaea",
+   "tradition": "christian",
+   "title": "Council of Nicaea",
+   "startYear": 325,
+   "endYear": 325,
+   "dating": "recorded",
+   "place": "Nicaea",
+   "description": "Bishops reject Arius and agree on a creed.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "Council of Nicæa, 325."
+    }
+   ]
+  },
+  {
+   "id": "event:constantinople-founded",
+   "tradition": "christian",
+   "title": "Constantinople is founded",
+   "startYear": 330,
+   "endYear": 330,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "The new capital becomes a center of the Eastern church.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "New Rome, built by Constantine in 330"
+    }
+   ]
+  },
+  {
+   "id": "event:holy-sepulchre",
+   "tradition": "christian",
+   "title": "Church of the Holy Sepulchre",
+   "startYear": 335,
+   "endYear": 335,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "Built over the place honored as Jesus’ tomb.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "the consecration of the church of the Holy Sepulchre in 335"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-anthony",
+   "tradition": "christian",
+   "title": "Death of Anthony of Egypt",
+   "startYear": 356,
+   "endYear": 356,
+   "dating": "approximate",
+   "place": "Egypt",
+   "description": "The hermit remembered as the father of monasticism.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "St. Anthony, the father of monasticism ( 356)"
+    }
+   ]
+  },
+  {
+   "id": "event:julian-the-apostate",
+   "tradition": "christian",
+   "title": "Emperor Julian turns from Christianity",
+   "startYear": 361,
+   "endYear": 363,
+   "dating": "approximate",
+   "place": "Roman Empire",
+   "description": "He tries to restore the old Roman religion.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "The reign of Julian the Apostate (361-363)"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-athanasius",
+   "tradition": "christian",
+   "title": "Death of Athanasius",
+   "startYear": 373,
+   "endYear": 373,
+   "dating": "recorded",
+   "place": "Alexandria",
+   "description": "The defender of Nicaea, exiled several times.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "After the death of Athanasius in 373"
+    }
+   ]
+  },
+  {
+   "id": "event:nicene-faith-made-law",
+   "tradition": "christian",
+   "title": "The Nicene faith becomes law",
+   "startYear": 380,
+   "endYear": 380,
+   "dating": "recorded",
+   "place": "Roman Empire",
+   "description": "Three emperors require it across the empire.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "_Codex Theodosianus_, XVI, 1, 2; Feb. 27, A. D. 380. _Cf._ Kirch, n. 755. The following edict was issued by Gratian, Valentinian and Theodosius"
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-constantinople",
+   "tradition": "christian",
+   "title": "Council of Constantinople",
+   "startYear": 381,
+   "endYear": 381,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Bishops confirm the Nicene faith.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "the reaffirmation of the Nicene formula at Constantinople, 381, was accepted by the East"
+    }
+   ]
+  },
+  {
+   "id": "event:augustine-baptized",
+   "tradition": "christian",
+   "title": "Augustine is baptized",
+   "startYear": 387,
+   "endYear": 387,
+   "dating": "recorded",
+   "place": "Milan",
+   "description": "Ambrose baptizes him in Milan.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "In 387, after a long struggle, and passing through various schools of thought, he, with his son Adeodatus, were baptized at Milan by Ambrose."
+    }
+   ]
+  },
+  {
+   "id": "event:heathen-worship-banned",
+   "tradition": "christian",
+   "title": "Rome bans the old worship",
+   "startYear": 392,
+   "endYear": 392,
+   "dating": "recorded",
+   "place": "Roman Empire",
+   "description": "Theodosius makes sacrifice to the gods a crime.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "A. D. 392. Decree of Theodosius prohibiting heathen worship"
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-carthage-canon",
+   "tradition": "christian",
+   "title": "Council of Carthage lists the Scriptures",
+   "startYear": 397,
+   "endYear": 397,
+   "dating": "recorded",
+   "place": "Carthage",
+   "description": "With the council of Hippo in 393, it settles the Bible of the Western church.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "The council of Hippo in 393, and the third (according to another reckoning the sixth) council of Carthage in 397, under the influence of Augustine, who attended both, fixed the catholic canon of the Holy Scriptures"
+    }
+   ]
+  },
+  {
+   "id": "event:augustine-confessions",
+   "tradition": "christian",
+   "title": "Augustine writes the Confessions",
+   "startYear": 400,
+   "endYear": 400,
+   "dating": "approximate",
+   "place": "Hippo",
+   "description": "The story of his life, told as a prayer.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "Augustine composed the Confessions about the year 400."
+    }
+   ]
+  },
+  {
+   "id": "event:sack-of-rome",
+   "tradition": "christian",
+   "title": "The Goths take Rome",
+   "startYear": 410,
+   "endYear": 410,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Augustine answers the shock with The City of God.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "August 24, 410, Alarich, the king of the West Goths, captured Rome."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-jerome",
+   "tradition": "christian",
+   "title": "Death of Jerome",
+   "startYear": 419,
+   "endYear": 419,
+   "dating": "approximate",
+   "place": "Bethlehem",
+   "description": "He had translated the Bible into Latin from the Hebrew.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "Jerome ( 419), the most learned commentator among the Latin fathers"
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-ephesus",
+   "tradition": "christian",
+   "title": "Council of Ephesus",
+   "startYear": 431,
+   "endYear": 431,
+   "dating": "recorded",
+   "place": "Ephesus",
+   "description": "Nestorius is condemned for how he spoke of Christ’s two natures.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "Council of Ephesus, 431"
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-chalcedon",
+   "tradition": "christian",
+   "title": "Council of Chalcedon",
+   "startYear": 451,
+   "endYear": 451,
+   "dating": "recorded",
+   "place": "Chalcedon",
+   "description": "Christ is defined as one person in two natures. Several Eastern churches refuse.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "Council of Chalcedon in 451"
+    }
+   ]
+  },
+  {
+   "id": "event:leo-meets-attila",
+   "tradition": "christian",
+   "title": "Pope Leo meets Attila",
+   "startYear": 452,
+   "endYear": 452,
+   "dating": "recorded",
+   "place": "Italy",
+   "description": "Attila turns back from Rome.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "was seriously threatening the capital of the world (A. D. 452)"
+    }
+   ]
+  },
+  {
+   "id": "event:acacian-schism",
+   "tradition": "christian",
+   "title": "Rome and Constantinople divide",
+   "startYear": 484,
+   "endYear": 519,
+   "dating": "approximate",
+   "place": "Constantinople",
+   "description": "A first split between them, healed in 519.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "With Rome a schism arose lasting 484-519."
+    }
+   ]
+  },
+  {
+   "id": "event:monte-cassino",
+   "tradition": "christian",
+   "title": "Benedict founds Monte Cassino",
+   "startYear": 529,
+   "endYear": 529,
+   "dating": "approximate",
+   "place": "Monte Cassino",
+   "description": "His rule comes to shape Western monasteries.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "the year 529, under many difficulties, founded upon the ruins of a temple of Apollo the renowned cloister of Monte Cassino"
+    }
+   ]
+  },
+  {
+   "id": "event:second-council-of-constantinople",
+   "tradition": "christian",
+   "title": "Second Council of Constantinople",
+   "startYear": 553,
+   "endYear": 553,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Another attempt to bring back those who refused Chalcedon.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "The synod known as the Fifth General Council met May 5, 553"
+    }
+   ]
+  },
+  {
+   "id": "event:visigoths-become-catholic",
+   "tradition": "christian",
+   "title": "Spain’s Visigoths leave Arianism",
+   "startYear": 589,
+   "endYear": 589,
+   "dating": "recorded",
+   "place": "Toledo",
+   "description": "The Third Council of Toledo marks the change.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "In Spain the Visigoths were Arians until 589."
+    }
+   ]
+  },
+  {
+   "id": "event:gregory-the-great",
+   "tradition": "christian",
+   "title": "Gregory the Great becomes pope",
+   "startYear": 590,
+   "endYear": 590,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He strengthens the papacy and sends missions north.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "in 590 he was elected Pope"
+    }
+   ]
+  },
+  {
+   "id": "event:augustine-of-canterbury",
+   "tradition": "christian",
+   "title": "Augustine reaches Kent",
+   "startYear": 597,
+   "endYear": 597,
+   "dating": "recorded",
+   "place": "Canterbury",
+   "description": "Pope Gregory’s mission brings Roman Christianity to England.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "Augustine, whom Gregory sent, arrived in the kingdom of Kent 597"
+    }
+   ]
+  }
+ ]
+}

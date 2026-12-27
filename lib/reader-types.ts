@@ -37,6 +37,7 @@ export type ReaderChapter = {
   /** Project workflow capability, separate from the base-edition rights. */
   translationEditing?: ProjectTranslationEditingStatus;
   publicTranslationChoices?: PublicTranslationChoice[];
+  sourceEditionDiscovery?: boolean;
   publicOriginalChoices?:PublicOriginalChoice[];
   workTitle: string;
   work?: string;

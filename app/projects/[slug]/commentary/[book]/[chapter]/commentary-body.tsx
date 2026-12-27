@@ -1,6 +1,7 @@
 "use client";
 
 import { commentaryMoreClass, commentaryTextClass } from "@/app/components/commentary-card-frame";
+import { proseDirection } from "@/lib/prose-direction";
 import { ChevronDown, ChevronUp } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
@@ -25,7 +26,7 @@ export function CommentaryBody({ children, excerpt }: { children: ReactNode; exc
   return <div className={`relative ${commentaryTextClass}`}>
     <span ref={limit} aria-hidden="true" className="pointer-events-none invisible absolute start-0 top-0 block h-[8lh] w-px" />
     <div id={id}>
-      {collapsed && <p data-commentary-preview className="wrap-anywhere line-clamp-8">{excerpt}</p>}
+      {collapsed && <p data-commentary-preview dir={proseDirection(excerpt)} className="wrap-anywhere line-clamp-8">{excerpt}</p>}
       <div inert={collapsed} aria-hidden={collapsed || undefined}
         className={collapsed ? "invisible absolute inset-x-0 top-0 h-0 overflow-hidden" : undefined}>
         <div ref={content} className="min-w-0 space-y-2">{children}</div>

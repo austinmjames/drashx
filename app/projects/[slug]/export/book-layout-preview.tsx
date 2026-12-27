@@ -3,7 +3,7 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useId, useState } from "react";
 
-type VerseLayout = "stacked" | "parallel" | "original-left" | "translation-left";
+import type { VerseLayout } from "@/lib/project-export-options";
 
 export type BookLayoutPreviewProps = {
   original: boolean;
@@ -66,7 +66,8 @@ function PageSample({ sample, page, languages, parallel, config }: {
   const matter = sample === "front" || sample === "back" || sample === "appendix";
   const first = sample === "reading";
   const hasCommentary = !matter && config.commentary;
-  const hasFootnotes = !matter && (config.translation || config.commentary);
+  const study=config.verseLayout==="study-facing"&&config.original&&config.translation;
+  const hasFootnotes = !matter && (study ? languages.includes("translation") || config.commentary : config.translation || config.commentary);
   return <div className="flex min-w-0 flex-col gap-2 rounded-sm border border-border-subtle bg-surface px-2 py-2.5 text-fg-secondary shadow-sm sm:gap-3 sm:px-3 sm:py-3.5">
     <div className="min-w-0 break-words border-b border-border-subtle pb-1 text-[10px] font-semibold leading-tight text-fg-primary">
       {sampleLabels[sample]}
@@ -110,12 +111,13 @@ export function BookLayoutPreview(props: BookLayoutPreviewProps) {
   if (selectedIndex === -1) setSelectedSpread("chapter");
 
   const both = props.original && props.translation;
-  const facing = both && (props.verseLayout === "original-left" || props.verseLayout === "translation-left");
+  const study=both&&props.verseLayout==="study-facing";
+  const facing = both && (study || props.verseLayout === "original-left" || props.verseLayout === "translation-left");
   const parallel = both && props.verseLayout === "parallel";
   const languages: Language[] = [...(props.original ? ["original" as const] : []), ...(props.translation ? ["translation" as const] : [])];
-  const leftLanguage = props.verseLayout === "translation-left" ? "translation" : "original";
+  const leftLanguage = study||props.verseLayout === "translation-left" ? "translation" : "original";
   const rightLanguage = leftLanguage === "original" ? "translation" : "original";
-  const leftPage = index * 2 + 1;
+  const leftPage = study && spread==="chapter" ? index*2+2 : index*2+1;
   const rightPage = leftPage + 1;
   const leftSample = spread === "chapter" ? "reading" : spread;
   const rightSample = spread === "chapter" ? "following" : spread === "back" && props.appendix ? "appendix" : spread;
@@ -125,7 +127,7 @@ export function BookLayoutPreview(props: BookLayoutPreviewProps) {
     if (target) setSelectedSpread(target);
   }
 
-  const placement = facing
+  const placement = study ? "Flowing translation on the left, original on the right. Commentary continues across both pages." : facing
     ? (leftLanguage === "original" ? "Original on the left page; translation on the right." : "Translation on the left page; original on the right.")
     : parallel ? "Original and translation side by side on each page."
     : both ? "Original above the translation on each page."

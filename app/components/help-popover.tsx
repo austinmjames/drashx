@@ -1,18 +1,10 @@
 "use client";
 
 import { CircleHelp } from "lucide-react";
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode, type RefObject } from "react";
 
-/** Contextual help stays in the browser's top layer, not the surrounding card. */
-export function HelpPopover({label, children, className = ""}: {
-  label: string;
-  children: ReactNode;
-  className?: string;
-}) {
-  const id=useId();
-  const trigger=useRef<HTMLButtonElement>(null);
-  const popup=useRef<HTMLDivElement>(null);
-
+/** Keeps a native popover beside its button and inside the screen. Start the popover with `visibility: hidden`. */
+export function useAnchoredPopover(trigger:RefObject<HTMLButtonElement|null>,popup:RefObject<HTMLElement|null>) {
   useEffect(() => {
     const panel=popup.current;
     const button=trigger.current;
@@ -61,7 +53,20 @@ export function HelpPopover({label, children, className = ""}: {
       window.visualViewport?.removeEventListener("resize",reposition);
       window.visualViewport?.removeEventListener("scroll",reposition);
     };
-  },[]);
+  },[trigger,popup]);
+}
+
+/** Contextual help stays in the browser's top layer, not the surrounding card. */
+export function HelpPopover({label, children, className = ""}: {
+  label: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  const id=useId();
+  const trigger=useRef<HTMLButtonElement>(null);
+  const popup=useRef<HTMLDivElement>(null);
+
+  useAnchoredPopover(trigger,popup);
 
   return <>
     <button ref={trigger} type="button" popoverTarget={id} aria-label={label}

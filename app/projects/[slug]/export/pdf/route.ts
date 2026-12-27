@@ -90,6 +90,8 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
     const resolved=resolveCurrentCredits(options,catalog,true);
     if(typeof resolved==="string")return reply({error:resolved},409);
     options=resolved;
+    // An e-reader page is never turned on its side.
+    if(body.intent==="epub"&&options.researchMapSize==="sideways")options={...options,researchMapSize:"page"};
     const naming = options.bookNaming ?? (await loadAccountShell()).readerNaming;
     const books = access.books.map(book=>({...book,title:displayExportBook(book,naming)}));
     const project = await loadExportData(access.supabase,access.project,books,options,options.numbering === "project" || !options.numbering ? access.numbering : options.numbering);

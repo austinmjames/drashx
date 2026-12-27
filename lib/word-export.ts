@@ -101,7 +101,7 @@ export async function composeProjectWord(sections: readonly PrintSection[], opti
       const rendered = await sharp(Buffer.from(svgText(node)), { density: 144 }).resize({ width: 1600, withoutEnlargement: false }).png().toBuffer({ resolveWithObject: true });
       const id = pictures.length + 1;
       pictures.push({ id, png: rendered.data });
-      const width = Math.min(textWidth, 5 * rendered.info.width / rendered.info.height);
+      const width = Math.min(textWidth, (Number(node.attrs["data-height-in"]) || 5) * rendered.info.width / rendered.info.height);
       add("Normal", [{ image: { id, widthEmu: width * EMU_PER_INCH, heightEmu: width * rendered.info.height / rendered.info.width * EMU_PER_INCH, alt: node.attrs["aria-label"] ?? "Map" } }]);
     };
     const block = async (value: PrintBlock) => {
