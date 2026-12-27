@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Save places from the research map to a project, for after launch
+Branch `claude/map-save`, on top of `claude/map-workspace`. No migration. Shown only where project maps are switched on (`DRASHX_PROJECT_MAPS_ENABLED`). Add places while searching, see them stay on the map, remove or undo, then save them as a private map in a project you can edit. The list is kept in this browser, also through sign-in. Trying again after a lost answer never makes a second map. (#724)
+
 ### Bigger research map, for the first release after launch
 Branch `claude/map-workspace`, from main. No migration. Slice 1 of #724. On a computer the map now fills the page, with search and places in a panel beside it that can be hidden. On a phone it is larger and spans the page. Search, terrain, sources and the project map editor work as before. Later slices: added locations, label switches, saving to a project, timeline search. (#724)
 
