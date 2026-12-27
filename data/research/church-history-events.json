@@ -1,0 +1,1406 @@
+{
+ "sources": {
+  "schaff-4": {
+   "title": "History of the Christian Church, Volume IV",
+   "author": "Philip Schaff",
+   "year": 1885,
+   "url": "https://www.ccel.org/ccel/schaff/hcc4",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "schaff-5": {
+   "title": "History of the Christian Church, Volume V",
+   "author": "David S. Schaff",
+   "year": 1907,
+   "url": "https://www.ccel.org/ccel/schaff/hcc5",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "schaff-6": {
+   "title": "History of the Christian Church, Volume VI",
+   "author": "David S. Schaff",
+   "year": 1910,
+   "url": "https://www.ccel.org/ccel/schaff/hcc6",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "schaff-7": {
+   "title": "History of the Christian Church, Volume VII",
+   "author": "Philip Schaff",
+   "year": 1888,
+   "url": "https://www.ccel.org/ccel/schaff/hcc7",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "schaff-8": {
+   "title": "History of the Christian Church, Volume VIII",
+   "author": "Philip Schaff",
+   "year": 1892,
+   "url": "https://www.ccel.org/ccel/schaff/hcc8",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "smith-1920": {
+   "title": "The Age of the Reformation",
+   "author": "Preserved Smith",
+   "year": 1920,
+   "url": "https://www.gutenberg.org/ebooks/18879",
+   "license": "Public domain in the United States",
+   "standpoint": "General history"
+  },
+  "ameer-ali-1909": {
+   "title": "Islâm",
+   "author": "Syed Ameer Ali",
+   "year": 1909,
+   "url": "https://www.gutenberg.org/ebooks/70136",
+   "license": "Public domain in the United States",
+   "standpoint": "Shia Muslim author"
+  },
+  "nicholson-1907": {
+   "title": "A Literary History of the Arabs",
+   "author": "Reynold A. Nicholson",
+   "year": 1907,
+   "url": "https://www.gutenberg.org/ebooks/37985",
+   "license": "Public domain in the United States",
+   "standpoint": "European academic history that quotes early Muslim accounts"
+  }
+ },
+ "events": [
+  {
+   "id": "event:death-of-columbanus",
+   "tradition": "christian",
+   "title": "Death of Columbanus",
+   "startYear": 615,
+   "endYear": 615,
+   "dating": "recorded",
+   "place": "Bobbio, Italy",
+   "description": "The Irish monk had founded monasteries across Europe, the last at Bobbio.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "He died in Bobbio, Nov. 21, 615."
+    }
+   ]
+  },
+  {
+   "id": "event:synod-of-whitby",
+   "tradition": "christian",
+   "title": "Synod of Whitby",
+   "startYear": 664,
+   "endYear": 664,
+   "dating": "recorded",
+   "place": "Whitby, England",
+   "description": "Northumbria follows Rome, not the Irish monks, on the date of Easter.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "The controversy was decided in a Synod held at Whitby in 664 in the presence of King Oswy"
+    }
+   ]
+  },
+  {
+   "id": "event:theodore-of-tarsus",
+   "tradition": "christian",
+   "title": "Theodore of Tarsus leads the English church",
+   "startYear": 668,
+   "endYear": 668,
+   "dating": "recorded",
+   "place": "Canterbury",
+   "description": "A Greek monk becomes archbishop of Canterbury.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "the Greek monk, Theodore of Tarsus (668-690), was most active in promoting education and discipline among the clergy"
+    }
+   ]
+  },
+  {
+   "id": "event:third-council-of-constantinople",
+   "tradition": "christian",
+   "title": "Third Council of Constantinople",
+   "startYear": 680,
+   "endYear": 680,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "It teaches that Christ has two wills, divine and human. It closes in 681.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "It convened in the imperial palace at Constantinople, and held eighteen sessions from Nov. 7, 680, to Sept. 16, 681."
+    }
+   ]
+  },
+  {
+   "id": "event:leo-bans-images",
+   "tradition": "christian",
+   "title": "Emperor Leo III acts against images",
+   "startYear": 726,
+   "endYear": 726,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "More than a century of conflict over icons follows.",
+   "refs": [
+    "Exod.20.4"
+   ],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Then, in the tenth year (726), [537] he began his war upon the images."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-boniface",
+   "tradition": "christian",
+   "title": "Boniface is killed in Frisia",
+   "startYear": 754,
+   "endYear": 755,
+   "dating": "approximate",
+   "place": "Frisia",
+   "description": "The English missionary had organized the church in Germany.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "He met the martyr's death with calmness and resignation, June 5, 754 or 755."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-jafar-al-sadiq",
+   "tradition": "islamic",
+   "title": "Death of Ja‘far al-Sadiq",
+   "startYear": 765,
+   "endYear": 765,
+   "dating": "recorded",
+   "place": "Medina",
+   "description": "A teacher descended from the Prophet, and the sixth imam for most Shia Muslims.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ameer-ali-1909",
+     "text": "Jaafar the Trusty, who died in 765 A.C."
+    }
+   ]
+  },
+  {
+   "id": "event:second-council-of-nicaea",
+   "tradition": "christian",
+   "title": "Second Council of Nicaea",
+   "startYear": 787,
+   "endYear": 787,
+   "dating": "recorded",
+   "place": "Nicaea",
+   "description": "It allows icons to be honored, but not worshipped as God is.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Irene convened the seventh oecumenical council in the year 787, at Nicaea"
+    }
+   ]
+  },
+  {
+   "id": "event:charlemagne-crowned",
+   "tradition": "christian",
+   "title": "Charlemagne is crowned emperor",
+   "startYear": 800,
+   "endYear": 800,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Pope Leo III crowns him on Christmas Day.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "While Charles was celebrating Christmas in St. Peter's, in the year of our Lord 800, and kneeling in prayer before the altar"
+    }
+   ]
+  },
+  {
+   "id": "event:see-of-hamburg",
+   "tradition": "christian",
+   "title": "A bishop’s seat for the North",
+   "startYear": 831,
+   "endYear": 831,
+   "dating": "recorded",
+   "place": "Hamburg",
+   "description": "Ansgar goes on from Hamburg to preach in Denmark and Sweden.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "he stayed there till 831, when the establishment of an episcopal see at Hamburg, determined upon by the diet of Aix-le-chapelle in 831"
+    }
+   ]
+  },
+  {
+   "id": "event:icons-restored",
+   "tradition": "christian",
+   "title": "Icons return to the churches",
+   "startYear": 842,
+   "endYear": 842,
+   "dating": "approximate",
+   "place": "Constantinople",
+   "description": "Eastern churches still mark it on the Sunday of Orthodoxy. Often dated 843.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "On the 19th of February, 842, the images were again introduced into the churches of Constantinople."
+    }
+   ]
+  },
+  {
+   "id": "event:cyril-and-methodius",
+   "tradition": "christian",
+   "title": "Cyril and Methodius reach Moravia",
+   "startYear": 863,
+   "endYear": 863,
+   "dating": "recorded",
+   "place": "Moravia",
+   "description": "They bring worship and Scripture in the Slavic language.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "in company with his brother, to Moravia, on the invitation of Rastislaw, in 863"
+    }
+   ]
+  },
+  {
+   "id": "event:bulgaria-baptized",
+   "tradition": "christian",
+   "title": "Bulgaria’s ruler is baptized",
+   "startYear": 863,
+   "endYear": 863,
+   "dating": "approximate",
+   "place": "Bulgaria",
+   "description": "Boris leads his people into the church. Some date it a year or two later.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "He was baptized in 863, and entered immediately in correspondence with Photius, the patriarch of Constantinople."
+    }
+   ]
+  },
+  {
+   "id": "event:photius-against-rome",
+   "tradition": "christian",
+   "title": "Photius writes against Rome",
+   "startYear": 867,
+   "endYear": 867,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "The patriarch objects to the words “and the Son” added to the creed.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "His famous Encyclical Letter to the Eastern Patriarchs, written in 867."
+    }
+   ]
+  },
+  {
+   "id": "event:the-hidden-imam",
+   "tradition": "islamic",
+   "title": "The twelfth imam is hidden",
+   "startYear": 870,
+   "endYear": 870,
+   "dating": "approximate",
+   "place": "Samarra",
+   "description": "Twelver Shia Muslims believe he is alive and will return as the Mahdi. Often dated 874.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Both those personages vanished mysteriously about 770 and 870 A.D., and their respective followers, refusing to believe that they were dead, asserted that their Imám had withdrawn himself for a season from mortal sight, but that he would surely return at last as the promised Mahdí."
+    }
+   ],
+   "theology": true
+  },
+  {
+   "id": "event:baptism-of-vladimir",
+   "tradition": "christian",
+   "title": "Baptism of Vladimir of Kyiv",
+   "startYear": 988,
+   "endYear": 988,
+   "dating": "recorded",
+   "place": "Rus",
+   "description": "The people of Rus are baptized after him.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "He married Anne, and was baptized on the day of his wedding, a.d. 988."
+    }
+   ]
+  },
+  {
+   "id": "event:iceland-becomes-christian",
+   "tradition": "christian",
+   "title": "Iceland becomes Christian",
+   "startYear": 1000,
+   "endYear": 1000,
+   "dating": "recorded",
+   "place": "Iceland",
+   "description": "Its assembly, the Althing, decides by law.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "in the year 1000 the Icelandic Althing declared Christianity to be the established religion of the country"
+    }
+   ]
+  },
+  {
+   "id": "event:stephen-of-hungary",
+   "tradition": "christian",
+   "title": "Stephen is crowned king of Hungary",
+   "startYear": 1000,
+   "endYear": 1000,
+   "dating": "recorded",
+   "place": "Hungary",
+   "description": "The pope sends the crown to the country’s first Christian king.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Stephanus was presented by Pope Silvester II. with a golden crown, and, in the year 1000, he was solemnly crowned king by the archbishop of Gran"
+    }
+   ]
+  },
+  {
+   "id": "event:east-west-schism",
+   "tradition": "christian",
+   "title": "East and West divide",
+   "startYear": 1054,
+   "endYear": 1054,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Rome’s envoys excommunicate the patriarch, and he answers in kind. The break hardens over centuries.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Finally, on the 16th of July, 1054, they excommunicated the patriarch"
+    }
+   ]
+  },
+  {
+   "id": "event:canossa",
+   "tradition": "christian",
+   "title": "Henry IV at Canossa",
+   "startYear": 1077,
+   "endYear": 1077,
+   "dating": "recorded",
+   "place": "Canossa, Italy",
+   "description": "The German king waits in the snow for the pope’s pardon.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The winter of 1076-1077 was one of the coldest and longest within the memory of men"
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-clermont",
+   "tradition": "christian",
+   "title": "The First Crusade is called",
+   "startYear": 1095,
+   "endYear": 1095,
+   "dating": "recorded",
+   "place": "Clermont, France",
+   "description": "Pope Urban II preaches it at the Council of Clermont.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "the Synod of Clermont in France, Nov. 18-28, 1095, which inaugurated the first crusade"
+    }
+   ]
+  },
+  {
+   "id": "event:rhineland-massacres",
+   "tradition": "christian",
+   "title": "Crusaders massacre Jews of the Rhineland",
+   "startYear": 1096,
+   "endYear": 1096,
+   "dating": "recorded",
+   "place": "Mainz",
+   "description": "Bands on their way east attack Mainz and other communities.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "under count Emich of Leiningen, began its career, May, 1096, by massacring and robbing the Jews in Mainz and other cities along the Rhine"
+    }
+   ]
+  },
+  {
+   "id": "event:citeaux",
+   "tradition": "christian",
+   "title": "Cistercian monks begin at Citeaux",
+   "startYear": 1098,
+   "endYear": 1098,
+   "dating": "recorded",
+   "place": "Citeaux, France",
+   "description": "They want a stricter, simpler Benedictine life.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "in 1098 settled with twenty companions on some swampy ground near Citeaux"
+    }
+   ]
+  },
+  {
+   "id": "event:crusaders-take-jerusalem",
+   "tradition": "christian",
+   "title": "Crusaders take Jerusalem",
+   "startYear": 1099,
+   "endYear": 1099,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "They kill many of its Muslims and Jews.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The culmination of the First Crusade was the fall of Jerusalem, July 15, 1099."
+    }
+   ]
+  },
+  {
+   "id": "event:bernard-at-clairvaux",
+   "tradition": "christian",
+   "title": "Bernard founds Clairvaux",
+   "startYear": 1115,
+   "endYear": 1115,
+   "dating": "recorded",
+   "place": "Clairvaux, France",
+   "description": "He becomes the best known preacher of his century.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "In 1115, in company with twelve companions, Bernard founded Clairvaux"
+    }
+   ]
+  },
+  {
+   "id": "event:concordat-of-worms",
+   "tradition": "christian",
+   "title": "Concordat of Worms",
+   "startYear": 1122,
+   "endYear": 1122,
+   "dating": "recorded",
+   "place": "Worms",
+   "description": "Pope and emperor settle who gives bishops their office.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The Concordat of Worms was signed, Sept. 23, 1122."
+    }
+   ]
+  },
+  {
+   "id": "event:second-crusade",
+   "tradition": "christian",
+   "title": "The Second Crusade sets out",
+   "startYear": 1147,
+   "endYear": 1147,
+   "dating": "recorded",
+   "place": "France",
+   "description": "Bernard had preached it. It fails at Damascus.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "Louis received the oriflamme from Eugenius's own hands at St. Denis, Easter, 1147"
+    }
+   ]
+  },
+  {
+   "id": "event:notre-dame-begun",
+   "tradition": "christian",
+   "title": "Notre-Dame de Paris is begun",
+   "startYear": 1163,
+   "endYear": 1163,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "One of the first great Gothic cathedrals.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "Notre Dame, Paris, begun in 1163"
+    }
+   ]
+  },
+  {
+   "id": "event:becket-killed",
+   "tradition": "christian",
+   "title": "Thomas Becket is killed",
+   "startYear": 1170,
+   "endYear": 1170,
+   "dating": "recorded",
+   "place": "Canterbury",
+   "description": "The archbishop of Canterbury dies in his own cathedral.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The Martyrdom of Thomas Becket. Dec. 29, 1170."
+    }
+   ]
+  },
+  {
+   "id": "event:waldo-of-lyons",
+   "tradition": "christian",
+   "title": "Waldo of Lyons gives up his wealth",
+   "startYear": 1170,
+   "endYear": 1170,
+   "dating": "approximate",
+   "place": "Lyons",
+   "description": "His followers, the Waldensians, preach from the Bible in their own language.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "gave his wife a portion of his goods, and distributed the remainder to the poor. This was about 1170."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-hildegard",
+   "tradition": "christian",
+   "title": "Death of Hildegard of Bingen",
+   "startYear": 1179,
+   "endYear": 1179,
+   "dating": "recorded",
+   "place": "Bingen",
+   "description": "Abbess, visionary, composer and writer.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "Hildegard (1098-1179), abbess of the Benedictine convent of Disebodenberg, near Bingen on the Rhine"
+    }
+   ]
+  },
+  {
+   "id": "event:sack-of-constantinople",
+   "tradition": "christian",
+   "title": "Crusaders take Constantinople",
+   "startYear": 1204,
+   "endYear": 1204,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "The Fourth Crusade plunders a Christian city and sets up a Latin empire.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The Latin Empire of Constantinople, which followed the capture of the city, lasted from 1204 to 1261."
+    }
+   ]
+  },
+  {
+   "id": "event:francis-hears-the-call",
+   "tradition": "christian",
+   "title": "Francis of Assisi begins to preach",
+   "startYear": 1209,
+   "endYear": 1209,
+   "dating": "recorded",
+   "place": "Assisi",
+   "description": "He hears Jesus’ words to the disciples and takes them as his own.",
+   "refs": [
+    "Matt.10.7",
+    "Matt.10.8"
+   ],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "In 1209 Francis heard the words, \"Preach, the kingdom of heaven is at hand, heal the sick, cleanse the lepers, cast out devil"
+    }
+   ]
+  },
+  {
+   "id": "event:fourth-lateran-council",
+   "tradition": "christian",
+   "title": "Fourth Lateran Council",
+   "startYear": 1215,
+   "endYear": 1215,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "It defines transubstantiation and asks for confession once a year. It also orders Jews and Muslims to dress differently.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The council was held in the Lateran and had three sittings, Nov. 11, 20, 30, 1215."
+    }
+   ]
+  },
+  {
+   "id": "event:dominicans-confirmed",
+   "tradition": "christian",
+   "title": "The Dominicans are confirmed",
+   "startYear": 1216,
+   "endYear": 1216,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "An order of preachers and teachers.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "the bull of Honorius, 1216, which confirms Dominic and his followers in the possession of goods"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-francis",
+   "tradition": "christian",
+   "title": "Death of Francis of Assisi",
+   "startYear": 1226,
+   "endYear": 1226,
+   "dating": "recorded",
+   "place": "Assisi",
+   "description": "He is named a saint two years later.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "Oct. 3, 1226, to use Brother Leo's words, he \"migrated to the Lord Jesus Christ whom he had loved with his whole heart"
+    }
+   ]
+  },
+  {
+   "id": "event:papal-inquisition",
+   "tradition": "christian",
+   "title": "The Inquisition is given to the Dominicans",
+   "startYear": 1232,
+   "endYear": 1232,
+   "dating": "recorded",
+   "place": null,
+   "description": "Pope Gregory IX puts them in charge of finding heretics.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "As early as 1232 Gregory IX. confided the execution of the Inquisition to the Dominicans"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-clare",
+   "tradition": "christian",
+   "title": "Death of Clare of Assisi",
+   "startYear": 1253,
+   "endYear": 1253,
+   "dating": "recorded",
+   "place": "Assisi",
+   "description": "She founded the Poor Clares and wrote their rule.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "Clara outlived Francis, and in 1253 expired in the presence of brothers Leo, Angelo, and Ginefro."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-aquinas",
+   "tradition": "christian",
+   "title": "Death of Thomas Aquinas",
+   "startYear": 1274,
+   "endYear": 1274,
+   "dating": "recorded",
+   "place": "Fossanova, Italy",
+   "description": "His Summa becomes a foundation of Catholic teaching.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "He died on his way to the oecumenical council of Lyons, March 7, 1274, only forty-eight years of age"
+    }
+   ]
+  },
+  {
+   "id": "event:fall-of-acre",
+   "tradition": "christian",
+   "title": "Acre falls",
+   "startYear": 1291,
+   "endYear": 1291,
+   "dating": "recorded",
+   "place": "Acre",
+   "description": "The last crusader stronghold in the Holy Land is lost.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "the bitter rivalry between the Military Orders hastened the surrender of Acre, 1291"
+    }
+   ]
+  },
+  {
+   "id": "event:unam-sanctam",
+   "tradition": "christian",
+   "title": "Unam Sanctam",
+   "startYear": 1302,
+   "endYear": 1302,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Pope Boniface VIII claims authority over kings.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Boniface's bull, Unam Sanctam, issued against Philip the Fair, Nov. 18, 1302"
+    }
+   ]
+  },
+  {
+   "id": "event:papacy-at-avignon",
+   "tradition": "christian",
+   "title": "The popes move to Avignon",
+   "startYear": 1309,
+   "endYear": 1309,
+   "dating": "recorded",
+   "place": "Avignon",
+   "description": "They stay for about seventy years.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "he chose, in 1309, Avignon as his residence"
+    }
+   ]
+  },
+  {
+   "id": "event:templars-abolished",
+   "tradition": "christian",
+   "title": "The Knights Templar are abolished",
+   "startYear": 1312,
+   "endYear": 1312,
+   "dating": "recorded",
+   "place": "Vienne, France",
+   "description": "Under pressure from the king of France.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "issued his decree abolishing the Templars, March 22, 1312"
+    }
+   ]
+  },
+  {
+   "id": "event:julian-of-norwich",
+   "tradition": "christian",
+   "title": "Julian of Norwich’s visions",
+   "startYear": 1373,
+   "endYear": 1373,
+   "dating": "recorded",
+   "place": "Norwich",
+   "description": "Her book about them is the earliest known in English by a woman.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "She received 16 revelations, the first in 1373, when she was 30 years old."
+    }
+   ]
+  },
+  {
+   "id": "event:great-western-schism",
+   "tradition": "christian",
+   "title": "Two popes at once",
+   "startYear": 1378,
+   "endYear": 1378,
+   "dating": "recorded",
+   "place": "Rome and Avignon",
+   "description": "The Western Church stays divided for about forty years.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The Schism Begun. 1378. The death of Gregory XI. was followed by the schism of Western Christendom, which lasted forty years"
+    }
+   ]
+  },
+  {
+   "id": "event:wycliffe-bible",
+   "tradition": "christian",
+   "title": "The Bible in English",
+   "startYear": 1382,
+   "endYear": 1388,
+   "dating": "approximate",
+   "place": "England",
+   "description": "The translation linked with John Wycliffe and his followers.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "These editors place the dates of the versions in 1382 and 1388."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-constance",
+   "tradition": "christian",
+   "title": "Council of Constance",
+   "startYear": 1414,
+   "endYear": 1414,
+   "dating": "recorded",
+   "place": "Constance",
+   "description": "It ends the schism and elects one pope, Martin V, in 1417.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The Council of Constance. 1414-1418."
+    }
+   ]
+  },
+  {
+   "id": "event:jan-hus-burned",
+   "tradition": "christian",
+   "title": "Jan Hus is burned",
+   "startYear": 1415,
+   "endYear": 1415,
+   "dating": "recorded",
+   "place": "Constance",
+   "description": "The Czech preacher had come under a promise of safe conduct.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "He was the head of the commission which tried Huss in matters of faith, June 7, 8, 1415, and was present when the sentence of death was passed upon that Reformer."
+    }
+   ]
+  },
+  {
+   "id": "event:joan-of-arc",
+   "tradition": "christian",
+   "title": "Joan of Arc is burned",
+   "startYear": 1431,
+   "endYear": 1431,
+   "dating": "recorded",
+   "place": "Rouen",
+   "description": "A later court clears her, and in 1920 she is named a saint.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "was only twenty when she was burnt at the stake on the streets of Rouen, 1431"
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-florence",
+   "tradition": "christian",
+   "title": "Council of Florence",
+   "startYear": 1439,
+   "endYear": 1439,
+   "dating": "recorded",
+   "place": "Florence",
+   "description": "Greek and Latin bishops sign a union. It does not last.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "On July 6, 1439, the articles were publicly read in the cathedral of Florence"
+    }
+   ]
+  },
+  {
+   "id": "event:gutenberg-bible",
+   "tradition": "christian",
+   "title": "The Gutenberg Bible",
+   "startYear": 1455,
+   "endYear": 1455,
+   "dating": "approximate",
+   "place": "Mainz",
+   "description": "The first Bible printed in Europe with movable type.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The first printed Latin Bible, which appeared at Mainz without date and in two volumes, belongs before 1455"
+    }
+   ]
+  },
+  {
+   "id": "event:spanish-inquisition",
+   "tradition": "christian",
+   "title": "The Spanish Inquisition is approved",
+   "startYear": 1478,
+   "endYear": 1478,
+   "dating": "recorded",
+   "place": "Spain",
+   "description": "It is aimed first at Jews who had been baptized.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The Spanish Inquisition received his solemn sanction in 1478."
+    }
+   ]
+  },
+  {
+   "id": "event:savonarola-executed",
+   "tradition": "christian",
+   "title": "Savonarola is executed",
+   "startYear": 1498,
+   "endYear": 1498,
+   "dating": "recorded",
+   "place": "Florence",
+   "description": "The friar had preached against the pope and the city’s luxury.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Savonarola, born in Ferrara Sept. 21, 1452, died in Florence May 23, 1498"
+    }
+   ]
+  },
+  {
+   "id": "event:erasmus-greek-testament",
+   "tradition": "christian",
+   "title": "Erasmus publishes the Greek New Testament",
+   "startYear": 1516,
+   "endYear": 1516,
+   "dating": "recorded",
+   "place": "Basel",
+   "description": "Luther and Tyndale translate from later editions of it.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The appearance of Erasmus' edition of the Greek Testament at Basel, 1516, marked an epoch"
+    }
+   ]
+  },
+  {
+   "id": "event:ninety-five-theses",
+   "tradition": "christian",
+   "title": "Luther’s Ninety-five Theses",
+   "startYear": 1517,
+   "endYear": 1517,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "He challenges the sale of indulgences.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "The Ninety-five Theses. Oct. 31, 1517."
+    }
+   ]
+  },
+  {
+   "id": "event:diet-of-worms",
+   "tradition": "christian",
+   "title": "Luther at the Diet of Worms",
+   "startYear": 1521,
+   "endYear": 1521,
+   "dating": "recorded",
+   "place": "Worms",
+   "description": "Before the emperor, he refuses to take back his writings.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "On the 28th of January, 1521, Charles V. opened his first Diet at Worms."
+    }
+   ]
+  },
+  {
+   "id": "event:luther-new-testament",
+   "tradition": "christian",
+   "title": "Luther’s German New Testament",
+   "startYear": 1522,
+   "endYear": 1522,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "The first printing sells out within months.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "Of the first edition, Sept. 22, 1522, five thousand copies were printed and sold before December of the same year"
+    }
+   ]
+  },
+  {
+   "id": "event:peasants-war",
+   "tradition": "christian",
+   "title": "The Peasants’ War",
+   "startYear": 1525,
+   "endYear": 1525,
+   "dating": "recorded",
+   "place": "Germany",
+   "description": "Peasants quote the Bible for their rights. Luther turns against them, and the princes crush them.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "In 1525 it extended gradually all over South-Western and Central Germany."
+    }
+   ]
+  },
+  {
+   "id": "event:first-anabaptists",
+   "tradition": "christian",
+   "title": "The first Anabaptist baptisms",
+   "startYear": 1525,
+   "endYear": 1525,
+   "dating": "recorded",
+   "place": "Zurich",
+   "description": "They baptize only believers. Mennonites and Amish come from this movement.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "The first case was the rebaptism of Blaurock by Grebel in February, 1525"
+    }
+   ]
+  },
+  {
+   "id": "event:tyndale-new-testament",
+   "tradition": "christian",
+   "title": "Tyndale’s English New Testament",
+   "startYear": 1526,
+   "endYear": 1526,
+   "dating": "recorded",
+   "place": "Worms",
+   "description": "Translated from Greek and smuggled into England.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Tyndale's English New Testament was published in 1526"
+    }
+   ]
+  },
+  {
+   "id": "event:name-protestant",
+   "tradition": "christian",
+   "title": "The protest at Speyer",
+   "startYear": 1529,
+   "endYear": 1529,
+   "dating": "recorded",
+   "place": "Speyer",
+   "description": "The name “Protestant” comes from it.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "It became the birthplace of the name \"Protestants\" in 1529."
+    }
+   ]
+  },
+  {
+   "id": "event:marburg-colloquy",
+   "tradition": "christian",
+   "title": "Luther and Zwingli meet at Marburg",
+   "startYear": 1529,
+   "endYear": 1529,
+   "dating": "recorded",
+   "place": "Marburg",
+   "description": "They agree on almost everything, but not on the Lord’s Supper.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "the Marburg Conference of 1529 could not remove, although Luther and Zwingli agreed in fourteen and a half out of fifteen articles of faith"
+    }
+   ]
+  },
+  {
+   "id": "event:augsburg-confession",
+   "tradition": "christian",
+   "title": "The Augsburg Confession",
+   "startYear": 1530,
+   "endYear": 1530,
+   "dating": "recorded",
+   "place": "Augsburg",
+   "description": "The Lutheran statement of faith is read to the emperor.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "Early in May, 1530, the Emperor crossed the Alps on his way to the Diet of Augsburg, which was to decide the fate of Lutheranism in Germany."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-zwingli",
+   "tradition": "christian",
+   "title": "Zwingli dies in battle",
+   "startYear": 1531,
+   "endYear": 1531,
+   "dating": "recorded",
+   "place": "Kappel, Switzerland",
+   "description": "The Zurich reformer falls in a war between Swiss cantons.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Cappel has become famous by the battle of 1531 and the death of Zwingli."
+    }
+   ]
+  },
+  {
+   "id": "event:act-of-supremacy",
+   "tradition": "christian",
+   "title": "England’s church leaves Rome",
+   "startYear": 1534,
+   "endYear": 1534,
+   "dating": "recorded",
+   "place": "England",
+   "description": "The Act of Supremacy makes Henry VIII its head.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "he Act of Supremacy, 1534"
+    }
+   ]
+  },
+  {
+   "id": "event:luther-bible",
+   "tradition": "christian",
+   "title": "Luther’s whole Bible",
+   "startYear": 1534,
+   "endYear": 1534,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "It shapes the German language.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "was completed in 1534, and printed with numerous woodcuts"
+    }
+   ]
+  },
+  {
+   "id": "event:fall-of-munster",
+   "tradition": "christian",
+   "title": "The Münster kingdom falls",
+   "startYear": 1535,
+   "endYear": 1535,
+   "dating": "recorded",
+   "place": "Münster",
+   "description": "Radical Anabaptists had ruled the city. Later Anabaptists turn to peace.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1920",
+     "text": "after horrible sufferings had been inflicted on the population, taken by storm on June 25, 1535"
+    }
+   ]
+  },
+  {
+   "id": "event:calvin-institutes",
+   "tradition": "christian",
+   "title": "Calvin’s Institutes",
+   "startYear": 1536,
+   "endYear": 1536,
+   "dating": "recorded",
+   "place": "Basel",
+   "description": "The leading book of Reformed Christianity.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "The Institutes (Latin and French), first published at Basel, 1536"
+    }
+   ]
+  },
+  {
+   "id": "event:jesuits-approved",
+   "tradition": "christian",
+   "title": "The Jesuits are approved",
+   "startYear": 1540,
+   "endYear": 1540,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Ignatius of Loyola leads the new order.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1920",
+     "text": "Ignatius drafted the constitution [Sidenote: September 27, 1540] for a new order which was handed to the pope by Contarini and approved"
+    }
+   ]
+  },
+  {
+   "id": "event:xavier-in-goa",
+   "tradition": "christian",
+   "title": "Francis Xavier reaches Goa",
+   "startYear": 1542,
+   "endYear": 1542,
+   "dating": "recorded",
+   "place": "Goa, India",
+   "description": "He goes on to preach in Japan.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1920",
+     "text": "The pope made him his vicar for all the lands bathed by the Indian Ocean, [Sidenote: May, 1542] and the king of Portugal gave him official sanction and support. Arriving at Goa"
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-trent",
+   "tradition": "christian",
+   "title": "The Council of Trent opens",
+   "startYear": 1545,
+   "endYear": 1545,
+   "dating": "recorded",
+   "place": "Trent",
+   "description": "Until 1563 it defines Catholic teaching and reforms the clergy.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1920",
+     "text": "Delay still interfered with the opening of the assembly, which did not take place until December 15, 1545."
+    }
+   ]
+  },
+  {
+   "id": "event:book-of-common-prayer",
+   "tradition": "christian",
+   "title": "The Book of Common Prayer",
+   "startYear": 1549,
+   "endYear": 1549,
+   "dating": "recorded",
+   "place": "England",
+   "description": "Worship in English for the Church of England.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1920",
+     "text": "[Sidenote: Book of Common Prayer, 1549] Next came the preparation of an English liturgy."
+    }
+   ]
+  },
+  {
+   "id": "event:servetus-burned",
+   "tradition": "christian",
+   "title": "Servetus is burned in Geneva",
+   "startYear": 1553,
+   "endYear": 1553,
+   "dating": "recorded",
+   "place": "Geneva",
+   "description": "He had denied the Trinity. Calvin supported his death.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "He followed Servetus to the stake (Oct. 27, 1553)"
+    }
+   ]
+  },
+  {
+   "id": "event:peace-of-augsburg",
+   "tradition": "christian",
+   "title": "The Peace of Augsburg",
+   "startYear": 1555,
+   "endYear": 1555,
+   "dating": "recorded",
+   "place": "Augsburg",
+   "description": "Each German ruler chooses Catholic or Lutheran for the land.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1920",
+     "text": "[Sidenote: Religious Peace of Augsburg, September 25, 1555]"
+    }
+   ]
+  },
+  {
+   "id": "event:thirty-nine-articles",
+   "tradition": "christian",
+   "title": "The Thirty-nine Articles",
+   "startYear": 1563,
+   "endYear": 1563,
+   "dating": "recorded",
+   "place": "England",
+   "description": "The Church of England’s statement of belief.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1920",
+     "text": "[Sidenote: The Thirty-nine Articles 1563]"
+    }
+   ]
+  },
+  {
+   "id": "event:netherlands-iconoclasm",
+   "tradition": "christian",
+   "title": "Image breaking in the Netherlands",
+   "startYear": 1566,
+   "endYear": 1566,
+   "dating": "recorded",
+   "place": "The Netherlands",
+   "description": "Crowds strip churches, and a long revolt against Spain follows.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1920",
+     "text": "burst into an iconoclastic riot, [Sidenote: August 11, 1566] first among the unemployed at Armentieres, but spreading rapidly to Antwerp"
+    }
+   ]
+  },
+  {
+   "id": "event:saint-bartholomews-day",
+   "tradition": "christian",
+   "title": "The St. Bartholomew’s Day massacre",
+   "startYear": 1572,
+   "endYear": 1572,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "Thousands of French Protestants are killed.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1920",
+     "text": "Her first attempt to have Coligny assassinated [Sidenote: August 22, 1572] aroused the anger of the Huguenot leaders"
+    },
+    {
+     "source": "smith-1920",
+     "text": "[Sidenote: Massacre of St. Bartholomew, August 24, to October 3]"
+    }
+   ]
+  },
+  {
+   "id": "event:edict-of-nantes",
+   "tradition": "christian",
+   "title": "The Edict of Nantes",
+   "startYear": 1598,
+   "endYear": 1598,
+   "dating": "recorded",
+   "place": "Nantes",
+   "description": "France lets Protestants worship. It is withdrawn in 1685.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1920",
+     "text": "[Sidenote: Edict of Nantes, April 13, 1598]"
+    }
+   ]
+  }
+ ]
+}
