@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LegalDocumentSections } from "@/app/components/legal-document-sections";
 import { InformationPageHeading, informationLinkClass } from "@/app/components/information-page-heading";
+import { hadeethEncAvailable } from "@/lib/hadeethenc-catalog";
 import { LEGAL_DOCUMENTS, documentBySlug } from "@/lib/legal";
 import { currentPrivacyPublication, preparedPrivacyCutover } from "@/lib/privacy-publication";
 import { createClient } from "@/lib/supabase/server";
@@ -62,7 +63,14 @@ function LegalPage({ document: doc }: { document: NonNullable<ReturnType<typeof 
         ))}
       </nav>
       <LegalDocumentSections document={doc} />
-      {doc.slug==="attributions"&&<section className="grid gap-2 rounded-2xl bg-md-surface-container p-4 text-sm leading-6" aria-label="Additional research data credits">
+      {doc.slug==="attributions"&&<section className="grid gap-2 rounded-2xl bg-md-surface-container p-4 text-sm leading-6" aria-label="More text and research credits">
+        <h2 className="text-base font-semibold">Quran</h2>
+        <p>Arabic: <a className="text-md-primary underline" href="https://github.com/telota/corpus-coranicum-tei" target="_blank" rel="noreferrer">Corpus Coranicum Project</a>, Cairo 1924 edition (Ḥafṣ ʿan ʿĀṣim), ed. Michael Marx, © Berlin-Brandenburg Academy of Sciences and Humanities 2024, <a className="text-md-primary underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>. The words are unchanged, with spaces added between them. The Arabic text stays under that license.</p>
+        <p>English and surah titles: translation by Talal Itani, <a className="text-md-primary underline" href="https://clearquran.com/download/" target="_blank" rel="noreferrer">ClearQuran.com</a>, Allah Edition, October 9, 2026, <a className="text-md-primary underline" href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noreferrer">CC BY-ND 4.0</a>. Shown unchanged.</p>
+        <h2 className="text-base font-semibold">Book of Mormon</h2>
+        <p>The <a className="text-md-primary underline" href="https://www.josephsmithpapers.org/paper-summary/book-of-mormon-1830/254" target="_blank" rel="noreferrer">1830 Palmyra edition</a> and the <a className="text-md-primary underline" href="https://archive.org/details/bookofmormonacco00bookuoft" target="_blank" rel="noreferrer">1920 Salt Lake City edition</a> are in the public domain in the United States. Digitized by <a className="text-md-primary underline" href="https://github.com/BYU-ODH/OpenScripture/tree/5bb892306b4cf27e6aabd2f675fb67bbbc57eb5d" target="_blank" rel="noreferrer">BYU OpenScripture</a>, WordCruncher and BYU Office of Digital Humanities, <a className="text-md-primary underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Modern verse numbers are used, without the 1981 and 2013 headings and footnotes.</p>
+        {hadeethEncAvailable()&&<><h2 className="text-base font-semibold">Hadith</h2>
+        <p>Arabic (v1.8.0) and English (v1.25.0) from <a className="text-md-primary underline" href="https://hadeethenc.com/en/home" target="_blank" rel="noreferrer">HadeethEnc.com</a>, used under the publisher’s <a className="text-md-primary underline" href="https://hadeethenc.com/en/api-docs" target="_blank" rel="noreferrer">terms</a>. A selected collection, shown unchanged.</p></>}
         <h2 className="text-base font-semibold">People and places research</h2>
         <p>Adapted from <a className="text-md-primary underline" href="https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c" target="_blank" rel="noreferrer">STEPBible TIPNR</a>, created by STEPBible.org based on work at Tyndale House Cambridge, and <a className="text-md-primary underline" href="https://github.com/openbibleinfo/Bible-Geocoding-Data/tree/7eb18a5ee62f27b9b93bd6689ea272d76dd23b8f" target="_blank" rel="noreferrer">OpenBible.info Bible Geocoding Data</a>, both <a className="text-md-primary underline" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>. Eligible modern point coordinates derive from <a className="text-md-primary underline" href="https://www.wikidata.org/wiki/Wikidata:Licensing" target="_blank" rel="noreferrer">Wikidata structured data</a> (CC0). The adapted data excludes raw source prose, third-party maps and images, and unresolved verse mappings.</p>
         <Link href="/research/people-places" className={informationLinkClass}>Browse the research catalog</Link>

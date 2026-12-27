@@ -15,6 +15,9 @@ Branch `claude/first-tap`, from main. No migration. On a phone, a tap on a verse
 ### Commentary panel at double text size, awaiting review
 Branch `claude/large-text-commentary`, from main. No migration. On a phone with text at 200%, the Commentary panel and its editor now wrap instead of running off the side of the screen. Normal size looks the same. (#731)
 
+### Quran, Book of Mormon and hadith credits, awaiting review
+Branch `claude/text-credits`, from main. No migration, and no new legal version, so nobody is asked to accept anything. The Attributions page now names the exact editions, sources and licenses of the Quran (Arabic and English), the Book of Mormon (1830 and 1920) and, where it is switched on, the hadith collection. The legal test fails if an imported text is ever missing from the page. (#500)
+
 ## December 25, 2026
 
 ### Google Analytics with countries, devices and returning visitors, awaiting review

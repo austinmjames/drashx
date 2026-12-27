@@ -121,6 +121,15 @@ function main() {
   assert(mail.some((token) => token.kind === "text" && token.text === "."), "email link swallowed sentence punctuation");
   const attribution = documentBySlug("attributions");
   if (!attribution) throw new Error("attributions document is missing");
+  // Every imported text is credited on the page, with its source and, where it has one, its license.
+  const credits = JSON.stringify(attribution) + readFileSync("app/legal/[slug]/page.tsx", "utf8");
+  type Edition = { title: string; sourceUrl: string; license: string; baseTranslation?: Edition };
+  const imported = JSON.parse(readFileSync("data/texts/manifest.json", "utf8")).works as Edition[];
+  for (const edition of imported.flatMap((work) => [work, ...(work.baseTranslation ? [work.baseTranslation] : [])])) {
+    assert(credits.includes(edition.sourceUrl), `${edition.title} is not credited on the attributions page`);
+    const license = /^cc-(by(?:-sa|-nd)?)-(\d\.\d)$/.exec(edition.license);
+    if (license) assert(credits.includes(`CC ${license[1].toUpperCase()} ${license[2]}`), `${edition.title} is missing its license`);
+  }
   const attributionLinks = tokenizeLegalText(documentBody(attribution)).filter(
     (token) => token.kind === "link",
   );
