@@ -2,7 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { documentBody, documentBySlug, requiredDocuments, type LegalDocument } from "./legal";
 import { reviewedAnalyticsPublication, reviewedAnalyticsDisclosure } from "./analytics-policy-manifest.mjs";
-import { analyticsNotice, messagesNotice, messagesPublication } from "./privacy-notices";
+import { analyticsNotice, analyticsTagNotice, analyticsTagPublication, messagesNotice, messagesPublication } from "./privacy-notices";
 import type { ApprovedPublication } from "./privacy-notices";
 import { selectPrivacyForCutover } from "./privacy-cutover.mjs";
 import { loadEffectivePrivacyPublication } from "../supabase/review/load-effective-privacy-publication.mjs";
@@ -28,10 +28,10 @@ export async function currentPrivacyPublication(client: SupabaseClient | null): 
   if (!legacy?.requiresAcceptance || legacy.version !== legacyPrivacyVersion) return null;
   if (!reviewed) return legacy;
   if (!disclosure || !client || reviewed.version <= legacyPrivacyVersion) return null;
-  const analytics = analyticsNotice(legacy, reviewed, disclosure), messages = analytics && messagesNotice(analytics);
-  if (!analytics || !messages) return null;
+  const analytics = analyticsNotice(legacy, reviewed, disclosure), messages = analytics && messagesNotice(analytics), tag = messages && analyticsTagNotice(messages);
+  if (!analytics || !messages || !tag) return null;
   // Every approved version stays known, so the site keeps working before and after a new one is published.
-  const futures = [{ manifest: reviewed, notice: analytics }, { manifest: messagesPublication, notice: messages }];
+  const futures = [{ manifest: reviewed, notice: analytics }, { manifest: messagesPublication, notice: messages }, { manifest: analyticsTagPublication, notice: tag }];
   const active = await loadEffectivePrivacyPublication(client, [legacyArchive, ...futures.map(item => item.manifest)]);
   for (const { manifest, notice } of futures) {
     const selected = selectPrivacyForCutover(active, legacyArchive, manifest, legacy, { ...notice, body: documentBody(notice) });

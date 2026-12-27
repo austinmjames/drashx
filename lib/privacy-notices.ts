@@ -43,3 +43,29 @@ export function messagesNotice(previous: LegalDocument): LegalDocument | null {
       : item.heading === "Why we collect it" ? [...messageSections, { ...item, paragraphs: [...item.paragraphs, "We use message reports to respond to spam, harassment, and threats."] }] : [item]),
   };
 }
+
+export const analyticsTagPublication: ApprovedPublication = { version: "2026-12-26.1", publishedAt: "2026-12-26T15:00:00.000Z", title: "Privacy Policy", sha256: "9ed31cf7da7f351961928b5672d8cc33068e1062db22bac3281654163a450e9a" };
+export const analyticsTagText = [
+  "A Supabase cookie is necessary to keep you signed in.",
+  "Analytics is optional and off until you choose. Nothing is sent to Google before that. If your browser sends a Global Privacy Control signal, analytics stays off.",
+  "If you choose Basic only, we use Google Analytics to learn how many people visit, where they are, and how the site is used. Google’s tag runs in your browser and sets analytics cookies that last up to 13 months, so we can tell new visitors from returning ones. Google receives your IP address, which it uses to estimate your city, region, and country, along with your device, browser, and language, how long you stay, and general actions such as creating a project or starting an export. We name the site or campaign that brought you here only if it is a well-known one. If you are signed in, we also send a code that stands for your account. It is not your name, email address, or account number.",
+  "If you choose Allow all, we also use Google signals and Google advertising cookies. If you are signed in to Google and have turned on personalized ads there, Google may link your visits here with your Google account and add your age range, gender, and interests to our reports. We see these only as totals for groups of visitors. We keep ad personalization off, and we do not use analytics to choose or show ads.",
+  "DrashX is a site for reading scripture, so we limit what Google learns. We send only the kind of page, such as Reader or Editor. We never send Google which book or passage you read, your searches, your religion, your projects, or anything you write. Nothing is sent from invitation, sign-in confirmation, password reset, message, or settings pages.",
+  "We remember your choice in a cookie, and with your account if you are signed in. We keep a yes for 12 months and No thanks for 6 months. You can change it anytime under Analytics preferences in the footer or in Settings. Choosing No thanks stops analytics and removes its cookies from your browser. It does not delete what was already sent. You can also control Google’s use of your data at https://myadcenter.google.com, or block Google Analytics on every site with https://tools.google.com/dlpage/gaoptout.",
+];
+const googleProcessor = "Google processes the analytics described under Cookies and analytics, and may process it in the United States. How Google uses this data: https://policies.google.com/technologies/partner-sites";
+const analyticsBullet = "If analytics is on, the visit details described under Cookies and analytics.";
+
+/** 2026-12-26.1: Google's own tag, returning visitors, and age, gender and interest totals. */
+export function analyticsTagNotice(previous: LegalDocument): LegalDocument | null {
+  if (["What we collect", "Who processes it", "Cookies and analytics"].some(heading => previous.sections.filter(item => item.heading === heading).length !== 1)) return null;
+  return {
+    ...previous, version: analyticsTagPublication.version, publishedAt: analyticsTagPublication.publishedAt, title: analyticsTagPublication.title,
+    sections: previous.sections.map(item => item.heading === "Cookies and analytics" ? { ...item, paragraphs: analyticsTagText }
+      : item.heading === "What we collect" ? { ...item, bullets: [...item.bullets ?? [], analyticsBullet] }
+      : item.heading === "Who processes it" ? { ...item, paragraphs: [...item.paragraphs, googleProcessor] } : item),
+  };
+}
+export function analyticsTagVersionShown(notice: LegalDocument | null) {
+  return notice !== null && notice.version >= analyticsTagPublication.version && analyticsTagText.every(text => notice.sections.some(section => section.paragraphs.includes(text)));
+}

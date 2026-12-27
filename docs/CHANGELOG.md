@@ -17,6 +17,15 @@ Branch `claude/large-text-commentary`, from main. No migration. On a phone with 
 
 ## December 25, 2026
 
+### Google Analytics with countries, devices and returning visitors, awaiting review
+Branch `claude/analytics-tag`, from main. **Migration `20261226050000_analytics_choices.sql`, then the app, then publish `supabase/publish/2026-12-26.1-privacy.sql`.** Steps and Google settings: [analytics](analytics-privacy-review.md).
+
+- Google's own tag replaces the server-only counter, which could never report country, device, engagement or returning visitors. (#388, #142)
+- The answer is remembered for a year in a longer-lasting cookie, and with a member's account across devices. The earlier answer covered less, so everyone is asked once more. (#388)
+- Everyone is asked first: Allow all, Basic only or No thanks. Only Allow all uses Google signals and advertising cookies. Global Privacy Control keeps it off, and private pages silence it.
+- Google never receives the book, passage, search, project or person. Ad personalization is always off.
+- Removed the server relay, its request budget code and the build step that checked it.
+
 ### One notifications list, awaiting review
 Branch `claude/one-notifications-list`, from main. **Run migration `20261226020000_one_notifications_list.sql` first**; it adds functions only. It works with the reply branch and review filter switches on or off, and changes neither.
 

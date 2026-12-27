@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { analyticsPreferenceLifetime, makeAnalyticsPreference, readAnalyticsPreference,
-  canUsePublicAnalytics, mayAskAboutAnalytics, publicAnalyticsPage } from "../lib/analytics-privacy";
+  mayAskAboutAnalytics } from "../lib/analytics-privacy";
 
 const now=1_800_000_000_000;
 const allow=makeAnalyticsPreference("allow",now);
@@ -13,21 +13,13 @@ for (const value of [null,"[]","{}",'"allow"',"{broken",JSON.stringify({...allow
   JSON.stringify({...allow,choice:true}),JSON.stringify({...allow,chosenAt:0}),"a".repeat(300)]) {
   assert.equal(readAnalyticsPreference(value,now),null);
 }
-assert.equal(readAnalyticsPreference(JSON.stringify(allow),now+analyticsPreferenceLifetime),null);
-assert.deepEqual(readAnalyticsPreference(JSON.stringify(allow),now+analyticsPreferenceLifetime-1),allow);
-assert.equal(canUsePublicAnalytics(null,"home",false),false);
-assert.equal(canUsePublicAnalytics(decline,"home",false),false);
-assert.equal(canUsePublicAnalytics(allow,null,false),false);
-assert.equal(canUsePublicAnalytics(allow,"home",true),false);
-assert.equal(canUsePublicAnalytics(allow,"home",false),true);
-assert.equal(publicAnalyticsPage("/read/1-samuel/1"),"public_reader");
-for(const url of ["/account","/projects/example","/projects/example/commentary/genesis/1","/api/export",
-  "/browse/secret","/read/genesis/1?v=3","/read/genesis/1#chapter","/read/a@b/1","/u/someone","/login?next=/",
-  "//drashx.com/","/browse%2Fsecret","/api/search","/share/verse/genesis/1/1","/help/user-guide?search=note"]) {
-  assert.equal(publicAnalyticsPage(url),null,url);
+for (const pref of [allow, decline]) {
+  assert.equal(readAnalyticsPreference(JSON.stringify(pref),now+analyticsPreferenceLifetime[pref.choice]),null);
+  assert.deepEqual(readAnalyticsPreference(JSON.stringify(pref),now+analyticsPreferenceLifetime[pref.choice]-1),pref);
 }
+assert.equal(readAnalyticsPreference(JSON.stringify({...allow,version:1}),now),null,"an answer to the earlier question does not cover Google's tag");
 assert(!JSON.stringify(makeAnalyticsPreference("allow",now)).includes("identifier"));
-console.log("Analytics defaults off, rejects stale choices, honors privacy signals, and only uses fixed public page labels.");
+console.log("Analytics choices expire, and an answer to earlier wording is asked again.");
 
 import { getAnalyticsChoice, setAnalyticsChoice, subscribeAnalyticsChoice } from "../lib/analytics-preference-store";
 import { analyticsPreferenceKey } from "../lib/analytics-privacy";
@@ -42,6 +34,9 @@ const store = {
 };
 Object.defineProperty(globalThis,"window",{configurable:true,value:Object.assign(fake,{localStorage:store})});
 Object.defineProperty(globalThis,"navigator",{configurable:true,value:{globalPrivacyControl:false}});
+const jar={cookie:""};
+Object.defineProperty(globalThis,"document",{configurable:true,value:{get cookie(){return jar.cookie;},set cookie(value:string){jar.cookie=value.split(";")[0];}}});
+Object.defineProperty(globalThis,"location",{configurable:true,value:{protocol:"https:"}});
 let changes=0;
 const unsubscribe=subscribeAnalyticsChoice(()=>{changes++});
 try{
@@ -50,7 +45,11 @@ try{
   assert.equal(getAnalyticsChoice(),"allow");
   assert.equal(setAnalyticsChoice("decline"),true);
   assert.equal(getAnalyticsChoice(),"decline");
-  entries.set(analyticsPreferenceKey,JSON.stringify(makeAnalyticsPreference("allow")));
+  // Safari may clear what the page stored; the cookie still knows, and the store is put back.
+  entries.clear();
+  assert.equal(getAnalyticsChoice(),"decline");
+  entries.set(analyticsPreferenceKey,JSON.stringify(makeAnalyticsPreference("allow",Date.now()+0)));
+  jar.cookie="";
   fake.dispatchEvent(Object.assign(new Event("storage"),{key:analyticsPreferenceKey}));
   assert.equal(changes,3);
   assert.equal(getAnalyticsChoice(),"allow");
@@ -67,7 +66,7 @@ try{
   assert.equal(getAnalyticsChoice(),"decline");
 }finally{
   unsubscribe();
-  Reflect.deleteProperty(globalThis,"window");
+  for(const name of ["window","document","location"])Reflect.deleteProperty(globalThis,name);
   if(priorNavigator)Object.defineProperty(globalThis,"navigator",priorNavigator);
 }
 console.log("Analytics preference store stays off with blocked storage and supports local and cross-tab withdrawal.");
