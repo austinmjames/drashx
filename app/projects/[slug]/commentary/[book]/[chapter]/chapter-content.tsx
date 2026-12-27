@@ -330,10 +330,11 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const endChoices = alternate ? loaded.verses.filter(row => row.number >= verse.number).map(row => ({value: row.number, label: verseLabel(row.number)})) : undefined;
     const targetReference = `${displayTitle} ${verseLabel(verse.number)}`;
     const canReorder = canReorderProjectCommentary(access, entries.map(entry => entry.author_id), user.id);
+    const canAdd = Boolean(verseId) && access.allows("add_commentary");
+    const empty = !entries.length && <p className="text-sm text-fg-secondary">No commentary on this verse yet.</p>;
     panels[verse.osisId] = <>
-      <h2 className="font-display text-xl font-semibold">{targetReference}</h2>
-      {!entries.length && <p className="text-sm text-fg-secondary">No commentary on this verse yet.</p>}
-      {verseId && (access.allows("add_commentary") || entries.length > 0) && <CommentaryOrder draftIdentity={access.allows("add_commentary") ? {accountId:user.id,projectId:project.id} : undefined} verse={verseId} targetReference={targetReference} canEdit={canReorder} canAdd={access.allows("add_commentary")} endChoices={endChoices} action={studio} searchArticles={searchArticles} sources={sources} readOrder={readCommentaryOrder.bind(null, route, verseId)} items={entries.map(entry => {
+      {!canAdd && <><h2 className="font-display text-xl font-semibold">{targetReference}</h2>{empty}</>}
+      {verseId && (canAdd || entries.length > 0) && <CommentaryOrder empty={empty} draftIdentity={access.allows("add_commentary") ? {accountId:user.id,projectId:project.id} : undefined} verse={verseId} targetReference={targetReference} canEdit={canReorder} canAdd={canAdd} endChoices={endChoices} action={studio} searchArticles={searchArticles} sources={sources} readOrder={readCommentaryOrder.bind(null, route, verseId)} items={entries.map(entry => {
         const endVerse = verseRows?.find(row => row.id === entry.end_verse_id)?.number ?? verse.number;
         const replies = [...(entry.project_commentary_discussions ?? [])].sort((a, b) => a.id - b.id);
         const threadRows=replies.map(row=>({...row,discussionId:entry.id,parentId:row.reply_to_id??null,rootId:row.thread_root_id??null,createdAt:row.created_at,resolvedAt:row.resolved_at}));
