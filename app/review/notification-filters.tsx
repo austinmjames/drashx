@@ -10,12 +10,12 @@ import { Switch } from "@/app/components/switch";
 import { notificationsHref, notificationTypes, type NotificationQuery, type NotificationType } from "@/lib/notifications";
 
 type Choice = { value: string; label: string };
-const typeNames: Record<NotificationType, string> = { reply: "Replies", mention: "Mentions", update: "Project updates", comment: "Comments" };
+const typeNames: Record<NotificationType, string> = { reply: "Replies", mention: "Mentions", update: "Project updates", comment: "Comments", status: "Status updates" };
 const any = "";
 
 /** Needs attention, and a filter sheet for everything else. Each choice shows at once and updates the list behind;
  * the address and the server's answer stay the source of truth. */
-export function NotificationFilters({ query, people, projects }: { query: NotificationQuery; people: Choice[]; projects: Choice[] }) {
+export function NotificationFilters({ query, people, projects, statusAvailable }: { query: NotificationQuery; people: Choice[]; projects: Choice[]; statusAvailable: boolean }) {
   const router = useRouter(), [pending, start] = useTransition(), [shown, show] = useOptimistic(query), [open, setOpen] = useState(false);
   const change = (next: Partial<NotificationQuery>) => start(() => { const wanted = { ...shown, ...next }; show(wanted); router.push(notificationsHref(wanted), { scroll: false }); });
   const used = [shown.person, shown.only, shown.type, shown.unread].filter(Boolean).length, label = used ? `Filter notifications, ${used} on` : "Filter notifications";
@@ -33,7 +33,7 @@ export function NotificationFilters({ query, people, projects }: { query: Notifi
       <div className="grid gap-3 pb-2">
         {pick("Person", "Everyone", shown.person, people, person => change({ person }))}
         {shown.scope === "all" && projects.length > 1 && pick("Project", "All projects", shown.only?.toString(), projects, only => change({ only: only ? Number(only) : undefined }))}
-        {pick("Type", "All types", shown.type, notificationTypes.map(value => ({ value, label: typeNames[value] })), type => change({ type: type as NotificationType | undefined }))}
+        {pick("Type", "All types", shown.type, notificationTypes.filter(value => value !== "status" || (statusAvailable && shown.scope === "all")).map(value => ({ value, label: typeNames[value] })), type => change({ type: type as NotificationType | undefined }))}
         <Switch label="Unread only" checked={!!shown.unread} onChange={unread => change({ unread })} />
         {used > 0 && <button type="button" onClick={() => change({ person: undefined, only: undefined, type: undefined, unread: undefined })} className={`${actionButtonClass("quiet")} justify-self-start -ms-2`}>Clear filters</button>}
       </div>
