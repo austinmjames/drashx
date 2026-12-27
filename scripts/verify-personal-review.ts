@@ -37,3 +37,33 @@ for(const bad of [null,{items:[]},{items:[reply],waiting:-1,people:[],projects:[
 const at=Date.parse("2026-12-26T12:00:00Z");
 for(const [iso,shown] of [["2026-12-26T11:59:30Z","just now"],["2026-12-26T11:28:00Z","32 min ago"],["2026-12-26T09:00:00Z","3 hr ago"],["2026-12-25T10:00:00Z","1 day ago"],["2026-12-24T10:00:00Z","last Thursday"],["2026-12-19T10:00:00Z","1 week ago"],["2026-12-10T10:00:00Z","2 weeks ago"],["2026-11-01T10:00:00Z","Nov 1, 2026"],["2026-12-26T12:05:00Z","just now"]])assert.equal(timeAgo(iso,at,"UTC"),shown);
 console.log("Mention selection, notification address, exact return and decoding passed.");
+
+// Followed public statuses have no project, exist only while the capability is enabled, and use UUID keys (#657).
+const status={...reply,key:"status:"+uuid,kind:"status",project_id:null,project_slug:null,project_title:"",item_title:"Public author",author_id:user,snippet:"A new status",resolved:false,mentioned:false,direct_reply:false};
+const statusEnvelope={items:[status],waiting:1,status_enabled:true,people:[{id:user,project_id:null,public_name:"Public author"}],projects:[]};
+const statusPage=decodeNotifications(statusEnvelope)!;
+assert.equal(statusPage.statusAvailable,true);
+assert.equal(statusPage.items[0].projectId,null);
+assert.equal(statusPage.items[0].snippet,"A new status");
+assert.deepEqual(statusPage.people,[{id:user,projectId:null,publicName:"Public author"}]);
+assert.deepEqual(statusPage.projects,[]);
+assert.equal(page.statusAvailable,false,"legacy response safely hides the new filter");
+assert.equal(notificationKey(status.key),status.key);
+assert.equal(notificationKey("status:1"),null);
+assert.equal(decodeNotifications({...statusEnvelope,status_enabled:false}),null);
+for(const bad of [{...status,project_id:1},{...status,project_slug:"unexpected"},{...status,project_title:"unexpected"},{...status,author_id:null},{...status,snippet:null},{...status,resolved:true},{...status,mentioned:true},{...status,direct_reply:true}])assert.equal(decodeNotifications({...statusEnvelope,items:[bad]}),null);
+const statusQuery=parseNotificationQuery({type:"status",before,beforeKey:status.key});
+assert.equal(statusQuery.type,"status");assert.equal(statusQuery.beforeKey,status.key);
+assert.deepEqual(parseNotificationQuery(Object.fromEntries(new URL(notificationsHref(statusQuery),"https://drashx.com").searchParams)),statusQuery);
+console.log("Followed-status notification flag, global author, row validation and cursor passed.");
+
+// Followed status uses validated public artwork only. Legacy/project rows ignore a status look.
+const defaultLook={"face":"broad","skin":"warm","marks":"none","age":"0","blush":"3","noseSize":"3","hair":"tousled","hairColor":"brown","sidelocks":"none","beard":"none","mustache":"none","beardColor":"brown","brows":"natural","browHeight":"3","eyes":"open","eyeSize":"3","mouth":"gentle","mouthSize":"3","lipColor":"none","glasses":"none","glassesColor":"ink","glassesSecond":"ink","hat":"none","hatColor":"ink","hatSecond":"gray","outfit":"sweater","outfitColor":"blue","outfitSecond":"white","necklace":"none","ears":"none","extra":"none","background":"gray"};
+const statusWithLook = (avatar_look: unknown) => decodeNotifications({...statusEnvelope,items:[{...status,avatar_look}]})!.items[0].statusAvatar;
+assert.equal(statusWithLook(defaultLook)?.hair,"tousled");
+assert.equal(statusWithLook(defaultLook)?.outfit,"sweater");
+for(const malformed of [null,"bad",[]])assert.equal(statusWithLook(malformed),undefined);
+assert.equal(statusWithLook({...defaultLook,hat:"not-a-hat"})?.hat,"none");
+assert.equal(statusWithLook({...defaultLook,hat:"not-a-hat"})?.hair,"tousled");
+assert.equal(decodeNotifications({items:[{...reply,avatar_look:defaultLook}],waiting:1,people:[],projects:[]})!.items[0].statusAvatar,undefined);
+console.log("Followed-status public avatar validation and legacy isolation passed.");

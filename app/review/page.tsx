@@ -1,4 +1,4 @@
-import { AtSign, ChevronRight, Megaphone, MessageCircle, Reply } from "lucide-react";
+import { AtSign, ChevronRight, Megaphone, MessageCircle, Reply, UserRound } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -57,7 +57,7 @@ async function Notifications({ searchParams }: { searchParams: Search }) {
   const items = page?.items.slice(0, pageSize) ?? [], last = items.at(-1);
 
   const people = new Map<string, Person>(), now = new Date().getTime();
-  await Promise.all([...new Set([...items.filter(item => item.authorId).map(item => item.projectId), ...page?.people.map(person => person.projectId) ?? []])].map(async id => {
+  await Promise.all([...new Set([...items.filter(item => item.authorId).map(item => item.projectId), ...page?.people.map(person => person.projectId) ?? []])].filter((id): id is number => id !== null).map(async id => {
     const [names, looks] = await Promise.all([supabase.rpc("studio_member_names", { p_project: id }), supabase.rpc("studio_member_looks", { p_project: id })]);
     const name = memberNames(names.error ? null : names.data), avatar = memberAvatars(looks.error ? null : looks.data);
     for (const person of new Set([...name.keys(), ...avatar.keys()])) people.set(`${id}:${person}`, { name: name.get(person), avatar: avatar.get(person) });
@@ -65,17 +65,17 @@ async function Notifications({ searchParams }: { searchParams: Search }) {
   const badges = new Map(projects.map(project => [project.slug, project.badge]));
 
   const first: NotificationQuery = { ...query, before: undefined, beforeKey: undefined };
-  const authors = (page?.people ?? []).flatMap(({ id, projectId }) => { const name = people.get(`${projectId}:${id}`)?.name; return name ? [{ value: id, label: name }] : []; }).sort((a, b) => a.label.localeCompare(b.label));
+  const authors = (page?.people ?? []).flatMap(({ id, projectId, publicName }) => { const name = people.get(`${projectId}:${id}`)?.name ?? publicName; return name ? [{ value: id, label: name }] : []; }).sort((a, b) => a.label.localeCompare(b.label));
   const narrow = query.unread || query.type || query.person || query.only;
   const scopes = [{ scope: "project", label: "This project" }, { scope: "all", label: "All projects" }] as const;
   return <main className={pageFrame()}>
     <PageHeader title="Notifications" actions={messages && <MessagesLink unread={messages.unread} />} />
     {current && <nav aria-label="Notification projects" className={`${segmentTrackClass} flex`}>
-      {scopes.map(({ scope, label }) => <PendingRouteLink key={scope} className={`${segmentClass} flex-1`} href={notificationsHref({ ...first, scope, ...(scope === "project" ? { only: undefined } : {}) })} prefetch={false} aria-current={query.scope === scope ? "page" : undefined}>
+      {scopes.map(({ scope, label }) => <PendingRouteLink key={scope} className={`${segmentClass} flex-1`} href={notificationsHref({ ...first, scope, ...(scope === "project" ? { only: undefined, ...(first.type === "status" ? {type:undefined} : {}) } : {}) })} prefetch={false} aria-current={query.scope === scope ? "page" : undefined}>
         {label}{query.scope === scope && !!page?.waiting && ` (${page.waiting})`}
       </PendingRouteLink>)}
     </nav>}
-    <NotificationFilters query={first} people={authors} projects={(page?.projects ?? []).map(project => ({ value: String(project.id), label: project.title }))} />
+    <NotificationFilters query={first} statusAvailable={page?.statusAvailable === true} people={authors} projects={(page?.projects ?? []).map(project => ({ value: String(project.id), label: project.title }))} />
     {params.notice === "unavailable" && <StatusNotice tone="warning">That notification is no longer available.</StatusNotice>}
     {!page ? <StatusNotice tone="error" retry>Notifications could not be loaded.</StatusNotice>
       : !items.length ? <ReviewStateCard caughtUp>{narrow ? "Nothing matches these filters." : query.attention ? "Nothing needs your attention." : "No notifications yet."}</ReviewStateCard>
@@ -88,24 +88,24 @@ async function Notifications({ searchParams }: { searchParams: Search }) {
 }
 
 function Row({ item, query, now, person, badge }: { item: NotificationItem; query: NotificationQuery; now: number; person?: Person; badge?: ProjectBadgeStyle }) {
-  const reply = item.kind === "commentary" || item.kind === "article";
-  const what = item.kind === "update" ? "Project update" : item.kind === "comment" ? "New comment" : `${person?.name ?? "A collaborator"} ${item.toMe ? "replied to you" : item.mentioned ? "mentioned you" : "replied"}`;
+  const reply = item.kind === "commentary" || item.kind === "article", status = item.kind === "status";
+  const what = status ? `${item.title} posted a status update` : item.kind === "update" ? "Project update" : item.kind === "comment" ? "New comment" : `${person?.name ?? "A collaborator"} ${item.toMe ? "replied to you" : item.mentioned ? "mentioned you" : "replied"}`;
   const place = item.kind === "article" ? `Article: ${item.title}` : item.place;
-  const Icon = item.kind === "update" ? Megaphone : item.kind === "comment" ? MessageCircle : item.mentioned && !item.toMe ? AtSign : Reply;
+  const Icon = status ? UserRound : item.kind === "update" ? Megaphone : item.kind === "comment" ? MessageCircle : item.mentioned && !item.toMe ? AtSign : Reply;
   return <li id={notificationAnchor(item.key)} data-notification={item.kind} className="scroll-mt-24"><form action={openNotification}>
     <input type="hidden" name="key" value={item.key} />
     {[...new URL(notificationsHref(query), "https://drashx.com").searchParams].map(([name, value]) => <input key={name} type="hidden" name={name} value={value} />)}
     <PendingSubmitButton preserveContent pendingLabel="Opening…" className="flex min-h-14 w-full min-w-0 items-start gap-3 rounded-xl px-2 py-3 text-start hover:bg-md-surface-container focus-visible:outline-2 focus-visible:outline-focus-ring">
-      {query.scope === "all" && <span data-notification-project className="grid h-9 shrink-0 place-items-center"><ProjectBadge slug={item.projectSlug ?? item.projectTitle} name={item.projectTitle} badge={badge} /></span>}
-      {reply ? <span className="relative shrink-0"><ProfileAvatar style={person?.avatar} fallback={person?.name && [...person.name][0]} className="size-9" />
+      {!status && query.scope === "all" && <span data-notification-project className="grid h-9 shrink-0 place-items-center"><ProjectBadge slug={item.projectSlug ?? item.projectTitle} name={item.projectTitle} badge={badge} /></span>}
+      {reply || status ? <span className="relative shrink-0"><ProfileAvatar style={status ? item.statusAvatar : person?.avatar} fallback={status ? [...item.title][0] : person?.name && [...person.name][0]} className="size-9" />
         <span data-notification-type className="absolute -bottom-1 -end-1 grid size-5 place-items-center rounded-full border-2 border-canvas bg-md-surface-high text-fg-primary"><Icon className="size-3" aria-hidden="true" /></span></span>
         : <span data-notification-type className="grid size-9 shrink-0 place-items-center rounded-full bg-md-surface-high text-fg-secondary"><Icon className="size-4" aria-hidden="true" /></span>}
       <span className="grid min-w-0 flex-1 gap-0.5">
         <span className="flex items-baseline justify-between gap-3"><span className="min-w-0 text-sm font-semibold wrap-anywhere"><bdi>{what}</bdi>{item.resolved && <span className="text-xs font-normal text-fg-secondary"> · Resolved</span>}</span>
           <span className="shrink-0 text-xs text-fg-secondary"><AgoTime iso={item.createdAt} now={now} /></span></span>
-        <span className="flex items-start justify-between gap-3"><span dir="auto" className="line-clamp-2 min-w-0 text-sm wrap-anywhere">{reply ? item.snippet : item.title}</span>
+        <span className="flex items-start justify-between gap-3"><span dir="auto" className="line-clamp-2 min-w-0 text-sm wrap-anywhere">{reply || status ? item.snippet : item.title}</span>
           {item.unread && <span role="img" className="mt-1.5 size-2 shrink-0 rounded-full bg-inverted" aria-label="Unread" />}</span>
-        {(place || query.scope === "all") && <span className="flex min-w-0 gap-1 text-xs text-fg-secondary">
+        {!status && (place || query.scope === "all") && <span className="flex min-w-0 gap-1 text-xs text-fg-secondary">
           {place && <bdi className="min-w-12 truncate">{place}</bdi>}{place && query.scope === "all" && <span aria-hidden="true">·</span>}
           {query.scope === "all" && <bdi className={place ? "max-w-1/2 shrink-0 truncate" : "truncate"}>{item.projectTitle}</bdi>}</span>}
       </span>
