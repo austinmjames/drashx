@@ -57,8 +57,15 @@ export function linkDates<T extends TimelineEvent>(events:readonly T[]):T[]{
  for(const e of events)for(const id of e.differs??[])if(known.has(id)){add(e.id,id);add(id,e.id);}
  return events.map(e=>({...e,differs:[...links.get(e.id)??[]]}));
 }
-/** Every word must appear in the title, description, period, place or tradition. */
-export function findEvents<T extends TimelineEvent>(events:readonly T[],raw:string,tradition=""):T[]{
+/** What the timeline shows. `time` is a key of `timelineTimes`; `beliefs` keeps events known only as a matter of belief. */
+export type TimelineFilters={tradition:string;time:string;beliefs:boolean};
+export const everyEvent:TimelineFilters={tradition:"",time:"",beliefs:true};
+export const timelineTimes:readonly {value:string;label:string;span:readonly [number,number]}[]=[
+ {value:"bce",label:"Before 1 CE",span:[-Infinity,-1]},{value:"early",label:"1–500 CE",span:[1,500]},{value:"middle",label:"501–1500 CE",span:[501,1500]},{value:"modern",label:"After 1500 CE",span:[1501,Infinity]}];
+export const filtersOn=({tradition,time,beliefs}:TimelineFilters)=>[tradition,time,!beliefs].filter(Boolean).length;
+/** Every word must appear in the title, description, period, place or tradition. A time leaves out events with no known year. */
+export function findEvents<T extends TimelineEvent>(events:readonly T[],raw:string,{tradition,time,beliefs}:TimelineFilters=everyEvent):T[]{
+ const span=timelineTimes.find(t=>t.value===time)?.span;
  const words=normalizeEntityQuery(raw).split(/\s+/).filter(Boolean);if(raw.trim()&&!words.length)return [];
- return events.filter(e=>{if(tradition&&e.tradition!==tradition)return false;const text=normalizeEntityQuery([e.title,e.description,e.period,e.placeName,e.tradition,e.beforeCreation?"before creation":null,e.theology?"theology":null].filter(Boolean).join(" "));return words.every(word=>text.includes(word));});
+ return events.filter(e=>{if(tradition&&e.tradition!==tradition||!beliefs&&e.theology||span&&(e.startYear===null||e.endYear===null||e.endYear<span[0]||e.startYear>span[1]))return false;const text=normalizeEntityQuery([e.title,e.description,e.period,e.placeName,e.tradition,e.beforeCreation?"before creation":null,e.theology?"theology":null].filter(Boolean).join(" "));return words.every(word=>text.includes(word));});
 }

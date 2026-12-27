@@ -18,6 +18,7 @@ import christianEvents from "@/data/research/christian-events.json";
 import islamicEvents from "@/data/research/islamic-events.json";
 import latterDaySaintEvents from "@/data/research/latter-day-saint-events.json";
 import type {EventInventory} from "@/lib/event-inventory";
+import {loadOpeningTradition} from "@/lib/timeline-religion-server";
 import {inDateOrder,inventoryEvents,linkDates,type TimelineEvent} from "@/lib/timeline-search";
 import {MapsTimelines} from "./workspace";
 export const metadata = noindexPublicMetadata("Biblical maps and timelines · DrashX", "Explore biblical places and historical events with maps and timelines.", "/research/maps-timelines");
@@ -31,6 +32,7 @@ async function Content({searchParams}:Props){
  const shown=[eventInventory,jewishEvents,moreJewishEvents,christianEvents,islamicEvents,...(process.env.DRASHX_TIMELINE_DRAFTS_ENABLED==="1"?[latterDaySaintEvents]:[])] as EventInventory[];
  const events=linkDates(inDateOrder<TimelineEvent&{refs:readonly string[];place:string|null}>([...historicalEvents.map(e=>({id:e.id,title:e.title,startYear:e.startYear,endYear:e.endYear,approximate:"approximate" in e&&e.approximate,traditional:false,tradition:null,period:e.period,description:e.description,placeName:null,place:e.place,sources:[{label:e.citation.attribution,url:e.citation.url}],refs:e.refs as readonly string[]})),
   ...shown.flatMap(inventoryEvents).map(e=>({...e,place:null}))]));
- return <MapsTimelines canSave={process.env.DRASHX_PROJECT_MAPS_ENABLED==="1"} key={JSON.stringify([query.view==="timeline"?"timeline":"map",place])} world={mapWorld.world as MapRegion} regions={mapLand.regions as MapRegion[]} places={places} initialPlace={place&&places.some(p=>p.id===place)?place:null} initialView={query.view==="timeline"?"timeline":"map"} events={events.map(e=>({...e,refs:refs(e.refs)}))} narratives={narrativeSections.map(e=>({...e,refs:refs(e.refs)}))}/>;
+ const tradition=await loadOpeningTradition([...new Set(events.flatMap(e=>e.tradition??[]))]);
+ return <MapsTimelines initialTradition={tradition} canSave={process.env.DRASHX_PROJECT_MAPS_ENABLED==="1"} key={JSON.stringify([query.view==="timeline"?"timeline":"map",place,tradition])} world={mapWorld.world as MapRegion} regions={mapLand.regions as MapRegion[]} places={places} initialPlace={place&&places.some(p=>p.id===place)?place:null} initialView={query.view==="timeline"?"timeline":"map"} events={events.map(e=>({...e,refs:refs(e.refs)}))} narratives={narrativeSections.map(e=>({...e,refs:refs(e.refs)}))}/>;
 }
 export default function Page(props:Props){return <Suspense fallback={<main className={pageFrame("workspace")} aria-busy="true"><Skeleton className="h-11 w-56"/><Skeleton className="aspect-[5/4] w-full sm:aspect-[8/5] lg:aspect-auto lg:h-[calc(100dvh-13rem)] lg:min-h-[30rem]"/></main>}><Content {...props}/></Suspense>;}
