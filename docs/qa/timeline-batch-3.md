@@ -1,6 +1,6 @@
-# Timeline batch 3: for review
+# Timeline batch 3: approved December 27, 2026
 
-51 Christian events, from the birth of Jesus to 597 CE. Hidden until approved. "c." marks a date that is approximate or debated.
+51 Christian events, from the birth of Jesus to 597 CE. "c." marks a date that is approximate or debated.
 
 | Date | Event | Place | Says | Source |
 |---|---|---|---|---|
