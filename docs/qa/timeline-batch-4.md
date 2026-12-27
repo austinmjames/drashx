@@ -1,6 +1,6 @@
-# Timeline batch 4: for review
+# Timeline batch 4: approved December 27, 2026
 
-63 Islamic events, from 615 to 1610 CE, beside the 8 already approved. Hidden until approved. "c." marks a date that is approximate or debated.
+63 Islamic events, from 615 to 1610 CE, beside the 8 already approved. "c." marks a date that is approximate or debated.
 
 | Date | Event | Place | Says | Source |
 |---|---|---|---|---|
