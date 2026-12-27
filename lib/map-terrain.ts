@@ -1,0 +1,94 @@
+// Measured ground for the atlas (#716): which pictures a view needs, how far it may zoom, and the names on it.
+// Pictures, lakes and rivers are built by scripts/build-map-terrain.py from public-domain SRTM heights.
+import {worldZoomMax,type MapViewport} from "./research-map-viewport";
+import {mapPosition,type MapRegion} from "./research-maps";
+
+export const terrainBase="/maps/terrain/v1";
+export const terrainSource={title:"SRTM 1 arc-second elevation",attribution:"NASA and USGS",license:"Public domain",url:"https://doi.org/10.5066/F7PR7TFT",delivery:"https://registry.opendata.aws/terrain-tiles/"};
+export type TerrainLevel={width:number;height:number;tiles:string[]};
+export type TerrainData={bounds:number[];tile:number;levels:Record<string,TerrainLevel>;rivers:{name:string;lines:[number,number][][]}[]};
+export const terrainBounds=[34,29,37,34] as const;
+/** Terrain is drawn from here on; farther out the region is too small to read. */
+export const terrainZoomMin=14;
+/** Two arc-second pictures stay clear to about this zoom: a frame some 30 km across. */
+export const terrainZoomMax=1200;
+
+type Box={x:number;y:number;width:number;height:number};
+export function terrainBox(world:MapRegion):Box{
+ const [west,south,east,north]=terrainBounds,a=mapPosition(world,{longitude:west,latitude:north})!,b=mapPosition(world,{longitude:east,latitude:south})!;
+ return {x:a[0],y:a[1],width:b[0]-a[0],height:b[1]-a[1]};
+}
+const meets=(box:Box,v:MapViewport,world:MapRegion)=>box.x<v.x+world.width/v.zoom&&box.y<v.y+world.height/v.zoom&&box.x+box.width>v.x&&box.y+box.height>v.y;
+export const terrainInView=(world:MapRegion,v:MapViewport)=>v.zoom>=terrainZoomMin&&meets(terrainBox(world),v,world);
+/** The farthest a view may zoom at a point: only as far as there is measured detail to show. Never less than it already is. */
+export function zoomLimitAt(world:MapRegion,v:MapViewport,[x,y]:readonly [number,number]){
+ const box=terrainBox(world),inside=x>=box.x&&y>=box.y&&x<=box.x+box.width&&y<=box.y+box.height;
+ return inside?terrainZoomMax:Math.max(worldZoomMax,v.zoom);
+}
+/** Pictures for a view, coarse first, so there is something to see while the sharp ones load. `unit` is map units per screen pixel. */
+export function terrainTiles(world:MapRegion,data:TerrainData,v:MapViewport,unit:number):(Box&{key:string})[]{
+ const box=terrainBox(world),wanted=box.width/unit,order=Object.entries(data.levels).map(([id,level])=>({id,...level})).sort((a,b)=>a.width-b.width);
+ const sharp=order.find(l=>l.width>=wanted*.8)??order.at(-1)!,used=sharp===order[0]?[sharp]:[order[0],sharp];
+ return used.flatMap(level=>{
+  const scale=box.width/level.width,down=box.height/level.height;
+  return level.tiles.flatMap(name=>{
+   const [column,row]=name.split("-").map(Number),x=column*data.tile,y=row*data.tile;
+   const tile={key:`${level.id}/${name}`,x:box.x+x*scale,y:box.y+y*down,width:Math.min(data.tile,level.width-x)*scale,height:Math.min(data.tile,level.height-y)*down};
+   return meets(tile,v,world)?[tile]:[];
+  });
+ });
+}
+
+export type ScaleBar={km:number;pixels:number};
+/** A round distance about a quarter of the map wide, at the latitude in the middle of the view. */
+export function scaleBar(world:MapRegion,v:MapViewport,unit:number,screenWidth:number):ScaleBar|null{
+ if(v.zoom<3)return null;
+ const [west,south,east,north]=world.bounds,latitude=north-(v.y+world.height/v.zoom/2)/world.height*(north-south);
+ const km=unit/world.width*(east-west)*111.32*Math.cos(latitude*Math.PI/180);if(!(km>0))return null;
+ const room=km*Math.min(140,screenWidth*.28),power=10**Math.floor(Math.log10(room)),round=[5,2,1].find(n=>n*power<=room)!*power;
+ return {km:round,pixels:round/km};
+}
+
+export type TerrainName={name:string;at:[number,number];kind:"area"|"peak"|"water";from:number;to?:number};
+/** Areas and waters sit where their name is read, not at a surveyed point; an area has no edge here. Peaks carry a sourced coordinate:
+ * W = Wikidata (CC0, as in the place list), N = Natural Earth elevation points (public domain). */
+export const terrainNames:TerrainName[]=[
+ {name:"Galilee",at:[35.33,32.87],kind:"area",from:26,to:260},
+ {name:"Samaria",at:[35.2,32.27],kind:"area",from:26,to:200},
+ {name:"Judean Mountains",at:[35.06,31.62],kind:"area",from:40,to:300},
+ {name:"Judean Desert",at:[35.31,31.55],kind:"area",from:120,to:600},
+ {name:"Shephelah",at:[34.87,31.62],kind:"area",from:70,to:400},
+ {name:"Coastal Plain",at:[34.78,31.95],kind:"area",from:40,to:300},
+ {name:"Sharon",at:[34.9,32.35],kind:"area",from:90,to:400},
+ {name:"Jezreel Valley",at:[35.27,32.6],kind:"area",from:70,to:500},
+ {name:"Jordan Valley",at:[35.55,32.25],kind:"area",from:40,to:500},
+ {name:"Negev",at:[34.75,30.85],kind:"area",from:14,to:200},
+ {name:"Arabah",at:[35.2,30.45],kind:"area",from:26,to:300},
+ {name:"Gilead",at:[35.8,32.3],kind:"area",from:26,to:250},
+ {name:"Moab",at:[35.78,31.3],kind:"area",from:26,to:250},
+ {name:"Edom",at:[35.6,30.5],kind:"area",from:26,to:250},
+ {name:"Bashan",at:[36.1,32.85],kind:"area",from:26,to:250},
+ {name:"Sea of Galilee",at:[35.59,32.82],kind:"water",from:26},
+ {name:"Dead Sea",at:[35.485,31.55],kind:"water",from:14},
+ {name:"Mediterranean Sea",at:[34.2,32.5],kind:"water",from:14,to:200},
+ {name:"Mount Hermon",at:[35.85,33.4],kind:"peak",from:26},// W Q215471
+ {name:"Mount Tabor",at:[35.393,32.686],kind:"peak",from:60},// W Q193785
+ {name:"Mount Meron",at:[35.41,33],kind:"peak",from:120},// N
+ {name:"Mount Ebal",at:[35.273,32.234],kind:"peak",from:120},// W Q1975866
+ {name:"Mount Gerizim",at:[35.273,32.199],kind:"peak",from:120},// W Q1288751
+ {name:"Mount of Olives",at:[35.246,31.778],kind:"peak",from:250},// W Q205976
+ {name:"Pisgah",at:[35.726,31.768],kind:"peak",from:120},// W Q680161
+];
+type PlacedName=TerrainName&{x:number;y:number};
+/** Names with clear room, in screen pixels: never over a marker, an edge or each other. Waters and peaks come before areas, which can be read anywhere inside them. */
+export function placeTerrainNames(world:MapRegion,v:MapViewport,unit:number,markers:readonly (readonly [number,number])[]):PlacedName[]{
+ const width=world.width/v.zoom/unit,height=world.height/v.zoom/unit,screen=([x,y]:readonly [number,number])=>[(x-v.x)/unit,(y-v.y)/unit] as const;
+ const taken=markers.map(m=>{const [x,y]=screen(m);return {x:x-14,y:y-14,width:28,height:28};});
+ const first=(item:TerrainName)=>item.kind==="area"?1:0;
+ return [...terrainNames].sort((a,b)=>first(a)-first(b)).flatMap(item=>{
+  if(v.zoom<item.from||(item.to&&v.zoom>item.to))return [];
+  const [x,y]=screen(mapPosition(world,{longitude:item.at[0],latitude:item.at[1]})!),w=item.name.length*7.2+8,box={x:x-w/2,y:y-(item.kind==="peak"?6:9),width:w,height:item.kind==="peak"?28:18};
+  if(box.x<4||box.y<44||box.x+w>width-4||box.y+box.height>height-30||taken.some(o=>o.x<box.x+box.width&&box.x<o.x+o.width&&o.y<box.y+box.height&&box.y<o.y+o.height))return [];
+  taken.push(box);return [{...item,x,y}];
+ });
+}

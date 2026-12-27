@@ -477,6 +477,12 @@ body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none
   body:has([data-dx-route-content] > template:first-child):not(:has([data-home-skeleton])) .dx-site-header-frame > :first-child { width: 3.5rem; }
 }
 
+/* One set of measured-terrain pictures serves every theme: on a dark surface they are thinned, so hills stay darker than the names on them. */
+.dx-map-physical { --map-water: #dbe6ec; --map-water-line: #7d9db0; }
+.dark .dx-map-physical { --map-water: #26323a; --map-water-line: #6d8c9e; }
+.dx-map-terrain { opacity: .9; }
+.dark .dx-map-terrain { opacity: .34; }
+
 /* Reserve the Material navigation bar without reducing the scrollable content. */
 @media (width < 768px) {
   .dx-mobile-nav-layout {
