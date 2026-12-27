@@ -20,7 +20,7 @@ const legacy=documentBySlug("privacy"),current={...legacy,version:notice.version
 const privacy={slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(current),requires_acceptance:true};
 const accepted=[{slug:"privacy",version:notice.version},{slug:"terms",version:"2026-12-14.2"},{slug:"acceptable-use",version:"2026-12-14.2"}],project={id:10,slug:"fixture-project",title:"Fixture project",owner_id:id};
 const projects=[project,{id:11,slug:"second-project",title:"Second project",owner_id:id},{id:12,slug:"read-only",title:"Read only",owner_id:"x"}],timelines=new Map(),writes=[];
-let loseReply=false,conflict=false,gate=true;
+let loseReply=false,gate=true;
 const fixture=createServer(async(req,res)=>{
  const url=new URL(req.url,"http://localhost"),name=url.pathname.split("/").at(-1);
  let owner=false;try{owner=JSON.parse(Buffer.from(req.headers.authorization.split(".")[1],"base64url")).sub===id;}catch{}
@@ -34,14 +34,14 @@ const fixture=createServer(async(req,res)=>{
  if(name==="project_members")return send(projects.map(p=>({project_id:p.id,user_id:id,role:p.id===12?"viewer":"owner"})));
  if(name==="projects"){const slug=url.searchParams.get("slug")?.slice(3),ids=url.searchParams.get("id");return send(projects.filter(p=>(!slug||p.slug===slug)&&(!ids||new RegExp(`\\b${p.id}\\b`).test(ids))));}
  if(name==="project_timelines_available")return send(gate);
- if(name==="my_project_timelines"||name==="set_project_timeline"){
+ if(name==="my_project_timelines"||name==="add_project_timeline_event"){
   let raw="";for await(const part of req)raw+=part;const v=JSON.parse(raw),items=timelines.get(v.p_project)??[],editable=v.p_project!==12;
   if(name==="my_project_timelines")return send(gate?{editable,items}:null);
-  writes.push(v);if(!editable)return send({code:"42501"},403);
-  if(conflict){conflict=false;return send({code:"40001",message:"changed"},400);}
-  const old=items.find(t=>t.id===v.p_id);if(v.p_id&&old?.revision!==v.p_revision)return send({code:"40001",message:"changed"},400);
-  const item={id:v.p_id??crypto.randomUUID(),title:v.p_title,events:v.p_events,revision:v.p_revision+1};timelines.set(v.p_project,[item,...items.filter(t=>t!==old)]);
-  if(loseReply){loseReply=false;return send({message:"lost"},400);}return send(item);
+  // The same answers as the database, which is tested in supabase/tests/project_timelines.sql.
+  if(!editable||!gate)return send({code:"42501"},403);
+  const old=items.find(t=>v.p_id?t.id===v.p_id:t.title===v.p_title),holds=old?.events.some(e=>e.catalogId===v.p_event.catalogId),answer=holds?"present":v.p_id?old?"added":"gone":old?"name-taken":"added";
+  if(answer==="added"){writes.push(v);timelines.set(v.p_project,[{id:old?.id??crypto.randomUUID(),title:old?.title??v.p_title,events:[...old?.events??[],v.p_event],revision:(old?.revision??0)+1},...items.filter(t=>t!==old)]);}
+  if(loseReply){loseReply=false;return send({message:"lost"},400);}return send(answer);
  }
  return send([]);
 });
@@ -66,11 +66,14 @@ try{
   loseReply=true;await save.click();await dialog.getByText("The event was not added. Try again.").waitFor();await save.click();await dialog.waitFor({state:"detached"});
   await card("Battle of Badr").getByText("Added to Fixture project").waitFor();assert.equal(await card("Battle of Badr").getByRole("link",{name:"Open timelines"}).getAttribute("href"),"/projects/fixture-project/timelines");await shot("added");await fits();
   assert.equal(timelines.get(10).length,1);assert.equal(writes.length,1);const {id:_,...copy}=timelines.get(10)[0].events[0];assert.deepEqual(copy,{title:"Battle of Badr",group:"",opinion:"Islamic",startYear:624,endYear:624,hebrewYear:null,approximate:copy.approximate,note:"",catalogId:copy.catalogId});assert.match(copy.catalogId,/^event:/);
-  // A second event goes to the same timeline, also when someone saved it in between.
-  conflict=true;await start("Death of Sarah");await dialog.getByRole("combobox",{name:"Timeline"}).waitFor();await save.click();await dialog.waitFor({state:"detached"});
+  // A second event goes to the same timeline.
+  await start("Death of Sarah");await dialog.getByRole("combobox",{name:"Timeline"}).waitFor();await save.click();await dialog.waitFor({state:"detached"});
   let kept=timelines.get(10)[0];assert.equal(timelines.get(10).length,1);assert.equal(kept.events.length,2);assert.equal(kept.revision,2);assert.match(kept.events[1].opinion,/^Jewish · traditional date$/);assert(kept.events[1].hebrewYear>0);
   await start("Battle of Badr");await dialog.getByText("Already in this timeline.").waitFor();assert(await save.isDisabled());
   await pick("Timeline","New timeline");await dialog.getByLabel("Timeline name").fill("Early years");await save.click();await dialog.waitFor({state:"detached"});assert.equal(timelines.get(10).length,1,"the same name with the event in it is the same timeline");
+  // A name in use, and a timeline someone else removed meanwhile.
+  await start("Battle of Uhud");await pick("Timeline","New timeline");await dialog.getByLabel("Timeline name").fill("Early years");await save.click();await dialog.getByText("A timeline with this name exists. Choose it from the list.").waitFor();
+  await pick("Timeline","Early years");const aside=timelines.get(10);timelines.set(10,[]);await save.click();await dialog.getByText("That timeline was removed. Choose another.").waitFor();timelines.set(10,aside);await page.keyboard.press("Escape");await dialog.waitFor({state:"detached"});
   // Another project, without leaving the one in use. A project that may only be read is not offered.
   const cookies=JSON.stringify((await context.cookies()).filter(c=>c.name.startsWith("dx-project-")));
   await start("Council in heaven");await dialog.getByRole("combobox",{name:"Project"}).click();assert.deepEqual(await page.getByRole("option").allInnerTexts(),["Fixture project","Second project"]);await page.getByRole("option",{name:"Second project"}).click();

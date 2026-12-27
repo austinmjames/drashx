@@ -1,7 +1,7 @@
 "use server";
 import {loadEditableProjects,type EditableProject} from "@/lib/editable-projects-server";
 import {currentProjectResume} from "@/lib/project-resume";
-import {decodeTimeline,decodeTimelineData} from "@/lib/project-timelines";
+import {decodeTimelineData} from "@/lib/project-timelines";
 import {copyResearchEvent} from "@/lib/research-events-server";
 import {currentUser} from "@/lib/supabase/server";
 
@@ -23,6 +23,7 @@ export async function timelineChoices(project:number,event:string):Promise<Timel
  const {data,error}=await supabase.rpc("my_project_timelines",{p_project:project}),found=error?null:decodeTimelineData(data);
  return found?.editable?found.items.map(t=>({id:t.id,title:t.title,has:t.events.some(e=>e.catalogId===event)})):null;
 }
+const refusals:Record<string,string>={gone:"That timeline was removed. Choose another.","name-taken":"A timeline with this name exists. Choose it from the list.","project-full":"This project already has 20 timelines. Choose one of them.","timeline-full":"This timeline is full. Choose another."};
 /** Adds a copy of a research event to a timeline, or to a new one. Doing it again changes nothing. */
 export async function addTimelineEvent(project:number,event:string,target:{id:string}|{title:string}):Promise<{error:string|null}>{
  const failed={error:"The event was not added. Try again."};
@@ -30,19 +31,6 @@ export async function addTimelineEvent(project:number,event:string,target:{id:st
  if(!enabled()||!goodProject(project)||typeof event!=="string"||(id===null&&(!title||title.length>120)))return failed;
  const copy=copyResearchEvent(crypto.randomUUID(),event);if(!copy)return failed;
  const {supabase,user}=await currentUser();if(!supabase||!user)return {error:"Sign in to add the event."};
- // Someone else may save the same timeline in between: read it again, once.
- for(let attempt=0;attempt<2;attempt++){
-  const read=await supabase.rpc("my_project_timelines",{p_project:project}),found=read.error?null:decodeTimelineData(read.data);
-  if(!found?.editable)return failed;
-  const into=found.items.find(t=>id!==null?t.id===id:t.title===title);
-  if(into?.events.some(e=>e.catalogId===event))return {error:null};
-  if(id!==null&&!into)return {error:"That timeline was removed. Choose another."};
-  if(id===null&&into)return {error:"A timeline with this name exists. Choose it from the list."};
-  if(!into&&found.items.length>=20)return {error:"This project already has 20 timelines. Choose one of them."};
-  if(into&&into.events.length>=100)return {error:"This timeline is full. Choose another."};
-  const {data,error}=await supabase.rpc("set_project_timeline",{p_project:project,p_id:into?.id??null,p_revision:into?.revision??0,p_mode:"save",p_title:into?.title??title,p_events:[...into?.events??[],copy]});
-  if(!error)return decodeTimeline(data)?{error:null}:failed;
-  if(error.code!=="40001")return failed;
- }
- return failed;
+ const {data,error}=await supabase.rpc("add_project_timeline_event",{p_project:project,p_id:id,p_title:id===null?title:null,p_event:copy});
+ return error||typeof data!=="string"?failed:data==="added"||data==="present"?{error:null}:{error:refusals[data]??failed.error};
 }
