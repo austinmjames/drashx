@@ -45,6 +45,11 @@ on:
         required: false
         default: false
         type: boolean
+      verify_status:
+        description: Also check followed status notifications (run staging-status-fixture.sql first and staging-status-cleanup.sql after)
+        required: false
+        default: false
+        type: boolean
       verify_public_header:
         description: Read the synthetic owner's public profile header as owner and guest (changes nothing; fails if missing)
         type: boolean
@@ -89,6 +94,7 @@ jobs:
           DRASHX_QA_EDITION_METADATA: ${{ inputs.verify_edition_metadata }}
           DRASHX_QA_START_FROM: ${{ inputs.verify_start_from }}
           DRASHX_QA_NOTIFICATIONS: ${{ inputs.verify_notifications }}
+          DRASHX_QA_STATUS: ${{ inputs.verify_status }}
           DRASHX_QA_PUBLIC_HEADER: ${{ inputs.verify_public_header }}
           DRASHX_QA_EMAIL: ${{ secrets.DRASHX_STAGING_QA_EMAIL }}
           DRASHX_QA_PASSWORD: ${{ secrets.DRASHX_STAGING_QA_PASSWORD }}
