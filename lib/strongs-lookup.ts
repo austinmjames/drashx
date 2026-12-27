@@ -5,7 +5,7 @@
  */
 export function normalizeStrongId(value: unknown): string | null {
   if (typeof value !== "string" || value.length > 64) return null;
-  const match = /^([HG])0*([1-9][0-9]{0,5})$/i.exec(value.trim());
+  const match = /^([HG])[ \t]*0*([1-9][0-9]{0,5})$/i.exec(value.trim());
   return match ? match[1].toUpperCase() + match[2] : null;
 }
 

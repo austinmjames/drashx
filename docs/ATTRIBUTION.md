@@ -32,7 +32,7 @@ MorphGNT's repository still describes the morphology as CC BY-SA 3.0, not CC BY 
 
 ### Strong’s concordance (#173)
 
-The direct concordance uses the existing, attributed public verse-token index. H identifiers are restricted to the canonical Hebrew Bible and G identifiers to the canonical Greek New Testament. Compound IDs are searched separately; lexical forms/glosses come only from exact-ID token metadata within the same corpus. Results use committed original and English text (JPS 1917 or WEB), with canonical verse anchors and page counts, not an unverified corpus total. No new data import is required.
+The direct concordance uses the existing, attributed public verse-token index. H identifiers are restricted to the canonical Hebrew Bible and G identifiers to the canonical Greek New Testament. Compound IDs are searched separately; lexical forms/glosses come only from exact-ID token metadata within the same corpus. Results use committed original and English text (JPS 1917 or WEB), with canonical verse anchors and page counts, not an unverified corpus total. The expanded lexical search uses a generated, server-only dictionary catalog and separately licensed attested-form mappings aligned to the committed native Hebrew and Greek verses. No new Scripture import or manuscript-data scan is required. The exact source commits, hashes, generation instructions, and license separation are in [data/concordance/NOTICE.md](../data/concordance/NOTICE.md).
 
 ### Biblical people and places research (#181)
 

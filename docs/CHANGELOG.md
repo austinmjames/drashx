@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Strong’s concordance search, awaiting post-launch review
+Branch `dot/173-strongs-multi-search`. No migration or flag. Search by Strong’s number, English meaning, Romanized spelling, Hebrew or Greek lemma, and unambiguously indexed original forms. A ranked list links to definitions and the existing verse-occurrence pages. Licensed source snapshots are compressed and kept server-side; direct numbers retain their existing occurrence lookup. Local exact build, types, source/Unicode/ranking tests and real 320/390/768/1280 browser checks pass. (#173, #332)
+
 ### Public page reflow at enlarged text, awaiting review
 Branch `dot/26-public-text-reflow` from main. No migration. On phones with text at 200%, the footer community links, homepage, Library loading placeholders and User Guide now wrap within the viewport without losing actions, links or keyboard access. Real optimized browser regression: five guest routes at 320/390/1280, 100/200% and LTR/RTL; baseline failed 27 assertions, corrected candidate passes all 60 cases. (#26, #332)
 
