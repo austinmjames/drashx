@@ -159,6 +159,17 @@ try{
     console.log(width+"px canonical LDS religion → Book of Mormon → 1 Nephi → chapters PASS");
   }
   const url=base+"/projects/bom-fixture/commentary/1-nephi/1";
+  if(width<768){
+   // A tap at the very moment the page learns it is on a phone must still open the panel (#734).
+   const early=await c.newPage();early.setDefaultTimeout(8000);
+   await early.addInitScript(()=>{const listen=MediaQueryList.prototype.addEventListener;MediaQueryList.prototype.addEventListener=function(...args){
+    const trigger=document.querySelector('[id="1Ne.1.1-commentary-trigger"]');
+    if(trigger&&!window.__tapped&&Object.keys(trigger).some(key=>key.startsWith("__reactProps"))){window.__tapped=true;trigger.click();}
+    return listen.apply(this,args);};});
+   await early.goto(url);await early.waitForFunction(()=>window.__tapped);await early.waitForTimeout(800);
+   assert(await early.getByRole("dialog",{name:"Commentary"}).isVisible(),"the first tap after loading did not open Commentary");await early.close();
+   console.log("390px first tap during page start opens Commentary PASS");
+  }
   await page.goto(url);
   const verse=page.locator("article[id='1Ne.1.1']");
   await verse.waitFor();

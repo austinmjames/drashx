@@ -116,7 +116,8 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   const openPanel = useCallback(() => {
     const shell = readerShell.current;
     const dialog = sheet.current;
-    if (!mobile || !shell || !dialog || dialog.open) return;
+    // Ask the screen, not the last render: a tap right after loading still sees the server’s desktop guess and would do nothing.
+    if (!screen() || !shell || !dialog || dialog.open) return;
     releaseScroll.current?.();
     releaseScroll.current = null;
     const focus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -135,7 +136,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
     dialog.querySelector<HTMLElement>("[data-studio-sheet-heading]")?.focus({preventScroll:true});
     releaseScroll.current = bindMobileStudioModal(dialog, anchor);
     setOpen(true);
-  }, [mobile, setOpen]);
+  }, [setOpen]);
 
   function onSheetClose() {
     if (sheet.current?.open) return;
@@ -236,7 +237,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   },[focusCommentary,focusReply,focusedInitialId,mobile,openPanel]);
 
   useEffect(() => {
-    if (!mobile && sheet.current?.open) sheet.current.close();
+    if (!screen() && sheet.current?.open) sheet.current.close();
     if (!mobile || !introductions?.initial) return;
     const frame=requestAnimationFrame(openPanel);
     return ()=>cancelAnimationFrame(frame);
