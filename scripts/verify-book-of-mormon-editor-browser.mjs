@@ -190,6 +190,10 @@ try{
    const row=page.locator("[data-commentary-heading]").filter({visible:true}),heading=await row.getByRole("heading",{name:/1 Nephi 1:1$/}).boundingBox(),target=await add.boundingBox();
    assert.equal(await add.count(),1);
    assert(target.height>=44&&Math.abs(heading.y+heading.height/2-target.y-target.height/2)<3&&target.x>heading.x+heading.width,"Add commentary sits beside the verse (#721)");
+   // At double text size the phone panel must wrap, not run off the side (#731).
+   if(width<700){await page.evaluate(()=>{document.documentElement.style.fontSize="200%";});await page.waitForTimeout(250);
+    for(const [part,box] of [["heading",page.locator("dialog[open] [data-studio-sheet-heading]")],["project",page.locator("dialog[open] [data-studio-project-context]")],["Add commentary",add]]){const b=await box.boundingBox();assert(b.x>=0&&b.x+b.width<=width+1,part+" runs off the screen at double text size");}
+    await page.evaluate(()=>{document.documentElement.style.fontSize="";});await page.waitForTimeout(250);}
    await add.click();
    const editor=page.getByRole("region",{name:"Add commentary editor"});
    await editor.waitFor();
