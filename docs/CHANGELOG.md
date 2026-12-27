@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Compact timeline cards
+Branch `claude/timeline-compact-cards`, stacked on `claude/timeline-church-history`. No migration. Each event is one row with its date, title and labels. The row opens the details, and several can stay open. Sources open from their own icon button. (#695, #332)
+
 ### Church history from 600 to 1600 on the timeline, waiting for Austin's review
 Branch `claude/timeline-church-history`, stacked on `claude/timeline-filter`. No migration. 76 Christian events and 2 about the Shia imams in `data/research/church-history-events.json`, shown only with `DRASHX_TIMELINE_DRAFTS_ENABLED=1`; the list is in `docs/qa/timeline-batch-6.md`. (#695)
 
