@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Faster attention counts, held until after launch
+Branch `claude/attention-counts` (#737), from main. Migration `20261227020000_attention_counts.sql`: the count of replies needing attention, read on every signed-in page, checks membership once per project instead of again for each reply. The navigation no longer reads a second count it did not use. On a disposable database with 30 projects and 3,000 replies the count fell from 0.5–1.3 s to about 10 ms; that is not a live measurement. Counts matched the previous functions exactly on random data in all three reply modes. Who may read what is unchanged.
+
 ### Public page reflow at enlarged text, awaiting review
 Branch `dot/26-public-text-reflow` from main. No migration. On phones with text at 200%, the footer community links, homepage, Library loading placeholders and User Guide now wrap within the viewport without losing actions, links or keyboard access. Real optimized browser regression: five guest routes at 320/390/1280, 100/200% and LTR/RTL; baseline failed 27 assertions, corrected candidate passes all 60 cases. (#26, #332)
 

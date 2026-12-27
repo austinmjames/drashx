@@ -46,6 +46,7 @@ done
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/reader_word_reference_page.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/personal_review_queue.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/my_notifications.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_attention_counts.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/followed_status_notifications.sql"
 bash "$ROOT/scripts/test-followed-status-concurrency.sh"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_article_relocation.sql"
