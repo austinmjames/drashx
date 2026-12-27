@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "files": {
+    "lexemes.json.gz": {
+      "bytes": 634048,
+      "rawBytes": 2927715,
+      "sha256": "8f1518f8b8c0f95c1211262d288a4ca0981fe056e8bdd7ca7d431a33a1437fcb",
+      "rawSha256": "8d502ee7d6a67de4dac3df523c2d76d73f40d1ca8d233e99a23fe093229cde71"
+    },
+    "forms-he.json.gz": {
+      "bytes": 176363,
+      "rawBytes": 786981,
+      "sha256": "be8dcb2b646f5355df95b6614289b2030780ff11897eacd00a2be67ec5faef18",
+      "rawSha256": "ba17deebe636f4d9c98c29ca0414b1ee2df428c8d53b2a8807e11187023f1f00"
+    },
+    "forms-grc.json.gz": {
+      "bytes": 102056,
+      "rawBytes": 481226,
+      "sha256": "d9a7f4a367b50fa66498f212cdd94d94e065edeff381c5b7b63d23b8d22cd549",
+      "rawSha256": "b92a75e574e6413b673149fcda3e65d1e0bab89f43a23ea847230ca7cccddf62"
+    }
+  }
+}

@@ -58,7 +58,7 @@ const nextConfig: NextConfig = {
     "/projects/\\[slug\\]/commentary/\\[book\\]/\\[chapter\\]": ["./data/texts/**/*", "./data/translation-editions/**/*", "./data/source-editions/**/*"],
     "/api/read/\\[book\\]/\\[chapter\\]/editions/\\[edition\\]": ["./data/texts/catalog.json", "./data/translation-editions/**/*"],
     "/api/search": ["./data/texts/**/*","./data/research/entities.json.gz"],
-    "/api/search/concordance": ["./data/texts/**/*"],
+    "/api/search/concordance": ["./data/texts/**/*", "./data/concordance/*.json.gz", "./data/concordance/manifest.json"],
     "/api/offline/catalog": ["./data/texts/**/*"],
     "/api/offline/book/\\[slug\\]": ["./data/texts/**/*"],
     "/api/research/people-places": ["./data/research/entities.json.gz"],

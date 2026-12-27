@@ -4,6 +4,7 @@ import {findCatalogBook,publicReferenceVerse} from "@/lib/scripture";
 import {supabaseEnv} from "@/lib/supabase/env";
 import {normalizeStrongId} from "@/lib/strongs-lookup";
 import {repairGlossSpacing} from "@/lib/gloss-spacing";
+import {concordanceDictionary} from "@/lib/strong-concordance-catalog";
 import type {StrongConcordancePage,ConcordanceForm} from "@/lib/strong-concordance";
 
 const size=20;
@@ -14,7 +15,8 @@ export async function loadStrongConcordance(raw:unknown,after:number):Promise<St
  const id=normalizeStrongId(raw);
  if(!id||!Number.isSafeInteger(after)||after<0)return null;
  const language=id.startsWith("H")?"he":"grc",languageCode=language==="he"?"hbo":"grc",work=language==="he"?"tanakh":"nt";
- const unavailable:StrongConcordancePage={id,language,indexed:false,forms:[],matches:[],next:null};
+ const dictionary=concordanceDictionary(id);
+ const unavailable:StrongConcordancePage={id,language,indexed:false,forms:[],matches:[],next:null,dictionary};
  const {url,key,configured}=supabaseEnv();if(!configured)return unavailable;
  const db=createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false}});
  const signal=AbortSignal.timeout(3000);
@@ -45,5 +47,5 @@ export async function loadStrongConcordance(raw:unknown,after:number):Promise<St
   if(forms.length===6)break;
  }
  const cursor=rows.length>size?Number(rows[size-1]?.id):null;
- return {id,language,indexed:true,forms,matches,next:cursor!==null&&Number.isSafeInteger(cursor)&&cursor>after?cursor:null};
+ return {id,language,indexed:true,forms,matches,dictionary,next:cursor!==null&&Number.isSafeInteger(cursor)&&cursor>after?cursor:null};
 }
