@@ -1,6 +1,6 @@
-# Timeline batch 6: for review
+# Timeline batch 6
 
-78 events: 76 from Christian history, 615 to 1598 CE, and 2 about the Shia imams. Hidden until approved. "c." marks a date that is approximate or debated.
+78 events: 76 from Christian history, 615 to 1598 CE, and 2 about the Shia imams. Approved December 27, 2026. "c." marks a date that is approximate or debated.
 
 | Date | Event | Place | Says | Source |
 |---|---|---|---|---|

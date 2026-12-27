@@ -10,8 +10,8 @@ import type {EventInventory} from "./event-inventory";
 import {emptyEvent,timelineCatalog,type CatalogEntry,type TimelineEvent as ProjectEvent} from "./project-timelines";
 import {inventoryEvents} from "./timeline-search";
 
-/** The researched events shown on the timeline. Each new batch stays off until the owner has reviewed it (#695). */
-export const shownInventories=()=>[eventInventory,jewishEvents,moreJewishEvents,christianEvents,islamicEvents,latterDaySaintEvents,...(process.env.DRASHX_TIMELINE_DRAFTS_ENABLED==="1"?[churchHistoryEvents]:[])] as EventInventory[];
+/** The researched events shown on the timeline. Each batch is added here once the owner has approved it (#695). */
+export const shownInventories=()=>[eventInventory,jewishEvents,moreJewishEvents,christianEvents,islamicEvents,latterDaySaintEvents,churchHistoryEvents] as EventInventory[];
 
 type Known=CatalogEntry&{hebrewYear:number|null;/** Whose account this is, and how sure its date is. */label:string};
 let known:Map<string,Known>|undefined;
