@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 26, 2026
 
+### First tap on a verse, awaiting review
+Branch `claude/first-tap`, from main. No migration. On a phone, a tap on a verse just after a chapter opens now always opens Commentary. Before, about 3 in 25 quick taps only selected the verse. (#734)
+
 ### Commentary panel at double text size, awaiting review
 Branch `claude/large-text-commentary`, from main. No migration. On a phone with text at 200%, the Commentary panel and its editor now wrap instead of running off the side of the screen. Normal size looks the same. (#731)
 
