@@ -13,12 +13,13 @@ import { currentAgreementDocuments, legacyPrivacyVersion } from "@/lib/privacy-p
 export type AcceptanceGate = "current" | "pending" | "unavailable";
 
 export async function loadAcceptanceGate(supabase: SupabaseClient, userId: string, resolved?: LegalDocument[] | null) {
-  const documents = resolved === undefined ? await currentAgreementDocuments(supabase) : resolved;
+  if (resolved === null) return { state: "unavailable" as const, pending: [], documents: null };
+  // Neither read needs the other, and every signed-in page waits for both.
+  const [documents, { data, error }] = await Promise.all([
+    resolved === undefined ? currentAgreementDocuments(supabase) : resolved,
+    supabase.from("legal_acceptances").select("slug, version").eq("user_id", userId),
+  ]);
   if (!documents) return { state: "unavailable" as const, pending: [], documents };
-  const { data, error } = await supabase
-    .from("legal_acceptances")
-    .select("slug, version")
-    .eq("user_id", userId);
 
   if (error) {
     return { state: "unavailable" as const, pending: [], documents };

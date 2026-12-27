@@ -20,8 +20,12 @@ const enc=v=>Buffer.from(JSON.stringify(v)).toString("base64url");
 const exp=Math.floor(Date.now()/1000)+3600;
 const session="base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:user.id,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user});
 let mode="current",published=true,profileComplete=true,failAcceptances=0;
-const api=createServer((req,res)=>{
+// Holds the agreement, acceptance and profile reads until all three have been asked for. One that has to be let go early was waiting for the others.
+const together=new Set();let holding=false,early=0,letGo=()=>{},allThere=Promise.resolve();
+const hold=()=>{together.clear();early=0;holding=true;allThere=new Promise(done=>{letGo=()=>{holding=false;done();};});};
+const api=createServer(async(req,res)=>{
  const name=new URL(req.url,"http://localhost").pathname.split("/").at(-1);
+ if(holding&&["legal_documents","legal_acceptances","profiles"].includes(name)){together.add(name);if(together.size===3)letGo();else await Promise.race([allThere,sleep(3000).then(()=>{if(holding)early++;})]);}
  const signedIn=req.headers.authorization?.split(".").length===3;
  const send=(value,status=200)=>{if(req.headers.accept?.includes("object")&&Array.isArray(value))value=value[0]??null;res.writeHead(status,{"Content-Type":"application/json"}).end(JSON.stringify(value));};
  if(name==="user")return signedIn?send(user):send({message:"Not signed in"},401);
@@ -56,7 +60,7 @@ try{
    }else if(m==="transient"){
     await page.goto(base+"/projects");await page.getByRole("heading",{name:"Projects",exact:true}).waitFor();assert.equal(failAcceptances,0);assert.equal(documentRequests.includes("/legal/accept"),false);
    }else if(m==="current"||m==="both"){
-    await page.goto(base+"/projects");await page.getByRole("heading",{name:"Projects",exact:true}).waitFor();assert.equal(new URL(page.url()).pathname,"/projects");
+    hold();await page.goto(base+"/projects");assert.equal(early,0,"the page checks wait for each other");assert.equal(together.size,3);await page.getByRole("heading",{name:"Projects",exact:true}).waitFor();assert.equal(new URL(page.url()).pathname,"/projects");
     await page.goto(base+"/legal/accept?next=%2Fprojects");await page.getByRole("heading",{name:"Projects",exact:true}).waitFor();
    }else{
     await page.goto(base+"/projects");await page.getByRole("heading",{name:m==="unavailable"?"Privacy check unavailable":"Accept the terms",exact:true}).waitFor();
