@@ -79,16 +79,19 @@ export const terrainNames:TerrainName[]=[
  {name:"Mount of Olives",at:[35.246,31.778],kind:"peak",from:250},// W Q205976
  {name:"Pisgah",at:[35.726,31.768],kind:"peak",from:120},// W Q680161
 ];
-type PlacedName=TerrainName&{x:number;y:number};
-/** Names with clear room, in screen pixels: never over a marker, an edge or each other. Waters and peaks come before areas, which can be read anywhere inside them. */
-export function placeTerrainNames(world:MapRegion,v:MapViewport,unit:number,markers:readonly (readonly [number,number])[]):PlacedName[]{
+export type PlacedName={name:string;kind:TerrainName["kind"]|"place";x:number;y:number};
+const everyKind:readonly TerrainName["kind"][]=["area","peak","water"];
+/** Names with clear room, in screen pixels: never over a marker, an edge or each other. Marked places come first, then waters and peaks, then areas, which can be read anywhere inside them. */
+export function placeMapNames(world:MapRegion,v:MapViewport,unit:number,markers:readonly (readonly [number,number])[],places:readonly {name:string;xy:readonly [number,number]}[]=[],kinds:readonly TerrainName["kind"][]=everyKind):PlacedName[]{
  const width=world.width/v.zoom/unit,height=viewHeight(v,world.height)/unit,screen=([x,y]:readonly [number,number])=>[(x-v.x)/unit,(y-v.y)/unit] as const;
  const taken=markers.map(m=>{const [x,y]=screen(m);return {x:x-14,y:y-14,width:28,height:28};});
- const first=(item:TerrainName)=>item.kind==="area"?1:0;
- return [...terrainNames].sort((a,b)=>first(a)-first(b)).flatMap(item=>{
-  if(v.zoom<item.from||(item.to&&v.zoom>item.to))return [];
-  const [x,y]=screen(mapPosition(world,{longitude:item.at[0],latitude:item.at[1]})!),w=item.name.length*7.2+8,box={x:x-w/2,y:y-(item.kind==="peak"?6:9),width:w,height:item.kind==="peak"?28:18};
+ const place=(name:string,kind:PlacedName["kind"],at:readonly [number,number]):PlacedName[]=>{
+  // A place is named just under its marker.
+  const [x,top]=screen(at),y=kind==="place"?top+23:top,w=name.length*7.2+8,box={x:x-w/2,y:y-(kind==="peak"?6:9),width:w,height:kind==="peak"?28:18};
   if(box.x<4||box.y<44||box.x+w>width-4||box.y+box.height>height-30||taken.some(o=>o.x<box.x+box.width&&box.x<o.x+o.width&&o.y<box.y+box.height&&box.y<o.y+o.height))return [];
-  taken.push(box);return [{...item,x,y}];
- });
+  taken.push(box);return [{name,kind,x,y}];
+ };
+ const first=(item:TerrainName)=>item.kind==="area"?1:0;
+ return [...places.flatMap(item=>place(item.name,"place",item.xy)),...[...terrainNames].sort((a,b)=>first(a)-first(b)).flatMap(item=>
+  !kinds.includes(item.kind)||v.zoom<item.from||(item.to&&v.zoom>item.to)?[]:place(item.name,item.kind,mapPosition(world,{longitude:item.at[0],latitude:item.at[1]})!))];
 }

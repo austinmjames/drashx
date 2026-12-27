@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Map layers, full screen and remembered view, for after launch
+Branch `claude/map-view`, stacked on `claude/timeline-search`. No migration. The research map has one Layers button in place of the Terrain button: Terrain, Place names, Regions, Mountains and Water names each have a switch. Listed and added places are now named on the map where there is room. Full screen gives the map the whole window; on a phone the list keeps to the bottom part. The map opens where it was left, with the same layers, in this browser only. Checked with the map and project map browser tests at 320/390/768/1280. (#724)
+
 ### Timeline search and Hebrew years, for after launch
 Branch `claude/timeline-search`, on top of `claude/map-save`. No migration. Find events by words, or jump to a year; the calendar menu shows Hebrew years. The period buttons are gone, since search covers them. The 17 researched Islamic and Latter-day Saint events, with tradition and traditional-date pills, stay hidden until the owner has reviewed them (`DRASHX_TIMELINE_INVENTORY_ENABLED=1`). (#695, #495)
 

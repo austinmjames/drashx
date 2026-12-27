@@ -1,6 +1,6 @@
 "use client";
 import {useCallback,useEffect,useId,useMemo,useRef,useState,type KeyboardEvent,type PointerEvent} from "react";
-import {fitMapViewport,mapViewportDefault,panMapViewport,reframeMapViewport,viewHeight,worldZoomMax,zoomMapViewport,type MapViewport} from "@/lib/research-map-viewport";
+import {boundMapViewport,fitMapViewport,mapViewportDefault,panMapViewport,reframeMapViewport,viewHeight,worldZoomMax,zoomMapViewport,type MapViewport} from "@/lib/research-map-viewport";
 import type {MapRegion} from "@/lib/research-maps";
 import {geographyLayers} from "@/lib/world-map";
 
@@ -33,6 +33,8 @@ export function useWorldViewport(world:MapRegion,initial:MapViewport=mapViewport
  const pan=useCallback((dx:number,dy:number)=>setView(v=>panMapViewport(v,width,height,dx,dy,Math.max(worldZoomMax,v.zoom))),[width,height]);
  const fit=useCallback((points:readonly (readonly [number,number])[])=>setView(v=>fitMapViewport(points,width,height,worldZoomMax,.18,v.frame)),[width,height]);
  const [start]=useState(home),reset=useCallback(()=>setView(v=>v.frame===undefined?start:reframeMapViewport(start,width,height,v.frame,worldZoomMax)),[start,width,height]);
+ /** Shows a middle point and zoom, as close as the map allows there. */
+ const show=useCallback(({zoom,x,y}:{zoom:number;x:number;y:number})=>setView(v=>{const z=Math.min(zoom,limit(world,{zoom,x:x-width/zoom/2,y:y-(v.frame??height)/zoom/2,frame:v.frame},[x,y]));return boundMapViewport(width,height,z,x-width/z/2,y-(v.frame??height)/z/2,Math.max(worldZoomMax,z),v.frame);}),[world,width,height,limit]);
  /** Map position under a pointer, or null before layout. */
  const locate=(e:{clientX:number;clientY:number}):[number,number]|null=>{
   const box=ref.current?.getBoundingClientRect();if(!box?.width||!box.height)return null;
@@ -76,7 +78,8 @@ export function useWorldViewport(world:MapRegion,initial:MapViewport=mapViewport
   },onPointerCancel:release,
   onPointerLeave(e:PointerEvent<SVGSVGElement>){if(!e.currentTarget.hasPointerCapture(e.pointerId))release(e);},
  };
- return {world,view,ref,fill,zoom,pan,fit,reset,locate,handlers,
+ return {world,view,ref,fill,zoom,pan,fit,reset,show,locate,handlers,
+  middle:[view.x+width/view.zoom/2,view.y+viewHeight(view,height)/2] as [number,number],
   /** Map units per screen pixel. */
   unit:markerScale/view.zoom,screenWidth:width/markerScale,screenHeight:(view.frame??height)/markerScale,
   /** True after a pan or pinch, so the click that ends it is not a choice. */
