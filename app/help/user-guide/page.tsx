@@ -131,17 +131,17 @@ export default function UserGuidePage() {
       </InformationPageHeading>
       {sections.map(({ title, steps, icon: Icon }) => (
         <section key={title} className="flex min-w-0 flex-col gap-3 rounded-2xl border border-border-strong bg-surface p-4 sm:p-5">
-          <h2 className="flex items-center gap-2 text-xl leading-snug font-semibold"><Icon aria-hidden="true" className="size-5 shrink-0" /> {title}</h2>
-          <ol className="flex max-w-prose list-decimal flex-col gap-2 ps-6 leading-relaxed">
+          <h2 className="flex items-center gap-2 text-xl leading-snug font-semibold"><Icon aria-hidden="true" className="size-5 shrink-0" /> <span className="min-w-0 wrap-anywhere">{title}</span></h2>
+          <ol className="flex min-w-0 max-w-prose list-decimal flex-col gap-2 ps-6 wrap-anywhere leading-relaxed">
             {steps.map((step) => (
               <li key={step}>{step}</li>
             ))}
           </ol>
         </section>
       ))}
-      <section className="grid gap-2 rounded-2xl border border-border-strong bg-surface p-4 sm:p-5">
+      <section className="grid min-w-0 gap-2 rounded-2xl border border-border-strong bg-surface p-4 sm:p-5">
         <h2 className="text-xl font-semibold">Need help?</h2>
-        <p>Email <a href={PUBLIC_SUPPORT_MAILTO} className="inline-flex min-h-11 items-center underline underline-offset-4">{PUBLIC_SUPPORT_EMAIL}</a> for questions or feedback.</p>
+        <p className="min-w-0">Email <a href={PUBLIC_SUPPORT_MAILTO} className="inline-flex min-h-11 min-w-0 max-w-full items-center underline underline-offset-4"><span className="min-w-0 wrap-anywhere">{PUBLIC_SUPPORT_EMAIL}</span></a> for questions or feedback.</p>
       </section>
     </main>
   );
