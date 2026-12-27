@@ -1,6 +1,6 @@
-# Timeline batch 2: for review
+# Timeline batch 2: approved December 27, 2026
 
-48 events, from King David to the Mishnah and the first Talmud academies. Hidden until approved. "c." marks a date that sources place a few years apart.
+48 events, from King David to the Mishnah and the first Talmud academies. "c." marks a date that sources place a few years apart.
 
 | Date | Event | Place | Says | Basis |
 |---|---|---|---|---|
