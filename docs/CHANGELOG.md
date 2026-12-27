@@ -4,8 +4,8 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
-### Jewish count of years and "Before creation", waiting for Austin's review
-Branch `claude/timeline-jewish`, stacked on `claude/timeline-events`. No migration. 46 events in `data/research/jewish-events.json`, shown only with `DRASHX_TIMELINE_JEWISH_ENABLED=1`; the list is in `docs/qa/timeline-batch-1.md`. Each year is worked out from the verse that gives it, and a test checks the sums and the quotations. Matters of belief carry a theology label, and events dated differently link to each other. The first tab now reads "By date". (#695)
+### Jewish count of years and "Before creation" on the timeline, for after launch
+Branch `claude/timeline-jewish`, stacked on `claude/timeline-events`. No migration. Austin approved the 46 events in `data/research/jewish-events.json`, so they show with nothing to switch on; the list is in `docs/qa/timeline-batch-1.md`. Each year is worked out from the verse that gives it, and a test checks the sums and the quotations. Matters of belief carry a theology label, and events dated differently link to each other. The first tab now reads "By date". (#695)
 
 ### Islamic and Latter-day Saint events on the timeline, for after launch
 Branch `claude/timeline-events`, stacked on `claude/map-view`. No migration. Austin approved the 17 researched events (8 Islamic, 9 Latter-day Saint). They now show with a tradition filter, traditional dates are marked, and `DRASHX_TIMELINE_INVENTORY_ENABLED` is gone, so there is nothing to switch on. (#695, #495)

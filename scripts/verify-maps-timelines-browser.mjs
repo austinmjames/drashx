@@ -85,15 +85,15 @@ try{
   await when.fill("");assert.equal(await page.getByRole("combobox",{name:"Tradition"}).count(),1);assert.equal(await page.getByRole("heading",{name:"Battle of Badr"}).count(),1);
   {await pick("Tradition","Islamic");await line.getByText("8 events",{exact:true}).waitFor();assert.equal(await page.getByRole("heading",{name:"Fall of Samaria"}).count(),0);assert.equal(await line.getByText("Year not known",{exact:true}).count(),2);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(process.env.DRASHX_MAP_SHOTS)await page.screenshot({path:`${process.env.DRASHX_MAP_SHOTS}/tradition-${width}.png`});await pick("Tradition","All traditions");}
   if(process.env.DRASHX_MAP_SHOTS){await ask("70 CE");await page.waitForTimeout(200);await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:`${process.env.DRASHX_MAP_SHOTS}/timeline-${width}.png`});}
-  // The Jewish set and the time before creation, while they wait for review.
-  if(process.env.DRASHX_TIMELINE_JEWISH_ENABLED==="1"){
+  // The Jewish count of years and the time before creation.
+  {
    const early=line.getByRole("region",{name:"Before creation"});assert.equal(await early.getByRole("listitem").count(),4);assert.equal(await early.getByText("Jewish theology",{exact:true}).count(),2);assert.equal(await early.getByText(/BCE|not known/).count(),0);
    await when.fill("");if(process.env.DRASHX_MAP_SHOTS)await page.screenshot({path:`${process.env.DRASHX_MAP_SHOTS}/before-${width}.png`,fullPage:false});
    await pick("Tradition","Jewish");await line.getByText("44 events",{exact:true}).waitFor();await pick("Calendar","Hebrew years");await ask("2448");await line.getByText("Closest to 2448 AM: The Exodus, 2448 AM",{exact:true}).waitFor();if(process.env.DRASHX_MAP_SHOTS){await page.waitForTimeout(200);await page.screenshot({path:`${process.env.DRASHX_MAP_SHOTS}/jewish-${width}.png`});}await pick("Calendar","BCE / CE");
    const other=line.getByRole("button",{name:"Another date: c. 587–586 BCE"});await when.fill("");await other.focus();await other.press("Enter");await page.waitForFunction(()=>document.activeElement?.matches("li[aria-current]")&&/Fall of Jerusalem/.test(document.activeElement.textContent));
    assert.equal(await page.getByRole("combobox",{name:"Tradition"}).textContent(),"All traditions");await line.getByRole("button",{name:"Another date: 424–423 BCE"}).waitFor();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    if(process.env.DRASHX_MAP_SHOTS)await page.screenshot({path:`${process.env.DRASHX_MAP_SHOTS}/differs-${width}.png`});
-  }else assert.equal(await page.getByRole("heading",{name:"Before creation"}).count(),0);
+  }
   await ask("roman temple");await page.getByRole("heading",{name:"Destruction of the Second Temple"}).waitFor();assert.equal(await page.getByRole("heading",{name:"Fall of Samaria"}).count(),0);
   const roman=page.getByRole("listitem").filter({has:page.getByRole("heading",{name:"Destruction of the Second Temple"})});assert.match(await roman.getByRole("link",{name:"Matthew 24:2"}).getAttribute("href"),/resume=0/);
   await roman.getByRole("button",{name:"Find on map"}).click();await selected.getByRole("heading",{name:"Jerusalem"}).waitFor();await selected.getByText("Old City of Jerusalem",{exact:true}).waitFor();assert.match(await selected.getByRole("link",{name:"Coordinate source"}).getAttribute("href"),/2585320642/);

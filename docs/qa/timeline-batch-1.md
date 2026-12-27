@@ -1,6 +1,6 @@
-# Timeline batch 1: for review
+# Timeline batch 1: approved December 27, 2026
 
-Before creation (4) and the Jewish count from creation to the Second Temple (42). Hidden until approved.
+Before creation (4) and the Jewish count from creation to the Second Temple (42).
 
 | Hebrew year | BCE | Event | Says | Basis |
 |---|---|---|---|---|
