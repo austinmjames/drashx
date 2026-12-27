@@ -6,14 +6,16 @@ import assert from "node:assert/strict";
 export async function verifyStagedNotifications(page,origin,width,mark,{slug="qa-700-inbox",address="genesis/1"}={}){
  const list=page.getByRole("list",{name:"Notifications",exact:true}),row=text=>list.getByRole("listitem").filter({hasText:text});
  const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"the page scrolls sideways");
- const inbox=async()=>{await page.goto(`${origin}/review?project=${slug}&scope=project`);await page.getByRole("heading",{name:"Notifications",exact:true}).waitFor();};
- // The count in "This project (4)"; none at zero.
- const waiting=async()=>Number(/\((\d+)\)/.exec(await page.getByRole("navigation",{name:"Notification projects"}).getByRole("link",{name:/^This project/}).innerText())?.[1]??0);
- // The badge label reads "4 items need review, 1 unread project update"; the list counts both, and never messages.
- const badge=async()=>page.locator('nav a[href^="/review"]:visible').evaluateAll(links=>Math.max(0,...links.map(link=>[...(link.getAttribute("aria-label")??"").matchAll(/(\d+) (items need review|unread project updates?)/g)].reduce((sum,found)=>sum+Number(found[1]),0))));
+ const inbox=async()=>{await page.goto(`${origin}/review?project=${slug}`);await page.getByRole("heading",{name:"Notifications",exact:true}).waitFor();};
+ // The count in "Project (4)"; none at zero. Project counts every project, so what waits in the others is taken off.
+ const tab=async name=>Number(/\((\d+)\)/.exec(await page.getByRole("navigation",{name:"Notification type"}).getByRole("link",{name:new RegExp("^"+name)}).innerText())?.[1]??0);
+ const waiting=async()=>{const more=page.getByRole("link",{name:/^\d+ more in other projects$/});return await tab("Project")-(await more.count()?parseInt(await more.innerText()):0);};
+ // The badge label reads "4 items need review, 1 unread update"; the list counts both, and never messages.
+ const badge=async()=>page.locator('nav a[href^="/review"]:visible').evaluateAll(links=>Math.max(0,...links.map(link=>[...(link.getAttribute("aria-label")??"").matchAll(/(\d+) (items? needs? review|unread updates?)/g)].reduce((sum,found)=>sum+Number(found[1]),0))));
  // The server may still be sending part of the page, so every count is given time. `what` names the step, numbers only.
  const settle=async(what,read,wanted)=>{let last;for(let i=0;i<48;i++){last=await read();if(last===(typeof wanted==="function"?await wanted():wanted))return;await page.waitForTimeout(250);}const want=typeof wanted==="function"?await wanted():wanted;mark(`${what}: found ${last}, expected ${want}`);assert.equal(last,want,what);};
- const everywhere=async()=>Number(/\((\d+)\)/.exec(await page.getByRole("navigation",{name:"Notification projects"}).getByRole("link",{name:/^All projects/}).innerText())?.[1]??0);
+ const everywhere=async()=>await tab("Project")+await tab("Social");
+ const sheet=page.getByRole("dialog",{name:"Filter"}),filter=page.getByRole("button",{name:/^Filter notifications/});
 
  mark("the list");
  await inbox();await row("QA subreply two").waitFor();
@@ -24,14 +26,16 @@ export async function verifyStagedNotifications(page,origin,width,mark,{slug="qa
  // Opening an article reply reads it, so it counts only until this check has opened it once.
  const unread=await row("QA article reply").getByRole("img",{name:"Unread",exact:true}).count();await settle("This project count",waiting,3+unread);await fits();
  mark("Needs attention");
- await page.getByRole("switch",{name:"Needs attention",exact:true}).click();await page.waitForURL(url=>url.searchParams.get("attention")==="1");
+ await filter.click();await sheet.getByRole("switch",{name:"Needs attention",exact:true}).click();await page.waitForURL(url=>url.searchParams.get("attention")==="1");await sheet.getByRole("button",{name:"Close",exact:true}).click();
  await row("QA settled reply").waitFor({state:"detached"});await row("QA main reply").waitFor();await settle("subreplies needing attention",()=>row("QA subreply").count(),2);
  await page.goto(`${origin}/review?project=${slug}`);await list.waitFor();
- await settle("All projects count against the badge",everywhere,badge);await fits();
+ await settle("both tabs against the badge",everywhere,badge);await fits();
+ assert(await page.getByRole("switch",{name:"Current project only",exact:true}).isChecked());await page.getByRole("switch",{name:"Current project only",exact:true}).click();await page.waitForURL(url=>url.searchParams.get("scope")==="all");await row("QA main reply").waitFor();
+ await page.getByRole("link",{name:/^Social/}).click();await page.waitForURL(url=>url.searchParams.get("tab")==="social");await row("QA main reply").waitFor({state:"detached"});await fits();
  console.log(`${width}: one list, settled replies left out, Needs attention, count matches the badge PASS`);
 
  mark("filters");
- await inbox();await page.getByRole("button",{name:/^Filter notifications/}).click();const sheet=page.getByRole("dialog",{name:"Filter"});
+ await inbox();await filter.click();
  await sheet.getByRole("combobox",{name:"Type",exact:true}).click();await page.getByRole("option",{name:"Mentions",exact:true}).click();await page.getByText("Nothing matches these filters.",{exact:true}).waitFor();
  await sheet.getByRole("button",{name:"Clear filters",exact:true}).click();await row("QA main reply").waitFor();await sheet.getByRole("button",{name:"Close",exact:true}).click();
  console.log(`${width}: filter sheet narrows and clears PASS`);
