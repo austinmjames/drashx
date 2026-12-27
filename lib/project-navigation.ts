@@ -32,7 +32,7 @@ export function projectNavigationGroups({slug, pathname, articlesOpen = false, v
   const editingArticle = !!root && pathname.startsWith(root + "/") && (pathname.includes("/introductions/") || pathname.startsWith(root + "/articles/"));
   const reviewReady=typeof reviewAttention==="number"||typeof communityAttention==="number"||typeof messageAttention==="number";
   const reviewCount=(reviewAttention??0)+(communityAttention??0)+(messageAttention??0);
-  const attentionLabel=reviewCount>0?["Review",...(reviewAttention?[reviewAttention+" items need review"]:[]),...(communityAttention?[communityAttention+" unread project "+(communityAttention===1?"update":"updates")]:[]),...(messageAttention?[messageAttention+" unread "+(messageAttention===1?"conversation":"conversations")]:[])].join(", "):undefined;
+  const attentionLabel=reviewCount>0?["Review",...(reviewAttention?[reviewAttention+" items need review"]:[]),...(communityAttention?[communityAttention+" unread "+(communityAttention===1?"update":"updates")]:[]),...(messageAttention?[messageAttention+" unread "+(messageAttention===1?"conversation":"conversations")]:[])].join(", "):undefined;
   const primary: ProjectDestination[] = [
     {id:"reader",label:"Editor",href:readerHref,current:readerRoute && !articlesOpen},
     {id:"articles",label:"Articles",href:articleHref,current:!!root && (pathname===root+"/articles" || editingArticle || (readerRoute && articlesOpen))},

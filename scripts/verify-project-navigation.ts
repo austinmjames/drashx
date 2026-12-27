@@ -35,3 +35,10 @@ const explicit=parseProjectResumePosition("current-project~matthew~3~7~9");
 assert(explicit);assert.equal(projectResumePositionHref(explicit),root+"/commentary/matthew/3?v=7-9#verse-number-7");
 for(const raw of ["other~section~../secrets","other~section~//evil.example","other~section~mishnah?x=1","other~matthew~0","other~matthew~1~x"])assert.equal(parseProjectResumePosition(raw),null);
 assert.equal(projectNavigationGroups({...args,pathname:"/research/resources",resumeHref:"/projects/denied/sections/mishnah"})[0].destinations[0].href,root+"/commentary/genesis/1");
+
+// Community badge includes followed-profile statuses as well as project updates (#657).
+for (const n of [1, 2]) {
+  const review=projectNavigationGroups({...args,communityAttention:n})[0].destinations.find(item=>item.id==="review");
+  assert.equal(review?.badge,n);
+  assert.equal(review?.attentionLabel,"Review, "+n+" unread "+(n===1?"update":"updates"));
+}
