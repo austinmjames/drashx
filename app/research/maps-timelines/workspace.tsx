@@ -39,7 +39,7 @@ function PlaceMap({world,regions,places,initialPlace}:{world:MapRegion;regions:M
  // Pins that cover each other spread out first; a pin on its own opens its place.
  const press=(place:MapPlace,xy:[number,number])=>{const spread=spreadViewport(view,xy,markers.map(m=>m.xy),26*unit,world.width,world.height);if(spread)viewport.fit(spread);else choose(place);};
  return <section className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2" aria-label="Biblical map">
-  <div className={"grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 lg:h-[calc(100dvh-13rem)] lg:min-h-[30rem] lg:grid-rows-[auto_minmax(0,1fr)] "+(panel?"lg:grid-cols-[minmax(0,1fr)_20rem] xl:grid-cols-[minmax(0,1fr)_23rem]":"")}>
+  <div className={"grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 lg:h-[calc(100dvh-13rem)] lg:min-h-[30rem] lg:grid-rows-[auto_minmax(0,1fr)] "+(panel?"lg:grid-cols-[minmax(0,1fr)_min(20rem,42%)] xl:grid-cols-[minmax(0,1fr)_min(23rem,42%)]":"")}>
   <form role="search" aria-label="Map places" className={"min-w-0 lg:col-start-2 lg:row-start-1 "+(panel?"":"lg:hidden")} onSubmit={e=>{e.preventDefault();search();}}><SearchField label="Find a place" value={draft} onChange={e=>setDraft(e.target.value)}/></form>
    <div className="relative aspect-[5/4] min-w-0 overflow-hidden rounded-2xl sm:aspect-[8/5] lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:aspect-auto lg:min-h-0"><WorldMapSvg className={terrain.data?"dx-map-physical":""} viewport={viewport} regions={regions} label="Map of possible modern locations; numbered markers match the place list">
      <TerrainLayer terrain={terrain}/><TerrainLabels terrain={terrain} markers={markers.map(m=>m.xy)}/>

@@ -25,6 +25,10 @@ try{
    await page.waitForFunction(old=>document.querySelector("svg[data-zoom]").getBoundingClientRect().width>old+250,frame.width);const show=page.getByRole("button",{name:"Show places"});assert.equal(await show.evaluate(el=>el===document.activeElement),true);await show.press("Enter");await page.getByRole("searchbox",{name:"Find a place"}).waitFor();
    await page.waitForFunction(old=>Math.abs(document.querySelector("svg[data-zoom]").getBoundingClientRect().width-old)<2,frame.width);
   }else{assert(frame.width>width-60&&frame.height>frame.width*.6);assert.equal(await page.getByRole("button",{name:/^(Hide|Show) places/}).count(),0);}
+  // Double text size: the title stays readable, the map keeps most of a computer page, nothing runs off the side.
+  await page.evaluate(()=>{document.documentElement.style.fontSize="200%";});await page.waitForTimeout(150);
+  const large=await page.evaluate(()=>({over:document.documentElement.scrollWidth>innerWidth,title:document.querySelector("main h1").getBoundingClientRect().width,map:document.querySelector("svg[data-zoom]").getBoundingClientRect().width,page:document.querySelector("main").getBoundingClientRect().width}));
+  assert(!large.over&&large.title>150&&(width<1024||large.map>large.page*.5),JSON.stringify(large));await page.evaluate(()=>{document.documentElement.style.fontSize="";});await page.waitForFunction(old=>Math.abs(document.querySelector("svg[data-zoom]").getBoundingClientRect().width-old)<2,frame.width);
   const early=terrainRequests;const firstMarker=svg.locator("g[data-marker] circle").first();const markerWidth=await firstMarker.evaluate(el=>el.getBoundingClientRect().width);const originalView=await svg.getAttribute("viewBox"),key=async k=>{await svg.focus();await page.keyboard.press(k);},fit=()=>key("0"),moved=v=>page.waitForFunction(old=>document.querySelector("svg[data-zoom]").getAttribute("viewBox")!==old,v);
   assert.equal(await page.getByRole("button",{name:/^(Zoom|Pan|World|Levant)/}).count(),0,"no map buttons");
   await key("+");await moved(originalView);assert(Math.abs((await firstMarker.evaluate(el=>el.getBoundingClientRect().width))-markerWidth)<2);
