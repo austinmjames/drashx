@@ -764,7 +764,7 @@ try{
     await f.goto(publicPath);await f.getByRole("button",{name:"Follow project",exact:true}).click();await f.waitForURL(url=>url.pathname==="/register");const followNext=new URL(f.url()).searchParams.get("next");assert(followNext.startsWith("/community-intent?nonce="));assert.equal(await serial(()=>first("select count(*)::int n from private.project_followers where project_id=$1",[project.id])).then(r=>r.n),0);await followCtx.addCookies([{name:"sb-127-auth-token",value:session(viewer),url:base}]);await f.goto(base+followNext);await f.getByRole("button",{name:"Unfollow",exact:true}).waitFor();
     const post=await publish("New research update "+width);await f.reload();
     await f.getByRole("heading",{name:"New research update "+width,exact:true}).waitFor();
-    const review=f.getByRole("link",{name:/1 unread project update/}).filter({visible:true}).first();await review.waitFor();await review.click();
+    const review=f.getByRole("link",{name:/1 unread update/}).filter({visible:true}).first();await review.waitFor();await review.click();
     await f.getByRole("heading",{name:"Notifications",exact:true}).waitFor();const notifications=f.getByRole("list",{name:"Notifications",exact:true});
     await notifications.getByRole("button",{name:/Project update/}).click();await f.waitForURL(url=>url.searchParams.get("discussion")===post.id);
     const section=f.locator('[data-announcement-discussion="'+post.id+'"]');await section.getByRole("region",{name:"Announcement discussion",exact:true}).waitFor();
