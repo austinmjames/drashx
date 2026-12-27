@@ -8,7 +8,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 Branch `claude/timeline-add-to-project`, stacked on `claude/timeline-compact-cards`. A plus button on each event copies it to a timeline in any project the person may edit, or to a new one, without changing the current project. The copy keeps the event's id, source, tradition and uncertainty, and trying again never adds it twice. Migration `20261227040000` keeps the list of approved events that project timelines may point to, and adds an event in one step so two saves at once stay one copy. Apply it first. Shown only while `DRASHX_PROJECT_TIMELINES_ENABLED=1`. (#724, #695)
 
 ### Compact timeline cards
-Branch `claude/timeline-compact-cards`, stacked on `claude/timeline-church-history`. No migration. Each event is one row with its date, title and labels. The row opens the details, and several can stay open. Sources open from their own icon button. (#695, #332)
+Branch `claude/timeline-compact-cards`, stacked on `claude/timeline-church-history`. No migration. Each event is one row with its date, title and labels. The row opens the details, and several can stay open. The arrow sits at the far edge. Sources open from a labelled button inside the open card. (#695, #332)
 
 ### Church history from 600 to 1600 on the timeline
 Branch `claude/timeline-church-history`, stacked on `claude/timeline-filter`. No migration. 76 Christian events and 2 about the Shia imams in `data/research/church-history-events.json`, approved by Austin on December 27; the list is in `docs/qa/timeline-batch-6.md`. (#695)
