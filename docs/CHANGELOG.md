@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Softer text boxes and dropdowns, awaiting review
+Branch `claude/soft-fields`, from main. No migration. Text boxes, dropdowns and their menus now have the same soft shape and 44px height as search, everywhere in the app. Text areas keep space above the first line. Styling only: no field, label or save changed. (#332)
+
 ### Public page reflow at enlarged text, awaiting review
 Branch `dot/26-public-text-reflow` from main. No migration. On phones with text at 200%, the footer community links, homepage, Library loading placeholders and User Guide now wrap within the viewport without losing actions, links or keyboard access. Real optimized browser regression: five guest routes at 320/390/1280, 100/200% and LTR/RTL; baseline failed 27 assertions, corrected candidate passes all 60 cases. (#26, #332)
 
