@@ -53,7 +53,7 @@ export const metadata: Metadata = {
 async function FooterWithVerifiedMetrics() {
   const [metrics,{user},requestHeaders]=await Promise.all([analyticsControls(),currentUser(),headers()]);
   const visitor=metrics.shown?await analyticsVisitor():null;
-  return <><WorkspaceFooter signedIn={Boolean(user)} initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"}><SiteFooter metrics={metrics.shown}/></WorkspaceFooter>{visitor && <AnalyticsConsent {...visitor} verified={metrics.verified} />}</>;
+  return <><WorkspaceFooter signedIn={Boolean(user)} initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"}><SiteFooter metrics={metrics.shown} metricsVerified={metrics.verified}/></WorkspaceFooter>{visitor && <AnalyticsConsent {...visitor} verified={metrics.verified} />}</>;
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -6,6 +6,7 @@ const failedWithdrawalKey = "drashx:analytics-withdrawal";
 const withdrawalChannelName = "drashx:analytics-withdrawal";
 const withdrawalMessage = "decline";
 let declinedForTab = false;
+let denials = 0;
 let accountChoice: AnalyticsPreference | null = null;
 let signalled = false;
 /** The server saw a Global Privacy Control header. Either signal is enough. */
@@ -18,7 +19,11 @@ function privacyPreferenceEnabled() {
   return signalled || (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
 }
 
+/** Goes up with every no, here or in another tab, so a yes still waiting for the server knows it is out of date. */
+export const analyticsDenials = () => denials;
+
 function rememberTabDenial() {
+  denials++;
   declinedForTab = true;
   try { window.sessionStorage.setItem(failedWithdrawalKey, "1"); } catch { /* current tab still fails closed */ }
 }
@@ -65,9 +70,20 @@ export function getAnalyticsChoice(): AnalyticsChoiceSnapshot {
   } catch { return "unselected"; }
 }
 
-export function setAnalyticsChoice(choice: AnalyticsChoice): boolean {
+/** Whether an answer, and a later withdrawal, can be kept here. Asked before a yes goes to the server. */
+export function canKeepAnalyticsChoice() {
+  if (privacyPreferenceEnabled()) return false;
+  try {
+    const raw = window.localStorage.getItem(analyticsPreferenceKey);
+    window.localStorage.setItem(analyticsPreferenceKey, raw ?? "");
+    if (raw === null) window.localStorage.removeItem(analyticsPreferenceKey);
+    return true;
+  } catch { return false; }
+}
+
+export function setAnalyticsChoice(choice: AnalyticsChoice, preference = makeAnalyticsPreference(choice)): boolean {
   if (typeof window === "undefined" || (choice !== "decline" && privacyPreferenceEnabled())) return false;
-  const preference = makeAnalyticsPreference(choice);
+  if (choice === "decline") denials++;
   try {
     window.localStorage.setItem(analyticsPreferenceKey, JSON.stringify(preference));
     // The server repeats this with a cookie the browser keeps; until then the new answer already counts.

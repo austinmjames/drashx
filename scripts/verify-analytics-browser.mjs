@@ -152,7 +152,26 @@ try {
       // Confirmed again: the kept answer counts without being asked again.
       published = current; await v.page.goto(base + "/browse"); await v.until(what + ": did not come back", async () => named(await v.hits(), "page_view") === 1); assert.equal(await v.question.count(), 0);
     }
-    await v.context.close(); console.log("Policy unavailable, unknown or rolled back: nothing reaches Google, no yes is saved, a no is, and it comes back PASS");
+    // The preferences window: paused, not on, with only a no to choose. That no lasts.
+    const dialog = v.page.getByRole("dialog", { name: "Analytics preferences" }), kept = page => page.evaluate(() => JSON.parse(localStorage.getItem("drashx.analytics-choice") || "null")?.choice ?? null);
+    published = null; await v.page.goto(base + "/browse"); await preferences(v.page).click(); await dialog.getByText("Analytics is paused right now. Your choice is kept.").waitFor();
+    assert.equal(await dialog.getByRole("button", { name: /Allow all|Basic only/ }).count(), 0); await dialog.getByRole("button", { name: "No thanks", exact: true }).click(); await dialog.waitFor({ state: "detached" });
+    published = current; v.google.length = 0; await v.page.goto(base + "/browse"); await preferences(v.page).waitFor(); await sleep(500); assert.equal(await kept(v.page), "decline"); assert.deepEqual(v.google, []);
+    // Turning it back on in a page opened before the policy went away: refused, said so, and still off when the policy is back.
+    const late = await visitor(); await late.page.goto(base + "/browse"); await late.question.waitFor(); published = null;
+    await late.question.getByRole("button", { name: "Allow all", exact: true }).click(); await late.question.getByText("Your choice couldn’t be saved. Analytics is off.").waitFor(); assert.equal(await kept(late.page), null); assert.equal(await late.cookie("dx_analytics"), undefined);
+    await late.question.getByRole("button", { name: "Allow all", exact: true }).waitFor({ state: "detached" }); await late.page.goto(base + "/browse"); const window2 = late.page.getByRole("dialog", { name: "Analytics preferences" });
+    await preferences(late.page).click(); await window2.getByText("Analytics is off and can’t be turned on right now.").waitFor(); assert.equal(await window2.getByRole("button", { name: /Allow all|Basic only/ }).count(), 0);
+    published = current; await late.page.goto(base + "/browse"); await late.question.waitFor(); await sleep(400); assert.deepEqual(late.google, [], "a refused yes came back");
+    // In the window of an open page, an earlier Basic stays paused instead of becoming Allow all.
+    await late.question.getByRole("button", { name: "Basic only", exact: true }).click(); await late.until("Basic did not count", async () => named(await late.hits(), "page_view") === 1); await preferences(late.page).click(); published = null; await window2.getByRole("button", { name: "Allow all", exact: true }).click();
+    await window2.getByText("Your preference couldn’t be saved. Nothing was turned on.").waitFor(); await window2.getByText("Analytics is paused right now. Your choice is kept.").waitFor(); assert.equal(await kept(late.page), "basic"); assert.equal(await late.page.evaluate(() => window["ga-disable-G-95391PP058"]), true); await late.context.close();
+    // A no given while a yes is still being saved wins, and a device clock that runs fast does not lose the answer.
+    published = current; const slow = await visitor(); await slow.page.route("**/api/analytics/choice", async route => { if (route.request().postData().includes("allow")) await sleep(900); await route.continue(); });
+    await slow.page.goto(base + "/browse"); await slow.question.getByRole("button", { name: "Allow all", exact: true }).click(); await slow.question.getByRole("button", { name: "No thanks", exact: true }).click(); await slow.question.waitFor({ state: "detached" }); await sleep(1500);
+    assert.equal(await kept(slow.page), "decline"); assert.match((await slow.cookie("dx_analytics")).value, /decline/); assert.deepEqual(slow.google, []); await slow.context.close();
+    const fast = await visitor(); await fast.page.goto(base + "/browse"); assert.equal(await fast.page.evaluate(async () => (await fetch("/api/analytics/choice", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ version: 2, choice: "basic", chosenAt: Date.now() + 90000 }) })).status), 204); await fast.context.close();
+    await v.context.close(); console.log("Preferences window and open pages without a confirmed policy, a late yes, and a fast clock PASS"); console.log("Policy unavailable, unknown or rolled back: nothing reaches Google, no yes is saved, a no is, and it comes back PASS");
   }
   if (process.env.DRASHX_GOOGLE_TAG_FILE) {
     // Google's real script, saved to a file first. Everything it tries to send is captured here and never leaves.

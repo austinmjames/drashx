@@ -52,7 +52,7 @@ async function SettingsBody({ searchParams }: { searchParams: Promise<AccountSea
         )}
         security={account.signedIn?<><SecuritySettings params={params}/><Suspense fallback={null}><MessageSettings/></Suspense><Suspense fallback={null}><BlockedProfiles/></Suspense></>:<Link href={settingsAccountLoginHref()} className={settingsLink}>Log in to change your password</Link>}
         help={<HelpSettings />}
-        legal={<LegalSettings analytics={account.signedIn&&metrics.shown} />}
+        legal={<LegalSettings analytics={account.signedIn&&metrics.shown} analyticsVerified={metrics.verified} />}
       />
     </main>
   );

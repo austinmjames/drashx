@@ -21,6 +21,8 @@ export async function POST(request: Request) {
   if (!fromHere(request) || !isJsonRequest(request)) return reply(403);
   let input: unknown;
   try { input = await readSmallJson(request, 200); } catch { return reply(400); }
+  // A device clock that runs fast must not turn an answer into one from the future.
+  if (input && typeof input === "object" && "chosenAt" in input && typeof input.chosenAt === "number") input.chosenAt = Math.min(input.chosenAt, Date.now());
   const answer = readAnalyticsPreference(JSON.stringify(input));
   if (!answer) return reply(400);
   // A yes given under a privacy signal is not kept anywhere.
@@ -40,5 +42,6 @@ export async function POST(request: Request) {
   const { supabase, user } = await currentUser();
   if (!supabase || !user) return reply(204);
   const { error } = await supabase.from("analytics_choices").upsert({ user_id: user.id, choice: answer.choice, notice_version: analyticsNoticeVersion, chosen_at: new Date(answer.chosenAt).toISOString() });
-  return reply(error ? 503 : 204);
+  // Kept in this browser, but not with the account.
+  return reply(error ? 202 : 204);
 }
