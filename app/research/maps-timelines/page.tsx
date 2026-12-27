@@ -29,8 +29,7 @@ async function Content({searchParams}:Props){
  const {entities}=researchCatalog();const places=mapPlaces(entities);
  const place=typeof query.place==="string"?entityIdFromSlug(query.place):null;
  const refs=(ids:readonly string[])=>ids.flatMap(id=>{const [code,ch,verse]=id.split("."),book=findCatalogBook(code);return !book?[]:[{id,href:`/read/${book.slug}/${ch}?v=${verse}&resume=0`,label:`${readerBookName(account.readerNaming,book.slug,book.title)} ${ch}:${verse}`}];});
- // Each new batch stays off until the owner has reviewed it (#695).
- const shown=[eventInventory,jewishEvents,moreJewishEvents,christianEvents,islamicEvents,latterDaySaintEvents,...(process.env.DRASHX_TIMELINE_DRAFTS_ENABLED==="1"?[churchHistoryEvents]:[])] as EventInventory[];
+ const shown=[eventInventory,jewishEvents,moreJewishEvents,christianEvents,islamicEvents,latterDaySaintEvents,churchHistoryEvents] as EventInventory[];
  const events=linkDates(inDateOrder<TimelineEvent&{refs:readonly string[];place:string|null}>([...historicalEvents.map(e=>({id:e.id,title:e.title,startYear:e.startYear,endYear:e.endYear,approximate:"approximate" in e&&e.approximate,traditional:false,tradition:null,period:e.period,description:e.description,placeName:null,place:e.place,sources:[{label:e.citation.attribution,url:e.citation.url}],refs:e.refs as readonly string[]})),
   ...shown.flatMap(inventoryEvents).map(e=>({...e,place:null}))]));
  const tradition=await loadOpeningTradition([...new Set(events.flatMap(e=>e.tradition??[]))]);
