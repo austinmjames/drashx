@@ -7,7 +7,7 @@ import {emptyMap,newPinLabel,removePoint,withMapDisplay,type Point} from "../lib
 import {printProjectMap,type PrintMapPoint} from "../lib/project-research-print";
 import {fitMapViewport,inMapViewport,mapViewportDefault,panMapViewport,worldZoomMax,zoomMapViewport} from "../lib/research-map-viewport";
 import {mapPosition,naturalEarthSource,type MapRegion} from "../lib/research-maps";
-import {geographyLayers,mapCoordinates,placeMapLabels} from "../lib/world-map";
+import {geographyLayers,mapCoordinates,placeMapLabels,spreadMapNumbers} from "../lib/world-map";
 
 // #492: pinned public-domain world outline, kept out of the published catalog hash.
 const world=geography.world as MapRegion,regions=land.regions as MapRegion[],{width,height}=world;
@@ -55,6 +55,24 @@ named.forEach((a,i)=>{
  for(const {at:[x,y]} of crowd)assert(!(x+11>a.x&&x-11<a.x+a.width&&y+11>a.y&&y-11<a.y+a.height));
 });
 assert.deepEqual(placeMapLabels([{text:"x".repeat(120),at:[100,100]},{text:"Hidden",at:null},{text:" ",at:[50,50]}],390,290),[null,null,null]);
+
+// Printed numbers never cover each other, a name, or another place, and a number with room stays put (#494).
+const tight:[number,number][]=[[400,300],[401,303],[404,299],[398,306],[420,300],[3,3],[700,100],[400,300]];
+const taken={x:425,y:280,width:90,height:21},seats=spreadMapNumbers([...tight,null],[taken],800,477,13);
+assert.deepEqual(seats[6],[700,100]);assert.equal(seats[8],null);
+seats.forEach((seat,i)=>{
+ if(!seat)return;
+ assert(seat[0]>=13&&seat[1]>=13&&seat[0]<=787&&seat[1]<=464,"number stays on the map");
+ assert(!(seat[0]+13>taken.x&&seat[0]-13<taken.x+taken.width&&seat[1]+13>taken.y&&seat[1]-13<taken.y+taken.height),"number avoids names");
+ seats.slice(i+1).forEach(other=>assert(!other||Math.hypot(seat[0]-other[0],seat[1]-other[1])>=28,"numbers do not overlap"));
+});
+const many=spreadMapNumbers(Array.from({length:40},(_,i)=>[400+i%7,240+i%5] as [number,number]),[],800,477,13).map(seat=>seat!);
+many.forEach((seat,i)=>many.slice(i+1).forEach(other=>assert(Math.hypot(seat[0]-other[0],seat[1]-other[1])>=28)));
+
+// Four neighbors around Jerusalem: no two lines back to their places cross.
+const hills:[number,number][]=[[600,300],[598,303],[606,297],[596,309]],moved=spreadMapNumbers(hills,[],800,477,13).map(seat=>seat!);
+const side=(a:number[],b:number[],c:number[])=>Math.sign((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]));
+hills.forEach((a,i)=>hills.slice(i+1).forEach((c,k)=>{const b=moved[i],d=moved[i+1+k];assert(!(side(a,b,c)!==side(a,b,d)&&side(c,d,a)!==side(c,d,b)),"lines do not cross");}));
 
 // Saved maps stay as they were unless the author asks for names.
 const pins=["Pin 2","Rome"].map((label,i)=>({id:String(i),kind:"custom",label,latitude:1,longitude:1,certainty:"approximate",source:"",note:"",icon:"pin"}) as Point);

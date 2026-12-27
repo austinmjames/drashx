@@ -52,3 +52,33 @@ export function placeMapLabels(points:readonly {text:string;at:readonly [number,
   return null;
  });
 }
+
+/**
+ * Moves numbered markers apart when they would cover each other, in screen pixels. A marker with room stays on its
+ * point; a crowded one goes to the nearest clear spot, leaning away from its neighbors. Null points are skipped.
+ */
+export function spreadMapNumbers(points:readonly (readonly [number,number]|null)[],blocked:readonly {x:number;y:number;width:number;height:number}[],width:number,height:number,radius:number):([number,number]|null)[]{
+ const apart=radius*2+3,dot=5,near=(a:readonly [number,number],b:readonly [number,number],limit:number)=>Math.hypot(a[0]-b[0],a[1]-b[1])<limit;
+ const inside=(x:number,y:number)=>x>=radius+1&&y>=radius+1&&x<=width-radius-1&&y<=height-radius-1;
+ const covers=(x:number,y:number)=>blocked.some(box=>overlaps({x:x-radius,y:y-radius,width:radius*2,height:radius*2},box));
+ const out=points.map((at,i)=>at&&!points.some((other,j)=>other&&j!==i&&near(at,other,apart))&&inside(at[0],at[1])&&!covers(at[0],at[1])?[...at] as [number,number]:null);
+ points.forEach((at,i)=>{
+  if(!at||out[i])return;
+  const crowd=points.filter((other):other is [number,number]=>!!other&&near(at,other,apart*3)),middle=[0,1].map(axis=>crowd.reduce((sum,point)=>sum+point[axis],0)/crowd.length);
+  const away=Math.hypot(at[0]-middle[0],at[1]-middle[1])<.5?i*2.4:Math.atan2(at[1]-middle[1],at[0]-middle[0]);
+  for(let distance=apart;distance<=width/2&&!out[i];distance+=radius/2)for(let step=0;step<24;step++){
+   const angle=away+(step%2?1:-1)*Math.ceil(step/2)*Math.PI/12,x=at[0]+Math.cos(angle)*distance,y=at[1]+Math.sin(angle)*distance;
+   if(!inside(x,y)||covers(x,y)||out.some(other=>other&&near([x,y],other,apart))||points.some(other=>other&&near([x,y],other,radius+dot)))continue;
+   out[i]=[x,y];break;
+  }
+  out[i]??=[...at] as [number,number];
+ });
+ // Trading places whenever that shortens the two lines also uncrosses them. Each trade is shorter, so this ends.
+ const reach=(i:number,j:number)=>Math.hypot(points[i]![0]-out[j]![0],points[i]![1]-out[j]![1]);
+ const moved=points.flatMap((at,i)=>at&&(out[i]![0]!==at[0]||out[i]![1]!==at[1])?[i]:[]);
+ for(let trading=true;trading;){
+  trading=false;
+  for(const i of moved)for(const j of moved)if(i<j&&reach(i,j)+reach(j,i)<reach(i,i)+reach(j,j)-.01){[out[i],out[j]]=[out[j],out[i]];trading=true;}
+ }
+ return out;
+}
