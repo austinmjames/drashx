@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Copy, Share2 } from "lucide-react";
+import { countEvent } from "@/lib/analytics-tag";
 import { accountControlClass, accountSecondaryButtonClass } from "./account-fields";
 
 export function DailyVerseShare({ url }: { url: string }) {
@@ -10,6 +11,7 @@ export function DailyVerseShare({ url }: { url: string }) {
   const input = useRef<HTMLInputElement>(null);
 
   async function share() {
+    countEvent("share");
     if (typeof navigator.share === "function") {
       try { await navigator.share({ url }); return; }
       catch (error) {

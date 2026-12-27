@@ -56,7 +56,7 @@ Check for dynamic use before deleting.
 
 None.
 
-## Every shared component (130)
+## Every shared component (131)
 
 "Used by" counts files that import it directly. Routes include indirect use.
 
@@ -104,6 +104,7 @@ None.
 | `look-builder.tsx` | `lookName`, `LookBuilder` | 2 | `/profile`, `/projects/[slug]`, `/register` |
 | `manuscript-footnote-controls.tsx` | `ManuscriptFootnoteControls` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
 | `manuscript-footnote-node.ts` | `replaceFootnoteDocument`, `newFootnoteKey`, `footnoteEntries`, `copyFootnoteSlice`, `FootnoteReference` | 3 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |
+| `map-terrain.tsx` | `useMapTerrain`, `TerrainToggle`, `TerrainCredit`, `TerrainLayer`, `TerrainLabels` | 1 | `/research/maps-timelines` |
 | `mobile-header-actions.tsx` | `restoreHeaderControlFocus` | 1 | every page |
 | `mobile-studio-modal.ts` | `bindMobileStudioModal` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `mobile-workspace-navigation.tsx` | `MobileWorkspaceNavigation`, `GuestMobileWorkspaceNavigation` | 2 | every page |
@@ -190,5 +191,5 @@ None.
 | `word-study.tsx` | `WordStudy`, `OriginalWords` | 1 | `/projects/[slug]/commentary/[book]/[chapter]`, `/read/[book]/[chapter]` |
 | `workspace-footer.tsx` | `WorkspaceFooter` | 1 | every page |
 | `workspace-project-context.tsx` | `readWorkspaceStorage`, `writeWorkspaceStorage`, `subscribeWorkspaceStorage`, `emptyWorkspaceStorage`, `useWorkspaceProject`, `ProjectContextControl`, `WorkspaceProjectHeader` | 4 | every page |
-| `world-map.tsx` | `useWorldViewport`, `WorldMapSvg` | 2 | `/projects/[slug]/maps`, `/research/maps-timelines` |
+| `world-map.tsx` | `useWorldViewport`, `WorldMapSvg` | 3 | `/projects/[slug]/maps`, `/research/maps-timelines` |
 | `writing-word-count.tsx` | `WritingWordCount` | 2 | `/projects/[slug]/commentary/[book]/[chapter]`, `/projects/[slug]/commentary/[book]/[chapter]/introductions/[article]`, `/read/[book]/[chapter]` |

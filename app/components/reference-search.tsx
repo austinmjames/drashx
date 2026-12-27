@@ -1,4 +1,5 @@
 "use client";
+import { countEvent } from "@/lib/analytics-tag";
 import { searchPillClass } from "./search-field";
 import {semanticIcons} from "@/app/components/semantic-icons";
 import {useIdentityCard} from "./identity-card-provider";
@@ -205,6 +206,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
   function closeFullSearch() {setFullSearch(null);requestAnimationFrame(()=>input.current?.focus({preventScroll:true}));}
   function submitSearch() {
     if (navigation || typeOpen) return;
+    if (query.trim()) countEvent("search_used");
     if (cursor<0 && preferredFull && (!hits.length || hits[0]?.kind==="verse" && Boolean(hits[0]?.book))) {openFullSearch();return;}
     const target = hits[cursor < 0 ? 0 : cursor] ?? (cursor >= 0 ? hits[0] : undefined);
     if (target) go(target);

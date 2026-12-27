@@ -50,6 +50,9 @@ Object.defineProperty(browser, "localStorage", { value: {
   },
 } });
 Object.defineProperty(globalThis, "window", { configurable: true, value: browser });
+// The cookie copy is tested on its own; here every browser refuses cookies.
+Object.defineProperty(globalThis, "document", { configurable: true, value: { get cookie() { return ""; }, set cookie(_value: string) {} } });
+Object.defineProperty(globalThis, "location", { configurable: true, value: { protocol: "https:" } });
 const browserPrivacy = { globalPrivacyControl: false };
 Object.defineProperty(globalThis, "navigator", { configurable: true, value: browserPrivacy });
 function changeStorage(key: string | null) {
