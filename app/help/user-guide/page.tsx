@@ -12,12 +12,20 @@ export const metadata: Metadata = publicMetadata("User Guide · DrashX", descrip
 
 const sections = [
   {
+    title: "Get started",
+    icon: UserRound,
+    steps: [
+      "Choose Library to read and research without an account. To write or collaborate, choose Start a project on the homepage and create an account, or select Log in if you already have one.",
+      "If you forget your password, choose Forgot password on the Log in page and follow the reset link sent to your email. If you have just registered and are waiting for confirmation, use the resend option shown on the registration return screen.",
+    ],
+  },
+  {
     title: "Open a book",
     icon: BookOpen,
     steps: [
       "Use the single search field at the top. Choose All, Verse, Article, Commentary, Resources, or Users. Try Genesis 1:1 or a phrase from a verse. Articles and commentary are searched in the current project.",
       "Choose Resources to find people and places, maps, historical events, Strong’s concordance, or the offline library. Try Jerusalem, map Jerusalem, or Fall of Samaria. Exact verse references remain first in All; the Resources filter searches public reference tools, not private project writing. Open Library → Resources to browse the available tools.",
-      "The Scripture library includes the Hebrew Bible, New Testament, Book of Mormon and Quran. Books organizes them by religious tradition and collection. Choose Sections (Works by section on larger screens) for reference works organized by section rather than chapter and verse.",
+      "The Scripture library includes the Hebrew Bible, New Testament, Book of Mormon and Quran. Books groups them by religious tradition and collection. Choose Sections (Works by section on larger screens) for reference works organized by section rather than chapter and verse.",
       "Outside the reader, open Library from the navigation, then Books or Resources. Each section has a Back to Library action. The book browser starts with the active project’s preferred religion, or your profile’s religion when the project has no preference. Use Back through the collections to reach All religions and see the other paths. In the reader, select the current book and chapter together to browse. Each path opens the same shared book and keeps your project active. You do not need an account to read.",
     ],
   },
@@ -61,11 +69,11 @@ const sections = [
     title: "Write and discuss commentary",
     icon: SquarePen,
     steps: [
-      "Tap or click a verse to open commentary on the right, or in a slide-over on a phone. Choose Add commentary for the first note, or a + between notes to insert one at that spot. Use the … menu to edit, or the up and down arrows to move a card within its verse. Long notes start with a short preview; choose View more to read the full note and its footnotes.",
+      "Tap or click a verse to open commentary on the right, or in a slide-over on a phone. Choose Add commentary beside the verse heading, or a + between notes to insert one at that spot. Use the … menu to edit, or the up and down arrows to move a card within its verse. Long notes start with a short preview; choose View more to read the full note and its footnotes.",
       "After you move a note, the order is saved for the project. Collaborators with that verse open see the new order when their connection receives the update.",
       "Use Expand commentary editor for more writing room. Formatting and footnotes stay at the top, and spelling suggestions follow your browser or keyboard settings. In the editor options you can pick a style or set an ending verse. Callouts need a title.",
       "Use Reference article while writing commentary to find an article in the current project and link to it without copying its text.",
-      "Open Replies to discuss a note. Use Reply to respond to a specific person. Resolved reply threads are condensed and excluded from active review when applicable. Editors and Consultants manage their own eligible posts; authors and Admins can resolve discussions where permitted.",
+      "Use Reply below a note to discuss it, or reply to a specific person in the thread. Resolved replies stay read-only until an authorized user confirms reopening them. Resolved threads are excluded from active review where applicable. Editors and Consultants manage their own eligible posts; authors and Admins can resolve discussions where permitted.",
     ],
   },
   {
@@ -73,7 +81,7 @@ const sections = [
     icon: FileText,
     steps: [
       "Open Articles from the desktop sidebar or the bottom navigation on a phone to manage your project’s articles. From the reader, open the chapter’s Articles panel to work in Project, Book, Chapter, or Parshah sections where applicable.",
-      "With Pro, use Import from Word on the Articles page to turn a .docx manuscript into articles. You see each one before it is added.",
+      "Word manuscript import is a Pro tool. When available to your account, it lets you preview .docx content before importing it as articles. Pro is coming soon; you can write and manage articles without it.",
       "Editors can add articles and reorder them using the up and down arrows. Use the … button to edit or delete an article. Articles have required titles and a full-page editor for headings, lists, and other formatting. Select a passage to attach it to a private note; notes and replies stay in the project and do not appear in the PDF. Select Hide title to leave the title out of the PDF without removing it from the project.",
     ],
   },
@@ -83,7 +91,7 @@ const sections = [
     steps: [
       "Open Review from the desktop sidebar, or Notifications (the bell) on a phone. Replies, mentions and project updates are in one list, newest first. Choose This project or All projects.",
       "Turn on Needs attention to see only replies that are not resolved yet.",
-      "Select an item to go to it. Reply or resolve it when you have permission, then use the back link to return to your list.",
+      "Select an item to go to it. Reply or resolve it when you have permission, then use the back link to return to your list. Use the unread, person and notification-type filters when you want to narrow the list.",
     ],
   },
   {
@@ -100,7 +108,7 @@ const sections = [
     icon: UserRound,
     steps: [
       "Open Settings from the bottom of the desktop sidebar. On a phone, tap Profile in the bottom navigation, then Settings or Account. Choose Account to see your sign-in email. Choose Security to change your password; you’ll need your current password.",
-      "Open Profile from the desktop sidebar. On a phone, tap Profile, then View profile. Edit your avatar, name, status and bio, and review privacy settings before making a profile public. Your Name is the same on your profile, in projects and beside your comments. Your username is your profile’s address. Sign-in details stay private. Open Manage credits to create publication credits and choose which credit to use on projects where that option is available.",
+      "Open Profile from the desktop sidebar. On a phone, tap Profile, then View profile. Edit your avatar, name, status and bio, then use Save changes. Under Privacy, choose Private, Unlisted (viewable by link), or Public and choose which available profile details to show. Your Name is the same on your profile, in projects and beside your comments. Your username is your profile’s address. Sign-in details stay private. Open Manage credits to create publication credits and choose which credit to use on projects where that option is available.",
     ],
   },
   {
