@@ -1,0 +1,924 @@
+{
+ "sources": {
+  "harris-1943": {
+   "title": "Hebraic Literature",
+   "author": "Maurice H. Harris",
+   "year": 1943,
+   "url": "https://www.gutenberg.org/ebooks/14368",
+   "license": "Public domain in the United States",
+   "standpoint": "Selections from the Talmud and Midrash in English"
+  },
+  "graetz-1898": {
+   "title": "History of the Jews, Volume 6",
+   "author": "Heinrich Graetz",
+   "year": 1898,
+   "url": "https://www.gutenberg.org/ebooks/46752",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish academic history, summed up in a dated table"
+  }
+ },
+ "events": [
+  {
+   "id": "event:solomon-becomes-king",
+   "tradition": "jewish",
+   "title": "Solomon becomes king",
+   "startYear": -838,
+   "endYear": -837,
+   "dating": "traditional",
+   "place": "Jerusalem",
+   "description": "The Temple was begun in his fourth year.",
+   "refs": [
+    "1Kgs.2.12",
+    "1Kgs.6.1"
+   ],
+   "evidence": [
+    {
+     "verse": "1Kgs.6.1",
+     "text": "in the fourth year of Solomon’s reign over Israel"
+    }
+   ],
+   "hebrewYear": 2924,
+   "reckoning": {
+    "from": "event:solomon-begins-the-temple",
+    "years": -4
+   }
+  },
+  {
+   "id": "event:david-becomes-king",
+   "tradition": "jewish",
+   "title": "David becomes king",
+   "startYear": -878,
+   "endYear": -877,
+   "dating": "traditional",
+   "place": "Hebron",
+   "description": "He reigned 40 years, first in Hebron.",
+   "refs": [
+    "2Sam.5.4",
+    "1Kgs.2.11"
+   ],
+   "evidence": [
+    {
+     "verse": "1Kgs.2.11",
+     "text": "the days that David reigned over Israel were forty years"
+    }
+   ],
+   "hebrewYear": 2884,
+   "reckoning": {
+    "from": "event:solomon-becomes-king",
+    "years": -40
+   }
+  },
+  {
+   "id": "event:solomon-finishes-the-temple",
+   "tradition": "jewish",
+   "title": "Solomon finishes the Temple",
+   "startYear": -827,
+   "endYear": -826,
+   "dating": "traditional",
+   "place": "Jerusalem",
+   "description": "He was seven years in building it.",
+   "refs": [
+    "1Kgs.6.38"
+   ],
+   "evidence": [
+    {
+     "verse": "1Kgs.6.38",
+     "text": "So was he seven years in building it"
+    }
+   ],
+   "hebrewYear": 2935,
+   "reckoning": {
+    "from": "event:solomon-begins-the-temple",
+    "years": 7
+   }
+  },
+  {
+   "id": "event:kingdom-divides",
+   "tradition": "jewish",
+   "title": "The kingdom divides",
+   "startYear": -798,
+   "endYear": -797,
+   "dating": "traditional",
+   "place": "Shechem",
+   "description": "After Solomon’s 40 years, ten tribes follow Jeroboam.",
+   "refs": [
+    "1Kgs.11.42",
+    "1Kgs.12.20"
+   ],
+   "evidence": [
+    {
+     "verse": "1Kgs.11.42",
+     "text": "Solomon reigned in Jerusalem over all Israel was forty years"
+    }
+   ],
+   "hebrewYear": 2964,
+   "reckoning": {
+    "from": "event:solomon-becomes-king",
+    "years": 40
+   }
+  },
+  {
+   "id": "event:second-temple-destroyed",
+   "tradition": "jewish",
+   "title": "Second Temple destroyed",
+   "startYear": 67,
+   "endYear": 68,
+   "dating": "traditional",
+   "place": "Jerusalem",
+   "description": "The Talmud counts 420 years for the Second Temple.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "harris-1943",
+     "text": "the four hundred and twenty years that the second Temple stood"
+    }
+   ],
+   "hebrewYear": 3828,
+   "reckoning": {
+    "from": "event:second-temple-built",
+    "years": 420
+   },
+   "differs": [
+    "timeline:titus"
+   ]
+  },
+  {
+   "id": "event:scroll-found-in-the-temple",
+   "tradition": "jewish",
+   "title": "A scroll is found in the Temple",
+   "startYear": -621,
+   "endYear": -621,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "The high priest Hilkiah finds a book of the Law, and Huldah prophesies about it.",
+   "refs": [
+    "2Kgs.22.8",
+    "2Kgs.22.14"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "621. Hilkiah, high priest, finds a copy of the =Book of the Law= in the Temple."
+    }
+   ]
+  },
+  {
+   "id": "event:josiah-killed",
+   "tradition": "jewish",
+   "title": "Josiah is killed at Megiddo",
+   "startYear": -608,
+   "endYear": -608,
+   "dating": "approximate",
+   "place": "Megiddo",
+   "description": "Pharaoh Necho defeats the king of Judah.",
+   "refs": [
+    "2Kgs.23.29"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "608. Necho, king of Egypt, _defeats Josiah at Megiddo_; Josiah killed."
+    }
+   ]
+  },
+  {
+   "id": "event:jehoiachin-exiled",
+   "tradition": "jewish",
+   "title": "King Jehoiachin is exiled",
+   "startYear": -596,
+   "endYear": -596,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Babylon takes the king and many of the people from Judah.",
+   "refs": [
+    "2Kgs.24.12",
+    "2Kgs.24.14"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "596. Jehoiachin, youngest son of Jehoiakim, king of Judah."
+    }
+   ]
+  },
+  {
+   "id": "event:gedaliah-appointed",
+   "tradition": "jewish",
+   "title": "Gedaliah is made governor",
+   "startYear": -586,
+   "endYear": -586,
+   "dating": "approximate",
+   "place": "Mizpah",
+   "description": "Babylon appoints him over those left in Judah. He is soon murdered.",
+   "refs": [
+    "2Kgs.25.22",
+    "2Kgs.25.25"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "586. Gedaliah appointed governor of the remnant of Judah by Nebuchadnezzar."
+    }
+   ]
+  },
+  {
+   "id": "event:jehoiachin-released",
+   "tradition": "jewish",
+   "title": "Jehoiachin is released",
+   "startYear": -561,
+   "endYear": -561,
+   "dating": "approximate",
+   "place": "Babylon",
+   "description": "The new king of Babylon frees him from prison.",
+   "refs": [
+    "2Kgs.25.27"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "561(about). Jehoiachin honored by Evil-merodach."
+    }
+   ]
+  },
+  {
+   "id": "event:return-under-zerubbabel",
+   "tradition": "jewish",
+   "title": "The first return",
+   "startYear": -537,
+   "endYear": -537,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Zerubbabel and Joshua the priest lead exiles home and lay the Temple’s foundation.",
+   "refs": [
+    "Ezra.2.2",
+    "Ezra.3.10"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "537. ZERUBBABEL AND JOSHUA BEN JEHOZEDEK LEAD THE FIRST RETURN."
+    }
+   ]
+  },
+  {
+   "id": "event:haggai-and-zechariah",
+   "tradition": "jewish",
+   "title": "Haggai and Zechariah prophesy",
+   "startYear": -520,
+   "endYear": -520,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "They urge the people to finish the Temple.",
+   "refs": [
+    "Hag.1.1",
+    "Zech.1.1"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "520. _Haggai_ and _Zechariah (II)_ prophesy."
+    }
+   ]
+  },
+  {
+   "id": "event:second-temple-dedicated",
+   "tradition": "jewish",
+   "title": "Second Temple dedicated",
+   "startYear": -516,
+   "endYear": -516,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Finished in the sixth year of King Darius.",
+   "refs": [
+    "Ezra.6.15",
+    "Ezra.6.16"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "516. THE SECOND TEMPLE CONSECRATED."
+    }
+   ],
+   "differs": [
+    "event:second-temple-built"
+   ]
+  },
+  {
+   "id": "event:ezra-returns",
+   "tradition": "jewish",
+   "title": "Ezra comes to Jerusalem",
+   "startYear": -459,
+   "endYear": -459,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "He leads a second group from Babylonia.",
+   "refs": [
+    "Ezra.7.6",
+    "Ezra.7.8"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "459. EZRA LEADS THE SECOND RETURN with the permission of Artaxerxes I Longimanus."
+    }
+   ]
+  },
+  {
+   "id": "event:nehemiah-returns",
+   "tradition": "jewish",
+   "title": "Nehemiah rebuilds the walls",
+   "startYear": -444,
+   "endYear": -444,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "The Persian king sends him to Jerusalem as governor.",
+   "refs": [
+    "Neh.2.5",
+    "Neh.6.15"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "444. NEHEMIAH LEADS THE THIRD RETURN."
+    }
+   ]
+  },
+  {
+   "id": "event:alexander-in-judea",
+   "tradition": "jewish",
+   "title": "Alexander the Great in Judea",
+   "startYear": -332,
+   "endYear": -332,
+   "dating": "recorded",
+   "place": "Judea",
+   "description": "Persian rule ends.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "332. _Alexander the Great in Judæa._"
+    }
+   ]
+  },
+  {
+   "id": "event:ptolemy-takes-jerusalem",
+   "tradition": "jewish",
+   "title": "Ptolemy takes Jerusalem",
+   "startYear": -320,
+   "endYear": -320,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Many captives are carried to Egypt.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "320. Jerusalem entered by Ptolemy I Soter. A large number of Judæan prisoners carried to Egypt."
+    }
+   ]
+  },
+  {
+   "id": "event:simon-the-just",
+   "tradition": "jewish",
+   "title": "Simon the Just",
+   "startYear": -300,
+   "endYear": -300,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "High priest, counted among the last of the Great Assembly.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "300(about). SIMON THE JUST high priest and the last of the MEN OF THE GREAT ASSEMBLY."
+    }
+   ]
+  },
+  {
+   "id": "event:ben-sira",
+   "tradition": "jewish",
+   "title": "Ben Sira writes his book",
+   "startYear": -200,
+   "endYear": -200,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "A book of wisdom, also called Ecclesiasticus.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "200(about). _Jesus Sirach_ writes the apocryphal book _Ecclesiasticus_."
+    }
+   ]
+  },
+  {
+   "id": "event:antiochus-becomes-king",
+   "tradition": "jewish",
+   "title": "Antiochus IV becomes king",
+   "startYear": -175,
+   "endYear": -175,
+   "dating": "recorded",
+   "place": "Syria",
+   "description": "The Seleucid king who would outlaw Jewish practice.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "175. Antiochus IV Epiphanes ascends the throne of Syria."
+    }
+   ]
+  },
+  {
+   "id": "event:temple-desecrated",
+   "tradition": "jewish",
+   "title": "The Temple is desecrated",
+   "startYear": -168,
+   "endYear": -168,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Antiochus puts an idol in the Temple.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "168, Tammuz 17. A STATUE OF JUPITER PLACED IN THE TEMPLE by the Syrians."
+    }
+   ]
+  },
+  {
+   "id": "event:hanukkah",
+   "tradition": "jewish",
+   "title": "The Temple is rededicated",
+   "startYear": -165,
+   "endYear": -165,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Judah Maccabee’s victory, remembered at Hanukkah.",
+   "refs": [
+    "John.10.22"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "165, Kislev 25. THE TEMPLE RE-DEDICATED (Chanukah)."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-judah-maccabee",
+   "tradition": "jewish",
+   "title": "Judah Maccabee is killed",
+   "startYear": -160,
+   "endYear": -160,
+   "dating": "recorded",
+   "place": "Elasa",
+   "description": "He falls in battle, and his brother Jonathan takes over.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "160. Judas Maccabæus victorious over Nicanor at Caphar-Salama and Adarsa. _He makes overtures to the Romans._ The Judæans defeated at Eleasa by the Syrians under Bacchides; JUDAS MACCABÆUS KILLED."
+    }
+   ]
+  },
+  {
+   "id": "event:simon-made-ruler",
+   "tradition": "jewish",
+   "title": "Simon is made high priest and ruler",
+   "startYear": -140,
+   "endYear": -140,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "The office becomes hereditary, which founds the Hasmonean dynasty.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "140. Simon made hereditary high priest and Nassi (Prince)."
+    }
+   ]
+  },
+  {
+   "id": "event:john-hyrcanus",
+   "tradition": "jewish",
+   "title": "John Hyrcanus becomes ruler",
+   "startYear": -135,
+   "endYear": -135,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "He follows his murdered father, Simon.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "135. Simon slain by his son-in-law; accession of JOHN HYRCANUS I."
+    }
+   ]
+  },
+  {
+   "id": "event:pompey-takes-jerusalem",
+   "tradition": "jewish",
+   "title": "Pompey takes Jerusalem",
+   "startYear": -63,
+   "endYear": -63,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "Roman control of Judea begins.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "63. _Pompey captures Jerusalem_;"
+    }
+   ]
+  },
+  {
+   "id": "event:herod-named-king",
+   "tradition": "jewish",
+   "title": "Rome names Herod king",
+   "startYear": -40,
+   "endYear": -40,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He takes Jerusalem three years later.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "40. Barzaphernes, Parthian general, takes Jerusalem, proclaims Antigonus king, and incapacitates Hyrcanus II for the high-priestly office by mutilating his ears. HEROD PROCLAIMED KING BY THE ROMAN SENATE."
+    }
+   ]
+  },
+  {
+   "id": "event:hillel-and-shammai",
+   "tradition": "jewish",
+   "title": "Hillel and Shammai",
+   "startYear": -30,
+   "endYear": -30,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Two sages whose schools shaped the Mishnah.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "30(about). HILLEL president of the Synhedrion; SHAMMAI deputy."
+    }
+   ]
+  },
+  {
+   "id": "event:herod-rebuilds-the-temple",
+   "tradition": "jewish",
+   "title": "Herod rebuilds the Temple",
+   "startYear": -20,
+   "endYear": -20,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Work begins on a far larger Temple Mount.",
+   "refs": [
+    "John.2.20"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "20(about). _Herod rebuilds the Temple._"
+    }
+   ]
+  },
+  {
+   "id": "event:judea-becomes-a-province",
+   "tradition": "jewish",
+   "title": "Judea becomes a Roman province",
+   "startYear": 6,
+   "endYear": 6,
+   "dating": "recorded",
+   "place": "Judea",
+   "description": "Rome removes Archelaus and sends a governor.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "6. Archelaus deposed; Judæa a Roman province;"
+    }
+   ]
+  },
+  {
+   "id": "event:philo-in-rome",
+   "tradition": "jewish",
+   "title": "Philo pleads before Caligula",
+   "startYear": 40,
+   "endYear": 40,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "The philosopher speaks for the Jews of Alexandria.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "40. PHILO JUDÆUS, ambassador to Caligula."
+    }
+   ]
+  },
+  {
+   "id": "event:agrippa-rules-judea",
+   "tradition": "jewish",
+   "title": "Agrippa I rules all Judea",
+   "startYear": 41,
+   "endYear": 41,
+   "dating": "recorded",
+   "place": "Judea",
+   "description": "The last king of the whole land.",
+   "refs": [
+    "Acts.12.1"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "41. Claudius restores the Alabarchate in Alexandria to _Alexander Lysimachus_, brother of Philo. AGRIPPA I receives Judæa and Galilee, Archelaus’ possessions, from Claudius, and IS KING OF THE WHOLE OF PALESTINE."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-agrippa",
+   "tradition": "jewish",
+   "title": "Death of Agrippa I",
+   "startYear": 44,
+   "endYear": 44,
+   "dating": "recorded",
+   "place": "Caesarea",
+   "description": "Roman governors return.",
+   "refs": [
+    "Acts.12.23"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "44. Death of Agrippa I."
+    }
+   ]
+  },
+  {
+   "id": "event:schools-for-children",
+   "tradition": "jewish",
+   "title": "Schools for children",
+   "startYear": 63,
+   "endYear": 63,
+   "dating": "approximate",
+   "place": "Judea",
+   "description": "The high priest Joshua ben Gamla sets up teaching in every town.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "63. _Joshua ben Gamala_, high priest, establishes =elementary schools= in Judæa."
+    }
+   ]
+  },
+  {
+   "id": "event:revolt-against-rome",
+   "tradition": "jewish",
+   "title": "Revolt against Rome",
+   "startYear": 66,
+   "endYear": 66,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "The Roman garrison is driven out of Jerusalem.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "66. The census taken by Cestus Gallus, governor of Syria, at Jerusalem; the _Passover of the Crushing_. Renewed hostilities between the Jews and the heathen of Cæsarea. REBELLION AGAINST GESSIUS FLORUS in Jerusalem"
+    }
+   ]
+  },
+  {
+   "id": "event:josephus-surrenders",
+   "tradition": "jewish",
+   "title": "Josephus surrenders",
+   "startYear": 67,
+   "endYear": 67,
+   "dating": "recorded",
+   "place": "Jotapata",
+   "description": "The commander of Galilee, later its historian, gives himself up at Jotapata.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "67. Gabara taken by Vespasian. _Fall of Jotapata._ Josephus surrenders to the Romans."
+    }
+   ]
+  },
+  {
+   "id": "event:academy-at-yavneh",
+   "tradition": "jewish",
+   "title": "Academy at Yavneh",
+   "startYear": 70,
+   "endYear": 70,
+   "dating": "approximate",
+   "place": "Yavneh",
+   "description": "Yohanan ben Zakkai rebuilds Jewish learning without a Temple.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "=70.= TITUS BEGINS THE SIEGE OF JERUSALEM."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "An academy founded in Jamnia by JOCHANAN BEN ZAKKAI."
+    }
+   ]
+  },
+  {
+   "id": "event:fall-of-masada",
+   "tradition": "jewish",
+   "title": "Masada falls",
+   "startYear": 72,
+   "endYear": 72,
+   "dating": "approximate",
+   "place": "Masada",
+   "description": "The last stronghold of the revolt.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "72. Masada taken by Silva; the last Zealots fall;"
+    }
+   ]
+  },
+  {
+   "id": "event:daily-prayers-fixed",
+   "tradition": "jewish",
+   "title": "The daily prayers are set",
+   "startYear": 80,
+   "endYear": 80,
+   "dating": "approximate",
+   "place": "Yavneh",
+   "description": "Gamaliel II leads the sages at Yavneh as the Eighteen Blessings are arranged.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "80. GAMALIEL II Patriarch, or president of the Synhedrion at Jamnia;"
+    },
+    {
+     "source": "graetz-1898",
+     "text": "_The daily prayers_ (“_Eighteen Benedictions_”) _first formulated_."
+    }
+   ]
+  },
+  {
+   "id": "event:josephus-antiquities",
+   "tradition": "jewish",
+   "title": "Josephus finishes his Antiquities",
+   "startYear": 93,
+   "endYear": 93,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "A history of the Jews from creation to the revolt.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "93. JOSEPHUS completes his history of the Jews, THE ANTIQUITIES."
+    }
+   ]
+  },
+  {
+   "id": "event:revolt-under-trajan",
+   "tradition": "jewish",
+   "title": "Jews outside Judea revolt",
+   "startYear": 115,
+   "endYear": 115,
+   "dating": "approximate",
+   "place": null,
+   "description": "Uprisings in Egypt, Cyrene and Cyprus.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "115. The Jews of Babylonia, Palestine, Egypt, Cyprus, Cyrene, and Lybia rise against Trajan."
+    }
+   ]
+  },
+  {
+   "id": "event:rabbi-akiva",
+   "tradition": "jewish",
+   "title": "Rabbi Akiva leads the sages",
+   "startYear": 130,
+   "endYear": 130,
+   "dating": "approximate",
+   "place": null,
+   "description": "He gathers and orders the oral law.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "130. AKIBA BEN JOSEPH president of the Synhedrion; collects the Halachoth (_Mishna of R. Akiba_)."
+    }
+   ]
+  },
+  {
+   "id": "event:bar-kokhba-revolt",
+   "tradition": "jewish",
+   "title": "Bar Kokhba revolt",
+   "startYear": 133,
+   "endYear": 133,
+   "dating": "approximate",
+   "place": "Judea",
+   "description": "A second revolt sets up a Jewish state for a short time.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "=133.= =Rebellion of Bar-Cochba= against Hadrian; restoration of the Jewish State."
+    }
+   ]
+  },
+  {
+   "id": "event:fall-of-betar",
+   "tradition": "jewish",
+   "title": "Betar falls",
+   "startYear": 135,
+   "endYear": 135,
+   "dating": "recorded",
+   "place": "Betar",
+   "description": "The end of the Bar Kokhba revolt.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "135. FALL OF BETHAR; end of Bar-Cochba."
+    }
+   ]
+  },
+  {
+   "id": "event:sages-at-usha",
+   "tradition": "jewish",
+   "title": "The sages gather at Usha",
+   "startYear": 138,
+   "endYear": 138,
+   "dating": "approximate",
+   "place": "Usha",
+   "description": "Hadrian’s bans end, and the court meets again in Galilee.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "138. Hadrian’s decrees revoked by Antoninus Pius."
+    }
+   ]
+  },
+  {
+   "id": "event:mishnah-compiled",
+   "tradition": "jewish",
+   "title": "The Mishnah is compiled",
+   "startYear": 189,
+   "endYear": 189,
+   "dating": "approximate",
+   "place": null,
+   "description": "Judah the Prince arranges the oral law in six orders.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "=189.= =Compilation of the Mishna= (_Mishna di Rabbi Judah_);"
+    }
+   ]
+  },
+  {
+   "id": "event:academy-at-sura",
+   "tradition": "jewish",
+   "title": "Academy at Sura",
+   "startYear": 219,
+   "endYear": 219,
+   "dating": "approximate",
+   "place": "Sura",
+   "description": "Rav brings the Mishnah’s learning to Babylonia.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "219. ABBA AREKA (RAB) OPENS THE ACADEMY AT SORA;"
+    }
+   ]
+  },
+  {
+   "id": "event:nehardea-destroyed",
+   "tradition": "jewish",
+   "title": "Nehardea is destroyed",
+   "startYear": 259,
+   "endYear": 259,
+   "dating": "approximate",
+   "place": "Nehardea",
+   "description": "Its scholars move to other towns in Babylonia.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "259. Odenathus destroys Nahardea."
+    }
+   ]
+  }
+ ]
+}

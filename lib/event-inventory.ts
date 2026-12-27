@@ -9,14 +9,14 @@ export type InventoryEvent = { id: string; tradition: (typeof EVENT_TRADITIONS)[
   /** The same event as others date it. */ differs?: string[] };
 export type EventInventory = { sources: Record<string, { title: string; author: string; year: number; url: string; license: string; standpoint: string }>; events: InventoryEvent[] };
 
-/** A year BCE of the Hebrew count runs from one autumn to the next. Creation is year 0, the start of the count. */
-export const commonYears = (hebrew: number): [number, number] => hebrew ? [hebrew - 3762, hebrew - 3761] : [-3761, -3761];
+/** A year of the Hebrew count runs from one autumn to the next. Creation is year 0, the start of the count. */
+export const commonYears = (hebrew: number): [number, number] => hebrew ? [hebrew < 3762 ? hebrew - 3762 : hebrew - 3761, hebrew < 3761 ? hebrew - 3761 : hebrew - 3760] : [-3761, -3761];
 
 const filled = (value: unknown): value is string => typeof value === "string" && value.trim() !== "" && value.length <= 400;
 const year = (value: unknown) => Number.isInteger(value) && value !== 0;
-export function eventInventoryIssues({ sources, events }: EventInventory, verse: (osis: string) => string | undefined, others: readonly string[] = []): string[] {
+export function eventInventoryIssues({ sources, events }: EventInventory, verse: (osis: string) => string | undefined, others: readonly { id: string; hebrewYear?: number }[] = []): string[] {
   const issues: string[] = [], seen = new Set<string>();
-  const byId = new Map(events.map(event => [event.id, event]));
+  const byId = new Map([...others, ...events].map(event => [event.id, event]));
   for (const [id, source] of Object.entries(sources)) if (![source.title, source.author, source.license, source.standpoint].every(filled) || !source.url.startsWith("https://") || !year(source.year)) issues.push(`${id}: incomplete source`);
   for (const event of events) {
     const say = (text: string) => issues.push(`${event.id}: ${text}`);
@@ -29,7 +29,7 @@ export function eventInventoryIssues({ sources, events }: EventInventory, verse:
     if (!event.evidence.length || event.evidence.some(item => !filled(item.text) || ("verse" in item ? !verse(item.verse)?.includes(item.text) : !Object.hasOwn(sources, item.source)))) say("no evidence");
     for (const ref of event.refs) if (verse(ref) === undefined) say(`unknown verse ${ref}`);
     if (event.beforeCreation && (event.dating !== "undated" || !event.theology)) say("before creation there are no dates, only belief");
-    for (const id of event.differs ?? []) if (id === event.id || !byId.has(id) && !others.includes(id)) say(`unknown event ${id}`);
+    for (const id of event.differs ?? []) if (id === event.id || !byId.has(id)) say(`unknown event ${id}`);
     if (event.hebrewYear !== undefined) {
       const from = event.reckoning && byId.get(event.reckoning.from);
       if (event.reckoning ? from?.hebrewYear === undefined || from.hebrewYear + event.reckoning.years !== event.hebrewYear : event.hebrewYear !== 0) say("the count of years does not add up");
@@ -39,7 +39,7 @@ export function eventInventoryIssues({ sources, events }: EventInventory, verse:
     }
     // The year must be in the words quoted, so none can be added from memory.
     const words = event.evidence.map(item => item.text).join(" ");
-    for (const value of [event.startYear, event.endYear]) if (value !== null && !words.includes(String(value)) && !(value === 1820 && words.includes("eighteen hundred and twenty"))) say(`the evidence does not give ${value}`);
+    for (const value of [event.startYear, event.endYear]) if (value !== null && !new RegExp(`\\b${Math.abs(value)}\\b`).test(words) && !(value === 1820 && words.includes("eighteen hundred and twenty"))) say(`the evidence does not give ${value}`);
   }
   return issues;
 }

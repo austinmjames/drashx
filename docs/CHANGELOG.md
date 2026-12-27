@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Kings to the Mishnah on the timeline, waiting for Austin's review
+Branch `claude/timeline-second-temple`, stacked on `claude/timeline-jewish`. No migration. 48 events in `data/research/jewish-events-2.json`, shown only with `DRASHX_TIMELINE_DRAFTS_ENABLED=1`; the list is in `docs/qa/timeline-batch-2.md`. Early kings use the Jewish count, because Graetz's dates for them are decades off. (#695)
+
 ### Jewish count of years and "Before creation" on the timeline, for after launch
 Branch `claude/timeline-jewish`, stacked on `claude/timeline-events`. No migration. Austin approved the 46 events in `data/research/jewish-events.json`, so they show with nothing to switch on; the list is in `docs/qa/timeline-batch-1.md`. Each year is worked out from the verse that gives it, and a test checks the sums and the quotations. Matters of belief carry a theology label, and events dated differently link to each other. The first tab now reads "By date". (#695)
 
