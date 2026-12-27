@@ -22,9 +22,9 @@ assert.equal(decodeCommunityEvents({items:[event,event],unread:2}),null);
 assert.equal(communityEventTarget(event),"/published-projects/"+pid+"?discussion="+id+"#announcement-"+id);
 assert.equal(communityEventTarget({...event,public_id:"https://evil.invalid"}),null);
 const follower=projectNavigationGroups({slug:null,pathname:"/review",canPublish:false,reviewAttention:null,communityAttention:1})[0].destinations.find(x=>x.id==="review");
-assert.equal(follower?.href,"/review");assert.equal(follower?.attentionLabel,"Review, 1 unread project update");
+assert.equal(follower?.href,"/review");assert.equal(follower?.attentionLabel,"Review, 1 unread update");
 const team=projectNavigationGroups({slug:"fixture",pathname:"/review",canPublish:true,reviewAttention:3,communityAttention:2})[0].destinations.find(x=>x.id==="review");
-assert.equal(team?.badge,5);assert.equal(team?.attentionLabel,"Review, 3 items need review, 2 unread project updates");
+assert.equal(team?.badge,5);assert.equal(team?.attentionLabel,"Review, 3 items need review, 2 unread updates");
 console.log("Announcement projection, safe IDs, Unicode, explicit interaction, notification targets and distinct counts PASS");
 
 // Explicit registration intent: only validated opaque IDs, no arbitrary URLs or automatic public text.

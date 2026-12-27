@@ -18,6 +18,9 @@ export async function openNotification(form: FormData) {
   if (error || !data || typeof data !== "object") return unavailable();
   revalidatePath("/review");
   const row = data as Record<string, unknown>, reply = validReviewId(row.reply_id), returnTo = notificationsHref(back, { key });
+  if (row.kind === "status" && key.startsWith("status:")) {
+    return typeof row.handle === "string" && /^[a-z0-9][a-z0-9_-]{0,79}$/i.test(row.handle) ? redirect(`/people/${encodeURIComponent(row.handle)}`) : unavailable();
+  }
   if (row.kind === "update" || row.kind === "comment") return redirect(communityEventTarget(data) ?? notificationsHref(back, { notice: true }));
   if (row.kind === "commentary") return redirect(reviewTargetHref(row as Parameters<typeof reviewTargetHref>[0], returnTo) ?? notificationsHref(back, { notice: true }));
   const article = validReviewId(row.article_id);
