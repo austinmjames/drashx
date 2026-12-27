@@ -6,7 +6,8 @@ import land from "@/data/research/map-land.json";
 import geography from "@/data/research/map-world.json";
 import {type MapRegion} from "./research-maps";
 import {mapEvidence,pointEvidence,type ProjectMap} from "./project-maps";
-import {decodeTimelineData,timelineCatalog,timelineDate,sortedTimeline,type ProjectTimeline} from "./project-timelines";
+import {decodeTimelineData,timelineDate,sortedTimeline,type ProjectTimeline} from "./project-timelines";
+import {researchEvent} from "./research-events-server";
 import {printProjectMap,printProjectTimeline,type PrintMapPoint} from "./project-research-print";
 type DB=NonNullable<Awaited<ReturnType<typeof currentUser>>["supabase"]>;
 export type ResearchExportChoice={key:string;title:string;kind:"map"|"timeline";revision:number};
@@ -45,7 +46,7 @@ export async function loadResearchPrintAppendices(db:DB,project:number,keys:stri
   }
   const t=timelines.find(x=>"timeline:"+x.id===key);if(!t)throw new Error("A selected research artifact is unavailable. Choose it again.");
   const events=sortedTimeline(t.events).map(e=>{
-   const source=e.catalogId?timelineCatalog.find(c=>c.id===e.catalogId):null;
+   const source=researchEvent(e.catalogId);
    if(e.catalogId&&!source)throw new Error("A selected research artifact contains an unverified event. Review it before exporting.");
    return {title:e.title,modern:timelineDate(e,"modern"),hebrew:timelineDate(e,"hebrew"),group:e.group,opinion:e.opinion,source:source?[source.citation,source.url,...source.refs.map(researchReferenceLabel)].filter(Boolean).join(" · "):"Project-authored date or chronology",note:e.note};
   });

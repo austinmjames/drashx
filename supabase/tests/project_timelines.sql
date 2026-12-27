@@ -24,6 +24,10 @@ do $$declare p bigint:=current_setting('drashx.timeline_project')::bigint;other 
  begin perform public.set_project_timeline(other,id,2,'delete','','[]');raise exception 'Foreign write';exception when insufficient_privilege then null;end;
  begin perform public.set_project_timeline(p,id,2,'save','Invalid',jsonb_set(events,'{0,startYear}','0'));raise exception 'Year zero accepted';exception when invalid_parameter_value then null;end;
  begin perform public.set_project_timeline(p,id,2,'save','Invalid',jsonb_set(events,'{0,catalogId}','"fabricated"'));raise exception 'Unknown catalog accepted';exception when invalid_parameter_value then null;end;
+ begin perform public.set_project_timeline(p,id,2,'save','Invalid',jsonb_set(events,'{0,catalogId}','"event:Not valid"'));raise exception 'Malformed event accepted';exception when invalid_parameter_value then null;end;
+ r:=public.set_project_timeline(p,null,0,'save','Research event',jsonb_set(events,'{0,catalogId}','"event:battle-of-badr"'));
+ if r->'events'->0->>'catalogId'<>'event:battle-of-badr' then raise exception 'Research event refused';end if;
+ perform public.set_project_timeline(p,(r->>'id')::uuid,1,'delete','','[]');
  begin perform public.set_project_timeline(p,id,2,'save','Invalid',events||events);raise exception 'Duplicate event accepted';exception when invalid_parameter_value then null;end;
  if public.my_project_timelines(p)->'items'->0->>'title'<>'Renamed timeline' then raise exception 'Rejected write mutated timeline';end if;
 end$$;

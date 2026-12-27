@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Add a timeline event to a project
+Branch `claude/timeline-add-to-project`, stacked on `claude/timeline-compact-cards`. A plus button on each event copies it to a timeline in any project the person may edit, or to a new one, without changing the current project. The copy keeps the event's id, source, tradition and uncertainty, and trying again never adds it twice. Migration `20261227040000` lets project timelines point to research events; without it these saves are refused. Shown only while `DRASHX_PROJECT_TIMELINES_ENABLED=1`. (#724, #695)
+
 ### Compact timeline cards
 Branch `claude/timeline-compact-cards`, stacked on `claude/timeline-church-history`. No migration. Each event is one row with its date, title and labels. The row opens the details, and several can stay open. Sources open from their own icon button. (#695, #332)
 
