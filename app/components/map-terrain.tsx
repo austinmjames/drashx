@@ -3,6 +3,7 @@ import {useEffect,useId,useMemo,useState} from "react";
 import {Mountain} from "lucide-react";
 import type {WorldViewport} from "@/app/components/world-map";
 import {placeTerrainNames,scaleBar,terrainBase,terrainBox,terrainInView,terrainSource,terrainTiles,type TerrainData} from "@/lib/map-terrain";
+import {viewHeight} from "@/lib/research-map-viewport";
 import {mapPosition} from "@/lib/research-maps";
 
 /** Measured hills, valleys, lakes and rivers under the pins. Nothing downloads until the view is close to the region. */
@@ -20,7 +21,7 @@ export function useMapTerrain(viewport:WorldViewport){
 export type MapTerrain=ReturnType<typeof useMapTerrain>;
 
 export function TerrainToggle({terrain}:{terrain:MapTerrain}){
- return terrain.near&&<button type="button" aria-label="Terrain" title="Terrain" aria-pressed={terrain.on} onClick={terrain.toggle} className="group absolute end-1 top-1 grid size-11 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-focus-ring">
+ return terrain.near&&<button type="button" aria-label="Terrain" title="Terrain" aria-pressed={terrain.on} onClick={terrain.toggle} className="group grid size-11 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-focus-ring">
   <span className="grid size-8 place-items-center rounded-full bg-surface text-fg-secondary group-hover:bg-md-surface-high group-aria-pressed:bg-inverted group-aria-pressed:text-fg-inverted"><Mountain className="size-4" strokeWidth={1.5} aria-hidden="true"/></span>
  </button>;
 }
@@ -53,7 +54,7 @@ export function TerrainLayer({terrain}:{terrain:MapTerrain}){
 
 /** Physical names and the distance bar, drawn at screen size. */
 export function TerrainLabels({terrain,markers}:{terrain:MapTerrain;markers:readonly (readonly [number,number])[]}){
- const {viewport,data}=terrain,{world,view,unit,screenWidth}=viewport,bar=scaleBar(world,view,unit,screenWidth),height=world.height/view.zoom/unit;
+ const {viewport,data}=terrain,{world,view,unit,screenWidth}=viewport,bar=scaleBar(world,view,unit,screenWidth),height=viewHeight(view,world.height)/unit;
  const halo={paintOrder:"stroke",stroke:"var(--bg-surface)",strokeWidth:3,strokeOpacity:.85,strokeLinejoin:"round"} as const;
  return <g aria-hidden="true" transform={`translate(${view.x} ${view.y}) scale(${unit})`} fontSize="12" className="pointer-events-none">
   {data&&placeTerrainNames(world,view,unit,markers).map(({name,x,y,kind})=><g key={name} transform={`translate(${x} ${y})`} data-terrain-name={name}>

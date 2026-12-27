@@ -1,6 +1,6 @@
 "use client";
 import {useCallback,useEffect,useId,useMemo,useRef,useState,type KeyboardEvent,type PointerEvent} from "react";
-import {fitMapViewport,mapViewportDefault,panMapViewport,worldZoomMax,zoomMapViewport,type MapViewport} from "@/lib/research-map-viewport";
+import {fitMapViewport,mapViewportDefault,panMapViewport,reframeMapViewport,viewHeight,worldZoomMax,zoomMapViewport,type MapViewport} from "@/lib/research-map-viewport";
 import type {MapRegion} from "@/lib/research-maps";
 import {geographyLayers} from "@/lib/world-map";
 
@@ -8,16 +8,18 @@ import {geographyLayers} from "@/lib/world-map";
  * so one finger is enough. With the map focused: arrow keys, plus, minus and 0. */
 type ZoomLimit=(world:MapRegion,view:MapViewport,at:readonly [number,number])=>number;
 const sameLimit:ZoomLimit=()=>worldZoomMax;
-/** `home` is where 0 and a cleared search return. `limit` lets a map with finer detail in one area go closer there. */
-export function useWorldViewport(world:MapRegion,initial:MapViewport=mapViewportDefault,home:MapViewport=initial,limit:ZoomLimit=sameLimit){
+/** `home` is where 0 and a cleared search return. `limit` lets a map with finer detail in one area go closer there.
+ * `fill`: the map fills whatever box its page gives it, instead of keeping the shape of the world. */
+export function useWorldViewport(world:MapRegion,initial:MapViewport=mapViewportDefault,home:MapViewport=initial,limit:ZoomLimit=sameLimit,fill=false){
  const {width,height}=world;
- const zoomed=useCallback((v:MapViewport,factor:number,ax:number,ay:number)=>zoomMapViewport(v,width,height,factor,ax,ay,limit(world,v,[v.x+ax*width/v.zoom,v.y+ay*height/v.zoom])),[world,width,height,limit]);
+ const zoomed=useCallback((v:MapViewport,factor:number,ax:number,ay:number)=>zoomMapViewport(v,width,height,factor,ax,ay,limit(world,v,[v.x+ax*width/v.zoom,v.y+ay*viewHeight(v,height)])),[world,width,height,limit]);
  const [view,setView]=useState(initial),[markerScale,setMarkerScale]=useState(2);
  const ref=useRef<SVGSVGElement>(null),pointers=useRef(new Map<number,{x:number;y:number;startX:number;startY:number}>()),dragged=useRef(false),lastTap=useRef({at:0,x:0,y:0}),viewZoom=useRef(initial.zoom);
  useEffect(()=>{viewZoom.current=view.zoom;},[view.zoom]);
  useEffect(()=>{
   const el=ref.current;if(!el)return;
-  const resize=()=>{const box=el.getBoundingClientRect();if(box.width>0)setMarkerScale(width/box.width);};
+  const resize=()=>{const box=el.getBoundingClientRect();if(!(box.width>0))return;setMarkerScale(width/box.width);
+   const frame=width*box.height/box.width;if(fill&&frame>0)setView(v=>v.frame!==undefined&&Math.abs(v.frame-frame)<.5?v:reframeMapViewport(v,width,height,frame,Math.max(worldZoomMax,v.zoom)));};
   const wheel=(e:WheelEvent)=>{
    // Fully zoomed out, scrolling down carries on down the page.
    const zoom=viewZoom.current,out=e.deltaY>0;if(!e.deltaY||(out&&zoom<=1&&!e.ctrlKey))return;
@@ -26,15 +28,15 @@ export function useWorldViewport(world:MapRegion,initial:MapViewport=mapViewport
   };
   const observer=new ResizeObserver(resize);observer.observe(el);resize();el.addEventListener("wheel",wheel,{passive:false});
   return ()=>{observer.disconnect();el.removeEventListener("wheel",wheel);};
- },[width,zoomed]);
+ },[width,height,fill,zoomed]);
  const zoom=useCallback((factor:number,x=.5,y=.5)=>setView(v=>zoomed(v,factor,x,y)),[zoomed]);
  const pan=useCallback((dx:number,dy:number)=>setView(v=>panMapViewport(v,width,height,dx,dy,Math.max(worldZoomMax,v.zoom))),[width,height]);
- const fit=useCallback((points:readonly (readonly [number,number])[])=>setView(fitMapViewport(points,width,height)),[width,height]);
- const [start]=useState(home),reset=useCallback(()=>setView(start),[start]);
+ const fit=useCallback((points:readonly (readonly [number,number])[])=>setView(v=>fitMapViewport(points,width,height,worldZoomMax,.18,v.frame)),[width,height]);
+ const [start]=useState(home),reset=useCallback(()=>setView(v=>v.frame===undefined?start:reframeMapViewport(start,width,height,v.frame,worldZoomMax)),[start,width,height]);
  /** Map position under a pointer, or null before layout. */
  const locate=(e:{clientX:number;clientY:number}):[number,number]|null=>{
   const box=ref.current?.getBoundingClientRect();if(!box?.width||!box.height)return null;
-  return [view.x+(e.clientX-box.left)/box.width*width/view.zoom,view.y+(e.clientY-box.top)/box.height*height/view.zoom];
+  return [view.x+(e.clientX-box.left)/box.width*width/view.zoom,view.y+(e.clientY-box.top)/box.height*viewHeight(view,height)];
  };
  const release=(e:PointerEvent<SVGSVGElement>)=>{pointers.current.delete(e.pointerId);};
  const handlers={
@@ -74,9 +76,9 @@ export function useWorldViewport(world:MapRegion,initial:MapViewport=mapViewport
   },onPointerCancel:release,
   onPointerLeave(e:PointerEvent<SVGSVGElement>){if(!e.currentTarget.hasPointerCapture(e.pointerId))release(e);},
  };
- return {world,view,ref,zoom,pan,fit,reset,locate,handlers,
+ return {world,view,ref,fill,zoom,pan,fit,reset,locate,handlers,
   /** Map units per screen pixel. */
-  unit:markerScale/view.zoom,screenWidth:width/markerScale,screenHeight:height/markerScale,
+  unit:markerScale/view.zoom,screenWidth:width/markerScale,screenHeight:(view.frame??height)/markerScale,
   /** True after a pan or pinch, so the click that ends it is not a choice. */
   wasDragged:()=>dragged.current};
 }
@@ -85,9 +87,9 @@ export type WorldViewport=ReturnType<typeof useWorldViewport>;
 /** Water takes the page surface, or a soft tone where measured terrain is shown. */
 const sea="var(--map-water, var(--bg-surface))";
 export function WorldMapSvg({viewport,regions,label,className="",children,...rest}:{viewport:WorldViewport;regions:MapRegion[];label:string;className?:string;children:React.ReactNode;onClick?:(e:React.MouseEvent<SVGSVGElement>)=>void}){
- const {world,view,ref,handlers}=viewport,clip=useId(),layers=useMemo(()=>geographyLayers(world,regions,view),[world,regions,view]);
- return <svg {...rest} ref={ref} {...handlers} width={world.width} height={world.height} viewBox={`${view.x} ${view.y} ${world.width/view.zoom} ${world.height/view.zoom}`} role="application" tabIndex={0} aria-label={`${label}. Arrow keys move, plus and minus zoom, 0 goes back to the start.`}
-  className={`h-auto w-full select-none rounded-xl focus-visible:outline-2 focus-visible:outline-focus-ring ${view.zoom>1&&!className.includes("cursor-")?"cursor-grab active:cursor-grabbing":""} ${className}`} style={{touchAction:view.zoom>1?"none":"pan-y",background:sea}} data-zoom={view.zoom.toFixed(2)}>
+ const {world,view,ref,fill,unit,handlers}=viewport,clip=useId(),layers=useMemo(()=>geographyLayers(world,regions,view),[world,regions,view]);
+ return <svg {...rest} ref={ref} {...handlers} width={world.width} height={world.height} viewBox={`${view.x} ${view.y} ${world.width/view.zoom} ${viewHeight(view,world.height)}`} role="application" tabIndex={0} aria-label={`${label}. Arrow keys move, plus and minus zoom, 0 goes back to the start.`}
+  className={`${fill?"absolute inset-0 h-full":"h-auto"} w-full select-none rounded-xl focus-visible:outline-2 focus-visible:outline-focus-ring ${view.zoom>1&&!className.includes("cursor-")?"cursor-grab active:cursor-grabbing":""} ${className}`} style={{touchAction:view.zoom>1?"none":"pan-y",background:sea}} data-zoom={view.zoom.toFixed(2)}>
   {layers.map(({region,place,box},index)=><g key={region.id} clipPath={index?`url(#${clip}-${region.id})`:undefined} aria-hidden="true">
    {index>0&&<><clipPath id={`${clip}-${region.id}`}><rect x={box.x+.3} y={box.y+.3} width={box.width-.6} height={box.height-.6}/></clipPath><rect x={box.x} y={box.y} width={box.width} height={box.height} fill={sea}/></>}
    <g transform={`translate(${place[2]} ${place[3]}) scale(${place[0]} ${place[1]})`} fillRule="evenodd" stroke="var(--border-control)">
@@ -96,6 +98,8 @@ export function WorldMapSvg({viewport,regions,label,className="",children,...res
     <g fill="none" stroke="var(--border-control)" strokeOpacity=".7">{region.rivers.map((d,i)=><path key={i} d={d} vectorEffect="non-scaling-stroke"/>)}</g>
    </g>
   </g>)}
+  {/* A box taller than the world: the southern land runs on instead of ending in a line. */}
+  {view.y<0&&<rect aria-hidden="true" x="0" y={world.height-2*unit} width={world.width} height={viewHeight(view,world.height)} fill="var(--md-sys-color-surface-high)"/>}
   {children}
  </svg>;
 }

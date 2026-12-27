@@ -18,6 +18,13 @@ try{
   await page.getByRole("heading",{name:"Maps and timelines"}).waitFor();
   const svg=page.getByRole("application",{name:/Map of possible modern locations/});await svg.waitFor();
   assert(await svg.locator("path").count()>10);assert.equal(await svg.getAttribute("data-zoom"),"1.00","opens on the whole world");assert(await svg.locator("g[data-marker]").count()>1);
+  // The map takes the room there is (#724): beside its panel on a computer, across the page on a phone.
+  const frame=await svg.boundingBox();if(width>=1024){
+   assert(frame.width>width*.55&&frame.height>850*.6,"a large map");const list=page.locator("#map-places");assert(await list.evaluate(el=>el.scrollHeight>el.clientHeight&&getComputedStyle(el).overflowY==="auto"),"the list scrolls beside the map");
+   const hide=page.getByRole("button",{name:"Hide places"}),hit=await hide.boundingBox();assert(hit.width>=44&&hit.height>=44);await hide.press("Enter");assert.equal(await page.getByRole("searchbox",{name:"Find a place"}).isVisible(),false);
+   await page.waitForFunction(old=>document.querySelector("svg[data-zoom]").getBoundingClientRect().width>old+250,frame.width);const show=page.getByRole("button",{name:"Show places"});assert.equal(await show.evaluate(el=>el===document.activeElement),true);await show.press("Enter");await page.getByRole("searchbox",{name:"Find a place"}).waitFor();
+   await page.waitForFunction(old=>Math.abs(document.querySelector("svg[data-zoom]").getBoundingClientRect().width-old)<2,frame.width);
+  }else{assert(frame.width>width-60&&frame.height>frame.width*.6);assert.equal(await page.getByRole("button",{name:/^(Hide|Show) places/}).count(),0);}
   const early=terrainRequests;const firstMarker=svg.locator("g[data-marker] circle").first();const markerWidth=await firstMarker.evaluate(el=>el.getBoundingClientRect().width);const originalView=await svg.getAttribute("viewBox"),key=async k=>{await svg.focus();await page.keyboard.press(k);},fit=()=>key("0"),moved=v=>page.waitForFunction(old=>document.querySelector("svg[data-zoom]").getAttribute("viewBox")!==old,v);
   assert.equal(await page.getByRole("button",{name:/^(Zoom|Pan|World|Levant)/}).count(),0,"no map buttons");
   await key("+");await moved(originalView);assert(Math.abs((await firstMarker.evaluate(el=>el.getBoundingClientRect().width))-markerWidth)<2);

@@ -1,6 +1,6 @@
 // Measured ground for the atlas (#716): which pictures a view needs, how far it may zoom, and the names on it.
 // Pictures, lakes and rivers are built by scripts/build-map-terrain.py from public-domain SRTM heights.
-import {worldZoomMax,type MapViewport} from "./research-map-viewport";
+import {viewHeight,worldZoomMax,type MapViewport} from "./research-map-viewport";
 import {mapPosition,type MapRegion} from "./research-maps";
 
 export const terrainBase="/maps/terrain/v1";
@@ -18,7 +18,7 @@ export function terrainBox(world:MapRegion):Box{
  const [west,south,east,north]=terrainBounds,a=mapPosition(world,{longitude:west,latitude:north})!,b=mapPosition(world,{longitude:east,latitude:south})!;
  return {x:a[0],y:a[1],width:b[0]-a[0],height:b[1]-a[1]};
 }
-const meets=(box:Box,v:MapViewport,world:MapRegion)=>box.x<v.x+world.width/v.zoom&&box.y<v.y+world.height/v.zoom&&box.x+box.width>v.x&&box.y+box.height>v.y;
+const meets=(box:Box,v:MapViewport,world:MapRegion)=>box.x<v.x+world.width/v.zoom&&box.y<v.y+viewHeight(v,world.height)&&box.x+box.width>v.x&&box.y+box.height>v.y;
 export const terrainInView=(world:MapRegion,v:MapViewport)=>v.zoom>=terrainZoomMin&&meets(terrainBox(world),v,world);
 /** The farthest a view may zoom at a point: only as far as there is measured detail to show. Never less than it already is. */
 export function zoomLimitAt(world:MapRegion,v:MapViewport,[x,y]:readonly [number,number]){
@@ -43,7 +43,7 @@ export type ScaleBar={km:number;pixels:number};
 /** A round distance about a quarter of the map wide, at the latitude in the middle of the view. */
 export function scaleBar(world:MapRegion,v:MapViewport,unit:number,screenWidth:number):ScaleBar|null{
  if(v.zoom<3)return null;
- const [west,south,east,north]=world.bounds,latitude=north-(v.y+world.height/v.zoom/2)/world.height*(north-south);
+ const [west,south,east,north]=world.bounds,latitude=north-(v.y+viewHeight(v,world.height)/2)/world.height*(north-south);
  const km=unit/world.width*(east-west)*111.32*Math.cos(latitude*Math.PI/180);if(!(km>0))return null;
  const room=km*Math.min(140,screenWidth*.28),power=10**Math.floor(Math.log10(room)),round=[5,2,1].find(n=>n*power<=room)!*power;
  return {km:round,pixels:round/km};
@@ -82,7 +82,7 @@ export const terrainNames:TerrainName[]=[
 type PlacedName=TerrainName&{x:number;y:number};
 /** Names with clear room, in screen pixels: never over a marker, an edge or each other. Waters and peaks come before areas, which can be read anywhere inside them. */
 export function placeTerrainNames(world:MapRegion,v:MapViewport,unit:number,markers:readonly (readonly [number,number])[]):PlacedName[]{
- const width=world.width/v.zoom/unit,height=world.height/v.zoom/unit,screen=([x,y]:readonly [number,number])=>[(x-v.x)/unit,(y-v.y)/unit] as const;
+ const width=world.width/v.zoom/unit,height=viewHeight(v,world.height)/unit,screen=([x,y]:readonly [number,number])=>[(x-v.x)/unit,(y-v.y)/unit] as const;
  const taken=markers.map(m=>{const [x,y]=screen(m);return {x:x-14,y:y-14,width:28,height:28};});
  const first=(item:TerrainName)=>item.kind==="area"?1:0;
  return [...terrainNames].sort((a,b)=>first(a)-first(b)).flatMap(item=>{
