@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### More Latter-day Saint events on the timeline, waiting for Austin's review
+Branch `claude/timeline-latter-day-saint`, stacked on `claude/timeline-islamic`. No migration. 41 events in `data/research/latter-day-saint-events.json`: 20 from the Book of Mormon and 21 from church history to 1919, shown only with `DRASHX_TIMELINE_DRAFTS_ENABLED=1`; the list is in `docs/qa/timeline-batch-5.md`. (#695)
+
 ### More Islamic events on the timeline, for after launch
 Branch `claude/timeline-islamic`, stacked on `claude/timeline-christian`. No migration. Austin approved the 63 events in `data/research/islamic-events.json`, from 615 to 1610 CE, so they show with nothing to switch on; the list is in `docs/qa/timeline-batch-4.md`. (#695)
 

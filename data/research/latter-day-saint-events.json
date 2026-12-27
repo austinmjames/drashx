@@ -1,0 +1,783 @@
+{
+ "sources": {
+  "reynolds-1888": {
+   "title": "The Story of the Book of Mormon",
+   "author": "George Reynolds",
+   "year": 1888,
+   "url": "https://www.gutenberg.org/ebooks/50029",
+   "license": "Public domain in the United States",
+   "standpoint": "Latter-day Saint author; dates follow the Book of Mormon’s own count of years"
+  },
+  "smith-1922": {
+   "title": "Essentials in Church History",
+   "author": "Joseph Fielding Smith",
+   "year": 1922,
+   "url": "https://www.gutenberg.org/ebooks/45054",
+   "license": "Public domain in the United States",
+   "standpoint": "Official history written for the Church of Jesus Christ of Latter-day Saints"
+  },
+  "linn-1902": {
+   "title": "The Story of the Mormons",
+   "author": "William Alexander Linn",
+   "year": 1902,
+   "url": "https://www.gutenberg.org/ebooks/2443",
+   "license": "Public domain in the United States",
+   "standpoint": "Critical history by an outside journalist"
+  }
+ },
+ "events": [
+  {
+   "id": "event:lehi-leaves-jerusalem",
+   "tradition": "latter-day-saint",
+   "title": "Lehi leaves Jerusalem",
+   "startYear": -600,
+   "endYear": -600,
+   "dating": "traditional",
+   "place": "Jerusalem",
+   "description": "Warned in a dream, he takes his family into the wilderness.",
+   "refs": [
+    "1Ne.2.2",
+    "1Ne.2.4"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "The sons of Lehi return to Jerusalem and obtain the sacred records. 600 1"
+    }
+   ]
+  },
+  {
+   "id": "event:nephi-builds-a-ship",
+   "tradition": "latter-day-saint",
+   "title": "Nephi builds a ship",
+   "startYear": -592,
+   "endYear": -592,
+   "dating": "traditional",
+   "place": "Arabia",
+   "description": "At Bountiful, by the sea in Arabia.",
+   "refs": [
+    "1Ne.17.8"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "where Nephi commences to build a ship. 592 9"
+    }
+   ]
+  },
+  {
+   "id": "event:lehi-reaches-the-promised-land",
+   "tradition": "latter-day-saint",
+   "title": "Lehi’s family reaches the promised land",
+   "startYear": -590,
+   "endYear": -590,
+   "dating": "traditional",
+   "place": "The Americas",
+   "description": "They cross the sea to the Americas.",
+   "refs": [
+    "1Ne.18.23"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "Lehi and his colony reach South America. 590 11"
+    }
+   ]
+  },
+  {
+   "id": "event:nephi-gives-jacob-the-records",
+   "tradition": "latter-day-saint",
+   "title": "Nephi gives Jacob the records",
+   "startYear": -546,
+   "endYear": -546,
+   "dating": "traditional",
+   "place": null,
+   "description": "The family has split into Nephites and Lamanites.",
+   "refs": [
+    "Jacob.1.1"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "Nephi transfers the records to Jacob. The book of Jacob opens 546 55"
+    }
+   ]
+  },
+  {
+   "id": "event:zeniff-returns",
+   "tradition": "latter-day-saint",
+   "title": "Zeniff returns to the land of Nephi",
+   "startYear": -200,
+   "endYear": -200,
+   "dating": "traditional",
+   "place": "Land of Nephi",
+   "description": "His people settle again among the Lamanites.",
+   "refs": [
+    "Mosiah.9.1",
+    "Mosiah.9.6"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "He makes a treaty with king Laman, and obtains the lands Lehi-Nephi and Shemlon. 200 401"
+    }
+   ]
+  },
+  {
+   "id": "event:abinadi-killed",
+   "tradition": "latter-day-saint",
+   "title": "Abinadi is put to death",
+   "startYear": -148,
+   "endYear": -148,
+   "dating": "traditional",
+   "place": "Land of Nephi",
+   "description": "King Noah has the prophet burned.",
+   "refs": [
+    "Mosiah.17.20"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "Abinadi again appears, prophesies, and is martyred. 148 453"
+    }
+   ]
+  },
+  {
+   "id": "event:alma-at-the-waters-of-mormon",
+   "tradition": "latter-day-saint",
+   "title": "Alma baptizes at the waters of Mormon",
+   "startYear": -147,
+   "endYear": -147,
+   "dating": "traditional",
+   "place": "Waters of Mormon",
+   "description": "A priest who believed Abinadi gathers a church.",
+   "refs": [
+    "Mosiah.18.8",
+    "Mosiah.18.16"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "removes with his people to Helam. 147 454"
+    }
+   ]
+  },
+  {
+   "id": "event:king-benjamin-speaks",
+   "tradition": "latter-day-saint",
+   "title": "King Benjamin speaks to his people",
+   "startYear": -125,
+   "endYear": -125,
+   "dating": "traditional",
+   "place": "Zarahemla",
+   "description": "He names his son Mosiah king and calls the people to serve one another.",
+   "refs": [
+    "Mosiah.2.17"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "who also consecrates his son Mosiah king. 125 476"
+    }
+   ]
+  },
+  {
+   "id": "event:jaredite-records-found",
+   "tradition": "latter-day-saint",
+   "title": "The Jaredite records are found",
+   "startYear": -123,
+   "endYear": -123,
+   "dating": "traditional",
+   "place": null,
+   "description": "They tell of an older people who came from the tower of Babel.",
+   "refs": [
+    "Mosiah.8.9",
+    "Ether.1.33"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "discover numerous relics of the Jaredites. 123 478"
+    }
+   ]
+  },
+  {
+   "id": "event:reign-of-the-judges",
+   "tradition": "latter-day-saint",
+   "title": "Judges replace the kings",
+   "startYear": -91,
+   "endYear": -91,
+   "dating": "traditional",
+   "place": "Zarahemla",
+   "description": "Alma the younger becomes the first chief judge.",
+   "refs": [
+    "Mosiah.29.42",
+    "Mosiah.29.44"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "King Lamoni and his household converted by Ammon. 91 510 1"
+    }
+   ]
+  },
+  {
+   "id": "event:title-of-liberty",
+   "tradition": "latter-day-saint",
+   "title": "Moroni raises the title of liberty",
+   "startYear": -73,
+   "endYear": -73,
+   "dating": "traditional",
+   "place": null,
+   "description": "He calls the Nephites to defend their faith, families and freedom.",
+   "refs": [
+    "Alma.46.12"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "are repulsed with great loss and return home to their own lands. 73 528 19"
+    }
+   ]
+  },
+  {
+   "id": "event:helaman-young-warriors",
+   "tradition": "latter-day-saint",
+   "title": "Helaman’s young warriors",
+   "startYear": -66,
+   "endYear": -66,
+   "dating": "traditional",
+   "place": null,
+   "description": "Two thousand sons of the Ammonites join the war.",
+   "refs": [
+    "Alma.53.18",
+    "Alma.53.22"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "where they find that the Lamanites have captured the cities of Manti, Zeezrom, Cumeni and Antiparah. 66 535 26"
+    }
+   ]
+  },
+  {
+   "id": "event:ships-of-hagoth",
+   "tradition": "latter-day-saint",
+   "title": "Hagoth’s ships sail north",
+   "startYear": -55,
+   "endYear": -55,
+   "dating": "traditional",
+   "place": null,
+   "description": "Many Nephites leave by land and sea.",
+   "refs": [
+    "Alma.63.5"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "Hagoth establishes ship-building yards on the pacific side of the Isthmus. 55 546 37"
+    }
+   ]
+  },
+  {
+   "id": "event:samuel-the-lamanite",
+   "tradition": "latter-day-saint",
+   "title": "Samuel the Lamanite prophesies",
+   "startYear": -6,
+   "endYear": -6,
+   "dating": "traditional",
+   "place": "Zarahemla",
+   "description": "From the city wall he gives signs of the Savior’s birth and death.",
+   "refs": [
+    "Hel.14.2",
+    "Hel.16.2"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "Nephi performs many miracles. 6 595 86"
+    }
+   ]
+  },
+  {
+   "id": "event:signs-of-jesus-birth",
+   "tradition": "latter-day-saint",
+   "title": "A night without darkness",
+   "startYear": 1,
+   "endYear": 1,
+   "dating": "traditional",
+   "place": "The Americas",
+   "description": "The promised sign of Jesus’ birth is seen in the Americas.",
+   "refs": [
+    "3Ne.1.15",
+    "3Ne.1.21"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "The Nephites reckon their time from the Messiah's advent. 1 601 92"
+    }
+   ],
+   "theology": true
+  },
+  {
+   "id": "event:jesus-visits-the-nephites",
+   "tradition": "latter-day-saint",
+   "title": "Jesus visits the Nephites",
+   "startYear": 34,
+   "endYear": 34,
+   "dating": "traditional",
+   "place": "Bountiful",
+   "description": "After three days of darkness the risen Jesus teaches at Bountiful and chooses twelve disciples.",
+   "refs": [
+    "3Ne.11.10",
+    "3Ne.12.1"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "Nephi, the son of Nephi, takes the records. 34 634"
+    }
+   ],
+   "theology": true
+  },
+  {
+   "id": "event:nephites-share-all-things",
+   "tradition": "latter-day-saint",
+   "title": "The people live in peace",
+   "startYear": 36,
+   "endYear": 36,
+   "dating": "traditional",
+   "place": null,
+   "description": "All are converted, and they share what they have.",
+   "refs": [
+    "4Ne.1.2",
+    "4Ne.1.3"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "The believers have all things in common. 36 636"
+    }
+   ]
+  },
+  {
+   "id": "event:nephites-and-lamanites-divide-again",
+   "tradition": "latter-day-saint",
+   "title": "The people divide again",
+   "startYear": 231,
+   "endYear": 231,
+   "dating": "traditional",
+   "place": null,
+   "description": "The names Nephite and Lamanite return.",
+   "refs": [
+    "4Ne.1.35",
+    "4Ne.1.36"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "The people divided into Nephites and Lamanites. 231 831"
+    }
+   ]
+  },
+  {
+   "id": "event:cumorah-battle",
+   "tradition": "latter-day-saint",
+   "title": "The Nephites fall at Cumorah",
+   "startYear": 385,
+   "endYear": 385,
+   "dating": "traditional",
+   "place": "Cumorah",
+   "description": "Mormon is killed soon after, and his son Moroni is left to finish the record.",
+   "refs": [
+    "Morm.6.11",
+    "Morm.8.3"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "had conjointly ruled America for nearly a thousand years (A. C. 385)."
+    }
+   ]
+  },
+  {
+   "id": "event:moroni-seals-the-record",
+   "tradition": "latter-day-saint",
+   "title": "Moroni hides the record",
+   "startYear": 421,
+   "endYear": 421,
+   "dating": "traditional",
+   "place": null,
+   "description": "He writes his last words and seals it up.",
+   "refs": [
+    "Moro.10.1",
+    "Moro.10.2"
+   ],
+   "evidence": [
+    {
+     "source": "reynolds-1888",
+     "text": "until the close of the record, in the year 421 after Christ."
+    }
+   ]
+  },
+  {
+   "id": "event:priesthood-restored",
+   "tradition": "latter-day-saint",
+   "title": "Joseph Smith says the priesthood is restored",
+   "startYear": 1829,
+   "endYear": 1829,
+   "dating": "traditional",
+   "place": "Harmony, Pennsylvania",
+   "description": "He and Oliver Cowdery report that John the Baptist gave it to them.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "On the 15th day of May, 1829, they retired to the woods and prayed"
+    }
+   ],
+   "theology": true
+  },
+  {
+   "id": "event:three-witnesses",
+   "tradition": "latter-day-saint",
+   "title": "The Three Witnesses",
+   "startYear": 1829,
+   "endYear": 1829,
+   "dating": "traditional",
+   "place": "Fayette, New York",
+   "description": "Oliver Cowdery, David Whitmer and Martin Harris say an angel showed them the plates.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "in June 1829, the Book of Mormon translation was finished. Three special witnesses must now be chosen"
+    }
+   ]
+  },
+  {
+   "id": "event:book-of-mormon-published",
+   "tradition": "latter-day-saint",
+   "title": "The Book of Mormon is published",
+   "startYear": 1830,
+   "endYear": 1830,
+   "dating": "recorded",
+   "place": "Palmyra, New York",
+   "description": "Printed in Palmyra by Egbert Grandin.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "linn-1902",
+     "text": "The book was published early in 1830."
+    }
+   ]
+  },
+  {
+   "id": "event:expelled-from-jackson-county",
+   "tradition": "latter-day-saint",
+   "title": "Mobs drive the Saints from Jackson County",
+   "startYear": 1833,
+   "endYear": 1833,
+   "dating": "recorded",
+   "place": "Missouri",
+   "description": "About twelve hundred people lose their homes.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "About twelve hundred members of the Church were driven from Jackson County in 1833, and all their property was lost to them."
+    }
+   ]
+  },
+  {
+   "id": "event:mission-to-england",
+   "tradition": "latter-day-saint",
+   "title": "The first mission to England",
+   "startYear": 1837,
+   "endYear": 1837,
+   "dating": "recorded",
+   "place": "Preston, England",
+   "description": "Preaching begins in Preston.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "the brethren went to hear him preach on Sunday, July 23, 1837."
+    }
+   ]
+  },
+  {
+   "id": "event:hauns-mill",
+   "tradition": "latter-day-saint",
+   "title": "Killings at Haun’s Mill",
+   "startYear": 1838,
+   "endYear": 1838,
+   "dating": "recorded",
+   "place": "Missouri",
+   "description": "A mob attacks a Latter-day Saint settlement, days after Missouri’s governor orders the Saints out.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "at the close of the month of October, 1838, near a small settlement of the Saints at Haun's Mill"
+    }
+   ]
+  },
+  {
+   "id": "event:nauvoo-founded",
+   "tradition": "latter-day-saint",
+   "title": "Nauvoo is founded",
+   "startYear": 1839,
+   "endYear": 1840,
+   "dating": "approximate",
+   "place": "Nauvoo, Illinois",
+   "description": "The Saints gather in Illinois after leaving Missouri.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "The Founding of Nauvoo 1839-1840"
+    }
+   ]
+  },
+  {
+   "id": "event:orson-hyde-on-the-mount-of-olives",
+   "tradition": "latter-day-saint",
+   "title": "Orson Hyde prays on the Mount of Olives",
+   "startYear": 1841,
+   "endYear": 1841,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "He dedicates the land for the return of the Jews.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "October 24, 1841, Elder Orson Hyde, of the council of the twelve, ascended the Mount of Olives"
+    }
+   ]
+  },
+  {
+   "id": "event:relief-society",
+   "tradition": "latter-day-saint",
+   "title": "The Relief Society is organized",
+   "startYear": 1842,
+   "endYear": 1842,
+   "dating": "recorded",
+   "place": "Nauvoo, Illinois",
+   "description": "The women’s organization, with Emma Smith as its first president.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "March 17, 1842, \"The Female Relief Society of Nauvoo\" was organized"
+    }
+   ]
+  },
+  {
+   "id": "event:plural-marriage-revelation",
+   "tradition": "latter-day-saint",
+   "title": "The revelation on plural marriage",
+   "startYear": 1843,
+   "endYear": 1843,
+   "dating": "recorded",
+   "place": "Nauvoo, Illinois",
+   "description": "Joseph Smith has it written down. It was not taught openly until 1852.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "linn-1902",
+     "text": "The \"revelation\" sanctioning plural marriages is dated July 12, 1843"
+    }
+   ]
+  },
+  {
+   "id": "event:nauvoo-exodus",
+   "tradition": "latter-day-saint",
+   "title": "The Saints leave Nauvoo",
+   "startYear": 1846,
+   "endYear": 1846,
+   "dating": "recorded",
+   "place": "Nauvoo, Illinois",
+   "description": "They cross the Mississippi in winter and head west.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "February 4, 1846, the first of the Saints left Nauvoo and crossed the Mississippi River"
+    }
+   ]
+  },
+  {
+   "id": "event:brigham-young-leads",
+   "tradition": "latter-day-saint",
+   "title": "Brigham Young leads the church",
+   "startYear": 1847,
+   "endYear": 1847,
+   "dating": "recorded",
+   "place": "Winter Quarters",
+   "description": "The apostles agree to form a First Presidency again.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "linn-1902",
+     "text": "The matter was taken up at a council at Orson Hyde's house on December 5, 1847"
+    }
+   ]
+  },
+  {
+   "id": "event:handcart-companies",
+   "tradition": "latter-day-saint",
+   "title": "The handcart companies",
+   "startYear": 1856,
+   "endYear": 1856,
+   "dating": "recorded",
+   "place": "Iowa to Utah",
+   "description": "Settlers walk to Utah pulling carts. Two late companies are caught by snow, and many die.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "Ellsworth's company, numbering 266 souls, left Iowa City, June 9, 1856."
+    }
+   ]
+  },
+  {
+   "id": "event:utah-war",
+   "tradition": "latter-day-saint",
+   "title": "The army is sent to Utah",
+   "startYear": 1857,
+   "endYear": 1857,
+   "dating": "recorded",
+   "place": "Utah",
+   "description": "Washington moves to replace Brigham Young as governor.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "May 28, 1857, orders were issued from the war department for the assembling of an army at Fort Leavenworth"
+    }
+   ]
+  },
+  {
+   "id": "event:mountain-meadows",
+   "tradition": "latter-day-saint",
+   "title": "The Mountain Meadows Massacre",
+   "startYear": 1857,
+   "endYear": 1857,
+   "dating": "recorded",
+   "place": "Utah",
+   "description": "Local militia and others kill an emigrant party on its way to California.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "linn-1902",
+     "text": "Committed on Friday, September 11, 1857"
+    }
+   ]
+  },
+  {
+   "id": "event:reorganized-church",
+   "tradition": "latter-day-saint",
+   "title": "The Reorganized Church",
+   "startYear": 1860,
+   "endYear": 1860,
+   "dating": "recorded",
+   "place": "Amboy, Illinois",
+   "description": "Joseph Smith III leads Saints who did not follow Brigham Young. Today it is the Community of Christ.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "linn-1902",
+     "text": "At a conference held in Amboy, Illinois, in April, 1860, Joseph Smith's son and namesake was placed at the head of this church"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-brigham-young",
+   "tradition": "latter-day-saint",
+   "title": "Death of Brigham Young",
+   "startYear": 1877,
+   "endYear": 1877,
+   "dating": "recorded",
+   "place": "Salt Lake City",
+   "description": "He had led the church for thirty years.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "August 29, 1877, President Brigham Young, then in his seventy-seventh year, passed away"
+    }
+   ]
+  },
+  {
+   "id": "event:manifesto-on-plural-marriage",
+   "tradition": "latter-day-saint",
+   "title": "The Manifesto ends new plural marriages",
+   "startYear": 1890,
+   "endYear": 1890,
+   "dating": "recorded",
+   "place": "Salt Lake City",
+   "description": "Issued by church president Wilford Woodruff.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "linn-1902",
+     "text": "which is dated September 24, 1890"
+    }
+   ]
+  },
+  {
+   "id": "event:salt-lake-temple",
+   "tradition": "latter-day-saint",
+   "title": "Salt Lake Temple is dedicated",
+   "startYear": 1893,
+   "endYear": 1893,
+   "dating": "recorded",
+   "place": "Salt Lake City",
+   "description": "Forty years after its cornerstones were laid.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "the dedication of the Salt Lake Temple, April 6, 1893."
+    }
+   ]
+  },
+  {
+   "id": "event:utah-statehood",
+   "tradition": "latter-day-saint",
+   "title": "Utah becomes a state",
+   "startYear": 1896,
+   "endYear": 1896,
+   "dating": "recorded",
+   "place": "Utah",
+   "description": "Six years after the Manifesto on plural marriage.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "President Cleveland issued a proclamation, January 4, 1896, and Utah entered the great Union of states."
+    }
+   ]
+  },
+  {
+   "id": "event:hawaii-temple",
+   "tradition": "latter-day-saint",
+   "title": "A temple in Hawaii",
+   "startYear": 1919,
+   "endYear": 1919,
+   "dating": "recorded",
+   "place": "Laie, Hawaii",
+   "description": "Dedicated at Laie, the first outside North America.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "November 27, 1919, the temple at Laie, Hawaii, was dedicated by President Heber J. Grant."
+    }
+   ]
+  }
+ ]
+}
