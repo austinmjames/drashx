@@ -7,7 +7,7 @@ import {emptyMap,newPinLabel,removePoint,withMapDisplay,type Point} from "../lib
 import {printProjectMap,type PrintMapPoint} from "../lib/project-research-print";
 import {fitMapViewport,inMapViewport,mapViewportDefault,panMapViewport,worldZoomMax,zoomMapViewport} from "../lib/research-map-viewport";
 import {mapPosition,naturalEarthSource,type MapRegion} from "../lib/research-maps";
-import {geographyLayers,mapCoordinates,placeMapLabels} from "../lib/world-map";
+import {geographyLayers,mapCoordinates,placeMapLabels,spreadMapNumbers} from "../lib/world-map";
 
 // #492: pinned public-domain world outline, kept out of the published catalog hash.
 const world=geography.world as MapRegion,regions=land.regions as MapRegion[],{width,height}=world;
@@ -56,6 +56,40 @@ named.forEach((a,i)=>{
 });
 assert.deepEqual(placeMapLabels([{text:"x".repeat(120),at:[100,100]},{text:"Hidden",at:null},{text:" ",at:[50,50]}],390,290),[null,null,null]);
 
+// Printed numbers never cover each other, a name, or another place, and a number with room stays put (#494).
+const tight:[number,number][]=[[400,300],[401,303],[404,299],[398,306],[420,300],[3,3],[700,100],[400,300]];
+const taken={x:425,y:280,width:90,height:21},seats=spreadMapNumbers([...tight,null],[taken],800,477,13);
+assert.deepEqual(seats[6],[700,100]);assert.equal(seats[8],null);
+seats.forEach((seat,i)=>{
+ if(!seat)return;
+ assert(seat[0]>=13&&seat[1]>=13&&seat[0]<=787&&seat[1]<=464,"number stays on the map");
+ assert(!(seat[0]+13>taken.x&&seat[0]-13<taken.x+taken.width&&seat[1]+13>taken.y&&seat[1]-13<taken.y+taken.height),"number avoids names");
+ seats.slice(i+1).forEach(other=>assert(!other||Math.hypot(seat[0]-other[0],seat[1]-other[1])>=28,"numbers do not overlap"));
+});
+const many=spreadMapNumbers(Array.from({length:40},(_,i)=>[400+i%7,240+i%5] as [number,number]),[],800,477,13).map(seat=>seat!);
+many.forEach((seat,i)=>many.slice(i+1).forEach(other=>assert(Math.hypot(seat[0]-other[0],seat[1]-other[1])>=28)));
+
+// 78 places in the map's corner beside two names, and 60 in one spot among 20 names.
+const corner=[{x:25,y:25,width:200,height:21},{x:25,y:55,width:200,height:21},{x:1,y:1,width:12,height:12},{x:1,y:31,width:12,height:12}];
+const cornered=[...Array.from({length:78},(_,i)=>[3+i%7,3+i%5] as [number,number]),null,null];
+const spreadOut=Array.from({length:20},(_,i)=>[60+i*37%700,40+i*83%400] as [number,number]),besides=placeMapLabels(spreadOut.map((at,i)=>({text:`A long name for place ${i}`,at})),800,477,15,10);
+const mixed=[...Array.from({length:60},(_,i)=>[400+i%7,240+i%5] as [number,number]),...spreadOut.map((at,i)=>besides[i]?null:at)];
+for(const [spots,boxes] of [[cornered,corner],[mixed,[...besides.filter(name=>!!name),...spreadOut.map(([x,y])=>({x:x-6,y:y-6,width:12,height:12}))]]] as const){
+ const seated=spreadMapNumbers(spots,boxes,800,477,13);
+ seated.forEach((a,i)=>{
+  assert.equal(!!a,!!spots[i],"every number finds a seat");if(!a)return;
+  assert(a[0]>=13&&a[1]>=13&&a[0]<=787&&a[1]<=464&&!boxes.some(b=>a[0]+13>b.x&&a[0]-13<b.x+b.width&&a[1]+13>b.y&&a[1]-13<b.y+b.height));
+  seated.slice(i+1).forEach(b=>assert(!b||Math.hypot(a[0]-b[0],a[1]-b[1])>=28));
+ });
+}
+// With no clear space at all a number is left to the legend instead of being stacked.
+assert.deepEqual(spreadMapNumbers([[100,100],[101,100]],[{x:0,y:0,width:800,height:477}],800,477,13),[null,null]);
+
+// Four neighbors around Jerusalem: no two lines back to their places cross.
+const hills:[number,number][]=[[600,300],[598,303],[606,297],[596,309]],moved=spreadMapNumbers(hills,[],800,477,13).map(seat=>seat!);
+const side=(a:number[],b:number[],c:number[])=>Math.sign((b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]));
+hills.forEach((a,i)=>hills.slice(i+1).forEach((c,k)=>{const b=moved[i],d=moved[i+1+k];assert(!(side(a,b,c)!==side(a,b,d)&&side(c,d,a)!==side(c,d,b)),"lines do not cross");}));
+
 // Saved maps stay as they were unless the author asks for names.
 const pins=["Pin 2","Rome"].map((label,i)=>({id:String(i),kind:"custom",label,latitude:1,longitude:1,certainty:"approximate",source:"",note:"",icon:"pin"}) as Point);
 const labelled=withMapDisplay({points:pins,routes:[]},true);
@@ -74,5 +108,19 @@ for(const display of [undefined,"labels"] as const){
  const map=html.slice(html.indexOf("<svg"),html.indexOf("</svg>"));
  assert.equal(map.includes(">Rome</text>"),display==="labels");assert.equal(map.includes(">3</text>"),display!=="labels");
  assert(["1. ","2. ","3. ","4. "].every(n=>html.includes(`<strong>${n}`)),"legend lists every point");
+}
+// The most points a map can hold (80), as printed: every number is whole and clear of the other numbers and names.
+const full:Record<string,(i:number)=>[number,number]>={"one place":()=>[31.78,35.23],"tight cluster":i=>[31.7+i%9*.01,35.2+i%7*.01],"far corners":i=>[[84,-179],[84,179],[-84,-179],[-84,179]][i%4].map((v,axis)=>v-Math.sign(v)*(i>>2)*(axis?.2:.1)) as [number,number],"along one edge":i=>[-80+i*2,i?179.9:-179.9],spread:i=>[-60+i*37%130,-170+i*53%340]};
+for(const [name,place] of Object.entries(full))for(const display of [undefined,"labels"] as const){
+ const crowd=Array.from({length:80},(_,i)=>print(String(i),i%3?`Place ${i}`:`A long name for place number ${i}`,...place(i)));
+ const html=printProjectMap({id:"m",title:"Full",points:crowd,routes:[],display},regions,world).join(""),svg=html.slice(0,html.indexOf("</svg>")),[,w,h]=svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/u)!.map(Number);
+ const numbers=[...svg.matchAll(/<circle cx="([\d.-]+)" cy="([\d.-]+)" r="13"/gu)].map(m=>[Number(m[1]),Number(m[2])]);
+ const names=[...svg.matchAll(/<text x="([\d.-]+)" y="([\d.-]+)" font-size="15"/gu)].map(m=>[Number(m[1]),Number(m[2])-5]);
+ assert.equal(numbers.length+names.length,80,`${name}: every place is marked`);if(!display)assert.equal(numbers.length,80);
+ numbers.forEach(([x,y],i)=>{
+  assert(x>=13&&y>=13&&x<=w-13&&y<=h-13,`${name}: number is not cut off`);
+  numbers.slice(i+1).forEach(b=>assert(Math.hypot(x-b[0],y-b[1])>=27.9,`${name}: numbers do not overlap`));
+  names.forEach(b=>assert(Math.hypot(x-b[0],y-b[1])>=20,`${name}: number is clear of names`));
+ });
 }
 console.log("World map frame, fit, detail layers, pin coordinates, collision-free names and grayscale print PASS");

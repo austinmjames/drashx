@@ -61,11 +61,11 @@ try{
    }else{
     await page.goto(base+"/projects");await page.getByRole("heading",{name:m==="unavailable"?"Privacy check unavailable":"Accept the terms",exact:true}).waitFor();
     assert.equal(new URL(page.url()).searchParams.get("next"),"/projects");
-    if(m==="unavailable"){await page.getByText("The current agreement couldn’t be verified. Try again shortly.",{exact:true}).waitFor();assert.equal(await page.getByRole("button",{name:"Accept terms",exact:true}).count(),0);}
+    if(m==="unavailable"){await page.getByRole("alert").filter({hasText:/The current agreement couldn’t be verified\. Try again shortly\.$/u}).waitFor();assert.equal(await page.getByRole("button",{name:"Accept terms",exact:true}).count(),0);}
     else await page.getByText("Privacy Policy · version "+manifest.version,{exact:true}).waitFor();
     await page.waitForTimeout(300);assert.equal(new URL(page.url()).pathname,"/legal/accept");
     await page.goto(base+"/legal/privacy");
-    if(m==="unavailable")await page.getByText("The current privacy notice is temporarily unavailable. Please try again shortly.",{exact:true}).waitFor();
+    if(m==="unavailable")await page.getByRole("alert").filter({hasText:"The current privacy notice is temporarily unavailable."}).getByRole("button",{name:"Try again",exact:true}).waitFor();
     else await page.getByRole("heading",{name:"Privacy Policy",exact:true}).waitFor();
    }
    if(m==="unavailable"){
