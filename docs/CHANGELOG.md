@@ -77,6 +77,7 @@ Branch `claude/avatar-refresh`, from main. **Run migration `20261225190000_avata
 ### Local candidate, awaiting review
 Branch `claude/search-citations-approvals`, built on #589, which must merge first. Nothing here is applied to the hosted database.
 
+- Notifications has two tabs. **Project** holds replies and mentions and starts on the current project, with a line saying what waits in others. **Social** holds status updates from people you follow, project updates and their comments. Needs attention moved into the filter. Migration `20261227010000`, after `20261227000000`. (#727)
 - Add commentary sits beside the verse in the Commentary panel instead of on its own row. It moves below only where there is no room, such as the narrow tablet panel. No migration. (#721)
 - Printed maps with numbered places no longer stack the numbers. A crowded number moves to clear space, with a thin line back to its place. No migration. (#494)
 - Library > Resources > Maps shows measured hills, valleys, lakes and rivers around Israel and Jordan, with their names, and zooms ten times closer there. A distance bar shows on every map view past the first zoom, and one Terrain button hides the ground. The pictures load only when someone zooms in: about 250 KB from the region down to the closest view of Jerusalem, 2 MB for everything. Heights are NASA/USGS SRTM, public domain, measured in 2000; the map says the ground is modern, rivers are approximate and area names have no exact borders. Built by `scripts/build-map-terrain.py`. No migration. (#716)

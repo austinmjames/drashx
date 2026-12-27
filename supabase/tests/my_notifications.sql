@@ -44,6 +44,14 @@ begin
   or jsonb_array_length(pg_temp.list(null,false,null,null,50,null,false,'reply',friend)->'items')<>3 or jsonb_array_length(pg_temp.list(null,false,null,null,50,null,true)->'items')<>2 or jsonb_array_length(pg_temp.list(null,false,null,null,50,null,false,null,outsider)->'items')<>0 then raise exception 'A filter is wrong';end if;
  s2:=pg_temp.list(null,false,null,null,50,p2);if s2->'people'<>s->'people' or s2->'people'->0->>'id'<>friend::text or jsonb_array_length(s2->'people')<>1 or s2->>'waiting'<>'2' then raise exception 'A filter changed the scope: %',s2;end if;
  if s->'projects'<>jsonb_build_array(jsonb_build_object('id',p1,'title','Notify one'),jsonb_build_object('id',p2,'title','Notify two')) then raise exception 'Project choices wrong: %',s->'projects';end if;
+ -- Two tabs (#727): replies are Project, and what waits outside the chosen project is counted, never listed.
+ s2:=pg_temp.list(null,false,null,null,50,p2,false,'project');
+ if jsonb_array_length(s2->'items')<>1 or s2->'items'->0->>'key'<>'commentary:'||r4 or (s2->>'waiting')::int<>2 or (s2->>'waiting_project')::int<>2 or (s2->>'waiting_social')::int<>0 or (s2->>'waiting_elsewhere')::int<>1
+  or jsonb_array_length(s2->'projects')<>2 or s2->'people'<>jsonb_build_array(jsonb_build_object('id',friend,'project_id',p2,'public_name',null)) then raise exception 'Project tab wrong: %',s2;end if;
+ s2:=pg_temp.list(null,false,null,null,50,null,false,'project');
+ if s2->'items'<>s->'items' or (s2->>'waiting_elsewhere')::int<>0 then raise exception 'Project tab lost a reply: %',s2;end if;
+ s2:=pg_temp.list(null,false,null,null,50,null,false,'social');
+ if s2->'items'<>'[]'::jsonb or s2->'people'<>'[]'::jsonb or s2->'projects'<>'[]'::jsonb then raise exception 'Reply in Social: %',s2;end if;
  -- Every row once, whatever the page size, even at one identical time.
  k:=null;
  loop
@@ -62,6 +70,9 @@ begin
  s:=pg_temp.list(p1,false,null,null,50);
  if jsonb_array_length(s->'items')<>1 or s->'items'->0->>'kind'<>'update' or s->'items'->0->>'item_title'<>'News' or (s->>'waiting')::int<>1 then raise exception 'Update missing: %',s;end if;
  if jsonb_array_length(pg_temp.list(p2,false,null,null,50)->'items')<>0 or jsonb_array_length(pg_temp.list(null,true,null,null,50)->'items')<>0 then raise exception 'Update in the wrong view';end if;
+ s2:=pg_temp.list(null,false,null,null,50,null,false,'social');
+ if s2->'items'<>s->'items' or (s2->>'waiting_social')::int<>1 or (s2->>'waiting_project')::int<>0 or jsonb_array_length(s2->'projects')<>1 then raise exception 'Social tab wrong: %',s2;end if;
+ if jsonb_array_length(pg_temp.list(null,false,null,null,50,null,false,'project')->'items')<>0 then raise exception 'Update in Project';end if;
  if public.open_my_notification('commentary:'||r1) is not null then raise exception 'Own reply opened as a notification';end if;
  s2:=public.open_my_notification(s->'items'->0->>'key');
  if s2->>'kind'<>'update' or s2->>'announcement_id' is null or (pg_temp.list(null,false,null,null,50)->>'waiting')::int<>0 then raise exception 'Update not read: %',s2;end if;
