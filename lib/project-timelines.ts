@@ -19,4 +19,12 @@ export function fromCatalog(id:string,catalogId:string):TimelineEvent|null{const
 export function modernYear(y:number){return `${Math.abs(y)} ${y<0?'BCE':'CE'}`;}
 function hebrewApprox(y:number):[number,number]|null{const astronomical=y<0?y+1:y,first=astronomical+3760;return first>0?[first,first+1]:null;}
 export function timelineDate(e:TimelineEvent,calendar:keyof typeof calendarLabels){if(calendar==='hebrew'){if(e.hebrewYear!==null)return `${e.hebrewYear} AM (entered Hebrew year${e.approximate?', approximate':''})`;if(e.startYear===null||e.endYear===null)return 'Undated';const a=hebrewApprox(e.startYear),b=hebrewApprox(e.endYear);return a&&b?`${a[0]}–${b[1]} AM (proleptic estimate, not a verified conversion)`:'Hebrew year not available';}if(e.startYear===null||e.endYear===null)return e.hebrewYear!==null?'Gregorian year not supplied':'Undated';return `${e.approximate?'Approx. ':''}${modernYear(e.startYear)}${e.startYear===e.endYear?'':` – ${modernYear(e.endYear)}`}`;}
+/** The same dates, short enough for a printed timeline. "c." marks an approximate or converted year. */
+export function printedTimelineDates(e:TimelineEvent):{modern:string;hebrew:string}{
+ const c=e.approximate?'c. ':'',{startYear:a,endYear:b}=e;
+ const modern=a===null||b===null?'':c+(a===b?modernYear(a):a<0===b<0?`${Math.abs(a)}–${modernYear(b)}`:`${modernYear(a)} – ${modernYear(b)}`);
+ const from=a===null?null:hebrewApprox(a),to=b===null?null:hebrewApprox(b);
+ const hebrew=e.hebrewYear!==null?`${c}${e.hebrewYear} AM`:from&&to?`c. ${from[0]}–${to[1]} AM`:'';
+ return modern?{modern,hebrew}:{modern:hebrew||'Undated',hebrew:''};
+}
 export function sortedTimeline(events:TimelineEvent[]){return [...events].sort((a,b)=>(a.startYear??Infinity)-(b.startYear??Infinity)||a.title.localeCompare(b.title));}

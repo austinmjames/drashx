@@ -25,13 +25,13 @@ export function reframeMapViewport(v:MapViewport,width:number,height:number,fram
  return boundMapViewport(width,height,zoom,v.x+width/v.zoom/2-width/zoom/2,v.y+viewHeight(v,height)/2-frame/zoom/2,max,frame);
 }
 /** Smallest frame holding every point, with room around it. No points keeps the whole map. */
-export function fitMapViewport(points:readonly (readonly [number,number])[],width:number,height:number,max=worldZoomMax,padding=.18,frame?:number):MapViewport{
+export function fitMapViewport(points:readonly (readonly [number,number])[],width:number,height:number,max=worldZoomMax,padding=.18,frame?:number,least=width/45):MapViewport{
  const valid=points.filter(p=>p.every(Number.isFinite));
  if(!valid.length)return frame===undefined?mapViewportDefault:reframeMapViewport(mapViewportDefault,width,height,frame,max);
  const xs=valid.map(p=>p[0]),ys=valid.map(p=>p[1]);
  const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...ys),bottom=Math.max(...ys);
  // A lone point still shows about eight degrees around it, enough to recognize the coast.
- const span=Math.max((right-left)/(1-2*padding),(bottom-top)/(1-2*padding)*width/(frame??height),width/45);
+ const span=Math.max((right-left)/(1-2*padding),(bottom-top)/(1-2*padding)*width/(frame??height),least);
  const zoom=Math.max(1,Math.min(max,width/span));
  return boundMapViewport(width,height,zoom,(left+right)/2-width/zoom/2,(top+bottom)/2-(frame??height)/zoom/2,max,frame);
 }

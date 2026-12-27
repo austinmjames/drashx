@@ -1,5 +1,6 @@
 import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
 import {namedTranslationPublicationCredit} from "@/lib/named-project-translations";
+import {researchPrintLayout} from "./project-research-print";
 import {loadResearchPrintAppendices,type ResearchPrintAppendix} from "./project-research-export-server";
 import { EXPANSION_COLLECTIONS } from "@/data/scripture-collections";
 import { bundledEdition } from "@/lib/bundled-translation-editions";
@@ -203,7 +204,7 @@ export async function loadExportData(db: DB, project: {id: number; title: string
   const named=options.translation&&!texts?await readNamedProjectTranslations(db,project.id):{state:"off" as const};
   const namedTranslationCredits=named.state==="ready"?named.items.filter(e=>e.editionId!==null&&e.name&&e.consistent&&printedWorks.has(e.workId)).map(namedTranslationPublicationCredit):[];
   if(named.state==="unavailable")notices.push("The project translation edition name could not be read. Review publication credits before exporting.");
-  const researchAppendices=options.researchArtifacts?.length?await loadResearchPrintAppendices(db,project.id,options.researchArtifacts):undefined;
+  const researchAppendices=options.researchArtifacts?.length?await loadResearchPrintAppendices(db,project.id,options.researchArtifacts,researchPrintLayout(options)):undefined;
   return { ...(namedTranslationCredits.length?{namedTranslationCredits}:{}),title: project.title, chapters: grouping?.chapters ?? printed, matter: printedMatter, projectIntros: articles.filter(article => article.scope === "project"), notices,...(researchAppendices?{researchAppendices}:{}) };
 }
 

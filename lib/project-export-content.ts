@@ -236,5 +236,11 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
       sections.push({title:chapter.book.title, folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks:blocks.length?blocks:[heading]});
     }
   }
-  return [...sections,...back.map(matter),...(data.researchAppendices??[]).map(row=>({title:row.title,folio:"arabic" as const,startOnRecto:true,blocks:[{html:`<h1>${isolatedText(row.title)}</h1>`,notes:[]},...row.blocks.map(html=>({html,notes:[]}))]}))];
+  const research=data.researchAppendices??[];
+  const heading=(tag:string,title:string)=>`<${tag}>${isolatedText(title)}</${tag}>`;
+  const plain=(html:string):PrintBlock=>({html,notes:[]});
+  return [...sections,...back.map(matter),
+    ...research.map(row=>({title:row.title,folio:"arabic" as const,startOnRecto:true,blocks:[plain(heading("h1",row.title)),...row.blocks.map(plain)]})),
+    ...(research.length?[{title:"Map and timeline sources",folio:"arabic" as const,startOnRecto:false,blocks:[plain(heading("h1","Map and timeline sources")),
+      ...research.flatMap(row=>row.sources.map((html,i)=>i?plain(html):{...plain(html),lead:heading("h3",row.title)}))]}]:[])];
 }

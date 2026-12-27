@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Map sizes and a drawn timeline in exports
+Branch `claude/research-print-layouts`, stacked on `claude/maps-timeline-release`. No migration. A project map prints as a half page (default), a full page, or a full page turned sideways, framed and zoomed to its places. Only places whose names are not on the map are listed under it. A timeline prints as a line down the page, continuing over as many pages as it needs, with titles and dates (default) or full details. Coordinates, notes and sources gather in one "Map and timeline sources" section at the back. PDF, Word and EPUB share the choices; Word prints the timeline as dated lines, and EPUB keeps maps upright. Verified by `verify-project-research-print.ts`, `verify-world-map.ts`, `verify-research-events.ts` and `verify-printed-research-appendices.mjs`, and by real exports from the export page. (#724, #332)
+
 ### Add a timeline event to a project
 Branch `claude/timeline-add-to-project`, stacked on `claude/timeline-compact-cards`. A plus button on each event copies it to a timeline in any project the person may edit, or to a new one, without changing the current project. The copy keeps the event's id, source, tradition and uncertainty, and trying again never adds it twice. Migration `20261227040000` keeps the list of approved events that project timelines may point to, and adds an event in one step so two saves at once stay one copy. Apply it first. Shown only while `DRASHX_PROJECT_TIMELINES_ENABLED=1`. (#724, #695)
 

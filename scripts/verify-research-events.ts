@@ -6,6 +6,7 @@ import Module from "node:module";
 const loader=Module as unknown as {_load:(...args:unknown[])=>unknown},load=loader._load;loader._load=function(this:unknown,...args:unknown[]){return args[0]==="server-only"?{}:load.apply(this,args);};
 process.env.DRASHX_PROJECT_TIMELINES_ENABLED="1";
 async function main(){
+ const {researchPrintLayout}=await import("../lib/project-research-print"),layout=researchPrintLayout({trim:3,margins:"standard"});
  const {loadResearchPrintAppendices}=await import("../lib/project-research-export-server");
  const {catalogVersion,decodeResearchSnapshot}=await import("../lib/public-research");
  const {validTimelineEvent}=await import("../lib/project-timelines");
@@ -18,8 +19,12 @@ async function main(){
  assert.equal(copyResearchEvent(uuid,"event:invented"),null);assert.equal(researchEvent(null),undefined);
  const copy=copyResearchEvent(uuid,"event:badr")!;assert(copy);
  const db=(events:unknown[])=>({rpc:async()=>({data:{editable:true,items:[{id:uuid,title:"Early years",revision:1,events}]},error:null})}) as never;
- const [appendix]=await loadResearchPrintAppendices(db([copy]),1,["timeline:"+uuid]);assert.match(appendix.blocks.join(""),/Battle of Badr[\s\S]*Nicholson/);
- await assert.rejects(loadResearchPrintAppendices(db([{...copy,catalogId:"event:invented"}]),1,["timeline:"+uuid]),/unverified event/);
+ const [appendix]=await loadResearchPrintAppendices(db([copy]),1,["timeline:"+uuid],layout);assert.match(appendix.blocks.join(""),/Battle of Badr/);assert.match(appendix.sources.join(""),/Nicholson/);
+ const before=all.find(e=>e.beforeCreation)!;assert(before);
+ const [early]=await loadResearchPrintAppendices(db([copy,copyResearchEvent(uuid.replace(/1$/u,"2"),before.id)!]),1,["timeline:"+uuid],layout);
+ assert.match(early.blocks[0],/Before creation/);assert(early.blocks[0].includes(before.title)&&!early.blocks[1].includes("Before creation"),"events before creation come first");
+
+ await assert.rejects(loadResearchPrintAppendices(db([{...copy,catalogId:"event:invented"}]),1,["timeline:"+uuid],layout),/unverified event/);
  const snapshot=(catalogId:string)=>{const {title,group,opinion,startYear,endYear,hebrewYear,approximate}=copy,rest={title,group,opinion,startYear,endYear,hebrewYear,approximate};return {title:"T",sourceRevision:1,catalogVersion:catalogVersion(),events:[{...rest,catalogId}]};};
  const shown=decodeResearchSnapshot("timeline",snapshot(copy.catalogId!));assert(shown?.kind==="timeline"&&/Nicholson/.test(shown.events[0].attribution));assert.equal(decodeResearchSnapshot("timeline",snapshot("event:invented")),null);
  assert.equal(usedResearch([{events:[copy,copy]}]).length,1);

@@ -1,3 +1,4 @@
+import { researchPrintCss } from "./project-research-print";
 import { paragraphStyleCss } from "./export-paragraph-styles";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -89,6 +90,7 @@ h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
 .locator span:first-child{min-width:0}
 .locator span:last-child{flex:none;min-width:28pt;max-width:60%;text-align:right}
 .facing-language{font-size:9pt;text-transform:uppercase;margin-bottom:12pt}
+${researchPrintCss}
 ${paragraphStyleCss(options.paragraphStyles,"pt")}
 </style><body><span style="position:absolute;visibility:hidden"><b>Latin</b> <bdi lang="he">עִבְרִית</bdi> <bdi lang="grc">ἄνθρωπος</bdi>${includeArabic?'<bdi lang="ar" dir="rtl">العربية</bdi>':""}</span><main id="pages"></main></body></html>`,{waitUntil:"load",timeout:15000});
       await page.evaluate(async () => { await document.fonts.ready; });

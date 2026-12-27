@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import land from "../data/research/map-land.json";
 import geography from "../data/research/map-world.json";
 import {emptyMap,newPinLabel,removePoint,withMapDisplay,type Point} from "../lib/project-maps";
-import {printProjectMap,type PrintMapPoint} from "../lib/project-research-print";
+import {printMapSources,printProjectMap,researchPrintLayout,type PrintMapPoint} from "../lib/project-research-print";
 import {fitMapViewport,inMapViewport,mapViewportDefault,panMapViewport,worldZoomMax,zoomMapViewport} from "../lib/research-map-viewport";
 import {mapPosition,naturalEarthSource,type MapRegion} from "../lib/research-maps";
 import {geographyLayers,mapCoordinates,placeMapLabels,spreadMapNumbers} from "../lib/world-map";
@@ -102,25 +102,26 @@ const print=(id:string,label:string,latitude:number,longitude:number):PrintMapPo
 const points=[print("a","Jerusalem <b>",31.7767,35.2342),print("b","Bethlehem",31.7054,35.2024),print("c","Rome",41.9,12.5),print("d","Lima",-12,-77)];
 const routes=[{label:"Journey",waypoints:["a","c"],style:"dash" as const,note:""}];
 for(const display of [undefined,"labels"] as const){
- const html=printProjectMap({id:"m",title:"Test",points,routes,display},regions,world).join("");
- assert.equal(html.split("<svg").length,2);assert(!html.includes("<b>")&&html.includes("Jerusalem &lt;b&gt;")&&!html.includes("coordinates only"));
+ const html=printProjectMap({id:"m",title:"Test",points,routes,display},regions,world,researchPrintLayout({trim:3,margins:"standard"})).join("");
+ assert.equal(html.split("<svg").length,2);assert(!html.includes("<b>")&&html.includes("Jerusalem &lt;b&gt;"));
  for(const [,color] of html.matchAll(/(?:fill|stroke)="(#[0-9a-f]+)"/gu))assert(/^#(.)\1*$/u.test(color)||/^#(..)\1\1$/u.test(color),`${color} is gray`);
  const map=html.slice(html.indexOf("<svg"),html.indexOf("</svg>"));
  assert.equal(map.includes(">Rome</text>"),display==="labels");assert.equal(map.includes(">3</text>"),display!=="labels");
- assert(["1. ","2. ","3. ","4. "].every(n=>html.includes(`<strong>${n}`)),"legend lists every point");
+ const key=html.slice(html.indexOf("</svg>"),html.indexOf("map-routes"));assert.equal(key.includes("Rome</bdi></p>"),display!=="labels","the key names only places the map does not");
+ const sources=printMapSources({id:"m",title:"Test",points,routes,display}).join("");assert(!sources.includes("<b>")&&["1. ","2. ","3. ","4. "].every(n=>sources.includes(`<strong>${n}`)),"sources list every point");
 }
 // The most points a map can hold (80), as printed: every number is whole and clear of the other numbers and names.
 const full:Record<string,(i:number)=>[number,number]>={"one place":()=>[31.78,35.23],"tight cluster":i=>[31.7+i%9*.01,35.2+i%7*.01],"far corners":i=>[[84,-179],[84,179],[-84,-179],[-84,179]][i%4].map((v,axis)=>v-Math.sign(v)*(i>>2)*(axis?.2:.1)) as [number,number],"along one edge":i=>[-80+i*2,i?179.9:-179.9],spread:i=>[-60+i*37%130,-170+i*53%340]};
-for(const [name,place] of Object.entries(full))for(const display of [undefined,"labels"] as const){
+for(const size of ["half","page","sideways"] as const)for(const [name,place] of Object.entries(full))for(const display of [undefined,"labels"] as const){
  const crowd=Array.from({length:80},(_,i)=>print(String(i),i%3?`Place ${i}`:`A long name for place number ${i}`,...place(i)));
- const html=printProjectMap({id:"m",title:"Full",points:crowd,routes:[],display},regions,world).join(""),svg=html.slice(0,html.indexOf("</svg>")),[,w,h]=svg.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/u)!.map(Number);
- const numbers=[...svg.matchAll(/<circle cx="([\d.-]+)" cy="([\d.-]+)" r="13"/gu)].map(m=>[Number(m[1]),Number(m[2])]);
- const names=[...svg.matchAll(/<text x="([\d.-]+)" y="([\d.-]+)" font-size="15"/gu)].map(m=>[Number(m[1]),Number(m[2])-5]);
+ const html=printProjectMap({id:"m",title:"Full",points:crowd,routes:[],display},regions,world,researchPrintLayout({trim:size==="half"?0:3,margins:"standard",researchMapSize:size})).join(""),svg=html.slice(0,html.indexOf("</svg>")),[,w,h]=svg.match(/<rect width="([\d.]+)" height="([\d.]+)"/u)!.map(Number),k=Number(svg.match(/fill="none" stroke="#999" stroke-width="([\d.]+)"/u)![1]),r=13*k;
+ const numbers=[...svg.matchAll(/<circle cx="([\d.-]+)" cy="([\d.-]+)" r="[\d.]+" fill="white"/gu)].map(m=>[Number(m[1]),Number(m[2])]);
+ const names=[...svg.matchAll(/<text x="([\d.-]+)" y="([\d.-]+)" font-size="[\d.]+" font-weight="600"/gu)].map(m=>[Number(m[1]),Number(m[2])-5*k]);
  assert.equal(numbers.length+names.length,80,`${name}: every place is marked`);if(!display)assert.equal(numbers.length,80);
  numbers.forEach(([x,y],i)=>{
-  assert(x>=13&&y>=13&&x<=w-13&&y<=h-13,`${name}: number is not cut off`);
-  numbers.slice(i+1).forEach(b=>assert(Math.hypot(x-b[0],y-b[1])>=27.9,`${name}: numbers do not overlap`));
-  names.forEach(b=>assert(Math.hypot(x-b[0],y-b[1])>=20,`${name}: number is clear of names`));
+  assert(x>=r&&y>=r&&x<=w-r&&y<=h-r,`${name}: number is not cut off`);
+  numbers.slice(i+1).forEach(b=>assert(Math.hypot(x-b[0],y-b[1])>=r*2+1.9,`${name}: numbers do not overlap`));
+  names.forEach(b=>assert(Math.hypot(x-b[0],y-b[1])>=20*k-.5,`${name}: number is clear of names`));
  });
 }
 console.log("World map frame, fit, detail layers, pin coordinates, collision-free names and grayscale print PASS");

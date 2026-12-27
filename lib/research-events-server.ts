@@ -13,17 +13,19 @@ import {inventoryEvents} from "./timeline-search";
 /** The researched events shown on the timeline. Each batch is added here once the owner has approved it (#695). */
 export const shownInventories=()=>[eventInventory,jewishEvents,moreJewishEvents,christianEvents,islamicEvents,latterDaySaintEvents,churchHistoryEvents] as EventInventory[];
 
-type Known=CatalogEntry&{hebrewYear:number|null;/** Whose account this is, and how sure its date is. */label:string};
+type Known=CatalogEntry&{hebrewYear:number|null;/** Whose account this is, and how sure its date is. */label:string;beforeCreation:boolean};
 let known:Map<string,Known>|undefined;
 function events(){
- return known??=new Map([...timelineCatalog.map(e=>({...e,hebrewYear:null,label:""})),...shownInventories().flatMap(inventoryEvents).map(e=>({
+ return known??=new Map([...timelineCatalog.map(e=>({...e,hebrewYear:null,label:"",beforeCreation:false})),...shownInventories().flatMap(inventoryEvents).map(e=>({
   id:e.id,title:e.title,startYear:e.startYear,endYear:e.endYear,approximate:e.approximate,description:e.description,refs:e.refs,
   citation:e.sources.map(s=>s.label).join(" · ")||"Scripture",url:e.sources[0]?.url??null,sourceVersion:"DrashX event research",license:e.sources.length?"Public domain in the United States":"Original description with Scripture references",rightsEvidence:"Short quotations from public domain books",
-  hebrewYear:e.hebrewYear||null,label:e.theology?`${e.tradition} theology`:`${e.tradition}${e.traditional?" · traditional date":""}`,
+  hebrewYear:e.hebrewYear||null,beforeCreation:!!e.beforeCreation,label:e.theology?`${e.tradition} theology`:`${e.tradition}${e.traditional?" · traditional date":""}`,
  }))].map(e=>[e.id,e]));
 }
 /** Any event a project timeline can point to. */
 export const researchEvent=(id:string|null|undefined):CatalogEntry|undefined=>id?events().get(id):undefined;
+/** Events told as happening before the world was made; they have no year. */
+export const isBeforeCreation=(id:string|null|undefined)=>!!id&&!!events().get(id)?.beforeCreation;
 /** The research behind a project's copies, for pages that cannot load the whole catalog. */
 export const usedResearch=(items:readonly {events:readonly ProjectEvent[]}[]):CatalogEntry[]=>[...new Set(items.flatMap(t=>t.events.flatMap(e=>e.catalogId??[])))].flatMap(id=>researchEvent(id)??[]);
 /** A project's own copy of an event. It keeps the event's id, tradition and uncertainty. */
