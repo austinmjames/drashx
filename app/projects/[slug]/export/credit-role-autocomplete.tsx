@@ -65,7 +65,7 @@ export function CreditRoleAutocomplete({label,value,suggestions,onChange,onCommi
  // ID is stable across renders.
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[shown,cursor,id]);
- return <div ref={anchor} className="flex min-w-0 items-center rounded-lg border border-border-control bg-surface focus-within:outline-2 focus-within:outline-focus-ring">
+ return <div ref={anchor} className="flex min-w-0 items-center rounded-3xl border border-border-control bg-surface focus-within:outline-2 focus-within:outline-focus-ring">
    <input ref={input} role="combobox" aria-label={label} aria-autocomplete="list" aria-expanded={shown} aria-controls={shown?id+"-list":undefined}
     aria-activedescendant={shown&&cursor>=0?optionId(cursor):undefined} dir="auto" autoComplete="off" spellCheck={false} maxLength={EXPORT_CREDIT_CUSTOM_ROLE_LIMIT} value={value}
     placeholder="Role" className="min-h-11 min-w-0 flex-1 bg-transparent px-3 text-sm outline-none"
