@@ -163,6 +163,8 @@ try {
       await context.route("**/*", async route => { const request = route.request(), url = new URL(request.url()); if (url.origin === base) return route.continue();
         if (url.pathname === "/gtag/js") { asked = true; await sleep(delay); arrived = true; return route.fulfill({ contentType: "text/javascript", body: script }).catch(() => {}); }
         sent.push({ at: Date.now(), text: `${request.url()}\n${request.postData() ?? ""}` }); return route.fulfill({ status: 204, body: "" }).catch(() => {}); });
+      // Google times its own script on a few random visits. Here every visit is picked, so a report would always show.
+      await context.addInitScript(() => { Math.random = () => .99999; });
       const page = await context.newPage(); page.setDefaultTimeout(12000); await page.goto(base + "/browse");
       const wait = async (what, check) => { for (let i = 0; i < 200; i++) { if (await check()) return; await sleep(50); } assert.fail(what); };
       const pick = async name => { await page.getByRole("button", { name: "Analytics preferences", exact: true }).click(); await page.getByRole("dialog", { name: "Analytics preferences" }).getByRole("button", { name, exact: true }).click(); };

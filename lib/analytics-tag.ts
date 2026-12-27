@@ -94,6 +94,20 @@ function clearCookies(which: RegExp) {
 
 const googleHosts = /^https:\/\/(?:[\w-]+\.)*(?:google-analytics\.com|analytics\.google\.com|doubleclick\.net|googletagmanager\.com|google\.com)\//;
 let unblock: (() => void) | null = null;
+const tagTimings = /^https:\/\/www\.googletagmanager\.com\/(?!gtag\/)/;
+/** On a few random visits Google's script times itself and reports it through a hidden image, wherever the visitor is by then.
+ * That report is refused always, and any other image to Google while it is blocked. */
+function guardImages() {
+  const { Image } = window;
+  window.Image = function (width?: number, height?: number) {
+    const image = new Image(width, height);
+    Object.defineProperty(image, "src", {
+      configurable: true, get: () => image.getAttribute("src") ?? "",
+      set: value => { if (!tagTimings.test(String(value)) && !(unblock && googleHosts.test(String(value)))) image.setAttribute("src", value); },
+    });
+    return image;
+  } as unknown as typeof window.Image;
+}
 /** Google's script holds an event for up to five seconds and sends it even after being told to stop. After "No thanks" nothing more may leave. */
 function blockGoogle() {
   if (unblock) return;
@@ -126,6 +140,7 @@ export function startAnalytics({ visitor, member, address, signals }: { visitor:
   // Google's script counts the page by itself as it loads, with the real address and whatever config says. It stays
   // silent until it has read everything below, and only then sends what is waiting.
   silence(true);
+  guardImages();
   page.dataLayer = [];
   // Google's tag reads the arguments object itself, so this cannot be an array.
   page.gtag = function () { page.dataLayer!.push(arguments); }; // eslint-disable-line prefer-rest-params
