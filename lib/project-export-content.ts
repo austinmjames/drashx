@@ -1,3 +1,4 @@
+import { nodeDirection, proseDirection } from "./prose-direction";
 import { footnoteRuns } from "./footnote-format";
 import { exportCreditLabel } from "./export-credits";
 import { footnoteNode, readFootnoteBody } from "./manuscript-footnotes";
@@ -71,7 +72,8 @@ function richHtml(node: RichNode, text: (value: string) => string, notes: string
   const orderedStyle = node.attrs?.listStyle === "lower-alpha" ? "a" : node.attrs?.listStyle === "upper-alpha" ? "A" : "1";
   const start = Number(node.attrs?.start);
   const ordered = tag === "ol" ? ` type="${orderedStyle}" start="${Number.isInteger(start) && start > 0 && start < 10000 ? start : 1}"` : "";
-  return tag ? `<${tag}${ordered}${tag === "p" ? ' class="prose"' : ""}>${children}</${tag}>` : children;
+  const side = tag && /^(?:p|h3|ul|ol)$/u.test(tag) && nodeDirection(node) === "rtl" ? ' dir="rtl"' : "";
+  return tag ? `<${tag}${ordered}${side}${tag === "p" ? ' class="prose"' : ""}>${children}</${tag}>` : children;
 }
 
 function prose(body: string, doc: unknown, footnotes: Note[] = []): PrintBlock[] {
@@ -83,7 +85,7 @@ function prose(body: string, doc: unknown, footnotes: Note[] = []): PrintBlock[]
   }
   return body.trim().split(/\n\s*\n/u).filter(Boolean).map(paragraph => {
     const notes: string[] = [];
-    return { html: `<p class="prose">${formatter(footnotes, notes)(paragraph).replaceAll("\n","<br>")}</p>`, notes };
+    return { html: `<p${proseDirection(paragraph) === "rtl" ? ' dir="rtl"' : ""} class="prose">${formatter(footnotes, notes)(paragraph).replaceAll("\n","<br>")}</p>`, notes };
   });
 }
 

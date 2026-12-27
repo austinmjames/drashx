@@ -1,3 +1,4 @@
+import { nodeDirection } from "@/lib/prose-direction";
 import { IconAction } from "@/app/components/icon-action";
 import { translationEditingBlockedMessage } from "@/lib/project-translation-display";
 import { FootnoteText } from "@/app/components/footnote-text";
@@ -116,8 +117,8 @@ function Rich({ node, anchor, notes = [], project }: { node: CommentaryNode; anc
     return value;
   }
   const children = Array.isArray(node.content) ? node.content.map((child, i) => <Rich key={i} node={child} anchor={anchor} notes={notes} project={project} />) : null;
-  if (node.type === "paragraph") return <p className="break-words">{children || <br />}</p>;
-  if (node.type === "bulletList") return <ul className="list-disc space-y-1 ps-5">{children}</ul>;
+  if (node.type === "paragraph") return <p dir={nodeDirection(node)} className="break-words">{children || <br />}</p>;
+  if (node.type === "bulletList") return <ul dir={nodeDirection(node)} className="list-disc space-y-1 ps-5">{children}</ul>;
   if (node.type === "listItem") return <li>{children}</li>;
   return <div className="space-y-2">{children}</div>;
 }

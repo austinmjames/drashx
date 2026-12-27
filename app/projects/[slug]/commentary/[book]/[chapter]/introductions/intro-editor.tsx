@@ -2,6 +2,7 @@
 
 import { EditorFooter, EditorToolbar, editorCardClass, editorTitleClass } from "@/app/components/editor-chrome";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
+import { ParagraphDirection } from "@/app/components/paragraph-direction";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import OrderedList from "@tiptap/extension-ordered-list";
 import StarterKit from "@tiptap/starter-kit";
@@ -32,7 +33,7 @@ const StyledNumbers = OrderedList.extend({
     } };
   },
 });
-const extensions = [StarterKit.configure({heading:{ levels:[2,3] }, orderedList:false, blockquote:false, code:false, codeBlock:false, link:false, strike:false, horizontalRule:false}), StyledNumbers, FootnoteReference];
+const extensions = [StarterKit.configure({heading:{ levels:[2,3] }, orderedList:false, blockquote:false, code:false, codeBlock:false, link:false, strike:false, horizontalRule:false}), StyledNumbers, FootnoteReference, ParagraphDirection];
 type Result = { error?: string; href?: string };
 
 export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGACY_ARTICLE_LIMIT, savedCount=0, revision, draftScope, sources, cancelHref, save, onCancel, onSaved }: { title: string; hideTitle?: boolean; document?: IntroNode;planLimit?:number;savedCount?:number;revision?:string;sources?:ProjectSources;draftScope?:ArticleDraftScope;cancelHref?:string; save: (d:FormData)=>Promise<Result>; onCancel?:()=>void; onSaved?:()=>void }) {

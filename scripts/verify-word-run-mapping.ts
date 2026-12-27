@@ -35,11 +35,11 @@ assert(j(br.runs) === j([{ text: "one" }, { break: true }, { text: "two" }, { br
 const plain = body([{ text: "First line\nsecond line\n\nNew paragraph\n   \n\n  Third  " }]);
 assert(plain.length === 3 && j(plain[0].runs) === j([{ text: "First line" }, { break: true }, { text: "second line" }]) && j(plain[1].runs) === j([{ text: "New paragraph" }]) && j(plain[2].runs) === j([{ text: "  Third" }]), "plain text: blank lines split paragraphs, single newlines break lines, the whole body is trimmed but inner spacing is kept");
 
-// Bidirectional text: Hebrew and Greek runs split out, direction by first strong letter.
+// Bidirectional text: Hebrew and Greek runs split out, direction by the script most of the letters use.
 const bidi = body([doc(p(t("In "), t("בְּרֵאשִׁ֖ית בָּרָ֣א", "bold"), t(" and Ἐν ἀρχῇ ἦν.")))])[0];
 assert(j(bidi.runs) === j([{ text: "In " }, { text: "בְּרֵאשִׁ֖ית בָּרָ֣א", bold: true, rtl: true, lang: "he" }, { text: " and " }, { text: "Ἐν ἀρχῇ ἦν", lang: "grc" }, { text: "." }]) && bidi.direction === "ltr", "mixed Latin, Hebrew and Greek");
 const rtl = body([doc(p(t("בראשית ברא"), t(" God "), t("אלהים")))])[0];
-assert(rtl.direction === "rtl" && j(rtl.runs.map(r => ("text" in r ? r.lang ?? "-" : "br"))) === j(["he", "-", "he"]), "a paragraph that starts with Hebrew is rtl");
+assert(rtl.direction === "rtl" && j(rtl.runs.map(r => ("text" in r ? r.lang ?? "-" : "br"))) === j(["he", "-", "he"]), "a mostly Hebrew paragraph is rtl");
 assert(body([doc(p(t("\u200fאבג")))])[0].direction === "rtl" && body([doc(p(t("123 ... ")))])[0].direction === "ltr" && body([doc(p())])[0].direction === "ltr", "marks and neutrals do not decide direction; empty is ltr");
 assert(body([doc(p(t("Ἐν ἀρχῇ")))])[0].direction === "ltr", "Greek paragraphs are ltr");
 assert(j(body([doc(p(t("אבג־דהו זחט")))])[0].runs) === j([{ text: "אבג־דהו זחט", rtl: true, lang: "he" }]), "maqaf and spaces keep a Hebrew phrase in one run");
@@ -143,7 +143,7 @@ const noText = map([doc(p({ type: "text" }, { type: "text", text: 5 as unknown a
 assert(j(noText.paragraphs[1].runs) === j([{ text: "ok" }]) && !noText.issues.length, "text nodes without usable text are skipped, never thrown on");
 assert(j(body([doc(p(t("a", "underline"), t("b"), t("c", "underline"), t("d", "underline")))])[0].runs) === j([{ text: "a", underline: true }, { text: "b" }, { text: "cd", underline: true }]), "underline difference keeps runs apart");
 assert(body([{ text: "" }, { text: "   \n  " }, { text: "\n\n" }]).length === 0, "empty plain text makes no paragraphs");
-assert(body([doc(p(t("مرحبا بالعالم")))])[0].direction === "rtl" && body([doc(p(t("é אבג")))])[0].direction === "ltr" && body([doc(p(t("... אבג é")))])[0].direction === "rtl", "Arabic is rtl; the first strong letter decides, Latin-extended included");
+assert(body([doc(p(t("مرحبا بالعالم")))])[0].direction === "rtl" && body([doc(p(t("בָּרָא means created")))])[0].direction === "ltr" && body([doc(p(t("... אבג é")))])[0].direction === "rtl", "Arabic is rtl; an English note that opens with a Hebrew word stays ltr");
 const after = mapPrintableToWord({ sections: [{ title: "Flood", blocks: [{ text: Array.from({ length: 100_100 }, (_, i) => `p${i}`).join("\n\n") }] }, { title: "Later", blocks: [{ text: "x" }] }, null] } as never);
 assert(after.paragraphs.length === 100_000 && after.issues.filter(i => i.code === "too-many-paragraphs").length === 1, "sections after the cap add nothing and the cap is reported once");
 

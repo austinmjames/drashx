@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Hebrew and English paragraphs each keep their own side, awaiting review
+Branch `claude/paragraph-direction`, from main. No migration. In articles and commentary, each paragraph, heading and list starts on the right or left by the script most of its letters use, while writing, reading and in PDF, Word and EPUB. Before, the first letter of the whole text decided, and an English note opening with a Hebrew word could turn right-to-left. Saved text is unchanged. (#332)
+
 ### Public page reflow at enlarged text, awaiting review
 Branch `dot/26-public-text-reflow` from main. No migration. On phones with text at 200%, the footer community links, homepage, Library loading placeholders and User Guide now wrap within the viewport without losing actions, links or keyboard access. Real optimized browser regression: five guest routes at 320/390/1280, 100/200% and LTR/RTL; baseline failed 27 assertions, corrected candidate passes all 60 cases. (#26, #332)
 
