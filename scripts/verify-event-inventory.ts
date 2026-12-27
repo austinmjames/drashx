@@ -5,19 +5,31 @@ import { join } from "node:path";
 import { eventInventoryIssues, type EventInventory } from "../lib/event-inventory";
 import type { BookFile, TextCatalog } from "./text-types";
 
+import { historicalEvents } from "../lib/research-timelines";
+
 const inventory = JSON.parse(readFileSync("data/research/event-inventory.json", "utf8")) as EventInventory;
-const verses = new Set((JSON.parse(readFileSync("data/texts/catalog.json", "utf8")) as TextCatalog).books.filter(book => book.work === "quran" || book.work === "book-of-mormon")
-  .flatMap(book => (JSON.parse(readFileSync(`data/texts/${book.work}/${book.slug}.json`, "utf8")) as BookFile).verses.map(verse => verse.osisId)));
-const check = (value: EventInventory) => eventInventoryIssues(value, osis => verses.has(osis));
-assert.deepEqual(check(inventory), []);
+const verses = new Map((JSON.parse(readFileSync("data/texts/catalog.json", "utf8")) as TextCatalog).books.filter(book => book.work === "tanakh" || book.work === "quran" || book.work === "book-of-mormon")
+  .flatMap(book => (JSON.parse(readFileSync(`data/texts/${book.work}/${book.slug}.json`, "utf8")) as BookFile).verses.map(verse => [verse.osisId, verse.translation ?? ""] as const)));
+const check = (value: EventInventory) => eventInventoryIssues(value, osis => verses.get(osis), historicalEvents.map(event => event.id));
+const jewish = JSON.parse(readFileSync("data/research/jewish-events.json", "utf8")) as EventInventory;
+assert.deepEqual(check(inventory), []); assert.deepEqual(check(jewish), []);
+// Every number of years in the count is the number its verse gives.
+const units = ["", "a", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], tens = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
+const inWords = (text: string) => { let sum = 0, part = 0; for (const word of text.toLowerCase().split(/[^a-z]+/)) { if (word === "hundred") { sum += (part || 1) * 100; part = 0; } else if (word === "fourscore" || word === "threescore") part += word === "fourscore" ? 80 : 60; else if (word === "fifteen") part += 15; else if (word === "eightieth") part += 80; else part += Math.max(0, units.indexOf(word)) + Math.max(0, tens.indexOf(word)) * 10; } return sum + part; };
+const worded: Record<string, number> = { "event:death-of-sarah": 127, "event:torah-at-sinai": 0, "event:tabernacle-raised": 1, "event:first-temple-destroyed": 410 };
+for (const event of jewish.events) if (event.reckoning) { const { years } = event.reckoning; if (event.id in worded) { if (event.id === "event:first-temple-destroyed") assert.equal(inWords(event.evidence[1].text.replace("first", "")), years); continue; }
+  assert.equal(inWords(event.evidence[0].text.replace(/ (and begot|when|he departed).*| a son/g, "")), years, event.id); }
+for (const change of [(event: EventInventory["events"][number]) => { event.hebrewYear! += 1; }, event => { event.startYear! += 1; }, event => { event.reckoning!.years += 1; }, event => { event.evidence[0].text = "not in the verse"; }, event => { event.differs = ["event:nobody"]; }] as ((event: EventInventory["events"][number]) => void)[]) {
+  const copy = structuredClone(jewish); change(copy.events.find(event => event.id === "event:the-exodus")!); assert.ok(check(copy).length, change.toString()); }
 const spoil = (change: (event: EventInventory["events"][number]) => void) => { const copy = structuredClone(inventory); change(copy.events[0]); return check(copy); };
 for (const change of [
   (event: EventInventory["events"][number]) => { event.startYear = event.endYear = 571; }, event => { event.endYear = 575; }, event => { event.dating = "undated"; },
-  event => { event.evidence = []; }, event => { event.evidence[0].source = "nobody"; }, event => { event.refs = ["S999.1.1"]; }, event => { event.id = inventory.events[1].id; }, event => { event.title = " "; },
+  event => { event.evidence = []; }, event => { event.evidence[0] = { source: "nobody", text: "570" }; }, event => { event.refs = ["S999.1.1"]; }, event => { event.id = inventory.events[1].id; }, event => { event.title = " "; },
 ] as ((event: EventInventory["events"][number]) => void)[]) assert.ok(spoil(change).length, change.toString());
 const folder = process.argv[2];
-if (folder) for (const event of inventory.events) for (const item of event.evidence) {
-  const text = readFileSync(join(folder, `${inventory.sources[item.source].url.split("/").at(-1)}.txt`), "utf8").replace(/\s+/g, " ");
+if (folder) for (const { sources, events } of [inventory, jewish]) for (const event of events) for (const item of event.evidence) {
+  if (!("source" in item)) continue;
+  const text = readFileSync(join(folder, `${sources[item.source].url.split("/").at(-1)}.txt`), "utf8").replace(/\s+/g, " ");
   assert.ok(text.includes(item.text), `${event.id}: not in the source: ${item.text}`);
 }
-console.log(`Event inventory: ${inventory.events.length} events passed${folder ? ", quotations found in the books" : ""}.`);
+console.log(`Event inventory: ${inventory.events.length + jewish.events.length} events passed${folder ? ", quotations found in the books" : ""}.`);
