@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Timeline search and Hebrew years, for after launch
+Branch `claude/timeline-search`, on top of `claude/map-save`. No migration. Find events by words, or jump to a year; the calendar menu shows Hebrew years. The period buttons are gone, since search covers them. The 17 researched Islamic and Latter-day Saint events, with tradition and traditional-date pills, stay hidden until the owner has reviewed them (`DRASHX_TIMELINE_INVENTORY_ENABLED=1`). (#695, #495)
+
 ### Save places from the research map to a project, for after launch
 Branch `claude/map-save`, on top of `claude/map-workspace`. No migration. Shown only where project maps are switched on (`DRASHX_PROJECT_MAPS_ENABLED`). Add places while searching, see them stay on the map, remove or undo, then save them as a private map in a project you can edit. The list is kept in this browser, also through sign-in. Trying again after a lost answer never makes a second map. (#724)
 

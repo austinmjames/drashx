@@ -8,23 +8,20 @@ import {researchNameLabel} from "@/lib/research-display";
 import Link from "next/link";
 import {CalendarRange,ChevronLeft,ChevronRight,MapPin,Map,Check,ExternalLink,PanelRightClose,PanelRightOpen,Plus} from "lucide-react";
 import {entityHref} from "@/lib/research-entities";
-import {dateLabel,filterMapPlaces,jerusalemCoordinateSource,mapPosition,naturalEarthSource,type MapPlace,type MapRegion} from "@/lib/research-maps";
+import {filterMapPlaces,jerusalemCoordinateSource,mapPosition,naturalEarthSource,type MapPlace,type MapRegion} from "@/lib/research-maps";
 import {fitMapViewport,mapViewportDefault,spreadViewport} from "@/lib/research-map-viewport";
 import {actionButtonClass} from "@/app/components/action-button";
 import {useWorldViewport,WorldMapSvg} from "@/app/components/world-map";
 import {TerrainCredit,TerrainLabels,TerrainLayer,TerrainToggle,useMapTerrain} from "@/app/components/map-terrain";
+import {Timeline,type Narrative,type ResearchEvent} from "./timeline";
 import {AddedPlaces,useMapDraft,type MapDraft} from "./added-places";
 import {mapDraftLimit} from "@/lib/map-draft";
 import {zoomLimitAt} from "@/lib/map-terrain";
-type ScriptureRef={id:string;href:string;label:string};
-type Event={id:string;title:string;startYear:number;endYear:number;approximate?:boolean;period:string;description:string;citation:{title:string;url:string;attribution:string};refs:ScriptureRef[];place:string|null};
-type Narrative={title:string;description:string;refs:ScriptureRef[]};
-type Props={world:MapRegion;regions:MapRegion[];places:MapPlace[];initialPlace:string|null;initialView:"map"|"timeline";events:Event[];narratives:Narrative[];/** Project maps are switched on, so places can be gathered and saved. */canSave?:boolean};
+type Props={world:MapRegion;regions:MapRegion[];places:MapPlace[];initialPlace:string|null;initialView:"map"|"timeline";events:ResearchEvent[];narratives:Narrative[];/** Project maps are switched on, so places can be gathered and saved. */canSave?:boolean};
 const button=actionButtonClass("tonal");
 const seg=`${segmentClass} shrink-0 px-2`;
 const link="inline-flex min-h-11 items-center gap-2 text-sm text-md-primary underline focus-visible:outline-2 focus-visible:outline-focus-ring";
 const pageSize=16;
-function References({refs}:{refs:ScriptureRef[]}){return <div className="flex flex-wrap gap-x-3">{refs.map(r=><Link prefetch={false} key={r.id} href={r.href} className={link}>{r.label}</Link>)}</div>;}
 function PlaceMap({world,regions,places,initialPlace,gathered,canSave}:{gathered:MapDraft;canSave:boolean;world:MapRegion;regions:MapRegion[];places:MapPlace[];initialPlace:string|null}){
  const initial=places.find(p=>p.id===initialPlace);
  const at=(p:MapPlace|undefined)=>(p?.locations??[]).flatMap(point=>{const xy=mapPosition(world,point);return xy?[xy]:[];});
@@ -65,14 +62,6 @@ function PlaceMap({world,regions,places,initialPlace,gathered,canSave}:{gathered
    </div>
   </div>
   <p className="text-xs text-fg-secondary">Modern geography. <a className="text-md-primary underline" href={naturalEarthSource.rightsEvidence} target="_blank" rel="noreferrer">Made with Natural Earth</a>.<TerrainCredit terrain={terrain}/> Place names adapted from STEPBible TIPNR (CC BY 4.0); associations from OpenBible.info (CC BY 4.0); eligible coordinates from Wikidata (CC0). <Link className="text-md-primary underline" href="/legal/attributions">Source credits</Link>.</p>
- </section>;
-}
-function Timeline({events,narratives,places,openMap}:{events:Event[];narratives:Narrative[];places:MapPlace[];openMap:(p:string)=>void}){
- const [mode,setMode]=useState<"historical"|"narrative">("historical"),[period,setPeriod]=useState("All");
- const periods=["All",...new Set(events.map(e=>e.period))];const visible=events.filter(e=>period==="All"||e.period===period);
- return <section className="grid max-w-5xl gap-3" aria-label="Biblical timeline"><div className={`${segmentTrackClass} grid grid-cols-2`} role="group" aria-label="Timeline type"><button className={seg} aria-pressed={mode==="historical"} onClick={()=>setMode("historical")}>Historical dates</button><button className={seg} aria-pressed={mode==="narrative"} onClick={()=>setMode("narrative")}>Scripture sequence</button></div>
- {mode==="historical"?<><p className="text-sm text-fg-secondary">Selected dates, not a full chronology.</p><div role="group" aria-label="Historical period" className={segmentTrackClass}><div className="dx-scroll rounded-full flex overflow-x-auto">{periods.map(p=><button key={p} type="button" aria-pressed={period===p} className={seg+" px-3"} onClick={()=>setPeriod(p)}>{p}</button>)}</div></div>
- <ol className="grid gap-2 border-s-2 border-md-primary ps-3 sm:ps-5">{visible.map(e=><li key={e.id} id={e.id.replace(":","-")} className="scroll-mt-28 relative grid gap-1 rounded-2xl bg-md-surface-container p-3 before:absolute before:-start-[1.22rem] before:top-5 before:size-3 before:rounded-full before:border-2 before:border-md-primary before:bg-surface sm:before:-start-[1.72rem]"><p className="font-medium text-fg-primary">{dateLabel(e.startYear,e.endYear,e.approximate)}</p><h2 className="text-lg font-semibold">{e.title}</h2><p className="text-sm">{e.description}</p><References refs={e.refs}/><div className="flex flex-wrap gap-x-4"><a className={link} href={e.citation.url} target="_blank" rel="noreferrer">{e.citation.attribution} <ExternalLink className="size-3" aria-hidden="true"/></a>{e.place&&(places.some(p=>p.id===e.place&&p.locations.length)?<button className={link} type="button" onClick={()=>openMap(e.place!)}><MapPin className="size-4" aria-hidden="true"/>Find on map</button>:<Link href={entityHref(e.place)} className={link}>Place references <ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true"/></Link>)}</div></li>)}</ol></>:<><p className="text-sm text-fg-secondary">Story order, without dates.</p><ol className="grid gap-2 border-s-2 border-md-primary ps-3 sm:ps-5">{narratives.map(e=><li key={e.title} className="grid gap-1 rounded-2xl bg-md-surface-container p-3"><h2 className="text-lg font-semibold">{e.title}</h2><p className="text-sm">{e.description}</p><References refs={e.refs}/></li>)}</ol></>}
  </section>;
 }
 export function MapsTimelines(props:Props){
