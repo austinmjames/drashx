@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 26, 2026
+
+### Commentary panel at double text size, awaiting review
+Branch `claude/large-text-commentary`, from main. No migration. On a phone with text at 200%, the Commentary panel and its editor now wrap instead of running off the side of the screen. Normal size looks the same. (#731)
+
 ## December 25, 2026
 
 ### One notifications list, awaiting review
