@@ -39,6 +39,22 @@
    "url": "https://jewishvirtuallibrary.org/the-kings-of-judah",
    "license": "Dates only; original DrashX descriptions",
    "standpoint": "Reference tables of reigns from modern scholarship"
+  },
+  "bavli-bava-batra-21a": {
+   "title": "Babylonian Talmud, Bava Batra 21a",
+   "author": "The Sages",
+   "year": 500,
+   "url": "https://www.sefaria.org/Bava_Batra.21a",
+   "license": "Original text in the public domain; digital copy from Hebrew Wikisource, CC BY-SA",
+   "standpoint": "Rabbinic tradition, gathered by about 500 CE"
+  },
+  "bavli-gittin-56b": {
+   "title": "Babylonian Talmud, Gittin 56b",
+   "author": "The Sages",
+   "year": 500,
+   "url": "https://www.sefaria.org/Gittin.56b",
+   "license": "Original text in the public domain; digital copy from Hebrew Wikisource, CC BY-SA",
+   "standpoint": "Rabbinic tradition, gathered by about 500 CE"
   }
  },
  "events": [
