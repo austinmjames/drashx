@@ -84,9 +84,9 @@ try {
     }
     const main=page.getByRole("main");
     assert.equal(await main.getByText("Supabase is not configured.",{exact:false}).count(),0,"runtime fixture configuration must not inherit the static build warning");
-    assert.equal(await main.getByRole("heading",{level:1}).textContent(),"Study. Write. Collaborate. Print.");
-    assert(await main.getByText("A workspace for Scripture study and writing",{exact:true}).isVisible());
-    const ctas=main.getByRole("link",{name:"Start a project",exact:true});
+    assert.equal(await main.getByRole("heading",{level:1}).textContent(),"Turn the notes in your margins into a book.");
+    assert(await main.getByText("Study Scripture, write commentary, work with others, and prepare your own book for print. All in one place.",{exact:true}).isVisible());
+    const ctas=main.getByRole("link",{name:"Get Started",exact:true});
     await ctas.first().waitFor();
     assert.equal(await ctas.count(),2);
     for (const cta of await ctas.all()) {
@@ -94,8 +94,12 @@ try {
       assert(await cta.evaluate(el=>el.getBoundingClientRect().height>=44));
     }
     assert.equal(await main.getByRole("figure",{name:"Interactive Genesis Study Edition sample"}).count(),1,"homepage retains the interactive book");
+    const sample=main.getByRole("region",{name:"See what your notes can become."});await sample.waitFor();
+    assert(await sample.evaluate(el=>el.previousElementSibling?.getAttribute("aria-labelledby")==="drashx-hero"&&el.nextElementSibling?.getAttribute("aria-labelledby")==="workflow-title"),"book sample is immediately after hero and before features");
+    const sampleLink=main.getByRole("link",{name:"Explore sample book",exact:true});assert.equal(await sampleLink.getAttribute("href"),"#book-preview");await sampleLink.click();await page.waitForURL(url=>url.hash==="#book-preview");
     const featureRegion=main.getByRole("region",{name:"Make Scripture study into something you can share."});
     for(const title of ["Study","Write","Collaborate","Print"])assert(await featureRegion.getByRole("heading",{name:title,exact:true}).isVisible());
+    assert.equal(await featureRegion.getByRole("link",{name:"View all features",exact:true}).getAttribute("href"),"/features");
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.equal(await main.getByRole("navigation",{name:"Explore DrashX features"}).count(),0);
     await page.keyboard.press("Tab");await ctas.first().focus();
@@ -144,7 +148,7 @@ try {
   }
   const guest=await browser.newPage();
   await guest.goto(base);
-  await guest.getByRole("main").getByRole("link",{name:"Start a project",exact:true}).first().click();
+  await guest.getByRole("main").getByRole("link",{name:"Get Started",exact:true}).first().click();
   await guest.waitForURL(url=>url.pathname==="/register"&&url.searchParams.get("next")==="/projects/new");
   await guest.getByRole("main").getByRole("heading",{level:1}).waitFor();
   await guest.goto(base); await guest.getByRole("main").getByRole("link",{name:"Log in",exact:true}).click();

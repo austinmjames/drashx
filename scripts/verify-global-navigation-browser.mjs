@@ -494,7 +494,7 @@ if(activeResearchFixture){
   const p=await c.newPage();p.setDefaultTimeout(15000);await p.goto(base+"/pricing");
   await p.getByRole("heading",{name:"Pricing",exact:true}).waitFor();
   const main=p.getByRole("main"),copy=await main.innerText();
-  for(const phrase of ["$0","$12","$120","Save $24","$10/month","2 months free","Per author","not each project","50,000 characters per article","150,000 characters per article","planned, not active","No billing or payment","Early-interest signup is not open yet."])assert(copy.includes(phrase),phrase+" missing");
+  for(const phrase of ["$0","$12","$120","Save $24","$10/month","2 months free","Per author","not each project","50,000 characters per article","150,000 characters per article","planned limits once Pro launches","No billing or new export limits are active today","Two formatted book PDF exports per month","Created with DrashX credit page","Editable Word (.docx) export stays free"])assert(copy.includes(phrase),phrase+" missing");
   assert.equal(await main.locator("form, button, input, [role=button]").count(),0,"Announced pricing does not start signup or checkout");
   const browse=main.getByRole("link",{name:"Browse the texts",exact:true});await browse.waitFor();const b=await browse.boundingBox();assert(b&&b.height>=44&&b.width>=44);
   assert.equal(await browse.getAttribute("href"),"/browse");assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

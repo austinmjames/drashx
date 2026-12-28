@@ -1,4 +1,5 @@
 import {findCatalogBook,publicReferenceVerse} from "@/lib/scripture";
+import {clipShareText} from "./public-work-sharing";
 import type {PublishedWork} from "./public-work-publication";
 
 /** Resolve only canonical committed public text from the approved snapshot.
@@ -12,4 +13,13 @@ export function publicWorkPassage(work:Pick<PublishedWork,"kind"|"reference"|"bo
  if(start<1||end<start||end>200)return null;
  const verses=Array.from({length:Math.min(12,end-start+1)},(_,i)=>publicReferenceVerse(book,work.chapter!,start+i)).filter(v=>v!==null);
  return verses.length?{book,verses,truncated:end-start+1>12,chapter:work.chapter,start,end}:null;
+}
+
+/** The composer may quote a bounded excerpt of the committed public source, never a project edition. */
+export function publicWorkShareVerse(work:Pick<PublishedWork,"kind"|"reference"|"book"|"chapter">){
+ const passage=publicWorkPassage(work);if(!passage)return null;
+ const first=passage.verses[0];if(!first)return null;
+ const clean=(value:string|null|undefined)=>value?.trim()?clipShareText(value,120):null;
+ const english=clean(first.translation),original=clean(first.original);
+ return english||original?{english,original,reference:`${passage.book.title} ${passage.chapter}:${first.number}`,translationTitle:passage.book.translationTitle}:null;
 }

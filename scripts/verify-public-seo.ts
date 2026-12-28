@@ -36,12 +36,12 @@ for (const url of ["/pricing", "/people/sample", "/apple-icon.png", "/login", "/
 
 
 const home=publicMetadata(homeTitle,homeDescription,"/",homeShareImage,homeShareAlt);
-assert.equal(homeTitle,"DrashX | Research Scripture, Collaborate & Write Books");
-assert.equal(homeDescription,"Study Scripture, collaborate on translations and commentary, and turn your writing into a print-ready book.");
-assert.match(homeShareImage,/home-v5\.png$/);
+assert.equal(homeTitle,"DrashX | Turn Scripture Notes into Books");
+assert.equal(homeDescription,"Write commentary verse by verse, collaborate with others, and prepare your book for print. Explore the sample book without an account.");
+assert.match(homeShareImage,/home-v6\.png$/);
 assert.equal(home.openGraph?.title,homeTitle);
 assert.equal(home.twitter?.description,homeDescription);
-assert.equal(homeShareAlt,"Turn biblical notes into publishable books. Research. Collaborate. Create.");
+assert.equal(homeShareAlt,"Turn the notes in your margins into a book. Write. Collaborate. Print.");
 assert.equal(readFileSync("public/share/home-v4.png").readUInt32BE(16),1200,"old home image remains available");
 const image=readFileSync("public"+homeShareImage);
 assert.equal(image.subarray(1,4).toString(),"PNG");
@@ -51,7 +51,7 @@ assert.equal(chapterSeo("genesis",1)?.image,"/share/genesis/1/card.png");
 
 const marketing = publicMetadata("Pricing · DrashX", "Compare plans", "/pricing");
 assert.equal(marketing.twitter?.site, "@MyDrashX");
-assert.equal((marketing.openGraph?.images as {url:string}[])[0].url,"https://www.drashx.com/share/home-v5.png");
+assert.equal((marketing.openGraph?.images as {url:string}[])[0].url,"https://www.drashx.com/share/home-v6.png");
 assert.equal(marketing.alternates?.canonical,"https://www.drashx.com/pricing");
 const bom=publicBooks().find(book=>book.work==="book-of-mormon");
 assert(bom);

@@ -1,5 +1,8 @@
 import Image from "next/image";
-import {BookOpen, SquarePen, UsersRound, BookOpenCheck} from "lucide-react";
+import {BookOpen, SquarePen, UsersRound, BookOpenCheck, ArrowRight} from "lucide-react";
+import Link from "next/link";
+import {accountSecondaryButtonClass} from "./account-fields";
+import {DisclosureSummary} from "./disclosure-summary";
 import {MarketingStudyBook} from "./marketing-study-book";
 
 const ASSETS="/marketing/dxt-genesis";
@@ -7,7 +10,7 @@ const ASSETS="/marketing/dxt-genesis";
 export function MarketingHeroPhoto(){
   return <figure className="relative min-w-0 overflow-hidden rounded-[1.5rem] bg-md-surface-container shadow-sm sm:rounded-[2rem]">
     <Image src={ASSETS+"/hero.webp"} alt="A reader studying a printed book and writing at a laptop in a sunlit home study" width={1440} height={960}
-      sizes="(max-width: 1023px) 95vw, 52vw" unoptimized priority className="block aspect-[5/4] h-auto w-full object-cover object-center sm:aspect-[3/2]"/>
+      sizes="(max-width: 1023px) 95vw, 52vw" unoptimized priority className="block aspect-[16/9] h-auto w-full object-cover object-center sm:aspect-[3/2]"/>
   </figure>;
 }
 
@@ -59,8 +62,8 @@ export function MarketingWorkflow(){
     <div className="grid items-center gap-7 border-t border-border-subtle px-2 py-9 sm:px-6 sm:py-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
       <div className="min-w-0 max-w-[26rem]">
         <p className="text-xs font-semibold uppercase tracking-[.16em] text-fg-secondary">01 / Study &amp; write</p>
-        <h3 className="mt-3 font-display text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Inspiration doesn't wait for your desk.</h3>
-        <p className="mt-4 text-base leading-7 text-fg-secondary">Read in Hebrew and English, capture what you notice, and return to the same verse when you're ready to write. Your study goes where you go.</p>
+        <h3 className="mt-3 font-display text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">Inspiration doesn&apos;t wait for your desk.</h3>
+        <p className="mt-4 text-base leading-7 text-fg-secondary">Read in Hebrew and English, capture what you notice, and return to the same verse when you&apos;re ready to write. Your study goes where you go.</p>
       </div>
       <div className="px-5 py-7 sm:py-9"><Phone/></div>
     </div>
@@ -72,13 +75,27 @@ export function MarketingWorkflow(){
       </div>
       <div className="min-w-0 px-3 py-7 sm:px-6 sm:py-10 lg:order-1"><Laptop/></div>
     </div>
-    <div id="book-preview" className="mt-5 scroll-mt-24 border-t border-border-subtle px-0 py-9 sm:px-6 sm:py-12">
-      <div className="mx-auto mb-8 max-w-[37rem] px-3 text-center">
-        <p className="text-xs font-semibold uppercase tracking-[.16em] text-fg-secondary">03 / Print</p>
-        <h3 className="mt-3 font-display text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">From your margins to the printed page.</h3>
-        <p className="mt-4 text-base leading-7 text-fg-secondary">Explore a sample Genesis study edition. Turn through the cover and interior spreads to see a book made with Scripture, commentary and footnotes.</p>
-      </div>
-      <MarketingStudyBook/>
-    </div>
+    <div className="mt-8 flex justify-center"><Link href="/features" prefetch={false} className={accountSecondaryButtonClass}>View all features <ArrowRight aria-hidden="true" className="size-4 shrink-0"/></Link></div>
   </section>;
 }
+
+/** Show the real, no-signup proof of output before the feature explanations. */
+export function MarketingBookSample(){
+ return <section id="book-preview" className="mx-auto w-full max-w-6xl scroll-mt-24 border-t border-border-subtle px-4 py-8 sm:px-8 sm:py-12" aria-labelledby="book-preview-title">
+  <div className="mx-auto mb-3 max-w-[37rem] px-2 text-center sm:mb-6">
+   <h2 id="book-preview-title" className="font-display text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">See what your notes can become.</h2>
+   <p className="mt-3 text-base leading-7 text-fg-secondary">Explore this sample Genesis study edition. Turn the pages and see Scripture, commentary, and footnotes together in a finished book layout.</p>
+  </div>
+  <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:items-center lg:gap-5">
+   <div className="min-w-0 lg:self-center"><details className="lg:hidden rounded-2xl border border-border-subtle px-3"><DisclosureSummary>See the original sample note</DisclosureSummary><SampleNote/></details><div className="hidden lg:block rounded-2xl border border-border-subtle p-4"><SampleNote/></div></div>
+   <MarketingStudyBook/>
+  </div>
+ </section>;
+}
+
+function SampleNote(){return <div className="grid gap-2 py-2 text-sm leading-relaxed">
+ <p className="font-medium text-fg-secondary">From a verse-linked note · Genesis 12:1</p>
+ <p className="font-semibold">Lekh Lekha: &lsquo;Go for Yourself&rsquo;</p>
+ <p>Hebrew <i>lekh lekha</i> literally reads &lsquo;go for yourself&rsquo;&mdash;an emphatic reflexive idiom meaning &lsquo;go away, for your own benefit.&rsquo;</p>
+ <p className="text-xs text-fg-secondary">Excerpt from the sample commentary printed in the Abraham spread.</p>
+ </div>;}

@@ -22,7 +22,9 @@ export function publicShareHashtag(value:string|null|undefined){
  if(!/[\p{L}\p{N}]/u.test(clean))return null;
  return "#"+Array.from(graphemes.segment(clean),x=>x.segment).slice(0,40).join("");
 }
-export type PublicShareData={url:string;title:string;kind:WorkKind;reference:string;excerpt:string;projectTag:string|null;religionTag?:string|null};
+export type ShareVerseText={english:string|null;original:string|null;reference:string;translationTitle:string};
+export type ShareVerseChoice="none"|"english"|"original"|"both";
+export type PublicShareData={url:string;title:string;kind:WorkKind;reference:string;excerpt:string;projectTag:string|null;religionTag?:string|null;verseText?:ShareVerseText|null};
 export function approvedWorkShareData(work:PublishedWork,origin:string,approvedProjectTitle?:string|null):PublicShareData|null{
  if(!isPublicWorkId(work.id))return null;
  let url:URL;try{const parsed=new URL(origin);if(!["https:","http:"].includes(parsed.protocol)||parsed.username||parsed.password)return null;url=new URL(publicWorkPath(work.id),parsed.origin);}catch{return null;}
@@ -30,16 +32,23 @@ export function approvedWorkShareData(work:PublishedWork,origin:string,approvedP
 }
 /** Only an already approved public project title may supply its optional tag.
  * Religion tag is explicit composer input, never inferred from a private profile or book. */
-export function composePublicWorkShare(data:PublicShareData,options:{religion?:string;includeProject?:boolean}={}){
+export function composePublicWorkShare(data:PublicShareData,options:{religion?:string;includeProject?:boolean;verse?:ShareVerseChoice}={}){
  const tags=[publicShareHashtag(options.religion),"#drashx",options.includeProject?data.projectTag:null].filter((v):v is string=>!!v);
- return [data.kind==="commentary"?data.reference:data.title,data.excerpt,[...new Set(tags.map(t=>t.toLowerCase()))].map(t=>tags.find(x=>x.toLowerCase()===t)).join(" ")].filter(Boolean).join("\n\n");
+ const verse=data.kind==="commentary"?data.verseText:null;
+ const quote=verse&&options.verse&&options.verse!=="none"?[
+  (options.verse==="english"||options.verse==="both")&&verse.english?`${verse.reference} (${verse.translationTitle}): ${verse.english}`:null,
+  (options.verse==="original"||options.verse==="both")&&verse.original?`${verse.reference} (original): ${verse.original}`:null
+ ].filter(Boolean).join("\n"):null;
+ return [data.kind==="commentary"?`A deeper look at ${data.reference}`:data.title,data.excerpt,quote,"Read more on DrashX.",[...new Set(tags.map(t=>t.toLowerCase()))].map(t=>tags.find(x=>x.toLowerCase()===t)).join(" ")].filter(Boolean).join("\n\n");
 }
 export function xPublicWorkShareUrl(data:PublicShareData,text:string){
  const url=new URL("https://twitter.com/intent/tweet");url.searchParams.set("url",data.url);
  // Keep useful content and tags within the usual 280-character text budget,
  // reserving 24 characters for the separately supplied URL + separator.
  const normalized=text.replace(/\r\n/g,"\n").trim();const chars=Array.from(graphemes.segment(normalized),x=>x.segment);
- url.searchParams.set("text",chars.length<=256?normalized:clipShareText(normalized,256));
+ const cta="\n\nRead more on DrashX.";
+ const clipped=chars.length<=256?normalized:normalized.includes(cta)?clipShareText(normalized.replace(cta,""),256-[...graphemes.segment(cta)].length)+cta:clipShareText(normalized,256);
+ url.searchParams.set("text",clipped);
  return url.href;
 }
 export async function nativePublicWorkShare(share:((value:ShareData)=>Promise<void>)|undefined,data:PublicShareData,text:string):Promise<"shared"|"cancelled"|"fallback">{

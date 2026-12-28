@@ -6,7 +6,7 @@ import type { ProjectBadgeStyle } from "./project-badge";
 import { publicProjectPreview } from "./public-project-preview";
 
 export const shareVersion = "4";
-export { homeShareVersion, homeShareHeading, homeShareSubheading, homeShareAlt, homeShareImage, homeTitle, homeDescription } from "./home-share-brand";
+export { homeShareVersion, homeShareHeadlineLines, homeShareHeading, homeShareSubheading, homeShareAlt, homeShareImage, homeTitle, homeDescription } from "./home-share-brand";
 
 export type IdentityShare = {kind:"profile"|"project";title:string;description:string;detail:string;path:string;avatar?:Avatar;photo?:string;badge?:ProjectBadgeStyle|null};
 export const isShareHandle=(handle:string)=>/^[a-z][a-z0-9-]{2,29}$/.test(handle);
