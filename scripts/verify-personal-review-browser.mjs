@@ -1433,7 +1433,35 @@ try{
    const pdf=spawnSync("pdftotext",["-layout","-","-"],{input:await response.body(),encoding:"utf8"});assert.equal(pdf.status,0);const flat=pdf.stdout.replace(/\s+/g," ");
    for(const expected of ["Fixture research map","Fixture Sinai A","Fixture Sinai B","Fixture journey","Map and timeline sources","Fixture chronology","Fixture event A","Opinion B"])assert(flat.includes(expected),flat);
    const bad=await c.request.post(route+"/pdf",{data:{intent:"preview",options:{...options,researchArtifacts:["map:"+foreign.id]}}});
-   assert.equal(bad.status(),422);assert.match((await bad.json()).error,/selected research artifact is unavailable/);
+   assert.equal(bad.status(),422);const refused=await bad.json();assert.match(refused.error,/selected map or timeline is no longer available/);assert.deepEqual(refused.unavailable,["map:"+foreign.id]);
+   // Preflight (#200): a wrong reference, a long footnote and a lost link, each naming where to fix it.
+   const words=count=>"Plain synthetic words for measuring ".repeat(count/5).trim();
+   const write=(body,footnote)=>serial(()=>q("update public.commentaries set body=$1,body_doc=$2::jsonb where id=$3",[body,JSON.stringify({type:"doc",content:[{type:"paragraph",content:[{type:"text",text:body},...(footnote?[{type:"footnoteReference",attrs:{body:footnote}}]:[])]}]}),commentary.id]));
+   const before=await serial(()=>first("select body,body_doc from public.commentaries where id=$1",[commentary.id]));
+   const rebuild=async()=>{const answer=p.waitForResponse(r=>r.url().endsWith("/export/pdf")&&r.request().method()==="POST",{timeout:90000});await p.getByRole("button",{name:"Build preview",exact:true}).click();return answer;};
+   await write("See Genesis 60:1.",words(260));
+   assert.equal((await rebuild()).status(),200);
+   const preview=p.getByRole("region",{name:"PDF preview"});
+   const wrong=preview.getByRole("link",{name:/\(Genesis 60:1\) \(opens in a new tab\)/});await wrong.waitFor();
+   assert.match(await wrong.getAttribute("href"),/^\/projects\/review-fixture\/commentary\/genesis\/1\?v=1#verse-number-1$/);
+   await preview.getByText(/footnotes fill more than a quarter of the page/).waitFor();
+   if(process.env.DRASHX_SHOTS)await p.screenshot({path:process.env.DRASHX_SHOTS+"/preflight-warnings-"+width+".png",fullPage:true});
+   await write(words(3000));
+   const stopped=await rebuild();assert.equal(stopped.status(),422);
+   const problem=p.getByRole("alert").filter({hasText:"Too long for one page"});await problem.getByRole("link",{name:/1:1/}).waitFor();
+   if(process.env.DRASHX_SHOTS)await problem.screenshot({path:process.env.DRASHX_SHOTS+"/preflight-overflow-"+width+".png"});
+   await write("Fits again.");
+   // The map is deleted while this page is open: one tap removes it and the export works.
+   await serial(()=>q("alter table private.project_maps disable trigger user"));
+   await serial(()=>q("update private.project_maps set project_id=$1 where id=$2",[otherProject.id,map.id]));
+   assert.equal((await rebuild()).status(),422);
+   const lost=p.getByRole("alert").filter({hasText:"no longer available"});await lost.waitFor();
+   if(process.env.DRASHX_SHOTS)await lost.screenshot({path:process.env.DRASHX_SHOTS+"/preflight-lost-map-"+width+".png"});
+   await lost.getByRole("button",{name:"Remove unavailable selections",exact:true}).click();await lost.waitFor({state:"detached"});
+   assert.equal((await rebuild()).status(),200);
+   await serial(()=>q("update private.project_maps set project_id=$1 where id=$2",[project.id,map.id]));
+   await serial(()=>q("alter table private.project_maps enable trigger user"));
+   await serial(()=>q("update public.commentaries set body=$1,body_doc=$2 where id=$3",[before.body,before.body_doc,commentary.id]));
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await c.close();console.log(width,"select private research maps and timelines, actual PDF and foreign project denial PASS");
   }

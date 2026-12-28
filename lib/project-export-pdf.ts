@@ -5,6 +5,7 @@ import { join } from "node:path";
 import serverChromium from "@sparticuz/chromium";
 import { chromium } from "playwright-core";
 import { hardcoverPageCountWarning, hardcoverPreset } from "./print";
+import { ExportProblem } from "./export-problem";
 import type { PrintBlock, PrintFacingRow, PrintSection } from "./project-export-content";
 import type { ExportOptions } from "./project-export-options";
 
@@ -40,6 +41,8 @@ const fontCSS = async (includeArabic:boolean,includeStudy:boolean) => {
 
 let active = 0;
 export class ExportCapacityError extends Error {}
+/** Something measured while laying out pages. `start` is the opening words when there is no verse. */
+export type PageFinding = { kind: "overflow" | "long-note" | "gap"; title: string; chapter?: number; verse?: string; start?: string; page: number };
 export async function composeProjectPdf(sections: PrintSection[], options: ExportOptions, allowOutOfRange = false) {
   if (active >= 1) throw new ExportCapacityError("Another export is running. Try again shortly.");
   active++;
@@ -139,9 +142,10 @@ ${researchPrintCss}
 ${paragraphStyleCss(options.paragraphStyles,"pt")}
 </style><body><span style="position:absolute;visibility:hidden"><b>Latin</b> <bdi lang="he">עִבְרִית</bdi> <bdi lang="grc">ἄνθρωπος</bdi>${includeArabic?'<bdi lang="ar" dir="rtl">العربية</bdi>':""}</span><main id="pages"></main></body></html>`,{waitUntil:"load",timeout:15000});
       await page.evaluate(async () => { await document.fonts.ready; });
-      const pageCount = await page.evaluate(input => {
+      const {pageCount, findings, tooMany} = await page.evaluate(input => {
         const pages = document.querySelector("#pages")!;
         let physical = 0, roman = 0, arabic = 0;
+        const findings: PageFinding[] = [];
         // Printed page labels where each contents or index entry occurs, in page order.
         const located = new Map<string, string[]>();
         const helpers = {
@@ -204,13 +208,14 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
         },
         };
         type Sheet = ReturnType<typeof helpers.make>;
-        const oversized = "A paragraph or its footnotes are too long for one page. Shorten it or choose a larger trim.";
+        // Thrown inside the page to stop laying out; the reasons travel back as findings.
+        const oversized = "oversized", overlong = "overlong";
         // Browser-executed helpers are object methods so this callback remains
         // self-contained when Playwright serializes it after compilation.
         type Spread = {left: Sheet; right: Sheet};
         const ops = {
         limit() {
-          if (physical > 900) throw new Error("This export is more than 900 pages. Split it into smaller chapter ranges.");
+          if (physical > 900) throw new Error(overlong);
         },
         append(sheet: Sheet, section: PrintSection, block?: PrintBlock, withLead = true, facing = false) {
           const content = document.createElement("div");
@@ -230,6 +235,7 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
             if(letteredVerse)item.setAttribute("data-study-verse-note","");
             const index = document.createElement("sup");
             index.textContent=glyph;
+            if(section.studyFacing&&block?.verse)item.dataset.noteVerse=block.verse;
             const body = document.createElement("span");
             body.innerHTML=note;
             item.append(index," ",body);
@@ -246,6 +252,27 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
           sheet.first ||= verse;
           sheet.last = verse;
           sheet.range.textContent = `${section.chapter}/${sheet.first}${sheet.first === sheet.last ? "" : "-" + sheet.last}`;
+        },
+        report(kind:PageFinding["kind"],section:PrintSection,block?:PrintBlock,page=physical) {
+          const probe=document.createElement("div");
+          if(!block?.verse)probe.innerHTML=block?.html??"";
+          const start=(probe.textContent??"").replace(/\s+/gu," ").trim().slice(0,60);
+          const row:PageFinding={kind,title:section.title,page,...(section.chapter?{chapter:section.chapter}:{}),...(block?.verse?{verse:block.verse}:start?{start}:{})};
+          // Facing pages repeat the same notes on both sides.
+          if(!findings.some(old=>old.kind===kind&&old.title===row.title&&old.chapter===row.chapter&&old.verse===row.verse&&old.start===row.start))findings.push(row);
+        },
+        // A note never breaks across columns, so its height is what it takes from the page.
+        measureNotes(sheet:Sheet,section:PrintSection,block:PrintBlock|undefined,items:HTMLElement[]) {
+          const style=getComputedStyle(sheet.flow.parentElement!);
+          const room=sheet.flow.parentElement!.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+          if(items.some(item=>item.getBoundingClientRect().height>room/4))this.report("long-note",section,block);
+        },
+        // Call before starting a new page: how much of this one stays empty.
+        measureGap(sheet:Sheet,section:PrintSection,block?:PrintBlock,page=physical) {
+          const last=sheet.flow.lastElementChild;
+          if(!last)return;
+          const box=sheet.flow.getBoundingClientRect();
+          if(box.bottom-last.getBoundingClientRect().bottom>sheet.flow.parentElement!.clientHeight/3)this.report("gap",section,block,page);
         },
         fits(sheet:Sheet) { return sheet.flow.scrollHeight <= sheet.flow.clientHeight + 1; },
         newSpread(section:PrintSection,opening:boolean):Spread {
@@ -272,6 +299,8 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
             notes.forEach((node, i) => { node.style.minHeight = previousNoteHeights[i]; });
             return false;
           }
+          this.measureNotes(spread.left,section,row.left,l.noteNodes);
+          this.measureNotes(spread.right,section,row.right,r.noteNodes);
           this.range(spread.left,section,row.verse);
           helpers.locate(row.left?.marks, spread.left.label);
           helpers.locate(row.right?.marks, spread.right.label);
@@ -281,12 +310,17 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
         placeBlock(section:PrintSection,sheet:Sheet,block:PrintBlock,withLead=true) {
           const inserted = this.append(sheet,section,block,withLead);
           if (!this.fits(sheet)) { inserted.undo(); return false; }
+          this.measureNotes(sheet,section,block,inserted.noteNodes);
           this.range(sheet,section,block.verse);
           helpers.locate(block.marks, sheet.label);
           return true;
         },
         };
+        let tooMany = false;
+        let at: [PrintSection, PrintBlock?] | undefined;
+        try {
         for (const section of input) {
+          at = [section];
           if (section.studyFacing) {
             // One English-left/Hebrew-right spread, with aligned scripture
             // rows and a nonduplicated commentary stream flowing across the
@@ -318,6 +352,10 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
                 spread.left.flow.append(leftBox);spread.right.flow.append(rightBox);
               },
               commit(){
+                // Every note on the finished spread, with the verse it belongs to.
+                for(const sheet of [spread.left,spread.right])for(const item of sheet.notes.querySelectorAll<HTMLElement>("[data-note-verse]")){
+                  ops.measureNotes(sheet,section,{html:"",notes:[],verse:item.dataset.noteVerse},[item]);
+                }
                 for(const b of accepted.slice(0,selectedSplit))helpers.locate(b.marks,spread.left.label);
                 for(const b of accepted.slice(selectedSplit))helpers.locate(b.marks,spread.right.label);
               },
@@ -401,6 +439,7 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
             if(!section.studyFacing.flowing&&!ops.placeFacing(section,spread,section.studyFacing.opener))throw new Error(oversized);
             study.boxes(true);
             for(const row of section.studyFacing.rows){
+              at=[section,row.left];
               if(study.tryRow(row))continue;
               if(spread.left.first){study.next();if(study.tryRow(row))continue;}
               const inserted=study.verse(row);
@@ -467,6 +506,7 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
             }
             };
             for(const row of section.studyRows){
+              at=[section,row.verse];
               if(study.tryGroup(row))continue;
               // A page break before a group prevents orphan commentary.
               if(sheet.first){study.begin(false);ops.limit();if(study.tryGroup(row))continue;}
@@ -499,9 +539,15 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
             let spread = ops.newSpread(section,true);
             for (const row of section.facing.rows) {
               if (!ops.placeFacing(section,spread,row)) {
-                if (!spread.left.flow.childElementCount && !spread.right.flow.childElementCount) throw new Error(oversized);
-                spread = ops.newSpread(section,false);
-                if (!ops.placeFacing(section,spread,row)) throw new Error(oversized);
+                const block = row.left ?? row.right;
+                if (spread.left.flow.childElementCount || spread.right.flow.childElementCount) {
+                  const fuller = spread.left.flow.lastElementChild ? spread.left : spread.right;
+                  ops.measureGap(fuller,section,block,physical - 1);
+                  spread = ops.newSpread(section,false);
+                  if (ops.placeFacing(section,spread,row)) continue;
+                }
+                // Keep going, so every passage that cannot fit is named at once.
+                ops.report("overflow",section,block);
               }
             }
             continue;
@@ -510,23 +556,33 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
           let page = helpers.make(section,true);
           for (const block of section.blocks) {
             if (!ops.placeBlock(section,page,block)) {
-              if (page.flow.childElementCount > 0) page = helpers.make(section,false);
+              if (page.flow.childElementCount > 0) {
+                ops.measureGap(page,section,block);
+                page = helpers.make(section,false);
+              }
               if (!ops.placeBlock(section,page,block)) {
-                if (!block.lead) throw new Error(oversized);
+                if (!block.lead) { ops.report("overflow",section,block); continue; }
                 // Keep the scope heading with the first article when possible. If a
                 // full-page paragraph needs all the space, don't fail the export.
                 page.flow.innerHTML = block.lead;
                 page = helpers.make(section,false);
-                if (!ops.placeBlock(section,page,block,false)) throw new Error(oversized);
+                if (!ops.placeBlock(section,page,block,false)) ops.report("overflow",section,block);
               }
             }
             ops.limit();
           }
         }
+        } catch (error) {
+          if (!(error instanceof Error) || error.message !== oversized && error.message !== overlong) throw error;
+          tooMany = error.message === overlong;
+          if (!tooMany) ops.report("overflow",...at!);
+        }
         // The contents page prints before the pages it lists; its number column is already reserved.
         for (const slot of pages.querySelectorAll<HTMLElement>('[data-pages^="toc:"]')) slot.textContent = located.get(slot.dataset.pages!)?.[0] ?? "";
-        return physical;
+        return {pageCount: physical, findings, tooMany};
       }, sections);
+      if (tooMany) throw new ExportProblem("This export is more than 900 pages. Split it into smaller chapter ranges.");
+      if (findings.some(row => row.kind === "overflow")) return {pageCount, warning: null, pdf: null, findings};
       // Never shrink a previously selected gutter. That prevents a range near
       // a KDP breakpoint from oscillating between two pagination results.
       const nextBand = Math.max(band, pageCount);
@@ -536,9 +592,9 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
       }
       const warning = hardcoverPageCountWarning(pageCount);
       const pdf = warning && !allowOutOfRange ? null : await page.pdf({preferCSSPageSize:true,printBackground:true});
-      return { pageCount, warning, pdf };
+      return { pageCount, warning, pdf, findings };
     }
-    throw new Error("The preview could not be paginated. Try a smaller chapter range.");
+    throw new ExportProblem("The preview could not be paginated. Try a smaller chapter range.");
   } finally {
     try { await browser?.close(); } finally { active--; }
   }

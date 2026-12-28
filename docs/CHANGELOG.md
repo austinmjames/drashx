@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 28, 2026
 
+### PDF preview warnings
+Branch `claude/pdf-preflight` (#200, #332). No migration. Not released. Build preview now names what to fix and links to it. Warnings: references to verses that do not exist, links to deleted or excluded articles, footnote markers with no footnote, footnotes over a quarter of the page, passages that jump a page and leave a gap, and maps or timelines with nothing on them. Blocking: a deleted map or timeline (one button removes it), an unverified place or event, images, page links, and any passage too long for a page, all named at once. A reference is wrong only if neither Hebrew nor English numbering has it (`data/versification/counts.json`, built from the bundled texts). Fixes a "too long for one page" message that never reached the page, and a failed read that looked like a deleted map. Word positions are identical to before in five layouts. Checked: `verify-export-preflight.ts`, `verify-export-preflight-pdf.mts`, and the research export browser flow at 390 and 1280. Word and EPUB show the blocking messages only.
+
 ### Longer timeline descriptions, last set
 Branch `claude/timeline-details-4` (#695). Two or three sentences for the 67 events that had one line and a source to draw on: 17 founding events of Islam and the Latter-day Saints, 16 from the first Jewish set, and 34 from Alexander to the Babylonian academies. The last group quotes volumes 1 and 2 of Graetz, newly listed as sources, with the Talmud (Bava Batra 21a, Gittin 56b, Ketubot 106a) for the schools, Yavneh and Sura, and Josephus for Pompey, his own surrender and Masada. Details that rest on one writer or tradition name it. Seven Islamic events keep their one line, because the books in hand support nothing more. No new events and no migration. Every quotation was found in its book. Not released yet.
 
