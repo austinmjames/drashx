@@ -44,4 +44,4 @@ export function projectNavigationGroups({slug, pathname, articlesOpen = false, v
 }
 
 /** Public marketing pages keep the plain homepage layout, with no workspace rail. */
-export const isMarketingPath=(pathname:string)=>pathname==="/"||pathname==="/for"||pathname.startsWith("/for/");
+export const isMarketingPath=(pathname:string)=>pathname==="/"||pathname==="/features"||pathname==="/for"||pathname.startsWith("/for/");

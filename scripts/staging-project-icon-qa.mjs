@@ -114,7 +114,8 @@ export async function verifyStagedNavigationAvatar(page,origin,width,regularSrc,
   const profile=nav.getByRole(width<1280?"button":"link",{name:"Profile",exact:true});
   const visible=profile.locator('[data-avatar="custom"]');
   await visible.waitFor();await visible.evaluate(image=>image.decode());
-  const box=await visible.boundingBox();assert(box&&box.width===36&&box.height===36,"navigation portrait is not a 36px square");
+  const size=width>=1280&&headOnly?28:36;
+  const box=await visible.boundingBox();assert(box&&box.width===size&&box.height===size,`navigation portrait is not a ${size}px square`);
   assert.equal(await visible.getAttribute("src"),expected,"navigation portrait URL does not match the saved avatar");
   assert.deepEqual(await visible.evaluate(image=>{const s=getComputedStyle(image);return [s.filter,s.opacity,s.backgroundColor,s.borderTopLeftRadius];}),["none","1","rgba(0, 0, 0, 0)","0px"],"navigation portrait is not transparent and full color");
   // Both rails are mounted even though one is hidden. If the legacy header is
@@ -145,7 +146,7 @@ export async function verifyStagedNavigationAvatar(page,origin,width,regularSrc,
    console.log(width+": head-only navigation avatar, earlier avatar addresses still full portraits PASS");
   }
   assert.deepEqual(faults,[]);
-  console.log(width+": saved navigation avatar 36x36, one transparent SVG request, regular profile art PASS");
+  console.log(width+`: saved navigation avatar ${size}x${size}, one transparent SVG request, regular profile art PASS`);
  }finally{fresh.off("request",watch);await fresh.close();}
 }
 

@@ -10,14 +10,14 @@ export function SwitchTrack({ checked, busy }: { checked: boolean; busy?: ReactN
   </span>;
 }
 
-type SwitchProps = { label: string; grouped?: boolean; disabled?: boolean } & (
+type SwitchProps = { label: string; grouped?: boolean; disabled?: boolean; inline?: boolean } & (
   /** Inside a form: the browser keeps the value. */
   | { name: string; defaultChecked: boolean; /** The form's id, when the switch sits outside it. */ form?: string; checked?: never; onChange?: never }
   | { checked: boolean; onChange: (checked: boolean) => void; name?: string; form?: never; defaultChecked?: never }
 );
 /** A labeled on/off choice. The whole row is the target. Use `grouped` in a list of switches. */
-export function Switch({ label, grouped = false, disabled = false, name, form, defaultChecked, checked, onChange }: SwitchProps) {
-  return <label className={`group/switch flex min-h-11 min-w-0 items-center justify-between gap-3 text-sm ${grouped ? "rounded-xl px-2 py-1 hover:bg-md-surface-high" : "font-medium"}`}>
+export function Switch({ label, grouped = false, disabled = false, inline = false, name, form, defaultChecked, checked, onChange }: SwitchProps) {
+  return <label className={`group/switch flex min-h-11 min-w-0 items-center gap-3 text-sm ${inline ? "w-fit max-w-full justify-start" : "justify-between"} ${grouped ? "rounded-xl px-2 py-1 hover:bg-md-surface-high" : "font-medium"}`}>
     <span className="min-w-0 wrap-anywhere">{label}</span>
     <span className="relative inline-flex h-6 w-10 shrink-0 items-center">
       <input type="checkbox" role="switch" name={name} form={form} disabled={disabled} defaultChecked={defaultChecked} checked={checked} onChange={onChange && (event => onChange(event.target.checked))}

@@ -1,0 +1,72 @@
+// Disposable loopback fixture, actual research inventory, no hosted data.
+import assert from "node:assert/strict";
+import {createServer} from "node:http";
+import {spawn} from "node:child_process";
+import {once} from "node:events";
+import {setTimeout as sleep} from "node:timers/promises";
+import {join} from "node:path";
+import bundled from "@sparticuz/chromium";
+import {chromium} from "playwright-core";
+const output=process.argv[2];assert(output);
+const api=createServer((req,res)=>{const name=new URL(req.url,"http://localhost").pathname.split("/").at(-1);res.writeHead(name==="user"?401:200,{"content-type":"application/json"});res.end(name==="user"?JSON.stringify({message:"Not signed in"}):"[]");});
+api.listen(4582,"127.0.0.1");await once(api,"listening");
+const base="http://127.0.0.1:4581";
+const server=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p","4581"],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:4582",NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture",DRASHX_PROJECT_TIMELINES_ENABLED:"1",DRASHX_PUBLIC_METRICS_ENABLED:"0"},stdio:"inherit"});
+let browser;
+try{
+ let ready=false;for(let i=0;i<100&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(3000)})).ok;}catch{}if(!ready)await sleep(120);}assert(ready);
+ browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
+ for(const [width,theme] of [[320,"light"],[390,"dark"],[768,"light"],[1280,"light"]]){
+  const context=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,isMobile:width<640,colorScheme:theme,reducedMotion:"reduce",serviceWorkers:"block"});
+  await context.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  const page=await context.newPage();page.setDefaultTimeout(15000);const faults=[];page.on("pageerror",e=>faults.push(e.message));
+  await page.goto(base+"/research/timeline");
+  const line=page.getByRole("region",{name:"Biblical timeline"});await line.waitFor();
+  assert.equal(await line.getByRole("button",{name:"By date",exact:true}).count(),0);
+  assert.equal(await line.getByRole("button",{name:"Scripture sequence",exact:true}).count(),0);
+  const ordered=line.getByRole("list",{name:"Events by date"}),years=await ordered.locator(":scope > li").evaluateAll(items=>items.map(el=>Number(el.dataset.startYear)));
+  assert(years.length>250&&years.every((year,i)=>Number.isFinite(year)&&(i===0||year>=years[i-1])),"dates in chronological order");
+  const target=line.locator("li[data-timeline-event]").filter({has:page.getByRole("heading",{name:"Birth of Enoch",exact:true})});await target.waitFor();
+  const layout=async(rtl=false)=>{
+   const d=await target.locator("[data-timeline-date]").boundingBox(),m=await target.locator("[data-event-kind]").boundingBox(),c=await target.locator("[data-timeline-card]").boundingBox();
+   assert(d&&m&&c&&(rtl?(c.x+c.width<=m.x+2&&m.x+m.width<=d.x+2):(d.x+d.width<=m.x+2&&m.x+m.width<=c.x+2)),"date, marker, card occupy separate logical columns");
+   assert.equal(await target.locator("[data-event-kind]").getAttribute("data-event-kind"),"birth");
+  };
+  await layout();
+  const summary=target.locator("[data-timeline-summary]");assert(await summary.isVisible());
+  const qualifications=target.locator("[data-timeline-qualifications]");assert.equal(await qualifications.innerText(),"Traditional date · Jewish");
+  assert(await qualifications.evaluate(el=>{const s=getComputedStyle(el);return s.backgroundColor==="rgba(0, 0, 0, 0)"&&s.borderTopWidth==="0px"&&s.borderTopLeftRadius==="0px";}),"qualifications are plain text, not pills");
+  assert(await summary.evaluate(el=>{const s=getComputedStyle(el);return s.whiteSpace==="nowrap"&&s.overflow==="hidden"&&s.textOverflow==="ellipsis"&&el.textContent.trim().length>0;}),"one visible line, full text available");
+  await page.evaluate(()=>document.documentElement.dir="rtl");await layout(true);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.evaluate(()=>document.documentElement.dir="ltr");
+  const filter=line.getByRole("button",{name:/^Filter timeline/});await filter.click();
+  const filterDialog=page.getByRole("dialog",{name:"Filter"});await filterDialog.waitFor();
+  const belief=filterDialog.getByRole("switch",{name:"Matters of belief"});
+  const gap=await belief.evaluate(input=>{const label=input.closest("label"),text=label.firstElementChild.getBoundingClientRect(),track=label.lastElementChild.getBoundingClientRect();return track.x-text.right;});
+  assert(gap>=0&&gap<=16,`label/switch gap ${gap}px`);await page.keyboard.press("Escape");await filterDialog.waitFor({state:"detached"});
+  await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight/3));await page.waitForTimeout(150);
+  const sticky=await page.evaluate(()=>{
+   const bar=document.querySelector("[data-timeline-bar]"),r=bar.getBoundingClientRect(),track=document.querySelector("ol[data-timeline-track]"),left=track.getBoundingClientRect().left,
+    offset=parseFloat(getComputedStyle(track,"::before").insetInlineStart),x=left+offset,y=r.top+3;
+   return {scroll:scrollY,barTop:r.top,bg:getComputedStyle(bar).backgroundColor,covered:bar.contains(document.elementFromPoint(x,y)),x,barLeft:r.left,barRight:r.right};
+  });assert(sticky.scroll>1000&&sticky.covered&&sticky.x>=sticky.barLeft&&sticky.x<=sticky.barRight&&sticky.bg!=="rgba(0, 0, 0, 0)",`sticky header covers rail: ${JSON.stringify(sticky)}`);
+  await page.screenshot({path:join(output,`sticky-${width}.png`)});
+  const search=line.getByRole("searchbox",{name:"Find an event or year"});await search.fill("Death of Sarah");await search.press("Enter");
+  const sarah=line.locator("li[data-timeline-event]").filter({has:page.getByRole("heading",{name:"Death of Sarah",exact:true})});await sarah.waitFor();
+  assert.equal(await sarah.locator("[data-event-kind]").getAttribute("data-event-kind"),"death");
+  const row=sarah.getByRole("button",{name:"Death of Sarah",exact:true});await row.focus();await row.press("Enter");
+  assert.equal(await row.getAttribute("aria-expanded"),"true");assert.equal(await sarah.getByRole("link",{name:"Genesis 23:1"}).count(),0);
+  const source=sarah.getByRole("button",{name:"Sources for Death of Sarah",exact:true});await source.focus();await source.press("Enter");
+  const sources=page.getByRole("dialog",{name:"Sources"});await sources.waitFor();
+  assert.deepEqual(await sources.getByRole("link").allInnerTexts(),["Genesis 23:1","Genesis 17:17"]);
+  await page.keyboard.press("Escape");await sources.waitFor({state:"detached"});await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Sources for Death of Sarah");
+  const add=sarah.getByRole("button",{name:"Add Death of Sarah to project",exact:true});const b=await add.boundingBox();assert(b&&b.width>=44&&b.height>=44);
+  await add.click();const signIn=page.getByRole("dialog");await signIn.getByRole("link",{name:"Sign in"}).waitFor();await page.keyboard.press("Escape");
+  await search.fill("70 CE");await search.press("Enter");await line.getByText("Closest to 70 CE: Destruction of the Second Temple, 70 CE",{exact:true}).waitFor();
+  await page.waitForFunction(()=>document.activeElement?.matches("li[aria-current]"));assert(await line.getByRole("heading",{name:"Fall of Samaria"}).count());
+  await search.fill("");await search.press("Enter");await target.scrollIntoViewIfNeeded();
+  await page.screenshot({path:join(output,`timeline-${width}.png`)});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(faults,[]);
+  await context.close();console.log(width,theme,"chronological ordering, distinct date/marker/card, one-line summary, RTL, adjacent beliefs, sticky coverage, sources and add flow PASS");
+ }
+}finally{await browser?.close();server.kill();api.close();}

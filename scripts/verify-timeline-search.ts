@@ -3,6 +3,7 @@ import {readFileSync} from "node:fs";
 import {historicalEvents} from "../lib/research-timelines";
 import type {EventInventory} from "../lib/event-inventory";
 import {eventDate,everyEvent,filtersOn,findEvents,linkDates,hebrewYears,inDateOrder,inventoryEvents,nearestEvent,parseYear,timelineTimes,type TimelineEvent} from "../lib/timeline-search";
+import {timelineEventKind,timelineEventKindLabels} from "../lib/timeline-event-kind";
 import {openingTradition} from "../lib/timeline-religion";
 const inventory=inventoryEvents(JSON.parse(readFileSync("data/research/event-inventory.json","utf8")) as EventInventory);
 const events=inDateOrder([...historicalEvents.map(e=>({id:e.id as string,title:e.title as string,startYear:e.startYear as number|null,endYear:e.endYear as number|null,approximate:"approximate" in e&&e.approximate,traditional:false,tradition:null as string|null,period:e.period as string|null,description:e.description as string,placeName:null as string|null,sources:[]})),...inventory]);
@@ -43,4 +44,7 @@ assert.equal(filtersOn(everyEvent),0);assert.equal(filtersOn({tradition:"Jewish"
  for(const religion of ["Buddhism","No religion","My own","constructor",null])assert.equal(opens({project:null,religion}),"");
  const saint={religion:"Christianity",denomination:"Latter-day Saint"};assert.equal(opens(saint,[...known,"Latter-day Saint"]),"Latter-day Saint");assert.equal(opens(saint),"","not switched on yet: show all");}
 const many=Array.from({length:3000},(_,i)=>({...all[i%all.length],id:`event:n-${i}`})),began=performance.now();for(let i=0;i<5;i++)findEvents(many,"temple jerusalem");assert((performance.now()-began)/5<150,"search is quick");
+for(const [title,kind] of [["Birth of Enoch","birth"],["Death of Sarah","death"],["Judah Maccabee is killed","death"],["Abinadi is put to death","death"],["Reign of Herod the Great","ruler"],["Rome names Herod king","ruler"],["Simon is made high priest and ruler","ruler"],["Destruction of the Second Temple","destruction"],["Maccabean revolt","revolt"],["Battle of Badr","conflict"],["Moses receives the commandments","law"],["Prophecy of Isaiah","prophet"],["Council of Nicaea","council"],["The Exodus","journey"],["Fall of Samaria","event"],["Hillel and Shammai","event"],["Creation","event"]])
+ assert.equal(timelineEventKind(title),kind,title);
+assert(Object.values(timelineEventKindLabels).every(label=>label.length>0));
 console.log("Timeline search: words, years in both calendars, no year 0, undated last PASS");
