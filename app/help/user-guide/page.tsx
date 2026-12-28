@@ -15,7 +15,7 @@ const sections = [
     title: "Get started",
     icon: UserRound,
     steps: [
-      "Choose Library to read and research without an account. To write or collaborate, choose Start a project on the homepage and create an account, or select Log in if you already have one.",
+      "Choose Resources to read and research without an account. To write or collaborate, choose Start a project on the homepage and create an account, or select Log in if you already have one.",
       "If you forget your password, choose Forgot password on the Log in page and follow the reset link sent to your email. If you have just registered and are waiting for confirmation, use the resend option shown on the registration return screen.",
     ],
   },
@@ -24,9 +24,9 @@ const sections = [
     icon: BookOpen,
     steps: [
       "Use the single search field at the top. Choose All, Verse, Article, Commentary, Resources, or Users. Try Genesis 1:1 or a phrase from a verse. Articles and commentary are searched in the current project.",
-      "Choose Resources to find people and places, maps, historical events, Strong’s concordance, or the offline library. Try Jerusalem, map Jerusalem, or Fall of Samaria. Exact verse references remain first in All; the Resources filter searches public reference tools, not private project writing. Open Library → Resources to browse the available tools. Maps and Timeline are separate resources: find and save places in Maps, or search historical events and add them to a project timeline.",
+      "Choose Resources to find people and places, maps, historical events, Strong’s concordance, or the offline library. Try Jerusalem, map Jerusalem, or Fall of Samaria. Exact verse references remain first in All; the Resources filter searches public reference tools, not private project writing. Open Resources directly from the navigation to browse the available tools. Maps and Timeline are separate resources: find and save places in Maps, or search historical events and add them to a project timeline.",
       "The Scripture library includes the Hebrew Bible, New Testament, Book of Mormon and Quran. Books groups them by religious tradition and collection. Choose Sections (Works by section on larger screens) for reference works organized by section rather than chapter and verse.",
-      "Outside the reader, open Library from the navigation, then Books or Resources. Each section has a Back to Library action. The book browser starts with the active project’s preferred religion, or your profile’s religion when the project has no preference. Use Back through the collections to reach All religions and see the other paths. In the reader, select the current book and chapter together to browse. Each path opens the same shared book and keeps your project active. You do not need an account to read.",
+      "Outside the reader, open Resources from the navigation, then choose Books. The Books page and other research tools have a Back to Resources action. The book browser starts with the active project’s preferred religion, or your profile’s religion when the project has no preference. Use Back through the collections to reach All religions and see the other paths. In the reader, select the current book and chapter together to browse. Each path opens the same shared book and keeps your project active. You do not need an account to read.",
     ],
   },
   {

@@ -254,8 +254,8 @@ try {
       if(width<1280)await tab.getByRole("button",{name:"Close navigation"}).click();
       await tab.getByRole("button",{name:/^Project menu, current:/}).filter({visible:true}).waitFor();
       assert.equal(await nav.getByRole("link",{name:"People",exact:true}).count(),0);
-      const library=nav.getByRole("link",{name:"Library",exact:true});assert.equal(await library.getAttribute("href"),"/library");
-      await library.click();const choices=tab.getByRole("list",{name:"Library sections"});await choices.waitFor();assert.equal(await choices.getByRole("link",{name:"Books",exact:true}).getAttribute("href"),"/browse");assert.equal(await choices.getByRole("link",{name:"Resources",exact:true}).getAttribute("href"),"/research/resources");assert.equal(await choices.getByText("Notebook",{exact:true}).count(),0);
+      const library=nav.getByRole("link",{name:"Resources",exact:true});assert.equal(await library.getAttribute("href"),"/research/resources");
+      await library.click();const choices=tab.getByRole("list",{name:"Study tools"});await choices.waitFor();assert.equal(await choices.getByRole("link",{name:"Books",exact:true}).getAttribute("href"),"/browse");assert.equal(await choices.getByRole("link",{name:/Two passages/}).getAttribute("href"),"/research/panels");assert.equal(await choices.getByText("Notebook",{exact:true}).count(),0);
       await tab.goto(details);await nav.waitFor();
       assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth <= innerWidth));
       if(width>=1280){await nav.getByRole("link",{name:"Profile",exact:true}).focus();await tab.keyboard.press("Escape");assert.equal(await nav.getByRole("listitem").count(),4);assert(await nav.getByRole("link",{name:"Settings",exact:true}).isVisible());assert.equal(await control.getAttribute("aria-expanded"),"false");assert.equal(await control.evaluate(e=>e===document.activeElement),true);await control.click();}
@@ -291,8 +291,8 @@ try {
     await viewerTab.goto(details);
     const viewerNav = viewerTab.getByRole("navigation",{name:"Workspace navigation"});
     await viewerNav.waitFor();
-    await viewerNav.getByRole("link",{name:"Library",exact:true}).click();const viewerLibrary=viewerTab.getByRole("list",{name:"Library sections"});await viewerLibrary.waitFor();
-    assert.equal(await viewerLibrary.getByRole("link",{name:"Resources",exact:true}).getAttribute("href"),"/research/resources");assert.equal(await viewerLibrary.getByText("Notebook",{exact:true}).count(),0);
+    await viewerNav.getByRole("link",{name:"Resources",exact:true}).click();const viewerLibrary=viewerTab.getByRole("list",{name:"Study tools"});await viewerLibrary.waitFor();
+    assert.equal(await viewerLibrary.getByRole("link",{name:"Books",exact:true}).getAttribute("href"),"/browse");assert.equal(await viewerLibrary.getByText("Notebook",{exact:true}).count(),0);
     console.log("Verified mobile, tablet and desktop navigation, disabled roadmap entries, project access, mobile export link and keyboard dismissal.");
   } else if (process.argv.includes("--page-estimate-only")) {
     const phone = await page("owner", 390);

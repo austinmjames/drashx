@@ -6,10 +6,13 @@ import {Suspense} from "react";
 import Link from "next/link";
 import {CalendarRange,ChevronRight,Columns2,Download,GitCompareArrows,Hash,Map,MapPin,Tags,WholeWord} from "lucide-react";
 import {PageHeader} from "@/app/components/page-header";
+import {semanticIcons} from "@/app/components/semantic-icons";
+import {GuardedWorkspaceLink} from "@/app/components/guarded-workspace-link";
 
-export const metadata: Metadata = noindexPublicMetadata("Research resources · DrashX", "Explore reference tools, word study, maps, timelines and Scripture research.", "/research/resources");
+export const metadata: Metadata = noindexPublicMetadata("Resources · DrashX", "Browse sacred books, word study, maps, timelines and other Scripture research tools.", "/research/resources");
 const groups=[
  {title:"Study tools",items:[
+  {href:"/browse",label:"Books",detail:"Scripture and other texts",Icon:semanticIcons.books},
   {href:"/research/panels",label:"Two passages",detail:"Read them side by side",Icon:Columns2},
   {href:"/research/passages",label:"Related passages",detail:"Cross-references and parallels",Icon:GitCompareArrows},
   {href:"/research/topics",label:"Topics",detail:"Verses by subject",Icon:Tags},
@@ -27,16 +30,16 @@ const groups=[
 const row="flex min-h-12 min-w-0 items-center gap-3 rounded-xl p-3 text-start hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 export default function ResourcesPage(){
  return <main className={pageFrame()}>
-  <PageHeader title="Resources" back={{href:"/library",label:"Back to Library"}}/>
+  <PageHeader title="Resources"/>
   <Suspense fallback={null}><ActiveProjectResearchLinks/></Suspense>
   {groups.map(group=><section key={group.title} aria-label={group.title} className="grid min-w-0 gap-2">
    <h2 className="text-sm font-medium text-fg-secondary">{group.title}</h2>
-   <ul className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">
+   <ul aria-label={group.title} className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">
     {group.items.map(({href,label,detail,Icon})=>{const contents=<>
      <Icon aria-hidden="true" className="size-5 shrink-0 text-fg-secondary"/>
      <span className="grid min-w-0 flex-1 gap-0.5"><span className="font-medium">{label}</span><span className="text-xs text-fg-secondary">{detail}</span></span>
      <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary rtl:rotate-180"/>
-    </>;return <li key={href}>{href.startsWith("/offline/")?<a href={href} className={row}>{contents}</a>:<Link href={href} prefetch={false} className={row}>{contents}</Link>}</li>})}
+    </>;return <li key={href}>{href.startsWith("/offline/")?<a href={href} className={row}>{contents}</a>:href==="/browse"?<GuardedWorkspaceLink href={href} aria-label={label} prefetch={false} className={row}>{contents}</GuardedWorkspaceLink>:<Link href={href} prefetch={false} className={row}>{contents}</Link>}</li>})}
    </ul>
   </section>)}
  </main>

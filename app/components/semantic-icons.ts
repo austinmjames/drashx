@@ -13,6 +13,6 @@ export const semanticIcons = {
 } as const satisfies Record<string,LucideIcon>;
 
 export const projectDestinationIcons = {
-  reader:semanticIcons.editor, articles:semanticIcons.articles, research:semanticIcons.library,
+  reader:semanticIcons.editor, articles:semanticIcons.articles, research:semanticIcons.resources,
   review:semanticIcons.review, overview:semanticIcons.project,
 } satisfies Record<ProjectDestinationId,LucideIcon>;

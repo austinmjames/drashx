@@ -6,7 +6,7 @@ import { LogIn } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { ExpandCollapse } from "./expand-collapse";
-import { isLibraryPath, isMarketingPath } from "@/lib/project-navigation";
+import { isResourcesPath, RESOURCES_HREF, isMarketingPath } from "@/lib/project-navigation";
 import { GuestMobileWorkspaceNavigation } from "./mobile-workspace-navigation";
 
 
@@ -49,7 +49,7 @@ export function GlobalNavigationClient({ account, projectSlugs, initialPath }: {
 
   const destinations = [
     { label: "Read", href: account.signedIn ? "/" : "/read", icon: semanticIcons.books, current: pathname.startsWith("/read") },
-    { label: "Library", href: "/library", icon: semanticIcons.library, current: isLibraryPath(pathname) },
+    { label: "Resources", href: RESOURCES_HREF, icon: semanticIcons.resources, current: isResourcesPath(pathname) },
     ...(account.signedIn ? [{ label: "Projects", href: "/projects", icon: semanticIcons.project, current: pathname.startsWith("/projects") }] : []),
     ...(account.signedIn ? [{label:"Profile",href:"/profile/view",icon:semanticIcons.profile,current:pathname.startsWith("/profile")||pathname===account.ownerPublicHref}] : []),
   ];

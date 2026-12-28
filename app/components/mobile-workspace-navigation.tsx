@@ -8,7 +8,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { ReviewCountBadge } from "./review-count-badge";
 import { sheetSurfaceClass } from "./dialog-surface";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
-import { isLibraryPath, isMarketingPath, type ProjectDestination, type ProjectNavigationGroup } from "@/lib/project-navigation";
+import { isResourcesPath, RESOURCES_HREF, isMarketingPath, type ProjectDestination, type ProjectNavigationGroup } from "@/lib/project-navigation";
 
 type Destination = {label:string; icon:LucideIcon; href?:string; current?:boolean};
 const icons=projectDestinationIcons;
@@ -63,7 +63,7 @@ export function MobileWorkspaceNavigation({primary,pathname,profileCurrent,setti
 }
 
 export function GuestMobileWorkspaceNavigation({pathname}:{pathname:string}){
- const reader=pathname.startsWith("/read"),research=isLibraryPath(pathname);
+ const reader=pathname.startsWith("/read"),research=isResourcesPath(pathname);
  return <MobileWorkspaceNavigation guest pathname={pathname} profileCurrent={false} settingsCurrent={pathname.startsWith("/settings")}
-  primary={{label:"Workspace destinations",destinations:[{id:"reader",label:"Read",href:"/read",current:reader},{id:"research",label:"Library",href:"/library",current:research}]}}/>;
+  primary={{label:"Workspace destinations",destinations:[{id:"reader",label:"Read",href:"/read",current:reader},{id:"research",label:"Resources",href:RESOURCES_HREF,current:research}]}}/>;
 }

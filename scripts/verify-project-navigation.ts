@@ -10,10 +10,10 @@ assert(items().find(item=>item.id==="overview")?.current);
 assert.equal(items().find(item=>item.id==="overview")?.href,"/projects");
 assert(!items().some(item=>item.label==="Export"));
 const primary=projectNavigationGroups(args)[0].destinations;
-assert.deepEqual(primary.map(item=>item.label),["Editor","Articles","Library","Projects"]);
+assert.deepEqual(primary.map(item=>item.label),["Editor","Articles","Resources","Projects"]);
 assert.equal(projectNavigationGroups(args).length,1);
-assert.equal(items().find(item=>item.id==="research")?.href,"/library");
-assert(!items().some(item=>["People","Ownership transfer","Revision history","Published editions","Notebook","Resources","Texts"].includes(item.label)));
+assert.equal(items().find(item=>item.id==="research")?.href,"/research/resources");
+assert(!items().some(item=>["People","Ownership transfer","Revision history","Published editions","Notebook","Library","Texts"].includes(item.label)));
 for(const pathname of ["/library","/browse","/browse/judaism","/research/resources","/research/people-places","/research/maps-timelines","/search/concordance","/browse/verse-of-the-day"]){assert(items({pathname}).find(item=>item.id==="research")?.current);}
 assert(!items({canPublish:false}).some(item=>item.label==="Export"));
 assert(!items({pathname:root+"/export"}).some(item=>item.label==="Export"));
@@ -25,7 +25,7 @@ assert.equal(items({pathname:same,verse:"7&intro=other"}).find(item=>item.id==="
 assert(items({pathname:same,articlesOpen:true}).find(item=>item.id==="articles")?.current);
 assert(!items({pathname:same,articlesOpen:true}).find(item=>item.id==="reader")?.current);
 assert(!items({pathname:"/projects/other/commentary/matthew/3"}).some(item=>item.href?.startsWith("/projects/other")));
-assert.deepEqual(projectNavigationGroups({...args,slug:null})[0].destinations.map(x=>[x.label,Boolean(x.href)]),[["Editor",false],["Articles",false],["Library",true],["Projects",true]]);
+assert.deepEqual(projectNavigationGroups({...args,slug:null})[0].destinations.map(x=>[x.label,Boolean(x.href)]),[["Editor",false],["Articles",false],["Resources",true],["Projects",true]]);
 console.log("Verified project scope, permissions, stable navigation and inactive roadmap destinations.");
 
 const section=parseProjectResumePosition("current-project~section~mishnah/berakhot/first");
