@@ -908,7 +908,7 @@ if(activeResearchFixture){
  const check=async(kind)=>{
   if(kind==="global"){try{await globalRail.first().waitFor();}catch(e){console.log("DIAGNOSTIC",await p.evaluate(()=>({path:location.pathname,markers:[...document.querySelectorAll("[data-global-navigation],.dx-project-layout")].map(el=>({class:el.className,hidden:el.hidden,display:getComputedStyle(el).display,rect:el.getBoundingClientRect().toJSON(),anc:[...function*(e){for(let x=e.parentElement;x;x=x.parentElement)yield x;}(el)].slice(0,7).map(x=>({tag:x.tagName,hidden:x.hidden,style:x.getAttribute("style"),display:getComputedStyle(x).display,ariaHidden:x.getAttribute("aria-hidden")}))}))})));throw e;}assert.equal(await globalRail.count(),1);}
   if(kind==="project"){await projectRail.first().waitFor();assert.equal(await projectRail.count(),1);assert.equal(await globalRail.count(),1);}
-  if(kind==="home"){await p.getByRole("heading",{name:"Write Bible commentary beside the text.",exact:true}).waitFor();assert.equal(await globalRail.count(),0);}
+  if(kind==="home"){await p.locator("#drashx-hero").waitFor();assert.equal(await globalRail.count(),0);}
   if(kind!=="home"){
    assert.equal(await p.locator("[data-mobile-header-overflow]:visible,[data-project-books-trigger]:visible").count(),0,"no redundant top book control or empty overflow");
    assert.equal(await p.locator("[data-site-only-navigation]:visible").count(),0,"no duplicated navigation");

@@ -10,7 +10,7 @@ Branch `claude/timeline-details-4` (#695). Two or three sentences for the 67 eve
 ### Faster attention counts
 (#737) Migration `20261228050000_attention_counts.sql`: the count of replies needing attention, read on every signed-in page, checks membership once per project instead of again for each reply. The navigation no longer reads a second count it did not use. On a disposable database with 30 projects and 3,000 replies the count fell from 0.5–1.3 s to about 10 ms; that is not a live measurement. Counts matched the previous functions exactly on random data in all three reply modes. Who may read what is unchanged.
 
-### Profile badges, for after launch
+### Profile badges
 Needs `20261228060000_profile_badges.sql`, which only adds tables and functions; without it the pages work as before and show no badges. People can show Founder, Staff, VIP and Pro badges on their public profile. Edit profile lists only the ones they qualify for, all off at first, and the database checks again on every read. Site admins give and remove VIP by username under Admin, VIP. Founder covers accounts registered before May 1, 2027 in any time zone. Checked with the schema test and a browser test at 320/390/768/1280 in light and dark, right to left and 200% text. Not yet run on staging. (#647)
 
 ## December 27, 2026
