@@ -1,5 +1,7 @@
 import { currentProjectInvitationCount } from "@/lib/project-invite-delivery";
-import { UserRound, LibraryBig } from "lucide-react";
+import { UserRound } from "lucide-react";
+import { semanticIcons } from "./semantic-icons";
+import { RESOURCES_HREF } from "@/lib/project-navigation";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { DxMonogram } from "./dx-monogram";
 import Link from "next/link";
@@ -37,9 +39,9 @@ export async function SiteHeader() {
           <div className="min-w-0 flex-1"><ReferenceSearch naming={account.readerNaming} chapters={chapters} numberingByProject={numberingByProject} /></div>
           <nav aria-label="Top navigation" data-header-navigation className="flex shrink-0 items-center gap-1">
             {user&&<WorkspaceProjectHeader invitationCount={invitationCount} projects={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"}/>}
-            <GuardedWorkspaceLink href="/library" prefetch={false} data-site-only-navigation aria-label="Library" title="Library"
+            <GuardedWorkspaceLink href={RESOURCES_HREF} prefetch={false} data-site-only-navigation aria-label="Resources" title="Resources"
               className="hidden min-h-11 min-w-11 items-center justify-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring md:inline-flex">
-              <LibraryBig className="size-5" aria-hidden="true" />
+              <semanticIcons.resources className="size-5" aria-hidden="true" />
             </GuardedWorkspaceLink>
             <ReaderHeaderOptions />
             <div data-site-only-navigation className="hidden md:block">

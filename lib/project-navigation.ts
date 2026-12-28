@@ -14,7 +14,8 @@ export type ProjectNavigationGroup = { label: string; destinations: ProjectDesti
 export function isResearchResourcePath(pathname:string){
   return pathname.startsWith("/research/")||pathname.startsWith("/search/concordance")||pathname==="/browse/verse-of-the-day"||pathname.startsWith("/offline/");
 }
-export function isLibraryPath(pathname:string){return pathname==="/library"||pathname.startsWith("/browse")||isResearchResourcePath(pathname);}
+export const RESOURCES_HREF="/research/resources";
+export function isResourcesPath(pathname:string){return pathname==="/library"||pathname.startsWith("/browse")||isResearchResourcePath(pathname);}
 export function projectNavigationGroups({slug, pathname, articlesOpen = false, verse, resumeHref, reviewAttention, communityAttention, messageAttention}: {
   slug: string | null; pathname: string; articlesOpen?: boolean; verse?: string | null; mayWrite?: boolean; mayManage?: boolean; canPublish?: boolean; resumeHref?: string | null; reviewAttention?: number|null; messageAttention?: number | null; communityAttention?:number|null;
 }): ProjectNavigationGroup[] {
@@ -36,7 +37,7 @@ export function projectNavigationGroups({slug, pathname, articlesOpen = false, v
   const primary: ProjectDestination[] = [
     {id:"reader",label:"Editor",href:readerHref,current:readerRoute && !articlesOpen},
     {id:"articles",label:"Articles",href:articleHref,current:!!root && (pathname===root+"/articles" || editingArticle || (readerRoute && articlesOpen))},
-    {id:"research",label:"Library",href:"/library",current:isLibraryPath(pathname)||pathname.startsWith("/read")},
+    {id:"research",label:"Resources",href:RESOURCES_HREF,current:isResourcesPath(pathname)||pathname.startsWith("/read")},
     ...(reviewReady?[{id:"review" as const,label:"Review",href:slug?"/review?project="+encodeURIComponent(slug):"/review",current:pathname==="/review"||pathname==="/review/project-updates"||pathname==="/messages"||pathname.startsWith("/messages/"),badge:reviewCount,attentionLabel}]:[]),
     {id:"overview",label:"Projects",href:"/projects",current:pathname==="/projects"||pathname==="/projects/new"||pathname==="/projects/import"||pathname===root},
   ];

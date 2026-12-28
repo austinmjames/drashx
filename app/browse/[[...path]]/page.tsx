@@ -95,7 +95,7 @@ export default async function BrowsePage({ params, searchParams }: Params) {
       </nav>}
       <header className="grid gap-3">
         <PageHeader title={titleFor(target)}
-          back={target.kind==="index"?{href:"/library",label:"Back to Library"}:target.kind!=="book"&&parent?{href:parent.path,label:`Back to ${parent.name}`}:undefined}
+          back={target.kind==="index"?{href:"/research/resources",label:"Back to Resources"}:target.kind!=="book"&&parent?{href:parent.path,label:`Back to ${parent.name}`}:undefined}
           actions={target.kind==="index"&&<Link href={SECTION_INDEX} aria-label="Works by section" title="Works by section" className={actionButtonClass("quiet",true)}><Layers aria-hidden="true" className="size-5"/></Link>}/>
         {seo?.intro && <p className="max-w-prose text-sm leading-6 text-fg-secondary">{seo.intro}</p>}
         {seo && <p className="text-sm text-fg-secondary">{seo.original==="English"?"English":seo.original+" and English"} · {seo.translation}</p>}

@@ -10,7 +10,7 @@ const pages: readonly (readonly [RegExp, string, string])[] = [
   [/^\/read(\/|$)/, "Public Reader", "/read"],
   [/^\/browse(\/|$)/, "Browse", "/browse"],
   [/^\/search(\/|$)/, "Search", "/search"],
-  [/^\/library$/, "Library", "/library"],
+  [/^\/(?:library|research\/resources)$/, "Resources", "/research/resources"],
   [/^\/for\/(authors|readers|translators)$/, "About", "/about"],
   [/^\/people\//, "Public profile", "/people"],
   [/^\/published-(projects|works)\//, "Published work", "/published"],
