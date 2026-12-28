@@ -1,3 +1,4 @@
+import { DisclosureSummary } from "@/app/components/disclosure-summary";
 import { nodeDirection } from "@/lib/prose-direction";
 import { IconAction } from "@/app/components/icon-action";
 import { translationEditingBlockedMessage } from "@/lib/project-translation-display";
@@ -429,7 +430,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
       {catalog.work !== "quran" && access.allows("edit_translation")&&(namedEditingBlocked||(namedEdition&&!translationRevision))&&<p className="text-xs text-fg-secondary">{translationEditingBlockedMessage(loaded.translationEditing,access.allows("add_commentary"))}</p>}
       <Footnotes notes={notes} anchor={verse.osisId} />
       {sourceDxt&&sourceDxt.notes.length>0&&<details className="min-w-0 text-sm text-fg-secondary">
-        <summary className="min-h-11 cursor-pointer py-3 font-medium focus-visible:outline-2 focus-visible:outline-focus-ring">DXT 2026 source notes ({sourceDxt.notes.length})</summary>
+        <DisclosureSummary>DXT 2026 source notes ({sourceDxt.notes.length})</DisclosureSummary>
         <ol className="grid min-w-0 gap-3 ps-4">{sourceDxt.notes.map(note=><li key={note.id} className="grid min-w-0 gap-1">
           {(note.title||note.label)&&<p className="font-medium wrap-anywhere">{note.title??note.label}</p>}
           {note.anchor&&<p className="text-xs wrap-anywhere">Source edition anchor: {note.anchor}</p>}

@@ -59,10 +59,10 @@ export function MarketingStudyBook() {
       </div>}
       <div className="mt-7 flex flex-wrap items-center justify-center gap-3 text-fg-primary">
         <button type="button" onClick={()=>go(position-1)} disabled={position===0} aria-label="Previous book preview"
-          className="grid size-11 shrink-0 place-items-center rounded-full border border-border-subtle bg-surface text-fg-primary shadow-sm hover:bg-md-surface-container disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft size={20}/></button>
+          className="grid size-11 shrink-0 place-items-center rounded-full border border-border-subtle bg-surface text-fg-primary shadow-sm hover:bg-md-surface-container disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft size={20}/></button>
         <p role="status" aria-live="polite" className="max-w-[min(55vw,18rem)] min-w-0 text-center text-sm font-medium">{item.label} · {position+1} of {PREVIEW.length}</p>
         <button type="button" onClick={()=>go(position+1)} disabled={position===PREVIEW.length-1} aria-label="Next book preview"
-          className="grid size-11 shrink-0 place-items-center rounded-full border border-border-subtle bg-surface text-fg-primary shadow-sm hover:bg-md-surface-container disabled:opacity-40 focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronRight size={20}/></button>
+          className="grid size-11 shrink-0 place-items-center rounded-full border border-border-subtle bg-surface text-fg-primary shadow-sm hover:bg-md-surface-container disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronRight size={20}/></button>
       </div>
       <div className="mt-2 flex justify-center" aria-label="Choose preview position">
         {PREVIEW.map((stop,index)=><button key={stop.label} type="button" onClick={()=>go(index)} aria-label={stop.label} aria-pressed={position===index}

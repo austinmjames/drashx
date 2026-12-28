@@ -4,6 +4,8 @@ import {Suspense} from "react";
 import {PageHeader} from "@/app/components/page-header";
 import {pageFrame} from "@/app/components/page-frame";
 import {Skeleton} from "@/app/components/skeleton";
+import {DisclosureSummary} from "@/app/components/disclosure-summary";
+import {StatusNotice} from "@/app/components/status-notice";
 import {findCatalogBook} from "@/lib/scripture";
 import {editionDisplayUnits} from "@/lib/scripture-edition";
 import {loadPublishedEditionChapter,scriptureEditionsEnabled} from "@/lib/scripture-edition-server";
@@ -27,7 +29,7 @@ async function Content({params}:{params:Params}){
   const back=`/read/${book.slug}/${number}?resume=0`;
   const result=await loadPublishedEditionChapter(book,number,edition);
   if(result.status==="missing")notFound();
-  if(result.status==="unavailable")return <main className={pageFrame("reading")}><PageHeader title="Translation edition" back={{href:back,label:"Back to reader"}}/><p role="alert">This edition is temporarily unavailable. Your default Scripture text is unchanged.</p><Link className="text-md-primary underline" href={back}>Return to original text</Link></main>;
+  if(result.status==="unavailable")return <main className={pageFrame("reading")}><PageHeader title="Translation edition" back={{href:back,label:"Back to reader"}}/><StatusNotice tone="error">This edition is temporarily unavailable. Your default Scripture text is unchanged.</StatusNotice><Link className="text-md-primary underline" href={back}>Return to original text</Link></main>;
   const content=result.chapter,units=editionDisplayUnits(content);
   return <main className={pageFrame("reading")} data-source-edition={content.edition.slug}>
     <PageHeader title={`${book.title} ${number}`} back={{href:back,label:"Back to reader"}}/>
@@ -44,7 +46,7 @@ async function Content({params}:{params:Params}){
         </div>)}
         {unit.alignment==="variant"&&<p className="rounded-lg bg-md-surface-container px-3 py-2 text-sm text-fg-secondary">{unit.variantNote}</p>}
         <p lang="en" dir="ltr" className="scripture-en whitespace-pre-wrap wrap-anywhere">{unit.body}</p>
-        {unit.notes.length>0&&<details className="min-w-0 text-sm"><summary className="min-h-11 cursor-pointer py-3 font-medium focus-visible:outline-2 focus-visible:outline-focus-ring">Footnotes ({unit.notes.length})</summary><ol className="grid min-w-0 gap-3 ps-4">{unit.notes.map(note=><li key={note.id} className="grid min-w-0 gap-1">
+        {unit.notes.length>0&&<details className="min-w-0 text-sm"><DisclosureSummary>Footnotes ({unit.notes.length})</DisclosureSummary><ol className="grid min-w-0 gap-3 ps-4">{unit.notes.map(note=><li key={note.id} className="grid min-w-0 gap-1">
           {(note.title||note.label)&&<p className="font-medium wrap-anywhere">{note.title??note.label}</p>}
           {note.anchor&&<p className="text-xs text-fg-secondary wrap-anywhere">On: {note.anchor}</p>}
           <p className="whitespace-pre-wrap wrap-anywhere">{note.body}</p>

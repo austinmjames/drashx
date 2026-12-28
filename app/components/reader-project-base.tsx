@@ -2,6 +2,7 @@
 import {useEffect,useState,useTransition} from "react";
 import {useRouter} from "next/navigation";
 import {SelectMenu} from "./select-menu";
+import {StatusLine} from "./status-line";
 import {chooseReaderProjectBase,getReaderProjectBase,type ReaderProjectBase} from "./reader-project-base-actions";
 import type {ProjectTranslationBase} from "@/lib/project-translation-base";
 
@@ -34,7 +35,7 @@ export function ReaderProjectBaseSelector({project}:{project:string}){
     <legend className="mb-2 text-sm font-semibold">Project base translation</legend>
     <SelectMenu<ProjectTranslationBase> fullWidth label="Base translation" value={base.edition} options={base.options} disabled={pending} onChange={choose}/>
     <p className="mt-1 text-[13px] leading-[1.5] text-fg-secondary">Shared by project members; locks after the first saved translation edit.</p>
-    {pending&&<p role="status" className="mt-1 text-xs text-fg-secondary">Saving translation…</p>}
-    {notice&&<p role="alert" className="mt-1 text-xs text-fg-secondary">{notice}</p>}
+    {pending&&<StatusLine className="mt-1">Saving translation…</StatusLine>}
+    {notice&&<StatusLine error className="mt-1">{notice}</StatusLine>}
   </fieldset>;
 }
