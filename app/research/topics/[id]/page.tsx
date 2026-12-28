@@ -1,6 +1,7 @@
 import { pageFrame } from "@/app/components/page-frame";
 import { noindexPublicMetadata, unavailablePublicMetadata } from "@/lib/public-page-metadata";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { PassageList } from "../../passage-list";
@@ -8,12 +9,15 @@ import { TopicSource } from "../topic-source";
 import { PageHeader } from "@/app/components/page-header";
 import { Skeleton } from "@/app/components/skeleton";
 import { loadAccountShell } from "@/lib/account-shell";
-import { topicDirectoryBack } from "@/lib/topic-directory";
+import { filterTopicPassages, topicDirectoryBack, topicDirectoryIds } from "@/lib/topic-directory";
 import { parseSpan } from "@/lib/related-passages";
 import { findTopic } from "@/lib/related-passages-server";
+import { CollectionFilter } from "../../collection-filter";
+import { loadOpeningTradition } from "@/lib/timeline-religion-server";
+import { collectionForTradition, hasRelatedCollectionData, parseRelatedCollection, relatedCollectionLabel, relatedTraditions } from "@/lib/related-passage-collection";
 
 
-type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ q?: string | string[]; group?: string | string[] }> };
+type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ q?: string | string[]; group?: string | string[]; collection?: string | string[] }> };
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const topic=findTopic((await params).id);
  if(!topic)return unavailablePublicMetadata("Topic unavailable · DrashX");
@@ -28,11 +32,17 @@ export default function Page({ params, searchParams }: Props) {
 async function Topic({ params,searchParams }: Props) {
   const topic = findTopic((await params).id);
   if (!topic) notFound();
-  const { readerNaming } = await loadAccountShell();
-  const {q,group}=await searchParams;
+  const {q,group,collection:rawCollection}=await searchParams;
+  const explicit=parseRelatedCollection(rawCollection);
+  const [{readerNaming},tradition]=await Promise.all([loadAccountShell(),explicit?Promise.resolve(""):loadOpeningTradition(relatedTraditions)]);
+  const collection=explicit??collectionForTradition(tradition), filtered=filterTopicPassages(topic,collection);
+  const query:Record<string,string>={};
+  if(typeof q==="string"&&q.trim())query.q=q.trim().slice(0,100);
+  else if(typeof group==="string"&&topicDirectoryIds.includes(group))query.group=group;
+  const path="/research/topics/"+encodeURIComponent(topic.id);
   return <>
-    <PageHeader title={topic.label} back={{ href: topicDirectoryBack(q,group), label: "Back to Topics" }} />
-    <PassageList label={`Verses about ${topic.label.toLowerCase()}`} naming={readerNaming} passages={topic.passages.flatMap(text => parseSpan(text) ?? [])} />
+    <PageHeader title={topic.label} back={{ href: topicDirectoryBack(q,group,explicit), label: "Back to Topics" }} actions={<CollectionFilter label="topic passages" path={path} query={query} collection={collection} explicit={explicit}/>}/>
+    {filtered.passages.length ? <PassageList label={`Verses about ${topic.label.toLowerCase()}`} naming={readerNaming} passages={filtered.passages.flatMap(text => parseSpan(text) ?? [])} /> : <p role="status" className="text-sm text-fg-secondary">{hasRelatedCollectionData(collection)?`No verses on this topic in ${relatedCollectionLabel(collection)}.`:`Topic links for ${relatedCollectionLabel(collection)} have not been added yet.`} <Link className="underline" href={path+"?"+new URLSearchParams({...query,collection:"all"})}>Show all collections</Link>.</p>}
     <TopicSource />
   </>;
 }

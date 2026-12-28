@@ -1,4 +1,5 @@
-import type {Topic} from "./related-passages";
+import {parseSpan,type Topic} from "./related-passages";
+import {matchesRelatedCollection,parseRelatedCollection,type RelatedCollection} from "./related-passage-collection";
 
 /** Editorial navigation only: IDs, source passages and topic meaning are unchanged. */
 const categories = [
@@ -24,8 +25,12 @@ export function topicDirectory(topics:readonly Topic[]){
  for(const topic of topics)byId.get(membership.get(topic.id)??"other")!.topics.push(topic);
  return groups.filter(group=>group.topics.length).map(group=>({...group,topics:[...group.topics].sort((a,b)=>a.label.localeCompare(b.label,"en")||a.id.localeCompare(b.id,"en"))}));
 }
-export function topicDirectoryBack(q:unknown,group:unknown){
- if(typeof q==="string"&&q.trim())return "/research/topics?q="+encodeURIComponent(q.trim().slice(0,100));
- if(typeof group==="string"&&topicDirectoryIds.includes(group))return "/research/topics?group="+encodeURIComponent(group);
- return "/research/topics";
+export function filterTopicPassages(topic:Topic,collection:RelatedCollection):Topic {
+ return collection==="all"?topic:{...topic,passages:topic.passages.filter(text=>{const at=parseSpan(text);return at&&matchesRelatedCollection(at.osis,collection);})};
+}
+export function topicDirectoryBack(q:unknown,group:unknown,collection?:unknown){
+ const address=typeof q==="string"&&q.trim()?"/research/topics?q="+encodeURIComponent(q.trim().slice(0,100)):
+   typeof group==="string"&&topicDirectoryIds.includes(group)?"/research/topics?group="+encodeURIComponent(group):"/research/topics";
+ const selected=parseRelatedCollection(collection);
+ return selected?address+(address.includes("?")?"&":"?")+"collection="+encodeURIComponent(selected):address;
 }
