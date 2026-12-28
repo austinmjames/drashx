@@ -1,0 +1,44 @@
+{
+ "sources": {
+  "bavli-bava-batra": {
+   "title": "Babylonian Talmud, Bava Batra 3b–4a",
+   "author": "The Sages",
+   "year": 500,
+   "url": "https://www.sefaria.org/Bava_Batra.4a.1",
+   "license": "Original text in the public domain; digital copy from Hebrew Wikisource, CC BY-SA",
+   "standpoint": "Rabbinic tradition, gathered by about 500 CE"
+  }
+ },
+ "events": [
+  {
+   "id": "event:bava-ben-buta-and-herod",
+   "tradition": "jewish",
+   "title": "Bava ben Buta and Herod",
+   "startYear": null,
+   "endYear": null,
+   "dating": "undated",
+   "place": "Jerusalem",
+   "description": "A rabbinic story of why Herod rebuilt the Temple.",
+   "detail": "The Talmud tells that Herod killed the Sages but kept Bava ben Buta alive, and blinded him. Herod then came without giving his name and urged him to curse the king. Bava ben Buta refused, and told Herod to make amends by rebuilding the Temple.",
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bavli-bava-batra",
+     "text": "קם קטלינהו לכולהו רבנן שבקיה לבבא בן בוטא למשקל עצה מניה"
+    },
+    {
+     "source": "bavli-bava-batra",
+     "text": "אהדר ליה כלילא דיילי נקרינהו לעיניה"
+    },
+    {
+     "source": "bavli-bava-batra",
+     "text": "הוא כבה אורו של עולם"
+    },
+    {
+     "source": "bavli-bava-batra",
+     "text": "ובבא בן בוטא היכי אסביה ליה עצה להורדוס למיסתריה לבית המקדש"
+    }
+   ]
+  }
+ ]
+}

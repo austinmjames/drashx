@@ -1,0 +1,382 @@
+{
+ "event:seven-things-before-the-world": {
+  "text": "The Talmud lists seven things made before the world. The Torah comes first: in Proverbs, wisdom says God made her as the beginning of His way.",
+  "refs": [
+   "Prov.8.22",
+   "Ps.90.2",
+   "Jer.17.12"
+  ]
+ },
+ "event:creation": {
+  "text": "Genesis opens with God making heaven and earth in six days and resting on the seventh. Man and woman are made in God’s image and told to fill the earth.",
+  "refs": [
+   "Gen.1.1",
+   "Gen.1.27",
+   "Gen.1.28",
+   "Gen.1.31",
+   "Gen.2.2"
+  ]
+ },
+ "event:birth-of-seth": {
+  "text": "Seth is born after Cain kills Abel. Eve says God has given her another child in Abel’s place.",
+  "refs": [
+   "Gen.4.25",
+   "Gen.5.3"
+  ]
+ },
+ "event:birth-of-enosh": {
+  "text": "Enosh is Seth’s son and Adam’s grandson. Genesis says people then began to call upon the name of the LORD.",
+  "refs": [
+   "Gen.4.26",
+   "Gen.5.6"
+  ]
+ },
+ "event:death-of-adam": {
+  "text": "Adam has sons and daughters after Seth and lives 930 years. By this count, he lives to see Lamech, the father of Noah.",
+  "refs": [
+   "Gen.5.4",
+   "Gen.5.5"
+  ]
+ },
+ "event:enoch-taken": {
+  "text": "Enoch lives 365 years, far fewer than the others in his line. Genesis does not say that he died, only that God took him.",
+  "refs": [
+   "Gen.5.23",
+   "Gen.5.24",
+   "Gen.5.31"
+  ]
+ },
+ "event:birth-of-noah": {
+  "text": "Lamech hopes his son will bring comfort from the toil of the cursed ground. He names him Noah.",
+  "refs": [
+   "Gen.5.28",
+   "Gen.5.29"
+  ]
+ },
+ "event:the-flood": {
+  "text": "God sees the earth filled with violence and tells Noah to build an ark. Noah, his family and the animals are kept alive while water covers the earth. Afterward God promises never to send such a flood again.",
+  "refs": [
+   "Gen.6.13",
+   "Gen.6.14",
+   "Gen.7.6",
+   "Gen.7.13",
+   "Gen.7.23",
+   "Gen.9.11"
+  ]
+ },
+ "event:birth-of-eber": {
+  "text": "Eber is a descendant of Shem. Genesis calls Shem the father of all the children of Eber.",
+  "refs": [
+   "Gen.10.21",
+   "Gen.11.14"
+  ]
+ },
+ "event:birth-of-peleg": {
+  "text": "Genesis links his name to the earth being divided in his days. His brother is Joktan.",
+  "refs": [
+   "Gen.10.25",
+   "Gen.11.16"
+  ]
+ },
+ "event:birth-of-abraham": {
+  "text": "He is born Abram, a descendant of Shem. The family later leaves Ur of the Chaldees and settles in Haran.",
+  "refs": [
+   "Gen.11.26",
+   "Gen.11.27",
+   "Gen.11.31"
+  ]
+ },
+ "event:death-of-noah": {
+  "text": "Noah is 950 when he dies, 350 years after the flood. Genesis traces the nations of the earth to his three sons.",
+  "refs": [
+   "Gen.9.19",
+   "Gen.9.28",
+   "Gen.9.29",
+   "Gen.10.32"
+  ]
+ },
+ "event:abram-leaves-haran": {
+  "text": "God tells Abram to leave his country and promises to make him a great nation. He goes with Sarai and Lot to the land of Canaan.",
+  "refs": [
+   "Gen.12.1",
+   "Gen.12.2",
+   "Gen.12.4",
+   "Gen.12.5"
+  ]
+ },
+ "event:birth-of-ishmael": {
+  "text": "Sarai has no children, so she gives her maid Hagar to Abram. An angel tells Hagar to name her son Ishmael, because God has heard her.",
+  "refs": [
+   "Gen.16.1",
+   "Gen.16.3",
+   "Gen.16.11",
+   "Gen.16.16"
+  ]
+ },
+ "event:covenant-of-circumcision": {
+  "text": "God changes Abram’s name to Abraham and Sarai’s to Sarah. Circumcision becomes the sign of the covenant. Abraham and Ishmael are circumcised on the same day.",
+  "refs": [
+   "Gen.17.5",
+   "Gen.17.11",
+   "Gen.17.15",
+   "Gen.17.26"
+  ]
+ },
+ "event:birth-of-isaac": {
+  "text": "Sarah has a son in Abraham’s old age, as God had promised. Abraham circumcises Isaac when he is eight days old.",
+  "refs": [
+   "Gen.21.2",
+   "Gen.21.4",
+   "Gen.21.5"
+  ]
+ },
+ "event:death-of-sarah": {
+  "text": "Sarah dies in Hebron. Abraham buys the cave of Machpelah from Ephron the Hittite and buries her there.",
+  "refs": [
+   "Gen.23.1",
+   "Gen.23.2",
+   "Gen.23.16",
+   "Gen.23.19"
+  ]
+ },
+ "event:isaac-marries-rebekah": {
+  "text": "Abraham’s servant finds Rebekah at a well when she offers water to him and his camels. She agrees to go with him, and Isaac loves her.",
+  "refs": [
+   "Gen.24.11",
+   "Gen.24.18",
+   "Gen.24.19",
+   "Gen.24.58",
+   "Gen.24.67",
+   "Gen.25.20"
+  ]
+ },
+ "event:birth-of-esau-and-jacob": {
+  "text": "Rebekah is told that two nations are in her womb and the elder will serve the younger. Jacob is born holding his twin brother’s heel.",
+  "refs": [
+   "Gen.25.23",
+   "Gen.25.26"
+  ]
+ },
+ "event:death-of-abraham": {
+  "text": "Abraham dies at 175. Isaac and Ishmael bury him beside Sarah in the cave of Machpelah.",
+  "refs": [
+   "Gen.25.7",
+   "Gen.25.9",
+   "Gen.25.10"
+  ]
+ },
+ "event:death-of-isaac": {
+  "text": "Isaac dies at 180, after Jacob has come home to him at Hebron. Esau and Jacob bury him together.",
+  "refs": [
+   "Gen.35.27",
+   "Gen.35.28",
+   "Gen.35.29"
+  ]
+ },
+ "event:jacob-goes-to-egypt": {
+  "text": "During a famine, Jacob learns that his son Joseph is alive and rules in Egypt. He moves there with his whole family, and they settle in Goshen.",
+  "refs": [
+   "Gen.45.6",
+   "Gen.45.26",
+   "Gen.46.6",
+   "Gen.47.27"
+  ]
+ },
+ "event:death-of-jacob": {
+  "text": "Jacob blesses his twelve sons before he dies. Joseph and his brothers carry him to Canaan and bury him in the cave of Machpelah.",
+  "refs": [
+   "Gen.47.28",
+   "Gen.49.28",
+   "Gen.49.33",
+   "Gen.50.13"
+  ]
+ },
+ "event:the-exodus": {
+  "text": "After the firstborn of Egypt die, Pharaoh tells the Israelites to go. Moses leads them out of Egypt, and they cross the sea on dry ground. Passover recalls that night each year.",
+  "refs": [
+   "Exod.12.29",
+   "Exod.12.31",
+   "Exod.12.14",
+   "Exod.14.22"
+  ]
+ },
+ "event:torah-at-sinai": {
+  "text": "Israel camps at Mount Sinai, and God speaks the Ten Commandments. The people agree to do all that God has spoken.",
+  "refs": [
+   "Exod.19.1",
+   "Exod.19.8",
+   "Exod.19.18",
+   "Exod.20.1",
+   "Exod.34.28"
+  ]
+ },
+ "event:tabernacle-raised": {
+  "text": "Moses sets up the tent sanctuary that Israel carries through the wilderness. A cloud covers it, and the glory of the LORD fills it.",
+  "refs": [
+   "Exod.40.17",
+   "Exod.40.18",
+   "Exod.40.34",
+   "Exod.40.36"
+  ]
+ },
+ "event:israel-crosses-the-jordan": {
+  "text": "Joshua leads the people into the land after Moses dies. The river stops flowing while the priests stand in it with the ark. Twelve stones are set up at Gilgal as a reminder.",
+  "refs": [
+   "Josh.1.2",
+   "Josh.3.16",
+   "Josh.3.17",
+   "Josh.4.19",
+   "Josh.4.20"
+  ]
+ },
+ "event:solomon-begins-the-temple": {
+  "text": "Solomon builds in Jerusalem on Mount Moriah, on the site David had chosen. Hiram of Tyre sends cedar and cypress wood.",
+  "refs": [
+   "1Kgs.5.24",
+   "1Kgs.6.1",
+   "2Chr.3.1"
+  ]
+ },
+ "event:first-temple-destroyed": {
+  "text": "Nebuchadnezzar’s captain burns the Temple, the king’s house and the houses of Jerusalem. The city walls are broken down, and many of the people are exiled to Babylon.",
+  "refs": [
+   "2Kgs.25.8",
+   "2Kgs.25.9",
+   "2Kgs.25.10",
+   "2Kgs.25.11"
+  ]
+ },
+ "event:second-temple-built": {
+  "text": "Cyrus of Persia lets the exiles return and rebuild. Work stops for a time under pressure from neighbors. The Temple is finished in the sixth year of Darius.",
+  "refs": [
+   "Ezra.1.2",
+   "Ezra.1.3",
+   "Ezra.4.4",
+   "Ezra.4.24",
+   "Ezra.6.15"
+  ]
+ },
+ "event:solomon-becomes-king": {
+  "text": "David names Solomon king while he is still alive, after his son Adonijah tries to take the throne. Solomon later asks God for an understanding heart to judge the people.",
+  "refs": [
+   "1Kgs.1.5",
+   "1Kgs.1.30",
+   "1Kgs.1.39",
+   "1Kgs.3.9"
+  ]
+ },
+ "event:david-becomes-king": {
+  "text": "David rules Judah from Hebron for seven and a half years. The tribes of Israel then make him their king too, and he rules from Jerusalem for 33 years.",
+  "refs": [
+   "2Sam.5.3",
+   "2Sam.5.5"
+  ]
+ },
+ "event:solomon-finishes-the-temple": {
+  "text": "The ark is brought into the inner room, and a cloud fills the house. Solomon prays that God will hear all who pray toward it, foreigners included.",
+  "refs": [
+   "1Kgs.6.38",
+   "1Kgs.8.6",
+   "1Kgs.8.10",
+   "1Kgs.8.30",
+   "1Kgs.8.41"
+  ]
+ },
+ "event:kingdom-divides": {
+  "text": "The people ask Rehoboam, Solomon’s son, to lighten their load, and he promises to make it heavier. The northern tribes make Jeroboam king. Judah stays with the house of David.",
+  "refs": [
+   "1Kgs.12.4",
+   "1Kgs.12.14",
+   "1Kgs.12.20"
+  ]
+ },
+ "event:scroll-found-in-the-temple": {
+  "text": "The scroll is found while the Temple is being repaired. King Josiah tears his clothes when he hears it read. He reads it to the people and removes the worship of other gods.",
+  "refs": [
+   "2Kgs.22.5",
+   "2Kgs.22.8",
+   "2Kgs.22.11",
+   "2Kgs.23.2",
+   "2Kgs.23.4"
+  ]
+ },
+ "event:josiah-killed": {
+  "text": "Josiah goes out against Pharaoh Necho, who is marching to the Euphrates. He is killed at Megiddo and buried in Jerusalem. Chronicles says Jeremiah lamented for him.",
+  "refs": [
+   "2Kgs.23.29",
+   "2Kgs.23.30",
+   "2Chr.35.25"
+  ]
+ },
+ "event:jehoiachin-exiled": {
+  "text": "Jehoiachin surrenders to Nebuchadnezzar after ruling three months. The Temple treasure, the officers and the craftsmen are taken too. His uncle Zedekiah is made king in his place.",
+  "refs": [
+   "2Kgs.24.8",
+   "2Kgs.24.12",
+   "2Kgs.24.13",
+   "2Kgs.24.14",
+   "2Kgs.24.17"
+  ]
+ },
+ "event:gedaliah-appointed": {
+  "text": "Gedaliah tells the people to stay in the land and serve Babylon. Ishmael son of Nethaniah kills him at Mizpah, and those left flee to Egypt in fear.",
+  "refs": [
+   "2Kgs.25.22",
+   "2Kgs.25.24",
+   "2Kgs.25.25",
+   "2Kgs.25.26"
+  ]
+ },
+ "event:jehoiachin-released": {
+  "text": "He is freed in the 37th year of his exile. The king of Babylon speaks kindly to him, and he eats at the king’s table for the rest of his life.",
+  "refs": [
+   "2Kgs.25.27",
+   "2Kgs.25.28",
+   "2Kgs.25.29"
+  ]
+ },
+ "event:return-under-zerubbabel": {
+  "text": "More than 42,000 people return. They set up the altar first, then lay the Temple’s foundation. The old who remember the first Temple weep, while others shout for joy.",
+  "refs": [
+   "Ezra.2.64",
+   "Ezra.3.2",
+   "Ezra.3.10",
+   "Ezra.3.12"
+  ]
+ },
+ "event:haggai-and-zechariah": {
+  "text": "Haggai asks why the people live in finished houses while the Temple lies in ruins. Zerubbabel and Joshua start building again with the prophets’ help.",
+  "refs": [
+   "Hag.1.4",
+   "Ezra.5.1",
+   "Ezra.5.2"
+  ]
+ },
+ "event:second-temple-dedicated": {
+  "text": "The people dedicate the Temple with joy and offer sacrifices for all twelve tribes. They then keep Passover.",
+  "refs": [
+   "Ezra.6.15",
+   "Ezra.6.16",
+   "Ezra.6.17",
+   "Ezra.6.19"
+  ]
+ },
+ "event:ezra-returns": {
+  "text": "Ezra is a priest and a scribe skilled in the Law of Moses. The Persian king lets him teach the law and appoint judges. He later reads it aloud to the people in Jerusalem.",
+  "refs": [
+   "Ezra.7.6",
+   "Ezra.7.25",
+   "Neh.8.2",
+   "Neh.8.3"
+  ]
+ },
+ "event:nehemiah-returns": {
+  "text": "Nehemiah is the king’s cupbearer when he hears that Jerusalem’s wall is broken. The builders work with one hand and hold a weapon in the other. The wall is finished in 52 days.",
+  "refs": [
+   "Neh.1.3",
+   "Neh.1.11",
+   "Neh.4.11",
+   "Neh.6.15"
+  ]
+ }
+}

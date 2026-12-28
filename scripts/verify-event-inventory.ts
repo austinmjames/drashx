@@ -2,13 +2,14 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { commonYears, eventInventoryIssues, type EventInventory } from "../lib/event-inventory";
+import { commonYears, eventDetailIssues, eventInventoryIssues, type EventDetails, type EventInventory } from "../lib/event-inventory";
 import type { BookFile, TextCatalog } from "./text-types";
 
 import { historicalEvents } from "../lib/research-timelines";
 
 const inventory = JSON.parse(readFileSync("data/research/event-inventory.json", "utf8")) as EventInventory;
 const jewish = JSON.parse(readFileSync("data/research/jewish-events.json", "utf8")) as EventInventory, second = JSON.parse(readFileSync("data/research/jewish-events-2.json", "utf8")) as EventInventory;
+const third = JSON.parse(readFileSync("data/research/jewish-events-3.json", "utf8")) as EventInventory, details = JSON.parse(readFileSync("data/research/event-details.json", "utf8")) as EventDetails;
 const christian = JSON.parse(readFileSync("data/research/christian-events.json", "utf8")) as EventInventory;
 const islamic = JSON.parse(readFileSync("data/research/islamic-events.json", "utf8")) as EventInventory;
 const saints = JSON.parse(readFileSync("data/research/latter-day-saint-events.json", "utf8")) as EventInventory;
@@ -16,9 +17,13 @@ const church = JSON.parse(readFileSync("data/research/church-history-events.json
 const verses = new Map((JSON.parse(readFileSync("data/texts/catalog.json", "utf8")) as TextCatalog).books.filter(book => book.work === "tanakh" || book.work === "nt" || book.work === "quran" || book.work === "book-of-mormon")
   .flatMap(book => (JSON.parse(readFileSync(`data/texts/${book.work}/${book.slug}.json`, "utf8")) as BookFile).verses.map(verse => [verse.osisId, verse.translation ?? ""] as const)));
 const check = (value: EventInventory) => eventInventoryIssues(value, osis => verses.get(osis), [...historicalEvents, ...(value === second ? jewish.events : [])]);
-assert.deepEqual(check(inventory), []); assert.deepEqual(check(jewish), []); assert.deepEqual(check(second), []); assert.deepEqual(check(christian), []); assert.deepEqual(check(islamic), []); assert.deepEqual(check(saints), []); assert.deepEqual(check(church), []);
-assert.equal(new Set([...inventory.events, ...jewish.events, ...second.events, ...christian.events, ...islamic.events, ...saints.events, ...church.events].map(event => event.id)).size, inventory.events.length + jewish.events.length + second.events.length + christian.events.length + islamic.events.length + saints.events.length + church.events.length);
+assert.deepEqual(check(inventory), []); assert.deepEqual(check(jewish), []); assert.deepEqual(check(second), []); assert.deepEqual(check(third), []); assert.deepEqual(check(christian), []); assert.deepEqual(check(islamic), []); assert.deepEqual(check(saints), []); assert.deepEqual(check(church), []);
+assert.equal(new Set([...inventory.events, ...jewish.events, ...second.events, ...third.events, ...christian.events, ...islamic.events, ...saints.events, ...church.events].map(event => event.id)).size, inventory.events.length + jewish.events.length + second.events.length + third.events.length + christian.events.length + islamic.events.length + saints.events.length + church.events.length);
 assert.deepEqual([3760, 3761, 3762, 3830, 5787].map(commonYears), [[-2, -1], [-1, 1], [1, 2], [69, 70], [2026, 2027]]);
+// Longer texts belong to a known event and rest on real verses.
+const ids = new Set([...jewish.events, ...second.events].map(event => event.id)), checkDetails = (value: EventDetails) => eventDetailIssues(value, ids, osis => verses.get(osis));
+assert.deepEqual(checkDetails(details), []);
+for (const bad of [{ "event:nobody": details["event:creation"] }, { "event:creation": { ...details["event:creation"], refs: ["Gen.99.1"] } }, { "event:creation": { ...details["event:creation"], refs: [] } }, { "event:creation": { ...details["event:creation"], text: "Too short." } }] as EventDetails[]) assert.equal(checkDetails(bad).length, 1);
 // Every number of years in the count is the number its verse gives.
 const units = ["", "a", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], tens = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 const inWords = (text: string) => { let sum = 0, part = 0; for (const word of text.toLowerCase().split(/[^a-z]+/)) { if (word === "hundred") { sum += (part || 1) * 100; part = 0; } else if (word === "fourscore" || word === "threescore") part += word === "fourscore" ? 80 : 60; else if (word === "fifteen") part += 15; else if (word === "eightieth") part += 80; else part += Math.max(0, units.indexOf(word)) + Math.max(0, tens.indexOf(word)) * 10; } return sum + part; };
@@ -33,9 +38,9 @@ for (const change of [
   event => { event.evidence = []; }, event => { event.evidence[0] = { source: "nobody", text: "570" }; }, event => { event.refs = ["S999.1.1"]; }, event => { event.id = inventory.events[1].id; }, event => { event.title = " "; },
 ] as ((event: EventInventory["events"][number]) => void)[]) assert.ok(spoil(change).length, change.toString());
 const folder = process.argv[2];
-if (folder) for (const { sources, events } of [inventory, jewish, second, christian, islamic, saints, church]) for (const event of events) for (const item of event.evidence) {
+if (folder) for (const { sources, events } of [inventory, jewish, second, third, christian, islamic, saints, church]) for (const event of events) for (const item of event.evidence) {
   if (!("source" in item)) continue;
   const text = readFileSync(join(folder, `${sources[item.source].url.split("/").at(-1)}.txt`), "utf8").replace(/\s+/g, " ");
   assert.ok(text.includes(item.text), `${event.id}: not in the source: ${item.text}`);
 }
-console.log(`Event inventory: ${inventory.events.length + jewish.events.length + second.events.length + christian.events.length + islamic.events.length + saints.events.length + church.events.length} events passed${folder ? ", quotations found in the books" : ""}.`);
+console.log(`Event inventory: ${inventory.events.length + jewish.events.length + second.events.length + third.events.length + christian.events.length + islamic.events.length + saints.events.length + church.events.length} events passed${folder ? ", quotations found in the books" : ""}.`);
