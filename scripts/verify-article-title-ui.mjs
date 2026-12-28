@@ -19,6 +19,7 @@ const rows = [];
 let writes = 0;
 let moves = 0;
 let deletes = 0;
+let relocations = 0, membershipRole = "owner", forceMoveFailure=false;
 const articleControls = process.argv.includes("--controls");
 const fixture = createServer(async (req,res) => {
   const url = new URL(req.url, "http://localhost");
@@ -33,20 +34,29 @@ const fixture = createServer(async (req,res) => {
     case "legal_documents": return send(privacyFixture);
     case "legal_acceptances": return send(["terms","privacy","acceptable-use"].map(slug=>({slug,version: slug==="privacy"?notice.version:"2026-12-14.2"})));
     case "projects": return send([project]);
-    case "project_members": return send([{ role:"owner", project_id:6, user_id:owner }]);
-    case "books": return send([{ id:1, slug:"genesis", work_id:1, osis_code:"Gen" }]);
+    case "project_members": return send([{ role:membershipRole, project_id:6, user_id:owner }]);
+    case "books": return send([{ id:1, slug:"genesis", title:"Genesis", work_id:1, osis_code:"Gen" }]);
     case "chapters": {const number=Number(eq("number")||1);return send([{ id:number, number }]);}
     case "move_intro_article": {
       const parts = [];
       for await (const chunk of req) parts.push(chunk);
       const params = JSON.parse(Buffer.concat(parts));
       assert.equal(params.p_target, null, "only step-based reorder is exposed");
+      if(forceMoveFailure)return send({code:"XX000",message:"Synthetic move error"},500);
       const current = rows.find(row => row.id === params.p_id);
       const other = rows.find(row => row.position === current.position + params.p_step);
       assert.ok(other, "movement stays inside the section");
       [current.position, other.position] = [other.position, current.position];
       moves++;
       return send(null);
+    }
+    case "relocate_intro_article": {
+      const parts=[];for await(const chunk of req)parts.push(chunk);
+      const params=JSON.parse(Buffer.concat(parts));
+      assert.equal(params.p_project,6);
+      const row=rows.find(item=>item.id===params.p_id);assert.ok(row);
+      Object.assign(row,{scope:params.p_scope,book_id:params.p_book,chapter_id:params.p_chapter,section_id:params.p_section,chapters:params.p_chapter?{number:params.p_chapter,book_id:1}:null});
+      relocations++;return send(null);
     }
     case "chapter_intro_articles":
       if(req.method==="DELETE"){
@@ -88,10 +98,108 @@ try {
   const encode=value=>Buffer.from(JSON.stringify(value)).toString("base64url");
   const expires_at=Math.floor(Date.now()/1000)+3600;
   const access_token=[encode({alg:"HS256"}),encode({sub:owner,exp:expires_at}),"fixture"].join(".");
-  for(const width of [390,1280]){
+  for(const width of process.argv.includes("--manager-detail")?[320,390,768,1280]:[390,1280]){
     const page=await browser.newPage({viewport:{width,height:870},isMobile:width<768,hasTouch:width<768});
     await page.context().addCookies([{url:base,name:"sb-127-auth-token",value:`base64-${encode({access_token,expires_at,refresh_token:"fixture",user})}`}]);
     const route=`${base}/projects/${project.slug}/commentary/genesis/1/introductions`;
+    if(process.argv.includes("--manager-detail")){
+      const manager=base+"/projects/"+project.slug+"/articles";
+      const seed=(id,title,position)=>({id,title,position,body:"Private article body",scope:"project",chapter_id:null,book_id:null,section_id:null,chapters:null,sections:null,hide_title:false,project_id:6});
+      const title="First article with a long title that wraps";
+      rows.splice(0,rows.length,seed(101,title,0),seed(102,"Second article",1));
+      membershipRole=width===768?"editor":"owner";
+      const initialMoves=moves,initialDeletes=deletes,initialLocations=relocations;
+      if(width===390||width===768)await page.addInitScript(theme=>localStorage.setItem("drashx-reader-prefs",JSON.stringify({theme})),width===390?"dark":"sepia");
+      await page.goto(manager);
+      if(width===768)await page.evaluate(()=>document.documentElement.dir="rtl");
+      const first=page.getByRole("link",{name:new RegExp(title)});
+      await first.waitFor();
+      await first.click();
+      await page.waitForURL(url=>url.searchParams.get("article")==="101");
+      await page.getByRole("link",{name:"Edit article",exact:true}).waitFor();
+      const options=page.getByRole("button",{name:"Article options",exact:true});
+      const heading=page.getByRole("heading",{name:title,exact:true});
+      assert.equal(await heading.count(),1);
+      assert.equal(await heading.evaluate(el=>el.tagName),width<768?"H1":"H2");
+      assert.equal(await page.getByRole("link",{name:"New project article",exact:true}).isVisible(),width>=768);
+      assert.equal(await page.getByRole("link",{name:"Import from Word",exact:true}).isVisible(),width>=768);
+      assert.equal(await page.getByRole("button",{name:"Move article down",exact:true}).count(),0);
+      assert.equal(await page.getByRole("button",{name:"Delete article",exact:true}).count(),0);
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+      for(const control of [options,page.getByRole("link",{name:"Edit article",exact:true})]){
+        const rect=await control.boundingBox();assert.ok(rect&&rect.width>=44&&rect.height>=44);
+      }
+      if(width===390)assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),"dark");
+      if(width===768)assert.equal(await page.evaluate(()=>document.documentElement.dataset.theme),"sepia");
+      const actions=page.getByRole("dialog",{name:"Article options",exact:true});
+      const open=async()=>{await page.waitForFunction(()=>document.querySelector('button[aria-label="Article options"]')?.getAttribute("aria-disabled")!=="true");await options.press("Enter");await actions.waitFor();};
+      await open();
+      assert.equal(await actions.getByRole("button",{name:"Move article up",exact:true}).count(),0);
+      await actions.getByRole("button",{name:"Move article down",exact:true}).waitFor();
+      await page.keyboard.press("Escape");await actions.waitFor({state:"hidden"});
+      await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Article options");
+      if(width<768){await options.tap();await actions.waitFor();}else await open();
+      await actions.getByRole("button",{name:"Delete article",exact:true}).click();
+      const confirmation=page.getByRole("dialog",{name:"Delete article?",exact:true});
+      await confirmation.waitFor();
+      assert.equal(await confirmation.getByRole("button",{name:"Cancel",exact:true}).evaluate(el=>el===document.activeElement),true);
+      await confirmation.getByRole("button",{name:"Cancel",exact:true}).click();await confirmation.waitFor({state:"hidden"});
+      await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Article options");
+      assert.equal(deletes,initialDeletes);
+      await open();
+      await actions.getByRole("button",{name:"Change location",exact:true}).click();
+      const location=page.getByRole("dialog",{name:"Change article location",exact:true});await location.waitFor();
+      const moveHere=location.getByRole("button",{name:"Move article",exact:true});
+      assert.equal(await moveHere.isDisabled(),true);
+      const type=location.getByRole("combobox",{name:"Type",exact:true});
+      await type.press("End");await type.press("Enter");
+      assert.equal(await moveHere.isDisabled(),true,"unselected portion stays invalid");
+      await type.press("Home");await type.press("Enter");
+      assert.equal(await moveHere.isDisabled(),true,"reverting to the current scope is not a move");
+      await location.getByRole("button",{name:"Close article location",exact:true}).click();
+      await location.waitFor({state:"hidden"});
+      assert.equal(relocations,initialLocations);
+      await open();
+      if(width===1280){
+        forceMoveFailure=true;await actions.getByRole("button",{name:"Move article down",exact:true}).click();
+        await actions.getByRole("alert").filter({hasText:"The article could not be moved."}).waitFor();
+        assert.equal(moves,initialMoves);forceMoveFailure=false;
+      }
+      await actions.getByRole("button",{name:"Move article down",exact:true}).click();
+      await actions.waitFor({state:"hidden"});
+      assert.equal(moves,initialMoves+1);
+      await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Article options");
+      await open();await actions.getByRole("button",{name:"Move article up",exact:true}).waitFor();
+      assert.equal(await actions.getByRole("button",{name:"Move article down",exact:true}).count(),0);
+      await actions.getByRole("button",{name:"Change location",exact:true}).click();await location.waitFor();
+      await type.press("Home");await type.press("ArrowDown");await type.press("ArrowDown");await type.press("Enter");
+      assert.equal(await moveHere.isEnabled(),true);
+      await moveHere.click();await location.waitFor({state:"hidden"});
+      await page.getByText("Genesis 1",{exact:true}).last().waitFor();
+      assert.equal(relocations,initialLocations+1);
+      assert.equal(rows.find(r=>r.id===101).scope,"chapter");
+      await page.getByRole("link",{name:"Edit article",exact:true}).click();
+      await page.waitForURL(url=>url.pathname.endsWith("/introductions/101")&&url.searchParams.get("from")==="manager");
+      await page.getByRole("textbox",{name:"Title",exact:true}).waitFor();
+      await page.getByRole("link",{name:"Back to articles",exact:true}).click();
+      await page.waitForURL(url=>url.pathname===new URL(manager).pathname&&url.searchParams.get("article")==="101");
+      await options.waitFor();
+      if(width<768){
+        await page.getByRole("link",{name:"Back to articles",exact:true}).click();
+        await first.waitFor();await first.click();await options.waitFor();
+      }
+      // A viewer may open the detail but gets no mutating controls.
+      membershipRole="viewer";await page.reload();
+      await heading.waitFor();
+      assert.equal(await options.count(),0);assert.equal(await page.getByRole("link",{name:"Edit article",exact:true}).count(),0);
+      assert.equal(await page.getByRole("link",{name:"New project article",exact:true}).count(),0);
+      membershipRole="owner";await page.reload();await options.waitFor();
+      await open();await actions.getByRole("button",{name:"Delete article",exact:true}).click();await confirmation.waitFor();
+      await confirmation.getByRole("button",{name:"Delete article",exact:true}).click();
+      await page.waitForURL(url=>!url.searchParams.has("article"));
+      assert.equal(deletes,initialDeletes+1);assert.deepEqual(rows.map(row=>row.id),[102]);
+      await page.close();console.log(width+"px article manager: detail heading, compact options, keyboard/focus, unchanged move, reorder/relocate, editor/reader permissions, actual delete and return PASS");continue;
+    }
     if(process.argv.includes("--delete-confirmation")){
       const seed=(id,title,position)=>({id,title,position,body:"A private article",scope:"chapter",chapter_id:1,book_id:null,section_id:null,hide_title:false,project_id:6});
       rows.splice(0,rows.length,seed(101,"First article",0),seed(102,"Second article",1),seed(103,"Third article",2));
@@ -138,6 +246,7 @@ try {
       const count=writes;await page.goto(edit);await form.waitFor();await baseline();await cleanBack();
       await page.goto(edit);await form.waitFor();await baseline();
       await title.fill("Changed title");await dirty();await title.fill("Existing clean article");await baseline();
+      await page.getByRole("button",{name:"Editor options",exact:true}).click();
       await hidden.check();await dirty();await hidden.uncheck();await baseline();
       await body.fill("Changed content");await dirty();const keptDraft=await body.innerText();assert.match(keptDraft,/Changed content/);await back.click();const confirmation=page.getByRole("dialog",{name:"Leave this editor?"});await confirmation.getByRole("button",{name:"Cancel",exact:true}).click();await confirmation.waitFor({state:"hidden"});assert.equal(await body.innerText(),keptDraft);
       await back.click();await confirmation.getByRole("button",{name:"Leave editor",exact:true}).click();await page.waitForURL(url=>url.pathname===new URL(manager).pathname);

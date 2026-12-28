@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {decodeLinkShare,decodeLinkShareState,approvedLinkShareData,decodeManagedLinkShares,linkShareReviewPath} from "../lib/link-share";
+import {canWithdrawLinkShare,decodeLinkShare,decodeLinkShareState,approvedLinkShareData,decodeManagedLinkShares,linkShareReviewPath} from "../lib/link-share";
 import {composePublicWorkShare} from "../lib/public-work-sharing";
 import {publicWorkPassage} from "../lib/public-work-passage";
 import {analyticsPage} from "../lib/analytics-tag";
@@ -17,3 +17,9 @@ assert.equal(decodeManagedLinkShares([{...raw,state:"shared",revision:2,visible:
 const state=decodeLinkShareState({enabled:true,can_author:true,can_owner:false,source_changed:false,revision:1,state:"pending",id,source_hash:"a".repeat(64),source:raw,snapshot:raw,visible:false});
 assert(state);assert.equal(state.snapshot?.projectTag,"ApprovedProject");assert.equal(state.visible,false);
 console.log("Individual link-only share projection, private analytics exclusion, canonical verse, article-only and consent metadata PASS");
+
+assert.equal(canWithdrawLinkShare(state),true,"pending requests can be cancelled");
+assert.equal(canWithdrawLinkShare({...state,state:"shared"}),true,"invisible links are still revocable");
+assert.equal(canWithdrawLinkShare({...state,state:"withdrawn"}),false);
+assert.equal(canWithdrawLinkShare({...state,state:"none",id:null,revision:0}),false);
+assert.equal(canWithdrawLinkShare({...state,canAuthor:false,canOwner:false}),false);

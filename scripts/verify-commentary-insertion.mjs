@@ -52,6 +52,7 @@ const sampleArticles = [
   { id: 82, project_id: 88, scope: "chapter", chapter_id: 1, book_id: null, section_id: null, title: "Creation outside the project", body: "Fixture project only.", body_doc: null, position: 0 },
 ];
 let rejectNext = false;
+let insertDisposition = null;
 let paneSaveGate=null;
 let delayedSave = null;
 const fixture = createServer(async (req, res) => {
@@ -162,6 +163,9 @@ const fixture = createServer(async (req, res) => {
       const here = notes.filter(note => note.verse_id === data.p_verse);
       const at = data.p_previous === null ? 0 : here.findIndex(note => note.id === data.p_previous) + 1;
       inserts.push(data);
+      const disposition=insertDisposition;insertDisposition=null;
+      if(disposition==="drop-before"){res.destroy();return;}
+      if(disposition==="deny")return send({code:"42501",message:"Synthetic rejected insert"},403);
       if (rejectNext) { rejectNext = false; return send({ code: "40001", message: "Position changed" }, 409); }
       if ((data.p_previous !== null && at === 0) || (here[at]?.id ?? null) !== data.p_next) return send({ code: "40001", message: "Position changed" }, 409);
       const id = 106 + inserts.length;
@@ -169,6 +173,7 @@ const fixture = createServer(async (req, res) => {
       const index = here[at] ? notes.indexOf(here[at]) : here.length ? end : notes.length;
       notes.splice(index, 0, { id, verse_id: data.p_verse, body:data.p_body, title:data.p_title, kind:data.p_style, author_id:editor,
         body_doc:data.p_document, commentary_footnotes: data.p_notes ?? [], project_commentary_discussions:[] });
+      if(disposition==="commit-drop"){res.destroy();return;}
       return send(id);
     }
     default: return send([]);
@@ -211,7 +216,91 @@ try {
   }
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()), args: bundled.args });
-  if(neutralStates){
+  if(process.argv.includes("--unconfirmed-save")){
+    for(const width of [320,390,768,1280]){
+      notes.splice(2);inserts.length=0;
+      const context=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,isMobile:width<768,reducedMotion:"reduce",colorScheme:width===390?"dark":"light",serviceWorkers:"block"});
+      await context.route("**/*",route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
+      await context.addCookies([{name:"sb-127-auth-token",value:session(editor),url:base}]);
+      const page=await context.newPage();page.setDefaultTimeout(25000);const errors=[];page.on("pageerror",error=>errors.push(error.message));
+      const route=base+"/projects/reader-fixture/commentary/genesis/1";
+      const panel=width<768?page.getByRole("dialog",{name:"Commentary",exact:true}):page.getByRole("complementary",{name:"Commentary panel"});
+      const region=panel.getByRole("region",{name:"Add commentary editor",exact:true});
+      const body=region.getByRole("textbox",{name:"Commentary",exact:true}),title=region.getByLabel("Title",{exact:true}),save=region.getByRole("button",{name:"Save commentary",exact:true});
+      const key="drashx:commentary-draft:v1:"+editor+":9:3:new";
+      const stored=()=>page.evaluate(key=>JSON.parse(sessionStorage.getItem(key)??"null")?.draft??null,key);
+      const open=async()=>{await page.locator("[data-reader-workspace]:not([aria-busy])").waitFor();await page.getByRole("button",{name:"Open commentary for Genesis 1:3",exact:true}).click();await panel.getByRole("button",{name:"Add commentary",exact:true}).click();await region.waitFor();await save.waitFor();};
+      await page.goto(route);await open();
+      await title.fill("Review title");await body.fill("Prior draft אור");
+      await page.waitForFunction(key=>sessionStorage.getItem(key)?.includes("Prior draft"),key);
+      await page.evaluate(()=>{const original=Storage.prototype.setItem;window.__rejectCommentaryStorage=true;Storage.prototype.setItem=function(k,v){if(window.__rejectCommentaryStorage&&String(k).startsWith("drashx:commentary-draft"))throw new DOMException("Synthetic quota","QuotaExceededError");return original.call(this,k,v);};});
+      await body.fill("Latest in memory λόγος");
+      await region.getByRole("status").filter({hasText:"The latest commentary draft could not be stored in this tab."}).waitFor();
+      assert.equal(await body.innerText(),"Latest in memory λόγος");
+      assert.match(JSON.stringify(await stored()),/Prior draft/);
+      await page.evaluate(()=>window.__rejectCommentaryStorage=false);
+      const text="Committed but response lost אור · λόγος";
+      await body.fill(text);await page.waitForFunction(([key,text])=>sessionStorage.getItem(key)?.includes(text),[key,text]);
+      await region.getByRole("status").filter({hasText:"The latest commentary draft could not be stored"}).waitFor({state:"hidden"});
+      insertDisposition="commit-drop";let releasePending;
+      paneSaveGate=new Promise(resolve=>{releasePending=resolve;});
+      try{
+        await save.click();
+        await region.locator("form[aria-busy=true]").waitFor();
+        assert.equal((await stored()).saveUnconfirmed,true);
+        assert.match(JSON.stringify(await stored()),/Committed but response lost/);
+      }finally{releasePending();paneSaveGate=null;}
+      const warning=region.getByRole("status").filter({hasText:"The previous save was not confirmed."});
+      await warning.waitFor();assert.equal(inserts.length,1);assert.equal(notes.filter(n=>n.body===text).length,1);
+      assert.equal(await body.innerText(),text);assert.equal((await stored()).saveUnconfirmed,true);
+      await save.click();const confirm=page.getByRole("dialog",{name:"Save another commentary?",exact:true});await confirm.waitFor();
+      const cancel=confirm.getByRole("button",{name:"Cancel",exact:true});assert.equal(await cancel.evaluate(el=>el===document.activeElement),true);
+      await cancel.click();await confirm.waitFor({state:"hidden"});assert.equal(inserts.length,1);assert.equal(await body.innerText(),text);
+      await page.reload();await open();
+      await region.getByRole("button",{name:"Recover draft",exact:true}).click();
+      await warning.waitFor();assert.equal(await title.inputValue(),"Review title");assert.equal(await body.innerText(),text);
+      assert.equal((await stored()).saveUnconfirmed,true);await save.click();await confirm.waitFor();await page.keyboard.press("Escape");await confirm.waitFor({state:"hidden"});
+      assert.equal(inserts.length,1);
+      await region.getByRole("button",{name:"Cancel",exact:true}).click();
+      await page.getByRole("dialog",{name:"Discard unsaved commentary changes?",exact:true}).getByRole("button",{name:"Discard draft",exact:true}).click();
+      await region.waitFor({state:"hidden"});assert.equal(await stored(),null);assert.equal(notes.filter(n=>n.body===text).length,1);
+      if(width===1280){
+        await panel.getByRole("button",{name:"Add commentary",exact:true}).click();await region.waitFor();
+        const second="Unconfirmed before write";await body.fill(second);
+        insertDisposition="drop-before";await save.click();await warning.waitFor();
+        assert.equal(inserts.length,2);assert.equal(notes.filter(n=>n.body===second).length,0);
+        insertDisposition="deny";await save.click();await confirm.waitFor();await confirm.getByRole("button",{name:"Save another note",exact:true}).click();
+        await region.getByRole("alert").filter({hasText:"The change could not be saved"}).waitFor();assert.equal(inserts.length,3);assert.equal((await stored()).saveUnconfirmed,true);
+        await save.click();await confirm.waitFor();await confirm.getByRole("button",{name:"Save another note",exact:true}).click();
+        await region.waitFor({state:"hidden"});assert.equal(inserts.length,4);assert.equal(notes.filter(n=>n.body===second).length,1);assert.equal(await stored(),null);
+        await panel.getByText(second,{exact:true}).waitFor();
+        // The browser itself can lose the server-action response after the
+        // RPC has succeeded. Abort the single real response, not the mutation.
+        await panel.getByRole("button",{name:"Add commentary",exact:true}).click();await region.waitFor();
+        const third="Browser response lost after commit";await body.fill(third);
+        const actionPattern="**/projects/reader-fixture/commentary/genesis/1*";
+        let actionDropped=false;
+        const intercept=async r=>{
+          if(!actionDropped&&r.request().method()==="POST"&&r.request().headers()["next-action"]){
+            const response=await r.fetch({maxRetries:0});assert(response.ok());actionDropped=true;await r.abort("failed");
+          }else await r.continue();
+        };
+        await page.route(actionPattern,intercept);
+        await save.click();await warning.waitFor();
+        assert(actionDropped);assert.equal(inserts.length,5);assert.equal(inserts.at(-1).p_body,third);assert.equal(notes.filter(n=>n.body===third).length,1);assert.equal((await stored()).saveUnconfirmed,true);
+        await page.unroute(actionPattern,intercept);
+        await save.click();await confirm.waitFor();await confirm.getByRole("button",{name:"Cancel",exact:true}).click();assert.equal(inserts.length,5);
+        await region.getByRole("button",{name:"Cancel",exact:true}).click();
+        await page.getByRole("dialog",{name:"Discard unsaved commentary changes?",exact:true}).getByRole("button",{name:"Discard draft",exact:true}).click();
+        await region.waitFor({state:"hidden"});assert.equal(await stored(),null);assert.equal(notes.filter(n=>n.body===third).length,1);
+      }
+      assert.deepEqual(errors,[]);await context.close();
+      console.log(width+"px commentary draft storage quota, committed response loss, no blind retry, recovery, deliberate discard and saved note retained PASS");
+    }
+    const context=await browser.newContext({viewport:{width:1280,height:850}});await context.addCookies([{name:"sb-127-auth-token",value:session(viewer),url:base}]);
+    const page=await context.newPage();await page.goto(base+"/projects/reader-fixture/commentary/genesis/1");await page.getByRole("button",{name:"Open commentary for Genesis 1:3",exact:true}).click();await page.getByRole("complementary",{name:"Commentary panel"}).waitFor();assert.equal(await page.getByRole("button",{name:"Add commentary",exact:true}).count(),0);await context.close();
+    console.log("Viewer excluded; deliberate retry after precommit loss and known rejection; browser action response loss guarded PASS");
+  } else if(neutralStates){
     for(const [width,colorScheme,sepia,forcedColors] of [[320,"light",false,"none"],[390,"dark",false,"none"],[768,"light",true,"none"],[1280,"dark",false,"none"],[1280,"light",false,"active"]]){
       const context=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,isMobile:width<768,colorScheme,forcedColors,reducedMotion:"reduce",serviceWorkers:"block"});
       await context.route("**/*",route=>new URL(route.request().url()).origin===base?route.continue():route.abort());
@@ -336,7 +425,7 @@ try {
       const panel=width<768?page.getByRole("dialog",{name:"Commentary",exact:true}):page.getByRole("complementary",{name:"Commentary panel"});
       const card=panel.locator("#commentary-101");
       if(width>=768)await card.hover();
-      await card.getByRole("button",{name:"Editor options",exact:true}).click();
+      await card.getByRole("button",{name:"Commentary options",exact:true}).click();
       await page.getByRole("dialog",{name:"Commentary actions",exact:true}).getByRole("button",{name:"Edit commentary",exact:true}).click();
       const composer=panel.getByRole("region",{name:"Edit commentary editor",exact:true});
       const body=composer.getByRole("textbox",{name:"Commentary",exact:true});
@@ -371,7 +460,7 @@ try {
           if(!await card.isVisible())await page.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true}).click();
           if(await composer.isVisible()) return;
           if(width>=768)await card.hover();
-          await card.getByRole("button",{name:"Editor options",exact:true}).click();
+          await card.getByRole("button",{name:"Commentary options",exact:true}).click();
           await page.getByRole("dialog",{name:"Commentary actions",exact:true}).getByRole("button",{name:"Edit commentary",exact:true}).click();
           await composer.waitFor();
         };
@@ -1028,6 +1117,8 @@ try {
     const visibleList = () => page.locator("[data-commentary-order-item]:visible").evaluateAll(items => items.map(item => Number(item.dataset.commentaryOrderItem)));
     if (id === viewer) {
       await verse(1);
+      // The viewer's asynchronously opened panel must be visible before checking permission controls.
+      await page.locator("[data-commentary-order-item]:visible").first().waitFor();
       assert.equal(await page.locator("[data-commentary-insert]:visible").count(), 0);
       assert.ok((await visibleList()).length > 0);
       assert.equal(await page.getByRole("button",{name:"Reference article",exact:true}).count(),0);
@@ -1207,6 +1298,7 @@ try {
     await verse(1);
     const note = scope.locator("#commentary-101");
     const hiddenNote = scope.locator("#commentary-102");
+    if(width>=768)await note.hover(); // Existing desktop controls reveal on hover or focus.
     await note.getByRole("button", { name: "Commentary options" }).click();
     await page.getByRole("dialog", {name:"Commentary actions",exact:true}).getByRole("button", { name: "Edit commentary", exact: true }).click();
     const content = note.getByRole("textbox", { name: "Commentary", exact: true });
@@ -1259,8 +1351,11 @@ try {
     const insertionRow = page.locator("[data-commentary-gap]:visible").nth(1);
     const row = await insertionRow.boundingBox();
     const target = await insertionRow.getByRole("button").boundingBox();
-    assert.ok(row && row.height <= 26 && target && target.width >= 44 && target.height >= 44,
-      `Compact spacing should retain a 44 px target (${JSON.stringify({row,target})})`);
+    // #721 intentionally gives the touch row the full target height; the
+    // compact overlapping gap is desktop-only. Preserve both size contracts.
+    const touchLayout=await page.evaluate(()=>innerWidth<768);
+    assert.ok(row && (touchLayout?row.height>=44&&row.height<=45:row.height<=26) && target && target.width >= 44 && target.height >= 44,
+      `Responsive spacing should retain a 44 px target (${JSON.stringify({row,target})})`);
     // The add control can be far below the first screen on a busy verse.
     // On open, its full-panel editor must cover the current viewport, not scroll away above it.
     await scope.getByRole("button", { name: "View more", exact: true }).first().click();

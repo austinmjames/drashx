@@ -16,6 +16,8 @@ export type CommentaryDraft = {
   style: string;
   end: string;
   footnotes: unknown[];
+  /** A create request was sent but no definitive outcome was received. */
+  saveUnconfirmed?: true;
 };
 
 const prefix = "drashx:commentary-draft:v1:";
@@ -42,13 +44,14 @@ function isDraft(value: unknown): value is CommentaryDraft {
     typeof row.title === "string" && row.title.length <= 200 &&
     typeof row.style === "string" && /^[a-z-]{1,32}$/.test(row.style) &&
     typeof row.end === "string" && /^\d{0,4}$/.test(row.end) &&
+    (row.saveUnconfirmed === undefined || row.saveUnconfirmed === true) &&
     Array.isArray(row.footnotes) && row.footnotes.length <= 100 &&
     doc?.type === "doc" && Array.isArray(doc.content);
 }
 
 export function keepCommentaryDraft(storage: DraftStorage, scope: CommentaryDraftScope, draft: CommentaryDraft, now = Date.now()): boolean {
   const key = scopedKey(scope);
-  if (!key || !isDraft(draft) || !Number.isFinite(now) || now <= 0) return false;
+  if (!key || !isDraft(draft) || (scope.entryId !== null && draft.saveUnconfirmed) || !Number.isFinite(now) || now <= 0) return false;
   try {
     const encoded = JSON.stringify({ updatedAt: now, draft });
     if (bytes(encoded) > maxBytes) return false;
@@ -72,7 +75,7 @@ export function recoverCommentaryDraft(storage: DraftStorage, scope: CommentaryD
     if (bytes(stored) <= maxBytes) {
       const value = JSON.parse(stored);
       if (typeof value?.updatedAt === "number" && value.updatedAt > 0 && value.updatedAt <= now &&
-        now - value.updatedAt <= maxAge && isDraft(value.draft)) return value.draft;
+        now - value.updatedAt <= maxAge && isDraft(value.draft) && (scope.entryId === null || !value.draft.saveUnconfirmed)) return value.draft;
     }
   } catch { /* Bad data or unavailable storage never blocks opening a clean editor. */ }
   discardCommentaryDraft(storage, scope);

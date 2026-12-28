@@ -10,6 +10,21 @@ export const isWorkKind=(v:unknown):v is WorkKind=>v==="commentary"||v==="articl
 export const isPublicWorkId=(v:unknown):v is string=>typeof v==="string"&&publicProjectIdPattern.test(v);
 const bound=(v:unknown,n:number):v is string=>typeof v==="string"&&v.trim().length>0&&[...v].length<=n;
 const byline=(v:unknown):v is string|null=>v===null||bound(v,80);
+export type PublicationMenuLabel = "Publish" | "Unpublish" | "Review publication";
+export type PublicationMenuResult = {ok:true;label:PublicationMenuLabel|null}|{ok:false};
+/** The exact work-state RPC remains authoritative for publication eligibility.
+ * A menu link opens review; it never grants a publication capability. */
+export function commentaryPublicationMenuLabel(state:WorkState|null):PublicationMenuLabel|null{
+ if(!state||(!state.canAuthor&&!state.canOwner))return null;
+ if(state.state==="published")return state.id?"Unpublish":null;
+ if(state.state==="pending")return state.id?"Review publication":null;
+ return state.canAuthor&&state.enabled&&state.projectVisible?"Publish":null;
+}
+/** Existing cheap chapter capabilities identify only possible candidates; the
+ * menu checks exact project visibility/author state when the user opens it. */
+export function commentaryPublicationMenuCandidate(isAuthor:boolean,isOwner:boolean,enabled:boolean,state:ManagedWork["state"]|undefined):boolean{
+ return (isAuthor&&enabled)||((isAuthor||isOwner)&&(state==="pending"||state==="published"));
+}
 export const publicWorkPath=(id:string)=>"/published-works/"+id;
 export const workReviewPath=(slug:string,kind:WorkKind,id:number)=>"/projects/"+encodeURIComponent(slug)+"/publication/"+kind+"/"+id;
 export function decodeSnapshot(value:unknown):WorkSnapshot|null{

@@ -12,3 +12,9 @@ export function parseBrowseTradition(value: unknown): TraditionId | null {
 export function preferredBrowseTradition(projectTradition: unknown, userNaming: ReaderNaming): TraditionId | null {
   return parseBrowseTradition(projectTradition) ?? (userNaming === "jewish" ? "judaism" : userNaming === "christian" ? "christianity" : null);
 }
+
+/** Book export inherits an explicitly chosen project religion before personal reader settings. */
+export function projectExportNaming(projectTradition: unknown, personal: ReaderNaming): ReaderNaming {
+  const tradition = parseBrowseTradition(projectTradition);
+  return tradition === "judaism" ? "jewish" : tradition === "christianity" ? "christian" : personal;
+}

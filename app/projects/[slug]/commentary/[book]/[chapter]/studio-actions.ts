@@ -3,6 +3,7 @@ import { nestedRepliesAvailable } from "@/lib/reply-thread-feature";
 import { parseMentionTargets, mentionsInBody, validReviewId } from "@/lib/personal-review";
 import { parseArticleReference } from "@/lib/article-reference";
 import type { CommentaryNode } from "@/lib/commentary-document";
+import { definiteCommentaryRejection } from "@/lib/commentary-save-outcome";
 import { parseCommentaryPlacement } from "@/lib/commentary-placement";
 import {translationDraftAvailable} from "@/lib/translation-draft-feature";
 import {normalizeNamedTranslation,positiveNamedId,parseNamedTranslationMetadata} from "@/lib/named-project-translations";
@@ -15,7 +16,7 @@ import { canChangeProjectPost, canEditVersePost, canDeleteProjectCommentary, can
 import { normalizeStudioDocument, studioFootnotes } from "@/lib/studio-document";
 import { commentaryContext, commentaryHref, type CommentaryRoute } from "./context";
 
-export type StudioResult = { ok: boolean; message: string; positionConflict?: boolean; commentaryId?: number;/** The response carries the refreshed page. */pageRefreshed?:boolean;translationCoverage?:import("@/lib/reader-coverage").TranslationCoverageChange };
+export type StudioResult = { ok: boolean; message: string; positionConflict?: boolean; saveUnconfirmed?: boolean; commentaryId?: number;/** The response carries the refreshed page. */pageRefreshed?:boolean;translationCoverage?:import("@/lib/reader-coverage").TranslationCoverageChange };
 
 export async function mutateStudio(route: CommentaryRoute, form: FormData): Promise<StudioResult> {
   const { supabase, user, project, book, chapter, access, catalog, number } = await commentaryContext(route);
@@ -235,14 +236,17 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
       const placement = placementRequested && entry == null && field("placement") === "anchored" ? parseCommentaryPlacement(form) : null;
       if (placementRequested && !placement) return error("Choose a valid position for your commentary.");
       const outcome = placement
-        ? await supabase.rpc("studio_insert_commentary", { ...args, p_previous: placement.previous, p_next: placement.next })
-        : await supabase.rpc("studio_save_commentary", { ...args, p_entry: entry });
+        ? await supabase.rpc("studio_insert_commentary", { ...args, p_previous: placement.previous, p_next: placement.next }).retry(false)
+        : await supabase.rpc("studio_save_commentary", { ...args, p_entry: entry }).retry(false);
       if (placement && outcome.error?.code === "40001") return {
         ok: false, message: "The note order changed while you were writing. Choose a new position to keep your draft.", positionConflict: true,
       };
       if (placement && ["PGRST202", "42883"].includes(outcome.error?.code ?? "")) {
         return error("Saving at a chosen position is not available yet. Your draft is still here.");
       }
+      if (entry == null && outcome.error && !definiteCommentaryRejection(outcome.error.code)) return {
+        ok:false, saveUnconfirmed:true, message:"The save could not be confirmed. Check the commentary list before trying again.",
+      };
       if (placement && !outcome.error && typeof outcome.data === "number" && Number.isSafeInteger(outcome.data)) commentaryId = outcome.data;
       failed = Boolean(outcome.error);
       message = "Commentary saved.";

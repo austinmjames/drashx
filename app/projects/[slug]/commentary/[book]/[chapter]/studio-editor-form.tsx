@@ -98,6 +98,11 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
   const [localDraftBaseline] = useState(() => draftBaseline);
   const [draftReady, setDraftReady] = useState(false);
   const [recovered, setRecovered] = useState<CommentaryDraft | null>(null);
+  const [commentaryStoreError,setCommentaryStoreError]=useState(false);
+  const [saveUnconfirmed,setSaveUnconfirmed]=useState(false);
+  const saveUnconfirmedRef=useRef(false);
+  const retryConfirming=useRef(false);
+  function markUnconfirmed(value:boolean){saveUnconfirmedRef.current=value;setSaveUnconfirmed(value);}
   const [draftVersion, touchDraft] = useState(0);
   const [commentaryOriginal,setCommentaryOriginal] = useState<string | null>(null);
   const [draftTitle,setDraftTitle]=useState(title??"");
@@ -228,10 +233,13 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
     if (localDraftScope && storage) discardCommentaryDraft(storage,localDraftScope);
     setRecovered(null);
     setShowOlder(false);
+    setCommentaryStoreError(false);
+    markUnconfirmed(false);
   }
   function restoreDraft() {
     if (!recovered || !editor || recovered.baseline !== draftBaseline) return;
 
+    markUnconfirmed(entry==null&&recovered.saveUnconfirmed===true);
     setDraftTitle(recovered.title);
     if (["lemma","note","callout"].includes(recovered.style)) setNoteType(recovered.style);
     if (advanced.current) {
@@ -269,24 +277,39 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
   const commentarySnapshot = !translation && commentaryDoc ? {title:draftTitle,style:noteType,end:endChoices?endVerse:draftEnd,document:commentaryDoc.toJSON(),notes}:null;
   const initialEnd = endChoices ? (endChoices.some(choice=>choice.value===end)?String(end):"") : (end==null?"":String(end));
   const metadataDirty = draftTitle !== (title??"") || noteType !== (style??"lemma") || (endChoices?endVerse:draftEnd) !== initialEnd;
-  const commentaryDirty = !translation && Boolean(recovered || metadataDirty || (commentaryOriginal!==null && commentarySnapshot && JSON.stringify(commentarySnapshot)!==commentaryOriginal));
-  const persistCommentary = () => {
+  const commentaryDirty = !translation && Boolean(recovered || saveUnconfirmed || metadataDirty || (commentaryOriginal!==null && commentarySnapshot && JSON.stringify(commentarySnapshot)!==commentaryOriginal));
+  function storeSubmittedDraft(draft:CommentaryDraft,uncertain:boolean){
+    if(!localDraftScope||!localDraftBaseline)return;
+    const storage=commentaryDraftStorage();
+    const clean={...draft};delete clean.saveUnconfirmed;
+    const kept=storage?keepCommentaryDraft(storage,localDraftScope,{...clean,...(uncertain?{saveUnconfirmed:true as const}:{})}):false;
+    // If a quota/size failure leaves an older recoverable note, guard that
+    // older copy too rather than silently treating the previous save as safe.
+    if(!kept&&uncertain&&storage){
+      const prior=recoverCommentaryDraft(storage,localDraftScope);
+      if(prior)keepCommentaryDraft(storage,localDraftScope,{...prior,saveUnconfirmed:true});
+    }
+    setCommentaryStoreError(!kept);
+  }
+  const persistCommentary = (feedback=false) => {
     if (!localDraftScope || !localDraftBaseline || !draftReady || recovered || translation || !editor || editor.isDestroyed || commentaryClosed.current || submitting.current) return false;
     const storage = commentaryDraftStorage();
-    if (!storage) return false;
-    if (!commentaryDirty) {discardCommentaryDraft(storage,localDraftScope);return true;}
+    if (!storage) {if(feedback&&commentaryDirty)setCommentaryStoreError(true);return false;}
+    if (!commentaryDirty&&!saveUnconfirmedRef.current) {discardCommentaryDraft(storage,localDraftScope);if(feedback)setCommentaryStoreError(false);return true;}
     const snapshot=commentarySnapshot;
     if(!snapshot)return false;
     try {
       const packed=packCommentaryFootnotes(snapshot.document,notes);
-      return keepCommentaryDraft(storage,localDraftScope,{baseline:localDraftBaseline,title:snapshot.title,style:snapshot.style,end:snapshot.end,footnotes:packed.notes,document:packed.document});
-    } catch { return false; }
+      const kept=keepCommentaryDraft(storage,localDraftScope,{baseline:localDraftBaseline,title:snapshot.title,style:snapshot.style,end:snapshot.end,footnotes:packed.notes,document:packed.document,...(entry==null&&saveUnconfirmedRef.current?{saveUnconfirmed:true as const}:{})});
+      if(feedback)setCommentaryStoreError(!kept);
+      return kept;
+    } catch {if(feedback)setCommentaryStoreError(true);return false;}
   };
   const commentFlush=useRef(persistCommentary);
   useLayoutEffect(()=>{commentFlush.current=persistCommentary;});
   useLayoutEffect(()=>{
-    if (!translation && (draftVersion || commentaryDirty) && !pending) commentFlush.current();
-  },[translation,draftVersion,commentaryDirty,draftReady,notes,noteType,endVerse,prose,pending]);
+    if (!translation && (draftVersion || commentaryDirty || saveUnconfirmed) && !pending) commentFlush.current(true);
+  },[translation,draftVersion,commentaryDirty,draftReady,notes,noteType,endVerse,prose,pending,saveUnconfirmed]);
   useEffect(()=>{
     if (translation || (!commentaryDirty && !pending)) return;
     const protect=(event:BeforeUnloadEvent)=>{
@@ -373,10 +396,20 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
     setRemoval(current => current ?? { count, apply });
   }
 
-  function submit(event: FormEvent<HTMLFormElement>) {
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
+    if(submitting.current||retryConfirming.current||positionNeedsChoice||recovered||(localDraftScope&&!draftReady)||(translation&&(translationBlocked||resetPending)))return;
+    const priorUnconfirmed=!translation&&entry==null&&saveUnconfirmedRef.current;
+    if(priorUnconfirmed){
+      retryConfirming.current=true;
+      let accepted=false;
+      try{accepted=await confirmDiscard({title:"Save another commentary?",description:"The previous save was not confirmed. Check the commentary list first. Saving again could create a duplicate.",action:"Save another note"},form.querySelector<HTMLButtonElement>("button[type=submit]"));}
+      finally{retryConfirming.current=false;}
+      if(!accepted||!form.isConnected||submitting.current)return;
+    }
     const data = new FormData(form);
+    let submittedCommentary:CommentaryDraft|null=null;
     if (adminEditConfirmed) data.set("adminEditConfirmed", "1");
     if(submitting.current || positionNeedsChoice || recovered || (localDraftScope && !draftReady) || (translation&&(translationBlocked||resetPending))) return;
     data.set("op", op);
@@ -417,12 +450,11 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
         data.set("document", JSON.stringify(packed.document));
         // Keep the exact submitted draft before freezing or awaiting the server.
         // A rejected request (or a tab closing while saving) must not lose it.
-        const storage = commentaryDraftStorage();
-        if (storage && localDraftScope && localDraftBaseline) keepCommentaryDraft(storage, localDraftScope, {
-          baseline: localDraftBaseline, title: String(data.get("title") ?? ""),
-          style: noteType, end: String(data.get("end") ?? ""), footnotes: packed.notes,
-          document: packed.document,
-        });
+        if(localDraftBaseline){
+          submittedCommentary={baseline:localDraftBaseline,title:String(data.get("title")??""),style:noteType,end:String(data.get("end")??""),footnotes:packed.notes,document:packed.document};
+          storeSubmittedDraft(submittedCommentary,entry==null);
+        }
+        if(entry==null)markUnconfirmed(true);
       } catch { setFootnoteError("Check the footnotes. Each needs text, and a document can have at most 100."); return; }
     }
     submitting.current=true;
@@ -433,11 +465,18 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
         const result = await action(data);
         if (result.ok) {
           const storage = commentaryDraftStorage();
-          if (!translation) commentaryClosed.current=true;
+          if (!translation) {commentaryClosed.current=true;markUnconfirmed(false);setCommentaryStoreError(false);}
           if (localDraftScope && storage) discardCommentaryDraft(storage,localDraftScope);
           if(translationScope){translationClosed.current=true;clearTranslation();}
         }
-        if (!translation && !result.ok) refocusFailedSave.current = true;
+        if (!translation && !result.ok) {
+          refocusFailedSave.current=true;
+          if(entry==null){
+            const uncertain=priorUnconfirmed||result.saveUnconfirmed===true;
+            markUnconfirmed(uncertain);
+            if(submittedCommentary)storeSubmittedDraft(submittedCommentary,uncertain);
+          }
+        }
         onResult(result);
         if (result.ok) {
           if (refreshCommentary && !translation) {
@@ -446,7 +485,11 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
         }
       } catch {
         if (!translation) refocusFailedSave.current = true;
-        onResult({ ok: false, message: "The change could not be saved. Try again." });
+        if(!translation&&entry==null){
+          markUnconfirmed(true);
+          if(submittedCommentary)storeSubmittedDraft(submittedCommentary,true);
+          onResult({ok:false,saveUnconfirmed:true,message:"The save could not be confirmed. Check the commentary list before trying again."});
+        }else onResult({ ok: false, message: "The change could not be saved. Try again." });
       } finally {submitting.current=false;}
     });
   }
@@ -477,7 +520,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
   function renderForm({button,list}: {button?:ReactNode; list?:ReactNode}) { return <>
       {recovered && <StatusNotice tone="warning">
         <div ref={recovery} className="grid gap-2">
-          <p>{recovered.baseline === draftBaseline ? "An unsaved draft is available in this tab." : "The saved note changed. Review the older draft before using it."}</p>
+          <p>{recovered.baseline === draftBaseline ? (recovered.saveUnconfirmed?"A previous save was not confirmed. Recover the draft, but check the commentary list before saving again.":"An unsaved draft is available in this tab.") : "The saved note changed. Review the older draft before using it."}</p>
           <div className="flex flex-wrap gap-2">
             {recovered.baseline === draftBaseline
               ? <button type="button" disabled={!editor} className={accountSecondaryButtonClass} onClick={restoreDraft}>Recover draft</button>
@@ -497,6 +540,8 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
         </div>
         {translationOlder&&<label className="grid gap-1">Recovered draft text<textarea readOnly dir="auto" rows={5} className={accountControlClass} value={[translationRecovery.body,...translationRecovery.notes.map(note=>`${note.sort_order}. ${footnotePlainText(note.body)}`)].join("\n\n")}/></label>}
       </div></StatusNotice>}
+      {!translation&&commentaryStoreError&&<StatusNotice tone="warning">The latest commentary draft could not be stored in this tab. Keep the editor open or copy your text.</StatusNotice>}
+      {!translation&&entry==null&&saveUnconfirmed&&!pending&&!recovered&&<StatusNotice tone="warning">The previous save was not confirmed. Check the commentary list before saving again to avoid a duplicate.</StatusNotice>}
       {translationStoreError&&<StatusNotice tone="warning">The latest translation draft could not be stored in this tab. Keep the editor open or copy your text.</StatusNotice>}
       <form data-dx-authoring-editor data-dx-commentary-editor={!translation||undefined} data-dx-authoring-dirty={translation ? (translationScope?translationDirty:undefined) : commentaryDirty} aria-busy={pending||resetPending||!translationReady} ref={formRef} onSubmit={submit} onChange={!translation ? () => touchDraft(value=>value+1) : undefined} className={translation || fullPanel ? "grid min-w-0 gap-3" : "mt-2 grid min-w-0 gap-3"}>
         <fieldset disabled={pending || resetPending || Boolean(recovered)||translationBlocked} inert={Boolean(recovered)||translationBlocked||(!translation&&pending)} className="grid min-w-0 gap-3">

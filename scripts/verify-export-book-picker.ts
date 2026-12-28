@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {projectExportNaming} from "../lib/project-browse-tradition";
 import { displayExportBook, exportBookGroups, exportBookMatches, namedExportTaxonomy, parseExportBookCoverage } from "../lib/export-book-picker";
 import { defaultsForExport, parseExportOptions } from "../lib/project-export-options";
 import type { BookChoiceNode } from "../app/projects/new/project-book-taxonomy";
@@ -45,3 +46,10 @@ const named=parseExportOptions({...options,bookNaming:"christian"},catalog);
 assert.equal(typeof named==="string"?named:named.bookNaming,"christian");
 assert.equal(typeof parseExportOptions({...options,bookNaming:"unknown"},catalog),"string");
 console.log("Export book filters use project coverage, retain canonical groups, and honor Christian/Jewish names.");
+
+assert.equal(projectExportNaming("judaism","christian"),"jewish");
+assert.equal(projectExportNaming("christianity","jewish"),"christian");
+assert.equal(projectExportNaming(null,"neutral"),"neutral");
+assert.equal(projectExportNaming(null,"jewish"),"jewish");
+assert.equal(projectExportNaming("unrecognized","christian"),"christian");
+assert.equal(options.bookNaming,undefined,"default stays inherited");

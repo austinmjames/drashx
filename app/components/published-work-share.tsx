@@ -19,9 +19,12 @@ function readShare(value:unknown,url:string):PublicShareData|null{
 }
 export function PublishedWorkShareDialog({url,onClose,shareData,workKind}:{url:string;onClose:()=>void;shareData?:PublicShareData;workKind?:WorkKind}){
  const close=useRef<HTMLButtonElement>(null),link=useRef<HTMLInputElement>(null),draftRef=useRef<HTMLTextAreaElement>(null);
+ const [nativeFailed,setNativeFailed]=useState(false);
  const [message,setMessage]=useState(""),[data,setData]=useState<PublicShareData|null>(null),[loading,setLoading]=useState(true);
  const [religion,setReligion]=useState(""),[includeProject,setIncludeProject]=useState(true),[text,setText]=useState("");
  const initialKind=shareData?.kind??workKind;
+ const linkOnly=shareId(url)?.route==="shared-works";
+ const linkLabel=linkOnly?"Share link":"Public link";
  useEffect(()=>{
   const id=shareId(url);const ctrl=new AbortController();let active=true;
   async function fetchApproved(){
@@ -29,12 +32,12 @@ export function PublishedWorkShareDialog({url,onClose,shareData,workKind}:{url:s
     if(!id)throw Error("Invalid share");
     const r=await fetch("/api/"+id.route+"/"+id.id+"/share",{cache:"no-store",signal:ctrl.signal});
     const safe=r.ok?readShare(await r.json(),url):null;
-    if(active){setData(safe);setReligion(safe?.religionTag??"");setText(safe?composePublicWorkShare(safe,{includeProject:true,religion:safe.religionTag??""}):"");setMessage(safe?"":"This public copy is no longer available.");}
-   }catch{if(active)setMessage("The public copy could not be verified. Try reopening the share options.");}
+    if(active){setData(safe);setReligion(safe?.religionTag??"");setText(safe?composePublicWorkShare(safe,{includeProject:true,religion:safe.religionTag??""}):"");setMessage(safe?"":linkOnly?"This shared copy is no longer available.":"This public copy is no longer available.");}
+   }catch{if(active)setMessage("The approved copy could not be verified. Try reopening the share options.");}
    finally{if(active)setLoading(false);}
   }
   void fetchApproved();return()=>{active=false;ctrl.abort();};
- },[url]);
+ },[url,linkOnly]);
  function applyTags(nextReligion:string,nextProject:boolean){
   if(!data)return;
   const old=composePublicWorkShare(data,{religion,includeProject});
@@ -43,16 +46,17 @@ export function PublishedWorkShareDialog({url,onClose,shareData,workKind}:{url:s
   setReligion(nextReligion);setIncludeProject(nextProject);
  }
  async function copy(value:string,field:HTMLInputElement|HTMLTextAreaElement|null,label:string){
-  try{await navigator.clipboard.writeText(value);setMessage(label+" copied.");}catch{field?.focus();field?.select();setMessage("Select and copy the "+label.toLowerCase()+".");}
+  try{await navigator.clipboard.writeText(value);setMessage(label+" copied.");}catch{field?.focus();field?.select();setMessage(label==="Share text"?"Copy the selected text, then copy the link separately.":"Select and copy the link.");}
  }
  async function share(){
   if(!data)return;const result=await nativePublicWorkShare(typeof navigator.share==="function"?navigator.share.bind(navigator):undefined,data,text);
-  if(result==="fallback")setMessage("Use Copy share text or open the social composer.");
+  if(result==="fallback"){setNativeFailed(true);setMessage("Use Copy share text or open the social composer.");}
   else if(result==="shared")onClose();
  }
  const kind=data?.kind??initialKind??"commentary";
- return <ModalDialog title={"Share public "+kind} initialFocus={close} onClose={onClose}
-  description="This link opens only the approved public copy, not the private project or its other content."
+ const nativeAvailable=Boolean(data&&!nativeFailed&&typeof navigator!=="undefined"&&typeof navigator.share==="function");
+ return <ModalDialog title={linkOnly?"Share "+kind+" by link":"Share public "+kind} initialFocus={close} onClose={onClose}
+  description={linkOnly?"Anyone with this link can read the approved copy. It is not listed in DrashX search; the project and other content stay private.":"This link opens only the approved public copy, not the private project or its other content."}
   footer={<button ref={close} type="button" onClick={onClose} className={actionButtonClass("quiet")} aria-label="Close share options">Close</button>}>
   <div className="mt-3 grid min-w-0 gap-3">
   {loading?<div aria-busy="true" aria-label="Loading public share" className="grid gap-2"><Skeleton className="h-32 w-full"/><Skeleton className="h-11 w-full"/></div>:data&&<>
@@ -62,8 +66,8 @@ export function PublishedWorkShareDialog({url,onClose,shareData,workKind}:{url:s
       {data.projectTag&&<label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" checked={includeProject} onChange={e=>applyTags(religion,e.target.checked)} className="size-5"/> Include {data.projectTag}</label>}
       <button type="button" className="flex min-h-11 w-fit items-center gap-2 text-sm font-medium text-fg-primary" onClick={()=>{setText(composePublicWorkShare(data,{religion,includeProject}));setMessage("Suggested share text restored.");}}><RotateCcw aria-hidden="true" className="size-4"/> Reset suggested text</button>
     </div>
-    <label className="grid min-w-0 gap-1 text-sm">Public link<input ref={link} value={data.url} readOnly className={accountControlClass+" min-w-0"} onFocus={e=>e.currentTarget.select()}/></label>
-    <div className="flex flex-wrap gap-2"><button type="button" className={accountButtonClass} onClick={()=>void share()}><Share2 aria-hidden="true" className="size-4"/> Share</button><button type="button" className={accountSecondaryButtonClass} onClick={()=>void copy(text+"\n\n"+data.url,draftRef.current,"Share text")}><Copy aria-hidden="true" className="size-4"/> Copy share text</button><button type="button" className={accountSecondaryButtonClass} onClick={()=>void copy(data.url,link.current,"Public link")}><Copy aria-hidden="true" className="size-4"/> Copy link</button><a className={accountSecondaryButtonClass} href={xPublicWorkShareUrl(data,text)} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden="true" className="size-4"/> Share on X</a></div>
+    <label className="grid min-w-0 gap-1 text-sm">{linkLabel}<input ref={link} value={data.url} readOnly className={accountControlClass+" min-w-0"} onFocus={e=>e.currentTarget.select()}/></label>
+    <div className="flex flex-wrap gap-2">{nativeAvailable&&<button type="button" className={accountButtonClass} onClick={()=>void share()}><Share2 aria-hidden="true" className="size-4"/> Share</button>}<button type="button" className={nativeAvailable?accountSecondaryButtonClass:accountButtonClass} onClick={()=>void copy(text+"\n\n"+data.url,draftRef.current,"Share text")}><Copy aria-hidden="true" className="size-4"/> Copy share text</button><button type="button" className={accountSecondaryButtonClass} onClick={()=>void copy(data.url,link.current,linkLabel)}><Copy aria-hidden="true" className="size-4"/> Copy link</button><a className={accountSecondaryButtonClass} href={xPublicWorkShareUrl(data,text)} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden="true" className="size-4"/> Share on X</a></div>
   </>}
   <p role="status" className="text-sm text-fg-secondary">{message}</p></div>
  </ModalDialog>;

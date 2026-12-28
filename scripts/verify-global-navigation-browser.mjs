@@ -37,7 +37,8 @@ const focusFixture=process.argv.includes("--dec23-focus");
 const delayedFixture=process.argv.includes("--delayed-interaction");
 const mobileProjectHeaderFixture=process.argv.includes("--mobile-project-header");
 const activeResearchFixture=process.argv.includes("--active-research-project");
-const contextFixture=activeResearchFixture||mobileProjectHeaderFixture||delayedFixture||focusFixture||process.argv.includes("--mobile-parity")||process.argv.includes("--mobile-avatar")||process.argv.includes("--sidebar-edge")||process.argv.includes("--resources-directory")||process.argv.includes("--project-resume");
+const wideReaderFixture=process.argv.includes("--wide-reader");
+const contextFixture=wideReaderFixture||activeResearchFixture||mobileProjectHeaderFixture||delayedFixture||focusFixture||process.argv.includes("--mobile-parity")||process.argv.includes("--mobile-avatar")||process.argv.includes("--sidebar-edge")||process.argv.includes("--resources-directory")||process.argv.includes("--project-resume");
 // Model the expanded profile schema while remaining compatible with the
 // legacy release candidate, which never requests these columns/RPCs.
 const profileSchemaDefaults=()=>({show_bio_public:false,show_status_public:false,
@@ -593,6 +594,57 @@ if(activeResearchFixture){
   }finally{await c.close();}
  }
  assert.equal(profileWrites,0,"navigation never saves a profile recipe");
+ }else if(wideReaderFixture){
+ for(const [width,scale,colorScheme,dir] of [[320,100,"light","ltr"],[390,100,"dark","ltr"],[768,100,"light","ltr"],[1280,100,"dark","ltr"],[1440,100,"light","ltr"],[1600,100,"dark","ltr"],[1920,100,"light","ltr"],[720,200,"light","ltr"],[1440,200,"dark","ltr"],[1440,200,"light","rtl"]].filter(([width,scale])=>!process.env.DRASHX_TEST_WIDTH||width===Number(process.env.DRASHX_TEST_WIDTH)&&scale===Number(process.env.DRASHX_TEST_SCALE??200))){
+  const c=await browser.newContext({viewport:{width,height:950},colorScheme,hasTouch:width<768,reducedMotion:"reduce",serviceWorkers:"block"});
+  await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+  const p=await c.newPage();p.setDefaultTimeout(20000);const errors=[];p.on("pageerror",e=>errors.push(e.message));
+  try{
+   await p.goto(base+"/projects/search-fixture/commentary/joel/2?v=3");
+   const content=p.locator("[data-reader-content]").first();await content.waitFor();
+   await p.evaluate(({scale,dir})=>{document.documentElement.style.fontSize=scale+"%";document.documentElement.dir=dir;},{scale,dir});
+   const trigger=p.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true});
+   await trigger.waitFor();const geometry=await trigger.evaluate(el=>{
+    const b=el.getBoundingClientRect(), badge=el.querySelector("[data-project-badge]").getBoundingClientRect(),chevron=el.querySelector("svg.lucide-chevron-down")?.getBoundingClientRect();
+    return {trigger:b.toJSON(),badge:badge.toJSON(),chevron:chevron?.toJSON(),rootWidth:document.documentElement.scrollWidth,viewport:innerWidth};
+   });
+   console.log(width,scale,dir,JSON.stringify(geometry));
+   assert(geometry.badge.left>=geometry.trigger.left-1&&geometry.badge.right<=geometry.trigger.right+1,"project artwork fits target");
+   if(geometry.chevron){assert(geometry.chevron.left>=geometry.trigger.left-1&&geometry.chevron.right<=geometry.trigger.right+1,"chevron fits target");assert(geometry.badge.right<=geometry.chevron.left+1||geometry.chevron.right<=geometry.badge.left+1,"no artwork/chevron overlap");}
+   assert(geometry.rootWidth<=geometry.viewport,"no page overflow");
+   await trigger.press("Enter");const menu=p.getByRole("dialog",{name:"Projects",exact:true});await menu.waitFor();
+   const box=await menu.boundingBox();assert(box&&box.x>=-1&&box.x+box.width<=width+1,"menu within viewport");
+   await p.keyboard.press("Escape");await menu.waitFor({state:"hidden"});
+   await p.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Project menu, current: Search fixture");
+   const sticky=p.locator("[data-reader-sticky-header]:visible").first();
+   const optionsTrigger=sticky.getByRole("button",{name:"Reader options",exact:true});
+   await optionsTrigger.click();const options=p.getByRole("dialog",{name:"Reader options",exact:true});await options.waitFor();
+   const layout=options.getByRole("group",{name:"Layout",exact:true});
+   assert.equal(await layout.count(),width>=1024?1:0,"only eligible parallel layout choices");
+   if(width>=1024){
+    await layout.getByRole("button",{name:"Side by side",exact:true}).click();await p.waitForFunction(()=>document.querySelector("[data-reader-content]")?.getAttribute("data-reader-layout")==="parallel");
+    await layout.getByRole("button",{name:"Stacked",exact:true}).click();await p.waitForFunction(()=>document.querySelector("[data-reader-content]")?.getAttribute("data-reader-layout")==="stacked");
+   }
+   await p.keyboard.press("Escape");await options.waitFor({state:"hidden"});
+   if(width>=768){
+    const panel=p.locator("[data-reader-workspace] > aside");const toggle=panel.getByRole("button",{name:/^(Expand|Collapse) commentary$/});
+    await toggle.waitFor();const wasOpen=await toggle.getAttribute("aria-expanded");
+    const before=await content.boundingBox(),beforePane=await content.locator("..").boundingBox();
+    await toggle.click();await p.waitForFunction(old=>document.querySelector("[data-reader-workspace] > aside button[data-expand-collapse]")?.getAttribute("aria-expanded")!==old,wasOpen);
+    const after=await content.boundingBox(),afterPane=await content.locator("..").boundingBox();
+    assert(before&&after&&beforePane&&afterPane&&Math.abs(beforePane.width-afterPane.width)>10,"workspace allocates space to opened/closed commentary");
+    const [opened,openPane]=wasOpen==="true"?[before,beforePane]:[after,afterPane];
+    assert(opened.width<=openPane.width+1&&opened.width>=openPane.width*.85,"open commentary uses available reading width without huge gutters");
+    console.log(width,scale,"reading width / allocated pane before/after",before.width,beforePane.width,after.width,afterPane.width);
+    await toggle.click();
+   }
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await trigger.click();await menu.getByRole("link",{name:"Second fixture",exact:true}).click();await p.waitForURL(u=>u.pathname==="/projects/second-fixture/commentary/joel/2");
+   await p.getByRole("button",{name:"Project menu, current: Second fixture",exact:true}).filter({visible:true}).waitFor();
+   assert.deepEqual(errors,[]);console.log(width,scale,dir,"reader and menu switch PASS");
+  }finally{await c.close();}
+ }
 }else if(process.argv.includes("--sidebar-edge")){
  for(const [width,theme,forced,userId,custom,height=860] of [[1280,"light","none",jewish,true],[1440,"dark","none",jewish,true],[1280,"light","active",jewish,false],[1280,"light","none",null,false],[390,"light","none",jewish,true],[1280,"dark","none",jewish,true,360]]){
   railAvatar=custom?(theme==="dark"?{...startingAvatar,face:"slim",hat:"veil",hatColor:"plum",hair:"long-waves",extra:"demon-wings"}:{...startingAvatar,hat:"fedora",beard:"bushy",glasses:"round",outfit:"suit"}):null;
@@ -667,12 +719,16 @@ if(activeResearchFixture){
  for(const [width,colorScheme] of [[320,"light"],[390,"dark"],[1280,"light"]]){
   const ctx=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768,colorScheme,serviceWorkers:"block"});await ctx.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());const p=await ctx.newPage();p.setDefaultTimeout(15000);const errors=[];p.on("pageerror",e=>errors.push(e.message));const footer=p.getByRole("navigation",{name:"Footer",exact:true});
   await p.goto(base);await footer.waitFor();await p.goto(base+"/read/genesis/1");await footer.waitFor();assert(await footer.getByRole("link",{name:"Email support"}).isVisible());
+  // A signed-out cold profile request must redirect to the correct login return path.
+  await p.goto(base+"/profile/view");await p.waitForURL(u=>u.pathname==="/login"&&u.searchParams.get("next")==="/profile/view");assert.equal(await p.getByText("Synthetic private draft",{exact:true}).count(),0);
   await ctx.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
-  for(const path of ["/projects","/projects/search-fixture","/projects/search-fixture/commentary/genesis/1","/settings","/profile/view","/review","/browse","/read/genesis/1"]){console.log(width,path);await p.goto(base+path);const check=async()=>{await p.getByRole("navigation",{name:"Workspace navigation",exact:true}).filter({visible:true}).waitFor();await footer.waitFor({state:"hidden"});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));};try{await check();}catch(e){if(!String(e.message).includes("Execution context was destroyed"))throw e;await p.waitForLoadState("domcontentloaded");await check();}}
+  for(const path of ["/projects","/projects/search-fixture","/projects/search-fixture/commentary/genesis/1","/settings","/profile/view","/review","/browse","/read/genesis/1"]){console.log(width,path);await p.goto(base+path);const check=async()=>{await p.getByRole("navigation",{name:"Workspace navigation",exact:true}).filter({visible:true}).waitFor();await footer.waitFor({state:"hidden"});await p.waitForURL(u=>u.pathname===(path==="/read/genesis/1"?"/projects/search-fixture/commentary/genesis/1":path));assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(path==="/profile/view"){await p.getByText("Only you can see this.",{exact:true}).waitFor();await p.getByText("Synthetic private draft",{exact:true}).waitFor();assert.equal(await p.getByRole("link",{name:"Edit profile",exact:true}).count(),1);}};try{await check();}catch(e){if(!String(e.message).includes("Execution context was destroyed"))throw e;await p.waitForLoadState("domcontentloaded");await check();}}
   await p.goto(base+"/settings");const tabs=p.getByRole("tablist",{name:"Settings sections"});await tabs.waitFor();await tabs.getByRole("tab",{name:"Help"}).click();const help=p.getByRole("tabpanel",{name:"Help"});for(const label of ["User Guide","Keyboard shortcuts","Email support","Changelog","Pricing"])assert(await help.getByRole("link",{name:label,exact:true}).isVisible());await tabs.getByRole("tab",{name:"Legal"}).click();const legal=p.getByRole("tabpanel",{name:"Legal"});for(const label of ["Privacy Policy","Terms of Service","Acceptable Use","Attributions"])assert(await legal.getByRole("link",{name:label,exact:true}).isVisible());assert.equal(await legal.getByRole("button",{name:"Analytics preferences"}).count(),0,"dormant analytics controls stay off");
   await legal.getByRole("link",{name:"Privacy Policy",exact:true}).click();await p.waitForURL(/\/legal\/privacy/);await footer.waitFor();await p.goBack();await p.waitForURL(/\/settings/);await footer.waitFor({state:"hidden"});
   await p.goto(base);await p.waitForURL(/\/projects\/search-fixture\/commentary\//);await footer.waitFor({state:"hidden"});
-  for(const path of ["/pricing","/help/user-guide","/changelog"]){await p.goto(base+path);await footer.waitFor();}
+  for(const path of ["/pricing","/help/user-guide","/changelog"]){await p.goto(base+path);await footer.waitFor();await p.waitForURL(u=>u.pathname===path);}
+  // A new cold request after session removal may not expose the previously loaded owner profile.
+  await ctx.clearCookies();await p.goto(base+"/profile/view");await p.waitForURL(u=>u.pathname==="/login"&&u.searchParams.get("next")==="/profile/view");assert.equal(await p.getByText("Synthetic private draft",{exact:true}).count(),0);
   assert.deepEqual(errors,[]);await ctx.close();console.log(width,colorScheme,"workspace footer absent, public footer preserved, help/legal reachable, transition and dormant analytics PASS");
  }
 } else if(mobileProjectHeaderFixture){

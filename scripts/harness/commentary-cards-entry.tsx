@@ -10,7 +10,7 @@ import { CommentaryCard } from "../../app/projects/[slug]/commentary/[book]/[cha
 import { CommentaryOrder } from "../../app/projects/[slug]/commentary/[book]/[chapter]/commentary-order";
 
 const text = "This synthetic note is long enough to fold after eight lines on a phone, so the View more control appears. ".repeat(8).trim();
-const card = (id: number) => ({ id, content: <CommentaryCard id={`c${id}`} orderId={id} avatar={<div className={commentaryAuthorClass}><ProfileAvatar style={null} /><span>Synthetic author</span></div>} heading={<h3 className="font-semibold">A Deeper Look</h3>} publicationHref="#"
+const card = (id: number) => ({ id, content: <CommentaryCard id={`c${id}`} orderId={id} avatar={<div className={commentaryAuthorClass}><ProfileAvatar style={null} /><span>Synthetic author</span></div>} heading={<h3 className="font-semibold">A Deeper Look</h3>} publication={{href:"#",load:async()=>({ok:true,label:"Publish"})}}
   body={<CommentaryBody excerpt={text}><p>{text}</p></CommentaryBody>}
   replies={<details className="border-t border-border-subtle pt-0.5"><summary className="flex min-h-11 list-none items-center gap-1.5 px-2 text-sm text-fg-secondary-elevated"><MessageCircle className="size-4" />Reply<ChevronDown className="ms-auto size-4" /></summary></details>} /> });
 const order = { items: [card(1), card(2)], verse: 1, canEdit: true, canAdd: false } as unknown as React.ComponentProps<typeof CommentaryOrder>;

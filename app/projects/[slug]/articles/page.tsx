@@ -1,6 +1,6 @@
 import { DisclosureSummary } from "@/app/components/disclosure-summary";
 import { pageFrame } from "@/app/components/page-frame";
-import { PageHeader } from "@/app/components/page-header";
+import { pageTitleClass, PageHeader } from "@/app/components/page-header";
 import { PageLoading } from "@/app/components/page-loading";
 import { actionButtonClass, AddActionLink } from "@/app/components/action-button";
 import { FootnoteText } from "@/app/components/footnote-text";
@@ -9,7 +9,7 @@ import Link from "next/link";
 import { FilePlus2, FileUp, Pencil } from "lucide-react";
 import { Suspense } from "react";
 import { StatusNotice } from "@/app/components/status-notice";
-import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
+import { PageBackChevron, pageBackControlClass, pageBackTitleRowClass } from "@/app/components/page-back-link";
 import { managerArticleId, articleScopeLabel, projectArticlesHref } from "@/lib/article-manager";
 import { introFootnotes, type IntroNode } from "@/lib/chapter-intro-document";
 import { commentaryDocument } from "@/lib/commentary-document";
@@ -17,10 +17,9 @@ import { ArticleProse } from "../commentary/[book]/[chapter]/introductions/artic
 import { introHref, type Article } from "../commentary/[book]/[chapter]/introductions/data";
 import { managerContext, managerList, managerEditorHref } from "./manager-data";
 import { publicBooks } from "@/lib/scripture";
-import { ArticleLocation } from "./article-location";
+import { PendingRouteLink } from "@/app/components/pending-route-link";
 import { ArticleActions } from "./article-actions";
 export const metadata:Metadata={title:"Articles · DrashX",robots:{index:false,follow:false}};
-const control="inline-flex size-11 shrink-0 items-center justify-center rounded-xl bg-md-secondary-container text-md-on-secondary-container hover:bg-md-tonal-hover focus-visible:outline-2 focus-visible:outline-focus-ring";
 
 async function ArticleManager({params,searchParams}:{params:Promise<{slug:string}>;searchParams:Promise<{article?:string}>}) {
   const {slug}=await params;
@@ -44,32 +43,35 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
     chapter:selected.chapters?.number??1,section:selected.section_id
   }:null;
   return <main className={pageFrame("wide")}>
-    <PageHeader id="article-manager-heading" title="Articles" actions={ctx.canEdit&&<><Link href={`${manager}/import`} prefetch={false} aria-label="Import from Word" title="Import from Word" className={actionButtonClass("quiet",true)}><FileUp aria-hidden="true" className="size-5"/></Link><AddActionLink href={introHref({slug,book:"genesis",chapter:"1"},"new","project")+"&from=manager"} prefetch={false} label="New project article" icon={FilePlus2} iconOnly/></>}/>
+    <div className={selected?"hidden md:block":undefined}><PageHeader id="article-manager-heading" title="Articles" actions={ctx.canEdit&&<><Link href={`${manager}/import`} prefetch={false} aria-label="Import from Word" title="Import from Word" className={actionButtonClass("quiet",true)}><FileUp aria-hidden="true" className="size-5"/></Link><AddActionLink href={introHref({slug,book:"genesis",chapter:"1"},"new","project")+"&from=manager"} prefetch={false} label="New project article" icon={FilePlus2} iconOnly/></>}/></div>
     {!listing ? <StatusNotice tone="error" retry>Articles could not be loaded.</StatusNotice> :
       <div className="grid min-w-0 gap-3 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)]">
         <section aria-label="Project articles" className={`${selected?"hidden md:block":""} min-w-0 rounded-2xl border border-border-subtle bg-md-surface-container p-2`}>
           {query.article&&!selected&&<StatusNotice tone="warning">This article is unavailable in the current project.</StatusNotice>}
           {listing.articles.length===0?<p className="p-3 text-sm text-fg-secondary">No articles in this project yet.</p>:<ul className="grid gap-1">
-            {listing.articles.map(a=><li key={a.id}><Link href={projectArticlesHref(slug,a.id)} aria-current={a.id===id?"page":undefined} prefetch={false}
+            {listing.articles.map(a=><li key={a.id}><PendingRouteLink href={projectArticlesHref(slug,a.id)} aria-current={a.id===id?"page":undefined} prefetch={false}
               className="grid min-h-12 min-w-0 gap-0.5 rounded-xl px-3 py-2 text-sm hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring aria-[current=page]:bg-md-secondary-container">
               <span className="wrap-anywhere font-medium">{a.title||"Untitled article"}</span>
               <span className="wrap-anywhere text-xs text-fg-secondary">{articleScopeLabel(a,listing.books)}</span>
-            </Link></li>)}
+            </PendingRouteLink></li>)}
           </ul>}
         </section>
         <section aria-label="Article preview" className={`${selected?"":"hidden md:block"} min-w-0 rounded-2xl border border-border-subtle bg-canvas p-3 sm:p-4`}>
           {!selected?<p className="text-sm text-fg-secondary">Select an article to preview it.</p>:
             <>
               <header className="flex min-w-0 flex-wrap items-start justify-between gap-2 border-b border-border-subtle pb-2">
-                <div className={pageBackTitleRowClass}><div className="md:hidden"><PageBackLink href={manager} label="Back to articles"/></div><h2 className="min-w-0 wrap-anywhere text-xl font-semibold">{selected.title||"Untitled article"}</h2></div>
+                <div className={`${pageBackTitleRowClass} flex-[1_1_8rem]`}>
+                  <PendingRouteLink href={manager} className={`${pageBackControlClass} md:hidden`} aria-label="Back to articles" title="Back to articles"><PageBackChevron/></PendingRouteLink>
+                  <h1 className={`${pageTitleClass} md:hidden`} dir="auto">{selected.title||"Untitled article"}</h1>
+                  <h2 className="hidden min-w-0 wrap-anywhere text-xl font-semibold md:block" dir="auto">{selected.title||"Untitled article"}</h2>
+                </div>
                 {ctx.canEdit&&<div className="flex flex-wrap gap-1 items-start">
-                  {editor&&<Link href={editor} title="Edit article" aria-label="Edit article" className={control}><Pencil aria-hidden="true" className="size-4"/></Link>}
-                  <ArticleActions slug={slug} id={selected.id} canUp={position>0} canDown={position>=0&&position<peers.length-1}/>
+                  {editor&&<PendingRouteLink href={editor} title="Edit article" className={actionButtonClass("primary")} aria-label="Edit article"><Pencil aria-hidden="true" className="size-4 shrink-0"/> Edit</PendingRouteLink>}
+                  <ArticleActions key={selected.id} slug={slug} id={selected.id} canUp={position>0} canDown={position>=0&&position<peers.length-1}
+                  location={initialLocation?{initial:initialLocation,books:publicBooks().map(book=>({slug:book.slug,title:book.title,chapters:[...book.chapters]})),portions:portions?.data??[]}:undefined}/>
                 </div>}
               </header>
               <p className="mb-3 text-xs text-fg-secondary">{articleScopeLabel(selected,listing.books)}</p>
-              {ctx.canEdit&&initialLocation&&<div className="mb-3"><ArticleLocation key={`${selected.id}:${selected.scope}:${selected.book_id}:${selected.chapter_id}:${selected.section_id}`} slug={slug} id={selected.id} initial={initialLocation}
-                books={publicBooks().map(book=>({slug:book.slug,title:book.title,chapters:[...book.chapters]}))} portions={portions?.data??[]}/></div>}
               {detail?.error||!doc?<StatusNotice tone="warning">This article could not be previewed.</StatusNotice>:
                 <article className="min-w-0 space-y-3 leading-relaxed [overflow-wrap:anywhere]">
                   <ArticleProse node={doc}/>

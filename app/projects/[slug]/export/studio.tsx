@@ -77,9 +77,9 @@ type Preview = { url?: string; filename?: string; count: number; warning?: strin
 const fileFormats = { docx: "Word", epub: "EPUB", usfm: "USFM", usx: "USX" } as const;
 type FileFormat = keyof typeof fileFormats;
 const printsCredits = (format: FileFormat) => format === "docx" || format === "epub";
-export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, canEdit, endpoint, articlePicker,creditCatalog,researchPicker=[],isOwner=true,tools=null}: {
+export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, projectNamingInherited=false, canEdit, endpoint, articlePicker,creditCatalog,researchPicker=[],isOwner=true,tools=null}: {
   options:ExportOptions; books:(ExportBook & {slug:string})[]; projectNumbering:VerseNumbering;
-  taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; canEdit:boolean; endpoint:string; articlePicker?:{rows:ExportArticle[];referencesComplete:boolean}|null;creditCatalog?:CreditCatalog|null;researchPicker?:{key:string;title:string;kind:"map"|"timeline"}[];isOwner?:boolean;tools?:ExportTools|null;
+  taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; projectNamingInherited?:boolean; canEdit:boolean; endpoint:string; articlePicker?:{rows:ExportArticle[];referencesComplete:boolean}|null;creditCatalog?:CreditCatalog|null;researchPicker?:{key:string;title:string;kind:"map"|"timeline"}[];isOwner?:boolean;tools?:ExportTools|null;
 }) {
   const numberingId = useId();
   const [values,setValues] = useState(options);
@@ -88,6 +88,8 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   const selectedArticleCount = articlePicker?.rows.filter(article=>!values.excludedArticles?.includes(article.key)).length;
   const verseLayout = effectiveVerseLayout(values);
   const naming = values.bookNaming ?? readerNaming;
+  // The display and generated files use the same snapshot; a saved inherited setting stays unset.
+  const outputSettings = {...values,bookNaming:naming};
   const credits = values.credits ?? legacyExportCredits(values.fields);
   const validCredits = parseExportCredits(credits) !== null;
   const pendingCredit=credits.some(row=>row.contributorId&&!row.name);
@@ -107,7 +109,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   const maxChapter = book ? exportLastChapter(effectiveNumbering, book.osis ?? "", book.chapterCount) : 0;
   const validContent = values.original || values.translation || values.commentary;
   const validRange = values.range === "project" ? values.bookIds.length > 0 : Boolean(book && (values.range !== "chapters" || (values.start >= 1 && values.end >= values.start && values.end <= maxChapter)));
-  const current = preview?.settings === JSON.stringify(values);
+  const current = preview?.settings === JSON.stringify(outputSettings);
   const previewReady = current && pending !== "preview";
   function goToPreview() {
     const heading = previewHeading.current;
@@ -127,7 +129,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
     setPending(format); setMessage("");
     try {
       countEvent("export_started");
-      const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({intent:format,options:values}),signal:controller.signal});
+      const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({intent:format,options:outputSettings}),signal:controller.signal});
       if (!response.ok) { setMessage((await response.json()).error || "The file could not be built."); return; }
       const url = URL.createObjectURL(await response.blob());
       const link = document.createElement("a");
@@ -146,7 +148,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   async function request(intent: "save"|"preview") {
     if (!validContent || !validRange || !validCredits || creditCatalog?.unavailable || intent==="preview"&&!printCreditsReady || requestRef.current) return;
     setPending(intent); setMessage("");
-    const settings = JSON.stringify(values);
+    const settings = JSON.stringify(outputSettings);
     const controller = new AbortController();
     requestRef.current = controller;
     // A new proof may reflect changed manuscript content even when settings are identical.
@@ -162,7 +164,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
     }
     try {
       if (intent === "preview") countEvent("export_started");
-      const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({intent,options:values}),signal:controller.signal});
+      const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({intent,options:intent==="save"?values:outputSettings}),signal:controller.signal});
       if (response.ok && intent === "preview" && response.headers.get("content-type")?.startsWith("application/pdf")) {
         const warning = response.headers.get("X-DrashX-KDP-Warning");
         const filename = /filename="([a-z0-9-]+\.pdf)"/i.exec(response.headers.get("Content-Disposition") ?? "")?.[1];
@@ -207,7 +209,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
             </div>
             <div className={field}><span>Book names</span>
               <SelectMenu fullWidth label="Book names" value={values.bookNaming??"reader"}
-                options={[{value:"reader",label:"Use reader settings"},{value:"christian",label:"Christian · Old Testament"},{value:"jewish",label:"Jewish · Tanakh"},{value:"neutral",label:"Neutral · Hebrew Bible"}] as const}
+                options={[{value:"reader",label:projectNamingInherited?"Use project religion":"Use reader settings"},{value:"christian",label:"Christian · Old Testament"},{value:"jewish",label:"Jewish · Tanakh"},{value:"neutral",label:"Neutral · Hebrew Bible"}] as const}
                 onChange={value=>set("bookNaming",value==="reader"?undefined:value)}/>
             </div>
             {values.range !== "project" && <div className={field}><span>Book</span>

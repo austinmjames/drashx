@@ -2,6 +2,8 @@ import {loadResearchExportPicker,researchAppendicesUnchanged} from "@/lib/projec
 import {loadProjectCredits} from "@/lib/publication-credit-data";
 import {resolveCurrentCredits,restoreContributorCredits,sameCreditChoices} from "@/lib/publication-credits";
 import {defaultsForExport} from "@/lib/project-export-options";
+import { readProjectBrowseTradition } from "@/lib/project-browse-tradition-server";
+import { projectExportNaming } from "@/lib/project-browse-tradition";
 import { loadAccountShell } from "@/lib/account-shell";
 import { displayExportBook } from "@/lib/export-book-picker";
 import { isJsonRequest, readSmallJson, RequestBodyTooLarge } from "@/lib/request-json";
@@ -43,10 +45,15 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
     if (access.kind !== "ok") return reply({error:access.kind === "auth" ? "Sign in to export this project." : "Project not found."},access.kind === "auth" ? 401 : 404);
     const requested = parseExportOptions(body.options,access.books,false,access.numbering);
     if (typeof requested === "string") return reply({error:requested},400);
+    // Older or direct requests without a naming snapshot use the member-only project preference.
+    const defaultNaming = async () => {
+      const [project,account]=await Promise.all([readProjectBrowseTradition(access.supabase,access.project.id),loadAccountShell()]);
+      return projectExportNaming(project.value,account.readerNaming);
+    };
     // Translation tools take the verse text and its footnotes only, one book in each file. No credits are printed in them.
     if (body.intent === "usfm" || body.intent === "usx") {
       const exchange = body.intent, content = {...requested, original:false, translation:true, commentary:false, annotatedOnly:false, front:false, back:false, researchArtifacts:undefined};
-      const naming = requested.bookNaming ?? (await loadAccountShell()).readerNaming;
+      const naming = requested.bookNaming ?? await defaultNaming();
       const project = await loadExportData(access.supabase,access.project,access.books.map(book=>({...book,title:displayExportBook(book,naming)})),content,requested.numbering === "project" || !requested.numbering ? access.numbering : requested.numbering);
       const books = Map.groupBy(project.chapters.filter(chapter => chapter.verses.some(verse => verse.translation.trim())), chapter => chapter.book.id);
       if (!books.size) return reply({error:"No translation matches this range."},422);
@@ -92,7 +99,7 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
     options=resolved;
     // An e-reader page is never turned on its side.
     if(body.intent==="epub"&&options.researchMapSize==="sideways")options={...options,researchMapSize:"page"};
-    const naming = options.bookNaming ?? (await loadAccountShell()).readerNaming;
+    const naming = options.bookNaming ?? await defaultNaming();
     const books = access.books.map(book=>({...book,title:displayExportBook(book,naming)}));
     const project = await loadExportData(access.supabase,access.project,books,options,options.numbering === "project" || !options.numbering ? access.numbering : options.numbering);
     // Warnings are for the preview only; they never enter the PDF or its notices.
