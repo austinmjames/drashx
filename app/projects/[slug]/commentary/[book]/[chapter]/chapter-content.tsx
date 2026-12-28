@@ -21,6 +21,7 @@ import {translationDraftAvailable} from "@/lib/translation-draft-feature";
 import { CommentaryReply } from "./commentary-reply";
 import { bundledEdition } from "@/lib/bundled-translation-editions";
 import {readProjectDxtBaseChapter} from "@/lib/project-dxt-base";
+import {stagingDxtFixtureAllowed} from "@/lib/staging-qa-identity.mjs";
 import { projectTranslationBaseLabel, readProjectTranslationSettings, workingTranslation } from "@/lib/project-translation-base";
 import { loadAccountShell } from "@/lib/account-shell";
 import { readerBookName } from "@/lib/reader-names";
@@ -222,7 +223,7 @@ type ChapterContent = {
 };
 export async function loadProjectChapterContent(route:CommentaryRoute, query:ChapterQuery={}):Promise<ChapterContent> {
   const { error, edit, verse: requestedVerse, v, intro: introScope } = query;
-  const { supabase, user, project, book, chapter, catalog, number, canEdit, access } = await commentaryReaderContext(route);
+  const { supabase, user, project, book, chapter, catalog, number, canEdit, access, isOwner } = await commentaryReaderContext(route);
   const names = parshahNames(catalog.osis,number);
   // Reads that do not need each other start together: on a slow connection every wait in a row adds up.
   const settingsRead=readProjectTranslationSettings(supabase,project.id);
@@ -256,6 +257,14 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const dxt=settings?.edition==="dxt-2026"&&!verseError&&verseRows?await readProjectDxtBaseChapter(supabase,project.id,chapter.id,verseRows):null;
   if(settings?.edition==="dxt-2026"&&!dxt)throw new Error("The selected DXT base is temporarily unavailable for this chapter. Your project is unchanged.");
   const dxtByOsis=new Map(dxt?.verses.map(row=>[row.osisId,row])??[]);
+  // The isolated hosted QA fixture intentionally stores only a few native references.
+  // Test only those exact anchors; never truncate or substitute real project text.
+  if(dxt&&stagingDxtFixtureAllowed(process.env,route.slug,user.email,isOwner,process.env.NEXT_PUBLIC_DRASHX_QA_BUILD_COMMIT)){
+    const fixtureVerses=loaded.verses.filter(verse=>dxtByOsis.has(verse.osisId));
+    if(fixtureVerses.length!==dxt.verses.length)throw new Error("The protected DXT fixture has mismatched native references.");
+    loaded.verses=fixtureVerses;
+  }
+
   const families=namedTranslations.state==="ready"&&namedTranslations.items[0]?.editionId===null?await readProjectTranslationFamilies(supabase,project.id):{state:"off" as const};
   const familyChoices=families.state==="ready"?reuseChoices(families.items,book.work_id):undefined;
   const namedEdition=namedTranslations.state==="ready"&&namedTranslations.items[0]?.consistent?namedTranslations.items[0]:undefined;
