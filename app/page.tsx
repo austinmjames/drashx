@@ -1,11 +1,10 @@
-import {infoPillClass} from "@/app/components/neutral-pill";
-import { ArrowRight, ChevronDown, SquarePen, FolderPlus, Layers, LogIn } from "lucide-react";
+import { ArrowRight, ChevronDown, SquarePen, FolderPlus, LogIn } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
 import {LandingReferralReminder} from "./components/landing-referral-reminder";
 import { Suspense } from "react";
-import {MarketingHeroPhoto, MarketingWorkflow} from "./components/marketing-workflow";
+import {MarketingHeroPhoto, MarketingWorkflow, MarketingBookSample} from "./components/marketing-workflow";
 import { JsonLd } from "./components/json-ld";
 import { accountButtonClass, accountSecondaryButtonClass } from "./components/account-fields";
 import { NotConfigured } from "./components/not-configured";
@@ -26,13 +25,13 @@ const faithList = new Intl.ListFormat("en", {style:"long", type:"conjunction"}).
 const scriptureAvailability = `DrashX welcomes readers from ${faithList}. Explore the Hebrew Bible and New Testament in their original languages and English.`
   + (availableWorks.has("book-of-mormon") ? " Read historical English editions of the Book of Mormon." : "")
   + (availableWorks.has("quran") ? " Study the Quran in Arabic alongside English reference translations." : "");
-const heroTitle = "Study. Write. Collaborate. Print.";
-const heroDescription = "Turn the notes in your margins into a book worth sharing. Study Scripture, write commentary, work with others and prepare your manuscript in one place.";
+const heroTitle = "Turn the notes in your margins into a book.";
+const heroDescription = "Study Scripture, write commentary, work with others, and prepare your own book for print. All in one place.";
 
 const faq = [
   { question:"What can I do with DrashX?", answer:"Study Scripture, capture your insights, write commentary, work with other readers and turn your research into a book. Everything stays together in one workspace." },
   { question:"What religions are supported?", answer:scriptureAvailability },
-  { question:"What does free give me?", answer:"Read and search the library without an account. With a free account, you can start projects, write commentary, invite collaborators and export your work as a PDF. There is no billing today; Pro is coming later." },
+  { question:"What does free give me?", answer:"Read and search the library without an account. With a free account, you can start projects, write commentary, invite collaborators and export your work as a PDF. Reading, writing, access to your saved work, and editable Word (.docx) export stay free. When Pro launches, the Free print plan will include two PDF exports per month, one book size and a Created with DrashX credit page. There is no billing today; Pro is coming later." },
   { question:"Can I write a book with other people?", answer:"Yes! Invite coauthors, editors or reviewers. Decide who can view or edit your project, discuss passages together and keep your work private unless you choose to share it." },
   { question:"Can I make my own translation?", answer:"Yes. For supported Bible texts, choose a translation to start from and edit the wording as you study, with the original text beside you." },
   { question:"Can I turn my notes into a printed book?", answer:"Yes. On a computer or tablet, create a formatted PDF with Scripture, your commentary, footnotes and credits, ready to share or prepare for print." },
@@ -46,22 +45,24 @@ const faqData = {
 };
 
 const shell = "mx-auto w-full max-w-6xl px-4 sm:px-8";
-const heroHeadingClass = "font-display text-balance wrap-anywhere text-[clamp(2.55rem,4.85vw,4rem)] leading-[1.03] font-semibold tracking-[-0.045em]";
+const heroHeadingClass = "font-display text-balance wrap-anywhere text-[clamp(2.35rem,4.65vw,4rem)] leading-[1.03] font-semibold tracking-[-0.045em]";
 const heroDescriptionClass = "mt-5 max-w-[34rem] text-pretty wrap-anywhere text-base leading-7 text-fg-secondary-elevated sm:text-lg sm:leading-8";
 
 function MarketingHomeSkeleton() {
   return <main id="main" aria-busy="true" aria-label="Loading DrashX" data-home-skeleton className="dx-home flex w-full flex-1 flex-col bg-canvas">
-    <section className="py-10 sm:py-14 lg:py-20" aria-hidden="true">
+    <section className="py-7 sm:py-12 lg:py-14" aria-hidden="true">
       <div className={`${shell} grid items-center gap-8 lg:grid-cols-[1fr_1.15fr]`}>
         <div className="max-w-2xl">
-          <Skeleton className="mx-auto mb-4 h-8 w-52 max-w-full rounded-full" />
           <div className={`relative ${heroHeadingClass}`}><span className="invisible">{heroTitle}</span><div className="absolute inset-0 flex flex-col justify-evenly gap-2"><Skeleton className="mx-auto h-[0.8em] w-[90%]" /><Skeleton className="mx-auto h-[0.8em] w-[64%]" /></div></div>
           <div className={`relative ${heroDescriptionClass}`}><span className="invisible">{heroDescription}</span><div className="absolute inset-0 flex flex-col justify-evenly gap-2"><Skeleton className="h-4 w-full" /><Skeleton className="mx-auto h-4 w-4/5" /></div></div>
           <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-3"><ProjectActionPlaceholder /><Skeleton className="h-12 w-[9.5rem] max-w-full rounded-full" /></div>
           <div className="mt-3 flex flex-wrap items-center gap-2"><Skeleton className="h-11 w-36 max-w-full rounded-full" /><Skeleton className="h-11 w-44 max-w-full rounded-full" /></div>
         </div>
-        <Skeleton className="aspect-[5/4] w-full rounded-[2rem] sm:aspect-[3/2]" />
+        <Skeleton className="aspect-[16/9] w-full rounded-[2rem] sm:aspect-[3/2]" />
       </div>
+    </section>
+    <section className={`${shell} pb-12 sm:pb-16`} aria-hidden="true">
+      <div className="mx-auto grid max-w-xl justify-items-center gap-3 py-5"><Skeleton className="h-9 w-4/5"/><Skeleton className="h-5 w-full"/><Skeleton className="h-5 w-3/4"/></div><Skeleton className="mx-auto aspect-[7/10] w-full max-w-[21rem] sm:aspect-[7/5] sm:max-w-[48rem]"/>
     </section>
     <section className={`${shell} pb-12 sm:pb-16`} aria-hidden="true">
       <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">{Array.from({length:4},(_,index)=><div key={index} className="flex min-w-0 items-start gap-3 rounded-2xl border border-border-subtle p-4"><Skeleton className="mt-0.5 size-5 shrink-0"/><div className="grid min-w-0 flex-1 gap-2"><Skeleton className="h-6 w-20"/><Skeleton className="h-4 w-full"/><Skeleton className="h-4 w-3/4"/></div></div>)}</div>
@@ -98,12 +99,9 @@ function MarketingHome() {
       <JsonLd value={websiteData()} />
       <JsonLd value={organizationData()} />
       <JsonLd value={faqData} />
-      <section aria-labelledby="drashx-hero" className="py-10 sm:py-14 lg:py-20">
+      <section aria-labelledby="drashx-hero" className="py-7 sm:py-12 lg:py-14">
         <div className={`${shell} grid items-center gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12`}>
           <div className="max-w-2xl">
-            <p className={`mb-4 ${infoPillClass}`}>
-              <Layers aria-hidden="true" className="size-4 shrink-0" /> A workspace for Scripture study and writing
-            </p>
             <h1 id="drashx-hero" className={heroHeadingClass}>
               {heroTitle}
             </h1>
@@ -113,12 +111,14 @@ function MarketingHome() {
             <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-3">
               <Suspense fallback={<><ProjectActionPlaceholder /><Skeleton className="h-11 w-28 max-w-full rounded-full" /></>}><ProjectAction showGuestLogin /></Suspense>
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm leading-6 text-fg-secondary-elevated"><Link href="/features" prefetch={false} className={accountSecondaryButtonClass}>View all features <ArrowRight aria-hidden="true" className="size-4 shrink-0" /></Link><Link href="/browse" className="inline-flex min-h-11 items-center rounded-lg px-2 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">Read without an account</Link></div>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm leading-6 text-fg-secondary-elevated"><a href="#book-preview" className={accountSecondaryButtonClass}>Explore sample book <ArrowRight aria-hidden="true" className="size-4 shrink-0" /></a><Link href="/browse" className="inline-flex min-h-11 items-center rounded-lg px-2 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">Read without an account</Link></div>
+            <p className="mt-2 text-xs text-fg-secondary">Your writing is yours. Editable Word export stays free.</p>
           </div>
           <MarketingHeroPhoto/>
         </div>
       </section>
 
+      <MarketingBookSample/>
       <MarketingWorkflow/>
 
       <section className={`${shell} pb-12 sm:pb-16`} aria-labelledby="faq-title">
@@ -164,7 +164,7 @@ function ProjectActionPlaceholder() {
 async function ProjectAction({showGuestLogin=false}:{showGuestLogin?:boolean}) {
   const [{ user }, resume] = await Promise.all([currentUser(), currentProjectResume()]);
   const Icon = resume ? SquarePen : FolderPlus;
-  const label = resume ? (resume.project.role === "viewer" ? "Open project" : "Start writing") : "Start a project";
+  const label = resume ? (resume.project.role === "viewer" ? "Open project" : "Start writing") : "Get Started";
   const href = resume?.href ?? (user ? "/projects/new" : "/register?next=%2Fprojects%2Fnew");
   return <><Link href={href} prefetch={false} className={`${accountButtonClass} w-[10.5rem] max-w-full`}>
     <Icon aria-hidden="true" className="size-4 shrink-0" /> <span className="min-w-0 wrap-anywhere">{label}</span>

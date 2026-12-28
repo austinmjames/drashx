@@ -494,7 +494,7 @@ if(activeResearchFixture){
   const p=await c.newPage();p.setDefaultTimeout(15000);await p.goto(base+"/pricing");
   await p.getByRole("heading",{name:"Pricing",exact:true}).waitFor();
   const main=p.getByRole("main"),copy=await main.innerText();
-  for(const phrase of ["$0","$12","$120","Save $24","$10/month","2 months free","Per author","not each project","50,000 characters per article","150,000 characters per article","planned, not active","No billing or payment","Early-interest signup is not open yet."])assert(copy.includes(phrase),phrase+" missing");
+  for(const phrase of ["$0","$12","$120","Save $24","$10/month","2 months free","Per author","not each project","50,000 characters per article","150,000 characters per article","planned limits once Pro launches","No billing or new export limits are active today","Two formatted book PDF exports per month","Created with DrashX credit page","Editable Word (.docx) export stays free"])assert(copy.includes(phrase),phrase+" missing");
   assert.equal(await main.locator("form, button, input, [role=button]").count(),0,"Announced pricing does not start signup or checkout");
   const browse=main.getByRole("link",{name:"Browse the texts",exact:true});await browse.waitFor();const b=await browse.boundingBox();assert(b&&b.height>=44&&b.width>=44);
   assert.equal(await browse.getAttribute("href"),"/browse");assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -908,7 +908,7 @@ if(activeResearchFixture){
  const check=async(kind)=>{
   if(kind==="global"){try{await globalRail.first().waitFor();}catch(e){console.log("DIAGNOSTIC",await p.evaluate(()=>({path:location.pathname,markers:[...document.querySelectorAll("[data-global-navigation],.dx-project-layout")].map(el=>({class:el.className,hidden:el.hidden,display:getComputedStyle(el).display,rect:el.getBoundingClientRect().toJSON(),anc:[...function*(e){for(let x=e.parentElement;x;x=x.parentElement)yield x;}(el)].slice(0,7).map(x=>({tag:x.tagName,hidden:x.hidden,style:x.getAttribute("style"),display:getComputedStyle(x).display,ariaHidden:x.getAttribute("aria-hidden")}))}))})));throw e;}assert.equal(await globalRail.count(),1);}
   if(kind==="project"){await projectRail.first().waitFor();assert.equal(await projectRail.count(),1);assert.equal(await globalRail.count(),1);}
-  if(kind==="home"){await p.getByRole("heading",{name:"Write Bible commentary beside the text.",exact:true}).waitFor();assert.equal(await globalRail.count(),0);}
+  if(kind==="home"){await p.locator("#drashx-hero").waitFor();assert.equal(await globalRail.count(),0);}
   if(kind!=="home"){
    assert.equal(await p.locator("[data-mobile-header-overflow]:visible,[data-project-books-trigger]:visible").count(),0,"no redundant top book control or empty overflow");
    assert.equal(await p.locator("[data-site-only-navigation]:visible").count(),0,"no duplicated navigation");
@@ -936,16 +936,16 @@ if(activeResearchFixture){
  await accountTab.click();await pencil.waitFor();assert.equal(await nameField.count(),0);await pencil.click();assert.equal(await nameField.inputValue(),"Fixture Account");await nameField.press("Escape");
  await p.getByRole("main").getByRole("button",{name:"Log out",exact:true}).waitFor();
  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
- await p.goto(base+"/profile/view");await p.getByText(/Only you can see/).waitFor();await p.getByText("Synthetic private draft",{exact:true}).waitFor();
+ await p.goto(base+"/profile/view");await p.getByText("Only you can see this.",{exact:true}).waitFor();await p.getByText("Synthetic private draft",{exact:true}).waitFor();
  assert.equal(await p.getByText("sample@example.test",{exact:true}).count(),0);
  await p.getByRole("link",{name:"Edit profile",exact:true}).click();await p.getByRole("textbox",{name:"Name",exact:true}).waitFor();
- await p.getByRole("link",{name:"Back to Profile",exact:true}).click();await p.getByText(/Only you can see/).waitFor();
+ await p.getByRole("link",{name:"Back to Profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile/view");await p.getByText("Only you can see this.",{exact:true}).waitFor();
  await p.getByRole("link",{name:"Edit profile",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile");await p.locator('textarea[name="bio"]').fill("Updated synthetic private draft");await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(url=>url.pathname==="/profile/view");await p.getByText("Only you can see this.",{exact:true}).waitFor();await p.getByRole("article",{name:"Profile preview",exact:true}).getByText("Updated synthetic private draft",{exact:true}).waitFor();assert.equal(profileWrites,1);assert.equal(ownerPublished,false);
  const guest=await browser.newContext({viewport:{width,height:860}});await guest.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
- const other=await guest.newPage();other.setDefaultTimeout(12000);await other.goto(base+"/people/fixture-author");assert.equal(await other.getByText("Synthetic private draft",{exact:true}).count(),0);assert.equal(await other.getByRole("link",{name:"Edit",exact:true}).count(),0);
- ownerPublished=true;await p.goto(base+"/profile/view");await p.waitForURL(url=>url.pathname==="/people/fixture-author");await p.getByRole("heading",{name:"Fixture Author",exact:true}).waitFor();await p.getByRole("link",{name:"Edit",exact:true}).waitFor();
- await other.goto(base+"/people/fixture-author");await other.getByRole("heading",{name:"Fixture Author",exact:true}).waitFor();assert.equal(await other.getByRole("link",{name:"Edit",exact:true}).count(),0);
- await guest.addCookies([{name:"sb-127-auth-token",value:session(christian),url:base}]);await other.reload();await other.getByRole("heading",{name:"Fixture Author",exact:true}).waitFor();assert.equal(await other.getByRole("link",{name:"Edit",exact:true}).count(),0);
+ const other=await guest.newPage();other.setDefaultTimeout(12000);await other.goto(base+"/people/fixture-author");assert.equal(await other.getByText("Synthetic private draft",{exact:true}).count(),0);assert.equal(await other.getByRole("link",{name:"Edit profile",exact:true}).count(),0);
+ ownerPublished=true;await p.goto(base+"/profile/view");await p.waitForURL(url=>url.pathname==="/people/fixture-author");await p.getByRole("heading",{name:"Fixture Author",exact:true}).waitFor();await p.getByRole("link",{name:"Edit profile",exact:true}).waitFor();
+ await other.goto(base+"/people/fixture-author");await other.getByRole("heading",{name:"Fixture Author",exact:true}).waitFor();assert.equal(await other.getByRole("link",{name:"Edit profile",exact:true}).count(),0);
+ await guest.addCookies([{name:"sb-127-auth-token",value:session(christian),url:base}]);await other.reload();await other.getByRole("heading",{name:"Fixture Author",exact:true}).waitFor();assert.equal(await other.getByRole("link",{name:"Edit profile",exact:true}).count(),0);
  await guest.close();ownerPublished=false;
  await p.goto(base+"/projects/search-fixture");await p.getByRole("heading",{name:"Search fixture",exact:true}).waitFor();await check("project");
  await p.reload();await check("project");

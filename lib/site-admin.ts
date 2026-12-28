@@ -22,3 +22,10 @@ export function decodeMessageReports(value: unknown): MessageReport[] | null {
   });
   return rows.includes(null) ? null : rows as MessageReport[];
 }
+
+/** Accounts that may show the VIP badge (#647). */
+export function decodeVipAccounts(value: unknown): MessagePerson[] | null {
+  if (!Array.isArray(value)) return null;
+  const rows = value.map(person);
+  return rows.includes(null) ? null : rows as MessagePerson[];
+}

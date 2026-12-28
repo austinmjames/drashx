@@ -9,7 +9,7 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, Check, Gem, LibraryBig, Tag } from "lucide-react";
 
 const description =
-  "Compare the planned DrashX Free and Pro tiers for scripture study, collaborative commentary, and print-ready books. Pro is planned at $12 monthly or $120 annually per author.";
+  "Find out what stays free on DrashX and what Pro will add for collaborative commentary and book printing. Pro is planned at $12 monthly or $120 annually per author.";
 
 export const metadata: Metadata = publicMetadata("Pricing · DrashX", description, "/pricing");
 
@@ -17,13 +17,14 @@ const plans = [
   {
     id: "free",
     name: "Free",
-    summary: "For studying scripture and writing with one collaborator.",
+    summary: "For writing and studying Scripture, with the essential tools kept free.",
     features: [
       "Read, search, and study every available text",
       "One project with one collaborator",
-      "Commentary and comments",
+      "Create, read, and edit your own commentary and notes",
       "50,000 characters per article",
-      "PDF export with a watermark or a page limit",
+      "Editable Word (.docx) export stays free",
+      "Two formatted book PDF exports per month, one standard book size, with a Created with DrashX credit page",
     ],
   },
   {
@@ -43,9 +44,9 @@ export default function PricingPage() {
           <Tag aria-hidden="true" className="size-6 shrink-0 text-fg-secondary" /> Pricing
         </h1>
         <p className="max-w-prose text-pretty text-base leading-relaxed text-fg-secondary">
-          These prices and tiers are planned, not active. No billing or payment is available today. Collaboration is currently uncapped, and existing writing, translation and PDF export tools remain available with the appropriate project access.
+          Start writing for free. Reading, research, writing your own commentary, access to your saved work, and editable Word export are core features that will stay free. Pro will add expanded collaboration and advanced publishing options.
         </p>
-        <p className="text-sm font-medium text-fg-secondary">Early-interest signup is not open yet.</p>
+        <p className="max-w-prose text-sm leading-relaxed text-fg-secondary">The Free and Pro tiers below describe the planned limits once Pro launches. No billing or new export limits are active today. Collaboration is currently uncapped. The future two-export monthly limit and standard book size apply to formatted print PDFs, not editable Word files.</p>
       </header>
 
       <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">

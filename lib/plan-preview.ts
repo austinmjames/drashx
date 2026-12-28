@@ -12,7 +12,6 @@ export const proPlanFeatures = [
   { name: "Articles", status: "preview" },
   { name: "150,000 characters per article", status: "planned" },
   { name: "Personal image uploads and full image catalog", status: "planned" },
-  { name: "Portable copies of your own work", status: "planned" },
   { name: "Version history", status: "planned" },
   { name: "Priority support", status: "planned" },
 ] as const;

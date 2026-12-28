@@ -31,6 +31,11 @@ function session(id){
 let numbering;
 let needsDetails=false;
 const project={id:10,slug:"search-fixture",title:"Search fixture",owner_id:jewish,created_at:"2026-01-01"};
+const profileSchemaDefaults=()=>({show_bio_public:false,show_status_public:false,
+  show_primary_language_public:false,show_interests_public:false,show_author_website_public:false,
+  show_organization_name_public:false,show_organization_website_public:false,show_photo_public:false,
+  show_followers_public:false,show_following_public:false,bookstore_url:"",show_bookstore_public:false,
+  avatar_look:null});
 const api=createServer(async(req,res)=>{
   const path=new URL(req.url,"http://localhost");
   let id;
@@ -48,7 +53,8 @@ const api=createServer(async(req,res)=>{
     case "profiles": return send(accounts[id]?[{id,full_name:"Fixture Account",details_prompted_at:needsDetails?null:"2026-01-01"}]:[]);
     case "legal_documents": return send(fixturePublication);
     case "legal_acceptances": return send(["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?"2026-12-20.1":"2026-12-14.2"})));
-    case "public_profile_drafts": return send(accounts[id]?[{public_name:"Fixture Author",handle:null,bio:"",status:"",religion:accounts[id],show_religion:false,denomination:"",show_denomination:false,interests:[],primary_language:"",published:false,publication_consent_at:null,author_url:"",organization_name:"",organization_url:"",project_titles:[],show_projects:false,image_data:null,search_discoverable:false,updated_at:"2026-01-01T00:00:00Z"}]:[]);
+    case "my_username_status": return send(accounts[id]?{handle:"fixture-author",has_claimed:true,pro:false,can_change:false,next_change_at:"2027-01-01T00:00:00Z"}:null);
+    case "public_profile_drafts": return send(accounts[id]?[{...profileSchemaDefaults(),public_name:"Fixture Author",handle:null,bio:"",status:"",religion:accounts[id],show_religion:false,denomination:"",show_denomination:false,interests:[],primary_language:"",published:false,publication_consent_at:null,author_url:"",organization_name:"",organization_url:"",project_titles:[],show_projects:false,image_data:null,search_discoverable:false,updated_at:"2026-01-01T00:00:00Z"}]:[]);
     case "project_credit_candidates": return send({enabled:false});
     case "project_members": return send(authorized?[{project_id:10,user_id:id,role}]:[]);
     case "projects": return send(authorized?[project]:[]);
@@ -319,25 +325,26 @@ try{
   await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
   await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
   const p=await c.newPage();p.setDefaultTimeout(10000);
-  const inspect=async(name)=>{
-   const checks=await p.locator("select:visible").evaluateAll(es=>es.map(el=>{const s=getComputedStyle(el),r=el.getBoundingClientRect();return {label:el.name||el.getAttribute("aria-label")||el.closest("label")?.textContent?.slice(0,40),appearance:s.appearance,chevron:s.backgroundImage,position:s.backgroundPosition,padding:s.paddingInlineEnd,height:r.height,right:r.right,left:r.left,multiple:el.multiple}}));
-   assert(checks.length>0,name+" has native select");
-   assert(checks.every(x=>x.appearance==="none"&&x.chevron.includes("data:image/svg+xml")&&parseFloat(x.padding)>=26&&x.height>=44&&!x.multiple),JSON.stringify(checks));
-   assert(checks.every(x=>x.left>=-1&&x.right<=width+1),JSON.stringify(checks));
-   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name+" no overflow");
-   const dark=colorScheme==="dark"? "%239aa0a6":"%235f6368";assert(checks.every(x=>x.chevron.includes(dark)),JSON.stringify(checks));
-   await p.evaluate(()=>document.documentElement.dir="rtl");
-   const rtl=await p.locator("select:visible").evaluateAll(es=>es.map(el=>({position:getComputedStyle(el).backgroundPosition,dir:getComputedStyle(el).direction})));
-   assert(rtl.every(x=>x.dir==="rtl"&&!x.position.includes("100%")),JSON.stringify(rtl));
-   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name+" no RTL overflow");
+  // The shared menu is the control people see; its native select shows only in forced colors.
+  const inspect=async(name,labels)=>{
+   assert.equal(await p.locator("main select:visible").count(),0,name+" shows only shared menus");
+   for(const dir of ["ltr","rtl"]){
+    await p.evaluate(dir=>{document.documentElement.dir=dir;},dir);
+    for(const label of labels){const box=await p.getByRole("combobox",{name:label,exact:true}).boundingBox();assert(box&&box.height>=44&&box.x>=-1&&box.x+box.width<=width+1,name+" "+dir+" "+label+" "+JSON.stringify(box));}
+    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,name+" "+dir+" no overflow");
+   }
    await p.evaluate(()=>document.documentElement.removeAttribute("dir"));
-   console.log(width,colorScheme,name,checks.length,"native dropdowns PASS");
+   console.log(width,colorScheme,name,labels.length,"menus PASS");
   };
   await p.goto(base+"/profile");await p.getByRole("heading",{name:"Profile",exact:true}).waitFor();
-  await p.getByText("More profile details",{exact:true}).click();await p.getByText("Religion and project visibility",{exact:true}).click();
-  const language=p.locator('select[name="primary_language"]');
-  await language.selectOption("en");assert.equal(await language.inputValue(),"en");if(width>=768){await language.focus();await p.keyboard.press("ArrowDown");assert.notEqual(await language.inputValue(),"en","native keyboard selection");}
-  await inspect("profile");
+  // Only one profile section is open at a time.
+  await p.getByText("More profile details",{exact:true}).click();
+  const language=p.getByRole("combobox",{name:"Primary language",exact:true}),languageValue=p.locator('select[name="primary_language"]');
+  await language.click();await p.getByRole("listbox",{name:"Primary language"}).getByRole("option",{name:"English",exact:true}).click();assert.equal(await languageValue.inputValue(),"en");
+  if(width>=768){await language.focus();await p.keyboard.press("ArrowDown");await p.keyboard.press("ArrowDown");await p.keyboard.press("Enter");assert.notEqual(await languageValue.inputValue(),"en","keyboard selection");}
+  await inspect("profile details",["Primary language"]);
+  await p.getByText("Religion and project visibility",{exact:true}).click();assert.equal(await language.isVisible(),false);
+  await inspect("religion",["Religion","Denomination or tradition"]);
   await p.goto(base+"/projects/search-fixture/export");await p.getByRole("heading",{name:"Export",exact:true}).waitFor();
   const bookFilter=p.getByRole("combobox",{name:"Filter available books",exact:true});await selectMenu(p,p,"Filter available books","Commentary","commentary");assert.match(await bookFilter.innerText(),/Commentary/);await selectMenu(p,p,"Filter available books","All","all");
   assert.equal(await p.getByRole("combobox",{name:"Export range"}).count(),1);

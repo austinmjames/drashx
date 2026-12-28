@@ -18,6 +18,7 @@ const accounts={
   "10000000-0000-4000-8000-000000000003":"Islam",
 };
 const [jewish,christian,admin]=Object.keys(accounts);
+const newReader="10000000-0000-4000-8000-000000000004";accounts[newReader]="Judaism";
 const makeUser=id=>({id,email:"sample@example.test",aud:"authenticated",role:"authenticated",created_at:"2026-01-01",app_metadata:{},user_metadata:{}});
 const enc=v=>Buffer.from(JSON.stringify(v)).toString("base64url");
 function session(id){
@@ -28,6 +29,11 @@ function session(id){
 const writingQueries=[];
 const publicId='a1500000-0000-4000-8000-000000000001',announcementId='a1500000-0000-4000-8000-000000000002';
 let enabled=true,visible=true,entries=[],following=new Set(),scopeSummary=null;
+const workMode=process.argv.includes("--published-work-only");
+const workId="72000000-0000-4000-8000-000000000001",alternateId="72000000-0000-4000-8000-000000000002",linkId="72000000-0000-4000-8000-000000000003";
+const publicNote={id:workId,kind:"commentary",title:"Public selected commentary",body:"Only the approved commentary.",reference:"Genesis 1:1",footnotes:[],byline:"Approved byline",book_slug:"genesis",chapter_number:1,project_public_id:publicId,published_at:"2026-12-28T00:00:00Z"};
+const publicArticle={...publicNote,id:alternateId,kind:"article",title:"Public alternate article",body:"Only the approved article.",reference:"Project article",book_slug:null,chapter_number:null};
+let showPublicWorks=true;
 const socialMode=process.argv.includes("--interaction-social-only");let socialLiked=false,socialComments=[],socialWrites=[];
 const socialSummary=()=>({id:announcementId,like_count:Number(socialLiked),comment_count:socialComments.length,liked:socialLiked,can_interact:true});
 const publication={enabled:true,published:true,public_id:publicId,revision:1,current_title:'Search fixture',current_about:'Public description',current_icon:null,published_title:'Search fixture',published_about:'Public description',published_icon:null};
@@ -49,7 +55,7 @@ const api=createServer(async(req,res)=>{
     case "user": return accounts[id]?send(makeUser(id)):send({message:"Not signed in"},401);
     case "profiles": return send(accounts[id]?[{id,full_name:"Fixture Account",details_prompted_at:"2026-01-01"}]:[]);
     case "legal_documents": return send(fixturePublication);
-    case "legal_acceptances": return send(["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?"2026-12-20.1":"2026-12-14.2"})));
+    case "legal_acceptances": return send(["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?(workMode?notice.version:"2026-12-20.1"):"2026-12-14.2"})));
     case "public_profile_drafts": return send([]);
     case "project_members": return send(authorized?[{project_id:10,user_id:id,role,access_level:id===admin?"admin":null,permissions:[]}]:[]);
     case "projects": return send(authorized&&(!params.has("slug")||params.get("slug")==="eq."+project.slug)?[project]:[]);
@@ -69,7 +75,10 @@ const api=createServer(async(req,res)=>{
     case "translations": return send([{id:1,slug:"jps-1917",title:"JPS 1917"}]);
     case "commentaries": return send(authorized?[{id:22,verse_id:301,title:"בְּרֵאשִׁית λόγος Fixture commentary",kind:"note",body:"The matching private commentary. בְּרֵאשִׁית λόγος %_",sort_order:0,author_id:jewish,project_commentary_discussions:[],commentary_footnotes:[]}]:[]);
     case "chapter_intro_articles": return send(authorized?[{id:18,scope:"chapter",book_id:null,section_id:null,chapter_id:3,project_id:10,title:"Fixture article",body:"The matching private article.",body_doc:null,position:0}]:[]);
-    case "read_published_project": return send(visible?{public_id:publicId,title:project.title,about:project.description,icon:null,start_date:"2026-01-01",collaborator_count:2,progress:null,show_public_works:false,scope_summary:scopeSummary}:null);
+    case "read_published_project": return send(visible?{public_id:publicId,title:project.title,about:project.description,icon:null,start_date:"2026-01-01",collaborator_count:2,progress:null,show_public_works:workMode&&showPublicWorks,scope_summary:scopeSummary}:null);
+    case "read_published_work": {let raw="";for await(const chunk of req)raw+=chunk;const {p_public_id}=JSON.parse(raw||"{}");return send(workMode&&visible?(p_public_id===workId?publicNote:p_public_id===alternateId?publicArticle:null):null);}
+    case "list_public_project_works": return send(workMode&&visible&&showPublicWorks?[publicNote,publicArticle]:[]);
+    case "read_link_share": {let raw="";for await(const chunk of req)raw+=chunk;const {p_id}=JSON.parse(raw||"{}");return send(workMode&&p_id===linkId?{...publicNote,id:linkId,project_tag:null,religion_tag:null,shared_at:publicNote.published_at}:null);}
     case "managed_public_project": return send(visible&&(id===jewish||id===admin)?project.slug:null);
     case "my_project_publication": return send(id===jewish?publication:null);
     case "read_project_community": return send(enabled&&visible?{announcements:entries.filter(e=>e.active).map(({id,title,body,updated_at})=>({id,title,body,updated_at})),can_follow:!!accounts[id],following:following.has(id)}:null);
@@ -116,7 +125,23 @@ let browser;
 try{
  let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(5000)})).ok;}catch{await sleep(200);}}assert(ready);
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:process.env.DRASHX_TEST_DISABLE_GPU==="1"?[...bundled.args.filter(arg=>!/^--(?:in-process-gpu|use-gl=|use-angle=|enable-unsafe-swiftshader)/.test(arg)),"--disable-gpu","--disable-software-rasterizer"]:bundled.args});
- if(socialMode){
+ if(workMode){
+  const path="/published-works/"+workId,raw=await (await fetch(base+path,{headers:{"user-agent":"Twitterbot/1.0"}})).text();assert(raw.includes("Public selected commentary")&&raw.includes("og:image")&&raw.includes("card.png"));
+  const image=await fetch(base+path+"/card.png");assert.equal(image.status,200);assert.equal(image.headers.get("content-type"),"image/png");
+  for(const width of [320,390,768,1280]){
+   enabled=true;visible=true;showPublicWorks=true;following.clear();
+   const c=await browser.newContext({viewport:{width,height:860},hasTouch:width<768,isMobile:width<768});await c.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());const p=await c.newPage();p.setDefaultTimeout(15000);
+   await p.goto(base+path);await p.getByRole('heading',{name:publicNote.title}).waitFor();assert(await p.getByRole('region',{name:'Referenced public Scripture'}).isVisible());await p.getByRole('button',{name:'Follow this project',exact:true}).waitFor();assert.equal(await p.getByRole('link',{name:'Back to project'}).getAttribute('href'),'/published-projects/'+publicId);assert(!await p.getByText(publicArticle.body,{exact:true}).count());
+   if(width<1024){assert(!await p.getByRole('navigation',{name:'Browse published project work'}).isVisible());await p.getByText('Browse published work (2)',{exact:true}).click();}
+   const nav=p.getByRole('navigation',{name:'Browse published project work'});await nav.waitFor();assert.equal(await nav.getByRole('link',{name:/Public selected commentary/}).getAttribute('aria-current'),'page');await nav.getByRole('link',{name:/Public alternate article/}).click();await p.getByRole('heading',{name:publicArticle.title}).waitFor();assert(!await p.getByRole('region',{name:'Referenced public Scripture'}).count());assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await p.goto(base+path);await p.getByRole('button',{name:'Follow this project',exact:true}).click();await p.waitForURL(/\/register\?next=/);const next=new URL(p.url()).searchParams.get('next');assert(next?.startsWith('/community-intent?'));assert(!following.size);
+   await c.addCookies([{name:'sb-127-auth-token',value:session(newReader),url:base}]);await p.goto(base+next);await p.waitForURL(/\/published-projects\//);assert(following.has(newReader));await p.getByRole("link",{name:"Start your own commentary"}).waitFor();assert.equal(await p.getByRole("link",{name:"Start your own commentary"}).getAttribute("href"),"/projects/new");await p.goto(base+path);await p.getByRole('button',{name:'Unfollow',exact:true}).click();await p.getByRole('button',{name:'Follow this project',exact:true}).waitFor();assert(!following.has(newReader));
+   await c.addCookies([{name:'sb-127-auth-token',value:session(jewish),url:base}]);await p.goto(base+path);await p.getByRole('button',{name:'Follow this project',exact:true}).click();await p.getByRole('button',{name:'Unfollow',exact:true}).waitFor();assert(following.has(jewish));await p.goto(base+'/published-projects/'+publicId);await p.getByRole('button',{name:'Unfollow',exact:true}).waitFor();assert(!await p.getByRole('link',{name:'Start your own commentary'}).count());
+   await p.goto(base+path);showPublicWorks=false;await p.reload();await p.getByRole('heading',{name:publicNote.title}).waitFor();assert(!await p.getByRole('navigation',{name:'Browse published project work'}).count());
+   await p.goto(base+'/shared-works/'+linkId);await p.getByRole('heading',{name:publicNote.title}).waitFor();assert(!await p.getByRole('region',{name:'Discover the project'}).count());assert(!await p.getByRole('button',{name:'Follow this project'}).count());
+   visible=false;await p.goto(base+path);await p.getByText(/not found|unavailable/i).first().waitFor();assert(!await p.getByRole('button',{name:'Follow this project'}).count());await c.close();console.log(width+'px published commentary and article selector, guest follow intent, signed-in follow/unfollow, hidden works, existing-member CTA suppression, link-only isolation PASS');
+  }
+ }else if(socialMode){
   entries=[{id:announcementId,title:"Delayed public update",body:"Synthetic update",updated_at:"2026-12-24T00:00:00Z",revision:1,active:true}];
   const c=await browser.newContext({viewport:{width:390,height:860},colorScheme:"dark",hasTouch:true,isMobile:true});
   await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);const p=await c.newPage();const errors=[];p.on("pageerror",e=>errors.push(e.message));

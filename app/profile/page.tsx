@@ -6,12 +6,13 @@ import {decodeContributionTotals,decodePortfolioState} from "@/lib/profile-portf
 import {profileSectionVisibilityColumns,profileSectionVisibilityFields,emptyProfileSectionVisibility,readProfileSectionVisibility} from "@/lib/profile-section-visibility";
 import {safePrivateCount} from "@/lib/profile-follow";
 import { Switch } from "@/app/components/switch";
+import { badgeField, decodeBadgeChoices, PROFILE_BADGES } from "@/lib/profile-badges";
 import { ProfileVisibilityControl } from "./profile-visibility-control";
 import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
 import {loadPublicationCredit,loadProjectCreditSettings} from "@/lib/publication-credit-data";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ChevronDown, Eye, Globe, Heart, Link2, LockKeyhole, PenLine, Pencil, Shield, Share2, LibraryBig } from "lucide-react";
+import { Award, ChevronDown, Eye, Globe, Heart, Link2, LockKeyhole, PenLine, Pencil, Shield, Share2, LibraryBig } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentPrivacyPublication } from "@/lib/privacy-publication";
@@ -58,7 +59,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     supabase.from("profiles").select("collaboration_name,collaboration_revision").eq("id",user.id).maybeSingle(),
     supabase.rpc("my_username_status"),
   ]);
-  const [linkAvailable,ownLinks,workAvailable,ownPublications,totalsResult,portfolioResult]=await Promise.all([supabase.rpc("link_share_available"),supabase.rpc("my_link_shares"),supabase.rpc("work_publication_available"),supabase.rpc("my_work_publications"),supabase.rpc("my_profile_contribution_totals"),supabase.rpc("my_profile_portfolio",{p_query:""})]);
+  const [linkAvailable,ownLinks,workAvailable,ownPublications,totalsResult,portfolioResult,badgeResult]=await Promise.all([supabase.rpc("link_share_available"),supabase.rpc("my_link_shares"),supabase.rpc("work_publication_available"),supabase.rpc("my_work_publications"),supabase.rpc("my_profile_contribution_totals"),supabase.rpc("my_profile_portfolio",{p_query:""}),supabase.rpc("my_profile_badges")]);
   const [credit,projectCredits,bioVisibilityResult,sectionResult,followCounts,bookstoreResult,avatarCapability]=await Promise.all([loadPublicationCredit(supabase),loadProjectCreditSettings(supabase),supabase.rpc("my_project_bio_visibility"),supabase.from("public_profile_drafts").select(profileSectionVisibilityColumns).eq("user_id",user.id).maybeSingle(),supabase.rpc("my_follow_counts"),supabase.from("public_profile_drafts").select("bookstore_url,show_bookstore_public").eq("user_id",user.id).maybeSingle(),supabase.rpc("profile_custom_avatar_capability")]);
   const bioVisibility=bioVisibilityResult.error?null:decodeProjectBioVisibility(bioVisibilityResult.data);
   const sectionMissing=!!sectionResult.error&&profileSectionVisibilityFields.some(([key])=>profileColumnUnavailable(sectionResult.error,key));
@@ -78,6 +79,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     "credit-invalid":"Choose a Credit name of up to 80 characters.",
     "credit-stale":"Your publication credit was not saved. Reload and review your current choice.",
     counts:"Your profile was saved, but the public counts were not changed.",
+    badges:"Your profile was saved, but your badges were not changed.",
   };
 
   const published = Boolean(publicHref);
@@ -85,6 +87,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
   const nameRevision=!identity.error&&Number.isSafeInteger(identity.data?.collaboration_revision)?identity.data!.collaboration_revision:null;
   const shownName=collaborationName(identity.data?.collaboration_name),ownName=d.public_name||shownName||"",namesDiffer=nameRevision!==null&&!!d.public_name&&d.public_name!==shownName;
   const totals=totalsResult.error?null:decodeContributionTotals(totalsResult.data),portfolio=portfolioResult.error?null:decodePortfolioState(portfolioResult.data);
+  const badges=badgeResult.error?null:decodeBadgeChoices(badgeResult.data);
   const urlPrefix=new URL(siteUrl()).hostname+"/people/";
   const profileProjectList=(projects.data??[]).map(p=>({id:Number(p.id),title:String(p.title)}));
   const manageLinks=linkAvailable.data===true||Array.isArray(ownLinks.data)&&ownLinks.data.length>0;
@@ -100,7 +103,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     {query.saved==="1" && <RedirectSuccessToast message="Profile saved." parameter="saved"/>}
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
     {!snapshot||!username ? <StatusNotice tone="warning" retry>Your saved profile could not be loaded. Nothing was changed.</StatusNotice> :
-      <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} portfolio={portfolio} initial={{...d,public_name:ownName,show_photo_public:false}} revision={snapshot.revision} projects={profileProjectList} footer={(manageLinks||manageWorks)&&<nav aria-label="Profile management" className="flex min-w-0 flex-wrap gap-1 border-t border-border-subtle pt-2">
+      <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} badges={badges?.flatMap(choice=>choice.shown?[choice.badge]:[])} portfolio={portfolio} initial={{...d,public_name:ownName,show_photo_public:false}} revision={snapshot.revision} projects={profileProjectList} footer={(manageLinks||manageWorks)&&<nav aria-label="Profile management" className="flex min-w-0 flex-wrap gap-1 border-t border-border-subtle pt-2">
         {manageLinks&&<Link className={actionButtonClass("quiet")} href="/profile/shares"><Share2 aria-hidden="true" className="size-4"/> Manage share links</Link>}
         {manageWorks&&<Link className={actionButtonClass("quiet")} href="/profile/publications"><LibraryBig aria-hidden="true" className="size-4"/> Published works</Link>}
       </nav>} identity={
@@ -157,6 +160,14 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
 
             </div>
           </details>
+          {!!badges?.length&&<details name="profile-panel" data-panel="badges" className={`${section} group`}>
+            <summary className={summary}><Award aria-hidden="true" className="size-4 shrink-0" /> Badges <SectionArrow/></summary>
+            <fieldset className="grid min-w-0 gap-0.5 border-t border-border-subtle p-3 sm:px-4">
+              <legend className="sr-only">Badges on your public profile</legend>
+              <input type="hidden" name="badges_present" value="1"/>
+              {badges.map(({badge,shown})=><Switch key={badge} name={badgeField(badge)} label={PROFILE_BADGES.find(([key])=>key===badge)![1]} defaultChecked={shown} grouped/>)}
+            </fieldset>
+          </details>}
           {totals&&<details name="profile-panel" className={`${section} group`}>
             <summary className={summary}><PenLine aria-hidden="true" className="size-4 shrink-0" /> Contributions <SectionArrow/></summary>
             <div className="grid min-w-0 gap-2 border-t border-border-subtle p-3 sm:px-4"><PrivateContributionTotals value={totals}/><p className="text-xs text-fg-secondary">Only you can see these totals.</p></div>

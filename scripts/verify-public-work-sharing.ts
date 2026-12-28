@@ -1,13 +1,15 @@
 import assert from "node:assert/strict";
 import {approvedWorkShareData,clipShareText,composePublicWorkShare,nativePublicWorkShare,publicShareHashtag,publicWorkExcerpt,publicWorkShareTitle,xPublicWorkShareUrl} from "../lib/public-work-sharing";
 import {shareImageTitleLines} from "../lib/share-image-bidi";
-import {publicWorkPassage} from "../lib/public-work-passage";
+import {publicWorkPassage,publicWorkShareVerse} from "../lib/public-work-passage";
 import type {PublishedWork} from "../lib/public-work-publication";
 async function run(){
  const base:PublishedWork={id:"14100000-0000-4000-8000-000000000001",title:"",kind:"commentary",reference:"Genesis 1:1",body:"בְּרֵאשִׁית "+("a meaningful sentence ".repeat(20)),footnotes:[{number:1,body:"never in excerpt"}],byline:null,publishedAt:"2026-12-22T00:00:00Z",projectId:"14100000-0000-4000-8000-000000000002",book:"genesis",chapter:1};
  const passage=publicWorkPassage(base);assert(passage);assert.equal(passage.verses[0].osisId,"Gen.1.1");assert.match(passage.verses[0].translation,/In the beginning/);assert.equal(publicWorkPassage({...base,kind:"article"}),null);assert.equal(publicWorkPassage({...base,reference:"Genesis 2:1"}),null);
  const item=approvedWorkShareData(base,"https://www.drashx.com","Public project");
- assert(item);assert.equal(item.title,"Commentary on Genesis 1:1");
+ assert(item);const verseText=publicWorkShareVerse(base);assert(verseText?.english&&verseText.original);assert.equal(publicWorkShareVerse({...base,kind:"article"}),null);assert.equal(publicWorkShareVerse({...base,reference:"Genesis 2:1"}),null);
+ const withVerse={...item,verseText};assert(composePublicWorkShare(withVerse).startsWith("A deeper look at Genesis 1:1"));assert(composePublicWorkShare(withVerse).includes("Read more on DrashX."));assert(!composePublicWorkShare(withVerse).includes(verseText.english));assert(composePublicWorkShare(withVerse,{verse:"english"}).includes(verseText.english));assert(!composePublicWorkShare(withVerse,{verse:"english"}).includes(verseText.original));assert(composePublicWorkShare(withVerse,{verse:"original"}).includes(verseText.original));assert(composePublicWorkShare(withVerse,{verse:"both"}).includes(verseText.original)&&composePublicWorkShare(withVerse,{verse:"both"}).includes(verseText.english));
+ assert.equal(item.title,"Commentary on Genesis 1:1");
  assert(item.excerpt.startsWith("בְּרֵאשִׁית"));assert(item.excerpt.endsWith("…"));assert(!item.excerpt.includes("never in excerpt"));
  assert.equal(item.url,"https://www.drashx.com/published-works/"+base.id);
  assert(!composePublicWorkShare(item).includes("#Publicproject"));
@@ -24,6 +26,7 @@ async function run(){
  assert.equal(approvedWorkShareData({...base,id:"private"},"https://www.drashx.com"),null);
  assert.equal(approvedWorkShareData(base,"https://a:b@example.invalid"),null);
  const intent=new URL(xPublicWorkShareUrl(item,text));assert.equal(intent.origin,"https://twitter.com");assert.equal(intent.searchParams.get("url"),item.url);assert.equal(intent.searchParams.get("text"),text);
+ const longIntent=new URL(xPublicWorkShareUrl(withVerse,composePublicWorkShare(withVerse,{verse:"both",includeProject:true,religion:"Judaism"})));assert.match(longIntent.searchParams.get("text")??"",/Read more on DrashX\.$/);
  let sent:ShareData|undefined;assert.equal(await nativePublicWorkShare(async v=>{sent=v},item,text),"shared");assert.deepEqual(sent,{title:item.title,text,url:item.url});
  assert.equal(await nativePublicWorkShare(async()=>{throw new DOMException("cancelled","AbortError")},item,text),"cancelled");
  console.log("Approved per-item share title, Unicode excerpt, optional tags and native/compose URL PASS");

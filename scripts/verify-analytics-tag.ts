@@ -24,3 +24,9 @@ for (const bad of ["", null, "2.allow", "2.maybe.5", "1.allow." + now, `2.allow.
 assert.equal(latestChoice(yes, no, null)?.choice, "decline"); assert.equal(latestChoice(null, null), null);
 assert.equal(cookieValue("a=1; dx_visitor=4.5; b=2", "dx_visitor"), "4.5"); assert.equal(cookieValue("xdx_visitor=4.5", "dx_visitor"), null);
 console.log("Analytics tag: page kinds only, known campaigns and sites, no ad personalization, and one remembered choice verified.");
+
+// Split already-eligible broad page kinds into fixed tool names, never actual IDs.
+for(const [path,title] of [["/research/maps","Maps"],["/research/timeline","Timelines"],["/research/topics","Topics"],["/research/words","Strong's concordance"],["/research/panels","Two passages"],["/research/passages","Related passages"],["/research/people-places","People and places"],["/projects/private-project-token/maps/hidden-map-token","Project maps"],["/projects/private-project-token/timelines/hidden-timeline-token","Project timelines"],["/projects/private-project-token/find-replace","Find and replace"]]){
+ const page=analyticsPage(path);assert.equal(page?.title,title);assert(!JSON.stringify(page).includes("private-project-token")&&!JSON.stringify(page).includes("hidden-map-token")&&!JSON.stringify(page).includes("hidden-timeline-token"));
+}
+console.log("Feature categories are fixed, sanitized and remain consent-gated");

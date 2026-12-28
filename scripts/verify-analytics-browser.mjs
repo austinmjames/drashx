@@ -75,6 +75,12 @@ try {
     // Moving inside the site: one count each, and the campaign is not repeated.
     await v.page.evaluate(() => window.next.router.push("/changelog")); await v.until("no count after moving", async () => named(await v.hits(), "page_view") === 2);
     hits = await v.hits(); assert.equal(find(hits, "set").filter(item => typeof item[1] === "object").at(-1)[1].page_location, "https://www.drashx.com/changelog"); assert.equal(v.google.length, 1, "Google's script loaded twice");
+    // Feature popularity uses an existing eligible category, not a place or query.
+    await v.page.evaluate(() => window.next.router.push("/research/maps?find=private-location-needle"));
+    await v.until("no map count after moving", async () => named(await v.hits(), "page_view") === 3);
+    hits=await v.hits();const mapped=who(hits);
+    assert.equal(mapped.page_location,"https://www.drashx.com/research/maps");assert.equal(mapped.page_title,"Maps");
+    assert(!JSON.stringify(hits).includes("private-location-needle"));
     // Back another day, after the browser cleared what the page itself had stored.
     await v.page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); }); await v.page.goto(base + "/browse"); await v.until("the choice was forgotten", async () => named(await v.hits(), "page_view") === 1);
     assert.equal(await v.question.count(), 0); assert.equal(who(await v.hits()).client_id, id1, "a returning visitor became a new one");

@@ -2,6 +2,8 @@ import {infoPillClass} from "@/app/components/neutral-pill";
 import {actionButtonClass} from "@/app/components/action-button";
 import {IdentityCardTrigger} from "@/app/components/identity-card-provider";
 import Image from "next/image";
+import {ProfileBadges} from "@/app/components/profile-badges";
+import type {ProfileBadge} from "@/lib/profile-badges";
 import {ProfileAvatar} from "@/app/components/profile-avatar";
 import { BookOpen, Building2, Globe, Languages, Link2, UserRound } from "lucide-react";
 import {bookstoreLink} from "@/lib/profile-bookstore-link";
@@ -70,7 +72,7 @@ export function ProfileDetails({preview:shown,heading:SectionHeading,headed=fals
   </>;
 }
 
-export function ProfileCard({preview,privateHeading=false,localImage}: {preview:Preview;privateHeading?:boolean;localImage?:string|null}) {
+export function ProfileCard({preview,badges=[],privateHeading=false,localImage}: {preview:Preview;badges?:readonly ProfileBadge[];privateHeading?:boolean;localImage?:string|null}) {
   const name=preview.name||"Name", Heading=privateHeading?"h2":"h3";
   return <article aria-label="Profile preview"
     className="grid min-w-0 self-start gap-4 rounded-2xl bg-md-surface-container p-4 ring-1 ring-border-subtle [overflow-wrap:anywhere] sm:p-5">
@@ -79,6 +81,7 @@ export function ProfileCard({preview,privateHeading=false,localImage}: {preview:
       <div className="min-w-0">
         <Heading aria-label={name} className="text-xl font-semibold">{privateHeading?<IdentityCardTrigger username={preview.handle} className="inline-flex flex-col items-start gap-0">{name}{preview.handle&&<span className="text-sm font-normal text-fg-secondary-elevated">@{preview.handle}</span>}</IdentityCardTrigger>:name}</Heading>
         {preview.handle&&!privateHeading&&<p className="text-sm text-fg-secondary-elevated">@{preview.handle}</p>}
+        <ProfileBadges badges={badges}/>
       </div>
     </header>
     <ProfileDetails preview={preview} heading={privateHeading?"h3":"h4"}/>

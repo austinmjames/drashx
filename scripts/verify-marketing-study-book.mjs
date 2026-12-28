@@ -21,11 +21,12 @@ try{
   const errs=[],requested=new Set();page.on("pageerror",e=>errs.push(e.message));page.on("request",r=>{const u=new URL(r.url()); if(u.pathname.includes("/pages/"))requested.add(u.pathname)});
   await page.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
   await page.goto(base+"/");
-  await page.getByRole("heading",{name:"Study. Write. Collaborate. Print.",exact:true}).waitFor();
+  await page.getByRole("heading",{name:"Turn the notes in your margins into a book.",exact:true}).waitFor();
   await page.getByRole("link",{name:"Read without an account"}).waitFor();
   for(const retired of ["Study on your phone.","Illustrative collaborators, actual DrashX controls.","Make space for deeper study."])assert.equal(await page.getByText(retired,{exact:true}).count(),0,`Retired image caption: ${retired}`);
   for(const device of [/Actual DrashX mobile reader/,/Actual DrashX desktop editor/,/A reader studying a printed book/])assert.equal(await page.getByRole("img",{name:device}).count(),1,"Device and hero imagery retained with alternative text");
   const book=page.getByRole("figure",{name:"Interactive Genesis Study Edition sample"});
+  if(width<1024)await page.getByText("See the original sample note",{exact:true}).click();assert.equal(await page.locator("p:visible").filter({hasText:"From a verse-linked note · Genesis 12:1"}).count(),1);
   await book.scrollIntoViewIfNeeded();
   const next=book.getByRole("button",{name:"Next book preview"});
   const prev=book.getByRole("button",{name:"Previous book preview"});

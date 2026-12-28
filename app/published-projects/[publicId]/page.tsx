@@ -1,7 +1,7 @@
 import { pageFrame } from "@/app/components/page-frame";
 import {PublicResearchList} from "@/app/components/public-research-list";
 import {PublishedProjectScope} from "@/app/components/project-public-scope";
-import {ProjectCommunity,PublicProjectFollow} from "@/app/components/project-community";
+import {ProjectCommunity,PublicProjectFollow,PublicProjectWritingPrompt} from "@/app/components/project-community";
 import {listProjectPreviews,listPublicProjectWorks,readPublishedProjectIdentity} from "@/lib/public-work-data";
 import {PreviewWork} from "@/app/components/preview-work";
 import {PublicWorkList} from "@/app/components/public-work-list";
@@ -48,6 +48,7 @@ async function PublicProject({params}:Props){
   {project.showPublicWorks&&<PreviewWork works={await listProjectPreviews(publicId)}/>}
   <PublicResearchList publicId={project.publicId}/>
   {project.showPublicWorks&&<PublicWorkList works={await listPublicProjectWorks(publicId)}/>}
+  <PublicProjectWritingPrompt publicId={project.publicId}/>
   <p className="text-sm text-fg-secondary">Only expressly approved project details are shown. Private manuscript content and project access are not shared.</p>
   </div></div>
  </main>;

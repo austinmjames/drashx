@@ -5,7 +5,7 @@ import { automaticProjectBadge } from "@/lib/project-badge";
 import { avatarSvg } from "@/lib/avatar-svg";
 import { clipShareText } from "@/lib/public-work-sharing";
 import { shareImageTitleLines } from "@/lib/share-image-bidi";
-import { homeShareHeading, homeShareSubheading, type IdentityShare } from "@/lib/public-identity-share";
+import { homeShareHeadlineLines, homeShareSubheading, type IdentityShare } from "@/lib/public-identity-share";
 import sharp from "sharp";
 import {rasterShareText,shareCardFonts,shareCardFontFamily} from "@/lib/share-card-fonts";
 
@@ -53,7 +53,7 @@ export async function identityCardImage(share:IdentityShare|null=null,restricted
   const summaryLines=shareImageTitleLines(rasterShareText(summary),share?32:70);
   return new ImageResponse(<div style={{width:"100%",height:"100%",display:"flex",flexDirection:"column",justifyContent:"space-between",padding:"60px 76px",background:canvas,color:ink,fontFamily:shareCardFontFamily}}>
     <div style={{display:"flex",alignItems:"center",justifyContent:"space-between"}}><svg viewBox="0 0 1024 700" width="108" height="74" fill={ink}><path d={DX_PATH}/></svg>{share&&<div style={{display:"flex",border:`2px solid ${line}`,borderRadius:28,padding:"10px 22px",fontSize:30,color:muted}}>{share.kind==="profile"?"Public profile":"Public project"}</div>}</div>
-    {share?<div style={{display:"flex",alignItems:"center",gap:38}}>{art}<div style={{display:"flex",flexDirection:"column",gap:18,width:790}}>{headline(share.title)}<div style={{display:"flex",flexDirection:"column",alignItems:summaryLines.rtl?"flex-end":"flex-start",fontSize:34,color:muted,lineHeight:1.2}}>{summaryLines.lines.map((part,i)=><div key={i} style={{display:"flex"}}>{shapedArabic(part)}</div>)}</div></div></div>:<div style={{display:"flex",flexDirection:"column",gap:26}}><div style={{display:"flex",flexDirection:"column",fontSize:81,lineHeight:1.07,fontWeight:700,letterSpacing:-2}}><div>{homeShareHeading.slice(0,19)}</div><div>{homeShareHeading.slice(20)}</div></div><div style={{display:"flex",fontSize:39,color:muted}}>{homeShareSubheading}</div></div>}
+    {share?<div style={{display:"flex",alignItems:"center",gap:38}}>{art}<div style={{display:"flex",flexDirection:"column",gap:18,width:790}}>{headline(share.title)}<div style={{display:"flex",flexDirection:"column",alignItems:summaryLines.rtl?"flex-end":"flex-start",fontSize:34,color:muted,lineHeight:1.2}}>{summaryLines.lines.map((part,i)=><div key={i} style={{display:"flex"}}>{shapedArabic(part)}</div>)}</div></div></div>:<div style={{display:"flex",flexDirection:"column",gap:26}}><div style={{display:"flex",flexDirection:"column",fontSize:81,lineHeight:1.07,fontWeight:700,letterSpacing:-2}}>{homeShareHeadlineLines.map(part=><div key={part}>{part}</div>)}</div><div style={{display:"flex",fontSize:39,color:muted}}>{homeShareSubheading}</div></div>}
     <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",borderTop:`2px solid ${line}`,paddingTop:22,fontSize:30,color:muted}}><div>Scripture research &amp; writing</div><div style={{fontWeight:700,color:ink}}>drashx.com</div></div>
   </div>,{width:1200,height:630,fonts:shareCardFonts(),headers:safeHeaders,status:restricted&&!share?404:200});
 }

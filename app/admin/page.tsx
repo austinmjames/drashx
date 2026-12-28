@@ -9,32 +9,56 @@ import { PageLoading } from "@/app/components/page-loading";
 import { StatusNotice } from "@/app/components/status-notice";
 import { LocalTime } from "@/app/messages/local-time";
 import type { MessagePerson } from "@/lib/direct-messages";
-import { decodeMessageReports, REPORT_PAGE } from "@/lib/site-admin";
+import { decodeMessageReports, decodeVipAccounts, REPORT_PAGE } from "@/lib/site-admin";
 import { readAdminAccess } from "@/lib/site-admin-server";
 import { currentUser } from "@/lib/supabase/server";
+import { VipAccounts } from "./vip-accounts";
 import { ReportStateButton } from "./report-actions";
+import { adminRange,decodeAdminOverview } from "@/lib/admin-overview";
+import { AdminOverviewPanel } from "./overview";
+import { readFeatureAnalytics } from "@/lib/admin-analytics-server";
 
 export const metadata: Metadata = { title: "Admin · DrashX", robots: { index: false, follow: false } };
-type Props = { searchParams: Promise<{ show?: string; before?: string }> };
-const link = `${segmentClass} px-5`;
+type Props = { searchParams: Promise<{ tab?:string; show?: string; before?: string; from?:string; to?:string; period?:string }> };
+const link = `${segmentClass} px-3 sm:px-5`;
 
 function Person({ person }: { person: MessagePerson }) {
   return <span className="min-w-0 wrap-anywhere text-fg-primary">{person.name && <bdi>{person.name} </bdi>}{person.handle ? `@${person.handle}` : !person.name && "Unknown account"}</span>;
 }
 async function Content({ searchParams }: Props) {
-  const [{ show, before: rawBefore }, { supabase, user }] = await Promise.all([searchParams, currentUser()]);
+  const [query, { supabase, user }] = await Promise.all([searchParams, currentUser()]);
   if (!supabase || !user) redirect("/login?next=/admin");
   const access = await readAdminAccess();
   if (!access) notFound();
+  const vip=query.tab==="vip"||query.show==="vip";
+  const reportsTab=!vip&&(query.tab==="reports"||query.show==="closed"||query.show==="open"||query.before!==undefined);
+  const tabs=<nav aria-label="Admin sections" className={`${segmentTrackClass} flex w-fit max-w-full`}>
+    <Link prefetch={false} href="/admin" aria-current={!reportsTab&&!vip?"page":undefined} className={link}>Overview</Link>
+    <Link prefetch={false} href="/admin?tab=reports" aria-current={reportsTab?"page":undefined} className={link}>Message reports{access.openReports>0&&` · ${access.openReports}`}</Link>
+    <Link prefetch={false} href="/admin?show=vip" aria-current={vip?"page":undefined} className={link}>VIP</Link>
+  </nav>;
+  if(vip){
+    const result=await supabase.rpc("admin_vip_accounts"),people=result.error?null:decodeVipAccounts(result.data);
+    return <main className={pageFrame()}><PageHeader title="Admin" back={{href:"/settings",label:"Back to Settings"}}/>{tabs}<h2 className="sr-only">VIP accounts</h2>{people?<VipAccounts people={people}/>:<StatusNotice tone="error" retry>VIP accounts could not be loaded.</StatusNotice>}</main>;
+  }
+  if(!reportsTab){
+    const range=adminRange(query);
+    const result=await supabase.rpc("admin_site_overview",{p_from:range.from,p_to:range.to});
+    const overview=result.error?null:decodeAdminOverview(result.data,range.from,range.to);
+    const analytics=overview?await readFeatureAnalytics(range.from,range.to):{status:"unconfigured" as const};
+    return <main className={pageFrame("wide")}><PageHeader title="Admin" back={{href:"/settings",label:"Back to Settings"}}/>{tabs}<AdminOverviewPanel range={range} data={overview} analytics={analytics}/></main>;
+  }
+  const {show,before:rawBefore}=query;
   const closed = show === "closed", before = typeof rawBefore === "string" && /^[1-9]\d{0,14}$/.test(rawBefore) ? Number(rawBefore) : null;
   const { data, error } = await supabase.rpc("admin_message_reports", { p_closed: closed, p_before: before });
   const rows = error ? null : decodeMessageReports(data), reports = rows?.slice(0, REPORT_PAGE);
   return <main className={pageFrame()}>
     <PageHeader title="Admin" back={{ href: "/settings", label: "Back to Settings" }} />
+    {tabs}
     <h2 className="text-base font-semibold">Message reports</h2>
     <nav aria-label="Message reports" className={`${segmentTrackClass} flex w-fit`}>
-      <Link prefetch={false} href="/admin" aria-current={closed ? undefined : "page"} className={link}>Open{access.openReports > 0 && ` · ${access.openReports}`}</Link>
-      <Link prefetch={false} href="/admin?show=closed" aria-current={closed ? "page" : undefined} className={link}>Closed</Link>
+      <Link prefetch={false} href="/admin?tab=reports" aria-current={closed ? undefined : "page"} className={link}>Open{access.openReports > 0 && ` · ${access.openReports}`}</Link>
+      <Link prefetch={false} href="/admin?tab=reports&show=closed" aria-current={closed ? "page" : undefined} className={link}>Closed</Link>
     </nav>
     {!reports ? <StatusNotice tone="error" retry>Reports could not be loaded.</StatusNotice>
       : reports.length === 0 ? <p className="py-8 text-center text-sm text-fg-secondary">{closed ? "No closed reports." : "No open reports."}</p>
@@ -47,7 +71,7 @@ async function Content({ searchParams }: Props) {
         </dl>
         <div className="grid justify-items-end gap-2"><ReportStateButton report={report.id} closed={report.closedAt !== null} /></div>
       </li>)}</ul>}
-    {reports && rows && rows.length > REPORT_PAGE && <Link prefetch={false} href={`/admin?${closed ? "show=closed&" : ""}before=${reports.at(-1)!.id}`} className={`${link} mx-auto`}>Older reports</Link>}
+    {reports && rows && rows.length > REPORT_PAGE && <Link prefetch={false} href={`/admin?tab=reports&${closed ? "show=closed&" : ""}before=${reports.at(-1)!.id}`} className={`${link} mx-auto`}>Older reports</Link>}
   </main>;
 }
 export default function Page(props: Props) {

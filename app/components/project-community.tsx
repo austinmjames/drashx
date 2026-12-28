@@ -10,9 +10,18 @@ const readCommunity=cache(async(publicId:string)=>{
  const {supabase,user}=await currentUser();if(!supabase)return null;
  const {data,error}=await supabase.rpc('read_project_community',{p_public_id:publicId});const result=error?null:decodePublicCommunity(data);return result?{...result,signedIn:!!user}:null;
 });
-export async function PublicProjectFollow({publicId}:{publicId:string}){
+export async function PublicProjectFollow({publicId,callToAction=false}:{publicId:string;callToAction?:boolean}){
  const result=await readCommunity(publicId);if(!result)return null;
- return <FollowProject publicId={publicId} following={result.following} available={result.can_follow} signedIn={result.signedIn}/>;
+ return <FollowProject publicId={publicId} following={result.following} available={result.can_follow} signedIn={result.signedIn} callToAction={callToAction}/>;
+}
+/** A reader who chose to follow can stay in the project, with no creation gate. */
+export async function PublicProjectWritingPrompt({publicId}:{publicId:string}){
+ const result=await readCommunity(publicId);if(!result?.signedIn||!result.following)return null;
+ const {supabase,user}=await currentUser();if(!supabase||!user)return null;
+ // A fulfilled, empty result is required; a failed check must not trigger promotion.
+ const {data,error}=await supabase.from("project_members").select("project_id").eq("user_id",user.id).limit(1);
+ if(error||!Array.isArray(data)||data.length)return null;
+ return <PendingRouteLink href="/projects/new" className={actionButtonClass("quiet")+" w-fit"}>Start your own commentary</PendingRouteLink>;
 }
 export async function ProjectCommunity({publicId}:{publicId:string}){
  const [result,summaries]=await Promise.all([readCommunity(publicId),readProjectDiscussionSummaries(publicId)]);if(!result||!result.announcements.length)return null;
