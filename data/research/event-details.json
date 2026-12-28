@@ -3875,5 +3875,1058 @@
     "text": "Protestant worship was forbidden at Paris"
    }
   ]
+ },
+ "event:year-of-the-elephant": {
+  "text": "Abraha, who rules Yemen for the Abyssinians, marches on Mecca with an elephant in his army. The Quran says that God made the plan of the People of the Elephant go wrong. Muslim historians place Muhammad’s birth in the same year.",
+  "refs": [
+   "S105.105.1",
+   "S105.105.2"
+  ],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "how Abraha, the Abyssinian viceroy of Yemen, resolved to march against Mecca"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "is said by Moslem historians to have taken place in the year of Muḥammad's birth"
+   }
+  ]
+ },
+ "event:birth-of-muhammad": {
+  "text": "Muhammad is born into the Quraysh, the leading tribe of Mecca. His father has already died, and he loses his mother in his sixth year. His grandfather and then his uncle Abu Talib raise him.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "of the tribe of Quraysh, was born at Mecca"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "‘Abdulláh had died before the birth of his son, and when, in his sixth year, Muḥammad lost his mother also"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "first by his grandfather, the aged ‘Abdu ’l-Muṭṭalib, and then by his uncle, Abú Ṭálib"
+   }
+  ]
+ },
+ "event:first-revelation": {
+  "text": "Muhammad goes alone to a cave to worship. An angel appears one night and tells him to read. He answers that he is no reader, and the angel gives him the words that open Surah 96.",
+  "refs": [
+   "S096.96.1",
+   "S096.96.2",
+   "S096.96.3"
+  ],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "One night in the month of Ramaḍán[289] the Angel[290] appeared to him and said, \"Read!\""
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "He answered, \"I am no reader\""
+   }
+  ]
+ },
+ "event:hijra": {
+  "text": "Many people in Medina accept Muhammad as a prophet and promise to defend him. The Muslims of Mecca leave quietly in the spring. He slips past the Quraysh and follows a few months later.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "A strong party in Medína hailed him as the true Prophet, eagerly embraced his creed, and swore to defend him at all hazards"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "the Moslems of Mecca quietly left their homes and journeyed northward"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "eluding the vigilance of the Quraysh, entered Medína in triumph"
+   }
+  ]
+ },
+ "event:badr": {
+  "text": "About three hundred Muslims meet a Meccan army that has come to protect a rich caravan. Fourteen Muslims and forty-nine Meccans are killed. The victory makes Muhammad a power in Arabia.",
+  "refs": [
+   "S003.3.123"
+  ],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "the Moslems, some three hundred strong"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "marched out from Mecca to relieve a rich caravan"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "Of the Moslems only fourteen fell; the Quraysh lost forty-nine killed"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "He was now a power in the land"
+   }
+  ]
+ },
+ "event:uhud": {
+  "text": "The Quraysh under Abu Sufyan want revenge for Badr, and they rout the Muslim army. They are satisfied with that and do not follow up their victory.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "a Moslem army was routed by the Quraysh under Abú Sufyán, but the victors were satisfied with having taken vengeance for Badr and made no attempt to follow up their advantage"
+   }
+  ]
+ },
+ "event:submission-of-mecca": {
+  "text": "The people of Mecca see no use in fighting on and open their gates. Muhammad is left without a rival in Arabia, and the Bedouin tribes send men to Medina to offer him their allegiance.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "the Meccans themselves, seeing the futility of further resistance, opened their gates to the Prophet"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "left Muḥammad without a rival in Arabia"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "Deputations from the Bedouin tribes poured into Medína, offering allegiance"
+   }
+  ]
+ },
+ "event:quran-collected": {
+  "text": "Many who know the Quran by heart die in battle, and Umar fears that parts of it will be lost. Zayd gathers it from parchment, stones, palm branches and people’s memories. A standard text follows under Uthman, the third caliph.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "slaughter may wax hot among the Reciters on other battle-fields, and that much of the Koran may be lost"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "from bits of parchment, thin white stones, leafless palm-branches, and the bosoms of men"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "‘Uthmán ordered Zayd b. Thábit to prepare a Revised Version"
+   }
+  ]
+ },
+ "event:joseph-smith-birth": {
+  "text": "Joseph Smith is the third son of Joseph and Lucy Mack Smith, who have ten children. The family is hardworking but poor.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "He was the third son and fourth child of Joseph and Lucy Mack Smith, who had a family of ten children"
+   },
+   {
+    "source": "smith-1922",
+    "text": "industrious, but poor in worldly substance"
+   }
+  ]
+ },
+ "event:first-vision": {
+  "text": "By his account, the young Joseph Smith wants to know which church is right and goes into the woods to pray. He sees two figures in a pillar of light, and he is told to join none of the churches.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "I retired to the woods to make the attempt"
+   },
+   {
+    "source": "smith-1922",
+    "text": "I saw a pillar of light exactly over my head"
+   },
+   {
+    "source": "smith-1922",
+    "text": "I saw two personages"
+   },
+   {
+    "source": "smith-1922",
+    "text": "I was answered that I must join none of them"
+   }
+  ]
+ },
+ "event:plates-received": {
+  "text": "By his account, Joseph Smith has gone to the hill on the same day each year since 1823 to be taught by an angel. This time the angel, Moroni, gives him the plates and warns him to guard them. Others try to take them, so he hides them.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "on the twenty-second day of September, between the years 1823 and 1827, Joseph went to the Hill Cumorah"
+   },
+   {
+    "source": "smith-1922",
+    "text": "the final appointment with Moroni"
+   },
+   {
+    "source": "smith-1922",
+    "text": "it became necessary to hide the record in strange places"
+   }
+  ]
+ },
+ "event:church-organized": {
+  "text": "Six men form the church at the house of Peter Whitmer. They accept Joseph Smith and Oliver Cowdery as their teachers and share bread and wine.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "met in the house of Peter Whitmer, Sen."
+   },
+   {
+    "source": "smith-1922",
+    "text": "there were six in number"
+   },
+   {
+    "source": "smith-1922",
+    "text": "to accept Joseph Smith and Oliver Cowdery as their teachers"
+   },
+   {
+    "source": "smith-1922",
+    "text": "We then took bread, blessed it, and brake it with them; and also wine"
+   }
+  ]
+ },
+ "event:doctrine-and-covenants-accepted": {
+  "text": "A committee of four has arranged Joseph Smith’s revelations for printing. An earlier try at printing them ended when the press in Independence was destroyed. Each group of church leaders votes in turn to accept the book.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "This committee was composed of the following: Joseph Smith, Oliver Cowdery, Sidney Rigdon and Frederick G. Williams"
+   },
+   {
+    "source": "smith-1922",
+    "text": "due to the destruction of the printing press in Independence"
+   },
+   {
+    "source": "smith-1922",
+    "text": "by separate vote acknowledged the revelations which had been selected for a place in the book"
+   }
+  ]
+ },
+ "event:kirtland-temple": {
+  "text": "The members have built the temple while poor and under threat. So many come to the dedication that some are turned away. They hear the prayer of dedication, sing a hymn and shout hosanna.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "who had constructed it in their poverty, amidst the threatened violence of enemies"
+   },
+   {
+    "source": "smith-1922",
+    "text": "many were turned away for lack of room"
+   },
+   {
+    "source": "smith-1922",
+    "text": "the congregation sang the hymn Hosanna[7] which had been written for this occasion"
+   }
+  ]
+ },
+ "event:joseph-smith-death": {
+  "text": "The brothers are in jail with two friends, John Taylor and Willard Richards. A mob with blackened faces rushes the building and shoots them. Taylor is badly wounded but lives.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "John Taylor and Willard Richards remained with their leaders"
+   },
+   {
+    "source": "smith-1922",
+    "text": "Many of them had their faces blackened"
+   },
+   {
+    "source": "smith-1922",
+    "text": "Elder Taylor was also severely wounded"
+   }
+  ]
+ },
+ "event:salt-lake-valley": {
+  "text": "Some of the pioneers have arrived ahead of him and begun to plant. Young is ill and riding in a carriage. He looks over the valley and says, “This is the place, drive on.”",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "in the course of a few days several acres were plowed and planted"
+   },
+   {
+    "source": "smith-1922",
+    "text": "President Young, who was ill"
+   },
+   {
+    "source": "smith-1922",
+    "text": "This is the place, drive on."
+   }
+  ]
+ },
+ "event:pearl-of-great-price": {
+  "text": "This collection becomes one of the church’s books of scripture. It holds the Book of Moses and the Book of Abraham, which Joseph Smith presented as restored ancient writings.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "This Book of Abraham, like the Book of Moses, which also appears in the Pearl of Great Price, is another addition to our collection of lost scripture"
+   },
+   {
+    "source": "smith-1922",
+    "text": "one of the accepted standard works of the Church"
+   }
+  ]
+ },
+ "event:counsel-with-the-torah": {
+  "text": "The Torah says a king needs a people to honor him, but it doubts that people will keep its laws. God answers that repentance has already been created, so they will be able to change their ways.",
+  "refs": [
+   "Prov.8.22",
+   "Prov.8.23"
+  ],
+  "evidence": [
+   {
+    "source": "ginzberg-1909",
+    "text": "a king without an army and without courtiers and attendants hardly deserves the name of king"
+   },
+   {
+    "source": "ginzberg-1909",
+    "text": "repentance had been created long before, and sinners would have the opportunity of mending their ways"
+   }
+  ]
+ },
+ "event:premortal-life": {
+  "text": "In Latter-day Saint teaching, these spirits could already think and choose for themselves. Those who were faithful then could be called to special work in this life.",
+  "refs": [
+   "Jer.1.5"
+  ],
+  "evidence": [
+   {
+    "source": "talmage-1919",
+    "text": "these spirits existed as organized intelligences, and exercised their free agency during that primeval stage"
+   },
+   {
+    "source": "talmage-1919",
+    "text": "many of them are called even in their mortal youth to special and exalted labors"
+   }
+  ]
+ },
+ "event:council-in-heaven": {
+  "text": "In Latter-day Saint teaching, the plan leaves people free to choose for themselves. Lucifer’s plan would have forced them, and the council rejects it.",
+  "refs": [
+   "Gen.1.26",
+   "Job.38.7"
+  ],
+  "evidence": [
+   {
+    "source": "talmage-1919",
+    "text": "then to leave all men free to exercise their own agency, was adopted by the Council in heaven to the rejection of Lucifer's plan of compulsion"
+   }
+  ]
+ },
+ "event:birth-of-kenan": {
+  "text": "Kenan is the son of Enosh and a grandson of Seth. Enosh has more sons and daughters after him and lives to 905.",
+  "refs": [
+   "Gen.5.6",
+   "Gen.5.9",
+   "Gen.5.10",
+   "Gen.5.11"
+  ]
+ },
+ "event:birth-of-mahalalel": {
+  "text": "Mahalalel is the son of Kenan. Kenan has more sons and daughters after him and lives to 910.",
+  "refs": [
+   "Gen.5.12",
+   "Gen.5.13",
+   "Gen.5.14"
+  ]
+ },
+ "event:birth-of-jared": {
+  "text": "Jared is the son of Mahalalel. Mahalalel has more sons and daughters after him and lives to 895.",
+  "refs": [
+   "Gen.5.15",
+   "Gen.5.16",
+   "Gen.5.17"
+  ]
+ },
+ "event:birth-of-enoch": {
+  "text": "Enoch is the son of Jared, who lives to 962. The Torah later says that Enoch walked with God.",
+  "refs": [
+   "Gen.5.18",
+   "Gen.5.20",
+   "Gen.5.24"
+  ]
+ },
+ "event:birth-of-methuselah": {
+  "text": "Methuselah is the son of Enoch. Enoch walks with God for three hundred years after Methuselah is born.",
+  "refs": [
+   "Gen.5.21",
+   "Gen.5.22"
+  ]
+ },
+ "event:birth-of-lamech": {
+  "text": "Lamech is the son of Methuselah and will be the father of Noah. This is a different Lamech from the one in Cain’s family.",
+  "refs": [
+   "Gen.4.18",
+   "Gen.5.25",
+   "Gen.5.28",
+   "Gen.5.29"
+  ]
+ },
+ "event:death-of-methuselah": {
+  "text": "Methuselah is the grandfather of Noah. The Torah does not say that he died in the flood. The two fall in the same year when the ages are added up.",
+  "refs": [
+   "Gen.5.25",
+   "Gen.5.27",
+   "Gen.5.28",
+   "Gen.5.29",
+   "Gen.7.6"
+  ]
+ },
+ "event:birth-of-arpachshad": {
+  "text": "Arpachshad is a son of Shem and a grandson of Noah. Shem is a hundred years old. The line to Abraham runs through Arpachshad.",
+  "refs": [
+   "Gen.10.1",
+   "Gen.11.10",
+   "Gen.11.26"
+  ]
+ },
+ "event:birth-of-shelah": {
+  "text": "Shelah is the son of Arpachshad. Arpachshad lives another 403 years and has more sons and daughters.",
+  "refs": [
+   "Gen.11.12",
+   "Gen.11.13"
+  ]
+ },
+ "event:birth-of-reu": {
+  "text": "Reu is the son of Peleg. Peleg lives another 209 years and has more sons and daughters.",
+  "refs": [
+   "Gen.11.18",
+   "Gen.11.19"
+  ]
+ },
+ "event:birth-of-serug": {
+  "text": "Serug is the son of Reu. Reu lives another 207 years and has more sons and daughters.",
+  "refs": [
+   "Gen.11.20",
+   "Gen.11.21"
+  ]
+ },
+ "event:birth-of-nahor": {
+  "text": "Nahor is the son of Serug and will be Abraham’s grandfather. One of Abraham’s brothers has the same name.",
+  "refs": [
+   "Gen.11.22",
+   "Gen.11.24",
+   "Gen.11.26"
+  ]
+ },
+ "event:birth-of-terah": {
+  "text": "Terah is the son of Nahor and will be the father of Abraham. Later he sets out from Ur with his family to go to Canaan, but they settle in Haran.",
+  "refs": [
+   "Gen.11.24",
+   "Gen.11.26",
+   "Gen.11.31"
+  ]
+ },
+ "event:second-temple-destroyed": {
+  "text": "The Romans under Titus burn the Temple after a long siege of Jerusalem. The leaders of the revolt hold out in the upper city until that falls too. Titus leaves three towers standing.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "The Temple was burnt to the ground, and only a few smouldering ruins were left"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "The leaders of the rebellion had retreated to the upper city"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "Titus leaving only the three fortresses of Hippicus, Mariamne, and Phasael to stand"
+   }
+  ]
+ },
+ "event:alexander-in-judea": {
+  "text": "Alexander takes Tyre and Gaza, and Judea comes under his rule. A legend says he meant to punish Jerusalem until he saw the high priest, whom he had once seen in a dream. He does not interfere with Jewish customs.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1891",
+    "text": "Tyre and Gaza, the one after a seven months', the other after a two months' siege, were both taken"
+   },
+   {
+    "source": "graetz-1891",
+    "text": "the High Priest thus attired had appeared to him in a dream"
+   },
+   {
+    "source": "graetz-1891",
+    "text": "in no way interfered with the peculiar development, the customs, or religious rites"
+   }
+  ]
+ },
+ "event:ptolemy-takes-jerusalem": {
+  "text": "Ptolemy, one of Alexander’s generals, now rules Egypt. The people of Jerusalem refuse to open their gates, so he takes the city by surprise on a Sabbath, when they will not fight.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1891",
+    "text": "he demanded the surrender of Jerusalem, but its inhabitants refused to open their gates"
+   },
+   {
+    "source": "graetz-1891",
+    "text": "On a Sabbath, however, he contrived to surprise the city"
+   }
+  ]
+ },
+ "event:simon-the-just": {
+  "text": "Simon rebuilds the walls of Jerusalem, repairs the Temple and has a great water reservoir dug beneath it. He teaches that the world rests on three things: Torah, the Temple service and acts of kindness.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1891",
+    "text": "He rebuilt the walls of Jerusalem, which had been demolished by Ptolemy I., and he repaired the ravages of two centuries upon the Temple"
+   },
+   {
+    "source": "graetz-1891",
+    "text": "Simon caused a large reservoir to be excavated below the Temple"
+   },
+   {
+    "source": "graetz-1891",
+    "text": "rests on three things, on the Law, on Divine Service (in the Temple), and on Charity"
+   }
+  ]
+ },
+ "event:ben-sira": {
+  "text": "Ben Sira writes at a time when some in Jerusalem are giving up the old customs. He knows the Torah and the prophets well and models his sayings on Proverbs. He is not stern, and he approves of a meal with friends, music and wine.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1891",
+    "text": "to write a book of pithy sayings, applicable to the evils of the age"
+   },
+   {
+    "source": "graetz-1891",
+    "text": "he was a close reader of the older Book of Proverbs, imitating the style of that work"
+   },
+   {
+    "source": "graetz-1891",
+    "text": "he was in favour of the social meal, enlivened by music and wine"
+   }
+  ]
+ },
+ "event:antiochus-becomes-king": {
+  "text": "Antiochus is on his way home from Athens when his chance comes. The rightful heir, Demetrius, is a hostage in Rome, so Antiochus takes the throne in his place.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1891",
+    "text": "he was at that time at Athens, on his way home"
+   },
+   {
+    "source": "graetz-1891",
+    "text": "Demetrius, now a hostage at Rome, was the rightful sovereign"
+   }
+  ]
+ },
+ "event:temple-desecrated": {
+  "text": "A pig is sacrificed on the altar, and the Torah scroll found in the Temple is burned. Sacrifices are now to be offered to Jupiter. People who openly keep Jewish law can be put to death.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1891",
+    "text": "The roll of the Law, which was found in the Temple, was not only bespattered, but burnt"
+   },
+   {
+    "source": "graetz-1891",
+    "text": "The statue of Jupiter, \"the abomination of destruction,\" was then placed on the altar"
+   },
+   {
+    "source": "graetz-1891",
+    "text": "Death threatened all those who openly confessed Judaism"
+   }
+  ]
+ },
+ "event:hanukkah": {
+  "text": "The idols are cleared out, and a new altar replaces the one that was defiled. The Temple is dedicated again on the 25th of Kislev. The people of Jerusalem light lamps in front of their houses.",
+  "refs": [
+   "John.10.22"
+  ],
+  "evidence": [
+   {
+    "source": "graetz-1891",
+    "text": "Meanwhile a new altar was built"
+   },
+   {
+    "source": "graetz-1891",
+    "text": "early in the morning of the 25th Kislev (November), 165, the Temple was consecrated"
+   },
+   {
+    "source": "graetz-1891",
+    "text": "the inhabitants of Jerusalem lit bright lamps in front of their houses"
+   }
+  ]
+ },
+ "event:death-of-judah-maccabee": {
+  "text": "Most of Judah’s men desert before the battle, and he is left with eight hundred. He drives back one wing of the Syrian army, but the other surrounds him. His brothers save his body.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1891",
+    "text": "The greater number deserted, leaving only eight hundred men to support Judas"
+   },
+   {
+    "source": "graetz-1891",
+    "text": "its survivors were entirely surrounded by the enemy"
+   },
+   {
+    "source": "graetz-1891",
+    "text": "the Maccabæan brothers being fortunate enough to save the body"
+   }
+  ]
+ },
+ "event:simon-made-ruler": {
+  "text": "Simon is the last of the Maccabee brothers. He frees Judea from Syrian rule and its taxes. People begin to date their documents by the years of his rule.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1891",
+    "text": "Simon Tharsi, the last of the heroic sons of Mattathias"
+   },
+   {
+    "source": "graetz-1891",
+    "text": "he delivered his people completely from Syrian rule"
+   },
+   {
+    "source": "graetz-1891",
+    "text": "They now reckoned from the date of Simon's accession to the government"
+   }
+  ]
+ },
+ "event:john-hyrcanus": {
+  "text": "Simon has been murdered by his son-in-law, who tries to kill Hyrcanus as well. Hyrcanus later destroys the Samaritan temple on Mount Gerizim. He also conquers the Idumeans and makes them accept Judaism.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "Ptolemy ben Habub, the murderer of his father, who had also sought after Hyrcanus's own life"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "Destruction of the Samaritan Temple at Gerizim"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "The Idumæans forced to embrace Judaism"
+   }
+  ]
+ },
+ "event:pompey-takes-jerusalem": {
+  "text": "The Romans learn that the defenders will not stop work on the siege on the Sabbath, and they use those days to break the wall. Pompey walks into the Holy of Holies and finds no image there. He leaves the Temple treasure alone.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "They let their weapons rest on the Sabbath-day, and worked steadily at the demolishing of the walls"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "finding within the sacred recesses of the Holy of Holies, neither an ass's head nor, indeed, images of any sort"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "left the treasury, containing 2000 talents, untouched"
+   }
+  ]
+ },
+ "event:herod-named-king": {
+  "text": "Herod has fled Jerusalem, where the Parthians have made Antigonus king. In Rome he wins over Antony, and within a week the Senate names him king. He then has to fight for the country.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "Antigonus, raised to the throne of Judæa by the Parthians"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "within seven days, Herod succeeded in having the Senate proclaim him King of Judæa"
+   }
+  ]
+ },
+ "event:hillel-and-shammai": {
+  "text": "Hillel is known for his patience, Shammai for his strictness. Asked to sum up Judaism, Hillel says not to do to others what you would not want done to you. Their two schools differ on many questions of law.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "Hillel was particularly distinguished for his winning, dove-like gentleness"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "Do not unto others what thou wouldst not have done unto thyself"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "the sterner Shammai"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "founded two separate schools, opposed to each other in many religious, moral, and legal questions"
+   }
+  ]
+ },
+ "event:herod-rebuilds-the-temple": {
+  "text": "People fear that Herod will pull down the old Temple and never finish the new one. He promises to leave it standing until everything is ready. The inner part takes a year and a half, but other work goes on for decades.",
+  "refs": [
+   "John.2.20"
+  ],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "the old Temple should remain standing until all the workmen, with their material, were at hand"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "in one year and a half (18) the inner part of the Temple was finished"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "until just before the destruction, the workmen were still employed upon them"
+   }
+  ]
+ },
+ "event:judea-becomes-a-province": {
+  "text": "The Roman governors live in Caesarea, by the sea. They appoint and dismiss the high priests, and they keep the high priest’s robes locked up between festivals.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "had his seat of government in the seaport Cæsarea"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "deposed the High Priests according to their friendly or unfavorable inclinations towards Rome"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "The vestments of the High Priests were kept under lock and key"
+   }
+  ]
+ },
+ "event:philo-in-rome": {
+  "text": "Caligula mocks the envoys because Jews will not worship him as a god. While they are in Rome they hear that he has ordered his statue to be placed in the Temple.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "So you are the despisers of God, who will not recognize me as the deity"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "not only were the imperial statues to be erected in the synagogues, but also in the Temple of Jerusalem"
+   }
+  ]
+ },
+ "event:agrippa-rules-judea": {
+  "text": "Agrippa is descended from both Herod and the Hasmoneans. He comes home from Rome a more serious man and is loved by his people. The New Testament remembers him for acting against the early church.",
+  "refs": [
+   "Acts.12.1"
+  ],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "The Herodian nature had, in fact, been entirely subdued by the Hasmonæan"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "The frivolous Agrippa returned an earnest-minded man"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "repaid him with untiring devotion"
+   }
+  ]
+ },
+ "event:death-of-agrippa": {
+  "text": "Agrippa dies suddenly at fifty-four. The emperor wants to give the throne to his son, but his advisers say that the boy, who is seventeen, is too young.",
+  "refs": [
+   "Acts.12.23"
+  ],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "an unexpected death at the age of fifty-four"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "on the plea of the prince's youth (he was seventeen years of age)"
+   }
+  ]
+ },
+ "event:schools-for-children": {
+  "text": "The schools are for boys from the age of five. Joshua is high priest for only a short time, but his schools make him one of the better remembered.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "He established schools for boys from the age of five years in every town"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "Ben-Gamala did not long retain his high office"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "by no means be ranked among the worst of the high priests"
+   }
+  ]
+ },
+ "event:revolt-against-rome": {
+  "text": "The Roman governor Florus has been cruel and unjust. The priests stop the daily sacrifice for the emperor, which is an open break with Rome. The rebels then fight for the city and take it.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "the cruelty and injustice of Florus"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "discontinued offering the daily sacrifice for the emperor Nero. That was the starting-point of the revolution"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "After eighteen days of incessant fighting the garrison capitulated"
+   }
+  ]
+ },
+ "event:josephus-surrenders": {
+  "text": "Josephus hides in a cistern with forty of his soldiers, who swear to die rather than give up. At the end only he and one other are alive, and he persuades the man to surrender. The Romans treat him well.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "Josephus sought concealment in a huge cistern, in which hiding-place he found forty of his own soldiers"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "He and one comrade being the only survivors"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "Vespasian treated him with extreme courtesy"
+   }
+  ]
+ },
+ "event:academy-at-yavneh": {
+  "text": "Yohanan is carried out of besieged Jerusalem in a coffin by his students. He asks the Romans only for leave to open a school at Yavneh. When the Temple falls, he teaches that kindness can take the place of sacrifice.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "Having been placed in a coffin he was carried out of the city gates"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "that he might be permitted to establish a school at Jamnia (Jabne)"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "charity and love of mankind would take the place of burnt-offerings"
+   }
+  ]
+ },
+ "event:fall-of-masada": {
+  "text": "About a thousand Zealots and their families hold a fortress above the Dead Sea. When the Romans break the walls, they choose to die by their own hands. Two women and five children are found alive.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "The garrison consisted of 1000 Zealots, with their wives and children"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "persuading the garrison to die by their own hands rather than to fall into the power of the Romans"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "two trembling women and five children"
+   }
+  ]
+ },
+ "event:daily-prayers-fixed": {
+  "text": "Until now people have mostly prayed in their own words. Prayer is seen as taking the place of the Temple offerings, and it is called the offering of the heart. Synagogues still use these blessings.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "each man was left to pray in whatever words his feelings dictated to him"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "Prayers were universally considered as a substitute for offerings, and were called \"the offerings of the heart.\""
+   },
+   {
+    "source": "graetz-1893",
+    "text": "which are used in the synagogues at the present day"
+   }
+  ]
+ },
+ "event:josephus-antiquities": {
+  "text": "Josephus writes in the emperor’s palace. He has already told the story of the revolt against Rome in seven books, first in Aramaic and then in Greek.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "writing the story of his people in the quiet of Cæsar's palace"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "he wrote an account of the war in seven books, at first in the Syro-Chaldaic tongue, and afterwards in Greek"
+   }
+  ]
+ },
+ "event:revolt-under-trajan": {
+  "text": "The rising in Cyrene is led by a man named Andreias, also called Lucuas. In Egypt the rebels defeat a Roman army at first, and there is great cruelty on both sides.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "They had a leader named Andreias, also called Lucuas"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "Lupus was defeated"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "scenes of horror and barbarity on both sides"
+   }
+  ]
+ },
+ "event:rabbi-akiva": {
+  "text": "Akiva is said to have begun his studies only at forty. He teaches that no word or letter of the Torah is there without a reason, and he finds support in it for the oral law.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "his fortieth year, Akiba entered a school"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "nothing is superfluous, no word, no syllable, not even a letter"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "The Oral Law, of which it had been said that it hung on a hair and had no firm ground in Holy Writ, was thus placed on a firmer basis"
+   }
+  ]
+ },
+ "event:bar-kokhba-revolt": {
+  "text": "Rabbi Akiva is so taken with Bar Kokhba that he sees in him the Messiah. Jewish fighters come from many countries to join. The war lasts about three and a half years.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "Bar-Cochba was a symbolical Messianic name"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "The Jewish warriors from all countries poured forth to aid the Messianic king"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "the duration of the whole war was about three years and a-half"
+   }
+  ]
+ },
+ "event:fall-of-betar": {
+  "text": "Bar Kokhba and his best soldiers make their last stand in the fortress of Betar. The siege probably lasts a year. Jewish and Samaritan accounts give different reasons for its fall.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "where Bar-Cochba and the flower of his army had retreated"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "The siege of Bethar probably lasted for a year"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "We are left in uncertainty as to the various incidents of the siege, as also regarding the causes which led to the fall of the citadel"
+   }
+  ]
+ },
+ "event:sages-at-usha": {
+  "text": "The sages invite all the teachers left in Galilee to join them. They want to bring back traditions that were lost during the persecution. The people of the town look after the guests.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "they invited all the remaining teachers of the Law in Galilee to meet there"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "to reinstate and renew the traditions which had fallen into disuse during the persecutions"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "endeavored to provide the guests with all that they required"
+   }
+  ]
+ },
+ "event:mishnah-compiled": {
+  "text": "Judah builds on an earlier collection by Rabbi Akiva and Rabbi Meir. He means it as a textbook for his own lessons, but it soon replaces all the others. For centuries it is passed on by word of mouth.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "Judah therefore based his compilation on Akiba's partially arranged collection of laws as taught and corrected by Meïr"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "for his own use, in order to possess a text-book for his lectures"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "finally superseded all previous collections"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "it was thus handed down for many centuries by word of mouth"
+   }
+  ]
+ },
+ "event:academy-at-sura": {
+  "text": "Rav finds that Jews in the area know little of the law, so he opens his school there. Twelve hundred students come. For two months a year there are lectures every day, so that people with jobs can study.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "Twelve hundred disciples, attracted by Abba-Areka's reputation"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "In two months of the year (Adar and Ellul)"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "to devote themselves to the study of the Law without neglecting their livelihood"
+   }
+  ]
+ },
+ "event:nehardea-destroyed": {
+  "text": "Nehardea had been a center of Jewish life since the exile to Babylonia. It is destroyed by Odaenathus of Palmyra, and its scholars flee toward the Tigris.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "graetz-1893",
+    "text": "He demolished the ancient city of Nahardea (259), which had formed the central point of the Jewish communities ever since the time of the Babylonian exile"
+   },
+   {
+    "source": "graetz-1893",
+    "text": "they emigrated to the region of the Tigris"
+   }
+  ]
  }
 }
