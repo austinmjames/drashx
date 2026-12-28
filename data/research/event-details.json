@@ -4180,7 +4180,7 @@
   ]
  },
  "event:counsel-with-the-torah": {
-  "text": "The Torah says a king needs a people to honor him, but it doubts that people will keep its laws. God answers that repentance has already been created, so they will be able to change their ways.",
+  "text": "In a Jewish tradition retold by Ginzberg, the Torah speaks like a person. It says a king needs subjects to honor him, but it doubts that people will keep its laws. God answers that repentance has already been created, so they will be able to change their ways.",
   "refs": [
    "Prov.8.22",
    "Prov.8.23"
@@ -4522,20 +4522,24 @@
   ]
  },
  "event:pompey-takes-jerusalem": {
-  "text": "Josephus says that the defenders would not stop work on the siege on the Sabbath, so the Romans used those days to break the wall. Pompey walked into the Holy of Holies and found no image there. He left the Temple treasure alone.",
+  "text": "Josephus says that Jews could defend themselves on the Sabbath, but not stop an enemy who was only building. The Romans used those days to raise their siege works without a fight. Pompey went into the inner Temple but left its treasure alone.",
   "refs": [],
   "evidence": [
    {
-    "source": "graetz-1893",
-    "text": "They let their weapons rest on the Sabbath-day, and worked steadily at the demolishing of the walls"
+    "source": "josephus-antiquities",
+    "text": "though our law gives us leave then to defend ourselves against those that begin to fight with us and assault us, yet does it not permit us to meddle with our enemies while they do any thing else"
    },
    {
-    "source": "graetz-1893",
-    "text": "finding within the sacred recesses of the Holy of Holies, neither an ass's head nor, indeed, images of any sort"
+    "source": "josephus-antiquities",
+    "text": "on those days which we call Sabbaths they threw nothing at the Jews, nor came to any pitched battle with them; but raised up their earthen banks"
    },
    {
-    "source": "graetz-1893",
-    "text": "left the treasury, containing 2000 talents, untouched"
+    "source": "josephus-antiquities",
+    "text": "yet did Pompey touch nothing of all this"
+   },
+   {
+    "source": "josephus-wars",
+    "text": "raised his bank, but restrained his soldiers from fighting on those days"
    }
   ]
  },
@@ -4704,8 +4708,8 @@
   "refs": [],
   "evidence": [
    {
-    "source": "graetz-1893",
-    "text": "Josephus sought concealment in a huge cistern, in which hiding-place he found forty of his own soldiers"
+    "source": "josephus-wars",
+    "text": "there he met with forty persons of eminency that had concealed themselves"
    },
    {
     "source": "graetz-1893",
@@ -4732,12 +4736,12 @@
   ]
  },
  "event:fall-of-masada": {
-  "text": "The story comes from Josephus, and not every detail of it can be confirmed. He says that nearly a thousand rebels and their families held the fortress, and that they chose to die by their own hands when the Romans broke through. Two women and five children were found alive.",
+  "text": "The story comes from Josephus, and not every detail of it can be confirmed. He says that 960 people, women and children among them, chose to die by their own hands rather than be taken by the Romans. Two women and five children were found alive.",
   "refs": [],
   "evidence": [
    {
-    "source": "graetz-1893",
-    "text": "The garrison consisted of 1000 Zealots, with their wives and children"
+    "source": "josephus-wars",
+    "text": "Those others were nine hundred and sixty in number, the women and children being withal included in that computation"
    },
    {
     "source": "graetz-1893",
@@ -4894,12 +4898,12 @@
   ]
  },
  "event:academy-at-sura": {
-  "text": "Rav finds that Jews in the area know little of the law, so he opens his school there. The Talmud counts twelve hundred students. For two months a year there are lectures every day, so that people who work can study.",
+  "text": "Rav finds that Jews in the area know little of the law, so he opens his school there. A tradition in the Talmud says that 1,200 sages stayed on when the others went home. For two months a year there are lectures every day, so that people who work can study.",
   "refs": [],
   "evidence": [
    {
-    "source": "graetz-1893",
-    "text": "Twelve hundred disciples, attracted by Abba-Areka's reputation"
+    "source": "bavli-ketubot-106a",
+    "text": "כי הוו מיפטרי רבנן מבי רב הוו פיישי אלפא ומאתן רבנן"
    },
    {
     "source": "graetz-1893",

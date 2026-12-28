@@ -55,6 +55,30 @@
    "url": "https://www.sefaria.org/Gittin.56b",
    "license": "Original text in the public domain; digital copy from Hebrew Wikisource, CC BY-SA",
    "standpoint": "Rabbinic tradition, gathered by about 500 CE"
+  },
+  "bavli-ketubot-106a": {
+   "title": "Babylonian Talmud, Ketubot 106a",
+   "author": "The Sages",
+   "year": 500,
+   "url": "https://www.sefaria.org/Ketubot.106a",
+   "license": "Original text in the public domain; digital copy from Hebrew Wikisource, CC BY-SA",
+   "standpoint": "Rabbinic tradition, gathered by about 500 CE"
+  },
+  "josephus-antiquities": {
+   "title": "Antiquities of the Jews (14.4.2–4)",
+   "author": "Flavius Josephus, translated by William Whiston",
+   "year": 1737,
+   "url": "https://www.gutenberg.org/ebooks/2848",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish historian of the first century, writing in Rome"
+  },
+  "josephus-wars": {
+   "title": "The Wars of the Jews (1.7.3–6; 3.8.1; 7.9.1–2)",
+   "author": "Flavius Josephus, translated by William Whiston",
+   "year": 1737,
+   "url": "https://www.gutenberg.org/ebooks/2850",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish historian of the first century, writing in Rome"
   }
  },
  "events": [
