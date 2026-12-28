@@ -11,6 +11,8 @@ import { PageBackChevron, pageBackControlClass } from "@/app/components/page-bac
 
 import { ChevronLeft, MessageSquare, FolderPlus } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { type ContextProps, useWorkspaceProject } from "@/app/components/workspace-project-context";
 import { GuardedWorkspaceLink, useWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
 import { Link2 } from "lucide-react";
 import { createContext, startTransition, useCallback, useContext, useDeferredValue, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
@@ -21,7 +23,7 @@ import { IntroPanel, type IntroPanelTab } from "./introductions/intro-panel";
 import { readProjectVersePanel } from "./chapter-batch";
 import {resolveCoverageColor,type ReaderCoveragePrefs} from "@/lib/reader-coverage";
 import { CommentaryRefresh } from "./commentary-refresh";
-import { PROJECT_READER_SELECTION, projectCreationHref, projectPassageHref } from "@/lib/project-passage";
+import { PROJECT_READER_SELECTION, projectCreationHref, projectPassageHref, projectCommentaryHref } from "@/lib/project-passage";
 
 export type ReaderSelection = { id: string; book: string; chapter: number; verse: number; title: string; translationEditing?: ProjectTranslationEditingStatus };
 const query = "(max-width: 767px)";
@@ -43,13 +45,17 @@ const IntroNavigation = createContext<{
 const FreshCommentary = createContext<Readonly<Record<string,number>>>({});
 const Selection = createContext<{ selected: ReaderSelection | null; select: (passage: ReaderSelection) => void }>({ selected: null, select: () => {} });
 
-export function StudioShell({ initial = null, reader, panels, project, projectIdentity, projectDirectory=[], resumeSlug=null, resumeHref=null, introductions, initialKey, focusCommentary, focusReply, reviewReturn }: {
+export function StudioShell({ initial = null, reader, panels, project, projectIdentity, projectDirectory=[], resumeSlug=null, resumeHref=null, introductions, initialKey, focusCommentary, focusReply, reviewReturn, publicContext, autoOpenCommentary=false }: {
   initial?: ReaderSelection | null; reader: ReactNode; panels?: Record<string, ReactNode>; project?: string;projectIdentity?:ReaderProject;projectDirectory?:readonly ReaderProject[];resumeSlug?:string|null;resumeHref?:string|null;
-  focusCommentary?: string;focusReply?:number;reviewReturn?:string;
+  focusCommentary?: string;focusReply?:number;reviewReturn?:string; publicContext?:ContextProps; autoOpenCommentary?:boolean;
   introductions?:IntroductionPanelData; initialKey?:string;
 
 }) {
   const confirmWorkspaceNavigation=useWorkspaceNavigation();
+  const router=useRouter();
+  const publicWorkspace=useWorkspaceProject(publicContext??{projects:[],resumeSlug:null,resumeHref:null,storageKey:"",initialPath:"/"});
+  const publicProject=publicContext&&publicWorkspace.selected;
+  const autoOpened=useRef(false);
   const [selected, setSelected] = useState(initial);
   const [visited, setVisited] = useState(() => new Set(initial ? [initial.id] : []));
   const [intro,setIntro]=useState<{chapter:string;tab:string}|null>(introductions?.initial?{chapter:initialKey??"",tab:introductions.initial}:null);
@@ -106,10 +112,11 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   )) : (
     <div className="grid gap-3">
       <h2 className="font-display text-xl font-semibold">{selected.title} {selected.chapter}:{selected.verse}</h2>
-      <p className="text-sm text-fg-secondary">{selected.translationEditing === "editable" ? "Start a project to write commentary and edit the translation." : selected.translationEditing === "read-only" ? "Start a project to write commentary. The reference translation is read-only." : "Start a project to write commentary. Translation editing is not yet available for this text."}</p>
+      {publicProject ? <><p className="text-sm text-fg-secondary">Open this verse in <bdi>{publicProject.title}</bdi> to view or write commentary.</p>
+      <Link href={projectCommentaryHref(publicProject.slug,selected.book,selected.chapter,selected.verse)} onClick={()=>sheet.current?.close()} className={`${accountButtonClass} w-fit`}>Open in project</Link></> : <><p className="text-sm text-fg-secondary">{selected.translationEditing === "editable" ? "Start a project to write commentary and edit the translation." : selected.translationEditing === "read-only" ? "Start a project to write commentary. The reference translation is read-only." : "Start a project to write commentary. Translation editing is not yet available for this text."}</p>
       <Link href={projectCreationHref(selected)} onClick={() => sheet.current?.close()} className={`${accountButtonClass} w-fit`}>
         <FolderPlus aria-hidden="true" className="size-4" /> Create project
-      </Link>
+      </Link></>}
     </div>
   );
 
@@ -137,6 +144,10 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
     releaseScroll.current = bindMobileStudioModal(dialog, anchor);
     setOpen(true);
   }, [setOpen]);
+
+  useEffect(()=>{
+    if(autoOpenCommentary&&initial&&!autoOpened.current){autoOpened.current=true;openPanel();}
+  },[autoOpenCommentary,initial,openPanel]);
 
   function onSheetClose() {
     if (sheet.current?.open) return;
@@ -167,6 +178,9 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
     openPanel();
   }
   function select(passage: ReaderSelection) {
+    if(!project&&publicProject){
+      router.push(projectCommentaryHref(publicProject.slug,passage.book,passage.chapter,passage.verse));return;
+    }
     setDesktopOpen(true);
     setIntro(null);
     setSelected(passage);

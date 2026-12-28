@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { cookies } from "next/headers";
 import { cache } from "react";
 import { parseReaderPosition, readerPositionHref } from "@/lib/reader-resume";
-import { projectPassageHref, parseProjectResumePosition, projectResumePositionHref } from "@/lib/project-passage";
+import { projectPassageHref, parseProjectResumePosition, projectResumePositionHref, workspaceProjectCookieName } from "@/lib/project-passage";
 import { currentReaderProjects } from "@/lib/reader-projects";
 import { findCatalogBook } from "@/lib/scripture";
 import { currentUser } from "@/lib/supabase/server";
@@ -25,6 +25,15 @@ export const currentProjectResume = cache(async () => {
     if(book?.chapters.includes(position.chapter))return {project,href:projectResumePositionHref({...position,book:book.slug})};
   }
   return { project, href: project.sectionStartHref??projectPassageHref(project.slug, "genesis", 1) };
+});
+
+/** Request-time current work context: the selected workspace, not the last reader verse.
+ * Never accept the client hint unless the current user is still a project member. */
+export const currentWorkspaceProject = cache(async () => {
+  const [{user}, projects] = await Promise.all([currentUser(), currentReaderProjects()]);
+  if (!user || !projects.length) return null;
+  const selected = (await cookies()).get(workspaceProjectCookieName(projectResumeCookie(user.id)))?.value;
+  return projects.find(project => project.slug === selected) ?? (await currentProjectResume())?.project ?? null;
 });
 
 export function readerResumeCookie(userId: string) {

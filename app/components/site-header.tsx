@@ -12,7 +12,7 @@ import { ReaderHeaderOptions } from "@/app/components/reader-options";
 import { ReferenceSearch } from "@/app/components/reference-search";
 import { loadAccountShell } from "@/lib/account-shell";
 import { currentUser } from "@/lib/supabase/server";
-import { currentProjectResume, projectResumeCookie } from "@/lib/project-resume";
+import { currentProjectResume, currentWorkspaceProject, projectResumeCookie } from "@/lib/project-resume";
 import { headers } from "next/headers";
 import { WorkspaceProjectHeader } from "./workspace-project-context";
 import { currentReaderProjects } from "@/lib/reader-projects";
@@ -20,7 +20,7 @@ import { publicBooks } from "@/lib/scripture";
 
 export async function SiteHeader() {
   const chapters = Object.fromEntries(publicBooks().map(book => [book.slug, book.chapters]));
-  const [account, projects,{user},resume,requestHeaders,invitationCount] = await Promise.all([loadAccountShell(), currentReaderProjects(),currentUser(),currentProjectResume(),headers(),currentProjectInvitationCount()]);
+  const [account, projects,{user},resume,workspace,requestHeaders,invitationCount] = await Promise.all([loadAccountShell(), currentReaderProjects(),currentUser(),currentProjectResume(),currentWorkspaceProject(),headers(),currentProjectInvitationCount()]);
 
   const numberingByProject = Object.fromEntries(projects.map(p => [p.slug, p.numbering ?? "hebrew"] as const));
 
@@ -38,7 +38,7 @@ export async function SiteHeader() {
           </nav>}
           <div className="min-w-0 flex-1"><ReferenceSearch naming={account.readerNaming} chapters={chapters} numberingByProject={numberingByProject} /></div>
           <nav aria-label="Top navigation" data-header-navigation className="flex shrink-0 items-center gap-1">
-            {user&&<WorkspaceProjectHeader invitationCount={invitationCount} projects={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"}/>}
+            {user&&<WorkspaceProjectHeader invitationCount={invitationCount} projects={projects} activeSlug={workspace?.slug??null} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null} storageKey={projectResumeCookie(user.id)+":rail"} initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"}/>}
             <GuardedWorkspaceLink href={RESOURCES_HREF} prefetch={false} data-site-only-navigation aria-label="Resources" title="Resources"
               className="hidden min-h-11 min-w-11 items-center justify-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring md:inline-flex">
               <semanticIcons.resources className="size-5" aria-hidden="true" />

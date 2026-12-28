@@ -6,6 +6,9 @@ import {deliverProjectInvite} from "@/lib/project-invite-delivery";
 import {parseInviteId,parseInviteIdentity,parseInviteRevision} from "@/lib/project-invitations";
 
 import { revalidatePath } from "next/cache";
+import { cookies } from "next/headers";
+import { projectResumeCookie } from "@/lib/project-resume";
+import { workspaceProjectCookieName } from "@/lib/project-passage";
 import { redirect } from "next/navigation";
 import { projectCreationHref, projectPassageHref } from "@/lib/project-passage";
 import {parseSectionTarget,sectionProjectCreationHref,sectionProjectHref} from "@/lib/project-section-translation";
@@ -55,6 +58,9 @@ export async function createProject(formData: FormData) {
     const {error}=result;
     if (start && !error && result.data !== slug) redirect(projectCreationHref({ ...from, error: "changed" }));
     if (!error&&(!section||result.data===slug)) {
+      // A newly created project is the current workspace immediately, even before a verse is visited.
+      (await cookies()).set(workspaceProjectCookieName(projectResumeCookie(userId)),slug,{path:"/",maxAge:15552000,sameSite:"lax",secure:process.env.NODE_ENV==="production"});
+      revalidatePath("/", "layout");
       revalidatePath("/projects");
       if(section)redirect(sectionProjectHref(slug,section.work,section.segments));
       if (from) {

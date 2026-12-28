@@ -36,7 +36,8 @@ const roundtrip=process.argv.includes("--profile-roundtrip");
 const focusFixture=process.argv.includes("--dec23-focus");
 const delayedFixture=process.argv.includes("--delayed-interaction");
 const mobileProjectHeaderFixture=process.argv.includes("--mobile-project-header");
-const contextFixture=mobileProjectHeaderFixture||delayedFixture||focusFixture||process.argv.includes("--mobile-parity")||process.argv.includes("--mobile-avatar")||process.argv.includes("--sidebar-edge")||process.argv.includes("--resources-directory")||process.argv.includes("--project-resume");
+const activeResearchFixture=process.argv.includes("--active-research-project");
+const contextFixture=activeResearchFixture||mobileProjectHeaderFixture||delayedFixture||focusFixture||process.argv.includes("--mobile-parity")||process.argv.includes("--mobile-avatar")||process.argv.includes("--sidebar-edge")||process.argv.includes("--resources-directory")||process.argv.includes("--project-resume");
 // Model the expanded profile schema while remaining compatible with the
 // legacy release candidate, which never requests these columns/RPCs.
 const profileSchemaDefaults=()=>({show_bio_public:false,show_status_public:false,
@@ -50,6 +51,7 @@ let railAvatar=null;
 
 const project={id:10,slug:"search-fixture",title:"Search fixture",owner_id:jewish,created_at:"2026-01-01"};
 const secondProject={...project,id:11,slug:"second-fixture",title:"Second fixture"};
+let createdFixtureProjects=[];
 const api=createServer(async(req,res)=>{
   const path=new URL(req.url,"http://localhost");
   let id;
@@ -86,9 +88,13 @@ const api=createServer(async(req,res)=>{
       }
       return send(accounts[id]?[{...profileSchemaDefaults(),avatar_look:railAvatar,show_bio_public:id===jewish,public_name:"Fixture Author",handle:id===jewish?"fixture-author":null,bio:id===jewish?ownerBio:"",status:"",religion:accounts[id],show_religion:false,denomination:"",show_denomination:false,interests:[],primary_language:"",published:id===jewish&&ownerPublished,publication_consent_at:id===jewish&&ownerPublished?"2026-01-01":null,author_url:"",organization_name:"",organization_url:"",project_titles:[],show_projects:false,image_data:null,search_discoverable:false,updated_at:ownerUpdatedAt}]:[]);
     }
-    case "project_members": return send(authorized?[{project_id:10,user_id:id,role},...(contextFixture?[{project_id:11,user_id:id,role}]:[])].filter(p=>!params.has("project_id")||params.get("project_id")==="eq."+p.project_id):[]);
-    case "project_browse_traditions":return send(authorized&&focusFixture?[{tradition:"christianity",projects:{slug:project.slug}}]:[]);
-    case "projects": return send(authorized?[project,...(contextFixture?[secondProject]:[])].filter(p=>(!params.has("slug")||params.get("slug")==="eq."+p.slug)&&(!params.has("id")||!params.get("id").startsWith("eq.")||params.get("id")==="eq."+p.id)):[]);
+    case "project_members": return send(authorized?[{project_id:10,user_id:id,role},...(contextFixture?[{project_id:11,user_id:id,role}]:[]),...(activeResearchFixture&&id===jewish?createdFixtureProjects.map(p=>({project_id:p.id,user_id:id,role:"owner"})):[])].filter(p=>!params.has("project_id")||params.get("project_id")==="eq."+p.project_id):[]);
+    case "project_browse_traditions":return send(authorized&&activeResearchFixture?[{tradition:"judaism",projects:{slug:project.slug}},{tradition:"christianity",projects:{slug:secondProject.slug}}].filter(row=>!params.has("projects.slug")||params.get("projects.slug").includes(row.projects.slug)):authorized&&focusFixture?[{tradition:"christianity",projects:{slug:project.slug}}]:[]);
+    case "project_maps_available": {if(!activeResearchFixture)return send(false);let raw="";for await(const chunk of req)raw+=chunk;const data=JSON.parse(raw||"{}");return send(authorized&&data.p_project!==11);}
+    case "project_timelines_available":return send(activeResearchFixture&&authorized);
+    case "projects": {
+      if(activeResearchFixture&&req.method==="POST"){assert.equal(id,jewish);let raw="";for await(const chunk of req)raw+=chunk;const data=JSON.parse(raw);const row={...project,...data,id:12+createdFixtureProjects.length};assert.equal(data.owner_id,jewish);createdFixtureProjects.push(row);return send(null,201);}
+      return send(authorized?[project,...(contextFixture?[secondProject]:[]),...(activeResearchFixture&&id===jewish?createdFixtureProjects:[])].filter(p=>(!params.has("slug")||params.get("slug")==="eq."+p.slug)&&(!params.has("id")||!params.get("id").startsWith("eq.")||params.get("id")==="eq."+p.id)):[]);}
     case "project_translation_settings": return send(authorized?[{edition:fixtureEdition,locked_at:null}]:[]);
     case "choose_project_translation": {
       assert.equal(role,"owner");const chunks=[];for await(const chunk of req)chunks.push(chunk);
@@ -148,7 +154,7 @@ const api=createServer(async(req,res)=>{
 api.listen(Number(process.env.DRASHX_FIXTURE_API_PORT)||4567,"127.0.0.1");await once(api,"listening");
 const port=process.env.DRASHX_TEST_PORT??"4574",base="http://127.0.0.1:"+port;
 const app=spawn(process.execPath,["node_modules/next/dist/bin/next",process.env.DRASHX_TEST_START??"start","-H","127.0.0.1","-p",port],{
-  env:{...process.env,...(delayedFixture?{DRASHX_NESTED_REPLIES_ENABLED:"1"}:{}),NEXT_TELEMETRY_DISABLED:"1",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+api.address().port,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture"},
+  env:{...process.env,...(activeResearchFixture?{DRASHX_PROJECT_MAPS_ENABLED:"1",DRASHX_PROJECT_TIMELINES_ENABLED:"1"}:{}),...(delayedFixture?{DRASHX_NESTED_REPLIES_ENABLED:"1"}:{}),NEXT_TELEMETRY_DISABLED:"1",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+api.address().port,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture"},
   stdio:["ignore","inherit","inherit"],
 });
 
@@ -159,7 +165,64 @@ let browser;
 try {
 let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(5000)})).ok;}catch{await sleep(200);}}assert(ready);
 browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
-if(process.argv.includes("--project-resume")){
+if(activeResearchFixture){
+ for(const width of [390,1280]){
+  createdFixtureProjects=[];
+  const c=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,reducedMotion:"reduce",serviceWorkers:"block"});
+  await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+  const p=await c.newPage();p.setDefaultTimeout(20000);const errors=[];p.on("pageerror",e=>errors.push(e.message));
+  const header=name=>p.getByRole("button",{name:"Project menu, current: "+name,exact:true}).filter({visible:true});
+  const research=async()=>{await p.getByRole("navigation",{name:"Workspace navigation",exact:true}).filter({visible:true}).getByRole("link",{name:"Resources",exact:true}).click();await p.getByRole("heading",{name:"Resources",exact:true}).waitFor();};
+  const region=()=>p.getByRole("region",{name:"Project research",exact:true});
+  async function selected(name,slug,maps=true){
+   await header(name).waitFor();await region().getByRole("heading",{name:"Project research · "+name,exact:true}).waitFor();
+   assert.equal(await region().getByRole("link",{name:"Project timelines",exact:true}).getAttribute("href"),"/projects/"+slug+"/timelines");
+   assert.equal(await region().getByRole("link",{name:"Project maps",exact:true}).count(),maps?1:0);
+   if(maps)assert.equal(await region().getByRole("link",{name:"Project maps",exact:true}).getAttribute("href"),"/projects/"+slug+"/maps");
+   assert.equal(await region().locator("a").evaluateAll((els,slug)=>els.every(e=>e.getAttribute("href").startsWith("/projects/"+slug+"/")),slug),true);
+  }
+  await p.goto(base+"/projects/search-fixture/commentary/joel/2");
+  await header("Search fixture").waitFor();await p.waitForFunction(()=>document.cookie.includes("search-fixture~joel~2"));
+  await research();await selected("Search fixture","search-fixture");
+  // Switch by Details, not a reader, so the old verse resume cookie deliberately remains A.
+  await header("Search fixture").click();
+  const menu=p.getByRole("dialog",{name:"Projects",exact:true});
+  await menu.getByRole("link",{name:"View details for Second fixture",exact:true}).click();
+  await p.waitForURL(u=>u.pathname==="/projects/second-fixture");await header("Second fixture").waitFor();
+  assert(await p.evaluate(()=>document.cookie.includes("search-fixture~joel~2")),"last reader is still the old project");
+  await research();await selected("Second fixture","second-fixture",false);
+  await p.reload();await selected("Second fixture","second-fixture",false);
+  async function relatedThenCommentary(slug){
+   await p.getByRole("link",{name:/Related passages/}).click();
+   const search=p.getByRole("searchbox",{name:"Verse"});await search.fill("Isaiah 13:6");await search.press("Enter");
+   const result=p.locator('main a[href="/read/joel/2?v=11&resume=0"]').first();await result.waitFor();await result.click();
+   await p.waitForURL(u=>u.pathname==="/read/joel/2"&&u.searchParams.get("resume")==="0");
+   await p.getByRole("button",{name:/Open commentary for .*2:11/}).first().click();
+   await p.waitForURL(u=>u.pathname===`/projects/${slug}/commentary/joel/2`&&u.searchParams.get("v")==="11"&&u.searchParams.get("openCommentary")==="1");
+   if(width<768)await p.getByRole("dialog",{name:"Commentary"}).waitFor();
+   await p.getByRole("button",{name:/Add commentary/}).filter({visible:true}).first().waitFor();
+   assert.equal(await p.getByText("Start a project to write commentary and edit the translation.",{exact:true}).filter({visible:true}).count(),0);
+  }
+  // Reproduce owner's exact Resources → Related passages → result → verse commentary on an existing project.
+  await relatedThenCommentary("second-fixture");
+  await p.goto(base+"/projects/new");
+  await p.getByRole("textbox",{name:"Project name"}).fill("Fresh fixture");
+  await p.getByRole("button",{name:"Create project",exact:true}).click();
+  await p.waitForURL(u=>u.pathname==="/projects/fresh-fixture");await header("Fresh fixture").waitFor();
+  assert.equal(createdFixtureProjects.length,1);
+  await research();await selected("Fresh fixture","fresh-fixture",true);
+  // The same deep-link sequence after fresh project creation.
+  await relatedThenCommentary("fresh-fixture");
+  assert.deepEqual(errors,[]);await c.close();console.log(width+"px stale reader vs project details, Resources revisit/reload, project creation and same-verse commentary PASS");
+ }
+ const visitor=await browser.newPage({viewport:{width:390,height:850}});
+ await visitor.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+ await visitor.goto(base+"/research/resources");assert.equal(await visitor.getByRole("region",{name:"Project research"}).count(),0);
+ await visitor.goto(base+"/read/joel/2?resume=0&v=3");await visitor.getByRole("button",{name:/Open commentary for .*2:3/}).first().click();
+ await visitor.getByRole("link",{name:"Create project",exact:true}).filter({visible:true}).waitFor();
+ await visitor.close();console.log("guest project research hidden and create-project commentary prompt preserved PASS");
+}else if(process.argv.includes("--project-resume")){
  for(const [width,colorScheme] of [[390,"dark"],[1280,"light"]]){
   const c=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,colorScheme,reducedMotion:"reduce",serviceWorkers:"block"});
   await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());

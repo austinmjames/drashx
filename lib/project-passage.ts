@@ -46,3 +46,14 @@ export function projectResumePositionHref(position:ProjectResumePosition) {
   return "section" in position ? `/projects/${encodeURIComponent(position.project)}/sections/${position.section}` :
     projectPassageHref(position.project,position.book,position.chapter,position.verse,position.end);
 }
+
+/** Separate the selected workspace from the last remembered verse. A browser cookie is only a hint. */
+export function workspaceProjectCookieName(resumeCookie: string) {
+  return resumeCookie.replace(/^dx-project-/, "dx-active-project-");
+}
+
+/** Open the selected verse's commentary directly when moving from the public reader to a project. */
+export function projectCommentaryHref(project: string, book: string, chapter: number, verse: number) {
+  const [path, hash] = projectPassageHref(project, book, chapter, verse).split("#");
+  return `${path}${path.includes("?") ? "&" : "?"}openCommentary=1${hash ? "#" + hash : ""}`;
+}

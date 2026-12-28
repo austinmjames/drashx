@@ -1,0 +1,61 @@
+import { EXPANSION_COLLECTIONS, type ScriptureWork } from "@/data/scripture-collections";
+import { NT_BOOKS, TANAKH_BOOKS } from "@/scripts/catalog";
+import { openingTradition } from "./timeline-religion";
+
+/** The research corpus, not the project's translation or the reader's navigation preference. */
+export const relatedCollectionOptions = [
+  { value: "all", label: "All collections" },
+  { value: "bible", label: "Bible (Tanakh and New Testament)" },
+  { value: "tanakh", label: "Tanakh / Hebrew Bible" },
+  { value: "nt", label: "New Testament" },
+  { value: "quran", label: "Quran" },
+  { value: "latter-day-saint", label: "Latter-day Saint scriptures" },
+  { value: "book-of-mormon", label: "Book of Mormon" },
+  { value: "doctrine-and-covenants", label: "Doctrine and Covenants" },
+  { value: "pearl-of-great-price", label: "Pearl of Great Price" },
+] as const;
+export type RelatedCollection = (typeof relatedCollectionOptions)[number]["value"];
+export const relatedCollectionLabel = (value: RelatedCollection) => relatedCollectionOptions.find(o => o.value === value)!.label;
+export function parseRelatedCollection(value: unknown): RelatedCollection | null {
+  return relatedCollectionOptions.find(o => o.value === value)?.value ?? null;
+}
+
+export const relatedTraditions = ["Jewish", "Christian", "Islamic", "Latter-day Saint"] as const;
+export function collectionForTradition(tradition: string): RelatedCollection {
+  switch (tradition) {
+    case "Jewish": return "tanakh";
+    case "Christian": return "bible";
+    case "Islamic": return "quran";
+    case "Latter-day Saint": return "latter-day-saint";
+    default: return "all";
+  }
+}
+export function openingRelatedCollection(preferences: Parameters<typeof openingTradition>[0]): RelatedCollection {
+  return collectionForTradition(openingTradition(preferences, relatedTraditions));
+}
+const workByOsis = new Map<string, ScriptureWork>([
+  ...TANAKH_BOOKS.map(book => [book.osis, "tanakh"] as const),
+  ...NT_BOOKS.map(book => [book.osis, "nt"] as const),
+  ...EXPANSION_COLLECTIONS.flatMap(collection => collection.books.map(book => [book.osis, collection.id] as const)),
+]);
+const lds: readonly ScriptureWork[] = ["tanakh", "nt", "book-of-mormon", "doctrine-and-covenants", "pearl-of-great-price"];
+
+export function matchesRelatedCollection(osis: string, collection: RelatedCollection): boolean {
+  if (collection === "all") return true;
+  const work = workByOsis.get(osis);
+  if (!work) return false;
+  if (collection === "bible") return work === "tanakh" || work === "nt";
+  if (collection === "latter-day-saint") return lds.includes(work);
+  return work === collection;
+}
+
+/** The currently released cross-reference catalog covers the Hebrew Bible and New Testament only. */
+export function hasRelatedCollectionData(collection: RelatedCollection): boolean {
+  return matchesRelatedCollection("Gen", collection) || matchesRelatedCollection("Matt", collection);
+}
+export function relatedCollectionHref(query: string, collection?: RelatedCollection | null): string {
+  const params = new URLSearchParams();
+  if (query) params.set("q", query);
+  if (collection) params.set("collection", collection);
+  return "/research/passages" + (params.size ? "?" + params : "");
+}

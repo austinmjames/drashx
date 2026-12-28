@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import Module from "node:module";
 import { formatSpan, hasRelatedPassages, parseSpan, spanHref, spanLabel, spansOverlap, type Topic } from "../lib/related-passages";
+import { openingRelatedCollection, matchesRelatedCollection, parseRelatedCollection, relatedCollectionHref, hasRelatedCollectionData } from "../lib/related-passage-collection";
 import { TOPIC_EXCLUDED } from "./topic-choices";
 import { NT_BOOKS, TANAKH_BOOKS } from "./catalog";
 
@@ -13,6 +14,22 @@ assert.ok(spansOverlap(s("Gen.1.31-2.3"), s("Gen.2.1"))); assert.ok(!spansOverla
 assert.equal(spanLabel(s("Gen.1.31-2.3"), "Genesis"), "Genesis 1:31–2:3");
 assert.equal(spanHref(s("Gen.1.1-3"), "genesis"), "/read/genesis/1?v=1-3&resume=0"); assert.equal(spanHref(s("Gen.1.31-2.3"), "genesis"), "/read/genesis/1?v=31&resume=0");
 assert.ok(hasRelatedPassages("Gen") && !hasRelatedPassages("Quran.1"));
+assert.equal(openingRelatedCollection({ project: "judaism", religion: "Christianity" }), "tanakh");
+assert.equal(openingRelatedCollection({ project: "christianity", religion: "Judaism" }), "bible");
+assert.equal(openingRelatedCollection({ religion: "Catholic" }), "bible");
+assert.equal(openingRelatedCollection({ religion: "Islam" }), "quran");
+assert.equal(openingRelatedCollection({ religion: "Christianity", denomination: "Latter-day Saint" }), "latter-day-saint");
+assert.equal(openingRelatedCollection({ legacy: "Jewish" }), "tanakh");
+assert.equal(openingRelatedCollection({ religion: "None" }), "all");
+assert.equal(openingRelatedCollection({}), "all");
+assert.equal(parseRelatedCollection(["tanakh", "nt"]), null);
+assert.equal(parseRelatedCollection("__proto__"), null);
+assert.equal(parseRelatedCollection("all"), "all");
+assert.ok(matchesRelatedCollection("Gen", "tanakh") && !matchesRelatedCollection("Matt", "tanakh"));
+assert.ok(matchesRelatedCollection("Matt", "bible") && matchesRelatedCollection("Gen", "bible"));
+assert.ok(matchesRelatedCollection("1Ne", "latter-day-saint") && !matchesRelatedCollection("1Ne", "bible"));
+assert.ok(!hasRelatedCollectionData("quran") && !hasRelatedCollectionData("book-of-mormon"));
+assert.equal(relatedCollectionHref("Isaiah 40:3", "all"), "/research/passages?q=Isaiah+40%3A3&collection=all");
 
 // Every stored address must exist in the text DrashX shows.
 const dir = "data/research/related/", read = <T,>(name: string) => JSON.parse(gunzipSync(readFileSync(dir + name)).toString("utf8")) as T;
@@ -52,6 +69,21 @@ async function lookups() {
   // Quotations read both ways.
   assert.ok(list(relatedPassages(s("Isa.40.3")).quotations).includes("Matt.3.3")); assert.ok(list(relatedPassages(s("Matt.3.3")).quotations).includes("Isa.40.3"));
   assert.deepEqual(relatedPassages(s("Quran.1.1")), { parallels: [], quotations: [], references: [] });
+  const jewish = relatedPassages(s("Isa.40.3"), "tanakh");
+  assert.equal(jewish.quotations.length, 0);
+  assert.ok(jewish.references.length && jewish.references.every(at => matchesRelatedCollection(at.osis, "tanakh")));
+  assert.ok(list(relatedPassages(s("Isa.40.3"), "nt").quotations).includes("Matt.3.3"));
+  assert.deepEqual(relatedPassages(s("Mark.1.9"), "tanakh").parallels, []);
+  assert.deepEqual(relatedPassages(s("Mark.1.9"), "nt").parallels, baptism.parallels);
+  assert.deepEqual(relatedPassages(s("Mark.1.9"), "all"), baptism);
+  assert.deepEqual(relatedPassages(s("Mark.1.9"), "bible"), baptism);
+  assert.deepEqual(relatedPassages(s("Gen.1.1"), "quran"), { parallels: [], quotations: [], references: [] });
+  // Filtering after the 24-result cap would return only 6 NT references.
+  const unfilteredRange = relatedPassages(s("Gen.1.1-20"));
+  const filteredRange = relatedPassages(s("Gen.1.1-20"), "nt");
+  assert.equal(unfilteredRange.references.filter(at => matchesRelatedCollection(at.osis, "nt")).length, 6);
+  assert.equal(filteredRange.references.length, 24);
+  assert.ok(filteredRange.references.every(at => matchesRelatedCollection(at.osis, "nt")));
   assert.equal(passageText(s("Gen.1.1-31"), 5)!.verses.length, 5); assert.ok(passageText(s("Gen.1.1-31"), 5)!.more); assert.ok(!passageText(s("Gen.1.31-2.3"), 9)!.more);
   assert.equal(passageText(s("Gen.1.31-2.3"), 9)!.verses.length, 4);
   assert.equal(searchTopics("שָׁלוֹם")[0].id, "peace"); assert.equal(searchTopics("desert")[0].id, "wilderness"); assert.deepEqual(searchTopics("zzzz"), []); assert.equal(searchTopics("").length, topics.length);
