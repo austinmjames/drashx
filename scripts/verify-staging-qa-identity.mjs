@@ -20,6 +20,13 @@ for(const [e,slug,email,owner] of [
  [{...env,VERCEL_URL:"drashx.com"},fixture,writer,true],
  [{...env,SUPABASE_SERVICE_ROLE_KEY:"not-allowed"},fixture,writer,true]
 ])assert.equal(stagingDxtFixtureAllowed(e,slug,email,owner),false);
+// Confirm the fixture path cannot be entered using mismatched embedded metadata,
+// a production target, or malformed/missing account and role values.
+assert.equal(stagingDxtFixtureAllowed(env,fixture,writer,true,"b".repeat(40)),false);
+assert.equal(stagingDxtFixtureAllowed({...env,VERCEL_TARGET_ENV:"production"},fixture,writer,true),false);
+assert.equal(stagingDxtFixtureAllowed(env,fixture,undefined,true),false);
+assert.equal(stagingDxtFixtureAllowed(env,fixture,writer,"true"),false);
+assert.equal(stagingDxtFixtureAllowed(env,fixture.toUpperCase(),writer,true),false);
 const claims={iss:"https://token.actions.githubusercontent.com",sub:stagingQaSubject,repository:stagingQaRepository,repository_id:stagingQaRepositoryId,workflow_ref:stagingQaWorkflowRef,ref:"refs/heads/main",environment:"staging-qa",aud:stagingQaAudience,exp:Math.floor(Date.now()/1000)+300};
 const encode=payload=>`fixture.${Buffer.from(JSON.stringify(payload)).toString("base64url")}.fixture`;
 assert(validStagingQaClaims(encode(claims)));for(const mismatch of [{sub:"repo:another/repo:environment:staging-qa"},{sub:undefined},{ref:"refs/heads/fork"},{repository_id:"someone-else"},{workflow_ref:"another-workflow"},{environment:"production"},{aud:"wrong"},{exp:0}])assert(!validStagingQaClaims(encode({...claims,...mismatch})));
