@@ -1,12 +1,17 @@
+import type {TimelineTag} from "./event-inventory";
 /** Presentation-only event categories. Match explicit words in the reviewed
  * event title; do not infer a birth, death, historical certainty, or religious
  * role from someone's identity or from unrelated description words. Unknown
  * and ambiguous titles retain a neutral event marker. */
-export type TimelineEventKind = "birth"|"death"|"revolt"|"conflict"|"destruction"|"ruler"|"prophet"|"law"|"writing"|"council"|"journey"|"building"|"event";
+export type TimelineEventKind = "birth"|"death"|"revolt"|"conflict"|"destruction"|"ruler"|"prophet"|"law"|"writing"|"council"|"journey"|"building"|"political"|"trade"|"science"|"religious"|"crisis"|"culture"|"event";
 export const timelineEventKindLabels:Record<TimelineEventKind,string>={
- birth:"Birth",death:"Death",revolt:"Revolt or uprising",conflict:"Battle or conflict",destruction:"Destruction",ruler:"Ruler or reign",prophet:"Prophet or prophecy",law:"Law or decree",writing:"Writing or publication",council:"Council or assembly",journey:"Journey or migration",building:"Building or restoration",event:"Event",
+ birth:"Birth",death:"Death",revolt:"Revolt or uprising",conflict:"Battle or conflict",destruction:"Destruction",ruler:"Ruler or reign",prophet:"Prophet or prophecy",law:"Law or decree",writing:"Writing or publication",council:"Council or assembly",journey:"Journey or migration",building:"Building or restoration",political:"Political",trade:"Economic or trade",science:"Science or technology",religious:"Religious",crisis:"Disaster or crisis",culture:"Cultural or social",event:"Event",
 };
-export function timelineEventKind(title:string):TimelineEventKind{
+export function timelineEventKind(title:string,tags:readonly TimelineTag[]=[]):TimelineEventKind{
+ // When the source has a specific reviewed category, prefer it.
+ if(tags.includes("birth"))return "birth";
+ if(tags.includes("death"))return "death";
+ if(tags.includes("law"))return "law";
  const s=title.normalize("NFKC").toLowerCase();
  const rules:readonly [TimelineEventKind,RegExp][]=[
    ["birth",/^birth of\b|\bis born\b/],
@@ -22,5 +27,7 @@ export function timelineEventKind(title:string):TimelineEventKind{
    ["journey",/\b(?:migration|journey|exodus|emigration)\b/],
    ["building",/\b(?:is built|is rebuilt|is rededicated|is restored|temple built|temple rededicated)\b/],
  ];
- return rules.find(([,pattern])=>pattern.test(s))?.[0]??"event";
+ const named=rules.find(([,pattern])=>pattern.test(s))?.[0];if(named)return named;
+ const tagged:readonly [TimelineTag,TimelineEventKind][]=[["military & conflict","conflict"],["political","political"],["economic & trade","trade"],["science & tech","science"],["disasters & crisis","crisis"],["religious","religious"],["theology","religious"],["cultural & social","culture"]];
+ return tagged.find(([tag])=>tags.includes(tag))?.[1]??"event";
 }
