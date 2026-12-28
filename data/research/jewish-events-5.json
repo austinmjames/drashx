@@ -1,0 +1,276 @@
+{
+ "sources": {},
+ "events": [
+  {
+   "id": "event:hezekiah-becomes-king",
+   "tradition": "jewish",
+   "title": "Hezekiah becomes king",
+   "startYear": -563,
+   "endYear": -562,
+   "dating": "traditional",
+   "place": "Jerusalem",
+   "description": "He ruled Judah for 29 years.",
+   "detail": "Hezekiah removes the high places and the images used in worship. He even breaks the bronze serpent Moses had made, because people were making offerings to it. He refuses to serve the king of Assyria.",
+   "refs": [
+    "2Kgs.18.2",
+    "2Kgs.18.4",
+    "2Kgs.18.7"
+   ],
+   "evidence": [
+    {
+     "verse": "2Kgs.18.2",
+     "text": "he reigned twenty and nine years in Jerusalem"
+    }
+   ],
+   "reckoning": {
+    "from": "event:manasseh-becomes-king",
+    "years": -29
+   },
+   "hebrewYear": 3199
+  },
+  {
+   "id": "event:samaria-falls-jewish-count",
+   "tradition": "jewish",
+   "title": "Fall of Samaria",
+   "startYear": -557,
+   "endYear": -556,
+   "dating": "traditional",
+   "place": "Samaria",
+   "description": "In Hezekiah’s sixth year.",
+   "detail": "Assyria takes Samaria, the capital of the northern kingdom of Israel, after a siege. Its people are carried away and settled in distant cities. Judah is left on its own.",
+   "refs": [
+    "2Kgs.18.10",
+    "2Kgs.17.6",
+    "2Kgs.17.18",
+    "2Kgs.18.9",
+    "2Kgs.18.11"
+   ],
+   "evidence": [
+    {
+     "verse": "2Kgs.18.10",
+     "text": "in the sixth year of Hezekiah"
+    }
+   ],
+   "reckoning": {
+    "from": "event:hezekiah-becomes-king",
+    "years": 6
+   },
+   "hebrewYear": 3205,
+   "differs": [
+    "timeline:samaria"
+   ]
+  },
+  {
+   "id": "event:sennacherib-attacks-judah-jewish-count",
+   "tradition": "jewish",
+   "title": "Sennacherib attacks Judah",
+   "startYear": -549,
+   "endYear": -548,
+   "dating": "traditional",
+   "place": "Judah",
+   "description": "In Hezekiah’s fourteenth year.",
+   "detail": "Sennacherib, king of Assyria, captures the fortified cities of Judah and threatens Jerusalem. Hezekiah prays, and Isaiah tells him the city will not fall. The Assyrian army is struck down in the night, and Sennacherib goes home.",
+   "refs": [
+    "2Kgs.18.13",
+    "2Kgs.18.17",
+    "2Kgs.19.15",
+    "2Kgs.19.20",
+    "2Kgs.19.32",
+    "2Kgs.19.35",
+    "2Kgs.19.36"
+   ],
+   "evidence": [
+    {
+     "verse": "2Kgs.18.13",
+     "text": "in the fourteenth year of king Hezekiah"
+    }
+   ],
+   "reckoning": {
+    "from": "event:hezekiah-becomes-king",
+    "years": 14
+   },
+   "hebrewYear": 3213,
+   "differs": [
+    "timeline:lachish"
+   ]
+  },
+  {
+   "id": "event:manasseh-becomes-king",
+   "tradition": "jewish",
+   "title": "Manasseh becomes king",
+   "startYear": -534,
+   "endYear": -533,
+   "dating": "traditional",
+   "place": "Jerusalem",
+   "description": "He ruled Judah for 55 years.",
+   "detail": "Manasseh becomes king at twelve. He rebuilds the high places his father Hezekiah had destroyed, and puts altars to other gods in the Temple itself.",
+   "refs": [
+    "2Kgs.21.1",
+    "2Kgs.21.3",
+    "2Kgs.21.5"
+   ],
+   "evidence": [
+    {
+     "verse": "2Kgs.21.1",
+     "text": "he reigned five and fifty years in Jerusalem"
+    }
+   ],
+   "reckoning": {
+    "from": "event:amon-becomes-king",
+    "years": -55
+   },
+   "hebrewYear": 3228
+  },
+  {
+   "id": "event:amon-becomes-king",
+   "tradition": "jewish",
+   "title": "Amon becomes king",
+   "startYear": -479,
+   "endYear": -478,
+   "dating": "traditional",
+   "place": "Jerusalem",
+   "description": "He ruled Judah for two years.",
+   "detail": "Amon carries on as his father Manasseh had done. His own servants kill him in the palace, and the people make his young son Josiah king.",
+   "refs": [
+    "2Kgs.21.19",
+    "2Kgs.21.20",
+    "2Kgs.21.23",
+    "2Kgs.21.24"
+   ],
+   "evidence": [
+    {
+     "verse": "2Kgs.21.19",
+     "text": "he reigned two years in Jerusalem"
+    }
+   ],
+   "reckoning": {
+    "from": "event:josiah-becomes-king",
+    "years": -2
+   },
+   "hebrewYear": 3283
+  },
+  {
+   "id": "event:josiah-becomes-king",
+   "tradition": "jewish",
+   "title": "Josiah becomes king",
+   "startYear": -477,
+   "endYear": -476,
+   "dating": "traditional",
+   "place": "Jerusalem",
+   "description": "He ruled Judah for 31 years.",
+   "detail": "Josiah is eight years old when he becomes king. Scripture praises him for walking in the way of David. He later has the Temple repaired.",
+   "refs": [
+    "2Kgs.22.1",
+    "2Kgs.22.2",
+    "2Kgs.22.5"
+   ],
+   "evidence": [
+    {
+     "verse": "2Kgs.22.1",
+     "text": "he reigned thirty and one years in Jerusalem"
+    }
+   ],
+   "reckoning": {
+    "from": "event:josiah-killed-jewish-count",
+    "years": -31
+   },
+   "hebrewYear": 3285
+  },
+  {
+   "id": "event:scroll-found-jewish-count",
+   "tradition": "jewish",
+   "title": "A scroll is found in the Temple",
+   "startYear": -459,
+   "endYear": -458,
+   "dating": "traditional",
+   "place": "Jerusalem",
+   "description": "In Josiah’s eighteenth year.",
+   "detail": "During repairs to the Temple, the high priest Hilkiah finds the book of the Law. Josiah tears his clothes when he hears it read. He reads it to all the people, and they make a covenant to keep it.",
+   "refs": [
+    "2Kgs.22.3",
+    "2Kgs.22.8",
+    "2Kgs.22.11",
+    "2Kgs.23.2",
+    "2Kgs.23.3"
+   ],
+   "evidence": [
+    {
+     "verse": "2Kgs.22.3",
+     "text": "in the eighteenth year of king Josiah"
+    }
+   ],
+   "reckoning": {
+    "from": "event:josiah-becomes-king",
+    "years": 18
+   },
+   "hebrewYear": 3303,
+   "differs": [
+    "event:scroll-found-in-the-temple"
+   ]
+  },
+  {
+   "id": "event:josiah-killed-jewish-count",
+   "tradition": "jewish",
+   "title": "Josiah is killed at Megiddo",
+   "startYear": -446,
+   "endYear": -445,
+   "dating": "traditional",
+   "place": "Megiddo",
+   "description": "Counted back over Jehoiakim’s 11 years.",
+   "detail": "Josiah goes out against Pharaoh Necho of Egypt and is killed at Megiddo. His son Jehoahaz rules for three months. Pharaoh then replaces him with another son, Jehoiakim.",
+   "refs": [
+    "2Kgs.23.36",
+    "2Kgs.23.29",
+    "2Kgs.23.30",
+    "2Kgs.23.31",
+    "2Kgs.23.34"
+   ],
+   "evidence": [
+    {
+     "verse": "2Kgs.23.36",
+     "text": "he reigned eleven years in Jerusalem"
+    }
+   ],
+   "reckoning": {
+    "from": "event:jehoiachin-exiled-jewish-count",
+    "years": -11
+   },
+   "hebrewYear": 3316,
+   "differs": [
+    "event:josiah-killed"
+   ]
+  },
+  {
+   "id": "event:jehoiachin-exiled-jewish-count",
+   "tradition": "jewish",
+   "title": "King Jehoiachin is exiled",
+   "startYear": -435,
+   "endYear": -434,
+   "dating": "traditional",
+   "place": "Jerusalem",
+   "description": "Counted back over Zedekiah’s 11 years.",
+   "detail": "Nebuchadnezzar of Babylon takes Jehoiachin captive after a reign of three months. Ten thousand people go into exile with him. Zedekiah, his uncle, is made king in his place.",
+   "refs": [
+    "2Kgs.24.18",
+    "2Kgs.24.8",
+    "2Kgs.24.12",
+    "2Kgs.24.14",
+    "2Kgs.24.17"
+   ],
+   "evidence": [
+    {
+     "verse": "2Kgs.24.18",
+     "text": "he reigned eleven years in Jerusalem"
+    }
+   ],
+   "reckoning": {
+    "from": "event:first-temple-destroyed",
+    "years": -11
+   },
+   "hebrewYear": 3327,
+   "differs": [
+    "event:jehoiachin-exiled"
+   ]
+  }
+ ]
+}
