@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 28, 2026
 
+### Chapter history and restoration
+Branch `claude/chapter-history` (#153, #332), on top of the reader fix below. Needs `20261229010000_chapter_history.sql`. Not released, and off with the other project tools. Editors open Version history from the chapter they are in, or choose One chapter on the history page: commentary, articles and translation together, with who changed each and when. Opening a version compares its title, text and footnotes with the current wording. Restoring uses normal save rules, keeps the author, keeps the wording it replaces, and is refused if the entry changed since it was shown. Edits to footnotes alone are now kept, and a verse reset to the base text can be put back. Checked by the schema suite and `scripts/verify-chapter-history-browser.mjs` at 390, 768 and 1280 px. Not tested on staging.
+
 ### Project editor stays on the chapter you opened
 Branch `claude/reader-chapter-jump`. No migration. Not released. Opening a chapter in the project editor could blank the reader for a moment and then land on the previous chapter, changing the address too. The previous chapter now appears only once it is ready, and the opened one keeps its place. Regression check at phone and desktop widths in `scripts/verify-project-commentary-search-browser.mjs`.
 
