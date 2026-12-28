@@ -10,6 +10,7 @@ import { Suspense } from "react";
 import { currentUser } from "@/lib/supabase/server";
 import {decodeUsernameStatus} from "@/lib/username-status";
 import { emptyDraft, profilePreview, publicProfileHref, type ProfileDraft } from "@/lib/public-profile";
+import { decodeBadgeChoices } from "@/lib/profile-badges";
 import { ProfileCard } from "../profile-card";
 import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -20,7 +21,7 @@ const fields="public_name,handle,bio,status,religion,show_religion,denomination,
 async function OwnerProfile({searchParams}:{searchParams:Promise<{saved?:string}>}){
   const {supabase,user}=await currentUser();
   if(!supabase||!user)redirect("/login?next=/profile/view");
-  const [result,query,usernameResult,bookstoreResult]=await Promise.all([supabase.from("public_profile_drafts").select(fields).eq("user_id",user.id).maybeSingle().returns<ProfileDraft|null>(),searchParams,supabase.rpc("my_username_status"),supabase.from("public_profile_drafts").select("bookstore_url,show_bookstore_public").eq("user_id",user.id).maybeSingle()]);
+  const [result,query,usernameResult,bookstoreResult,badgeResult]=await Promise.all([supabase.from("public_profile_drafts").select(fields).eq("user_id",user.id).maybeSingle().returns<ProfileDraft|null>(),searchParams,supabase.rpc("my_username_status"),supabase.from("public_profile_drafts").select("bookstore_url,show_bookstore_public").eq("user_id",user.id).maybeSingle(),supabase.rpc("my_profile_badges")]);
   const href=result.error?null:publicProfileHref(result.data??emptyDraft);
   if(href)redirect(href+(query.saved==="1"?"?saved=1":""));
   return <main className={pageFrame()}>
@@ -28,7 +29,7 @@ async function OwnerProfile({searchParams}:{searchParams:Promise<{saved?:string}
     {query.saved==="1"&&<RedirectSuccessToast message="Profile saved." parameter="saved"/>}
     {result.error?<StatusNotice tone="warning" retry>Your profile could not be loaded.</StatusNotice>:<>
       <p className="text-sm text-fg-secondary">Only you can see this.</p>
-      <ProfileCard preview={profilePreview({...result.data??emptyDraft,show_photo_public:false,...(!bookstoreResult.error?bookstoreResult.data??{}:{}),handle:decodeUsernameStatus(usernameResult.data)?.handle??result.data?.handle??null})} privateHeading/>
+      <ProfileCard badges={(badgeResult.error?null:decodeBadgeChoices(badgeResult.data))?.flatMap(choice=>choice.shown?[choice.badge]:[])} preview={profilePreview({...result.data??emptyDraft,show_photo_public:false,...(!bookstoreResult.error?bookstoreResult.data??{}:{}),handle:decodeUsernameStatus(usernameResult.data)?.handle??result.data?.handle??null})} privateHeading/>
     </>}
   </main>;
 }

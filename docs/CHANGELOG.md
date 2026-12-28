@@ -7,6 +7,12 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Longer timeline descriptions, last set
 Branch `claude/timeline-details-4` (#695). Two or three sentences for the 67 events that had one line and a source to draw on: 17 founding events of Islam and the Latter-day Saints, 16 from the first Jewish set, and 34 from Alexander to the Babylonian academies. The last group quotes volumes 1 and 2 of Graetz, newly listed as sources, with the Talmud (Bava Batra 21a, Gittin 56b, Ketubot 106a) for the schools, Yavneh and Sura, and Josephus for Pompey, his own surrender and Masada. Details that rest on one writer or tradition name it. Seven Islamic events keep their one line, because the books in hand support nothing more. No new events and no migration. Every quotation was found in its book. Not released yet.
 
+### Faster attention counts
+(#737) Migration `20261228050000_attention_counts.sql`: the count of replies needing attention, read on every signed-in page, checks membership once per project instead of again for each reply. The navigation no longer reads a second count it did not use. On a disposable database with 30 projects and 3,000 replies the count fell from 0.5–1.3 s to about 10 ms; that is not a live measurement. Counts matched the previous functions exactly on random data in all three reply modes. Who may read what is unchanged.
+
+### Profile badges, for after launch
+Needs `20261228060000_profile_badges.sql`, which only adds tables and functions; without it the pages work as before and show no badges. People can show Founder, Staff, VIP and Pro badges on their public profile. Edit profile lists only the ones they qualify for, all off at first, and the database checks again on every read. Site admins give and remove VIP by username under Admin, VIP. Founder covers accounts registered before May 1, 2027 in any time zone. Checked with the schema test and a browser test at 320/390/768/1280 in light and dark, right to left and 200% text. Not yet run on staging. (#647)
+
 ## December 27, 2026
 
 ### Expanded timeline descriptions across religious traditions
@@ -80,9 +86,6 @@ Branch `claude/export-empty-copyright`, from main. No migration. PDF, Word and E
 Branch `claude/paragraph-direction`, from main. No migration. In articles and commentary, each paragraph, heading and list starts on the right or left by the script most of its letters use, while writing, reading and in PDF, Word and EPUB. Before, the first letter of the whole text decided, and an English note opening with a Hebrew word could turn right-to-left. Saved text is unchanged. (#332)
 ### Word search finds words beside punctuation, awaiting review
 Branch `claude/word-search-punctuation`, from main. Migration `20261227060000_word_search_punctuation.sql` rebuilds three indexes, about 10 seconds on a full local copy. Exact spelling now finds the 19,623 Greek New Testament words stored with a comma, full stop or bracket beside them, and the spelling list no longer repeats a word for its punctuation, chant marks or Greek grave. Word search itself stays off until the owner turns it on. (#174, #175)
-### Faster attention counts, held until after launch
-Branch `claude/attention-counts` (#737), from main. Migration `20261227020000_attention_counts.sql`: the count of replies needing attention, read on every signed-in page, checks membership once per project instead of again for each reply. The navigation no longer reads a second count it did not use. On a disposable database with 30 projects and 3,000 replies the count fell from 0.5–1.3 s to about 10 ms; that is not a live measurement. Counts matched the previous functions exactly on random data in all three reply modes. Who may read what is unchanged.
-
 ### Public page reflow at enlarged text, awaiting review
 Branch `dot/26-public-text-reflow` from main. No migration. On phones with text at 200%, the footer community links, homepage, Library loading placeholders and User Guide now wrap within the viewport without losing actions, links or keyboard access. Real optimized browser regression: five guest routes at 320/390/1280, 100/200% and LTR/RTL; baseline failed 27 assertions, corrected candidate passes all 60 cases. (#26, #332)
 

@@ -9,14 +9,15 @@ import { PageLoading } from "@/app/components/page-loading";
 import { StatusNotice } from "@/app/components/status-notice";
 import { LocalTime } from "@/app/messages/local-time";
 import type { MessagePerson } from "@/lib/direct-messages";
-import { decodeMessageReports, REPORT_PAGE } from "@/lib/site-admin";
+import { decodeMessageReports, decodeVipAccounts, REPORT_PAGE } from "@/lib/site-admin";
 import { readAdminAccess } from "@/lib/site-admin-server";
 import { currentUser } from "@/lib/supabase/server";
 import { ReportStateButton } from "./report-actions";
+import { VipAccounts } from "./vip-accounts";
 
 export const metadata: Metadata = { title: "Admin · DrashX", robots: { index: false, follow: false } };
 type Props = { searchParams: Promise<{ show?: string; before?: string }> };
-const link = `${segmentClass} px-5`;
+const link = `${segmentClass} px-3 sm:px-5`;
 
 function Person({ person }: { person: MessagePerson }) {
   return <span className="min-w-0 wrap-anywhere text-fg-primary">{person.name && <bdi>{person.name} </bdi>}{person.handle ? `@${person.handle}` : !person.name && "Unknown account"}</span>;
@@ -26,16 +27,27 @@ async function Content({ searchParams }: Props) {
   if (!supabase || !user) redirect("/login?next=/admin");
   const access = await readAdminAccess();
   if (!access) notFound();
+  const vip = show === "vip", tabs = <nav aria-label="Admin sections" className={`${segmentTrackClass} flex w-fit max-w-full`}>
+    <Link prefetch={false} href="/admin" aria-current={vip || show === "closed" ? undefined : "page"} className={link}>Reports{access.openReports > 0 && ` · ${access.openReports}`}</Link>
+    <Link prefetch={false} href="/admin?show=closed" aria-current={show === "closed" ? "page" : undefined} className={link}>Closed</Link>
+    <Link prefetch={false} href="/admin?show=vip" aria-current={vip ? "page" : undefined} className={link}>VIP</Link>
+  </nav>;
+  if (vip) {
+    const result = await supabase.rpc("admin_vip_accounts"), people = result.error ? null : decodeVipAccounts(result.data);
+    return <main className={pageFrame()}>
+      <PageHeader title="Admin" back={{ href: "/settings", label: "Back to Settings" }} />
+      {tabs}
+      <h2 className="sr-only">VIP accounts</h2>
+      {people ? <VipAccounts people={people} /> : <StatusNotice tone="error" retry>VIP accounts could not be loaded.</StatusNotice>}
+    </main>;
+  }
   const closed = show === "closed", before = typeof rawBefore === "string" && /^[1-9]\d{0,14}$/.test(rawBefore) ? Number(rawBefore) : null;
   const { data, error } = await supabase.rpc("admin_message_reports", { p_closed: closed, p_before: before });
   const rows = error ? null : decodeMessageReports(data), reports = rows?.slice(0, REPORT_PAGE);
   return <main className={pageFrame()}>
     <PageHeader title="Admin" back={{ href: "/settings", label: "Back to Settings" }} />
-    <h2 className="text-base font-semibold">Message reports</h2>
-    <nav aria-label="Message reports" className={`${segmentTrackClass} flex w-fit`}>
-      <Link prefetch={false} href="/admin" aria-current={closed ? undefined : "page"} className={link}>Open{access.openReports > 0 && ` · ${access.openReports}`}</Link>
-      <Link prefetch={false} href="/admin?show=closed" aria-current={closed ? "page" : undefined} className={link}>Closed</Link>
-    </nav>
+    {tabs}
+    <h2 className="sr-only">Message reports</h2>
     {!reports ? <StatusNotice tone="error" retry>Reports could not be loaded.</StatusNotice>
       : reports.length === 0 ? <p className="py-8 text-center text-sm text-fg-secondary">{closed ? "No closed reports." : "No open reports."}</p>
       : <ul className="grid min-w-0 gap-3">{reports.map(report => <li key={report.id} className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-4">

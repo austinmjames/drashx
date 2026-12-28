@@ -2,6 +2,7 @@
 import {profileSectionVisibilityColumns,profileSectionVisibilityFields,emptyProfileSectionVisibility,readProfileSectionVisibility,sectionVisibilityFromForm} from "@/lib/profile-section-visibility";
 import {decodePortfolioState} from "@/lib/profile-portfolio";
 import {collaborationName} from "@/lib/collaboration-identity";
+import {badgesFromForm,decodeBadgeChoices} from "@/lib/profile-badges";
 import {bookstoreLink} from "@/lib/profile-bookstore-link";
 import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
 
@@ -164,6 +165,22 @@ async function saveDraft(form:FormData):Promise<never> {
     if(hides)hideCounts=()=>saveCounts(state.revision,after.map((on,i)=>on&&before[i]));
     if(shows)showCounts=()=>saveCounts(state.revision+(hides?1:0),after);
   }
+  // Badges are a second write. The database refuses any this person does not qualify for.
+  let saveBadges:(()=>Promise<boolean>)|null=null;
+  if(form.has("badges_present")){
+    const read=await supabase.rpc("my_profile_badges"),before=read.error?null:decodeBadgeChoices(read.data),chosen=badgesFromForm(form);
+    if(!before)return fail("save");
+    // One that stopped applying since the editor opened is left out, not an error.
+    const after=chosen.filter(badge=>before.some(choice=>choice.badge===badge));
+    if(before.some(choice=>!choice.shown&&after.includes(choice.badge))){
+      const reviewed=await currentPrivacyPublication(supabase);
+      if(!reviewed||!matchesPublicationChoice(form,reviewed.version))return fail("privacy");
+    }
+    if(before.some(choice=>choice.shown!==after.includes(choice.badge)))saveBadges=async()=>{
+      const result=await supabase.rpc("save_my_profile_badges",{p_shown:after});
+      return !result.error&&result.data===true;
+    };
+  }
   const fields = {
     ...sectionFields,...projectBioFields,...bookstoreFields,...oneName,
     user_id:user.id,public_name,handle:handle||null,bio,status,religion,show_religion:form.has("show_religion"),
@@ -201,6 +218,7 @@ async function saveDraft(form:FormData):Promise<never> {
   revalidatePath("/browse/[[...path]]","page");revalidatePath("/research/resources");
   revalidatePath("/browse/verse-of-the-day");revalidatePath("/browse/verse-of-the-day/[date]","page");
   if(oneName.name_revision!==undefined||form.has("project_bio_present")||form.has("public_bio_present"))revalidatePath("/projects","layout");
+  if(saveBadges&&!await saveBadges())redirect("/profile?error=badges");
   if(showCounts&&!await showCounts())redirect("/profile?error=counts");
   return redirect("/profile/view?saved=1");
 }
