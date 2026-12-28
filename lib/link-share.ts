@@ -30,3 +30,8 @@ export function decodeManagedLinkShares(v:unknown):ManagedLinkShare[]{
  return [{id:r.id,kind:r.kind,title:r.title,reference:r.reference,state:r.state as ManagedLinkShare["state"],revision:Number(r.revision),visible:r.visible===true,sourceId:Number.isSafeInteger(r.source_id)&&Number(r.source_id)>0?Number(r.source_id):null}];
  }):[];
 }
+
+/** A pending or shared snapshot remains revocable even when temporarily invisible. */
+export function canWithdrawLinkShare(state: Pick<LinkShareState,"id"|"state"|"revision"|"canAuthor"|"canOwner">): boolean {
+ return Boolean(state.id&&(state.canAuthor||state.canOwner)&&state.revision>=1&&(state.state==="pending"||state.state==="shared"));
+}

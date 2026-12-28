@@ -2,7 +2,7 @@
 import {redirect} from "next/navigation";
 import {publicationContext} from "../publication/context";
 import {isPublicWorkId,isWorkKind} from "@/lib/public-work-publication";
-import {decodeLinkShareState,linkShareReviewPath} from "@/lib/link-share";
+import {canWithdrawLinkShare,decodeLinkShareState,linkShareReviewPath} from "@/lib/link-share";
 export async function changeLinkShare(slug:string,kind:string,id:number,form:FormData){
  const {supabase,project}=await publicationContext(slug);
  if(!isWorkKind(kind)||!Number.isSafeInteger(id)||id<1)redirect("/projects/"+encodeURIComponent(slug));
@@ -15,9 +15,9 @@ export async function changeLinkShare(slug:string,kind:string,id:number,form:For
  const hash=form.get("hash"),byline=form.get("byline"),projectTag=form.get("projectTag"),religionTag=form.get("religionTag");
  if(hash===state.sourceHash&&typeof byline==="string"&&[...byline].length<=80&&typeof projectTag==="string"&&[...projectTag].length<=40&&typeof religionTag==="string"&&[...religionTag].length<=40){
  const r=await supabase.rpc("submit_link_share",{p_project:project.id,p_kind:kind,p_source:id,p_revision:rev,p_source_hash:hash,p_byline:byline,p_project_tag:projectTag,p_religion_tag:religionTag,p_consent:true});ok=!r.error&&isPublicWorkId(r.data);}
- }else if(mode==="approve"&&state.canOwner&&state.id&&form.get("consent")==="yes"){
+ }else if(mode==="approve"&&state.canOwner&&state.id&&state.state==="pending"&&state.enabled&&!state.sourceChanged&&form.get("consent")==="yes"){
  const r=await supabase.rpc("approve_link_share",{p_id:state.id,p_revision:rev,p_consent:true});ok=!r.error&&r.data===true;
- }else if(mode==="withdraw"&&state.id){
+ }else if(mode==="withdraw"&&canWithdrawLinkShare(state)&&state.id){
  const r=await supabase.rpc("withdraw_link_share",{p_id:state.id,p_revision:rev});ok=!r.error&&r.data===true;
  }
  redirect(path+(ok?"?saved=1":"?error=1"));

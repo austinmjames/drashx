@@ -320,7 +320,7 @@ async function ProjectDetail({
             </section> : null}
             {browseTradition?.available&&<section aria-labelledby="project-browse-tradition-title" className="grid content-start gap-2">
               <h2 id="project-browse-tradition-title" className="font-semibold">Project religion</h2>
-              <p id="project-browse-tradition-description" className="text-sm text-fg-secondary">The collection members see first in Browse texts.</p>
+              <p id="project-browse-tradition-description" className="text-sm text-fg-secondary">The collection members see first in Browse texts and the default book names for exports. Members can choose different names in Export.</p>
               {query.browseTraditionError&&<StatusNotice tone="error">{query.browseTraditionError==="forbidden"?"Only the project owner can change this preference.":"Project religion could not be saved. Try again."}</StatusNotice>}
               {query.browseTraditionSaved==="1"&&<RedirectSuccessToast message="Project religion saved." parameter="browseTraditionSaved"/>}
               {isOwner?<form action={updateProjectBrowseTradition.bind(null,project.slug)}>

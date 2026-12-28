@@ -14,11 +14,12 @@ import { focusInCommentaryPane } from "./commentary-pane-focus";
 import { actionButtonClass } from "@/app/components/action-button";
 import { anchoredSurfaceClass } from "@/app/components/dialog-surface";
 import { ModalDialog } from "@/app/components/modal-dialog";
+import type {PublicationMenuLabel,PublicationMenuResult} from "@/lib/public-work-publication";
 
 const menuItem = "flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-start text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
 type NoteEditor = Omit<ComponentProps<typeof StudioEditor>, "children" | "open" | "hideTrigger" | "onDismiss">;
 
-export function CommentaryCard({ id, orderId, avatar, heading, body, replies, deleteAction, editor, opinionHref, publicationHref, linkShareHref, publishedShareUrl }: {
+export function CommentaryCard({ id, orderId, avatar, heading, body, replies, deleteAction, editor, opinionHref, publication, linkShareHref, publishedShareUrl }: {
   id: string;
   orderId: number;
   avatar: ReactNode;
@@ -29,7 +30,7 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
   editor?: NoteEditor;
   /** Only set when 2nd Opinion ships and this note/project is eligible. */
   opinionHref?: string;
-  publicationHref?: string;
+  publication?: {href:string;load:()=>Promise<PublicationMenuResult>};
   linkShareHref?: string;
   publishedShareUrl?: string;
 }) {
@@ -38,6 +39,10 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
   const [confirmEdit, setConfirmEdit] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [editing, setEditing] = useState(false);
+  const [publicationLabel,setPublicationLabel]=useState<PublicationMenuLabel|null>(null);
+  const [publicationStatus,setPublicationStatus]=useState<"idle"|"checking"|"failed">("idle");
+  const [showPublicationProgress,setShowPublicationProgress]=useState(false);
+  const publicationRequest=useRef(0),publicationTimer=useRef<ReturnType<typeof setTimeout>|null>(null);
   const control = useRef<HTMLButtonElement>(null);
   const popup = useRef<HTMLDialogElement>(null);
   const popupId = useId();
@@ -46,7 +51,35 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
     setConfirmDelete(false);
     requestAnimationFrame(() => focusInCommentaryPane(control.current));
   }
+  function cancelPublicationRead(){
+    publicationRequest.current++;
+    if(publicationTimer.current!==null)clearTimeout(publicationTimer.current);
+    publicationTimer.current=null;
+  }
+  function openActions(){
+    cancelPublicationRead();
+    setOpen(true);setPublicationLabel(null);setShowPublicationProgress(false);
+    if(!publication){setPublicationStatus("idle");return;}
+    setPublicationStatus("checking");
+    const request=publicationRequest.current;
+    publicationTimer.current=setTimeout(()=>{if(request===publicationRequest.current)setShowPublicationProgress(true);},200);
+    void Promise.resolve().then(publication.load).then(result=>{
+      if(request!==publicationRequest.current)return;
+      if(publicationTimer.current!==null)clearTimeout(publicationTimer.current);
+      publicationTimer.current=null;
+      setShowPublicationProgress(false);
+      setPublicationLabel(result.ok?result.label:null);
+      setPublicationStatus(result.ok?"idle":"failed");
+    }).catch(()=>{
+      if(request!==publicationRequest.current)return;
+      if(publicationTimer.current!==null)clearTimeout(publicationTimer.current);
+      publicationTimer.current=null;setShowPublicationProgress(false);
+      setPublicationStatus("failed");
+    });
+  }
+  useLayoutEffect(()=>()=>cancelPublicationRead(),[]);
   function closeActions(restoreFocus = false) {
+    cancelPublicationRead();
     popup.current?.close();
     setOpen(false);
     if (restoreFocus) requestAnimationFrame(() => focusInCommentaryPane(control.current));
@@ -62,20 +95,31 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
     // A native dialog is in the browser’s top layer, outside the pane’s
     // clipping and stacking contexts. Do not dismiss before an action’s
     // click on a focus or pointer-down event.
-    const anchor = trigger.getBoundingClientRect();
     menu.showModal();
-    const box = menu.getBoundingClientRect();
-    const gap = 6, edge = 8;
-    const viewportWidth = window.innerWidth, viewportHeight = window.innerHeight;
-    const below = anchor.bottom + gap;
-    const y = below + box.height <= viewportHeight - edge ? below : anchor.top - box.height - gap;
-    menu.style.left = `${Math.max(edge, Math.min(anchor.right - box.width, viewportWidth - box.width - edge))}px`;
-    menu.style.top = `${Math.max(edge, Math.min(y, viewportHeight - box.height - edge))}px`;
-    menu.querySelector<HTMLElement>("button:not([disabled]), a[href]")?.focus({ preventScroll: true });
-    return () => { if (menu.open) menu.close(); };
+    const position=()=>{
+      if(!menu.open||!trigger.getClientRects().length)return;
+      const anchor = trigger.getBoundingClientRect();
+      const box = menu.getBoundingClientRect();
+      const gap = 6, edge = 8;
+      const viewportWidth = window.innerWidth, viewportHeight = window.innerHeight;
+      const below = anchor.bottom + gap;
+      const y = below + box.height <= viewportHeight - edge ? below : anchor.top - box.height - gap;
+      const x=document.dir==="rtl"?anchor.left:anchor.right-box.width;
+      menu.style.left = `${Math.max(edge, Math.min(x, viewportWidth - box.width - edge))}px`;
+      menu.style.top = `${Math.max(edge, Math.min(y, viewportHeight - box.height - edge))}px`;
+    };
+    position();
+    const resize=new ResizeObserver(position);
+    resize.observe(menu);resize.observe(trigger);
+    Array.from(menu.querySelectorAll<HTMLElement>("button:not([disabled]), a[href]")).find(el=>el.getClientRects().length)?.focus({ preventScroll: true });
+    return () => { resize.disconnect();if (menu.open) menu.close(); };
   }, [open]);
 
-  const hasMenu = Boolean(editor || deleteAction || opinionHref || publicationHref || linkShareHref || publishedShareUrl);
+  useLayoutEffect(()=>{
+    if(open&&publicationLabel&&document.activeElement===popup.current)popup.current?.querySelector<HTMLElement>("[data-commentary-publication-action]")?.focus({preventScroll:true});
+  },[open,publicationLabel]);
+  const hasMenu = Boolean(editor || deleteAction || opinionHref || publication || linkShareHref || publishedShareUrl);
+  const otherActions=Boolean(editor||opinionHref||linkShareHref||publishedShareUrl||publicationLabel||publicationStatus!=="idle");
   return <article id={id} data-commentary-card tabIndex={-1} className={commentaryFrameClass}>
     <header className="flex min-w-0 items-center justify-between gap-2">
       {avatar}
@@ -83,26 +127,29 @@ export function CommentaryCard({ id, orderId, avatar, heading, body, replies, de
       {hasMenu && <div className="shrink-0">
         <button ref={control} type="button" aria-label="Commentary options" title="Commentary options" aria-haspopup="dialog" aria-controls={popupId} aria-expanded={open}
           className="inline-flex size-11 items-center justify-center rounded-full text-fg-secondary-elevated hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"
-          onClick={() => setOpen(true)}><Ellipsis aria-hidden="true" className="size-5" /></button>
+          onClick={openActions}><Ellipsis aria-hidden="true" className="size-5" /></button>
         {open && <dialog ref={popup} id={popupId} aria-label="Commentary actions"
           className={"fixed inset-auto m-0 w-52 max-w-[calc(100vw-1rem)] max-h-[calc(100dvh-1rem)] p-0 "+anchoredSurfaceClass}
           onCancel={event => { event.preventDefault(); closeActions(true); }}
           onClick={event => { if (event.target === event.currentTarget) closeActions(true); }}>
           <div className="grid gap-1 p-1.5">
           <div className="hidden gap-1 md:max-lg:grid"><CommentaryMoveButtons id={orderId} menu={{ className: menuItem, onMove: () => closeActions(true) }} /></div>
-          {editor && <button type="button" className={menuItem} onClick={() => { closeActions(); if (editor.adminEditConfirmed) setConfirmEdit(true); else setEditing(true); }}>
-            <Pencil aria-hidden="true" className="size-4 shrink-0" /> Edit commentary
+          {editor && <button type="button" aria-label="Edit commentary" className={menuItem} onClick={() => { closeActions(); if (editor.adminEditConfirmed) setConfirmEdit(true); else setEditing(true); }}>
+            <Pencil aria-hidden="true" className="size-4 shrink-0" /> Edit
           </button>}
+          {publication&&publicationLabel&&<GuardedWorkspaceLink href={publication.href} prefetch={false} data-commentary-publication-action className={menuItem} onNavigate={closeForNavigation}><Globe aria-hidden="true" className="size-4 shrink-0"/>{publicationLabel}</GuardedWorkspaceLink>}
+          {publication&&publicationStatus==="checking"&&<div className="flex min-h-11 items-center px-3 text-sm text-fg-secondary" role={showPublicationProgress?"status":undefined} aria-hidden={showPublicationProgress?undefined:true}>{showPublicationProgress?"Checking publication…":null}</div>}
+          {publication&&publicationStatus==="failed"&&<p role="status" className="px-3 py-2 text-xs text-fg-secondary">Couldn’t check publication. Reopen to retry.</p>}
           {opinionHref && <Link href={opinionHref} className={menuItem} onClick={() => closeActions()}>
             <MessageCircleQuestion aria-hidden="true" className="size-4 shrink-0" /> Get a 2nd Opinion
           </Link>}
           {publishedShareUrl&&<button type="button" className={menuItem} onClick={()=>{closeActions();setShareFallback(true);}}><Share2 aria-hidden="true" className="size-4 shrink-0"/> Share commentary</button>}
           {linkShareHref&&<GuardedWorkspaceLink href={linkShareHref} prefetch={false} className={menuItem} onNavigate={closeForNavigation}><Share2 aria-hidden="true" className="size-4 shrink-0"/> {publishedShareUrl?"Manage share link":"Share commentary"}</GuardedWorkspaceLink>}
-          {publicationHref&&<GuardedWorkspaceLink href={publicationHref} prefetch={false} className={menuItem} onNavigate={closeForNavigation}><Globe aria-hidden="true" className="size-4 shrink-0"/> Review publication</GuardedWorkspaceLink>}
-          {deleteAction && <button type="button" className={menuItem} onClick={() => {
+          {deleteAction && <div className={otherActions?"border-t border-border-subtle pt-1":undefined}><button type="button" aria-label="Delete commentary" className={menuItem+" text-status-error"} onClick={() => {
             closeActions();
             setConfirmDelete(true);
-          }}><Trash2 aria-hidden="true" className="size-4 shrink-0" /> Delete commentary</button>}
+          }}><Trash2 aria-hidden="true" className="size-4 shrink-0" /> Delete</button></div>}
+          {!otherActions&&!deleteAction&&<p className="px-3 py-2 text-sm text-fg-secondary">No publication action available.</p>}
           </div>
         </dialog>}
       </div>}</div>

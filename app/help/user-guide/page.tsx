@@ -99,7 +99,7 @@ const sections = [
     icon: Download,
     steps: [
       "Open a project’s Details and choose Export. Choose the books or chapters, what to include, and the trim size. Then choose Build preview to check the page count. A computer or tablet can show the embedded PDF. On a phone, if Open PDF is available, use it to view the current preview in a new tab; otherwise use Download.",
-      "PDFs inherit the project’s verse numbering unless you pick a different option for that export. Article placement puts articles inline or on separate pages before each section. A section heading still appears when an individual article title is hidden.",
+      "PDFs inherit the project’s verse numbering and book names from its religion unless you pick different options for that export. If project religion is not set, book names follow your reader preference. Article placement puts articles inline or on separate pages before each section. A section heading still appears when an individual article title is hidden.",
       "If the preview falls outside the hardcover page limits, you can still download a standard PDF with the same settings. An eligible preview offers a KDP hardcover PDF instead. If you change settings, build a new preview before opening or downloading the updated file.",
     ],
   },

@@ -29,6 +29,8 @@ function session(id){
   return "base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:id,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user:makeUser(id)});
 }
 let numbering;
+const namingFixture=process.argv.includes("--book-naming");
+let tradition=null,savedSettings=null;
 const project={id:10,slug:"search-fixture",title:"Search fixture",owner_id:jewish,created_at:"2026-01-01"};
 const api=createServer(async(req,res)=>{
   const path=new URL(req.url,"http://localhost");
@@ -50,7 +52,11 @@ const api=createServer(async(req,res)=>{
     case "public_profile_drafts": return send(accounts[id]?[{religion:accounts[id],search_discoverable:false}]:[]);
     case "project_credit_candidates": return send({enabled:false});
     case "project_members": return send(authorized?[{project_id:10,user_id:id,role}]:[]);
-    case "projects": return send(authorized?[project]:[]);
+    case "project_browse_traditions": return send(authorized&&tradition?[{tradition,projects:{slug:project.slug}}]:[]);
+    case "projects": {
+      if(namingFixture&&req.method==="PATCH"){assert.equal(role,"owner");let raw="";for await(const chunk of req)raw+=chunk;savedSettings=JSON.parse(raw).export_settings;return send([{id:10}]);}
+      return send(authorized&&(!namingFixture||!params.has("slug")||params.get("slug")==="eq."+project.slug)?[{...project,...(savedSettings?{export_settings:savedSettings}:{})}]:[]);
+    }
     case "project_verse_numbering": {
       if (req.method==="POST") {
         if(role!=="owner") return send({code:"42501"},403);
@@ -107,6 +113,55 @@ try {
   browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
   const dir=await mkdtemp(join(tmpdir(),"drashx-numbering-browser-"));
   try {
+   if(namingFixture){
+    for(const width of [320,390,768,1280].filter(width=>!process.env.DRASHX_TEST_WIDTH||width===Number(process.env.DRASHX_TEST_WIDTH))){
+     const owner=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,colorScheme:width===390?"dark":"light",serviceWorkers:"block"});
+     await owner.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+     await owner.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);const p=await owner.newPage();p.setDefaultTimeout(30000);
+     const endpoint=base+"/projects/search-fixture/export/pdf",pageUrl=base+"/projects/search-fixture/export";let lastProofOptions;
+     async function setup(projectTradition,expected,defaultLabel){
+      tradition=projectTradition;savedSettings=null;
+      await p.goto(pageUrl);const names=p.getByRole("combobox",{name:"Book names",exact:true});await names.waitFor();assert.equal(await readMenuValue(names),"reader");assert.match(await names.innerText(),new RegExp(defaultLabel));
+      await p.getByRole("region",{name:/Selected books/}).getByRole("button",{name:"Remove "+expected+" from selection",exact:true}).waitFor();
+      const group=p.getByRole("region",{name:"Book picker",exact:true}).getByRole("heading",{name:expected==="Joel"?"Old Testament":"Tanakh",exact:true});
+      // Groups include categorical labels; selected titles are always the exact chosen naming.
+      await group.waitFor();
+      await selectMenuValue(p.getByRole("combobox",{name:"Export range",exact:true}),"chapters");
+      await selectMenuValue(p.getByRole("combobox",{name:"Book",exact:true}),"1");
+      assert.match(await p.getByRole("combobox",{name:"Book",exact:true}).innerText(),new RegExp(expected,"i"));
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+      return names;
+     }
+     async function proof(expected,other,naming){
+      const [response]=await Promise.all([p.waitForResponse(r=>r.url()===endpoint&&r.request().postDataJSON()?.intent==="preview",{timeout:90000}),p.getByRole("button",{name:"Build preview",exact:true}).click()]);
+      if(response.status()!==200)throw Error(await response.text());const req=response.request().postDataJSON();assert.equal(req.options.bookNaming,naming);lastProofOptions=req.options;
+      const target=join(dir,width+"-proof.pdf");await writeFile(target,await response.body());const text=execFileSync("pdftotext",[target,"-"],{encoding:"utf8"});
+      assert.match(text,new RegExp(expected,"i"));assert.doesNotMatch(text,new RegExp(other,"i"));
+      const outline=await owner.request.post(endpoint,{data:{intent:"outline",options:req.options}});assert.equal(outline.status(),200);assert.match(JSON.stringify(await outline.json()),new RegExp(expected,"i"));
+     }
+     try{
+      const names=await setup("christianity","Joel","Use project religion");
+      tradition="judaism"; // Server preference changed after the user opened the studio.
+      await proof("Joel","Yoel","christian");
+      await Promise.all([p.waitForResponse(r=>r.url()===endpoint&&r.request().postDataJSON()?.intent==="save"),p.getByRole("button",{name:"Save defaults",exact:true}).click()]);
+      assert.equal(savedSettings.bookNaming,undefined,"inherited defaults do not become overrides");
+      await selectMenuValue(names,"neutral");await proof("Joel","Yoel","neutral");
+      await Promise.all([p.waitForResponse(r=>r.url()===endpoint&&r.request().postDataJSON()?.intent==="save"),p.getByRole("button",{name:"Save defaults",exact:true}).click()]);
+      assert.equal(savedSettings.bookNaming,"neutral");await p.reload();const restored=p.getByRole("combobox",{name:"Book names",exact:true});await restored.waitFor();assert.equal(await readMenuValue(restored),"neutral");
+      await selectMenuValue(restored,"reader");
+      await Promise.all([p.waitForResponse(r=>r.url()===endpoint&&r.request().postDataJSON()?.intent==="save"),p.getByRole("button",{name:"Save defaults",exact:true}).click()]);assert.equal(savedSettings.bookNaming,undefined);
+      await setup("judaism","Yoel","Use project religion");await proof("Yoel","Joel","jewish");
+      await setup(null,"Yoel","Use reader settings");await proof("Yoel","Joel","jewish");
+      if(width===1280){
+       const legacyOptions={...lastProofOptions};delete legacyOptions.bookNaming;
+       tradition="christianity";const legacy=await owner.request.post(endpoint,{data:{intent:"outline",options:legacyOptions}});assert.equal(legacy.status(),200);assert.match(JSON.stringify(await legacy.json()),/Joel/i);
+       const missing=await owner.request.post(base+"/projects/unrelated-fixture/export/pdf",{data:{intent:"outline",options:legacyOptions}});assert.equal(missing.status(),404);
+      }
+      const viewer=await browser.newContext({viewport:{width,height:900}});await viewer.addCookies([{name:"sb-127-auth-token",value:session(christian),url:base}]);const v=await viewer.newPage();await v.goto(pageUrl);await v.getByRole("combobox",{name:"Book names",exact:true}).waitFor();assert.equal(await v.getByRole("button",{name:"Save defaults",exact:true}).count(),0);await viewer.close();
+      console.log(width,"project naming defaults, visible selection, actual PDF and outline, concurrent preference, saved override, fallback and viewer PASS");
+     }finally{await owner.close();}
+    }
+   }else{
     const owner=await browser.newContext({viewport:{width:390,height:880},hasTouch:true,colorScheme:"dark"});
     await owner.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
     const phone=await owner.newPage();phone.setDefaultTimeout(18000);
@@ -194,5 +249,6 @@ try {
     assert.equal(numbering,"english","export overrides must not change the project");
     await viewer.close();
     console.log("Phone owner setting and canonical search; desktop viewer and both actual PDF modes passed.");
+   }
   } finally {await rm(dir,{recursive:true,force:true});}
 } finally {await browser?.close();app.kill();api.closeAllConnections();api.close();}

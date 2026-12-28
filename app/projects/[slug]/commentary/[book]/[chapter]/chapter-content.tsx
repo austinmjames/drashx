@@ -10,7 +10,7 @@ import {readNamedProjectTranslations} from "@/lib/named-project-translations-ser
 import { decodePublishedCommentaryLinks } from "@/lib/commentary-share-link";
 import { siteUrl as canonicalSiteUrl } from "@/lib/site-url";
 import {decodeManagedLinkShares,linkSharePath,linkShareReviewPath} from "@/lib/link-share";
-import { workReviewPath,decodeManagedWorks } from "@/lib/public-work-publication";
+import { workReviewPath,decodeManagedWorks,commentaryPublicationMenuCandidate } from "@/lib/public-work-publication";
 import {IdentityCardTrigger} from "@/app/components/identity-card-provider";
 import { enrichMentionCandidates,memberAvatars,memberNames } from "@/lib/collaboration-identity";
 import { ProfileAvatar } from "@/app/components/profile-avatar";
@@ -59,6 +59,7 @@ import { readCommentaryOrder } from "./order-read";
 import { CommentaryBody } from "./commentary-body";
 import { commentaryAuthorClass } from "@/app/components/commentary-card-frame";
 import { CommentaryCard } from "./commentary-card";
+import { readCommentaryPublicationMenu } from "../../../publication/actions";
 import { ReferencePreview } from "./reference-preview";
 import { writeCommentary } from "./actions";
 import { projectSources } from "@/lib/project-sources";
@@ -396,7 +397,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
           } : undefined}
           publishedShareUrl={shareUrls.get(entry.id)??(linkShares.find(s=>s.kind==="commentary"&&s.sourceId===entry.id&&s.visible)?canonicalSiteUrl()+linkSharePath(linkShares.find(s=>s.kind==="commentary"&&s.sourceId===entry.id&&s.visible)!.id):undefined)}
           linkShareHref={(access.isOwner||entry.author_id===user.id)&&(linkShareAvailable.data===true||linkShares.some(s=>s.kind==="commentary"&&s.sourceId===entry.id))?linkShareReviewPath(route.slug,"commentary",entry.id):undefined}
-          publicationHref={(access.isOwner||entry.author_id===user.id)&&(publicationAvailable.data===true||managedPublications.some(work=>work.kind==="commentary"&&work.sourceId===entry.id))?workReviewPath(route.slug,"commentary",entry.id):undefined}
+          publication={commentaryPublicationMenuCandidate(entry.author_id===user.id,access.isOwner,publicationAvailable.data===true,managedPublications.find(work=>work.kind==="commentary"&&work.sourceId===entry.id)?.state)?{href:workReviewPath(route.slug,"commentary",entry.id),load:readCommentaryPublicationMenu.bind(null,route.slug,entry.id)}:undefined}
           deleteAction={canDeleteNote ? { action: studio, verse: verseId } : undefined}
           replies={(replies.length > 0 || (access.allows("add_replies")&&replyAllowed(entry.author_id))) && <div data-commentary-thread className="border-t border-border-subtle pt-0.5"><ReplyThreadProvider enabled={threaded}>
             <ReplySections collapsible count={openCount} resolvedCount={replies.length-openCount} emptyLabel={access.allows("add_replies")?"Reply":undefined}

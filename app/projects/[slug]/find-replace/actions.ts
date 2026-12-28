@@ -84,6 +84,7 @@ export async function previewManuscriptReplacement(slug:string,p:ReplaceRequest)
  try{const {matches,digest,truncated,editedOnly}=await makePreview(slug,p);return {ok:true,matches,digest,truncated,editedOnly};}catch(e){return {ok:false,error:e instanceof Error?e.message:'Preview unavailable'};}
 }
 export async function commitManuscriptReplacement(slug:string,p:ReplaceRequest,digest:string,selected:string[],name:string|null=null,metadata?:NamedTranslationMetadata){
+ let uncertain=false;
  try {
   const cleanName=p?.editionId===null&&typeof name==='string'?normalizeNamedTranslation(name):null;
   const cleanMetadata=metadata===undefined?undefined:parseNamedTranslationMetadata(metadata?.abbreviation,metadata?.editionYear);
@@ -97,16 +98,19 @@ export async function commitManuscriptReplacement(slug:string,p:ReplaceRequest,d
   for(const id of selected){const {row,match}=current.located.get(id)!;const k=`${row.kind}:${row.id}`;const group=groups.get(k)??{row,matches:[]};group.matches.push(match);groups.set(k,group);}
   const changes=[...groups.values()].map(({row,matches})=>({kind:row.kind,id:row.id,before:row.record,after:replaceRow(row,matches)}));
   if(groups.size>MAX_RECORDS||Buffer.byteLength(JSON.stringify(changes),'utf8')>7_500_000)throw Error('Too much text selected. Select fewer matches and try again.');
+  uncertain=true; // The request may commit even when the response is lost.
   const {data,error}=await current.supabase.rpc(cleanMetadata?'manuscript_replace_commit_named_v3':'manuscript_replace_commit_v2',{...(cleanMetadata?{p_abbreviation:cleanMetadata.abbreviation,p_edition_year:cleanMetadata.editionYear}:{}),p_project:current.project.id,p_work:p.workId,p_edition:p.editionId,p_revision:p.revision,p_base:p.baseEdition,p_kind:p.scope,p_book:p.bookId,p_name:cleanName,p_changes:changes});
-  if(error&&/^[0-9A-Z]{5}$/.test(error.code??'')&&!error.code.startsWith('PGRST'))throw Error('A record changed or replacement was rejected. No text was replaced.');
+  if(error&&/^(?:22023|42501|40001|40P01|P0001|23[0-9A-Z]{3})$/.test(error.code??'')){uncertain=false;throw Error('A record changed or replacement was rejected. No text was replaced.');}
   if(error||!data||!uuid(data.batch)||!positive(data.editionId))throw Error('Could not confirm replacement. Reload and check the recent replacement before retrying.');
   revalidatePath(`/projects/${slug}`,'layout');return {ok:true as const,batch:data.batch as string,editionId:data.editionId as number,count:selected.length};
- }catch(e){return {ok:false as const,error:e instanceof Error?e.message:'Replacement unavailable'};}
+ }catch(e){return {ok:false as const,uncertain,error:uncertain?'Could not confirm replacement. Reload and check the recent replacement before retrying.':e instanceof Error?e.message:'Replacement unavailable'};}
 }
 export async function undoManuscriptReplacement(slug:string,p:ReplaceReceiptRequest,batch:string){
+ let uncertain=false;
  try{if(!p||!positive(p.workId)||!positive(p.editionId)||!uuid(batch))throw Error('Undo unavailable');const {supabase,project}=await context(slug);
+  uncertain=true;
   const {data,error}=await supabase.rpc('manuscript_replace_undo_v2',{p_project:project.id,p_work:p.workId,p_edition:p.editionId,p_batch:batch});
-  if(error&&/^[0-9A-Z]{5}$/.test(error.code??'')&&!error.code.startsWith('PGRST'))throw Error('Undo could not complete because a record changed or access ended. No text was restored.');
+  if(error&&/^(?:22023|42501|40001|40P01|P0001|23[0-9A-Z]{3})$/.test(error.code??'')){uncertain=false;throw Error('Undo could not complete because a record changed or access ended. No text was restored.');}
   if(error||data!==true)throw Error('Could not confirm Undo. Reload and check the recent replacement before retrying.');revalidatePath(`/projects/${slug}`,'layout');return {ok:true as const};
- }catch(e){return {ok:false as const,error:e instanceof Error?e.message:'Undo unavailable'};}
+ }catch(e){return {ok:false as const,uncertain,error:uncertain?'Could not confirm Undo. Reload and check the recent replacement before retrying.':e instanceof Error?e.message:'Undo unavailable'};}
 }

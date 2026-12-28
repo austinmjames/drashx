@@ -2,7 +2,20 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { publicationContext } from "./context";
-import { MAX_PREVIEWS,isWorkKind,isPublicWorkId,workReviewPath,decodeWorkState } from "@/lib/public-work-publication";
+import { MAX_PREVIEWS,isWorkKind,isPublicWorkId,workReviewPath,decodeWorkState,commentaryPublicationMenuLabel,type PublicationMenuResult } from "@/lib/public-work-publication";
+/** Resolve only the menu label on demand; never return the private manuscript
+ * snapshot or run this RPC once per commentary at chapter load. */
+export async function readCommentaryPublicationMenu(slug:string,sourceId:number):Promise<PublicationMenuResult>{
+ if(typeof slug!=="string"||slug.length>150||!Number.isSafeInteger(sourceId)||sourceId<1)return {ok:true,label:null};
+ try{
+  const {supabase,project}=await publicationContext(slug);
+  const result=await supabase.rpc("my_work_publication",{p_project:project.id,p_kind:"commentary",p_id:sourceId});
+  if(result.error)return {ok:false};
+  if(result.data===null)return {ok:true,label:null};
+  const state=decodeWorkState(result.data);
+  return state?{ok:true,label:commentaryPublicationMenuLabel(state)}:{ok:false};
+ }catch{return {ok:false};}
+}
 export async function changeWorkPublication(slug:string,kind:string,sourceId:number,form:FormData){
  const {supabase,project}=await publicationContext(slug);
  if(!isWorkKind(kind)||!Number.isSafeInteger(sourceId)||sourceId<1)redirect("/projects/"+encodeURIComponent(slug)+"/publication");

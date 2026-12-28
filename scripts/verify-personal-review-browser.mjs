@@ -64,7 +64,9 @@ const articleDraftFixture=process.env.DRASHX_ARTICLE_DRAFT_FIXTURE==="1";
 const articleLimitFixture=process.env.DRASHX_ARTICLE_LIMIT_FIXTURE==="1";
 const articleLimitLegacyFixture=process.env.DRASHX_ARTICLE_LIMIT_LEGACY_FIXTURE==="1";
 const articleLimitGateOffFixture=process.env.DRASHX_ARTICLE_LIMIT_GATE_OFF_FIXTURE==="1";
-const portfolioFixture=process.env.DRASHX_PORTFOLIO_FIXTURE==="1";
+const commentaryMenuPublicationFixture=process.env.DRASHX_COMMENTARY_PUBLICATION_MENU_FIXTURE==="1";
+const portfolioFixture=process.env.DRASHX_PORTFOLIO_FIXTURE==="1"||commentaryMenuPublicationFixture;
+let commentaryPublicationReads=0,commentaryPublicationDelay=0,commentaryPublicationFailure=false;
 const managerFixture=process.env.DRASHX_BOOK_CREDIT_MANAGER_FIXTURE==="1";
 const creditPreferencesFixture=process.env.DRASHX_CREDIT_PREFERENCES_FIXTURE==="1"||managerFixture;
 const projectCreditInviteFixture=(singleUseFixture||pendingAccessFixture||directInviteFixture)&&process.env.DRASHX_PROJECT_CREDIT_INVITE_FIXTURE==="1";
@@ -245,6 +247,7 @@ const eq=(url,key)=>url.searchParams.get(key)?.startsWith("eq.")?url.searchParam
 const referralConfirmationTokens=new Map();
 const socialCodes=new Map();let socialScenario="new",socialFacebookAvailable=true,socialGoogleAvailable=true,latestSocialCallback="",latestSocialUser=null,socialExchanges=0,socialSettingsReads=0;
 const fixtureAuthSession=id=>({access_token:[enc({alg:"HS256"}),enc({sub:id,exp:Math.floor(Date.now()/1000)+3600}),"fixture"].join("."),refresh_token:"fixture",expires_in:3600,token_type:"bearer",user:users.get(id)});
+let replaceResponseFault=null;
 const api=createServer(async(req,res)=>{
  if(hideVerses&&req.method==="PATCH"&&req.url.includes("project_commentary_discussions"))res.on("finish",()=>{if(hideVerses)hideVerses.saved=true;});
  const url=new URL(req.url,"http://localhost"),name=url.pathname.split("/").at(-1);
@@ -315,6 +318,11 @@ const api=createServer(async(req,res)=>{
    return send(fixtureUser);
   }
   if(name==="my_notifications"){if(notificationsDelay)await sleep(notificationsDelay);if(notificationsFailure){notificationsFailure=false;return send({message:"Synthetic temporary failure",code:"XX000"},500);}}
+  if(commentaryMenuPublicationFixture&&name==="my_work_publication"){
+   commentaryPublicationReads++;
+   if(commentaryPublicationDelay)await sleep(commentaryPublicationDelay);
+   if(commentaryPublicationFailure){commentaryPublicationFailure=false;return send({message:"Synthetic publication check failure",code:"PGRST202"},503);}
+  }
   const response=await serial(()=>actor(id,async()=>{
     if(referralFixture&&name==="account_referrals_available")return (await first("select public.account_referrals_available() data")).data;
     if(referralFixture&&name==="my_account_referrals")return (await first("select public.my_account_referrals() data")).data;
@@ -369,6 +377,14 @@ const api=createServer(async(req,res)=>{
     if(name==="read_public_profile_portfolio")return portfolioFixture?(await first("select public.read_public_profile_portfolio($1) data",[info.p_handle])).data:null;
     if(name==="save_my_profile_portfolio")return (await first("select public.save_my_profile_portfolio($1,$2::uuid[],$3,$4,$5,$6) data",[info.p_revision,info.p_selected,info.p_show_works,info.p_show_project_count,info.p_show_commentary_count,info.p_show_article_count])).data;
     if(name==="work_publication_available")return portfolioFixture?(await first("select public.work_publication_available() data")).data:false;
+    if(commentaryMenuPublicationFixture&&name==="my_work_publication")return (await first("select public.my_work_publication($1,$2,$3) data",[info.p_project,info.p_kind,info.p_id])).data;
+    if(commentaryMenuPublicationFixture&&name==="project_work_publications")return (await first("select public.project_work_publications($1) data",[info.p_project])).data;
+    if(commentaryMenuPublicationFixture&&name==="project_published_commentary_links")return (await first("select public.project_published_commentary_links($1,$2) data",[info.p_project,info.p_chapter])).data;
+    if(commentaryMenuPublicationFixture&&name==="link_share_available")return (await first("select public.link_share_available() data")).data;
+    if(commentaryMenuPublicationFixture&&name==="project_link_shares")return (await first("select public.project_link_shares($1) data",[info.p_project])).data;
+    if(commentaryMenuPublicationFixture&&name==="submit_work_publication")return (await first("select public.submit_work_publication($1,$2,$3,$4,$5,$6) data",[info.p_project,info.p_kind,info.p_id,info.p_revision,info.p_source_hash,info.p_byline])).data;
+    if(commentaryMenuPublicationFixture&&name==="approve_work_publication")return (await first("select public.approve_work_publication($1,$2) data",[info.p_public_id,info.p_revision])).data;
+
     if(name==="my_work_publications")return portfolioFixture?(await first("select public.my_work_publications() data")).data:[];
     if(name==="withdraw_work_publication")return (await first("select public.withdraw_work_publication($1,$2) data",[info.p_public_id,info.p_revision])).data;
     if(name==="read_published_work")return portfolioFixture?(await first("select public.read_published_work($1) data",[info.p_public_id])).data:null;
@@ -582,7 +598,9 @@ const api=createServer(async(req,res)=>{
     if(name==="accept_my_invites")return invitationAuthFixture?(await first("select public.accept_my_invites() data")).data:0;
     if(name==="project_progress")return {books:[],covered:0,commentary:0};
     return [];
-  }));return send(response);
+  }));
+  if(findReplaceFixture&&replaceResponseFault===name){replaceResponseFault=null;return send({code:"08006",message:"Synthetic lost database response after commit"},503);}
+  return send(response);
  }catch(error){console.error("Fixture API",name,error.code,error.message);return send({code:error.code??"XX000",message:error.message,details:error.detail??null},error.code==="42501"?403:400);}
 });
 const port=process.env.DRASHX_TEST_PORT??"4568",apiPort=Number(process.env.DRASHX_TEST_API_PORT??"4567"),base=(referralCommunityFixture||socialFixture?"http://localhost:":"http://127.0.0.1:")+port;api.listen(apiPort,"127.0.0.1");await once(api,"listening");
@@ -856,6 +874,106 @@ try{
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    console.log(width,scheme,"Name consent, default role, compact project switch, custom role, isolated project and no public profile PASS");
    await c.close();
+  }
+ }else if(commentaryMenuPublicationFixture){
+  const root=base+"/projects/review-fixture/commentary/genesis/1?v=1";
+  const projectState=async()=> (await serial(()=>actor(owner,()=>first("select public.my_project_publication($1) data",[project.id])))).data;
+  const publishProject=async()=>{
+   const state=await projectState();
+   assert.equal((await serial(()=>actor(owner,()=>first("select public.set_my_project_publication_details($1,$2,$3,$4,$5::jsonb,$6::date,$7,null,true) data",[project.id,state.revision,state.current_title,state.current_about,JSON.stringify(state.current_badge),state.current_start_date,state.current_collaborator_count])))).data,true);
+  };
+  const makePrivate=async()=>{
+   const state=await projectState();
+   assert.equal((await serial(()=>actor(owner,()=>first("select public.set_my_project_publication($1,false,$2,null,null,null) data",[project.id,state.revision])))).data,true);
+  };
+  const workState=(id,actorId=owner)=>serial(()=>actor(actorId,async()=> (await first("select public.my_work_publication($1,'commentary',$2) data",[project.id,id])).data));
+  const widths=process.env.DRASHX_COMMENTARY_MENU_WIDTH?[Number(process.env.DRASHX_COMMENTARY_MENU_WIDTH)]:[320,390,768,1280];
+  assert(widths.every(w=>[320,390,768,1280].includes(w)));
+  for(const width of widths){
+   const ctx=await make(owner,width),p=await ctx.newPage();p.setDefaultTimeout(30000);await p.emulateMedia({colorScheme:width===320||width===1280?"dark":"light"});
+   const source=await first("insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,title,body) values($1,$2,$3,19,'note',$4,'Synthetic contributor commentary') returning id",[project.id,verse.id,recipient,"Contributor "+width]);
+   const other=await make(recipient,width),a=await other.newPage();a.setDefaultTimeout(30000);
+   const view=await make(viewer,width),v=await view.newPage();v.setDefaultTimeout(30000);
+   const ensurePanel=async page=>{const panel=width<768?page.getByRole("dialog",{name:"Commentary",exact:true}):page.getByRole("complementary",{name:"Commentary panel",exact:true});if(!(await panel.isVisible()))await page.getByRole("button",{name:/Open commentary for .*1:1/}).first().click();await panel.waitFor();};
+   const openReader=async page=>{await page.goto(root);await ensurePanel(page);};
+   const card=(page,id)=>page.locator("#commentary-"+id);
+   const ownerCard=card(p,commentary.id);
+   const options=ownerCard.getByRole("button",{name:"Commentary options",exact:true});
+   const dialog=page=>page.getByRole("dialog",{name:"Commentary actions",exact:true});
+   const open=async(page,control)=>{if(width<768)await control.tap();else await control.press("Enter");const menu=dialog(page);await menu.waitFor();return menu;};
+   const dismiss=async(page)=>{await page.keyboard.press("Escape");await dialog(page).waitFor({state:"hidden"});};
+   const waitSaved=async page=>{await page.waitForURL(url=>url.searchParams.has("saved")||url.searchParams.has("error"));assert.equal(new URL(page.url()).searchParams.get("saved"),"1",(await page.locator("body").innerText()).slice(0,500));await page.getByRole("status").filter({hasText:"Publication status updated."}).waitFor();};
+   const initialReads=commentaryPublicationReads;
+   await openReader(p);await options.waitFor();assert.equal(commentaryPublicationReads,initialReads,"No extra work-state read on initial chapter");
+   commentaryPublicationDelay=350;
+   let menu=await open(p,options);
+   await menu.getByText("Checking publication…",{exact:true}).waitFor();
+   await menu.getByText("Checking publication…",{exact:true}).waitFor({state:"hidden"});
+   commentaryPublicationDelay=0;
+   assert.equal(await menu.locator("[data-commentary-publication-action]").count(),0,"Private project must not offer Publish");
+   assert.equal((await menu.getByRole("button",{name:"Edit commentary",exact:true}).innerText()).trim(),"Edit");
+   const del=menu.getByRole("button",{name:"Delete commentary",exact:true});assert.equal((await del.innerText()).trim(),"Delete");assert(await del.evaluate(el=>el.parentElement.classList.contains("border-t")));
+   await dismiss(p);assert.equal(commentaryPublicationReads,initialReads+1);
+   await p.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Commentary options");
+   assert(["none","withdrawn"].includes((await workState(commentary.id)).state));
+   await publishProject();
+   await p.reload();await ensurePanel(p);await options.waitFor();
+   const beforeForeign=commentaryPublicationReads;
+   const foreign=card(p,source.id).getByRole("button",{name:"Commentary options",exact:true});
+   menu=await open(p,foreign);assert.equal(await menu.locator("[data-commentary-publication-action]").count(),0,"Owner cannot submit someone else's unrequested text");await dismiss(p);
+   assert.equal(commentaryPublicationReads,beforeForeign,"No arbitrary author work lookup");
+   if(width===1280){
+    commentaryPublicationDelay=700;const reads=commentaryPublicationReads;
+    await open(p,options);await dialog(p).getByText("Checking publication…",{exact:true}).waitFor();await dismiss(p);
+    await p.waitForTimeout(750);assert.equal(await dialog(p).count(),0);
+    assert.equal(commentaryPublicationReads,reads+1);commentaryPublicationDelay=0;
+   }
+   commentaryPublicationFailure=true;
+   menu=await open(p,options);await menu.getByText(/Couldn’t check publication/).waitFor();
+   assert.equal(await menu.locator("[data-commentary-publication-action]").count(),0);await dismiss(p);
+   menu=await open(p,options);const publish=menu.getByRole("link",{name:"Publish",exact:true});await publish.waitFor();
+   assert.equal(await menu.getByRole("link",{name:"Share commentary",exact:true}).count(),1,"Sharing remains separate");
+   const beforePublish=await workState(commentary.id);assert(["none","withdrawn"].includes(beforePublish.state));
+   await publish.click();await p.getByRole("heading",{name:"Review publication"}).waitFor();
+   assert.equal((await workState(commentary.id)).revision,beforePublish.revision,"Menu navigation does not write");
+   const consent=p.getByRole("checkbox",{name:/I consent to publishing/});assert.equal(await consent.isChecked(),false);
+   await consent.check();await p.getByRole("button",{name:"Publish reviewed copy",exact:true}).click();await waitSaved(p);
+   const published=await workState(commentary.id);assert.equal(published.state,"published");
+   // An authorized viewer can share the public copy, but cannot publish,
+   // review private state, edit or delete the source commentary.
+   await openReader(v);const viewOptions=card(v,commentary.id).getByRole("button",{name:"Commentary options",exact:true});await viewOptions.waitFor();const viewReads=commentaryPublicationReads;
+   const viewerMenu=await open(v,viewOptions);await viewerMenu.getByRole("button",{name:"Share commentary",exact:true}).waitFor();
+   assert.equal(await viewerMenu.locator("[data-commentary-publication-action]").count(),0);assert.equal(await viewerMenu.getByRole("button",{name:"Edit commentary"}).count(),0);assert.equal(await viewerMenu.getByRole("button",{name:"Delete commentary"}).count(),0);
+   await dismiss(v);assert.equal(commentaryPublicationReads,viewReads);
+   await openReader(p);await options.waitFor();menu=await open(p,options);
+   await menu.getByRole("link",{name:"Unpublish",exact:true}).click();await p.getByRole("heading",{name:"Review publication"}).waitFor();
+   assert.equal((await workState(commentary.id)).state,"published");
+   await p.getByRole("button",{name:"Unpublish",exact:true}).click();await waitSaved(p);assert.equal((await workState(commentary.id)).state,"withdrawn");
+   // A collaborating source author requests owner consent; the owner may
+   // review and approve that exact pending snapshot, not publish on their behalf.
+   await openReader(a);const authorOptions=card(a,source.id).getByRole("button",{name:"Commentary options",exact:true});await authorOptions.waitFor();
+   const authorMenu=await open(a,authorOptions);await authorMenu.getByRole("link",{name:"Publish",exact:true}).click();await a.getByRole("heading",{name:"Review publication"}).waitFor();
+   await a.getByRole("checkbox",{name:/I consent to publishing/}).check();await a.getByRole("button",{name:"Request owner approval",exact:true}).click();await waitSaved(a);
+   assert.equal((await workState(source.id,recipient)).state,"pending");
+   await openReader(p);await foreign.waitFor();menu=await open(p,foreign);await menu.getByRole("link",{name:"Review publication",exact:true}).click();await p.getByRole("heading",{name:"Review publication"}).waitFor();
+   await p.getByRole("checkbox",{name:/I approve this exact public copy/}).check();await p.getByRole("button",{name:"Approve publication",exact:true}).click();await waitSaved(p);
+   assert.equal((await workState(source.id)).state,"published");
+   await makePrivate();
+   if(width===1280)await q("update private.work_publication_controls set enabled=false");
+   // A saved published copy can still be explicitly withdrawn while its
+   // project is private; no new publication is offered for the other note.
+   await openReader(p);await foreign.waitFor();menu=await open(p,foreign);await menu.getByRole("link",{name:"Unpublish",exact:true}).click();
+   await p.getByRole("heading",{name:"Review publication"}).waitFor();await p.getByRole("button",{name:"Unpublish",exact:true}).click();await waitSaved(p);
+   assert.equal((await workState(source.id)).state,"withdrawn");
+   if(width===1280)await q("update private.work_publication_controls set enabled=true");
+   await openReader(p);await options.waitFor();menu=await open(p,options);
+   await menu.getByText("Checking publication…",{exact:true}).waitFor({state:"hidden"});await p.waitForTimeout(300);
+   assert.equal(await menu.locator("[data-commentary-publication-action]").count(),0);
+   await dismiss(p);
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   await ctx.close();await other.close();await view.close();
+   await q("delete from public.commentaries where id=$1 and project_id=$2",[source.id,project.id]);
+   console.log(width,"Commentary Edit/Publish/Unpublish/Delete, lazy eligibility, private/public, owner/author/viewer, existing review consent and no automatic publication PASS");
   }
  }else if(portfolioFixture){
   const privacyVersion=(await first("select version from public.legal_documents where slug='privacy' and requires_acceptance order by published_at desc,version desc limit 1")).version;
@@ -1191,19 +1309,39 @@ try{
   const text=()=>serial(()=>first("select body from public.project_verse_translations where project_id=$1 and verse_id=$2",[project.id,verse.id]));
   for(const width of [320,390,768,1280]){
    const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(25000);await p.emulateMedia({colorScheme:width===320||width===1280?"dark":"light"});
-   await p.goto(settings);await p.getByRole("link",{name:/Find & Replace/}).click();await p.getByRole("heading",{name:"Find & Replace"}).waitFor();
+   await p.goto(settings);await p.getByRole("link",{name:/Find & Replace/}).click();try{await p.getByRole("heading",{name:"Find & Replace"}).waitFor();}catch(error){console.log("Find Replace page diagnostic",p.url(),(await p.locator("body").innerText()).slice(0,2500));throw error;}
    assert.match(await p.getByRole("combobox",{name:"Translation",exact:true}).innerText(),/QA Custom/);await p.getByRole("textbox",{name:"Find",exact:true}).fill("messiah");await p.getByRole("textbox",{name:"Replace with",exact:true}).fill("anointed");
    const previewButton=p.getByRole("button",{name:"Preview matches"});if(width<768)await previewButton.tap();else{await previewButton.focus();await p.keyboard.press("Enter");}await p.getByRole("heading",{name:"3 matches"}).waitFor();assert.equal((await text()).body,original);
    await p.getByRole("button",{name:"Select all",exact:true}).click();await p.getByRole("button",{name:"Replace 3",exact:true}).click();const confirmation=p.getByRole("dialog",{name:"Replace 3 matches?"});await confirmation.waitFor();assert(await confirmation.getByRole("button",{name:"Cancel",exact:true}).evaluate(el=>document.activeElement===el));if(width<768)await confirmation.getByRole("button",{name:"Cancel",exact:true}).tap();else await p.keyboard.press("Escape");await confirmation.waitFor({state:"hidden"});assert.equal((await text()).body,original);
    await p.getByRole("button",{name:"Replace 3",exact:true}).click();await p.getByRole("dialog").getByRole("button",{name:/^Replace \d$/}).click();await p.getByText("3 replacements applied.",{exact:true}).waitFor();assert.equal((await text()).body,"Anointed, anointed! ANOINTED. landlord {{fn:1}}");
    if(width===1280){await p.reload();await p.getByRole("button",{name:/^Undo last replacement/}).click();}else await p.getByRole("button",{name:"Undo 3 replacements"}).click();await p.getByText("Replacement undone.",{exact:true}).waitFor();assert.equal((await text()).body,original);
+   // Response loss must never offer another write until history is reloaded.
+   const matcher=url=>url.pathname.endsWith("/find-replace");
+   await p.getByRole("textbox",{name:"Find",exact:true}).fill("messiah");await p.getByRole("textbox",{name:"Replace with",exact:true}).fill("anointed");
+   await p.getByRole("button",{name:"Preview matches"}).click();await p.getByRole("heading",{name:"3 matches"}).waitFor();await p.getByRole("button",{name:"Select all",exact:true}).click();
+   const beforeCount=await serial(()=>first("select count(*)::int n from private.manuscript_replace_batches where project_id=$1",[project.id]));
+   let intercepted=false,releaseResponse;const barrier=new Promise(resolve=>{releaseResponse=resolve;});
+   await p.route(matcher,async interceptedRoute=>{if(!intercepted&&interceptedRoute.request().method()==="POST"&&interceptedRoute.request().headers()["next-action"]){intercepted=true;const response=await interceptedRoute.fetch();await barrier;if(width<768)await interceptedRoute.abort("failed");else await interceptedRoute.fulfill({response});}else await interceptedRoute.continue();});
+   if(width>=768)replaceResponseFault="manuscript_replace_commit_v2";
+   await p.getByRole("button",{name:"Replace 3",exact:true}).click();await p.getByRole("dialog").getByRole("button",{name:"Replace 3",exact:true}).click();
+   try{await p.getByText("Applying replacements…",{exact:true}).waitFor();assert(await p.getByRole("button",{name:"Preview matches"}).isDisabled());assert(await p.getByRole("button",{name:"Clear selection"}).isDisabled());assert(await p.getByRole("textbox",{name:"Find",exact:true}).isDisabled());assert.equal(await p.getByRole("button",{name:"Preview matches"}).getAttribute("aria-busy"),null);assert.equal(await p.getByRole("button",{name:"Replace 3",exact:true}).getAttribute("aria-busy"),"true");}finally{releaseResponse();}
+   await p.getByRole("button",{name:"Reload page",exact:true}).waitFor();assert(intercepted);await p.unroute(matcher);assert.equal((await text()).body,"Anointed, anointed! ANOINTED. landlord {{fn:1}}");assert.equal((await serial(()=>first("select count(*)::int n from private.manuscript_replace_batches where project_id=$1",[project.id]))).n,beforeCount.n+1);
+   assert(await p.getByRole("button",{name:"Preview matches"}).isDisabled());assert(await p.getByRole("textbox",{name:"Find",exact:true}).isDisabled());
+   if(width===1280){replaceResponseFault="manuscript_replace_recent";await p.getByRole("button",{name:"Reload page",exact:true}).click();await p.getByText(/Recent replacement history could not be checked/).waitFor();assert(await p.getByRole("textbox",{name:"Find",exact:true}).isDisabled());}
+   await p.getByRole("button",{name:"Reload page",exact:true}).click();const recovered=p.getByRole("button",{name:/^Undo last replacement/});await recovered.waitFor();assert(await recovered.isEnabled());
+   intercepted=false;let releaseUndo;const undoBarrier=new Promise(resolve=>{releaseUndo=resolve;});
+   await p.route(matcher,async interceptedRoute=>{if(!intercepted&&interceptedRoute.request().method()==="POST"&&interceptedRoute.request().headers()["next-action"]){intercepted=true;const response=await interceptedRoute.fetch();await undoBarrier;if(width<768)await interceptedRoute.abort("failed");else await interceptedRoute.fulfill({response});}else await interceptedRoute.continue();});
+   if(width>=768)replaceResponseFault="manuscript_replace_undo_v2";
+   await recovered.click();try{await p.getByText("Undoing replacement…",{exact:true}).waitFor();assert(await recovered.isDisabled());assert.equal(await recovered.getAttribute("aria-busy"),"true");assert(await p.getByRole("button",{name:"Preview matches"}).isDisabled());}finally{releaseUndo();}
+   await p.getByRole("button",{name:"Reload page",exact:true}).waitFor();assert(intercepted);await p.unroute(matcher);assert(await recovered.isDisabled());assert.equal((await text()).body,original);
+   await p.getByRole("button",{name:"Reload page",exact:true}).click();await p.getByRole("heading",{name:"Find & Replace"}).waitFor();assert.equal(await p.getByRole("button",{name:/^Undo last replacement/}).count(),0);assert(await p.getByRole("textbox",{name:"Find",exact:true}).isEnabled());
+   console.log(width,"Find & Replace committed-response loss, pending lock, reload receipt, Undo response loss PASS");
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    const v=await make(viewer,width),outside=await v.newPage();await outside.goto(settings);assert.equal(await outside.getByRole("link",{name:/Find & Replace/}).count(),0);await outside.goto(route);assert(!(await outside.locator("body").innerText()).includes("Messiah, messiah"));await v.close();await c.close();console.log(width,"Find & Replace preview/cancel/apply/undo, preserved case and notes, viewer exclusion PASS");
   }
 
   // Reproduce the owner-reported effective native verse before any custom
   // edition exists, then actually save, reopen and undo at each viewport.
-  const nt=await first("select id from public.works where slug='nt'");
   const matt=await first("select id from public.verses where osis_id='Matt.1.23'");
   const native=await first("select t.body from public.verse_translations t join public.translations e on e.id=t.translation_id where e.slug='web' and t.verse_id=$1",[matt.id]);
   assert.match(native.body,/\bvirgin\b/i);
@@ -1275,7 +1413,7 @@ try{
   assert.equal(snapshot.commentary.body_doc.content[0].content[0].marks[0].type,"bold");assert.equal(snapshot.article.body_doc.content[0].content[0].marks[0].type,"italic");assert.equal(snapshot.unscoped.body,"Messiah unscoped body");assert.equal(snapshot.source.body,"In the beginning God created.");
   const {sectionsForPrint}=await import("../lib/project-export-content.ts"),{defaultsForExport}=await import("../lib/project-export-options.ts"),{composeProjectPdf}=await import("../lib/project-export-pdf.ts");
   const options=defaultsForExport("Synthetic replacement proof",[book.id]);const data={title:"Synthetic replacement proof",matter:[],notices:[],chapters:[{book:{id:book.id,title:"Genesis",chapterCount:1,sort:1,work:book.work_id,language:"he"},number:1,bookIntros:[snapshot.article],verses:[{label:"1",original:snapshot.original.original_text,translation:snapshot.translation.body,notes:[{...snapshot.commentary,commentary_footnotes:[]}],footnotes:snapshot.notes}]}]};
-  const proof=await composeProjectPdf(sectionsForPrint(data,options),options,true);assert.equal(proof.pdf.subarray(0,4).toString(),"%PDF");const extracted=spawnSync("pdftotext",["-","-"],{input:proof.pdf,encoding:"utf8"});assert.equal(extracted.status,0);assert.match(extracted.stdout,/Anointed, anointed! ANOINTED/);assert.match(extracted.stdout,/Anointed commentary/);assert.match(extracted.stdout,/Anointed article body/);assert.match(extracted.stdout,/Keep Messiah note/);
+  const proof=await composeProjectPdf(sectionsForPrint(data,options),options,true);assert.equal(proof.pdf.subarray(0,4).toString(),"%PDF");const extracted=spawnSync("pdftotext",["-","-"],{input:proof.pdf,encoding:"utf8"});assert.equal(extracted.status,0);assert.match(extracted.stdout,/Anointed, anointed! ANOINTED/);assert.match(extracted.stdout,/Anointed\s+commentary/);assert.match(extracted.stdout,/Anointed article body/);assert.match(extracted.stdout,/Keep Messiah note/);
   await p.getByRole("button",{name:"Undo 7 replacements"}).click();await p.getByText("Replacement undone.",{exact:true}).waitFor();assert.equal((await text()).body,original);await c.close();console.log("All three scopes, selected-only apply, real saved structured prose/footnote/source and actual PDF PASS");
  }else if(researchExportFixture){
   const mapDoc={points:[{id:"11111111-1111-4111-8111-111111111111",kind:"custom",label:"Fixture Sinai A",note:"Uncertain candidate",icon:"mountain",latitude:28,longitude:34,certainty:"approximate",source:"Fixture source"},{id:"22222222-2222-4222-8222-222222222222",kind:"custom",label:"Fixture Sinai B",note:"Alternative",icon:"mountain",latitude:31,longitude:35,certainty:"user-entered",source:"Author hypothesis"}],routes:[{id:"33333333-3333-4333-8333-333333333333",label:"Fixture journey",waypoints:["11111111-1111-4111-8111-111111111111","22222222-2222-4222-8222-222222222222"],style:"dash",note:"Illustrative route"}]};
