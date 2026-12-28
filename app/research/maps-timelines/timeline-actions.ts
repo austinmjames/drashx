@@ -1,6 +1,6 @@
 "use server";
 import {loadEditableProjects,type EditableProject} from "@/lib/editable-projects-server";
-import {currentProjectResume} from "@/lib/project-resume";
+import {currentWorkspaceProject} from "@/lib/project-resume";
 import {decodeTimelineData} from "@/lib/project-timelines";
 import {copyResearchEvent} from "@/lib/research-events-server";
 import {currentUser} from "@/lib/supabase/server";
@@ -12,8 +12,8 @@ export async function timelineProjects():Promise<TimelineProjects>{
  if(!enabled())return {state:"unavailable"};
  const {supabase,user}=await currentUser();
  if(!supabase||!user)return {state:"signed-out"};
- const [projects,available,resume]=await Promise.all([loadEditableProjects(supabase,user.id),supabase.rpc("project_timelines_available"),currentProjectResume()]);
- return !projects||available.data!==true?{state:"unavailable"}:{state:"ready",projects,current:projects.find(p=>p.slug===resume?.project.slug)?.id??null};
+ const [projects,available,workspace]=await Promise.all([loadEditableProjects(supabase,user.id),supabase.rpc("project_timelines_available"),currentWorkspaceProject()]);
+ return !projects||available.data!==true?{state:"unavailable"}:{state:"ready",projects,current:projects.find(p=>p.slug===workspace?.slug)?.id??null};
 }
 export type TimelineChoice={id:string;title:string;has:boolean};
 /** A project's timelines, and which already hold the event. Null when they could not be read. */

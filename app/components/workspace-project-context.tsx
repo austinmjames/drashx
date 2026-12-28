@@ -3,7 +3,7 @@
 import { ChevronDown, Ellipsis, FolderPlus, LayoutList, Mail, X } from "lucide-react";
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { PROJECT_READER_SELECTION, PROJECT_RESUME_CHANGED, parseProjectResumePosition, projectResumePositionHref, projectCreationHref, projectPassageHref, type ReaderProject } from "@/lib/project-passage";
+import { PROJECT_READER_SELECTION, PROJECT_RESUME_CHANGED, parseProjectResumePosition, projectResumePositionHref, projectCreationHref, projectPassageHref, workspaceProjectCookieName, type ReaderProject } from "@/lib/project-passage";
 import {parseSectionTarget,sectionProjectHref} from "@/lib/project-section-translation";
 import { notificationsHref } from "@/lib/notifications";
 import { parseVerseQuery } from "@/lib/reader-types";
@@ -24,15 +24,21 @@ function readProjectResume(storageKey:string){
 const subscribeHydration=()=>()=>{};
 const hydrated=()=>true,serverHydrated=()=>false;
 
-export type ContextProps={projects:readonly ReaderProject[];resumeSlug:string|null;resumeHref:string|null;storageKey:string;initialPath:string;invitationCount?:number};
-export function useWorkspaceProject({projects,resumeSlug,resumeHref,storageKey,initialPath}:ContextProps){
+export type ContextProps={projects:readonly ReaderProject[];resumeSlug:string|null;resumeHref:string|null;activeSlug?:string|null;storageKey:string;initialPath:string;invitationCount?:number};
+export function useWorkspaceProject({projects,resumeSlug,resumeHref,activeSlug,storageKey,initialPath}:ContextProps){
  const live=usePathname(),query=useSearchParams(),ready=useSyncExternalStore(subscribeHydration,hydrated,serverHydrated);
  const pathname=ready?(live??initialPath):initialPath;
  const stored=useSyncExternalStore(subscribeWorkspaceStorage,()=>readWorkspaceStorage(storageKey+":project"),emptyWorkspaceStorage);
  const reviewProject=pathname==="/review"?query.get("project"):null;
  const routeProject=projects.find(p=>p.slug===reviewProject||pathname===`/projects/${encodeURIComponent(p.slug)}`||pathname.startsWith(`/projects/${encodeURIComponent(p.slug)}/`));
- const selected=routeProject??projects.find(p=>p.slug===stored)??projects.find(p=>p.slug===resumeSlug)??projects[0];
+ const selected=routeProject??projects.find(p=>p.slug===stored)??projects.find(p=>p.slug===activeSlug)??projects.find(p=>p.slug===resumeSlug)??projects[0];
  useEffect(()=>{if(routeProject)writeWorkspaceStorage(storageKey+":project",routeProject.slug);},[routeProject,storageKey]);
+ useEffect(()=>{
+  if(!ready||!selected)return;
+  const name=workspaceProjectCookieName(storageKey.replace(/:rail$/,"")), value=selected.slug;
+  if(!/^[a-z0-9-]{1,64}$/.test(value)||!name.startsWith("dx-active-project-"))return;
+  if(!document.cookie.split("; ").includes(name+"="+value))document.cookie=`${name}=${value}; Path=/; Max-Age=15552000; SameSite=Lax${location.protocol==="https:"?"; Secure":""}`;
+ },[ready,selected,storageKey]);
  const rawResume=useSyncExternalStore(subscribeProjectResume,()=>readProjectResume(storageKey),emptyWorkspaceStorage);
  const position=parseProjectResumePosition(rawResume);
  const activeResumeHref=position&&selected?.slug===position.project?projectResumePositionHref(position):

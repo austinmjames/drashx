@@ -1,8 +1,6 @@
 import { pageFrame } from "@/app/components/page-frame";
 import { noindexPublicMetadata } from "@/lib/public-page-metadata";
-import { SearchField } from "@/app/components/search-field";
 import type { Metadata } from "next";
-import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
 import { PassageList } from "../passage-list";
@@ -12,11 +10,14 @@ import { StatusNotice } from "@/app/components/status-notice";
 import { loadAccountShell } from "@/lib/account-shell";
 import { readerBookName, type ReaderNaming } from "@/lib/reader-names";
 import { parseReference } from "@/lib/references";
-import { spanHref, spanLabel, type Span } from "@/lib/related-passages";
+import { spanHref, spanLabel, spansOverlap, type Span } from "@/lib/related-passages";
 import { passageText, relatedPassages } from "@/lib/related-passages-server";
+import { loadOpeningTradition } from "@/lib/timeline-religion-server";
+import { collectionForTradition, hasRelatedCollectionData, parseRelatedCollection, relatedCollectionHref, relatedCollectionLabel, relatedTraditions, type RelatedCollection } from "@/lib/related-passage-collection";
+import { PassageSearch } from "./passage-search";
 
 export const metadata: Metadata = noindexPublicMetadata("Related passages · DrashX", "Find linked Scripture passages and cross-references.", "/research/passages");
-type Props = { searchParams: Promise<{ q?: string | string[] }> };
+type Props = { searchParams: Promise<{ q?: string | string[]; collection?: string | string[] }> };
 const heading = "text-sm font-medium text-fg-secondary", link = "underline underline-offset-4";
 const wait = <div aria-busy="true" className="grid gap-3"><Skeleton className="h-11 w-full" /><Skeleton className="h-24 w-full" /><Skeleton className="h-64 w-full" /></div>;
 const MOST_VERSES = 20;
@@ -29,24 +30,24 @@ export default function Page({ searchParams }: Props) {
 }
 
 async function Passages({ searchParams }: Props) {
-  const { q } = await searchParams, query = typeof q === "string" ? q.trim().slice(0, 100) : "", ref = query ? parseReference(query) : null;
-  const { readerNaming } = await loadAccountShell();
+  const { q, collection: rawCollection } = await searchParams, query = typeof q === "string" ? q.trim().slice(0, 100) : "", ref = query ? parseReference(query) : null;
+  const explicit = parseRelatedCollection(rawCollection);
+  const [{ readerNaming }, tradition] = await Promise.all([loadAccountShell(), explicit ? Promise.resolve("") : loadOpeningTradition(relatedTraditions)]);
+  const collection = explicit ?? collectionForTradition(tradition);
   const at: Span | null = ref?.chapter && ref.verseStart ? { osis: ref.osis, chapter: ref.chapter, verse: ref.verseStart, endChapter: ref.chapter, endVerse: Math.min(ref.verseEnd ?? ref.verseStart, ref.verseStart + MOST_VERSES - 1) } : null;
   const text = at && passageText(at, 3);
   return <>
-    <Form key={query} action="/research/passages" role="search" aria-label="Related passages" className="min-w-0">
-      <SearchField name="q" label="Verse" placeholder="Isaiah 40:3" defaultValue={query} />
-    </Form>
-    {query && !at && <StatusNotice tone="warning">{ref ? "Add a verse number, such as " : "Enter a verse, such as "}<Link className={link} href={`/research/passages?q=${encodeURIComponent(ref ? `${ref.title} ${ref.chapter ?? 1}:1` : "Isaiah 40:3")}`}>{ref ? `${readerBookName(readerNaming, ref.slug, ref.title)} ${ref.chapter ?? 1}:1` : "Isaiah 40:3"}</Link>.</StatusNotice>}
-    {at && (text?.verses.length ? <Results at={at} naming={readerNaming} /> : <p role="status" className="rounded-2xl bg-md-surface-container p-4 text-sm">That verse isn’t in this library’s Hebrew Bible or New Testament.</p>)}
+    <PassageSearch query={query} collection={collection} explicit={explicit} />
+    {query && !at && <StatusNotice tone="warning">{ref ? "Add a verse number, such as " : "Enter a verse, such as "}<Link className={link} href={relatedCollectionHref(ref ? `${ref.title} ${ref.chapter ?? 1}:1` : "Isaiah 40:3", explicit)}>{ref ? `${readerBookName(readerNaming, ref.slug, ref.title)} ${ref.chapter ?? 1}:1` : "Isaiah 40:3"}</Link>.</StatusNotice>}
+    {at && (text?.verses.length ? <Results at={at} naming={readerNaming} collection={collection} query={query} /> : <p role="status" className="rounded-2xl bg-md-surface-container p-4 text-sm">That verse isn’t in this library’s Hebrew Bible or New Testament.</p>)}
   </>;
 }
 
-function Results({ at, naming }: { at: Span; naming: ReaderNaming }) {
-  const { parallels, quotations, references } = relatedPassages(at), fromTanakh = passageText(at, 1)?.lang === "he";
+function Results({ at, naming, collection, query }: { at: Span; naming: ReaderNaming; collection: RelatedCollection; query: string }) {
+  const { parallels, quotations, references } = relatedPassages(at, collection), fromTanakh = passageText(at, 1)?.lang === "he";
   return <>
-    {!parallels.length && <PassageList label="Your passage" naming={naming} passages={[at]} />}
-    {!parallels.length && !quotations.length && !references.length && <p role="status" className="text-sm text-fg-secondary">No related passages are listed for this verse.</p>}
+    {!parallels.some(item => spansOverlap(item, at)) && <PassageList label="Your passage" naming={naming} passages={[at]} />}
+    {!parallels.length && !quotations.length && !references.length && <p role="status" className="text-sm text-fg-secondary">{collection === "all" ? "No related passages are listed for this verse." : <>{hasRelatedCollectionData(collection) ? `No related passages in ${relatedCollectionLabel(collection)} are listed for this verse.` : `Related links for ${relatedCollectionLabel(collection)} have not been added yet.`} <Link className={link} href={relatedCollectionHref(query, "all")}>Show all collections</Link>.</>}</p>}
     {parallels.length > 0 && <section aria-labelledby="parallels" className="grid min-w-0 gap-2">
       <h2 id="parallels" className={heading}>Gospel parallels</h2>
       <Parallels passages={parallels} naming={naming} />

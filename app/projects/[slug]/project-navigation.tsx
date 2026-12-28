@@ -23,8 +23,8 @@ const tileBase = "group relative inline-flex w-full min-w-0 items-center rounded
 const active = " hover:bg-md-surface-high aria-[current=page]:bg-md-surface-high aria-[current=page]:text-fg-primary aria-[current=page]:ring-1 aria-[current=page]:ring-border-subtle";
 const icons=projectDestinationIcons;
 
-export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey, ownerPublicHref,ownerAvatar, initialPath, reviewAttention, communityAttention, messageAttention=null, invitationCount=0 }: {
-  projects: readonly ReaderProject[]; resumeSlug:string|null; resumeHref:string|null; storageKey:string; ownerPublicHref:string|null; ownerAvatar?:Avatar|null; initialPath:string; reviewAttention:number|null; messageAttention?:number|null; communityAttention?:number|null; invitationCount?:number;
+export function ProjectNavigation({ projects, resumeSlug, resumeHref, activeSlug, storageKey, ownerPublicHref,ownerAvatar, initialPath, reviewAttention, communityAttention, messageAttention=null, invitationCount=0 }: {
+  projects: readonly ReaderProject[]; resumeSlug:string|null; resumeHref:string|null; activeSlug?:string|null; storageKey:string; ownerPublicHref:string|null; ownerAvatar?:Avatar|null; initialPath:string; reviewAttention:number|null; messageAttention?:number|null; communityAttention?:number|null; invitationCount?:number;
 }) {
   const [avatarOverride,setAvatarOverride]=useState<{base:string;value:Avatar|null}|null>(null);
   const avatarBase=JSON.stringify(ownerAvatar??null);
@@ -34,7 +34,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, storageKey
     window.addEventListener("dx-avatar-saved",saved);
     return()=>window.removeEventListener("dx-avatar-saved",saved);
   },[avatarBase]);
-  const {pathname,selected,activeResumeHref}=useWorkspaceProject({projects,resumeSlug,resumeHref,storageKey,initialPath});
+  const {pathname,selected,activeResumeHref}=useWorkspaceProject({projects,resumeSlug,resumeHref,activeSlug,storageKey,initialPath});
   const query=useSearchParams(),router=useRouter();
   const slug=selected?.slug??null;
   // Keep former People/Settings bookmarks working now that their panels

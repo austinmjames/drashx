@@ -33,7 +33,7 @@ async function ProjectCommentary({params,searchParams}:{params:Promise<Commentar
     {data.notice&&<div className="mx-auto w-full max-w-7xl px-4 py-2"><StatusNotice tone={query.error?"error":"warning"}>{data.notice}</StatusNotice></div>}
     <LiveCommentaryOrder key={data.projectId} projectId={data.projectId}>
     <StudioShell key={`${route.slug}-${data.chapter.slug}-${data.chapter.chapter}-${data.numbering}-${data.highlight?.start ?? ""}-${data.highlight?.end ?? ""}-${requestedCommentary ?? ""}-${requestedReply??""}`} initial={data.selection} panels={data.panels} project={route.slug} projectIdentity={projects.find(item=>item.slug===route.slug)} projectDirectory={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null}
-      focusCommentary={requestedCommentary} focusReply={requestedReply??undefined} reviewReturn={reviewReturn}
+      autoOpenCommentary={query.openCommentary==="1"} focusCommentary={requestedCommentary} focusReply={requestedReply??undefined} reviewReturn={reviewReturn}
       introductions={data.introductionPanel} initialKey={`${data.chapter.slug}:${data.chapter.chapter}`} reader={
       <Reader naming={account.readerNaming} initial={data.chapter} chapterIndex={Object.fromEntries(publicBooks().map(book=>[book.slug,book.chapters]))} highlight={data.highlight} project={route.slug}
         resumeVerse={parseResumeVerse(query.resume)} positionCookie={user ? readerResumeCookie(user.id) : undefined}

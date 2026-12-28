@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 import { parseSpan, spansOverlap, type Span, type Topic } from "@/lib/related-passages";
 import { publicBooks, publicReferenceVerse } from "@/lib/scripture";
+import { matchesRelatedCollection, type RelatedCollection } from "@/lib/related-passage-collection";
 import { foldTopicKey } from "@/lib/topic-index";
 
 const cache = new Map<string, unknown>();
@@ -16,10 +17,14 @@ const size = (group: readonly Span[]) => group.reduce((sum, at) => sum + (at.end
 const MOST = 24;
 
 export type Related = { parallels: Span[]; quotations: Span[]; references: Span[] };
-export function relatedPassages(at: Span): Related {
+export function relatedPassages(at: Span, collection: RelatedCollection = "all"): Related {
+  const matches = (item: Span) => matchesRelatedCollection(item.osis, collection);
   // The narrowest Gospel grouping that covers the verse, not the whole discourse around it.
-  const parallels = read<string[][]>("parallels").map(spans).filter(group => group.some(item => spansOverlap(item, at))).sort((a, b) => size(a) - size(b))[0] ?? [];
-  const quotations = read<[string, string][]>("quotations").map(spans).flatMap(([nt, tanakh]) => spansOverlap(nt, at) ? [tanakh] : spansOverlap(tanakh, at) ? [nt] : []);
+  const group = read<string[][]>("parallels").map(spans).filter(group => group.some(item => spansOverlap(item, at))).sort((a, b) => size(a) - size(b))[0] ?? [];
+  const filtered = group.filter(matches);
+  // Keep the queried passage separate if the filter removes it. A group containing only the query is not a related result.
+  const parallels = collection === "all" || filtered.some(item => !spansOverlap(item, at)) ? filtered : [];
+  const quotations = read<[string, string][]>("quotations").map(spans).flatMap(([nt, tanakh]) => spansOverlap(nt, at) ? [tanakh] : spansOverlap(tanakh, at) ? [nt] : []).filter(matches);
   const references: Span[] = [];
   // Book names come from the catalog, so no typed text reaches the file path.
   if (publicBooks().some(book => book.osis === at.osis) && existsSync(join(process.cwd(), "data", "research", "related", `${at.osis}.json.gz`))) {
@@ -30,7 +35,7 @@ export function relatedPassages(at: Span): Related {
     }
   }
   const quoted = (item: Span) => quotations.some(other => spansOverlap(item, other)) || parallels.some(other => spansOverlap(item, other)) || spansOverlap(item, at);
-  return { parallels, quotations, references: references.filter(item => !quoted(item)).slice(0, MOST) };
+  return { parallels, quotations, references: references.filter(item => matches(item) && !quoted(item)).slice(0, MOST) };
 }
 
 export type PassageText = { slug: string; title: string; lang: "he" | "grc"; verses: { id: string; label: string; original: string; english: string }[]; more: boolean };

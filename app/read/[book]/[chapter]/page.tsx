@@ -1,6 +1,8 @@
 import { loadAccountShell } from "@/lib/account-shell";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
+import { headers } from "next/headers";
+import { currentReaderProjects } from "@/lib/reader-projects";
 import { Suspense } from "react";
 import { PublicBreadcrumbs } from "@/app/components/public-breadcrumbs";
 import { JsonLd } from "@/app/components/json-ld";
@@ -9,7 +11,7 @@ import { readerFontClass } from "@/lib/reader-fonts";
 import { ReaderSkeleton } from "@/app/components/reader-skeleton";
 import { StudioShell } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
 import { projectPassageHref } from "@/lib/project-passage";
-import { currentProjectResume, readerResumeCookie } from "@/lib/project-resume";
+import { currentProjectResume, currentWorkspaceProject, projectResumeCookie, readerResumeCookie } from "@/lib/project-resume";
 import { parseResumeVerse } from "@/lib/reader-resume";
 import { currentUser } from "@/lib/supabase/server";
 import { parseVerseQuery } from "@/lib/reader-types";
@@ -62,9 +64,9 @@ async function Chapter({
   const verse = typeof query.v === "string" ? query.v : undefined;
   const highlight = parseVerseQuery(verse);
   const openingSavedPosition = typeof query.resume === "string" && /^(0|[1-9]\d{0,3})$/.test(query.resume);
-  const resume = openingSavedPosition ? null : await currentProjectResume();
-  if (resume) redirect(projectPassageHref(resume.project.slug, seo.book.slug, number, highlight?.start));
-  const [loaded, account, { user }] = await Promise.all([loadChapter(book, number),loadAccountShell(),currentUser()]);
+  const workspace = await currentWorkspaceProject();
+  if (!openingSavedPosition && workspace) redirect(projectPassageHref(workspace.slug, seo.book.slug, number, highlight?.start, highlight?.end));
+  const [loaded, account, { user }, projects, resume, requestHeaders] = await Promise.all([loadChapter(book, number),loadAccountShell(),currentUser(),currentReaderProjects(),currentProjectResume(),headers()]);
   if (!loaded) notFound();
 
   return (
@@ -77,7 +79,7 @@ async function Chapter({
         isPartOf: bookData(seo.book.title, seo.crumbs.at(-2)?.path ?? "/browse", seo.book.languageCode),
       }} />
       <div className="w-full min-w-0 px-4 pt-1 md:px-6"><PublicBreadcrumbs trail={seo.crumbs} /></div>
-      <StudioShell key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`} reader={<Reader
+      <StudioShell key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`} publicContext={user ? {projects,activeSlug:workspace?.slug??null,resumeSlug:resume?.project.slug??null,resumeHref:resume?.href??null,storageKey:projectResumeCookie(user.id)+":rail",initialPath:requestHeaders.get("x-drashx-navigation-path")??"/read/"+loaded.slug+"/"+loaded.chapter} : undefined} reader={<Reader
         key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`}
         naming={account.readerNaming}
         initial={loaded}
