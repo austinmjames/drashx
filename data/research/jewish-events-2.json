@@ -15,6 +15,14 @@
    "url": "https://www.gutenberg.org/ebooks/46752",
    "license": "Public domain in the United States",
    "standpoint": "Jewish academic history, summed up in a dated table"
+  },
+  "jvl-judah": {
+   "title": "The Kings of Judah",
+   "author": "Jewish Virtual Library",
+   "year": 2026,
+   "url": "https://jewishvirtuallibrary.org/the-kings-of-judah",
+   "license": "Dates only; original DrashX descriptions",
+   "standpoint": "Reference tables of reigns from modern scholarship"
   }
  },
  "events": [
@@ -166,8 +174,8 @@
    "id": "event:josiah-killed",
    "tradition": "jewish",
    "title": "Josiah is killed at Megiddo",
-   "startYear": -608,
-   "endYear": -608,
+   "startYear": -609,
+   "endYear": -609,
    "dating": "approximate",
    "place": "Megiddo",
    "description": "Pharaoh Necho defeats the king of Judah.",
@@ -176,8 +184,8 @@
    ],
    "evidence": [
     {
-     "source": "graetz-1898",
-     "text": "608. Necho, king of Egypt, _defeats Josiah at Megiddo_; Josiah killed."
+     "source": "jvl-judah",
+     "text": "Josiah | 640-609"
     }
    ]
   },
@@ -185,8 +193,8 @@
    "id": "event:jehoiachin-exiled",
    "tradition": "jewish",
    "title": "King Jehoiachin is exiled",
-   "startYear": -596,
-   "endYear": -596,
+   "startYear": -597,
+   "endYear": -597,
    "dating": "approximate",
    "place": "Jerusalem",
    "description": "Babylon takes the king and many of the people from Judah.",
@@ -196,8 +204,8 @@
    ],
    "evidence": [
     {
-     "source": "graetz-1898",
-     "text": "596. Jehoiachin, youngest son of Jehoiakim, king of Judah."
+     "source": "jvl-judah",
+     "text": "Jehoiachin | 597"
     }
    ]
   },

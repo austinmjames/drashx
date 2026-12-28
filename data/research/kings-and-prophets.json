@@ -1,0 +1,725 @@
+{
+ "sources": {
+  "jvl-israel": {
+   "title": "The Kings of Ancient Israel",
+   "author": "Jewish Virtual Library",
+   "year": 2026,
+   "url": "https://jewishvirtuallibrary.org/the-kings-of-ancient-israel",
+   "license": "Dates only; original DrashX descriptions",
+   "standpoint": "Reference tables of reigns from modern scholarship"
+  },
+  "jvl-judah": {
+   "title": "The Kings of Judah",
+   "author": "Jewish Virtual Library",
+   "year": 2026,
+   "url": "https://jewishvirtuallibrary.org/the-kings-of-judah",
+   "license": "Dates only; original DrashX descriptions",
+   "standpoint": "Reference tables of reigns from modern scholarship"
+  }
+ },
+ "events": [
+  {
+   "id": "event:saul-becomes-king",
+   "tradition": "jewish",
+   "title": "Saul becomes king",
+   "startYear": -1050,
+   "endYear": -1050,
+   "dating": "approximate",
+   "place": "Mizpah",
+   "description": "Israel’s first king.",
+   "detail": "The elders ask the prophet Samuel for a king, so that Israel can be like other nations. Samuel warns them, but they insist. He anoints Saul and presents him to the people, who shout, “Long live the king.”",
+   "refs": [
+    "1Sam.8.5",
+    "1Sam.8.11",
+    "1Sam.8.19",
+    "1Sam.10.1",
+    "1Sam.10.24"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "1050-1010 | Saul"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-saul",
+   "tradition": "jewish",
+   "title": "Death of Saul",
+   "startYear": -1010,
+   "endYear": -1010,
+   "dating": "approximate",
+   "place": "Mount Gilboa",
+   "description": "Saul and three of his sons die fighting the Philistines.",
+   "detail": "The Philistines kill Saul’s sons, Jonathan among them. Overtaken by archers, Saul falls on his own sword. Men of Jabesh-gilead travel all night to recover the bodies, and David mourns Saul and Jonathan in a song.",
+   "refs": [
+    "1Sam.31.1",
+    "1Sam.31.2",
+    "1Sam.31.3",
+    "1Sam.31.4",
+    "1Sam.31.11",
+    "1Sam.31.12",
+    "2Sam.1.17"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "1050-1010 | Saul"
+    }
+   ]
+  },
+  {
+   "id": "event:golden-calves-of-jeroboam",
+   "tradition": "jewish",
+   "title": "Jeroboam sets up golden calves",
+   "startYear": -931,
+   "endYear": -931,
+   "dating": "approximate",
+   "place": "Bethel and Dan",
+   "description": "Soon after the kingdom divides.",
+   "detail": "Jeroboam rules the northern tribes and fears his people will return to Rehoboam if they worship in Jerusalem. He makes two golden calves and sets one in Bethel and the other in Dan.",
+   "refs": [
+    "1Kgs.12.28",
+    "1Kgs.12.20",
+    "1Kgs.12.27",
+    "1Kgs.12.29"
+   ],
+   "evidence": [
+    {
+     "verse": "1Kgs.12.28",
+     "text": "made two calves of gold"
+    }
+   ],
+   "reckoning": {
+    "from": "event:kingdom-divides-historical",
+    "years": 0
+   }
+  },
+  {
+   "id": "event:omri-builds-samaria",
+   "tradition": "jewish",
+   "title": "Omri builds Samaria",
+   "startYear": -884,
+   "endYear": -873,
+   "dating": "approximate",
+   "place": "Samaria",
+   "description": "During the reign of Omri.",
+   "detail": "Omri rules Israel from Tirzah for six years. He then buys a hill for two talents of silver, builds a city on it, and names it Samaria. Later kings of Israel rule from there.",
+   "refs": [
+    "1Kgs.16.23",
+    "1Kgs.16.24",
+    "1Kgs.16.29"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "884-873 | Omri"
+    }
+   ]
+  },
+  {
+   "id": "event:ahab-becomes-king",
+   "tradition": "jewish",
+   "title": "Ahab becomes king",
+   "startYear": -873,
+   "endYear": -873,
+   "dating": "approximate",
+   "place": "Samaria",
+   "description": "He rules the northern kingdom of Israel.",
+   "detail": "Ahab, son of Omri, marries Jezebel, a princess of Sidon. He serves Baal and builds a house for Baal in Samaria.",
+   "refs": [
+    "1Kgs.16.29",
+    "1Kgs.16.31",
+    "1Kgs.16.32"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "873-852 | Ahab"
+    }
+   ]
+  },
+  {
+   "id": "event:elijah-announces-a-drought",
+   "tradition": "jewish",
+   "title": "Elijah announces a drought",
+   "startYear": -873,
+   "endYear": -852,
+   "dating": "approximate",
+   "place": "Kingdom of Israel",
+   "description": "During the reign of Ahab.",
+   "detail": "The prophet Elijah tells Ahab there will be no rain until he says so. Ravens bring him food by a brook. Later he stays with a widow, whose flour and oil do not run out.",
+   "refs": [
+    "1Kgs.17.1",
+    "1Kgs.17.6",
+    "1Kgs.17.10",
+    "1Kgs.17.14",
+    "1Kgs.17.16"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "873-852 | Ahab"
+    }
+   ]
+  },
+  {
+   "id": "event:elijah-on-mount-carmel",
+   "tradition": "jewish",
+   "title": "Elijah on Mount Carmel",
+   "startYear": -873,
+   "endYear": -852,
+   "dating": "approximate",
+   "place": "Mount Carmel",
+   "description": "During the reign of Ahab.",
+   "detail": "Elijah challenges the prophets of Baal to call down fire on an offering. Baal does not answer, but fire falls on Elijah’s altar, and the people say, “The LORD, He is God.” The drought ends with heavy rain.",
+   "refs": [
+    "1Kgs.18.24",
+    "1Kgs.18.26",
+    "1Kgs.18.38",
+    "1Kgs.18.39",
+    "1Kgs.18.45"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "873-852 | Ahab"
+    }
+   ]
+  },
+  {
+   "id": "event:elijah-at-horeb",
+   "tradition": "jewish",
+   "title": "Elijah at Mount Horeb",
+   "startYear": -873,
+   "endYear": -852,
+   "dating": "approximate",
+   "place": "Mount Horeb",
+   "description": "During the reign of Ahab.",
+   "detail": "Jezebel threatens to kill Elijah, and he flees to Mount Horeb. Wind, earthquake and fire pass by, and then he hears a still small voice. God sends him back to anoint Elisha as the prophet who will follow him.",
+   "refs": [
+    "1Kgs.19.2",
+    "1Kgs.19.8",
+    "1Kgs.19.11",
+    "1Kgs.19.12",
+    "1Kgs.19.16"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "873-852 | Ahab"
+    }
+   ]
+  },
+  {
+   "id": "event:naboths-vineyard",
+   "tradition": "jewish",
+   "title": "Naboth’s vineyard",
+   "startYear": -873,
+   "endYear": -852,
+   "dating": "approximate",
+   "place": "Jezreel",
+   "description": "During the reign of Ahab.",
+   "detail": "Naboth refuses to sell his family’s vineyard to Ahab. Jezebel has him falsely accused and stoned, and Ahab takes the land. Elijah condemns the king for it.",
+   "refs": [
+    "1Kgs.21.3",
+    "1Kgs.21.10",
+    "1Kgs.21.13",
+    "1Kgs.21.16",
+    "1Kgs.21.19"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "873-852 | Ahab"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-ahab",
+   "tradition": "jewish",
+   "title": "Death of Ahab",
+   "startYear": -852,
+   "endYear": -852,
+   "dating": "approximate",
+   "place": "Ramoth-gilead",
+   "description": "He is killed fighting Aram.",
+   "detail": "Ahab and Jehoshaphat, king of Judah, go to war to win back Ramoth-gilead. The prophet Micaiah warns that it will end badly. Ahab goes into battle in disguise, but a stray arrow hits him and he dies that evening.",
+   "refs": [
+    "1Kgs.22.3",
+    "1Kgs.22.17",
+    "1Kgs.22.29",
+    "1Kgs.22.30",
+    "1Kgs.22.34",
+    "1Kgs.22.35"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "873-852 | Ahab"
+    }
+   ]
+  },
+  {
+   "id": "event:elijah-taken-up",
+   "tradition": "jewish",
+   "title": "Elijah is taken up to heaven",
+   "startYear": -851,
+   "endYear": -842,
+   "dating": "approximate",
+   "place": "Near the Jordan",
+   "description": "In the reign of Joram, king of Israel.",
+   "detail": "A chariot and horses of fire appear, and Elijah goes up to heaven in a whirlwind. Elisha has asked for a double portion of his spirit. He picks up Elijah’s cloak and becomes prophet after him.",
+   "refs": [
+    "2Kgs.1.17",
+    "2Kgs.2.9",
+    "2Kgs.2.11",
+    "2Kgs.2.13",
+    "2Kgs.2.15"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "851-842 | Joram"
+    }
+   ]
+  },
+  {
+   "id": "event:jehu-becomes-king",
+   "tradition": "jewish",
+   "title": "Jehu overthrows the house of Ahab",
+   "startYear": -842,
+   "endYear": -842,
+   "dating": "approximate",
+   "place": "Jezreel",
+   "description": "He becomes king of Israel.",
+   "detail": "A prophet sent by Elisha anoints Jehu, an army commander, as king. Jehu kills King Joram of Israel, King Ahaziah of Judah, Jezebel and the rest of Ahab’s family. He then ends the worship of Baal in Israel.",
+   "refs": [
+    "2Kgs.9.1",
+    "2Kgs.9.5",
+    "2Kgs.9.6",
+    "2Kgs.9.24",
+    "2Kgs.9.27",
+    "2Kgs.9.33",
+    "2Kgs.10.11",
+    "2Kgs.10.28"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "842-815 | Jehu"
+    }
+   ]
+  },
+  {
+   "id": "event:athaliah-seizes-the-throne",
+   "tradition": "jewish",
+   "title": "Athaliah seizes the throne of Judah",
+   "startYear": -842,
+   "endYear": -842,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "She rules Judah for six years.",
+   "detail": "When her son King Ahaziah dies, Athaliah kills the rest of the royal family and rules Judah. The baby Joash is saved by his aunt, who hides him in the Temple for six years.",
+   "refs": [
+    "2Kgs.11.1",
+    "2Kgs.11.2",
+    "2Kgs.11.3"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-judah",
+     "text": "Athaliah | 842-836"
+    }
+   ]
+  },
+  {
+   "id": "event:joash-crowned",
+   "tradition": "jewish",
+   "title": "Joash is crowned",
+   "startYear": -836,
+   "endYear": -836,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Judah’s hidden prince becomes king at seven.",
+   "detail": "The priest Jehoiada brings Joash out of hiding and crowns him in the Temple. Athaliah cries, “Treason,” and is put to death. The people renew their covenant with God.",
+   "refs": [
+    "2Kgs.11.4",
+    "2Kgs.11.12",
+    "2Kgs.11.14",
+    "2Kgs.11.16",
+    "2Kgs.11.17",
+    "2Kgs.12.1"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-judah",
+     "text": "Joash/Jehoash | 836-799"
+    }
+   ]
+  },
+  {
+   "id": "event:joash-repairs-the-temple",
+   "tradition": "jewish",
+   "title": "Joash repairs the Temple",
+   "startYear": -813,
+   "endYear": -813,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "In his 23rd year.",
+   "detail": "The priests have collected money for repairs but have not done the work. A chest with a hole in its lid is set beside the altar for gifts, and the money pays carpenters, builders and masons.",
+   "refs": [
+    "2Kgs.12.7",
+    "2Kgs.12.6",
+    "2Kgs.12.10",
+    "2Kgs.12.12",
+    "2Kgs.12.13"
+   ],
+   "evidence": [
+    {
+     "verse": "2Kgs.12.7",
+     "text": "in the three and twentieth year of king Jehoash"
+    }
+   ],
+   "reckoning": {
+    "from": "event:joash-crowned",
+    "years": 23
+   }
+  },
+  {
+   "id": "event:death-of-elisha",
+   "tradition": "jewish",
+   "title": "Death of Elisha",
+   "startYear": -805,
+   "endYear": -790,
+   "dating": "approximate",
+   "place": "Kingdom of Israel",
+   "description": "In the reign of Joash, king of Israel.",
+   "detail": "Joash weeps at the sick prophet’s bedside. Elisha has him strike the ground with arrows, but he strikes only three times. Elisha says he will defeat Aram only three times.",
+   "refs": [
+    "2Kgs.13.14",
+    "2Kgs.13.18",
+    "2Kgs.13.19",
+    "2Kgs.13.20"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "805-790 | Jehoash (Joash)"
+    }
+   ]
+  },
+  {
+   "id": "event:jeroboam-ii-becomes-king",
+   "tradition": "jewish",
+   "title": "Jeroboam II becomes king",
+   "startYear": -790,
+   "endYear": -790,
+   "dating": "approximate",
+   "place": "Samaria",
+   "description": "He rules the northern kingdom of Israel for 41 years.",
+   "detail": "Jeroboam II wins back Israel’s old borders in the north and east. The prophet Jonah, son of Amittai, had foretold it.",
+   "refs": [
+    "2Kgs.14.23",
+    "2Kgs.14.25"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "790-750 | Jeroboam II"
+    }
+   ]
+  },
+  {
+   "id": "event:amos-prophesies",
+   "tradition": "jewish",
+   "title": "Amos prophesies",
+   "startYear": -786,
+   "endYear": -758,
+   "dating": "approximate",
+   "place": "Bethel",
+   "description": "In the days of Uzziah of Judah and Jeroboam II of Israel.",
+   "detail": "Amos is a herdsman from Tekoa in Judah, sent to speak in the northern kingdom. He condemns those who cheat and crush the poor. A priest at Bethel tells him to go home.",
+   "refs": [
+    "Amos.1.1",
+    "Amos.7.12",
+    "Amos.7.14",
+    "Amos.7.15",
+    "Amos.8.4",
+    "Amos.8.5"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-judah",
+     "text": "Uzziah | 786-758"
+    },
+    {
+     "source": "jvl-israel",
+     "text": "790-750 | Jeroboam II"
+    }
+   ]
+  },
+  {
+   "id": "event:menahem-pays-assyria",
+   "tradition": "jewish",
+   "title": "Israel pays tribute to Assyria",
+   "startYear": -749,
+   "endYear": -738,
+   "dating": "approximate",
+   "place": "Kingdom of Israel",
+   "description": "In the reign of Menahem.",
+   "detail": "The king of Assyria marches against Israel, and Menahem pays him a thousand talents of silver to leave. He raises it by taxing the wealthy men of Israel.",
+   "refs": [
+    "2Kgs.15.19",
+    "2Kgs.15.20"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "749-738 | Menahem"
+    }
+   ]
+  },
+  {
+   "id": "event:assyria-takes-galilee",
+   "tradition": "jewish",
+   "title": "Assyria takes Galilee",
+   "startYear": -736,
+   "endYear": -732,
+   "dating": "approximate",
+   "place": "Galilee",
+   "description": "In the reign of Pekah.",
+   "detail": "Israel and Aram attack Judah, and King Ahaz asks Assyria for help. Tiglath-pileser of Assyria captures Galilee and Gilead and carries their people away. He also takes Damascus.",
+   "refs": [
+    "2Kgs.15.29",
+    "2Kgs.16.5",
+    "2Kgs.16.7",
+    "2Kgs.16.9"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "736-732 | Pekah"
+    }
+   ]
+  },
+  {
+   "id": "event:hezekiahs-water-tunnel",
+   "tradition": "jewish",
+   "title": "Hezekiah brings water into Jerusalem",
+   "startYear": -726,
+   "endYear": -697,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "During the reign of Hezekiah.",
+   "detail": "Hezekiah stops up the upper spring of Gihon and brings its water down to the west side of the city of David. He builds a pool and a channel to hold and carry it.",
+   "refs": [
+    "2Kgs.20.20",
+    "2Chr.32.30"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-judah",
+     "text": "Hezekiah | 726-697"
+    }
+   ]
+  },
+  {
+   "id": "event:call-of-jeremiah",
+   "tradition": "jewish",
+   "title": "Jeremiah is called to be a prophet",
+   "startYear": -627,
+   "endYear": -627,
+   "dating": "approximate",
+   "place": "Anathoth",
+   "description": "In Josiah’s thirteenth year.",
+   "detail": "God tells Jeremiah he was chosen as a prophet before he was born. Jeremiah answers that he is too young to speak. He goes on to prophesy until Jerusalem falls.",
+   "refs": [
+    "Jer.1.2",
+    "Jer.1.1",
+    "Jer.1.3",
+    "Jer.1.5",
+    "Jer.1.6"
+   ],
+   "evidence": [
+    {
+     "verse": "Jer.1.2",
+     "text": "in the thirteenth year of his reign"
+    }
+   ],
+   "reckoning": {
+    "from": "event:josiah-becomes-king-historical",
+    "years": 13
+   }
+  },
+  {
+   "id": "event:jehoiakim-becomes-king",
+   "tradition": "jewish",
+   "title": "Jehoiakim becomes king",
+   "startYear": -608,
+   "endYear": -608,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Egypt makes him king of Judah.",
+   "detail": "Pharaoh Necho removes Jehoahaz after three months and makes his brother Eliakim king, changing his name to Jehoiakim. Jehoiakim taxes the land to pay Egypt.",
+   "refs": [
+    "2Kgs.23.31",
+    "2Kgs.23.33",
+    "2Kgs.23.34",
+    "2Kgs.23.35"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-judah",
+     "text": "Jehoiakim/Eliakim | 608-597"
+    }
+   ]
+  },
+  {
+   "id": "event:jeremiahs-scroll",
+   "tradition": "jewish",
+   "title": "Jeremiah’s scroll",
+   "startYear": -604,
+   "endYear": -604,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "In Jehoiakim’s fourth year.",
+   "detail": "Baruch writes down Jeremiah’s prophecies as he speaks them. When the scroll is read to King Jehoiakim the next year, he cuts it up and burns it. Jeremiah and Baruch write another, and add more to it.",
+   "refs": [
+    "Jer.36.1",
+    "Jer.36.4",
+    "Jer.36.9",
+    "Jer.36.23",
+    "Jer.36.32"
+   ],
+   "evidence": [
+    {
+     "verse": "Jer.36.1",
+     "text": "in the fourth year of Jehoiakim"
+    }
+   ],
+   "reckoning": {
+    "from": "event:jehoiakim-becomes-king",
+    "years": 4
+   }
+  },
+  {
+   "id": "event:ezekiels-vision",
+   "tradition": "jewish",
+   "title": "Ezekiel’s vision by the river",
+   "startYear": -593,
+   "endYear": -593,
+   "dating": "approximate",
+   "place": "Babylonia",
+   "description": "In the fifth year of the exile.",
+   "detail": "Ezekiel, a priest, is living among the exiles by the river Chebar. He sees four living creatures and, above them, a shining figure on a throne. God sends him to speak to Israel.",
+   "refs": [
+    "Ezek.1.2",
+    "Ezek.1.1",
+    "Ezek.1.3",
+    "Ezek.1.5",
+    "Ezek.1.26",
+    "Ezek.1.28",
+    "Ezek.2.3"
+   ],
+   "evidence": [
+    {
+     "verse": "Ezek.1.2",
+     "text": "the fifth year of king Jehoiachin’s captivity"
+    }
+   ],
+   "reckoning": {
+    "from": "event:jehoiachin-exiled",
+    "years": 4
+   }
+  },
+  {
+   "id": "event:siege-of-jerusalem-begins",
+   "tradition": "jewish",
+   "title": "The siege of Jerusalem begins",
+   "startYear": -588,
+   "endYear": -588,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "In Zedekiah’s ninth year.",
+   "detail": "King Zedekiah rebels against Babylon, and Nebuchadnezzar surrounds the city with his army. The siege lasts until Zedekiah’s eleventh year, when food runs out and the wall is broken through.",
+   "refs": [
+    "2Kgs.25.1",
+    "2Kgs.24.17",
+    "2Kgs.24.20",
+    "2Kgs.25.2",
+    "2Kgs.25.3",
+    "2Kgs.25.4"
+   ],
+   "evidence": [
+    {
+     "verse": "2Kgs.25.1",
+     "text": "in the ninth year of his reign"
+    }
+   ],
+   "reckoning": {
+    "from": "event:jehoiachin-exiled",
+    "years": 9
+   }
+  },
+  {
+   "id": "event:jeremiah-buys-a-field",
+   "tradition": "jewish",
+   "title": "Jeremiah buys a field",
+   "startYear": -587,
+   "endYear": -587,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "In Zedekiah’s tenth year, during the siege.",
+   "detail": "Jeremiah is held prisoner while Babylon’s army surrounds Jerusalem. He buys a field from his cousin in Anathoth and signs the deed before witnesses. It is a sign that people will one day buy land there again.",
+   "refs": [
+    "Jer.32.1",
+    "Jer.32.2",
+    "Jer.32.9",
+    "Jer.32.10",
+    "Jer.32.15"
+   ],
+   "evidence": [
+    {
+     "verse": "Jer.32.1",
+     "text": "in the tenth year of Zedekiah king of Judah"
+    }
+   ],
+   "reckoning": {
+    "from": "event:jehoiachin-exiled",
+    "years": 10
+   }
+  },
+  {
+   "id": "event:nehemiahs-reforms",
+   "tradition": "jewish",
+   "title": "Nehemiah goes back to the king",
+   "startYear": -432,
+   "endYear": -432,
+   "dating": "approximate",
+   "place": null,
+   "description": "After twelve years as governor of Judah.",
+   "detail": "Nehemiah returns to King Artaxerxes, and later asks leave to come back to Jerusalem. There he clears the Temple storerooms, sees that the Levites are given their share, and shuts the city gates on the sabbath.",
+   "refs": [
+    "Neh.5.14",
+    "Neh.13.6",
+    "Neh.13.7",
+    "Neh.13.8",
+    "Neh.13.9",
+    "Neh.13.10",
+    "Neh.13.11",
+    "Neh.13.19"
+   ],
+   "evidence": [
+    {
+     "verse": "Neh.5.14",
+     "text": "that is, twelve years"
+    }
+   ],
+   "reckoning": {
+    "from": "event:nehemiah-returns",
+    "years": 12
+   }
+  }
+ ]
+}

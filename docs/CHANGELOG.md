@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Kings and prophets on the timeline
+Branch `claude/timeline-kings-prophets`, stacked on `claude/timeline-two-dates` (#695). 28 events in `data/research/kings-and-prophets.json`, from Saul to Nehemiah, among them Elijah, Amos, Jeremiah and Ezekiel. Dates are historical and approximate: a reign from the cited tables, or counted from one by the years a verse gives. An event known only to fall in a reign shows the whole reign. Josiah's death moves from 608 to 609 BCE and Jehoiachin's exile from 596 to 597 BCE, following the same tables. Covered by Austin's approval of all batches on December 27. Migration `20261228040000` adds the 28 ids to the registry.
+
 ### Two dates for the kings
 Branch `claude/timeline-two-dates`, stacked on #786 (#695). The live timeline mixes the Hebrew count with historical dates, so Ahab (853 BCE) comes before the kingdom divides (798 BCE). Austin chose to show both as separate cards. `jewish-events-5.json` adds the Jewish count for nine later events, counted back from the destruction of the First Temple by the reigns in 2 Kings. `historical-kings.json` adds historical dates for 13 events from David to Josiah, each linked to its Jewish-count card by `differs`. Approved by Austin on December 27, to be released once the "Dates" filter requested from Dot is ready. Migration `20261228030000` adds the 22 ids to the registry.
 

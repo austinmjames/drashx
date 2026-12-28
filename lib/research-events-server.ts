@@ -6,6 +6,7 @@ import laterJewishEvents from "@/data/research/jewish-events-3.json";
 import bibleEvents from "@/data/research/jewish-events-4.json";
 import laterKings from "@/data/research/jewish-events-5.json";
 import historicalKings from "@/data/research/historical-kings.json";
+import kingsAndProphets from "@/data/research/kings-and-prophets.json";
 import eventDetails from "@/data/research/event-details.json";
 import christianEvents from "@/data/research/christian-events.json";
 import islamicEvents from "@/data/research/islamic-events.json";
@@ -17,7 +18,7 @@ import {inventoryEvents} from "./timeline-search";
 
 /** The researched events shown on the timeline. Each batch is added here once the owner has approved it (#695). */
 const details=eventDetails as EventDetails;
-const shown=([eventInventory,jewishEvents,moreJewishEvents,laterJewishEvents,bibleEvents,laterKings,historicalKings,christianEvents,islamicEvents,latterDaySaintEvents,churchHistoryEvents] as EventInventory[])
+const shown=([eventInventory,jewishEvents,moreJewishEvents,laterJewishEvents,bibleEvents,laterKings,historicalKings,kingsAndProphets,christianEvents,islamicEvents,latterDaySaintEvents,churchHistoryEvents] as EventInventory[])
  .map(({sources,events})=>({sources,events:events.map(e=>details[e.id]?{...e,detail:e.detail??details[e.id].text,refs:[...new Set([...e.refs,...details[e.id].refs])]}:e)}));
 export const shownInventories=():EventInventory[]=>shown;
 
