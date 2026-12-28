@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {inflateRawSync} from "node:zlib";
+import {safeReason} from "./staging-qa-reason.mjs";
 
 // Runs only inside the existing trusted, exact-deployment staging QA workflow with its synthetic writer, and only when
 // verify_release is ticked. It writes to one approved disposable project and touches no other. The first saved edit
@@ -26,7 +27,9 @@ export async function verifyStagedRelease(page,origin,width,run,mark){
  assert.match(String(run??""),/^\d{1,20}(-\d{1,3})?$/,"a workflow run is needed to name what this writes");
  const title=`QA ${run} ${width}`,home=`${origin}/projects/${releaseProject}`,main=page.getByRole("main"),say=text=>console.log(`${width}: ${text}`);
  const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"the page is wider than the screen");
- const pick=async(select,name)=>{await select.click();await page.getByRole("option",{name}).first().click();};
+ /** Waits, and says in fixed words what never came: the workflow log holds nothing else about the page. */
+ const see=async(target,what,timeout)=>{await target.first().waitFor(timeout?{timeout}:{}).catch(()=>assert.fail(`${what} did not appear`));};
+ const pick=async(select,name,what="a choice")=>{await see(select,`the menu for ${what}`);await select.click();const option=page.getByRole("option",{name});await see(option,`${what} in its menu`);await option.first().click();};
  const options=async()=>{
   const menu=page.getByRole("button",{name:"Page options",exact:true}).filter({visible:true}),direct=page.getByRole("button",{name:"Reader options",exact:true}).filter({visible:true});
   await menu.or(direct).first().waitFor();if(!await direct.count())await menu.first().click();
@@ -68,24 +71,34 @@ export async function verifyStagedRelease(page,origin,width,run,mark){
  const second=await text(2);assert(second&&second!==words,"verse 2 has no text");
  say(`edit saved and kept, the base is locked, source notes on this chapter: ${await sourceNotes.count()} PASS`);
 
+ mark("source notes in the project");
+ await page.goto(home+"/commentary/mark/1");await see(page.locator("article[id='Mark.1.1']"),"Mark 1:1 in the project");
+ const markNotes=page.locator("article[id='Mark.1.1']").getByText(/^DXT 2026 source notes/);await see(markNotes,"the DXT source notes of Mark 1:1");await markNotes.click();await fits();
+ say("DXT source notes open on Mark 1:1 in the project PASS");
+
+ // A failure here still lets the timeline, map and exports be checked. It is thrown again at the end.
+ let replaceFailure=null;
  mark("Find & Replace on the inherited text");
+ try{
  const word=second.match(/[A-Za-z]{4,}/gu)?.at(-1);assert(word,"verse 2 has no word to find");
- const results=main.getByRole("region",{name:"Matches",exact:true}),row=results.getByRole("listitem").filter({has:page.getByRole("link",{name:/(Genesis|Bereishit) 1:2 · translation$/})});
- const tool=async()=>{await page.goto(home+"/find-replace");await main.getByRole("textbox",{name:"Find",exact:true}).waitFor();};
- await tool();await pick(main.getByRole("combobox",{name:"Translation",exact:true}),/^(Hebrew Bible|Tanakh|Old Testament)/);await pick(main.getByRole("combobox",{name:"Book",exact:true}),/^(Genesis|Bereishit)/);
+ const results=main.getByRole("region",{name:"Matches",exact:true}),row=results.getByRole("listitem").filter({has:page.getByRole("link",{name:/ 1:2 · translation$/})});
+ const tool=async()=>{await page.goto(home+"/find-replace");await see(main.getByRole("textbox",{name:"Find",exact:true}),"the Find & Replace page");};
+ await tool();await pick(main.getByRole("combobox",{name:"Translation",exact:true}),/^(?!New Testament)/,"a translation other than the New Testament");await pick(main.getByRole("combobox",{name:"Book",exact:true}),/^(Genesis|Bereishit)/,"Genesis");
  await main.getByRole("textbox",{name:"Find",exact:true}).fill(word);await main.getByRole("textbox",{name:"Replace with",exact:true}).fill("qareplaced");
  await main.getByRole("button",{name:"Preview matches",exact:true}).click();
- const incomplete=main.getByText(/could not be verified/);await row.first().or(incomplete).first().waitFor({timeout:60000});
+ const incomplete=main.getByText(/could not be verified/),refused=main.getByText(/^(Cannot preview this manuscript|Incomplete preview|The matches could not be loaded|Find & Replace unavailable|Preview changed)/);
+ await see(row.or(incomplete).or(refused),"a match in Genesis 1:2",60000);assert.equal(await refused.count(),0,"the preview was refused");
  if(await incomplete.count())say("Find & Replace NOT CHECKED: this Genesis is incomplete on staging, and the page said so");
  else{
   await row.first().getByRole("checkbox").check();const ticked=await results.getByRole("checkbox",{checked:true}).count();assert.equal(ticked,1,"more than verse 2 is chosen");
   const act=main.getByRole("button",{name:/^Replace \d+$/}),label=await act.innerText();await act.click();await page.getByRole("dialog").getByRole("button",{name:label.trim(),exact:true}).click();
-  await main.getByText(/^\d+ replacements? applied\.$/).waitFor();
-  await page.goto(reader);await verse(2).waitFor();assert((await text(2)).includes("qareplaced"),"the reader does not show the replacement");
-  await tool();await main.getByRole("button",{name:/^Undo last replacement/}).click();await main.getByText("Replacement undone.",{exact:true}).waitFor();
+  await see(main.getByText(/^\d+ replacements? applied\.$/),"the replacement notice");
+  await page.goto(reader);await verse(2).waitFor();assert(/qareplaced/i.test(await text(2)),"the reader does not show the replacement");
+  await tool();await main.getByRole("button",{name:/^Undo last replacement/}).click();await see(main.getByText("Replacement undone.",{exact:true}),"the Undo notice");
   await page.goto(reader);await verse(2).waitFor();assert.equal(await text(2),second,"Undo did not bring back the inherited text");
   say("replaced and undone in inherited text PASS");
  }
+ }catch(error){replaceFailure=error;console.error(`${width}: Find & Replace FAILED, ${safeReason(error)}. The rest is still checked.`);}
 
  let made=[];
  const removeAll=async()=>{
@@ -115,10 +128,10 @@ export async function verifyStagedRelease(page,origin,width,run,mark){
   say("map made and saved PASS");
 
   mark("choose the map and timeline for export");
-  await page.goto(home+"/export");await pick(main.getByRole("combobox",{name:"Export range"}),"Chapter range");await pick(main.getByRole("combobox",{name:"Book",exact:true}),/^Genesis|^Bereishit/);
+  await page.goto(home+"/export");await pick(main.getByRole("combobox",{name:"Export range"}),"Chapter range","a chapter range");await pick(main.getByRole("combobox",{name:"Book",exact:true}),/^Genesis|^Bereishit/,"Genesis to export");
   await main.getByLabel("First chapter").fill("1");await main.getByLabel("Last chapter").fill("1");
   await main.getByRole("button",{name:/^Book Layout/}).click();
-  const box=page.getByRole("group",{name:"Maps and timelines"});for(const kind of [/Map$/,/Timeline$/])await box.getByRole("checkbox",{name:new RegExp(title+".*"+kind.source)}).check();
+  const box=page.getByRole("group",{name:"Maps and timelines"});for(const kind of [/Map$/,/Timeline$/])await box.getByRole("checkbox",{name:new RegExp(title+".*"+kind.source)}).check().catch(()=>assert.fail("the map or timeline is not offered for export"));
   await pick(box.getByRole("combobox",{name:"Map size"}),"Full page");await pick(box.getByRole("combobox",{name:"Timeline detail"}),"Full details");
   await page.locator('input[type=radio][value="both"]').check({force:true});await page.locator('input[type=radio][value="study-facing"]').check({force:true});await fits();
   const download=async(name,intent)=>{
@@ -141,5 +154,6 @@ export async function verifyStagedRelease(page,origin,width,run,mark){
   if(made.length){const left=made.join(" and ");await removeAll().then(()=>say(`${left} removed PASS`),()=>console.error(`${width}: synthetic ${left} "${title}" may remain in ${releaseProject}`));}
  }
  await page.goto(home+"/maps");await main.waitFor();assert.equal(await main.getByText(title,{exact:true}).count(),0,"the map was not removed");
+ if(replaceFailure){mark("Find & Replace on the inherited text");throw replaceFailure;}
  say(`synthetic project ${releaseProject} may be deleted by the release owner`);
 }
