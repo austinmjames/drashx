@@ -9,6 +9,7 @@ import {verifyStagedFindReplace} from "./staging-find-replace-qa.mjs";
 import {verifyStagedStartFrom} from "./staging-start-from-qa.mjs";
 import {verifyStagedNotifications} from "./staging-notifications-qa.mjs";
 import {verifyStagedStatus} from "./staging-status-qa.mjs";
+import {verifyStagedRelease} from "./staging-release-qa.mjs";
 import {verifySettledPhoneCommentary} from "./staging-qa-layout.mjs";
 // Local or GitHub-hosted execution. No static bypass URL, no secrets printed.
 // Vercel Trusted Sources validates short-lived OIDC tokens issued to this exact workflow.
@@ -124,6 +125,7 @@ try{
    if(process.env.DRASHX_QA_FIND_REPLACE==="true")await verifyStagedFindReplace(page,origin,width,process.env.GITHUB_RUN_ID,part=>{step=`${width} Find & Replace, ${part}`;});
    if(process.env.DRASHX_QA_EDITION_METADATA==="true")await verifyStagedEditionMetadata(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`,part=>{step=`${width} Edition metadata, ${part}`;});
    if(process.env.DRASHX_QA_START_FROM==="true")await verifyStagedStartFrom(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`,part=>{step=`${width} Start from a translation, ${part}`;});
+   if(process.env.DRASHX_QA_RELEASE==="true")await verifyStagedRelease(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`,part=>{step=`${width} Release #768, ${part}`;});
    if(process.env.DRASHX_QA_STATUS==="true")await verifyStagedStatus(page,origin,width,part=>{step=`${width} Followed status, ${part}`;});
    if(process.env.DRASHX_QA_NOTIFICATIONS==="true")await verifyStagedNotifications(page,origin,width,part=>{step=`${width} Notifications, ${part}`;});
    // Neither needs the avatar maker, so neither depends on the icon check.
