@@ -20,7 +20,7 @@ async function Content({searchParams,resource}:Props){
  const {entities}=researchCatalog();const places=mapPlaces(entities);
  const place=typeof query.place==="string"?entityIdFromSlug(query.place):null;
  const refs=(ids:readonly string[])=>ids.flatMap(id=>{const [code,ch,verse]=id.split("."),book=findCatalogBook(code);return !book?[]:[{id,href:`/read/${book.slug}/${ch}?v=${verse}&resume=0`,label:`${readerBookName(account.readerNaming,book.slug,book.title)} ${ch}:${verse}`}];});
- const events=linkDates(inDateOrder<TimelineEvent&{refs:readonly string[];place:string|null}>([...historicalEvents.map(e=>({id:e.id,title:e.title,startYear:e.startYear,endYear:e.endYear,approximate:"approximate" in e&&e.approximate,traditional:false,tradition:null,period:e.period,description:e.description,placeName:null,place:e.place,sources:[{label:e.citation.attribution,url:e.citation.url}],refs:e.refs as readonly string[]})),
+ const events=linkDates(inDateOrder<TimelineEvent&{refs:readonly string[];place:string|null}>([...historicalEvents.map(e=>({id:e.id,title:e.title,startYear:e.startYear,endYear:e.endYear,approximate:"approximate" in e&&e.approximate,traditional:false,tradition:null,period:e.period,description:e.description,placeName:null,place:e.place,sources:[{label:`${e.citation.attribution}, ${e.citation.title}`,url:e.citation.url,license:e.citation.license}],refs:e.refs as readonly string[]})),
   ...shownInventories().flatMap(inventoryEvents).map(e=>({...e,place:null}))]));
  const tradition=await loadOpeningTradition([...new Set(events.flatMap(e=>e.tradition??[]))]);
  const view=resource??(query.view==="timeline"?"timeline":"map");

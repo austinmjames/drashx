@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {historicalEvents} from "../lib/research-timelines";
-import type {EventInventory} from "../lib/event-inventory";
-import {eventDate,everyEvent,filtersOn,findEvents,linkDates,hebrewYears,inDateOrder,inventoryEvents,nearestEvent,parseYear,timelineTimes,type TimelineEvent} from "../lib/timeline-search";
+import  {eventInventoryIssues,type EventInventory} from "../lib/event-inventory";
+import {eventDate,everyEvent,filtersOn,findEvents,linkDates,hebrewYears,inDateOrder,inventoryEvents,nearestEvent,parseYear,timelineTimes,timelineAvailableTags,timelineLongDetail,type TimelineEvent} from "../lib/timeline-search";
 import {timelineEventKind,timelineEventKindLabels} from "../lib/timeline-event-kind";
 import {openingTradition} from "../lib/timeline-religion";
 const inventory=inventoryEvents(JSON.parse(readFileSync("data/research/event-inventory.json","utf8")) as EventInventory);
@@ -47,4 +47,28 @@ const many=Array.from({length:3000},(_,i)=>({...all[i%all.length],id:`event:n-${
 for(const [title,kind] of [["Birth of Enoch","birth"],["Death of Sarah","death"],["Judah Maccabee is killed","death"],["Abinadi is put to death","death"],["Reign of Herod the Great","ruler"],["Rome names Herod king","ruler"],["Simon is made high priest and ruler","ruler"],["Destruction of the Second Temple","destruction"],["Maccabean revolt","revolt"],["Battle of Badr","conflict"],["Moses receives the commandments","law"],["Prophecy of Isaiah","prophet"],["Council of Nicaea","council"],["The Exodus","journey"],["Fall of Samaria","event"],["Hillel and Shammai","event"],["Creation","event"]])
  assert.equal(timelineEventKind(title),kind,title);
 assert(Object.values(timelineEventKindLabels).every(label=>label.length>0));
+
+// Optional reviewed details and tags: no data invention or duplicate paragraphs.
+const fixture:EventInventory={sources:{"synthetic":{title:"Fixture",author:"Fixture",year:1900,url:"https://example.invalid",license:"Fixture",standpoint:"Fixture"}},events:[{id:"event:synthetic-detail",tradition:"christian",title:"Synthetic test event",startYear:100,endYear:100,dating:"recorded",place:null,description:"Short summary.",detail:"Expanded synthetic detail refers to a manuscript. This verifies that reviewed plain text can be searched.",tags:["science & tech","cultural & social"],refs:[],evidence:[{source:"synthetic",text:"100 fixture year"}]}]};
+assert.deepEqual(eventInventoryIssues(fixture,()=>undefined),[]);
+const projected=inventoryEvents(fixture);assert.equal(projected[0].detail,fixture.events[0].detail);assert.deepEqual(projected[0].tags,["science & tech","cultural & social"]);
+assert.equal(timelineLongDetail(projected[0]),fixture.events[0].detail);
+assert.equal(timelineLongDetail({...projected[0],detail:" Short summary. "}),null);
+assert.equal(timelineLongDetail({...projected[0],detail:undefined}),null);
+assert.deepEqual(timelineAvailableTags(projected),["science & tech","cultural & social"]);
+assert.equal(findEvents(projected,"manuscript").length,1);
+assert.equal(findEvents(projected,"science").length,1);
+assert.equal(findEvents(projected,"",{...everyEvent,tag:"science & tech"}).length,1);
+assert.equal(findEvents(projected,"",{...everyEvent,tag:"birth"}).length,0);
+assert.equal(filtersOn({...everyEvent,tag:"science & tech"}),1);
+assert.deepEqual(timelineAvailableTags(all),[]);
+assert.equal(timelineEventKind("A new method",["science & tech"]),"science");
+assert.equal(timelineEventKind("A new law",["law"]),"law");
+assert.equal(timelineEventKind("An unknown event",["disasters & crisis"]),"crisis");
+assert.equal(timelineEventKind("Reign of Herod",["political"]),"ruler");
+const detailMutations:((x:EventInventory["events"][number])=>void)[]=[x=>{x.detail="x".repeat(401);},x=>{x.detail="<b>HTML</b>";},x=>{x.detail="This single sentence is long enough to meet the character limit but should still fail.";},x=>{x.detail="This text has two sentences.\nA line break remains invalid.";},x=>{x.tags=["law","law"];},x=>{x.tags=["traditional date"];},x=>{x.tags=["theology"];},x=>{x.tags=["invented" as never];}];
+for(const mutate of detailMutations){
+ const bad=structuredClone(fixture);mutate(bad.events[0]);assert(eventInventoryIssues(bad,()=>undefined).length);
+}
+
 console.log("Timeline search: words, years in both calendars, no year 0, undated last PASS");

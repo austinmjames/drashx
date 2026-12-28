@@ -4,6 +4,12 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### More Hebrew Bible events
+Branch `claude/timeline-bible-events`, stacked on `claude/timeline-descriptions` (#695). 33 events in `data/research/jewish-events-4.json`, from the end of the flood to Shishak's raid. Each year is counted from a live event by the number of years a verse gives, except the binding of Isaac, where Ginzberg gives Isaac's age. Topics came partly from the owner's master list; none of its text or dates was used. Approved by Austin on December 27. Migration `20261228020000` adds the 33 ids to the registry, so apply it before or with the release, after `20261228010000`.
+
+### Longer timeline descriptions, first set
+Branch `claude/timeline-descriptions` (#695). Two or three sentences for 44 Jewish and biblical events, each with the verses that support it, in `data/research/event-details.json`, and one new undated rabbinic account, Bava ben Buta and Herod (Bava Batra 3b–4a). Approved by Austin on December 27. The one-line description stays the preview; #782 shows the longer `detail` in an opened card. Migration `20261228010000` adds the new event's id, so apply it before or with the release. Checks: every verse exists, every Talmud quotation was found in the source, and each event can be copied, exported and published.
+
 ### Map sizes and a drawn timeline in exports
 Branch `claude/research-print-layouts`, stacked on `claude/maps-timeline-release`. No migration. A project map prints as a half page (default), a full page, or a full page turned sideways, framed and zoomed to its places. Only places whose names are not on the map are listed under it. A timeline prints as a line down the page, continuing over as many pages as it needs, with titles and dates (default) or full details. Coordinates, notes and sources gather in one "Map and timeline sources" section at the back. PDF, Word and EPUB share the choices; Word prints the timeline as dated lines, and EPUB keeps maps upright. Verified by `verify-project-research-print.ts`, `verify-world-map.ts`, `verify-research-events.ts` and `verify-printed-research-appendices.mjs`, and by real exports from the export page. (#724, #332)
 
