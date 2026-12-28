@@ -14,7 +14,8 @@ type SitemapFile = (typeof sitemapFiles)[number];
 // Only significant page, catalog, or library changes should move these dates.
 // Legal dates come from each document version, not from the time of a request.
 const pageDates = {
-  "/": "2026-12-15",
+  "/": "2026-12-27",
+  "/features": "2026-12-27",
   "/pricing": "2026-12-15",
   "/for/authors": "2026-12-24",
   "/for/translators": "2026-12-24",

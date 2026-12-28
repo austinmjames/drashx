@@ -113,7 +113,7 @@ for (const [route, heading] of routes.filter(([route]) => !only || route === onl
       // Observe a real, non-networking control after paint; this one scripted
       // interaction is only a lab responsiveness proxy, never field INP.
       const control = route === "/"
-        ? page.getByText("What is DrashX?",{exact:true})
+        ? page.getByText("What can I do with DrashX?",{exact:true})
         : page.getByRole("combobox",{name:"Search DrashX",exact:true});
       await control.tap();
       await page.waitForTimeout(400);

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import {BookOpen, ChevronLeft, ChevronRight, ExternalLink} from "lucide-react";
+import {ChevronLeft, ChevronRight} from "lucide-react";
 import {useState} from "react";
 
 const PATH = "/marketing/dxt-genesis";
@@ -70,8 +70,6 @@ export function MarketingStudyBook() {
       </div>
     </div>
     <figcaption className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-xs leading-5 text-fg-secondary">
-      <span>Genesis · A DrashX Study Edition · Sample cover and interior</span>
-      <a href={`${PATH}/genesis-study-edition.pdf`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-9 items-center gap-1 font-semibold underline underline-offset-4"><BookOpen className="size-4"/> Open full 211-page PDF <ExternalLink className="size-3"/></a>
       <span className="basis-full">DXT 2026 · Hebrew text: <a className="underline" href="https://github.com/openscriptures/morphhb">Open Scriptures Hebrew Bible</a> (<a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adapted for continuous reading. Sample commentary is draft editorial material.</span>
     </figcaption>
   </figure>;

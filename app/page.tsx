@@ -19,18 +19,23 @@ import { currentUser } from "@/lib/supabase/server";
 export const metadata = publicMetadata(homeTitle, homeDescription, "/", homeShareImage, homeShareAlt);
 
 const availableWorks = new Set(publicBooks().filter(book => book.chapters.length > 0).map(book => book.work));
-const scriptureAvailability = "Read the Hebrew Bible and Greek New Testament alongside their English editions (JPS 1917 and the World English Bible)."
-  + (availableWorks.has("book-of-mormon") ? " The Book of Mormon is available in historical English editions." : "")
-  + (availableWorks.has("quran") ? " The Quran is available in Arabic with a read-only English reference translation." : "");
+const faiths = ["Judaism", "Christianity (including Catholic and Protestant traditions)",
+  ...(availableWorks.has("book-of-mormon") ? ["Latter-day Saints"] : []),
+  ...(availableWorks.has("quran") ? ["Islam"] : [])];
+const faithList = new Intl.ListFormat("en", {style:"long", type:"conjunction"}).format(faiths);
+const scriptureAvailability = `DrashX welcomes readers from ${faithList}. Explore the Hebrew Bible and New Testament in their original languages and English.`
+  + (availableWorks.has("book-of-mormon") ? " Read historical English editions of the Book of Mormon." : "")
+  + (availableWorks.has("quran") ? " Study the Quran in Arabic alongside English reference translations." : "");
 const heroTitle = "Study. Write. Collaborate. Print.";
 const heroDescription = "Turn the notes in your margins into a book worth sharing. Study Scripture, write commentary, work with others and prepare your manuscript in one place.";
 
 const faq = [
-  { question:"What is DrashX?", answer:"DrashX is a Scripture-study workspace for reading texts, writing verse-linked commentary, and editing translations where the edition permits it." },
-  { question:"Which texts can I read?", answer:scriptureAvailability },
-  { question:"Can other people work on my project?", answer:"Yes. Invite collaborators to a project and choose whether they can view or edit. Notes stay in the project unless you choose to share them." },
-  { question:"Does it cost anything to start?", answer:"You can read without an account. The Free and Pro tiers shown on the pricing page are planned and are not in effect." },
-  { question:"Can I export my work?", answer:"Yes. Open Export PDF from Project Details on a computer or tablet to choose what to include, then preview and download your PDF." },
+  { question:"What can I do with DrashX?", answer:"Study Scripture, capture your insights, write commentary, work with other readers and turn your research into a book. Everything stays together in one workspace." },
+  { question:"What religions are supported?", answer:scriptureAvailability },
+  { question:"What does free give me?", answer:"Read and search the library without an account. With a free account, you can start projects, write commentary, invite collaborators and export your work as a PDF. There is no billing today; Pro is coming later." },
+  { question:"Can I write a book with other people?", answer:"Yes! Invite coauthors, editors or reviewers. Decide who can view or edit your project, discuss passages together and keep your work private unless you choose to share it." },
+  { question:"Can I make my own translation?", answer:"Yes. For supported Bible texts, choose a translation to start from and edit the wording as you study, with the original text beside you." },
+  { question:"Can I turn my notes into a printed book?", answer:"Yes. On a computer or tablet, create a formatted PDF with Scripture, your commentary, footnotes and credits, ready to share or prepare for print." },
 ] as const;
 const faqData = {
   "@context":"https://schema.org",
@@ -53,7 +58,7 @@ function MarketingHomeSkeleton() {
           <div className={`relative ${heroHeadingClass}`}><span className="invisible">{heroTitle}</span><div className="absolute inset-0 flex flex-col justify-evenly gap-2"><Skeleton className="mx-auto h-[0.8em] w-[90%]" /><Skeleton className="mx-auto h-[0.8em] w-[64%]" /></div></div>
           <div className={`relative ${heroDescriptionClass}`}><span className="invisible">{heroDescription}</span><div className="absolute inset-0 flex flex-col justify-evenly gap-2"><Skeleton className="h-4 w-full" /><Skeleton className="mx-auto h-4 w-4/5" /></div></div>
           <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-3"><ProjectActionPlaceholder /><Skeleton className="h-12 w-[9.5rem] max-w-full rounded-full" /></div>
-          <Skeleton className="mt-3 h-6 w-48 max-w-full" />
+          <div className="mt-3 flex flex-wrap items-center gap-2"><Skeleton className="h-11 w-36 max-w-full rounded-full" /><Skeleton className="h-11 w-44 max-w-full rounded-full" /></div>
         </div>
         <Skeleton className="aspect-[5/4] w-full rounded-[2rem] sm:aspect-[3/2]" />
       </div>
@@ -108,7 +113,7 @@ function MarketingHome() {
             <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-3">
               <Suspense fallback={<><ProjectActionPlaceholder /><Skeleton className="h-11 w-28 max-w-full rounded-full" /></>}><ProjectAction showGuestLogin /></Suspense>
             </div>
-            <p className="mt-3 text-sm leading-6 text-fg-secondary-elevated"><Link href="/browse" className="inline-flex min-h-11 items-center rounded-lg px-2 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">Read without an account</Link></p>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm leading-6 text-fg-secondary-elevated"><Link href="/features" prefetch={false} className={accountSecondaryButtonClass}>View all features <ArrowRight aria-hidden="true" className="size-4 shrink-0" /></Link><Link href="/browse" className="inline-flex min-h-11 items-center rounded-lg px-2 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">Read without an account</Link></div>
           </div>
           <MarketingHeroPhoto/>
         </div>

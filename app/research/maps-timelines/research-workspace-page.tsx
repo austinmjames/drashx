@@ -4,7 +4,7 @@ import {Skeleton} from "@/app/components/skeleton";
 import {researchCatalog} from "@/lib/research-entity-catalog";
 import {entityIdFromSlug} from "@/lib/research-entities";
 import {mapPlaces,type MapRegion} from "@/lib/research-maps";
-import {historicalEvents,narrativeSections} from "@/lib/research-timelines";
+import {historicalEvents} from "@/lib/research-timelines";
 import {findCatalogBook} from "@/lib/scripture";
 import {loadAccountShell} from "@/lib/account-shell";
 import {readerBookName} from "@/lib/reader-names";
@@ -24,6 +24,6 @@ async function Content({searchParams,resource}:Props){
   ...shownInventories().flatMap(inventoryEvents).map(e=>({...e,place:null}))]));
  const tradition=await loadOpeningTradition([...new Set(events.flatMap(e=>e.tradition??[]))]);
  const view=resource??(query.view==="timeline"?"timeline":"map");
- return <MapsTimelines resource={resource} initialTradition={tradition} canAddEvents={process.env.DRASHX_PROJECT_TIMELINES_ENABLED==="1"} canSave={process.env.DRASHX_PROJECT_MAPS_ENABLED==="1"} key={JSON.stringify([view,place,tradition])} world={mapWorld.world as MapRegion} regions={mapLand.regions as MapRegion[]} places={places} initialPlace={place&&places.some(p=>p.id===place)?place:null} initialView={view} events={events.map(e=>({...e,refs:refs(e.refs)}))} narratives={narrativeSections.map(e=>({...e,refs:refs(e.refs)}))}/>;
+ return <MapsTimelines resource={resource} initialTradition={tradition} canAddEvents={process.env.DRASHX_PROJECT_TIMELINES_ENABLED==="1"} canSave={process.env.DRASHX_PROJECT_MAPS_ENABLED==="1"} key={JSON.stringify([view,place,tradition])} world={mapWorld.world as MapRegion} regions={mapLand.regions as MapRegion[]} places={places} initialPlace={place&&places.some(p=>p.id===place)?place:null} initialView={view} events={events.map(e=>({...e,refs:refs(e.refs)}))}/>;
 }
 export function ResearchWorkspacePage(props:Props){return <Suspense fallback={<main className={pageFrame("workspace")} aria-busy="true"><Skeleton className="h-11 w-56"/><Skeleton className="aspect-[5/4] w-full sm:aspect-[8/5] lg:aspect-auto lg:h-[calc(100dvh-13rem)] lg:min-h-[30rem]"/></main>}><Content {...props}/></Suspense>;}

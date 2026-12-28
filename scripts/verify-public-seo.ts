@@ -13,7 +13,7 @@ for (const entries of groups) {
   assert(entries.every(({ lastmod }) => !Number.isNaN(Date.parse(lastmod))));
 }
 const paths = groups.flat().map(({ path }) => path);
-for (const path of ["/for/authors", "/for/translators", "/for/readers", "/pricing", "/help/user-guide", "/help/keyboard-shortcuts", "/read/sections", ...LEGAL_DOCUMENTS.map(doc => `/legal/${doc.slug}`)]) {
+for (const path of ["/features", "/for/authors", "/for/translators", "/for/readers", "/pricing", "/help/user-guide", "/help/keyboard-shortcuts", "/read/sections", ...LEGAL_DOCUMENTS.map(doc => `/legal/${doc.slug}`)]) {
   assert(paths.includes(path), "missing public route " + path);
 }
 assert.equal(sitemapIndexResponse().headers.get("Content-Type"), "application/xml; charset=utf-8");

@@ -8,7 +8,6 @@ export function MarketingHeroPhoto(){
   return <figure className="relative min-w-0 overflow-hidden rounded-[1.5rem] bg-md-surface-container shadow-sm sm:rounded-[2rem]">
     <Image src={ASSETS+"/hero.webp"} alt="A reader studying a printed book and writing at a laptop in a sunlit home study" width={1440} height={960}
       sizes="(max-width: 1023px) 95vw, 52vw" unoptimized priority className="block aspect-[5/4] h-auto w-full object-cover object-center sm:aspect-[3/2]"/>
-    <figcaption className="absolute bottom-4 left-4 rounded-full bg-black/55 px-3 py-2 text-[0.7rem] font-medium tracking-wide text-white backdrop-blur-sm sm:bottom-5 sm:left-5">Make space for deeper study.</figcaption>
   </figure>;
 }
 
@@ -28,7 +27,6 @@ function Phone(){
         <Image unoptimized src={ASSETS+"/study-phone.webp"} width={188} height={400} alt="Actual DrashX mobile reader showing Genesis in Hebrew and English with verse-linked notes" className="block h-auto w-full" />
       </div>
     </div>
-    <figcaption className="mt-5 text-center text-xs text-fg-secondary">Study on your phone.</figcaption>
   </figure>;
 }
 function Laptop(){
@@ -43,7 +41,6 @@ function Laptop(){
     <div className="relative h-[1.1rem] w-full rounded-b-[45%] rounded-t-[0.2rem] bg-gradient-to-b from-[#c1c3c7] via-[#979ba0] to-[#4d5057] shadow-[0_26px_30px_-8px_rgba(0,0,0,.5)]" aria-hidden="true">
       <div className="absolute left-[42%] top-0 h-[38%] w-[16%] rounded-b-md bg-[#72767b]"/>
     </div>
-    <figcaption className="mt-6 text-center text-xs text-fg-secondary">Illustrative collaborators, actual DrashX controls.</figcaption>
   </figure>;
 }
 
@@ -75,7 +72,7 @@ export function MarketingWorkflow(){
       </div>
       <div className="min-w-0 px-3 py-7 sm:px-6 sm:py-10 lg:order-1"><Laptop/></div>
     </div>
-    <div className="mt-5 border-t border-border-subtle px-0 py-9 sm:px-6 sm:py-12">
+    <div id="book-preview" className="mt-5 scroll-mt-24 border-t border-border-subtle px-0 py-9 sm:px-6 sm:py-12">
       <div className="mx-auto mb-8 max-w-[37rem] px-3 text-center">
         <p className="text-xs font-semibold uppercase tracking-[.16em] text-fg-secondary">03 / Print</p>
         <h3 className="mt-3 font-display text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">From your margins to the printed page.</h3>

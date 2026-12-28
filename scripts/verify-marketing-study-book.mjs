@@ -8,9 +8,10 @@ import bundled from "@sparticuz/chromium";
 import {chromium} from "playwright-core";
 const dest=process.argv[2];assert(dest);
 const api=createServer((req,res)=>{res.setHeader("Content-Type","application/json");res.end("[]");});
-api.listen(4999,"127.0.0.1");await once(api,"listening");
+const apiPort=Number(process.env.DRASHX_FIXTURE_API_PORT)||4999;
+api.listen(apiPort,"127.0.0.1");await once(api,"listening");
 const base="http://127.0.0.1:4764";
-const app=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p","4764"],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:4999",NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture",DRASHX_PUBLIC_METRICS_ENABLED:"0"},stdio:"inherit"});
+const app=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p","4764"],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+apiPort,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture",DRASHX_PUBLIC_METRICS_ENABLED:"0"},stdio:"inherit"});
 let browser;
 try{
  let ready=false;for(let i=0;i<80&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(3000)})).ok;}catch{}if(!ready)await sleep(150);}assert(ready);
@@ -22,6 +23,8 @@ try{
   await page.goto(base+"/");
   await page.getByRole("heading",{name:"Study. Write. Collaborate. Print.",exact:true}).waitFor();
   await page.getByRole("link",{name:"Read without an account"}).waitFor();
+  for(const retired of ["Study on your phone.","Illustrative collaborators, actual DrashX controls.","Make space for deeper study."])assert.equal(await page.getByText(retired,{exact:true}).count(),0,`Retired image caption: ${retired}`);
+  for(const device of [/Actual DrashX mobile reader/,/Actual DrashX desktop editor/,/A reader studying a printed book/])assert.equal(await page.getByRole("img",{name:device}).count(),1,"Device and hero imagery retained with alternative text");
   const book=page.getByRole("figure",{name:"Interactive Genesis Study Edition sample"});
   await book.scrollIntoViewIfNeeded();
   const next=book.getByRole("button",{name:"Next book preview"});
@@ -50,11 +53,27 @@ try{
   for(const el of await imgs.all()) if(await el.isVisible()) await el.scrollIntoViewIfNeeded();
   await page.waitForFunction(()=>Array.from(document.querySelectorAll('img[src^="/marketing/dxt-genesis"]')).filter(x=>x.getClientRects().length>0).every(x=>x.complete&&x.naturalWidth>0));
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
-  assert.equal(await book.getByRole("link",{name:"Open full 211-page PDF"}).getAttribute("href"),"/marketing/dxt-genesis/genesis-study-edition.pdf");
+  assert.equal(await book.getByRole("link",{name:/\bPDF\b|Download sample/i}).count(),0,"interactive sampler exposes no PDF download");
+  assert.equal(await book.getByRole("link",{name:"Open Scriptures Hebrew Bible"}).count(),1,"Source attribution retained");
+  const faq=page.getByRole("region",{name:"Common questions"}),details=faq.locator("details");
+  const structured=(await page.locator('script[type="application/ld+json"]').allTextContents()).map(text=>JSON.parse(text)).find(x=>x["@type"]==="FAQPage");
+  assert.equal(structured.mainEntity.length,6);
+  assert.deepEqual(await details.locator("summary").allTextContents(),["What can I do with DrashX?","What religions are supported?","What does free give me?","Can I write a book with other people?","Can I make my own translation?","Can I turn my notes into a printed book?"]);
+  for(const [i,entry] of structured.mainEntity.entries()){
+   assert.equal((await details.nth(i).locator("summary").innerText()).trim(),entry.name);
+   assert.equal((await details.nth(i).locator("p").textContent()).trim(),entry.acceptedAnswer.text);
+  }
+  assert.match(structured.mainEntity[1].acceptedAnswer.text,/Judaism.*Christianity.*Latter-day Saints.*Islam.*Hebrew Bible.*New Testament.*Book of Mormon.*Quran/);
+  assert.match(structured.mainEntity[2].acceptedAnswer.text,/without an account.*free account.*collaborators.*PDF.*no billing today.*Pro is coming later/);
+  await details.nth(2).locator("summary").focus();await page.keyboard.press("Enter");assert(await details.nth(2).evaluate(el=>el.open));
+  await page.keyboard.press("Enter");assert(!(await details.nth(2).evaluate(el=>el.open)));
+
+  assert.equal(await page.locator('a[href="/marketing/dxt-genesis/genesis-study-edition.pdf"]').count(),0);
+  assert.equal((await page.request.get(base+"/marketing/dxt-genesis/genesis-study-edition.pdf")).status(),404,"retired direct sample PDF path must not be served");
   await page.evaluate(()=>scrollTo(0,0));await page.evaluate(()=>document.fonts.ready);
   await page.screenshot({path:join(dest,"home-"+width+".png"),fullPage:true});
   await book.scrollIntoViewIfNeeded();await book.screenshot({path:join(dest,"book-"+width+".png")});
   assert.deepEqual(errs,[]);await page.close();
-  console.log(width,"hero, device frames, five-stop preview, cover, side switching, keyboard, bounds, lazy loading, PDF link, no overflow PASS");
+  console.log(width,"hero, device frames, five-stop preview, cover, side switching, keyboard, bounds, lazy loading, no downloadable sample, no overflow PASS");
  }
 } finally {await browser?.close();app.kill();api.close();}

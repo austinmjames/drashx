@@ -76,13 +76,16 @@ try {
     if(user) {
       await page.getByRole("main").getByRole("heading",{level:1,name:readerHeading,exact:true}).waitFor({timeout:10000});
       console.log(width+"px: signed-in reader landing preserved ("+user.role+").");
+      await page.goto(base+"/features");
+      const signedFeatureAction=page.getByRole("main").getByRole("link",{name:"Start a project",exact:true}).first();await signedFeatureAction.waitFor();
+      assert.equal(await signedFeatureAction.getAttribute("href"),"/projects/new","signed-in visitor starts a project without going through registration");
       await context.clearCookies();
       await page.goto(base);
     }
     const main=page.getByRole("main");
     assert.equal(await main.getByText("Supabase is not configured.",{exact:false}).count(),0,"runtime fixture configuration must not inherit the static build warning");
-    assert.equal(await main.getByRole("heading",{level:1}).textContent(),"Write Bible commentary beside the text.");
-    assert(await main.getByText("For biblical authors and translators",{exact:true}).isVisible());
+    assert.equal(await main.getByRole("heading",{level:1}).textContent(),"Study. Write. Collaborate. Print.");
+    assert(await main.getByText("A workspace for Scripture study and writing",{exact:true}).isVisible());
     const ctas=main.getByRole("link",{name:"Start a project",exact:true});
     await ctas.first().waitFor();
     assert.equal(await ctas.count(),2);
@@ -90,13 +93,13 @@ try {
       assert.equal(await cta.getAttribute("href"),"/register?next=%2Fprojects%2Fnew");
       assert(await cta.evaluate(el=>el.getBoundingClientRect().height>=44));
     }
-    assert.equal(await main.locator("img,video,figure,[data-book-preview]").count(),0,"homepage must have no screenshots or book previews");
-    const featureRegion=main.getByRole("region",{name:"What you can do"});
-    for(const title of ["Read","Write","Publish"])assert(await featureRegion.getByRole("heading",{name:title,exact:true}).isVisible());
+    assert.equal(await main.getByRole("figure",{name:"Interactive Genesis Study Edition sample"}).count(),1,"homepage retains the interactive book");
+    const featureRegion=main.getByRole("region",{name:"Make Scripture study into something you can share."});
+    for(const title of ["Study","Write","Collaborate","Print"])assert(await featureRegion.getByRole("heading",{name:title,exact:true}).isVisible());
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
     assert.equal(await main.getByRole("navigation",{name:"Explore DrashX features"}).count(),0);
-    await ctas.first().focus();
-    assert(await ctas.first().evaluate(link=>getComputedStyle(link).outlineStyle!=="none"));
+    await page.keyboard.press("Tab");await ctas.first().focus();
+    assert(await ctas.first().evaluate(link=>link.matches(":focus-visible")&&getComputedStyle(link,"::before").outlineStyle!=="none"),"shared pill keyboard focus outline remains visible");
     const json = await page.locator('script[type="application/ld+json"]').allTextContents();
     const structured = json.map(text=>JSON.parse(text));
     assert.equal(structured.filter(o=>o["@type"]==="Organization").length,1);
@@ -105,9 +108,11 @@ try {
     const faq = structured.find(o=>o["@type"]==="FAQPage");
     const details = main.getByRole("region",{name:"Common questions"}).locator("details");
     assert.equal(faq.mainEntity.length,await details.count());
-    const availability=faq.mainEntity.find(entry=>entry.name==="Which texts can I read?").acceptedAnswer.text;
+    const availability=faq.mainEntity.find(entry=>entry.name==="What religions are supported?").acceptedAnswer.text;
     assert(availability.includes("Book of Mormon"));
-    assert(availability.includes("Quran") && availability.includes("read-only English reference translation"));
+    assert(availability.includes("Quran") && availability.includes("English reference translations"));
+    assert.match(availability,/Judaism.*Christianity.*Latter-day Saints.*Islam/);
+    assert.match(faq.mainEntity.find(entry=>entry.name==="What does free give me?").acceptedAnswer.text,/without an account.*free account.*no billing today.*Pro is coming later/);
     assert(!/Doctrine and Covenants|Pearl of Great Price/.test(availability));
     for(const [index,entry] of faq.mainEntity.entries()){
       const disclosure = details.nth(index);
@@ -129,12 +134,13 @@ try {
     }
     assert.equal(await main.getByRole("heading",{name:"See commentary in action"}).count(),0);
     assert.equal(await main.getByRole("heading",{name:"See what a book can look like"}).count(),0);
-    assert.deepEqual(mediaRequests,[],"no marketing image or video requests");
+    assert(mediaRequests.some(url=>url.includes("hero.webp")),"hero image requested");
+    assert(mediaRequests.every(url=>!url.includes("genesis-study-edition.pdf")),"no sample PDF requests");
     assert.deepEqual(failures,[]);
     await ctas.first().blur();
     if(process.env.DRASHX_HOME_SHOTS)await page.screenshot({path:process.env.DRASHX_HOME_SHOTS+"/homepage-"+width+".png",fullPage:true});
     await context.close();
-    console.log(width+"px "+theme+": no marketing media, accessibility, and guest path verified.");
+    console.log(width+"px "+theme+": marketing preview, FAQ, accessibility, and guest path verified.");
   }
   const guest=await browser.newPage();
   await guest.goto(base);
