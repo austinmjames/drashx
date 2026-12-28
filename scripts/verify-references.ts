@@ -1,8 +1,10 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { PARASHOT } from "../data/parashot";
+import { quranSurahs, matchingQuranSurahs, parseQuranLookup } from "../lib/quran-reference";
+import { projectPassageHref } from "../lib/project-passage";
 import { READER_DIVISIONS } from "./catalog";
-import { parseHebrewNumber, parseReference, searchReferences } from "../lib/references";
+import { parseHebrewNumber, parseReference, referenceHref, searchReferences } from "../lib/references";
 
 function assert(condition: boolean, message: string) {
   if (!condition) throw new Error(message);
@@ -28,6 +30,31 @@ function expectRef(
 function main() {
   expectRef("Gen 1:1", "Gen", 1, 1);
   expectRef("Al-Baqarah 2:255", "S002", 2, 255);
+  // Canonical surah numbers are not chapter 1 within a synthetic book.
+  for (const surah of quranSurahs) {
+    const catalog = JSON.parse(readFileSync(path.join(process.cwd(),"data/texts/quran",surah.slug+".json"),"utf8"));
+    assert(catalog.verses.length===surah.ayahs, `${surah.title} ayah count`);
+    assert(catalog.verses.every((verse:{chapter:number;number:number},index:number)=>verse.chapter===surah.number&&verse.number===index+1), "Quran source address");
+    for (const query of [surah.title,surah.arabic,`Quran ${surah.number}`,`Surah ${surah.english}`]) {
+      expectRef(query,surah.osis,surah.number,null,null);
+      assert(referenceHref(parseReference(query)!)===`/read/${surah.slug}/${surah.number}`, "Surah canonical href");
+    }
+    expectRef(`Quran ${surah.number}:${surah.ayahs}`,surah.osis,surah.number,surah.ayahs);
+    assert(parseReference(`Quran ${surah.number}:${surah.ayahs+1}`)===null,"Reject out of range ayah");
+    assert(parseQuranLookup(`${surah.number}:1`,true)?.surah.slug===surah.slug,"Scoped numeric lookup");
+    assert(matchingQuranSurahs(surah.arabic).some(row=>row.slug===surah.slug),"Arabic browse search");
+  }
+  expectRef("Quran 2:255","S002",2,255);
+  expectRef("سورة البقرة ٢:٢٥٥","S002",2,255);
+  expectRef("Al Baqara 255","S002",2,255);
+  expectRef("Quran The Cow","S002",2,null,null);
+  expectRef("Qur'an ۲:۲۵۵-۲۵۶","S002",2,255,256);
+  assert(parseReference("Quran 2:255-287")===null,"Reject range beyond surah");
+  assert(parseReference("Al-Baqarah 3:255")===null,"Reject mismatched surah");
+  assert(parseReference("2:255")===null,"Unscoped numbers are not implicitly Quran");
+  assert(projectPassageHref("example","al-baqarah",2,255,256)==="/projects/example/commentary/al-baqarah/2?v=255-256#verse-number-255","Project Quran range");
+  assert(quranSurahs.length===114 && quranSurahs.reduce((sum,row)=>sum+row.ayahs,0)===6236,"Complete canonical Quran lookup");
+
   expectRef("Doctrine and Covenants 76:22", "DC", 76, 22);
   expectRef("1 Nephi 1:1", "1Ne", 1, 1);
   expectRef("gen 1", "Gen", 1, null, null);

@@ -22,8 +22,8 @@ export function readerLocation(pathname: string) {
   }
 }
 
-export function chapterDestination(project: string | undefined, book: string, chapter: number, verse?: number) {
-  return project ? projectPassageHref(project, book, chapter, verse) : publicPassageHref(book, chapter, verse);
+export function chapterDestination(project: string | undefined, book: string, chapter: number, verse?: number, end?:number) {
+  return project ? projectPassageHref(project, book, chapter, verse,end) : publicPassageHref(book, chapter, verse,end);
 }
 
 export function numberedChapterDestination(project: string | undefined, book: string, chapter: number, numbering: VerseNumbering) {

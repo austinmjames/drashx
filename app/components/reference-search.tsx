@@ -13,10 +13,11 @@ import { ReaderBrowser, browserChoice as choice, type BrowsePosition } from "@/a
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { bookRef } from "@/lib/library";
 import { PROJECT_READER_SELECTION, READER_VISIBLE_REFERENCE, projectPassageHref } from "@/lib/project-passage";
-import { browserStart, numberedChapterDestination, numberedChapterIndex, readerLocation, type ChapterIndex } from "@/lib/reader-navigation";
+import { browserStart, chapterDestination, numberedChapterDestination, numberedChapterIndex, readerLocation, type ChapterIndex } from "@/lib/reader-navigation";
 import { displayedVerseAddresses, type VerseNumbering } from "@/lib/verse-numbering";
 import { readerBookName, type ReaderNaming } from "@/lib/reader-names";
 import { typedProjectReference } from "@/lib/project-numbered-reference";
+import { parseQuranLookup } from "@/lib/quran-reference";
 import { referenceHref, referenceLabel, searchReferences } from "@/lib/references";
 import { hasRelatedPassages, relatedPassagesHref } from "@/lib/related-passages";
 import { findCollections } from "@/lib/collection-search";
@@ -75,7 +76,9 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
   const {query: term, type: effectiveType, peopleShortcut} = resolveSearchQuery(text,type);
   const strong=effectiveType==="all"||effectiveType==="verse" ? normalizeStrongId(text) : null;
   const key = JSON.stringify([text, type, project ?? "", numbering]);
-  const typed = text && (effectiveType === "all" || effectiveType === "verse") ? typedProjectReference(text,numbering) : null;
+  const quranContext=displayedBook?.categorySlug==="quran"||pathname==="/browse/quran"||pathname.startsWith("/browse/quran/");
+  const lookupText=quranContext&&parseQuranLookup(text,true)?"Quran "+text:text;
+  const typed = text && (effectiveType === "all" || effectiveType === "verse") ? typedProjectReference(lookupText,numbering) : null;
   const portions = !(typed?.reference.chapter) && (effectiveType==="all"||effectiveType==="verse")
     ? findParashahMatches(text) : {primary:[],secondary:[],ambiguousExact:false};
   const portionHits = (rows:typeof portions.primary)=>rows.filter(row=>chapters[row.book.slug]?.includes(row.chapter)).map(row=>parashahSearchHit(row,project,numbering,naming));
@@ -121,7 +124,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
       try {
         const response = await fetch("/api/search",{
           method:"POST", headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({q:text,type,project:effectiveType==="users"||effectiveType==="resource" ? undefined : project}),signal:controller.signal,cache:"no-store",
+          body:JSON.stringify({q:effectiveType==="verse"||effectiveType==="all"?lookupText:text,type,project:effectiveType==="users"||effectiveType==="resource" ? undefined : project}),signal:controller.signal,cache:"no-store",
         });
         if (!response.ok) throw new Error("Search unavailable");
         const data = await response.json() as {results:SearchHit[]};
@@ -131,7 +134,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
       }
     }, 160);
     return () => {window.clearTimeout(timer);controller.abort();};
-  },[effectiveType,key,navigation,project,searchOpen,strong,term,text,type]);
+  },[effectiveType,key,navigation,project,searchOpen,strong,term,text,type,lookupText]);
 
   useEffect(() => {
     function update(event: Event) {
@@ -259,7 +262,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
             <ChevronDown aria-hidden="true" className="size-3 text-fg-secondary" />
           </button>
           <input ref={input} id={`${id}-input`} role="combobox" value={query} maxLength={120}
-            placeholder="Search DrashX"
+            placeholder={quranContext?"Surah or ayah (2:255)":"Search DrashX"}
             aria-autocomplete="list" aria-expanded={showHits}
             aria-controls={showHits ? `${id}-results` : undefined}
             aria-activedescendant={showHits && cursor >= 0 && hits[cursor] ? `${id}-result-${cursor}` : undefined}
@@ -348,7 +351,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
         <ReaderBrowser chapters={numberedChapterIndex(chapters,numbering)} naming={naming} position={navigation} titleId={`${id}-title`}
           location={displayedBook && displayChapter ? {...displayedBook,chapter:displayChapter} : undefined}
           move={position => setBrowse({...position,pathname})} close={closeBrowser}
-          select={async(book,number)=>{const target=numberedChapterDestination(project,book,number,numbering);if(target&&await confirmWorkspaceNavigation()){closeBrowser();navigate(target);}}}/>
+          select={async(book,number,verse,end)=>{const target=verse?chapterDestination(project,book,number,verse,end):numberedChapterDestination(project,book,number,numbering);if(target&&await confirmWorkspaceNavigation()){closeBrowser();navigate(target);}}}/>
       </div>}
     </form>
     {fullSearch?.destination===destination && <ScriptureSearchDialog initialQuery={fullSearch.query} project={project} naming={naming} chapters={chapters} onClose={closeFullSearch} onNavigate={()=>setFullSearch(null)}/>}

@@ -102,7 +102,52 @@ const app=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H"
 let browser;
 try{
  let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(5000)})).ok;}catch{await sleep(200);}}assert(ready);
- browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
+ browser=await chromium.launch(process.env.DRASHX_QURAN_CHROMIUM?{executablePath:process.env.DRASHX_QURAN_CHROMIUM,args:["--no-sandbox","--disable-gpu","--disable-dev-shm-usage"]}:{executablePath:await bundled.executablePath(),args:bundled.args});
+ if(process.argv.includes("--verify-lookup")){
+  for(const width of [320,390,768,1280]){
+   const c=await browser.newContext({viewport:{width,height:860},hasTouch:width<768,isMobile:width<768,serviceWorkers:"block"});
+   await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+   const page=await c.newPage();page.setDefaultTimeout(20000);
+   const errors=[];page.on("pageerror",e=>errors.push(e.message));
+   await page.goto(base+"/browse/quran");
+   const list=page.getByRole("list",{name:"Surahs"}),field=page.getByRole("searchbox",{name:"Find a surah or ayah"});
+   await field.waitFor();assert.equal(await list.getByRole("link").count(),114);
+   if(width===320||width===390){
+    for(const direction of ["ltr","rtl"]){
+     await page.evaluate(dir=>{document.documentElement.style.fontSize="200%";document.documentElement.dir=dir;},direction);
+     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),width+" "+direction+" Quran browse 200% horizontal overflow");
+    }
+    await page.evaluate(()=>{document.documentElement.style.fontSize="";document.documentElement.dir="ltr";});
+   }
+   for(const query of ["Al Baqara","البقرة","The Cow","2","٢"]){
+    await field.fill(query);
+    await list.getByRole("link",{name:/^2 Al-Baqarah Cow/}).waitFor();
+    assert.equal(await list.getByRole("link").count(),1);
+    assert.equal(await list.getByRole("link").first().getAttribute("href"),"/read/al-baqarah/2");
+   }
+   await field.fill("2:287");await list.getByText(/No matching surah or ayah/).waitFor();
+   await field.fill("٢:٢٥٥-٢٥٦");
+   await list.getByRole("link").first().waitFor();
+   assert.equal(await list.getByRole("link").first().getAttribute("href"),"/read/al-baqarah/2?v=255-256");
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   await field.press("Enter");
+   await page.waitForURL(url=>url.pathname==="/read/al-baqarah/2"&&url.searchParams.get("v")==="255-256");
+   await page.locator("article[id='S002.2.255']").waitFor();
+   const search=page.getByRole("combobox",{name:"Search DrashX"});
+   await search.fill("2:255");await page.getByRole("option",{name:/Al-Baqarah 2:255/}).first().waitFor();await search.press("Enter");
+   await page.waitForURL(url=>url.pathname==="/read/al-baqarah/2"&&url.searchParams.get("v")==="255");
+   await page.getByRole("button",{name:/Choose book and chapter: Al-Baqarah/}).filter({visible:true}).first().click();
+   const picker=page.getByRole("searchbox",{name:"Find a surah or ayah"});
+   await picker.fill("2:1");await picker.press("Enter");
+   await page.waitForURL(url=>url.pathname==="/read/al-baqarah/2"&&url.searchParams.get("v")==="1");
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   await page.goto(base+"/read/genesis/1");
+   await search.fill("Quran 2:255");await page.getByRole("option",{name:/Al-Baqarah 2:255/}).first().waitFor();await search.press("Enter");
+   await page.waitForURL(url=>url.pathname==="/read/al-baqarah/2"&&url.searchParams.get("v")==="255");
+   assert.deepEqual(errors,[]);await c.close();
+   console.log(width+"px guest Quran browse, names, invalid ayah, Arabic digits/range, scoped and global search, reader picker PASS");
+  }
+ }
  if(process.argv.includes("--verify-guest")){
   for(const [width,actor] of [[320,null],[1280,null],[1280,Object.keys(accounts)[2]]]){
    const c=await browser.newContext({viewport:{width,height:860},hasTouch:width<768,isMobile:width<768,serviceWorkers:"block"});
@@ -150,9 +195,9 @@ try{
     }
     await page.waitForURL(base+"/browse/quran");
     const list=page.getByRole("list",{name:"Surahs"});
-    await list.getByRole("link",{name:"Al-Baqarah",exact:true}).waitFor();
+    await list.getByRole("link",{name:/^2 Al-Baqarah Cow/}).waitFor();
     assert.equal(await list.getByRole("link").count(),114);
-    assert.equal(await list.getByRole("link",{name:"Al-Baqarah",exact:true}).getAttribute("href"),"/read/al-baqarah/2");
+    assert.equal(await list.getByRole("link",{name:/^2 Al-Baqarah Cow/}).getAttribute("href"),"/read/al-baqarah/2");
     assert.equal(await page.getByRole("list",{name:"Available text"}).count(),0);
     assert.equal(await page.getByText("No texts are available here yet.",{exact:true}).count(),0);
     await page.goto(base+"/browse/book-of-mormon");
@@ -164,6 +209,13 @@ try{
   }
   const url=base+"/projects/quran-fixture/commentary/al-baqarah/2";
   await page.goto(url);
+  if(process.argv.includes("--verify-lookup")){
+   const search=page.getByRole("combobox",{name:"Search DrashX"});
+   await search.fill("2:255");await page.getByRole("option",{name:/Al-Baqarah 2:255/}).first().waitFor();await search.press("Enter");
+   await page.waitForURL(url=>url.pathname==="/projects/quran-fixture/commentary/al-baqarah/2"&&url.searchParams.get("v")==="255");
+   await page.goto(url);
+   console.log(width+"px signed-in project retained for Quran numeric lookup PASS");
+  }
   const verse=page.locator("article[id='S002.2.1']");
   await verse.waitFor();
   assert.ok((await verse.innerText()).includes(bom.verses[0].translation));
