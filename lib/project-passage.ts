@@ -16,8 +16,9 @@ export function projectPassageHref(project: string, book: string, chapter: numbe
   return `${href}?v=${range}#verse-number-${verse}`;
 }
 
-export function publicPassageHref(book: string, chapter: number, verse?: number) {
-  return `/read/${encodeURIComponent(book)}/${canonicalChapterForBook(book,chapter)}${verse ? `?v=${verse}` : ""}`;
+export function publicPassageHref(book: string, chapter: number, verse?: number, end?:number) {
+  const range = verse!==undefined && Number.isSafeInteger(end) && end!>verse ? `${verse}-${end}` : verse;
+  return `/read/${encodeURIComponent(book)}/${canonicalChapterForBook(book,chapter)}${range ? `?v=${range}` : ""}`;
 }
 
 export function projectCreationHref({ book, chapter, verse, error, flash }: { book?: string; chapter?: number; verse?: number; error?: string; flash?: boolean } = {}) {
