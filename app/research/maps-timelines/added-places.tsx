@@ -59,7 +59,7 @@ function SaveMap({items,onClose,onSaved}:{items:MapDraft["items"];onClose:()=>vo
  const cancel=<button type="button" className={actionButtonClass("quiet")} disabled={busy} onClick={onClose}>{projects.length?"Cancel":"Close"}</button>;
  return <ModalDialog title="Save to project" busy={busy} onClose={onClose} footer={<>{cancel}{projects.length>0&&<IconAction type="submit" form="save-research-map" action="save" label="Save map" pending={busy} disabled={!project||!title.trim()}/>}</>}>
   {!found?<div className="grid gap-3" role="status" aria-label="Loading projects"><Skeleton className="h-11 w-full"/><Skeleton className="h-11 w-full"/></div>
-  :found.state==="signed-out"?<p className="text-sm"><Link className="text-md-primary underline" href="/login?next=/research/maps-timelines">Sign in</Link> to save. Your places stay here.</p>
+  :found.state==="signed-out"?<p className="text-sm"><Link className="text-md-primary underline" href="/login?next=/research/maps">Sign in</Link> to save. Your places stay here.</p>
   :found.state==="unavailable"?<StatusLine error>Projects could not be loaded. Your places are still here; try again later.</StatusLine>
   :!projects.length?<p className="text-sm">You have no project you can add a map to. <Link className="text-md-primary underline" href="/projects/new">Create a project</Link></p>
   :<form id="save-research-map" className="grid min-w-0 gap-3" onSubmit={e=>{e.preventDefault();void save();}}>

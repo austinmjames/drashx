@@ -12,7 +12,7 @@ import { readerLocation } from "@/lib/reader-navigation";
 import { createPortal } from "react-dom";
 import type { ReaderChapter } from "@/lib/reader-types";
 import {OriginalSourceSelector,originalDefaultTitle,useOriginalSource} from "./public-original-source";
-import { PublicTranslationSelector } from "@/app/components/public-translation-choice";
+import { PublicTranslationSelector, usePublicTranslation } from "@/app/components/public-translation-choice";
 import { isTranslationSlug, type PublicTranslationChoice } from "@/lib/public-translation-choice";
 import { chapterDisplayOptions,useSectionDisplayOptions, type ChapterDisplayOptions,type SectionDisplayOptions } from "@/app/components/reader-display-options";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
@@ -21,6 +21,7 @@ import { Switch } from "@/app/components/switch";
 import {ReaderProjectBaseSelector} from "./reader-project-base";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import { COVERAGE_COLORS,COVERAGE_LABELS,chooseCoverageColor,resolveCoverageColor,type CoverageLane,type ReaderCoveragePrefs } from "@/lib/reader-coverage";
+import {readerTranslationBadge} from "@/lib/reader-translation-label";
 import { FONT_STEP_LABELS, updateReaderPrefs, type FontStep, type ThemePreference } from "@/lib/reader-prefs";
 
 const themeOptions: SegmentedOption<ThemePreference>[] = [
@@ -119,7 +120,13 @@ function ReaderOptions({ chapter, project,section,inline=false,active=true }: { 
 
   useOverlayScroll(bodyRef, open && !phone);
 
-  const fields = section ? <SectionReaderOptionsFields section={section} /> : <ReaderOptionsFields chapter={chapter} project={project} />;
+  const [selectedTranslation]=usePublicTranslation(chapter?.slug??"",project);
+  const comparison=chapter?.publicTranslationChoices.find(c=>c.slug===selectedTranslation);
+  const activeIdentity=chapter?(chapter.activeTranslation??{title:chapter.translationTitle}):undefined;
+  const badge=activeIdentity?readerTranslationBadge(!project&&comparison&&comparison.kind!=="source-edition"?{title:comparison.title,slug:comparison.slug}:activeIdentity,!!(project&&chapter?.activeTranslation?.custom)):undefined;
+  const badgeId=badge?titleId+"-translation":undefined;
+  const badgeDescription=badge?(project&&comparison?"Working edition: "+badge.title+"; comparison: "+comparison.title:(!project&&comparison?"Selected edition: "+badge.title+"; default text where unavailable":"Active translation: "+badge.title)):undefined;
+  const fields = section ? <SectionReaderOptionsFields section={section} /> : <>{badgeDescription&&<p className="mb-3 text-xs text-fg-secondary wrap-anywhere" dir="auto">{badgeDescription}</p>}<ReaderOptionsFields chapter={chapter} project={project} /></>;
 
   return (
     <div className="relative" data-reader-options>
@@ -127,16 +134,19 @@ function ReaderOptions({ chapter, project,section,inline=false,active=true }: { 
         ref={triggerRef}
         data-mobile-header-direct={inline ? undefined : true}
         type="button"
-        className={control}
+        className={badge?actionButtonClass("quiet")+" min-w-11 max-w-[8.5rem] gap-1.5 px-2":control}
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         aria-haspopup="dialog"
         aria-label="Reader options"
-        title="Reader options"
+        aria-describedby={badgeId}
+        title={badgeDescription?"Reader options · "+badgeDescription:"Reader options"}
         onClick={() => setOpen((current) => !current)}
       >
-        <SlidersHorizontal className="size-5" aria-hidden />
+        {badge&&<span className="min-w-0 truncate text-xs font-medium text-fg-secondary" dir="auto" aria-hidden="true" data-reader-translation-badge>{badge.compact}</span>}
+        <SlidersHorizontal className="size-5 shrink-0" aria-hidden />
       </button>
+      {badgeDescription&&<span id={badgeId} className="sr-only">{badgeDescription}</span>}
       {open && phone && createPortal(
         <ModalDialog sheet title="Reader options" closeLabel="Close options" onClose={close}>
           <div id={panelId} data-reader-options>{fields}</div>

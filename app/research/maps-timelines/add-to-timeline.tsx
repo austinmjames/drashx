@@ -27,7 +27,7 @@ export function AddToTimeline({event,onClose,onAdded}:{event:{id:string;title:st
  }
  return <ModalDialog title="Add to project" description={event.title} busy={busy} onClose={onClose} footer={<><button type="button" className={actionButtonClass("quiet")} disabled={busy} onClick={onClose}>{projects.length?"Cancel":"Close"}</button>{projects.length>0&&<IconAction type="submit" form="add-to-timeline" action="save" label="Add event" pending={busy} disabled={!ready}/>}</>}>
   {!found?<div className="grid gap-3" role="status" aria-label="Loading projects"><Skeleton className="h-11 w-full"/><Skeleton className="h-11 w-full"/></div>
-  :found.state==="signed-out"?<p className="text-sm"><Link className={link} href={`/login?next=${encodeURIComponent("/research/maps-timelines?view=timeline")}`}>Sign in</Link> to add events to a project.</p>
+  :found.state==="signed-out"?<p className="text-sm"><Link className={link} href={`/login?next=${encodeURIComponent("/research/timeline")}`}>Sign in</Link> to add events to a project.</p>
   :found.state==="unavailable"?<StatusLine error>{unavailable}</StatusLine>
   :!projects.length?<p className="text-sm">You have no project you can edit. <Link className={link} href="/projects/new">Create a project</Link></p>
   :<form id="add-to-timeline" className="grid min-w-0 gap-3" onSubmit={e=>{e.preventDefault();void save();}}>

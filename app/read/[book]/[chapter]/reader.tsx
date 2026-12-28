@@ -432,6 +432,9 @@ export function Reader({
   const activeChapter = chapters.find(chapter => visibleNumber?.slug === chapter.slug && visibleNumber.chapter === chapter.chapter) ?? initial;
   const activeKey = `${activeChapter.slug}:${activeChapter.chapter}`;
   const activeFirst = activeChapter.slug===initial.slug && activeChapter.chapter===initial.chapter;
+  // Current chapter server props are refreshed after a translation save/base
+  // selection; the continuous-reader list intentionally retains its scroll state.
+  const activeOptionsChapter=activeFirst?initial:activeChapter;
   const activeDisplayChapters = numbering === "english" && resolvesEnglishNumbering(activeChapter.osis)
     ? [...new Set(activeChapter.verses.flatMap(verse => displayedVerseAddresses(numbering,activeChapter.osis,{chapter:activeChapter.chapter,verse:verse.number}).map(address=>address.chapter)))]
     : [activeChapter.chapter];
@@ -448,7 +451,7 @@ export function Reader({
           {pending.prev && nextLoadingInView ? "Loading adjacent chapters."
             : pending.prev ? "Loading the previous chapter." : nextLoadingInView ? "Loading the next chapter." : ""}
         </p>
-        <StickyChapterHeader chapter={activeChapter} heading="h1" chapters={pickerChapters} naming={naming} numbering={numbering} project={project} active displayChapter={activeDisplay} displayLabel={String(activeDisplay)} actions={activeArticleActions ? <ChapterArticleActions chapter={activeKey} label={activeLabel}/> : undefined}/>
+        <StickyChapterHeader chapter={activeOptionsChapter} heading="h1" chapters={pickerChapters} naming={naming} numbering={numbering} project={project} active displayChapter={activeDisplay} displayLabel={String(activeDisplay)} actions={activeArticleActions ? <ChapterArticleActions chapter={activeKey} label={activeLabel}/> : undefined}/>
         {notice ? <p className="mb-6 text-sm text-fg-secondary">{notice}</p> : null}
 
         {batch("prev")}

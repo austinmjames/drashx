@@ -208,13 +208,12 @@ if(process.argv.includes("--project-resume")){
     await (repeat%2?p.reload():p.goto(base+"/research/resources"));
     const region=p.getByRole("region",{name:"Reading tools",exact:true});
     await region.getByRole("link",{name:/Offline reading/}).waitFor();
-    if(eligible)await region.getByRole("link",{name:/Verse of the day/}).waitFor();
     await p.waitForTimeout(300);
     assert.equal(await region.count(),1);
-    assert.equal(await region.getByRole("link",{name:/Verse of the day/}).count(),eligible?1:0);
+    assert.equal(await region.getByRole("link",{name:/Verse of the day/}).count(),0);
     assert.deepEqual(errors,[],"Resources must hydrate without React recovery");
    }
-   console.log(width,colorScheme,userId?"signed":"guest",eligible?"eligible":"ineligible","6 direct loads/reloads, single reading list, correct daily verse gate, zero pageerror PASS");
+   console.log(width,colorScheme,userId?"signed":"guest",eligible?"eligible":"ineligible","6 direct loads/reloads, single reading list, daily verse retired, zero pageerror PASS");
   }finally{await c.close();}
  }
 }else if(process.argv.includes("--project-list-runtime")){
@@ -338,7 +337,7 @@ if(process.argv.includes("--project-resume")){
   if(process.env.DRASHX_NAV_SHOTS)await page.screenshot({path:process.env.DRASHX_NAV_SHOTS+"/library-"+width+"-"+signed+".png"});
   await hub.getByRole("link",{name:"Books",exact:true}).click();
   await main.getByRole("heading",{name:"Books",exact:true}).waitFor();
-  assert.equal(await main.getByRole("link",{name:/People & places|Strong’s concordance|Maps & timelines|Offline reading|Verse of the day/}).count(),0);
+  assert.equal(await main.getByRole("link",{name:/People & places|Strong’s concordance|Maps|Timeline|Offline reading|Verse of the day/}).count(),0);
   await main.getByRole("link",{name:"Back to Library",exact:true}).click();
   await hub.getByRole("link",{name:"Resources",exact:true}).click();
   await main.getByRole("heading",{name:"Resources",exact:true}).waitFor();
@@ -470,9 +469,9 @@ if(process.argv.includes("--project-resume")){
   if(width>=1280){const frame=await p.locator(".dx-site-header-frame").boundingBox(),parent=await p.locator(".dx-site-header-frame").evaluate(e=>e.parentElement.getBoundingClientRect().width);assert(frame&&Math.abs(frame.width-parent)<=2);}
   const trigger=p.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true});await trigger.click();const picker=p.getByRole("dialog",{name:"Projects",exact:true});await picker.getByRole("heading",{name:"Current project"}).waitFor();await picker.getByRole("heading",{name:"Switch project"}).waitFor();assert.equal(await picker.locator("[data-current-project=search-fixture] [aria-current=true]").count(),1);assert.equal(await picker.getByRole("link",{name:"Search fixture",exact:true}).count(),0);await picker.getByRole("link",{name:"Project manager",exact:true}).waitFor();await p.keyboard.press("Escape");
   await p.goto(base+"/browse");await p.getByRole("heading",{name:"Christianity",exact:true}).waitFor();assert.equal(await p.getByRole("navigation",{name:"Filter by religion"}).count(),0);
-  for(const name of ["Strong’s concordance","People & places","Maps & timelines"])assert.equal(await p.getByRole("link",{name,exact:true}).filter({visible:true}).count(),0);
+  for(const name of ["Strong’s concordance","People & places","Maps","Timeline"])assert.equal(await p.getByRole("link",{name,exact:true}).filter({visible:true}).count(),0);
   assert.equal(await p.getByRole("link",{name:"Verse of the day",exact:true}).count(),0);
-  await p.getByRole("link",{name:"Back to religions"}).click();await p.getByRole("list",{name:"Religions"}).waitFor();assert.equal(await p.getByRole("link",{name:"Verse of the day",exact:true}).filter({visible:true}).count(),0);await p.goto(base+"/research/resources");await p.getByRole("link",{name:/Verse of the day/}).waitFor();
+  await p.getByRole("link",{name:"Back to religions"}).click();await p.getByRole("list",{name:"Religions"}).waitFor();assert.equal(await p.getByRole("link",{name:"Verse of the day",exact:true}).filter({visible:true}).count(),0);await p.goto(base+"/research/resources");assert.equal(await p.getByRole("link",{name:/Verse of the day/}).count(),0);
   await p.goto(base+"/projects/search-fixture/commentary/genesis/1");await p.locator("[data-reader-sticky-header]").getByRole("button",{name:"Reader options",exact:true}).click();const readerOptions=p.getByRole("dialog",{name:"Reader options"});await readerOptions.waitFor();
   assert.equal(await readerOptions.getByRole("group",{name:"Layout",exact:true}).count(),width<1024?0:1);await p.keyboard.press("Escape");assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await c.close();console.log(width,"grouped project selector, authenticated header, project religion, valid layout controls PASS");
  }

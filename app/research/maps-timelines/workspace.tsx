@@ -6,6 +6,7 @@ import { segmentClass, segmentTrackClass } from "@/app/components/segment-class"
 import {useState,useMemo,useRef,useEffect} from "react";
 import {researchNameLabel} from "@/lib/research-display";
 import Link from "next/link";
+import {useRouter} from "next/navigation";
 import {CalendarRange,ChevronLeft,ChevronRight,MapPin,Map,Check,ExternalLink,Maximize2,Minimize2,PanelRightClose,PanelRightOpen,Plus} from "lucide-react";
 import {entityHref} from "@/lib/research-entities";
 import {filterMapPlaces,jerusalemCoordinateSource,mapPosition,naturalEarthSource,type MapPlace,type MapRegion} from "@/lib/research-maps";
@@ -22,7 +23,7 @@ import {everyEvent} from "@/lib/timeline-search";
 import {AddedPlaces,useMapDraft,type MapDraft} from "./added-places";
 import {mapDraftLimit} from "@/lib/map-draft";
 import {zoomLimitAt} from "@/lib/map-terrain";
-type Props={world:MapRegion;regions:MapRegion[];places:MapPlace[];initialPlace:string|null;initialView:"map"|"timeline";events:ResearchEvent[];/** The religion the timeline opens on; empty for all. */initialTradition:string;narratives:Narrative[];/** Project maps are switched on, so places can be gathered and saved. */canSave?:boolean;/** Project timelines are switched on. */canAddEvents?:boolean};
+type Props={resource?:"map"|"timeline";world:MapRegion;regions:MapRegion[];places:MapPlace[];initialPlace:string|null;initialView:"map"|"timeline";events:ResearchEvent[];/** The religion the timeline opens on; empty for all. */initialTradition:string;narratives:Narrative[];/** Project maps are switched on, so places can be gathered and saved. */canSave?:boolean;/** Project timelines are switched on. */canAddEvents?:boolean};
 const button=actionButtonClass("tonal");
 const seg=`${segmentClass} shrink-0 px-2`;
 const link="inline-flex min-h-11 items-center gap-2 text-sm text-md-primary underline focus-visible:outline-2 focus-visible:outline-focus-ring";
@@ -78,6 +79,7 @@ function PlaceMap({world,regions,places,initialPlace,gathered,canSave}:{gathered
 }
 export function MapsTimelines(props:Props){
  const [view,setView]=useState(props.initialView),[initialPlace,setInitialPlace]=useState(props.initialPlace),[mapKey,setMapKey]=useState(0),draft=useMapDraft(props.places),[timeline,setTimeline]=useState<TimelineView>({...everyEvent,tradition:props.initialTradition,calendar:"common"});
- const openMap=(p:string)=>{setInitialPlace(p);setMapKey(key=>key+1);setView("map");};
- return <main className={pageFrame("workspace")}><PageHeader title="Maps and timelines" back={{href:"/research/resources",label:"Back to Resources"}} actions={<div role="group" aria-label="Research view" className={`${segmentTrackClass} grid grid-cols-2`}><button type="button" title="Maps" aria-pressed={view==="map"} className={seg+" inline-flex items-center justify-center gap-2"} onClick={()=>setView("map")}><Map className="size-4" aria-hidden="true"/><span className="max-sm:sr-only">Maps</span></button><button type="button" title="Timelines" aria-pressed={view==="timeline"} className={seg+" inline-flex items-center justify-center gap-2"} onClick={()=>setView("timeline")}><CalendarRange className="size-4" aria-hidden="true"/><span className="max-sm:sr-only">Timelines</span></button></div>}/><div hidden={view!=="map"}><PlaceMap key={mapKey} gathered={draft} canSave={props.canSave??false} world={props.world} regions={props.regions} places={props.places} initialPlace={initialPlace}/></div><div hidden={view!=="timeline"}><Timeline canAdd={props.canAddEvents} view={timeline} setView={setTimeline} events={props.events} narratives={props.narratives} places={props.places} openMap={openMap}/></div></main>;
+ const router=useRouter();
+ const openMap=(p:string)=>{if(props.resource==="timeline"){router.push("/research/maps?place="+encodeURIComponent(p.replace(":","-")));return;}setInitialPlace(p);setMapKey(key=>key+1);setView("map");};
+ return <main className={pageFrame("workspace")}><PageHeader title={props.resource==="map"?"Maps":props.resource==="timeline"?"Timeline":"Maps and timelines"} back={{href:"/research/resources",label:"Back to Resources"}} actions={!props.resource?<div role="group" aria-label="Research view" className={`${segmentTrackClass} grid grid-cols-2`}><button type="button" title="Maps" aria-pressed={view==="map"} className={seg+" inline-flex items-center justify-center gap-2"} onClick={()=>setView("map")}><Map className="size-4" aria-hidden="true"/><span className="max-sm:sr-only">Maps</span></button><button type="button" title="Timelines" aria-pressed={view==="timeline"} className={seg+" inline-flex items-center justify-center gap-2"} onClick={()=>setView("timeline")}><CalendarRange className="size-4" aria-hidden="true"/><span className="max-sm:sr-only">Timelines</span></button></div>:undefined}/>{props.resource!=="timeline"&&<div hidden={view!=="map"}><PlaceMap key={mapKey} gathered={draft} canSave={props.canSave??false} world={props.world} regions={props.regions} places={props.places} initialPlace={initialPlace}/></div>}{props.resource!=="map"&&<div hidden={view!=="timeline"}><Timeline canAdd={props.canAddEvents} view={timeline} setView={setTimeline} events={props.events} narratives={props.narratives} places={props.places} openMap={openMap}/></div>}</main>;
 }

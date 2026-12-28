@@ -34,6 +34,8 @@ export type ReaderChapter = {
   direction: "rtl" | "ltr";
   languageCode: string;
   translationTitle: string;
+  /** Explicit active project translation identity, distinct from comparison choices. */
+  activeTranslation?: import("./reader-translation-label").ReaderTranslationIdentity & {custom?:boolean};
   /** Project workflow capability, separate from the base-edition rights. */
   translationEditing?: ProjectTranslationEditingStatus;
   publicTranslationChoices?: PublicTranslationChoice[];

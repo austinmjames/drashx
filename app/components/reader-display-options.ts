@@ -10,6 +10,7 @@ import type { ReaderChapter } from "@/lib/reader-types";
 export type ChapterDisplayOptions = {
   slug: string;
   translationTitle: string;
+  activeTranslation?:ReaderChapter["activeTranslation"];
   chapterNumber?: number;
   sourceEditionDiscovery?: boolean;
   publicTranslationChoices: PublicTranslationChoice[];
@@ -33,6 +34,7 @@ export function chapterDisplayOptions(chapter: ReaderChapter): ChapterDisplayOpt
   return {
       slug: chapter.slug,
       translationTitle: chapter.translationTitle,
+      activeTranslation:chapter.activeTranslation,
       chapterNumber: chapter.chapter,
       sourceEditionDiscovery: chapter.sourceEditionDiscovery,
       publicTranslationChoices: (chapter.publicTranslationChoices ?? []).filter(choice => choice.kind==="named-base"||choice.language||available.has(choice.slug)),

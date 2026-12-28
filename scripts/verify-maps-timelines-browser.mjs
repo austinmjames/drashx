@@ -15,8 +15,16 @@ try{
  for(const [width,scheme] of [[320,"dark"],[390,"light"],[768,"dark"],[1280,"light"]]){
   const page=await browser.newPage({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,colorScheme:scheme});const errors=[];let terrainRequests=0;page.on("request",r=>{if(r.url().includes("/maps/terrain/"))terrainRequests++;});page.on("pageerror",e=>errors.push(e.message));
   await page.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
-  await page.goto(base+"/research/resources");await page.getByRole("link",{name:/^Maps & timelines/}).last().click();
-  await page.getByRole("heading",{name:"Maps and timelines"}).waitFor();
+  await page.goto(base+"/research/resources");
+  const resourceRows=page.getByRole("main");
+  assert.equal(await resourceRows.getByRole("link",{name:/^Maps Explore historical places/}).count(),1);
+  assert.equal(await resourceRows.getByRole("link",{name:/^Timeline Explore historical events/}).count(),1);
+  assert.equal(await resourceRows.getByRole("link",{name:/Verse of the day|Maps & timelines/}).count(),0);
+  await resourceRows.getByRole("link",{name:/^Maps Explore historical places/}).click();
+  await page.getByRole("heading",{name:"Maps",exact:true}).waitFor();assert.equal(await page.getByRole("searchbox",{name:"Find an event or year"}).count(),0);
+  await page.goto(base+"/research/timeline");await page.getByRole("heading",{name:"Timeline",exact:true}).waitFor();assert.equal(await page.getByRole("searchbox",{name:"Find a place"}).count(),0);
+  // Existing deep links still work with their original in-page view selector.
+  await page.goto(base+"/research/maps-timelines");await page.getByRole("heading",{name:"Maps and timelines"}).waitFor();
   const svg=page.getByRole("application",{name:/Map of possible modern locations/});await svg.waitFor();
   assert(await svg.locator("path").count()>10);assert.equal(await svg.getAttribute("data-zoom"),"1.00","opens on the whole world");assert(await svg.locator("g[data-marker]").count()>1);
   // The map takes the room there is (#724): beside its panel on a computer, across the page on a phone.

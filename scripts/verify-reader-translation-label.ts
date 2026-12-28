@@ -1,0 +1,12 @@
+import assert from "node:assert/strict";
+import {readerTranslationBadge as badge} from "../lib/reader-translation-label";
+assert.equal(badge({title:"World English Bible"}).compact,"WEB");
+assert.equal(badge({title:"The Holy Scriptures: A New Translation (JPS 1917)"}).compact,"JPS 1917");
+assert.equal(badge({title:"DrashX Translation (DXT 2026)",slug:"dxt-2026"}).compact,"DXT");
+assert.equal(badge({title:"My New Translation",abbreviation:"MNT",editionYear:2026},true).compact,"MNT 2026");
+assert.equal(badge({title:"My New Translation"},true).compact,"My Ne…");
+assert.equal(badge({title:"WEB variant"},true).compact,"WEB v…");
+assert.equal(badge({title:"Short"},true).compact,"Short");
+assert.equal(badge({title:"A\u0301BCDEF"},true).compact,"A\u0301BCDE…");
+assert.equal(badge({title:"My New Translation",abbreviation:"MNT",editionYear:2026},true).title,"My New Translation · MNT · 2026");
+console.log("Reader edition label: built-in identities, custom abbreviations/year, accurate full title and Unicode grapheme truncation PASS.");

@@ -46,3 +46,8 @@ for(let i=0;i<tanakh.length*2;i++){const date=utcVerseDate(new Date(epoch+i*dayM
 for(const value of [null,undefined,"","No religion","Islam","Buddhism","Hinduism","Agnostic","Jewish","Catholic","Other","judaism","Christianity "]) {assert.equal(dailyVerseReligion(value),null);assert.deepEqual(dailyVerseReferences(value),[]);assert.equal(dailyVerse("2026-12-23",value,later),null);}
 assert.notEqual(dailyVerse("2026-12-23","Judaism",later)?.path,dailyVerse("2026-12-23","Christianity",later)?.path);
 console.log("Daily verse: stable 64-date rotation, UTF-8 source equality, UTC boundary, invalid/future dates, context links and sitemap passed.");
+
+import {readFileSync} from "node:fs";
+for(const route of ["app/browse/verse-of-the-day/page.tsx","app/browse/verse-of-the-day/[date]/page.tsx"]){const source=readFileSync(route,"utf8");assert(source.includes('redirect("/research/resources")'));assert(!source.includes("loadDailyVerseReligion"));}
+assert(!readFileSync("app/research/resources/page.tsx","utf8").includes("DailyVerseResource"));
+console.log("Daily verse retired from user-facing discovery; legacy routes redirect safely.");
