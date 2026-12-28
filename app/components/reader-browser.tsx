@@ -1,5 +1,6 @@
 "use client";
 
+import { QuranSurahBrowser } from "./quran-surah-browser";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useRef } from "react";
 import type { ReaderNaming } from "@/lib/reader-names";
@@ -19,7 +20,7 @@ export function ReaderBrowser({ chapters, location, position, titleId, move, sel
   position: BrowsePosition;
   titleId: string;
   move: (position: BrowsePosition) => void;
-  select: (book: string, chapter: number) => void;
+  select: (book: string, chapter: number, verse?:number, end?:number) => void;
   close: () => void;
 }) {
   const view = browserView(position.level, chapters, naming);
@@ -29,7 +30,7 @@ export function ReaderBrowser({ chapters, location, position, titleId, move, sel
 
   useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      const target = [...root.current?.querySelectorAll<HTMLElement>("[data-choice]") ?? []]
+      const target = position.level.kind==="category"&&position.level.slug==="quran" ? root.current?.querySelector<HTMLElement>("[data-close]") : [...root.current?.querySelectorAll<HTMLElement>("[data-choice]") ?? []]
         .find(item => item.dataset.choice === position.returnTo)
         ?? root.current?.querySelector<HTMLElement>("[aria-current]")
         ?? root.current?.querySelector<HTMLElement>("[data-choice]")
@@ -60,7 +61,7 @@ export function ReaderBrowser({ chapters, location, position, titleId, move, sel
           </button>
         </div>
       </div>
-      {position.level.kind === "book" ? (
+      {position.level.kind==="category"&&position.level.slug==="quran" ? <QuranSurahBrowser available={view.options.map(option=>option.level.slug)} current={location?.slug} onSelect={select}/> : position.level.kind === "book" ? (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(44px,1fr))] gap-1" aria-label="Chapters">
           {view.chapters.map(number => (
             <button key={number} type="button" data-choice={number} aria-label={`Chapter ${number}`}

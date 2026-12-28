@@ -1,3 +1,4 @@
+import { QuranSurahBrowser } from "@/app/components/quran-surah-browser";
 import { EmptyState } from "@/app/components/empty-state";
 import { pageFrame } from "@/app/components/page-frame";
 import { PageHeader } from "@/app/components/page-header";
@@ -108,10 +109,11 @@ export default async function BrowsePage({ params, searchParams }: Params) {
       {target.kind === "category" && childCategories(target.category.slug).some(({slug})=>categoryHasText(slug)) && <BrowseRows label="Subcategories" items={childCategories(target.category.slug)
         .filter(({ slug }) => categoryHasText(slug))
         .map(({ slug, name }) => ({ href: browsePath([target.category.slug, slug]), name }))} />}
-      {target.kind === "category" && target.category.books.length > 0 && <BrowseRows label={target.category.slug==="quran"?"Surahs":"Books"} books items={target.category.books
+      {target.kind === "category" && target.category.slug==="quran" && <QuranSurahBrowser available={target.category.books.filter(slug=>Boolean(findCatalogBook(slug)?.chapters.length))}/>}
+      {target.kind === "category" && target.category.slug!=="quran" && target.category.books.length > 0 && <BrowseRows label="Books" books items={target.category.books
         .flatMap((slug) => {
           const entry = findCatalogBook(slug);
-          return entry?.chapters.length ? [{ href: target.category.slug==="quran"?readPath(slug,entry.chapters[0]):browsePath([target.category.slug, slug]), name: entry.title }] : [];
+          return entry?.chapters.length ? [{ href: browsePath([target.category.slug, slug]), name: entry.title }] : [];
         })} />}
       {target.kind === "subcategory" && <BrowseRows label="Books" books items={target.subcategory.books
         .flatMap((slug) => {

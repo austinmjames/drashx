@@ -138,7 +138,7 @@ export function BookLayoutPreview(props: BookLayoutPreviewProps) {
     <p id={description} className="text-xs text-fg-secondary">
       Illustrative only. Build a PDF to preview your actual pages.
     </p>
-    <div className="mx-auto grid w-full max-w-md grid-cols-2 items-stretch gap-1 rounded-xl bg-canvas p-2 sm:gap-2 sm:p-3"
+    <div dir="ltr" className="mx-auto grid w-full max-w-md grid-cols-2 items-stretch gap-1 rounded-xl bg-canvas p-2 sm:gap-2 sm:p-3"
       aria-hidden="true">
       <PageSample config={props} sample={leftSample} page={leftPage} languages={facing ? [leftLanguage] : languages} parallel={parallel} />
       <PageSample config={props} sample={rightSample} page={rightPage} languages={facing ? [rightLanguage] : languages} parallel={parallel} />

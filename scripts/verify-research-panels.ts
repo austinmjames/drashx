@@ -4,6 +4,7 @@ import Module from "node:module";
 import { movePanels, panelsHref, type PanelState } from "../lib/research-panels";
 import { parseReference } from "../lib/references";
 import { ALL_BOOKS } from "./catalog";
+import { quranSurahsByOsis } from "../lib/quran-reference";
 
 const at = (slug: string, chapter: number, verse: number | null = null) => ({ slug, chapter, verse });
 const same: PanelState = { linked: true, left: at("genesis", 1), right: at("genesis", 1), moved: null };
@@ -34,8 +35,16 @@ assert.equal(panelsHref(state, { left: "original", right: "both" }), "/research/
 
 // Every book's address opens the same book again.
 for (const book of ALL_BOOKS) {
-  const left = new URL(panelsHref({ ...two, left: at(book.slug, 1, 2) }, { left: "", right: "" }), "https://example.test").searchParams.get("left")!, ref = parseReference(left);
-  assert.deepEqual([ref?.slug, ref?.chapter, ref?.verseStart], [book.slug, 1, 2], left);
+  // Each Quran book represents a surah; its canonical chapter number is the
+  // surah number, not chapter 1 for every book. Do not encode invalid links.
+  const surah = quranSurahsByOsis.get(book.osis), chapter = surah?.number ?? 1;
+  const left = new URL(panelsHref({ ...two, left: at(book.slug, chapter, 2) }, { left: "", right: "" }), "https://example.test").searchParams.get("left")!, ref = parseReference(left);
+  assert.deepEqual([ref?.slug, ref?.chapter, ref?.verseStart], [book.slug, chapter, 2], left);
+  if (surah) {
+    const direct = parseReference(`Quran ${chapter}:2`);
+    assert.deepEqual([direct?.slug, direct?.chapter, direct?.verseStart], [book.slug, chapter, 2]);
+    if (chapter !== 1) assert.equal(parseReference(`${book.slug} 1:2`), null, "mismatched surah/chapter is not a valid panel address");
+  }
 }
 
 // A failed lookup is an error to try again, never "no matches" (#624).

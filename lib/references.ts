@@ -1,6 +1,7 @@
 import { readerHebrewAlias } from "@/lib/reader-names";
 import { BOOK_ALIAS_NAMES } from "@/data/book-aliases";
 import { ALL_BOOKS, type BookSpec } from "@/scripts/catalog";
+import { parseQuranLookup, quranSurahsByOsis } from "./quran-reference";
 
 export type ParsedReference = {
   osis: string;
@@ -100,6 +101,12 @@ function parsed(
   verseStart: number | null,
   verseEnd: number | null,
 ): ParsedReference | null {
+  const surah=quranSurahsByOsis.get(book.osis);
+  if(surah){
+    if(chapter!=null&&chapter!==surah.number)return null;
+    if(verseStart!=null&&(verseStart<1||verseStart>surah.ayahs||(verseEnd!=null&&(verseEnd<verseStart||verseEnd>surah.ayahs))))return null;
+    chapter=surah.number;
+  }
   if (chapter != null && (!Number.isInteger(chapter) || chapter < 1 || chapter > 200)) return null;
   if (verseStart != null && (!Number.isInteger(verseStart) || verseStart < 1 || verseStart > 300)) {
     return null;
@@ -151,7 +158,10 @@ export function parseReference(input: string): ParsedReference | null {
   const arabicChapter = ARABIC_CHAPTER.exec(folded);
   if (arabicChapter) {
     const book = bookFromName(arabicChapter[1]);
-    if (book) return parsed(book, Number(arabicChapter[2]), null, null);
+    if (book) {
+      const reference=parsed(book, Number(arabicChapter[2]), null, null);
+      if(reference)return reference;
+    }
   }
 
   const hebrewChapter = HEBREW_CHAPTER.exec(folded);
@@ -161,7 +171,9 @@ export function parseReference(input: string): ParsedReference | null {
     if (book && chapter) return parsed(book, chapter, null, null);
   }
 
-  return null;
+  // After existing exact aliases, resolve Quran-specific names and scoped addresses.
+  const quran=parseQuranLookup(input);
+  return quran?parsed(quran.surah,quran.surah.number,quran.verseStart,quran.verseEnd):null;
 }
 
 export function referenceLabel(ref: ParsedReference): string {

@@ -9,7 +9,7 @@ import { ReaderPaneOptions } from "./reader-options";
 import { useWorkspaceNavigation } from "./guarded-workspace-link";
 import { useOverlayScroll } from "./use-overlay-scroll";
 import { bookRef } from "@/lib/library";
-import { browserStart, numberedChapterDestination, type ChapterIndex } from "@/lib/reader-navigation";
+import { browserStart, bookPickerStart, chapterDestination, numberedChapterDestination, type ChapterIndex } from "@/lib/reader-navigation";
 import { readerBookName, type ReaderNaming } from "@/lib/reader-names";
 import type { ReaderChapter } from "@/lib/reader-types";
 import type { VerseNumbering } from "@/lib/verse-numbering";
@@ -86,12 +86,12 @@ export function StickyChapterHeader({ chapter, heading: Heading, chapters, namin
   },[Boolean(picker), phone]); // eslint-disable-line react-hooks/exhaustive-deps -- drilldown preserves focus
   function open() {
     if (picker) {close();return;}
-    setPicker({chapterKey,position:{level:browserStart(chapter.slug,naming)}});
+    setPicker({chapterKey,position:{level:unit==="Surah"?bookPickerStart(chapter.slug,chapters,naming):browserStart(chapter.slug,naming)}});
   }
   const menu = picker && <ReaderBrowser chapters={chapters} location={location} position={picker.position} naming={naming}
       titleId={`${id}-title`} move={position=>setPicker(current=>current?{...current,position}:null)}
-      select={async (slug,number)=>{
-        const href = numberedChapterDestination(project,slug,number,numbering);
+      select={async (slug,number,verse,end)=>{
+        const href = verse?chapterDestination(project,slug,number,verse,end):numberedChapterDestination(project,slug,number,numbering);
         if (href && await confirmWorkspaceNavigation()) {close();navigate(href);}
       }} close={close}/>;
   return <div ref={header} data-reader-sticky-header data-reader-header-key={chapterKey} data-reader-active={active?"true":undefined} className="sticky top-[var(--top-nav-height,var(--site-header-height,5rem))] z-10 flex h-14 min-w-0 items-center justify-between gap-1 border-b border-border-subtle bg-canvas forced-colors:bg-[Canvas] forced-colors:border-b-2">
