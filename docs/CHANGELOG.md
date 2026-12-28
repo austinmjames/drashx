@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## December 28, 2026
+
+### Longer timeline descriptions, last set
+Branch `claude/timeline-details-4` (#695). Two or three sentences for the 67 events that had one line and a source to draw on: 17 founding events of Islam and the Latter-day Saints, 16 from the first Jewish set, and 34 from Alexander to the Babylonian academies. The last group quotes volumes 1 and 2 of Graetz, newly listed as sources, with the Talmud (Bava Batra 21a, Gittin 56b, Ketubot 106a) for the schools, Yavneh and Sura, and Josephus for Pompey, his own surrender and Masada. Details that rest on one writer or tradition name it. Seven Islamic events keep their one line, because the books in hand support nothing more. No new events and no migration. Every quotation was found in its book. Not released yet.
+
 ## December 27, 2026
 
 ### Expanded timeline descriptions across religious traditions
