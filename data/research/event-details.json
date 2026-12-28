@@ -4736,7 +4736,7 @@
   ]
  },
  "event:fall-of-masada": {
-  "text": "The story comes from Josephus, and not every detail of it can be confirmed. He says that 960 people, women and children among them, chose to die by their own hands rather than be taken by the Romans. Two women and five children were found alive.",
+  "text": "The story comes from Josephus, and not every detail of it can be confirmed. He says that the men killed their wives and children and then one another before the Romans came in. He counts 960 dead, and two women and five children found alive.",
   "refs": [],
   "evidence": [
    {
@@ -4744,8 +4744,12 @@
     "text": "Those others were nine hundred and sixty in number, the women and children being withal included in that computation"
    },
    {
-    "source": "graetz-1893",
-    "text": "persuading the garrison to die by their own hands rather than to fall into the power of the Romans"
+    "source": "josephus-wars",
+    "text": "slay their own wives and children with their own hands"
+   },
+   {
+    "source": "josephus-wars",
+    "text": "They then chose ten men by lot out of them to slay all the rest"
    },
    {
     "source": "graetz-1893",
