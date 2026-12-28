@@ -17,8 +17,8 @@ export type InventoryEvent = { id: string; tradition: (typeof EVENT_TRADITIONS)[
   /** How the count reaches this event: so many years after another. */ reckoning?: { from: string; years: number };
   /** Known only as a matter of belief. */ theology?: true; /** Has no date and no order. */ beforeCreation?: true;
   /** The same event as others date it. */ differs?: string[] };
-/** Longer texts for events listed elsewhere, each with the verses that say so. */
-export type EventDetails = Record<string, { text: string; refs: string[] }>;
+/** Longer texts for events listed elsewhere, each with the verses or the words of a book that say so. */
+export type EventDetails = Record<string, { text: string; refs: string[]; evidence?: { source: string; text: string }[] }>;
 export type EventInventory = { sources: Record<string, { title: string; author: string; year: number; url: string; license: string; standpoint: string }>; events: InventoryEvent[] };
 
 /** A year of the Hebrew count runs from one autumn to the next. Creation is year 0, the start of the count. */
@@ -27,9 +27,9 @@ export const commonYears = (hebrew: number): [number, number] => hebrew ? [hebre
 /** Two or three plain sentences, short enough for a phone. */
 const fuller = (text: string) => text.length >= 60 && text.length <= 400 && !/[<>\n]/.test(text) && [2, 3].includes(text.match(/[.?!](?= [A-Z]|$)/g)?.length ?? 0);
 export function eventDetailIssues(details: EventDetails, known: ReadonlySet<string>, verse: (osis: string) => string | undefined): string[] {
-  return Object.entries(details).flatMap(([id, { text, refs }]) => [
+  return Object.entries(details).flatMap(([id, { text, refs, evidence = [] }]) => [
     ...(known.has(id) ? [] : [`${id}: unknown event`]), ...(fuller(text) ? [] : [`${id}: needs two or three sentences`]),
-    ...(refs.length ? [] : [`${id}: no verse supports it`]), ...refs.filter(ref => !verse(ref)).map(ref => `${id}: unknown verse ${ref}`),
+    ...(refs.length || evidence.length ? [] : [`${id}: no verse or book supports it`]), ...(evidence.every(item => filled(item.text) && filled(item.source)) ? [] : [`${id}: incomplete quotation`]), ...refs.filter(ref => !verse(ref)).map(ref => `${id}: unknown verse ${ref}`),
   ]);
 }
 const filled = (value: unknown): value is string => typeof value === "string" && value.trim() !== "" && value.length <= 400;

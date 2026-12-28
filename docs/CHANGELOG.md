@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Longer texts for Christian and Islamic events
+Branch `claude/timeline-details-2`, stacked on `claude/timeline-kings-prophets` (#695). 107 events gain a two or three sentence text when their card is opened: all 51 early Christian events and 56 of 63 Islamic events. Each text rests on listed verses or on quotations from the cited books, which the inventory check now looks up. Seven Islamic events keep only their short line, because the cited books say too little about them. No new events, no migration.
+
 ### Kings and prophets on the timeline
 Branch `claude/timeline-kings-prophets`, stacked on `claude/timeline-two-dates` (#695). 28 events in `data/research/kings-and-prophets.json`, from Saul to Nehemiah, among them Elijah, Amos, Jeremiah and Ezekiel. Dates are historical and approximate: a reign from the cited tables, or counted from one by the years a verse gives. An event known only to fall in a reign shows the whole reign. Josiah's death moves from 608 to 609 BCE and Jehoiachin's exile from 596 to 597 BCE, following the same tables. Covered by Austin's approval of all batches on December 27. Migration `20261228040000` adds the 28 ids to the registry.
 

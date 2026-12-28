@@ -378,5 +378,1664 @@
    "Neh.4.11",
    "Neh.6.15"
   ]
+ },
+ "event:birth-of-jesus": {
+  "text": "Mary and Joseph travel from Nazareth to Bethlehem, where Jesus is born and laid in a feeding trough. Wise men come from the east with gifts. The family then flees to Egypt.",
+  "refs": [
+   "Matt.2.1",
+   "Matt.2.11",
+   "Matt.2.14",
+   "Luke.2.4",
+   "Luke.2.7"
+  ]
+ },
+ "event:baptism-of-jesus": {
+  "text": "As Jesus comes up from the water, the Spirit comes down on him like a dove, and a voice from the sky calls him God’s beloved Son. He begins to teach at about thirty years old.",
+  "refs": [
+   "Mark.1.9",
+   "Mark.1.10",
+   "Mark.1.11",
+   "Luke.3.23"
+  ]
+ },
+ "event:crucifixion-of-jesus": {
+  "text": "Pilate has Jesus flogged and hands him over to be crucified. The charge written above him reads, “The King of the Jews.” He is laid in a tomb cut out of rock.",
+  "refs": [
+   "Mark.15.15",
+   "Mark.15.25",
+   "Mark.15.26",
+   "Mark.15.46"
+  ]
+ },
+ "event:resurrection-of-jesus": {
+  "text": "At the tomb, the women are told that Jesus has risen. Mary Magdalene tells the disciples she has seen him. Paul later writes that he appeared to Peter, to the twelve, and to more than five hundred others.",
+  "refs": [
+   "Mark.16.5",
+   "Mark.16.6",
+   "John.20.18",
+   "1Cor.15.5",
+   "1Cor.15.6"
+  ]
+ },
+ "event:pentecost": {
+  "text": "The disciples are together in Jerusalem when they are filled with the Holy Spirit and speak in other languages. Peter speaks to the crowd, and about three thousand people are baptized that day.",
+  "refs": [
+   "Acts.2.1",
+   "Acts.2.4",
+   "Acts.2.14",
+   "Acts.2.41"
+  ]
+ },
+ "event:stephen-killed": {
+  "text": "Stephen is one of seven men chosen to serve the Jerusalem church. He is stoned outside the city and prays for those who kill him. Saul, later known as Paul, looks on and approves.",
+  "refs": [
+   "Acts.6.3",
+   "Acts.6.5",
+   "Acts.7.58",
+   "Acts.7.60",
+   "Acts.8.1"
+  ]
+ },
+ "event:conversion-of-paul": {
+  "text": "Saul sets out to arrest followers of Jesus. On the road to Damascus he hears a voice ask why he persecutes him, and he is left unable to see. His sight returns, he is baptized, and he begins to preach Jesus.",
+  "refs": [
+   "Acts.9.1",
+   "Acts.9.3",
+   "Acts.9.4",
+   "Acts.9.8",
+   "Acts.9.18",
+   "Acts.9.20"
+  ]
+ },
+ "event:james-son-of-zebedee-killed": {
+  "text": "James, the brother of John, is killed with the sword. The king then arrests Peter. In Acts, an angel wakes Peter in his cell and his chains fall off.",
+  "refs": [
+   "Acts.12.1",
+   "Acts.12.2",
+   "Acts.12.3",
+   "Acts.12.7"
+  ]
+ },
+ "event:council-of-jerusalem": {
+  "text": "Some teach that Gentile believers must be circumcised to be saved. Peter speaks against it, and James proposes a letter asking Gentiles only to avoid idols, sexual immorality, strangled meat and blood.",
+  "refs": [
+   "Acts.15.1",
+   "Acts.15.7",
+   "Acts.15.10",
+   "Acts.15.13",
+   "Acts.15.19",
+   "Acts.15.20",
+   "Acts.15.23"
+  ]
+ },
+ "event:paul-in-corinth": {
+  "text": "Paul lives and works with Aquila and Priscilla, who are tentmakers like him. They have come from Italy because the emperor Claudius ordered Jews to leave Rome.",
+  "refs": [
+   "Acts.18.1",
+   "Acts.18.2",
+   "Acts.18.3"
+  ]
+ },
+ "event:letter-to-the-romans": {
+  "text": "Paul writes that the good news is for Jews and Gentiles alike. He plans to take a gift to the poor in Jerusalem, and then to visit Rome on his way to Spain.",
+  "refs": [
+   "Rom.1.16",
+   "Rom.3.29",
+   "Rom.15.24",
+   "Rom.15.25",
+   "Rom.15.26"
+  ]
+ },
+ "event:paul-reaches-rome": {
+  "text": "Paul’s ship runs aground on the way, but everyone reaches land. In Rome he lives in his own rented house under guard. For two years he teaches all who come to him.",
+  "refs": [
+   "Acts.27.41",
+   "Acts.27.44",
+   "Acts.28.16",
+   "Acts.28.30",
+   "Acts.28.31"
+  ]
+ },
+ "event:james-brother-of-jesus-killed": {
+  "text": "Paul calls James one of the pillars of the Jerusalem church. Josephus says the high priest Ananus had him stoned, and that many who kept the law strictly were angered by it.",
+  "refs": [
+   "Gal.1.19",
+   "Gal.2.9"
+  ],
+  "evidence": [
+   {
+    "source": "schaff-1",
+    "text": "at the instigation of the younger Ananus, the high priest"
+   },
+   {
+    "source": "schaff-1",
+    "text": "this act of injustice created great indignation among those most devoted to the law"
+   }
+  ]
+ },
+ "event:nero-persecutes-christians": {
+  "text": "A great fire destroys much of Rome. To turn suspicion away from himself, Nero blames the Christians, and many are cruelly put to death. The persecution probably did not reach far beyond the city.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "ayer-1913",
+    "text": "great fire which destroyed a large part of the city of Rome"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "To turn public suspicion from himself as responsible for the fire, Nero attempted to make the Christians appear as the incendiaries"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "It was probably confined to Rome"
+   }
+  ]
+ },
+ "event:death-of-john": {
+  "text": "John’s Gospel tells of a saying among believers that one disciple would not die, and corrects it. By tradition that disciple was John. He is said to have lived into the reign of the emperor Trajan.",
+  "refs": [
+   "John.21.23",
+   "John.21.24"
+  ]
+ },
+ "event:marcion-in-rome": {
+  "text": "Marcion sees the God of the Hebrew Bible as just, but not as the good God Jesus spoke of. His own Bible holds only a shortened Gospel of Luke and ten letters of Paul.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-2",
+    "text": "The one is only just, the other is good. Marcion rejected all the books of the Old Testament"
+   },
+   {
+    "source": "schaff-2",
+    "text": "mutilated the Gospel of Luke, and received in addition to it only ten of Paul's Epistles"
+   }
+  ]
+ },
+ "event:justin-describes-worship": {
+  "text": "Justin writes for people who are not Christians. He says believers gather on Sunday, hear the memoirs of the apostles or the writings of the prophets read, listen to a talk, and pray together.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "ayer-1913",
+    "text": "on the day called the Day of the Sun there is a gathering in one place of us all"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "the memoirs of the Apostles or the writings of the prophets are read"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "he is writing for non-Christians"
+   }
+  ]
+ },
+ "event:polycarp-killed": {
+  "text": "Polycarp was a disciple of John, probably the apostle. Told to deny Christ, he says he has served him for eighty-six years, and he is burned at the stake. His church wrote an account of his death.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "ayer-1913",
+    "text": "He was the disciple of John, probably same as the Apostle John"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "The martyrdom was written by some member of the church at Smyrna"
+   },
+   {
+    "source": "schaff-2",
+    "text": "whom he had served six and eighty years"
+   },
+   {
+    "source": "schaff-2",
+    "text": "He joyfully went up to the stake"
+   }
+  ]
+ },
+ "event:martyrs-of-lyons": {
+  "text": "The dead include Pothinus, a bishop of ninety, Blandina, a slave, and Ponticus, a boy of fifteen. The churches of Lyons and Vienne describe the attacks in a letter to Christians in Asia.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-2",
+    "text": "the bishop Pothinus, who, at the age of ninety years"
+   },
+   {
+    "source": "schaff-2",
+    "text": "the virgin Blandina, a slave"
+   },
+   {
+    "source": "schaff-2",
+    "text": "Ponticus, a boy of fifteen years"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "The letter from the churches of these cities to the Christians in Asia and Phrygia"
+   }
+  ]
+ },
+ "event:severus-forbids-conversion": {
+  "text": "The emperor sets heavy penalties for anyone who becomes a Jew, and applies the same rule to Christians. Among those killed in his reign is Leonidas, said to be the father of the scholar Origen.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "ayer-1913",
+    "text": "He forbade, under heavy penalties, any to become Jews. He made the same regulation in regard to Christians."
+   },
+   {
+    "source": "ayer-1913",
+    "text": "Among these was Leonidas, said to be the father of Origen, who was beheaded"
+   }
+  ]
+ },
+ "event:decian-persecution": {
+  "text": "Decius orders everyone back to the state religion under heavy penalties. Many Christians give in. The churches later have to decide whether to take them back.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-2",
+    "text": "enjoining return to the pagan state religion under the heaviest penalties"
+   },
+   {
+    "source": "schaff-2",
+    "text": "hundreds and thousands renounced their faith through weakness, but as soon as the danger was passed, pleaded for readmission into the church"
+   }
+  ]
+ },
+ "event:cyprian-council-of-carthage": {
+  "text": "Eighty-seven bishops meet under Cyprian. He holds that all bishops are equal and answer only to God. Stephen, the bishop of Rome, disagrees.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "ayer-1913",
+    "text": "Eighty-seven bishops were present"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "all bishops are equal and independent, as opposed to the Roman position taken by Stephen, and that the individual bishop is responsible only to God"
+   }
+  ]
+ },
+ "event:paul-of-samosata-deposed": {
+  "text": "Paul is bishop of Antioch and is accused over his conduct as well as his teaching. Queen Zenobia of Palmyra protects him, so he is not removed until the emperor Aurelian defeats her in 272.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-2",
+    "text": "not only against his doctrine, but still more against his moral character"
+   },
+   {
+    "source": "schaff-2",
+    "text": "as Paul was favored by the queen Zenobia of Palmyra, the deposition could not be executed till after her subjection by the emperor Aurelian in 272"
+   }
+  ]
+ },
+ "event:great-persecution": {
+  "text": "Christians lose public office and their civil rights. A fourth order, in 304, tells everyone to sacrifice to the gods or die.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-2",
+    "text": "Maximian issued the fourth, the worst of all, April 30, 304"
+   },
+   {
+    "source": "schaff-2",
+    "text": "all Christians were to be deprived of public office and civil rights; and at last all, without exception, were to sacrifice to the gods upon pain of death"
+   }
+  ]
+ },
+ "event:edict-of-galerius": {
+  "text": "Galerius had been a leader of the persecution. His order, issued in the names of several emperors, officially ends it, though attacks go on in some places.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "ayer-1913",
+    "text": "in which Galerius took the lead"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "In parts of the Empire, however, small persecutions took place"
+   }
+  ]
+ },
+ "event:milvian-bridge": {
+  "text": "Constantine defeats his rival Maxentius, who drowns in the Tiber. Before the battle, the historian Eusebius says, Constantine saw a cross of light in the sky and the words “By this conquer” with it.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-3",
+    "text": "where Maxentius found a disgraceful death in the waters of the Tiber"
+   },
+   {
+    "source": "schaff-3",
+    "text": "a shining cross in the heavens above the sun) with the inscription: \"By this conquer,\""
+   }
+  ]
+ },
+ "event:edict-of-milan": {
+  "text": "The order lets every person in the empire choose their own religion. Church buildings and property taken during the persecution are to be given back.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-3",
+    "text": "allowed every subject of the Roman empire to choose whatever religion he preferred"
+   },
+   {
+    "source": "schaff-3",
+    "text": "the church buildings and property confiscated in the Diocletian persecution were ordered to be restored"
+   }
+  ]
+ },
+ "event:arian-controversy": {
+  "text": "The dispute starts in Alexandria between Arius and his bishop, Alexander. Arius spreads his ideas in popular poems. He is removed from office about 320, but the argument spreads across the East.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "ayer-1913",
+    "text": "extended the area of the controversy throughout the East"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "By means of poems of a somewhat popular character"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "Arius and some other clergy sympathizing with him in Egypt were deposed about 320"
+   }
+  ]
+ },
+ "event:council-of-nicaea": {
+  "text": "The emperor Constantine calls the bishops together to settle the dispute. At most 318 attend, mostly from the East. Constantine banishes the leaders of the Arian side, but later calls Arius back.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-3",
+    "text": "mostly from the East, and was called by Constantine the Great, for the settlement of the Arian controversy"
+   },
+   {
+    "source": "schaff-3",
+    "text": "The whole number of bishops assembled was at most three hundred and eighteen"
+   },
+   {
+    "source": "schaff-3",
+    "text": "he banished the leaders of Arianism"
+   },
+   {
+    "source": "schaff-3",
+    "text": "he recalled Arius and banished Athanasius"
+   }
+  ]
+ },
+ "event:constantinople-founded": {
+  "text": "Constantine builds his New Rome at the old city of Byzantium. Its bishop is ranked second after the bishop of Rome in 381, and later becomes his strongest rival.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-3",
+    "text": "the bishop of the ancient Byzantium"
+   },
+   {
+    "source": "schaff-3",
+    "text": "in the fifth century became the most powerful rival of the bishop of old Rome"
+   },
+   {
+    "source": "schaff-3",
+    "text": "the precedence in honor, next to the bishop of Rome"
+   }
+  ]
+ },
+ "event:holy-sepulchre": {
+  "text": "Constantine and his mother Helena have churches built at several holy places, among them Bethlehem, the Mount of Olives and the tomb in Jerusalem. Some trace the September Feast of the Cross to the day this church was dedicated.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-3",
+    "text": "by him and his mother Helena, at, Mamre or Hebron, at Bethlehem over the birth-spot of Christ, on the Mount of Olives in memory of the ascension, and over the holy sepulchre on Mount Calvary"
+   },
+   {
+    "source": "schaff-3",
+    "text": "The Feast of the Elevation of the Cross"
+   }
+  ]
+ },
+ "event:death-of-anthony": {
+  "text": "Anthony was born to a Christian Coptic family in Egypt about 251 and lived as a hermit. He asked to be buried in an unknown place, so that no one would honor his body as a relic.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-3",
+    "text": "Anthony sprang from a Christian and honorable Coptic family, and was born about 251"
+   },
+   {
+    "source": "schaff-3",
+    "text": "directing that his body should be buried in an unknown place"
+   }
+  ]
+ },
+ "event:julian-the-apostate": {
+  "text": "Julian forbids Christians to teach classical literature. He also encourages Jews to return to their land and starts to rebuild the Temple in Jerusalem, but he dies in 363 and the old religion does not recover.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-3",
+    "text": "Julian forbade the Christians only to teach, but indirectly also to learn, the classical literature"
+   },
+   {
+    "source": "schaff-3",
+    "text": "encouraged them even to return to the holy land and to rebuild the temple"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "The reign of Julian the Apostate (361-363)"
+   }
+  ]
+ },
+ "event:death-of-athanasius": {
+  "text": "Athanasius was bishop of Alexandria and is remembered as the father of orthodoxy. Constantine and Julian both sent him into exile. After his death, the Arian side holds power in Alexandria for a time.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-3",
+    "text": "he was afterwards named, the \"father of orthodoxy.\""
+   },
+   {
+    "source": "schaff-3",
+    "text": "he recalled Arius and banished Athanasius"
+   },
+   {
+    "source": "schaff-3",
+    "text": "to banish Athanasius, who was particularly offensive to him, from Alexandria"
+   },
+   {
+    "source": "schaff-3",
+    "text": "Arianism regained dominion for a time in Alexandria"
+   }
+  ]
+ },
+ "event:nicene-faith-made-law": {
+  "text": "The emperors order all their subjects to follow the faith held by the bishops of Rome and Alexandria. Earlier emperors had used the same power to support the Arian side.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "ayer-1913",
+    "text": "requiring the acceptance of the orthodox faith by all subjects"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "the emperors, following the example of Constantius and Valens in enforcing Arianism, are now enforcing the Nicene theology"
+   }
+  ]
+ },
+ "event:council-of-constantinople": {
+  "text": "About 150 bishops attend, all from the East, with the support of the emperor Theodosius. The council also ranks the bishop of Constantinople second after the bishop of Rome.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-3",
+    "text": "The council of Constantinople in 381 contained not a single Latin bishop, and only a hundred and fifty Greek"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "backed by the Emperor Theodosius"
+   },
+   {
+    "source": "schaff-3",
+    "text": "the precedence in honor, next to the bishop of Rome"
+   }
+  ]
+ },
+ "event:augustine-baptized": {
+  "text": "Augustine’s mother, Monnica, was a Christian, but he spent years with the Manichaeans before joining the church. He is baptized with his son Adeodatus, and later becomes bishop of Hippo in North Africa.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "ayer-1913",
+    "text": "From 374 to 383, he was a Manichæan catechumen, for although his mother, Monnica, was a Christian"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "in 394 bishop of Hippo Regius, a small town in North Africa"
+   }
+  ]
+ },
+ "event:heathen-worship-banned": {
+  "text": "The law treats worship of the old gods as a crime like treason. Many keep up their customs anyway, some while holding public office, and the old religion fades slowly.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "ayer-1913",
+    "text": "prohibiting heathen worship as a crime of the same character as treason"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "many heathen not only continued to practise their rites in defiance of the law"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "In course of time heathenism disappeared as a religious system"
+   }
+  ]
+ },
+ "event:council-of-carthage-canon": {
+  "text": "Augustine attends both councils. Their list includes the books that Protestants call the Apocrypha. Other books may not be read in church, except the stories of martyrs on their memorial days.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-3",
+    "text": "under the influence of Augustine, who attended both, fixed the catholic canon of the Holy Scriptures, including the Apocrypha of the Old Testament"
+   },
+   {
+    "source": "schaff-3",
+    "text": "prohibited the reading of other books in the churches, excepting the Acts of the Martyrs on their memorial days"
+   }
+  ]
+ },
+ "event:augustine-confessions": {
+  "text": "Augustine tells of his early life, his conversion in Milan, and the last days of his mother. The final books turn to questions about God, time and creation.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-3",
+    "text": "the engaging history of his conversion in Milan, and the story of the last days of his noble mother in Ostia"
+   },
+   {
+    "source": "schaff-3",
+    "text": "The last three books (and a part of the tenth) are devoted to speculative philosophy"
+   }
+  ]
+ },
+ "event:sack-of-rome": {
+  "text": "Alaric, king of the West Goths, captures the city. Some blame Rome’s troubles on the empire’s turn from the old gods to Christianity. Augustine writes The City of God in reply.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "ayer-1913",
+    "text": "Alarich, the king of the West Goths, captured Rome"
+   },
+   {
+    "source": "schaff-3",
+    "text": "the objection of the heathens, that the overthrow of idolatry and the ascendency of Christianity were chargeable"
+   }
+  ]
+ },
+ "event:death-of-jerome": {
+  "text": "Damasus, the bishop of Rome, had set Jerome to work on revising the Latin Bible. Jerome finished it in Bethlehem, where he led a monastery until his death.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-3",
+    "text": "was led by him into new exegetical labors, particularly the revision of the Latin version of the Bible"
+   },
+   {
+    "source": "schaff-3",
+    "text": "In Bethlehem he presided over a monastery till his death"
+   }
+  ]
+ },
+ "event:council-of-ephesus": {
+  "text": "Nestorius will not call Mary “mother of God,” and prefers “mother of Christ.” Cyril, the bishop of Alexandria, leads the case against him. After the council, the title becomes a test of right belief.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-3",
+    "text": "preferred the expression Christotokos, mater Christi"
+   },
+   {
+    "source": "schaff-3",
+    "text": "the violent controversy between him and the bishop Cyril of Alexandria, which ended in the condemnation of Nestorianism at Ephesus in 431"
+   },
+   {
+    "source": "schaff-3",
+    "text": "was a test of orthodox Christology"
+   }
+  ]
+ },
+ "event:council-of-chalcedon": {
+  "text": "Between 520 and 630 bishops attend, almost all from the East. Churches that do not accept the council include the Copts, the Ethiopians, the Armenians and the Syrian Jacobites.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-3",
+    "text": "Even the five hundred and twenty, or the six hundred and thirty members of the council of Chalcedon"
+   },
+   {
+    "source": "schaff-3",
+    "text": "The Monophysite Sects: Jacobites, Copts, Abyssinians, Armenians"
+   }
+  ]
+ },
+ "event:leo-meets-attila": {
+  "text": "Attila, king of the Huns, has already destroyed Aquileia when Leo goes to his camp with only two companions. A later legend says Peter and Paul appeared beside Leo with drawn swords.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-3",
+    "text": "after destroying Aquileia"
+   },
+   {
+    "source": "schaff-3",
+    "text": "with only two companions"
+   },
+   {
+    "source": "schaff-3",
+    "text": "The later legend, which Raphael's pencil has employed, adorned the fact with a visible appearance of Peter and Paul"
+   }
+  ]
+ },
+ "event:acacian-schism": {
+  "text": "The emperor Zeno tries to win back those who refused Chalcedon with a statement of faith that sets the council aside. It pleases neither side, and Rome breaks with Constantinople.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "ayer-1913",
+    "text": "Zeno, to win back the Monophysites, issued in 482 the _Henoticon_, setting aside Chalcedon"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "Dissatisfaction arose on both sides"
+   }
+  ]
+ },
+ "event:monte-cassino": {
+  "text": "Benedict builds his monastery in the hills of southern Italy, on the ruins of a temple of Apollo. He farms, feeds the poor, cares for the sick and teaches young monks there until his death.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-3",
+    "text": "Here he labored fourteen years, till his death"
+   },
+   {
+    "source": "schaff-3",
+    "text": "He cultivated the soil, fed the poor, healed the sick"
+   }
+  ]
+ },
+ "event:second-council-of-constantinople": {
+  "text": "At the emperor’s direction, the council condemns the writings known as the Three Chapters. Pope Vigilius refuses to attend and gives his own judgment, then changes his position more than once.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "ayer-1913",
+    "text": "proceeded to condemn the Three Chapters, as directed by the Emperor. Vigilius refused to attend"
+   },
+   {
+    "source": "schaff-3",
+    "text": "between repeated condemnation of the three chapters"
+   }
+  ]
+ },
+ "event:visigoths-become-catholic": {
+  "text": "King Reccared confirms the council’s decisions. From then on the councils of Toledo act as both church synod and parliament for Spain, until the Muslim conquest of 711.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "ayer-1913",
+    "text": "Reccared’s confirmation of the Third Synod of Toledo, 589"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "the councils of Toledo became at once the parliaments of the entire nation"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "This system was cut short by the Moslem invasion of 711"
+   }
+  ]
+ },
+ "event:gregory-the-great": {
+  "text": "Gregory had been a monk, an abbot and Rome’s envoy in Constantinople. As pope he reorganizes church finances and promotes monastic life. His writings carry Augustine’s thought into the Middle Ages.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "ayer-1913",
+    "text": "he was sent in 579 to Constantinople as papal apocrisiarius"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "He reorganized the papal finances"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "As a theologian Gregory interpreted Augustine for the Middle Ages"
+   }
+  ]
+ },
+ "event:augustine-of-canterbury": {
+  "text": "King Ethelbert, whose wife Bertha is already a Christian, meets the missionaries in the open air because he fears magic. He is later baptized, and Augustine makes Canterbury his base.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "King Ethelbert, by his marriage to Bertha, a Christian princess from Paris"
+   },
+   {
+    "source": "schaff-4",
+    "text": "being afraid of some magic if he were to see them under roof"
+   },
+   {
+    "source": "schaff-4",
+    "text": "King Ethelbert was converted and baptized"
+   },
+   {
+    "source": "ayer-1913",
+    "text": "established himself at Canterbury"
+   }
+  ]
+ },
+ "event:flight-to-abyssinia": {
+  "text": "Muhammad cannot protect his followers in Mecca, so he advises them to leave. Eleven men and four women make the crossing in the fifth year of his mission, and the king welcomes them.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "arnold-1913",
+    "text": "As Muḥammad was unable to relieve his persecuted followers, he advised them to take refuge in Abyssinia"
+   },
+   {
+    "source": "arnold-1913",
+    "text": "eleven men and four women crossed over to Abyssinia"
+   }
+  ]
+ },
+ "event:death-of-khadija": {
+  "text": "Khadija and Muhammad had been married for twenty-five years. She supported and encouraged him when others opposed him.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "arnold-1913",
+    "text": "after a wedded life of five and twenty years"
+   },
+   {
+    "source": "arnold-1913",
+    "text": "she was always ready with sympathy, consolation and encouragement whenever he suffered from the persecution of his enemies"
+   }
+  ]
+ },
+ "event:night-journey": {
+  "text": "The Quran speaks of a night journey from the Sacred Mosque to the Farthest Mosque. Most Muslim scholars hold that Muhammad was taken in body. The ascension has long been a favorite subject for poets and mystics.",
+  "refs": [
+   "S017.17.1"
+  ],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "According to the popular belief, which is also held by the majority of Moslem divines, Muḥammad was transported in the body"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "a favourite theme for the mystic and the poet"
+   }
+  ]
+ },
+ "event:death-of-muhammad": {
+  "text": "Muhammad dies in Medina, in the room of his wife Aisha beside the mosque. The Quran had already asked believers whether they would turn back if he died or was killed.",
+  "refs": [
+   "S003.3.144"
+  ],
+  "evidence": [
+   {
+    "source": "muir-1883",
+    "text": "the Great Mosque at Medîna, where, close by in the chamber of Ayesha, his favourite wife, the Prophet of Arabia lay dead"
+   }
+  ]
+ },
+ "event:battle-of-yarmuk": {
+  "text": "The Byzantine emperor sends several armies to stop the Muslims, and the Muslim generals join forces by the river Yarmuk. The Byzantine cavalry escapes, but the foot soldiers are trapped between two ravines.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "muir-1883",
+    "text": "sent it, in separate divisions, to stem the advancing tide"
+   },
+   {
+    "source": "muir-1883",
+    "text": "by the banks of the Yermûk"
+   },
+   {
+    "source": "muir-1883",
+    "text": "the remaining force cooped up between the ravine and the chasm"
+   }
+  ]
+ },
+ "event:battle-of-qadisiyya": {
+  "text": "The armies of Sa‘d and the Persian general Rustam fight for days, and one whole night. The Persians bring elephants, but they are beaten and Rustam is killed.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "muir-1883",
+    "text": "Battle of Câdesîya. First day--Attack of the elephants--Second and third days--Night of Clangour--Defeat of Persians"
+   },
+   {
+    "source": "muir-1883",
+    "text": "Rustem, 126, 155, 163; forebodings of, 165; killed, 174"
+   }
+  ]
+ },
+ "event:jerusalem-surrenders-to-umar": {
+  "text": "The city’s patriarch agrees to surrender if Umar comes in person. Christian writers say Umar would not pray in the Church of the Resurrection, so that Muslims would not later claim it as their own.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "muir-1883",
+    "text": "one condition he made, that Omar should come himself to the Holy City"
+   },
+   {
+    "source": "muir-1883",
+    "text": "if he were to pray there, his followers would deem it their duty to oust the Christians"
+   }
+  ]
+ },
+ "event:basra-and-kufa-founded": {
+  "text": "Umar’s armies live in large camps in the lands they take, paid from the revenue of those lands. Two of the camps become the cities of Basra, near the mouth of the Tigris and Euphrates, and Kufa.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "living in great camps and supported by revenues derived from the non-Muḥammadan population. Out of such camps arose two cities"
+   }
+  ]
+ },
+ "event:conquest-of-egypt": {
+  "text": "The campaign is Amr’s own idea. Alexandria is taken, and a new city, Fustat, is founded. A canal joins the Nile to the Red Sea.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "muir-1883",
+    "text": "The project is due to Amru"
+   },
+   {
+    "source": "muir-1883",
+    "text": "Alexandria taken--Fostât founded--Canal from the Nile to the Red Sea"
+   }
+  ]
+ },
+ "event:death-of-umar": {
+  "text": "Umar is stabbed by a Persian slave while leading prayers in the mosque at Medina. Before he dies he names a group of six men to choose the next caliph.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "was murdered by a Persian slave named Fírúz while leading the prayers in the Great Mosque"
+   },
+   {
+    "source": "muir-1883",
+    "text": "Omar appoints Electors"
+   },
+   {
+    "source": "muir-1883",
+    "text": "The six Electors"
+   }
+  ]
+ },
+ "event:uthman-quran": {
+  "text": "Uthman is warned that the Quran is being read differently in Syria and Iraq. He asks Zayd ibn Thabit and three men of the Quraysh tribe to prepare the text. It has been the standard ever since.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "the Koran as read in Syria was seriously at variance with the text current in ‘Iráq"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "with the assistance of three Qurayshites"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "This has ever since remained the final and standard recension of the Koran"
+   }
+  ]
+ },
+ "event:envoy-to-china": {
+  "text": "A Persian prince had asked China for help, and China sent an ambassador to the Arab court. Uthman is said to have sent one of his generals back with the ambassador.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "arnold-1913",
+    "text": "ambassador to the Arab court to plead the cause of the fugitive prince"
+   },
+   {
+    "source": "arnold-1913",
+    "text": "the caliph ʻUthmān is said to have sent one of the Arab generals to accompany the Chinese ambassador on his return"
+   }
+  ]
+ },
+ "event:death-of-uthman": {
+  "text": "Groups from Kufa, Basra and Egypt march on Medina with complaints against Uthman and his governors. They surround his house, break in, and kill him while he is reading the Quran.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "muir-1883",
+    "text": "cry loudly for redress, reform, and the removal of their governors"
+   },
+   {
+    "source": "muir-1883",
+    "text": "smote the Caliph with their swords, and trampled on the Corân he had been reading from"
+   },
+   {
+    "source": "muir-1883",
+    "text": "Othmân besieged in his palace"
+   }
+  ]
+ },
+ "event:battle-of-the-camel": {
+  "text": "The fighting near Basra takes its name from the camel that carries Aisha, the Prophet’s widow. It ends when the camel is brought down. Aisha is unharmed and goes home to Medina.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "muir-1883",
+    "text": "the renewed conflict raged around the fated camel"
+   },
+   {
+    "source": "muir-1883",
+    "text": "Ayesha escapes unhurt"
+   },
+   {
+    "source": "muir-1883",
+    "text": "Ayesha retires to Medîna"
+   }
+  ]
+ },
+ "event:battle-of-siffin": {
+  "text": "Mu‘awiya, the governor of Syria, will not accept Ali as caliph. In battle his men raise pages of the Quran on their lances and ask that it decide between them. Ali calls it a trick, but his men make him accept.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "muir-1883",
+    "text": "fixed the sacred scrolls on the points of their lances"
+   },
+   {
+    "source": "muir-1883",
+    "text": "‘It was the device,’ he cried, ‘of evil men"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "his election was contested by the powerful governor of Syria, Mu‘áwiya"
+   }
+  ]
+ },
+ "event:battle-of-nahrawan": {
+  "text": "Thousands leave Ali’s army because he agreed to arbitration. Their cry is, “God alone can decide.” They choose a caliph of their own, and about half of those at Nahrawan fight to the death.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "\"God alone can decide\""
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "They elected a Caliph from among themselves"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "the remainder--about half--preferred to die for their faith"
+   }
+  ]
+ },
+ "event:death-of-ali": {
+  "text": "Three men plan to kill Ali, Mu‘awiya and Amr on the same day. Only the attack on Ali succeeds, at the mosque in Kufa. His son Hasan follows him, but soon gives up the caliphate to Mu‘awiya.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "muir-1883",
+    "text": "Conspiracy against Aly, Muâvia, and Amru--Muâvia and Amru escape--Assassination of Aly"
+   },
+   {
+    "source": "muir-1883",
+    "text": "Aly attacked by assassins in the Mosque of Kûfa"
+   },
+   {
+    "source": "muir-1883",
+    "text": "Hasan abdicates the Caliphate"
+   }
+  ]
+ },
+ "event:umayyad-caliphate": {
+  "text": "The caliphate now passes down within one family for about ninety years. By 732 it reaches from the Pyrenees to Central Asia, the widest it will ever be.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "the Caliphate, which remained in his family for ninety years"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "By 732 A.D. the Moslem conquests had reached the utmost limit which they ever attained. The Caliph in Damascus had his lieutenants beyond the Oxus and the Pyrenees"
+   }
+  ]
+ },
+ "event:karbala": {
+  "text": "Husayn, Ali’s son, leaves Mecca with his family and a few friends. He expects the people of Kufa to support his claim to be caliph. He is stopped at Karbala, cut off from water, and killed on the tenth of Muharram.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "claiming to be the rightful Caliph in virtue of his descent from the Prophet, quitted Mecca with his whole family and a number of devoted friends"
+   },
+   {
+    "source": "muir-1883",
+    "text": "there was no drop of water to slake his parched lips"
+   },
+   {
+    "source": "muir-1883",
+    "text": "Hosein attacked, and, with all his company, slain. 10 Moharram"
+   }
+  ]
+ },
+ "event:islam-reaches-spain": {
+  "text": "Tariq lands with 7,000 men, most of them Moors, at the rock that still bears his name: Gibraltar, from Jabal Tariq. Muslim states last in Spain for nearly eight centuries.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "lane-poole-1886",
+    "text": "with 7,000 troops, most of whom were also Moors"
+   },
+   {
+    "source": "lane-poole-1886",
+    "text": "which has ever since borne his name, Gebal-Tarik, Gibraltar"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "In 1492 A.D. the last stronghold of the European Arabs"
+   }
+  ]
+ },
+ "event:muslim-rule-in-sind": {
+  "text": "Some towns make peace with him, on terms that include providing guides. Over the next three centuries of Arab rule many people in Sind become Muslims, some of its princes among them.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "arnold-1913",
+    "text": "had peace granted to them on the condition that they would entertain the Musalmans and furnish guides"
+   },
+   {
+    "source": "arnold-1913",
+    "text": "During the three centuries of Arab rule there were naturally many accessions to the faith"
+   },
+   {
+    "source": "arnold-1913",
+    "text": "Several Sindian princes responded to the invitation of the Caliph"
+   }
+  ]
+ },
+ "event:umar-ii": {
+  "text": "Many Muslims see his short reign as the one bright spot in the Umayyad century, and compare him with the first Umar. He invites the princes of Sind to accept Islam.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "whose brief reign is regarded by many Moslems as the sole bright spot"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "his illustrious namesake and kinsman"
+   },
+   {
+    "source": "arnold-1913",
+    "text": "responded to the invitation of the Caliph ʻUmar b. ʻAbd al-ʻAzīz to embrace Islam"
+   }
+  ]
+ },
+ "event:battle-of-tours": {
+  "text": "After six days of small fights, the main battle comes on the seventh. Charles is said to have earned the name Martel, “the Hammer,” there. The Muslims of Spain never try to invade France again.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "lane-poole-1886",
+    "text": "Six days were spent in partial engagements, and then on the seventh came a general medley"
+   },
+   {
+    "source": "lane-poole-1886",
+    "text": "from that day he was called Charles Martel, \"Karl of the Hammer.\""
+   },
+   {
+    "source": "lane-poole-1886",
+    "text": "never again, during all the centuries that they ruled in the south, attempted to invade France"
+   }
+  ]
+ },
+ "event:abbasid-caliphate": {
+  "text": "The Abbasids are related to the Prophet and have strong support from Persian Muslims, whom the Umayyads had treated as inferior. Power moves east, and Persians become important at court and in the army.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "The ‘Abbásids, a family closely related to the Prophet, put themselves at the head of the agitation"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "had treated the non-Arab Moslems with exasperating contempt"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "The flower of the ‘Abbásid troops were Persians from Khurásán"
+   }
+  ]
+ },
+ "event:umayyads-in-spain": {
+  "text": "Old supporters of his family rush to join him, and the governor’s army melts away. Fighting starts the next spring, as both sides race for Cordoba.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "lane-poole-1886",
+    "text": "the old adherents of the royal family hurried to pay him homage"
+   },
+   {
+    "source": "lane-poole-1886",
+    "text": "found himself deserted by most of his troops"
+   },
+   {
+    "source": "lane-poole-1886",
+    "text": "raced with each other who should first arrive at Cordo"
+   }
+  ]
+ },
+ "event:baghdad-founded": {
+  "text": "Al-Mansur chooses a small village on the west bank of the Tigris and lays the first brick himself. Builders come from many countries, and his “Round City” is finished in four years.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "fixed on a little Persian village, on the west bank of the Tigris"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "laid the first brick with his own hand"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "finished within the short space of four years"
+   }
+  ]
+ },
+ "event:death-of-abu-hanifa": {
+  "text": "Abu Hanifa was the best-known voice of a moderate school in early debates about what makes someone a Muslim. His followers today are counted in the millions.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "The moderate school found their most illustrious representative in Abú Ḥanífa"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "whose followers to-day are counted by millions"
+   }
+  ]
+ },
+ "event:ibn-ishaq": {
+  "text": "His book has not survived in its first form. What we have is the version edited by Ibn Hisham, who died in 833. Al-Waqidi wrote another early work, on the Prophet’s battles.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "which we do not possess, however, in its original shape but only in the recension of Ibn Hishám († 833 A.D.)"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "('Book of the Wars') by Wáqidí"
+   }
+  ]
+ },
+ "event:mosque-of-cordoba": {
+  "text": "Abd al-Rahman spends 80,000 pieces of gold on it. His son Hisham completes it in 793, and later rulers add gold, columns and new sections.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "lane-poole-1886",
+    "text": "who spent 80,000 pieces of gold upon it"
+   },
+   {
+    "source": "lane-poole-1886",
+    "text": "his pious son, completed it, in 793"
+   },
+   {
+    "source": "lane-poole-1886",
+    "text": "Each succeeding Sultan added some new beauty to the building"
+   }
+  ]
+ },
+ "event:harun-al-rashid": {
+  "text": "Arabs and Persians work together, and learning is generously supported. After Harun’s death peace breaks down, and province after province goes its own way.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "Arabs and Persians forgot their differences and worked together"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "Learning enjoyed munificent patronage"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "On his death peace was broken once more"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "province after province cut itself loose from the Caliphate"
+   }
+  ]
+ },
+ "event:death-of-malik": {
+  "text": "Malik lived in Medina, and his Muwatta is the first great collection of Muslim law. The caliph al-Mansur had him flogged for saying that an oath of loyalty to the Abbasids was not binding.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "is the first great _corpus_ of Muḥammadan Law"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "was flogged by command of the Caliph Manṣúr"
+   }
+  ]
+ },
+ "event:house-of-wisdom": {
+  "text": "A story says al-Ma’mun dreamed of Aristotle, then sent to the Byzantine emperor for scientific books to translate into Arabic. The House of Wisdom has a large library and an observatory.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "he dreamed that he saw the venerable figure of Aristotle seated on a throne"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "to obtain scientific books for translation into Arabic"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "an institution which comprised a well-stocked library and an astronomical o"
+   }
+  ]
+ },
+ "event:bukhari": {
+  "text": "Many false reports of the Prophet’s words were in circulation. Al-Bukhari is said to have chosen about 7,000 out of 600,000 for his collection.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "how enormous was the number of false Traditions in circulation"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "he limited it to some 7,000, which he picked out of 600,000"
+   }
+  ]
+ },
+ "event:fatimid-caliphate": {
+  "text": "Ubayd Allah appears in North Africa as the Mahdi, the awaited guide, and says he descends from Ali and Fatima. The dynasty takes its name from Fatima, the Prophet’s daughter. Its first capital is Mahdiyya, in Tunisia.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "crossing over to Africa appeared as the long-expected Mahdí under the name of ‘Ubaydu’lláh"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "Fáṭima the daughter of the Prophet"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "here they built their capital, Mahdiyya"
+   }
+  ]
+ },
+ "event:tabari": {
+  "text": "Al-Tabari was born near the Caspian Sea, studied in Iraq, Syria and Egypt, and taught in Baghdad. It is said that he wrote forty leaves a day for forty years.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "the mountainous province lying along the south coast of the Caspian Sea"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "extended his tour to Syria and Egypt"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "During forty years, it is said, he wrote forty leaves every day"
+   }
+  ]
+ },
+ "event:caliphate-of-cordoba": {
+  "text": "By now the Abbasid caliph has little real power outside Baghdad. Abd al-Rahman takes the title “Defender of the Faith of God” and rules for thirty more years.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "lane-poole-1886",
+    "text": "no longer exercised any real authority outside the city of Baghdad"
+   },
+   {
+    "source": "lane-poole-1886",
+    "text": "\"The Defender of the Faith of God.\""
+   },
+   {
+    "source": "lane-poole-1886",
+    "text": "had still thirty years more to reign"
+   }
+  ]
+ },
+ "event:buyids-in-baghdad": {
+  "text": "The Buyids end the rule of the Turkish guards. The caliph’s name still appears on coins and in public prayers, but he no longer governs.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "The terrorism of the Turkish bodyguard was broken by the Buwayhids"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "the empty honour of having his name stamped on the coinage and celebrated in the public prayers"
+   }
+  ]
+ },
+ "event:cairo-founded": {
+  "text": "The Fatimids move east from Tunisia, take Egypt, and conquer Syria as far as Damascus. The Arabic name of their new capital is al-Qahira.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "Tunis, where the Aghlabites had ruled since 800 A.D., was the cradle of Fáṭimid power"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "they conquered Egypt and Syria as far as Damascus"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "the newly-founded city of Cairo (_al-Qáhira_)"
+   }
+  ]
+ },
+ "event:death-of-ibn-sina": {
+  "text": "As a young man, Ibn Sina was called to Bukhara by its king and allowed to use the royal library. He wrote on physics, metaphysics and medicine, and joined Greek philosophy with mystical ideas.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "he obtained permission to visit the royal library"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "Aristotelian and Neo-platonic theories are combined with Persian mysticism"
+   }
+  ]
+ },
+ "event:jenne-founded": {
+  "text": "About 1200 Jenne’s king, Kunburu, becomes a Muslim, and the people follow. He is said to have pulled down his palace and built a great mosque in its place.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "arnold-1913",
+    "text": "The king of Jenne, Kunburu, became a Muslim towards the end of the sixth century of the Hijrah (i.e. about A.D. 1200)"
+   },
+   {
+    "source": "arnold-1913",
+    "text": "he then had his palace pulled down and built a great mosque"
+   }
+  ]
+ },
+ "event:seljuqs-in-baghdad": {
+  "text": "The Seljuqs descend from a Turkish chief who settled near Bukhara and became a Muslim with all his people. They hold power in Baghdad for about a century.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "he settled near Bukhárá and went over with his whole people to Islam"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "lasted a full century until the death of Sanjar"
+   }
+  ]
+ },
+ "event:battle-of-zallaqa": {
+  "text": "Alfonso takes Toledo in 1085 and threatens Seville. Muslim leaders in Spain ask Yusuf ibn Tashfin, the ruler of Morocco, for help. He wins near Badajoz, and Alfonso escapes with only a few men.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "After capturing Toledo (May 29, 1085 A.D.)"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "sovereign of Morocco, imploring his assistance"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "The two armies met at Zalláqa, near Badajoz. The Moslems gained the victory, and Alphonso fled with a few others"
+   }
+  ]
+ },
+ "event:death-of-ghazali": {
+  "text": "Al-Ghazali is often called “the Proof of Islam.” He also wrote against the philosophers, and Ibn Rushd later wrote a reply. He spent his last years in his home town of Tus.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "surnamed 'the Proof of Islam'"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "This work called forth a rejoinder from the celebrated Ibn Rushd"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "returned to end his days in his native town"
+   }
+  ]
+ },
+ "event:death-of-abd-al-qadir": {
+  "text": "The first Sufi orders form in the twelfth century, each named for its founder. The Rifa‘i, Shadhili and Mevlevi orders follow the Qadiri.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "The twelfth century saw the rise of the Dervish Orders"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "These were followed in rapid succession by the Rifá‘ís, the Shádhilís, and the Mevlevís"
+   }
+  ]
+ },
+ "event:saladin-in-egypt": {
+  "text": "Saladin founds the Ayyubid dynasty and soon adds Syria to his lands. The Ayyubids build and support many schools of religious study.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "The Ayyúbids (1171-1250 A.D.)"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "He soon added Syria to his dominions"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "They built and endowed many theological coll"
+   }
+  ]
+ },
+ "event:death-of-ibn-rushd": {
+  "text": "Ibn Rushd answered al-Ghazali’s book against the philosophers. With Maimonides and other thinkers of Muslim Spain, he was read far beyond its borders.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "This work called forth a rejoinder from the celebrated Ibn Rushd (Averroes)"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "made their influence felt far beyond the borders of Spain"
+   }
+  ]
+ },
+ "event:mongols-turn-west": {
+  "text": "The Shah of Khwarazm cannot stop them. His son Jalal al-Din fights on for twelve years, while cities across Persia are destroyed and their people killed.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "was unable to make an effective resistance"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "carried on a desperate guerilla for twelve years"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "massacring the panic-stricken inhabitants wholesale"
+   }
+  ]
+ },
+ "event:death-of-ibn-arabi": {
+  "text": "Ibn Arabi was born in Murcia in Spain, traveled across the Muslim world, and settled in Damascus. By his own count he wrote about three hundred works. The best known are the Meccan Revelations and the Bezels of Wisdom.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "in Spain on the 17th of Ramaḍán, 560 A.H."
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "about three hundred in number according to his own computation"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "'Meccan Revelations,'"
+   }
+  ]
+ },
+ "event:fall-of-baghdad": {
+  "text": "The caliph al-Musta‘sim is killed with the leading men of his court, and the city is plundered for weeks. The Mongols who settle in Persia become Muslims about fifty years later.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "The whole party were beheaded except the Caliph, who was trampled to death"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "For thirty-four days the sword was never sheathed"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "some fifty years afterwards, they embraced Islam"
+   }
+  ]
+ },
+ "event:ayn-jalut": {
+  "text": "Hulagu has sacked Aleppo and gone back east, leaving a general in charge. Sultan Qutuz of Egypt defeats the Mongols at Ayn Jalut, “Goliath’s Spring,” and they never succeed in taking Syria from the Mamluks.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "Húlágú occupied Mesopotamia and sacked Aleppo"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "a decisive battle was fought at ‘Ayn Jálút (Goliath's Spring)"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "their subsequent attempts to wrest Syria from the Mamelukes met with no success"
+   }
+  ]
+ },
+ "event:muslims-on-sumatra": {
+  "text": "Marco Polo says that visiting Muslim merchants have brought the townspeople to Islam. The people of the hills have not joined them.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "arnold-1913",
+    "text": "is so much frequented by the Saracen merchants that they have converted the natives"
+   },
+   {
+    "source": "arnold-1913",
+    "text": "only the townspeople were Muhammadans"
+   }
+  ]
+ },
+ "event:ghazan-becomes-muslim": {
+  "text": "Ghazan is fighting a rival for the throne, and a Muslim commander tells him that conversion will win him support. His officers and soldiers follow his example.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "arnold-1913",
+    "text": "if he embraced Islam, he could become the ruler of Persia"
+   },
+   {
+    "source": "arnold-1913",
+    "text": "Ghāzān made a public profession of the faith, and his officers and soldiers followed his example"
+   }
+  ]
+ },
+ "event:death-of-ibn-taymiyya": {
+  "text": "Ibn Taymiyya came to Damascus as a child when his family fled the Mongols. He wanted to return Islam to the faith taught by the Prophet, criticized mystics and philosophers alike, and was imprisoned several times.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "his father, fleeing before the Mongols, brought him to Damascus"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "to restore the primitive monotheism taught by the Prophet"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "Although several times thrown into prison"
+   }
+  ]
+ },
+ "event:death-of-ibn-khaldun": {
+  "text": "Ibn Khaldun served as an ambassador and as a judge in Cairo, and met the conqueror Timur. He writes that states are born, grow and die within about three generations.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "as Cadi of Cairo, in 1406 A.D."
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "an honoured guest of the mighty Tamerlane"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "Kingdoms are born, attain maturity, and die within a definite period which rarely exceeds three generations"
+   }
+  ]
+ },
+ "event:fall-of-granada": {
+  "text": "Ferdinand and Isabella promise to respect the religion and property of Granada’s Muslims, but the promise is broken. Many choose exile over changing their faith.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "it violated their solemn pledges to respect the religion and property of the Moslems"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "Compelled to choose between apostasy and exile, many preferred the latter alternative"
+   }
+  ]
+ },
+ "event:moriscos-expelled": {
+  "text": "For more than a century they had been forced to live outwardly as Christians, but many still held to Islam. Nearly 500,000 people are said to have been driven out, leaving whole towns and villages empty.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "arnold-1913",
+    "text": "for more than a century they had been forced to outwardly conform to the Christian religion"
+   },
+   {
+    "source": "arnold-1913",
+    "text": "nearly 500,000 are said to have been expelled at that time"
+   },
+   {
+    "source": "arnold-1913",
+    "text": "Whole towns and villages were deserted"
+   }
+  ]
  }
 }

@@ -24,10 +24,11 @@ const check = (value: EventInventory) => eventInventoryIssues(value, osis => ver
 assert.deepEqual(check(inventory), []); assert.deepEqual(check(jewish), []); assert.deepEqual(check(second), []); assert.deepEqual(check(third), []); assert.deepEqual(check(fourth), []); assert.deepEqual(check(fifth), []); assert.deepEqual(check(kings), []); assert.deepEqual(check(prophets), []); assert.deepEqual(check(christian), []); assert.deepEqual(check(islamic), []); assert.deepEqual(check(saints), []); assert.deepEqual(check(church), []);
 assert.equal(new Set([...inventory.events, ...jewish.events, ...second.events, ...third.events, ...fourth.events, ...fifth.events, ...kings.events, ...prophets.events, ...christian.events, ...islamic.events, ...saints.events, ...church.events].map(event => event.id)).size, inventory.events.length + jewish.events.length + second.events.length + third.events.length + fourth.events.length + fifth.events.length + kings.events.length + prophets.events.length + christian.events.length + islamic.events.length + saints.events.length + church.events.length);
 assert.deepEqual([3760, 3761, 3762, 3830, 5787].map(commonYears), [[-2, -1], [-1, 1], [1, 2], [69, 70], [2026, 2027]]);
-// Longer texts belong to a known event and rest on real verses.
-const ids = new Set([...jewish.events, ...second.events].map(event => event.id)), checkDetails = (value: EventDetails) => eventDetailIssues(value, ids, osis => verses.get(osis));
+// Longer texts belong to a known event and rest on real verses, or on the words of a book its inventory cites.
+const ids = new Set([...jewish.events, ...second.events, ...christian.events, ...islamic.events].map(event => event.id)), checkDetails = (value: EventDetails) => eventDetailIssues(value, ids, osis => verses.get(osis));
 assert.deepEqual(checkDetails(details), []);
-for (const bad of [{ "event:nobody": details["event:creation"] }, { "event:creation": { ...details["event:creation"], refs: ["Gen.99.1"] } }, { "event:creation": { ...details["event:creation"], refs: [] } }, { "event:creation": { ...details["event:creation"], text: "Too short." } }] as EventDetails[]) assert.equal(checkDetails(bad).length, 1);
+for (const { sources, events } of [jewish, second, christian, islamic]) for (const event of events) for (const item of details[event.id]?.evidence ?? []) assert.ok(Object.hasOwn(sources, item.source), `${event.id}: unknown source ${item.source}`);
+for (const bad of [{ "event:nobody": details["event:creation"] }, { "event:creation": { ...details["event:creation"], refs: ["Gen.99.1"] } }, { "event:creation": { ...details["event:creation"], refs: [] } }, { "event:creation": { ...details["event:creation"], text: "Too short." } }, { "event:karbala": { ...details["event:karbala"], evidence: [] } }, { "event:karbala": { ...details["event:karbala"], evidence: [{ source: "muir-1883", text: " " }] } }] as EventDetails[]) assert.equal(checkDetails(bad).length, 1);
 // Every number of years in the count is the number its verse gives.
 const units = ["", "a", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"], tens = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 const teens: Record<string, number> = { eleven: 11, thirteen: 13, fourteen: 14, fifteen: 15, seventeen: 17 };
@@ -52,7 +53,7 @@ for (const change of [
   event => { event.evidence = []; }, event => { event.evidence[0] = { source: "nobody", text: "570" }; }, event => { event.refs = ["S999.1.1"]; }, event => { event.id = inventory.events[1].id; }, event => { event.title = " "; },
 ] as ((event: EventInventory["events"][number]) => void)[]) assert.ok(spoil(change).length, change.toString());
 const folder = process.argv[2];
-if (folder) for (const { sources, events } of [inventory, jewish, second, third, fourth, fifth, kings, prophets, christian, islamic, saints, church]) for (const event of events) for (const item of event.evidence) {
+if (folder) for (const { sources, events } of [inventory, jewish, second, third, fourth, fifth, kings, prophets, christian, islamic, saints, church]) for (const event of events) for (const item of [...event.evidence, ...(details[event.id]?.evidence ?? [])]) {
   if (!("source" in item)) continue;
   const text = readFileSync(join(folder, `${sources[item.source].url.split("/").at(-1)}.txt`), "utf8").replace(/\s+/g, " ");
   assert.ok(text.includes(item.text), `${event.id}: not in the source: ${item.text}`);
