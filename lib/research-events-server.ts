@@ -2,16 +2,21 @@ import "server-only";
 import eventInventory from "@/data/research/event-inventory.json";
 import jewishEvents from "@/data/research/jewish-events.json";
 import moreJewishEvents from "@/data/research/jewish-events-2.json";
+import laterJewishEvents from "@/data/research/jewish-events-3.json";
+import eventDetails from "@/data/research/event-details.json";
 import christianEvents from "@/data/research/christian-events.json";
 import islamicEvents from "@/data/research/islamic-events.json";
 import latterDaySaintEvents from "@/data/research/latter-day-saint-events.json";
 import churchHistoryEvents from "@/data/research/church-history-events.json";
-import type {EventInventory} from "./event-inventory";
+import type {EventDetails,EventInventory} from "./event-inventory";
 import {emptyEvent,timelineCatalog,type CatalogEntry,type TimelineEvent as ProjectEvent} from "./project-timelines";
 import {inventoryEvents} from "./timeline-search";
 
 /** The researched events shown on the timeline. Each batch is added here once the owner has approved it (#695). */
-export const shownInventories=()=>[eventInventory,jewishEvents,moreJewishEvents,christianEvents,islamicEvents,latterDaySaintEvents,churchHistoryEvents] as EventInventory[];
+const details=eventDetails as EventDetails;
+const shown=([eventInventory,jewishEvents,moreJewishEvents,laterJewishEvents,christianEvents,islamicEvents,latterDaySaintEvents,churchHistoryEvents] as EventInventory[])
+ .map(({sources,events})=>({sources,events:events.map(e=>details[e.id]?{...e,detail:e.detail??details[e.id].text,refs:[...new Set([...e.refs,...details[e.id].refs])]}:e)}));
+export const shownInventories=():EventInventory[]=>shown;
 
 type Known=CatalogEntry&{hebrewYear:number|null;/** Whose account this is, and how sure its date is. */label:string;beforeCreation:boolean};
 let known:Map<string,Known>|undefined;

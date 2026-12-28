@@ -13,6 +13,8 @@ async function main(){
  const {copyResearchEvent,researchEvent,shownInventories,usedResearch}=await import("../lib/research-events-server");
  const uuid="11111111-1111-4111-8111-111111111111",all=shownInventories().flatMap(i=>i.events);assert(all.length>250);
  for(const e of all){const copy=copyResearchEvent(uuid,e.id);assert(copy&&validTimelineEvent(copy),e.id);assert(copy.opinion&&researchEvent(e.id)?.citation,e.id);}
+ // An opened card has the longer text of every event that has one.
+ const details=JSON.parse(readFileSync("data/research/event-details.json","utf8")) as Record<string,{text:string}>;for(const [id,{text}] of Object.entries(details))assert.equal(all.find(e=>e.id===id)?.detail,text,id);
  // The database keeps its own list of approved events. It must be the same one.
  const registry=new Set(readdirSync("supabase/migrations").map(f=>readFileSync("supabase/migrations/"+f,"utf8")).filter(sql=>sql.includes("into private.timeline_event_registry")).flatMap(sql=>[...sql.matchAll(/\('(event:[a-z0-9-]+)'\)/g)].map(m=>m[1])));
  assert.deepEqual([...registry].sort(),all.map(e=>e.id).sort(),"approved events and the database registry differ: add a migration for the new ones");
