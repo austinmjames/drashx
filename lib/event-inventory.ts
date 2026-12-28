@@ -34,7 +34,7 @@ export function eventDetailIssues(details: EventDetails, known: ReadonlySet<stri
 }
 const filled = (value: unknown): value is string => typeof value === "string" && value.trim() !== "" && value.length <= 400;
 const year = (value: unknown) => Number.isInteger(value) && value !== 0;
-export function eventInventoryIssues({ sources, events }: EventInventory, verse: (osis: string) => string | undefined, others: readonly { id: string; hebrewYear?: number }[] = []): string[] {
+export function eventInventoryIssues({ sources, events }: EventInventory, verse: (osis: string) => string | undefined, others: readonly { id: string; startYear?: number | null; hebrewYear?: number }[] = []): string[] {
   const issues: string[] = [], seen = new Set<string>();
   const byId = new Map([...others, ...events].map(event => [event.id, event]));
   for (const [id, source] of Object.entries(sources)) if (![source.title, source.author, source.license, source.standpoint].every(filled) || !source.url.startsWith("https://") || !year(source.year)) issues.push(`${id}: incomplete source`);
@@ -63,6 +63,12 @@ export function eventInventoryIssues({ sources, events }: EventInventory, verse:
       if (event.reckoning ? from?.hebrewYear === undefined || from.hebrewYear + event.reckoning.years !== event.hebrewYear : event.hebrewYear !== 0) say("the count of years does not add up");
       const [start, end] = commonYears(event.hebrewYear);
       if (event.startYear !== start || event.endYear !== end || event.dating !== "traditional") say("common years do not match the count");
+      continue;
+    }
+    // Or it is counted in the same way from another event, by the years a verse gives.
+    if (event.reckoning) {
+      const from = byId.get(event.reckoning.from);
+      if (from?.startYear == null || from.hebrewYear !== undefined || event.dating !== "approximate" || from.startYear + event.reckoning.years !== event.startYear || event.startYear !== event.endYear || !event.evidence.some(item => "verse" in item)) say("the count of years does not add up");
       continue;
     }
     // The year must be in the words quoted, so none can be added from memory.

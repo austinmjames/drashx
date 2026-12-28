@@ -1,0 +1,389 @@
+{
+ "sources": {
+  "jvl-israel": {
+   "title": "The Kings of Ancient Israel",
+   "author": "Jewish Virtual Library",
+   "year": 2026,
+   "url": "https://jewishvirtuallibrary.org/the-kings-of-ancient-israel",
+   "license": "Dates only; original DrashX descriptions",
+   "standpoint": "Reference tables of reigns from modern scholarship"
+  },
+  "jvl-judah": {
+   "title": "The Kings of Judah",
+   "author": "Jewish Virtual Library",
+   "year": 2026,
+   "url": "https://jewishvirtuallibrary.org/the-kings-of-judah",
+   "license": "Dates only; original DrashX descriptions",
+   "standpoint": "Reference tables of reigns from modern scholarship"
+  }
+ },
+ "events": [
+  {
+   "id": "event:birth-of-david-historical",
+   "tradition": "jewish",
+   "title": "Birth of David",
+   "startYear": -1040,
+   "endYear": -1040,
+   "dating": "approximate",
+   "place": "Bethlehem",
+   "description": "Counted back 30 years from the start of his reign.",
+   "detail": "David is the youngest son of Jesse and looks after the sheep. While Saul is still king, God sends the prophet Samuel to Bethlehem, and he anoints David.",
+   "refs": [
+    "2Sam.5.4",
+    "1Sam.16.1",
+    "1Sam.16.11",
+    "1Sam.16.13",
+    "1Sam.17.12"
+   ],
+   "evidence": [
+    {
+     "verse": "2Sam.5.4",
+     "text": "David was thirty years old when he began to reign"
+    }
+   ],
+   "reckoning": {
+    "from": "event:david-becomes-king-historical",
+    "years": -30
+   },
+   "differs": [
+    "event:birth-of-david"
+   ]
+  },
+  {
+   "id": "event:david-becomes-king-historical",
+   "tradition": "jewish",
+   "title": "David becomes king",
+   "startYear": -1010,
+   "endYear": -1010,
+   "dating": "approximate",
+   "place": "Hebron",
+   "description": "Historians place this around 1010 BCE.",
+   "detail": "David rules Judah from Hebron for seven and a half years. The tribes of Israel then make him their king too, and he rules from Jerusalem for 33 years.",
+   "refs": [
+    "2Sam.5.4",
+    "1Kgs.2.11",
+    "2Sam.5.3",
+    "2Sam.5.5"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "1010-970 | David"
+    }
+   ],
+   "differs": [
+    "event:david-becomes-king"
+   ]
+  },
+  {
+   "id": "event:david-takes-jerusalem-historical",
+   "tradition": "jewish",
+   "title": "David takes Jerusalem",
+   "startYear": -1003,
+   "endYear": -1003,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Counted back 33 years from Solomon’s reign.",
+   "detail": "David captures the stronghold of Zion from the Jebusites and makes it his home. It becomes known as the city of David. He later brings the ark there with shouting, the sound of the horn and dancing.",
+   "refs": [
+    "2Sam.5.5",
+    "2Sam.5.6",
+    "2Sam.5.7",
+    "2Sam.5.9",
+    "2Sam.6.14",
+    "2Sam.6.15"
+   ],
+   "evidence": [
+    {
+     "verse": "2Sam.5.5",
+     "text": "in Jerusalem he reigned thirty and three years over all Israel and Judah"
+    }
+   ],
+   "reckoning": {
+    "from": "event:solomon-becomes-king-historical",
+    "years": -33
+   },
+   "differs": [
+    "event:david-takes-jerusalem"
+   ]
+  },
+  {
+   "id": "event:solomon-becomes-king-historical",
+   "tradition": "jewish",
+   "title": "Solomon becomes king",
+   "startYear": -970,
+   "endYear": -970,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Historians place this around 970 BCE.",
+   "detail": "David names Solomon king while he is still alive, after his son Adonijah tries to take the throne. Solomon later asks God for an understanding heart to judge the people.",
+   "refs": [
+    "1Kgs.2.12",
+    "1Kgs.6.1",
+    "1Kgs.1.5",
+    "1Kgs.1.30",
+    "1Kgs.1.39",
+    "1Kgs.3.9"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "970-931 | Solomon"
+    }
+   ],
+   "differs": [
+    "event:solomon-becomes-king"
+   ]
+  },
+  {
+   "id": "event:solomon-begins-the-temple-historical",
+   "tradition": "jewish",
+   "title": "Solomon begins the Temple",
+   "startYear": -966,
+   "endYear": -966,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "In Solomon’s fourth year.",
+   "detail": "Solomon builds in Jerusalem on Mount Moriah, on the site David had chosen. Hiram of Tyre sends cedar and cypress wood.",
+   "refs": [
+    "1Kgs.6.1",
+    "1Kgs.5.24",
+    "2Chr.3.1"
+   ],
+   "evidence": [
+    {
+     "verse": "1Kgs.6.1",
+     "text": "in the fourth year of Solomon’s reign over Israel"
+    }
+   ],
+   "reckoning": {
+    "from": "event:solomon-becomes-king-historical",
+    "years": 4
+   },
+   "differs": [
+    "event:solomon-begins-the-temple"
+   ]
+  },
+  {
+   "id": "event:solomon-finishes-the-temple-historical",
+   "tradition": "jewish",
+   "title": "Solomon finishes the Temple",
+   "startYear": -959,
+   "endYear": -959,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "After seven years of building.",
+   "detail": "The ark is brought into the inner room, and a cloud fills the house. Solomon prays that God will hear all who pray toward it, foreigners included.",
+   "refs": [
+    "1Kgs.6.38",
+    "1Kgs.8.6",
+    "1Kgs.8.10",
+    "1Kgs.8.30",
+    "1Kgs.8.41"
+   ],
+   "evidence": [
+    {
+     "verse": "1Kgs.6.38",
+     "text": "So was he seven years in building it"
+    }
+   ],
+   "reckoning": {
+    "from": "event:solomon-begins-the-temple-historical",
+    "years": 7
+   },
+   "differs": [
+    "event:solomon-finishes-the-temple"
+   ]
+  },
+  {
+   "id": "event:solomon-finishes-his-palace-historical",
+   "tradition": "jewish",
+   "title": "Solomon finishes his palace",
+   "startYear": -946,
+   "endYear": -946,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "After 13 more years of building.",
+   "detail": "Solomon builds his palace after the Temple. It has a great cedar hall and a porch for the throne, where he judges cases. The Temple and the palace take twenty years in all.",
+   "refs": [
+    "1Kgs.7.1",
+    "1Kgs.7.2",
+    "1Kgs.7.7",
+    "1Kgs.9.10"
+   ],
+   "evidence": [
+    {
+     "verse": "1Kgs.7.1",
+     "text": "Solomon was building his own house thirteen years"
+    }
+   ],
+   "reckoning": {
+    "from": "event:solomon-finishes-the-temple-historical",
+    "years": 13
+   },
+   "differs": [
+    "event:solomon-finishes-his-palace"
+   ]
+  },
+  {
+   "id": "event:kingdom-divides-historical",
+   "tradition": "jewish",
+   "title": "The kingdom divides",
+   "startYear": -931,
+   "endYear": -928,
+   "dating": "approximate",
+   "place": "Shechem",
+   "description": "Historians place this between 931 and 928 BCE.",
+   "detail": "The people ask Rehoboam, Solomon’s son, to lighten their load, and he promises to make it heavier. The northern tribes make Jeroboam king. Judah stays with the house of David.",
+   "refs": [
+    "1Kgs.11.42",
+    "1Kgs.12.20",
+    "1Kgs.12.4",
+    "1Kgs.12.14"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-israel",
+     "text": "931-909 | Jeroboam 1"
+    },
+    {
+     "source": "jvl-judah",
+     "text": "Rehoboam | 928-911"
+    }
+   ],
+   "differs": [
+    "event:kingdom-divides"
+   ]
+  },
+  {
+   "id": "event:shishak-raids-jerusalem-historical",
+   "tradition": "jewish",
+   "title": "Shishak of Egypt raids Jerusalem",
+   "startYear": -926,
+   "endYear": -926,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "In Rehoboam’s fifth year.",
+   "detail": "Shishak, king of Egypt, takes the treasures of the Temple and the palace, including Solomon’s gold shields. Rehoboam replaces them with shields of brass.",
+   "refs": [
+    "1Kgs.14.25",
+    "1Kgs.14.26",
+    "1Kgs.14.27"
+   ],
+   "evidence": [
+    {
+     "verse": "1Kgs.14.25",
+     "text": "in the fifth year of king Rehoboam"
+    }
+   ],
+   "reckoning": {
+    "from": "event:kingdom-divides-historical",
+    "years": 5
+   },
+   "differs": [
+    "event:shishak-raids-jerusalem"
+   ]
+  },
+  {
+   "id": "event:hezekiah-becomes-king-historical",
+   "tradition": "jewish",
+   "title": "Hezekiah becomes king",
+   "startYear": -726,
+   "endYear": -726,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Historians place this around 726 BCE.",
+   "detail": "Hezekiah removes the high places and the images used in worship. He even breaks the bronze serpent Moses had made, because people were making offerings to it. He refuses to serve the king of Assyria.",
+   "refs": [
+    "2Kgs.18.2",
+    "2Kgs.18.4",
+    "2Kgs.18.7"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-judah",
+     "text": "Hezekiah | 726-697"
+    }
+   ],
+   "differs": [
+    "event:hezekiah-becomes-king"
+   ]
+  },
+  {
+   "id": "event:manasseh-becomes-king-historical",
+   "tradition": "jewish",
+   "title": "Manasseh becomes king",
+   "startYear": -697,
+   "endYear": -697,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Historians place this around 697 BCE.",
+   "detail": "Manasseh becomes king at twelve. He rebuilds the high places his father Hezekiah had destroyed, and puts altars to other gods in the Temple itself.",
+   "refs": [
+    "2Kgs.21.1",
+    "2Kgs.21.3",
+    "2Kgs.21.5"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-judah",
+     "text": "Manasseh | 697-642"
+    }
+   ],
+   "differs": [
+    "event:manasseh-becomes-king"
+   ]
+  },
+  {
+   "id": "event:amon-becomes-king-historical",
+   "tradition": "jewish",
+   "title": "Amon becomes king",
+   "startYear": -642,
+   "endYear": -642,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Historians place this around 642 BCE.",
+   "detail": "Amon carries on as his father Manasseh had done. His own servants kill him in the palace, and the people make his young son Josiah king.",
+   "refs": [
+    "2Kgs.21.19",
+    "2Kgs.21.20",
+    "2Kgs.21.23",
+    "2Kgs.21.24"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-judah",
+     "text": "Amon | 642-640"
+    }
+   ],
+   "differs": [
+    "event:amon-becomes-king"
+   ]
+  },
+  {
+   "id": "event:josiah-becomes-king-historical",
+   "tradition": "jewish",
+   "title": "Josiah becomes king",
+   "startYear": -640,
+   "endYear": -640,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Historians place this around 640 BCE.",
+   "detail": "Josiah is eight years old when he becomes king. Scripture praises him for walking in the way of David. He later has the Temple repaired.",
+   "refs": [
+    "2Kgs.22.1",
+    "2Kgs.22.2",
+    "2Kgs.22.5"
+   ],
+   "evidence": [
+    {
+     "source": "jvl-judah",
+     "text": "Josiah | 640-609"
+    }
+   ],
+   "differs": [
+    "event:josiah-becomes-king"
+   ]
+  }
+ ]
+}
