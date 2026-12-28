@@ -101,7 +101,14 @@ try{
   await c.addCookies([{name:"sb-127-auth-token",value:session(userId),url:base}]);
   const page=await c.newPage();page.setDefaultTimeout(20000);
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
+  // The previous chapter is added above without moving the reader off the chapter that was opened, or blanking it.
+  await page.addInitScript(()=>{window.blanked=0;const watch=()=>{const x=document.querySelector("[data-reader-content]");if(x&&window.shown&&!x.getClientRects().length)window.blanked++;if(x?.getClientRects().length)window.shown=true;requestAnimationFrame(watch);};watch();});
   await page.goto(base+"/projects/search-fixture/commentary/joel/3");
+  await page.locator('[data-reader-chapter][data-chapter="2"]').waitFor();await page.locator('[data-reader-loading="prev"]').waitFor({state:"detached"});await sleep(500);
+  assert.equal(new URL(page.url()).pathname,"/projects/search-fixture/commentary/joel/3","stays on the opened chapter");
+  assert.match(await page.locator("h1").first().innerText(),/Joel\s*3/);
+  assert.ok(Math.abs(await page.locator('[data-reader-chapter][data-chapter="3"]').evaluate(x=>x.getBoundingClientRect().top)-140)<80,"opened chapter keeps its place");
+  assert.equal(await page.evaluate(()=>window.blanked),0,"reader never blanks");
   const search=page.getByRole("search",{name:"DrashX search"}).filter({visible:true});await search.waitFor();
   const trigger=search.getByRole("button",{name:"Search type: All",exact:true});
   await trigger.click();await search.getByRole("menuitemradio",{name:"Commentary",exact:true}).click();
