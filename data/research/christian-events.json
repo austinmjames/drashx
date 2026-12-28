@@ -31,6 +31,14 @@
    "url": "https://www.gutenberg.org/ebooks/24979",
    "license": "Public domain in the United States",
    "standpoint": "Episcopal academic history with early documents"
+  },
+  "schaff-4": {
+   "title": "History of the Christian Church, Volume IV",
+   "author": "Philip Schaff",
+   "year": 1885,
+   "url": "https://www.ccel.org/ccel/schaff/hcc4",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
   }
  },
  "events": [

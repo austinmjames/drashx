@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Expanded timeline descriptions across religious traditions
+226 existing events have additional source-backed narrative when expanded: 51 early Christian, 56 Islamic, 41 Latter-day Saint and 78 church-history events. Where a source did not support further detail, the existing short description is retained. No new IDs or SQL, and the Dates filter is unchanged. (#792, #794)
+
 ### Compare timeline dating systems
 The Dates filter separates linked Jewish traditional and historical date cards while retaining events with only one dating and undated beliefs. Both is the default; the calendar selector changes display only. Paired cards carry plain-text dating labels, and historical counterparts stay available when Jewish religion is selected. Following an alternative date restores Both when necessary. (#791)
 

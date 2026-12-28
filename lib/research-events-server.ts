@@ -19,7 +19,7 @@ import {inventoryEvents} from "./timeline-search";
 /** The researched events shown on the timeline. Each batch is added here once the owner has approved it (#695). */
 const details=eventDetails as EventDetails;
 const shown=([eventInventory,jewishEvents,moreJewishEvents,laterJewishEvents,bibleEvents,laterKings,historicalKings,kingsAndProphets,christianEvents,islamicEvents,latterDaySaintEvents,churchHistoryEvents] as EventInventory[])
- .map(({sources,events})=>({sources,events:events.map(e=>details[e.id]?{...e,detail:e.detail??details[e.id].text,refs:[...new Set([...e.refs,...details[e.id].refs])]}:e)}));
+ .map(({sources,events})=>({sources,events:events.map(e=>details[e.id]?{...e,detail:e.detail??details[e.id].text,refs:[...new Set([...e.refs,...details[e.id].refs])],evidence:[...e.evidence,...(details[e.id].evidence??[])]}:e)}));
 export const shownInventories=():EventInventory[]=>shown;
 
 type Known=CatalogEntry&{hebrewYear:number|null;/** Whose account this is, and how sure its date is. */label:string;beforeCreation:boolean};

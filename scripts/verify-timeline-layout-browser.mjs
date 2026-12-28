@@ -115,6 +115,25 @@ try{
   assert.match(await flood.locator("[data-timeline-long-description]").innerText(),/rainbow/);
   await flood.getByRole("button",{name:"Sources for The flood ends"}).click();await sources.waitFor();assert(await sources.getByRole("link",{name:/Genesis/}).count()>0);
   await page.keyboard.press("Escape");await sources.waitFor({state:"detached"});
+  // Each newly expanded tradition displays the reviewed description only on expansion.
+  for(const [id,title,detail,sourcePattern] of [
+   ["event-acacian-schism","Rome and Constantinople divide",/emperor Zeno/,/Ayer/],
+   ["event-karbala","Husayn is killed at Karbala",/Husayn, Ali’s son/,/Nicholson|Muir/],
+   ["event-abinadi-killed","Abinadi is put to death",/Abinadi warns/,/Mosiah/],
+   ["event-act-of-supremacy","England’s church leaves Rome",/Henry had already/,/Smith/]
+  ]){
+   await search.fill(title);await search.press("Enter");const event=line.locator("#"+id);await event.waitFor();
+   assert.equal(await event.locator("[data-timeline-long-description]").count(),0);
+   await event.getByRole("button",{name:title,exact:true}).click();
+   assert.match(await event.locator("[data-timeline-long-description]").innerText(),detail);
+   await event.getByRole("button",{name:`Sources for ${title}`,exact:true}).click();await sources.waitFor();
+   assert.match(await sources.innerText(),sourcePattern);
+   await page.keyboard.press("Escape");await sources.waitFor({state:"detached"});
+  }
+  await search.fill("Saladin takes Jerusalem");await search.press("Enter");
+  const saladin=line.locator("#event-saladin-takes-jerusalem");await saladin.waitFor();
+  await saladin.getByRole("button",{name:"Saladin takes Jerusalem",exact:true}).click();
+  assert.equal(await saladin.locator("[data-timeline-long-description]").count(),0,"unsubstantiated longer details remain withheld");
   await search.fill("70 CE");await search.press("Enter");await line.getByText("Closest to 70 CE: Destruction of the Second Temple, 70 CE",{exact:true}).waitFor();
   await page.waitForFunction(()=>document.activeElement?.matches("li[aria-current]"));assert(await line.getByRole("heading",{name:"Fall of Samaria"}).count());
   await search.fill("");await search.press("Enter");await target.scrollIntoViewIfNeeded();
