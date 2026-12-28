@@ -2037,5 +2037,1843 @@
     "text": "Whole towns and villages were deserted"
    }
   ]
+ },
+ "event:lehi-leaves-jerusalem": {
+  "text": "It is the first year of King Zedekiah, and many prophets are warning Jerusalem. The family leaves its gold and silver behind. Lehi’s sons later go back for a record of their people engraved on brass plates.",
+  "refs": [
+   "1Ne.1.4",
+   "1Ne.2.4",
+   "1Ne.3.3",
+   "1Ne.4.38"
+  ]
+ },
+ "event:nephi-builds-a-ship": {
+  "text": "God shows Nephi how to build the ship. His brothers call him a fool for thinking he can cross the sea, but later they help him with the timbers.",
+  "refs": [
+   "1Ne.17.5",
+   "1Ne.17.17",
+   "1Ne.18.1"
+  ]
+ },
+ "event:lehi-reaches-the-promised-land": {
+  "text": "On the way, Nephi’s brothers tie him up, and the compass that guides the ship stops working. After many days they land, pitch their tents, and plant seeds brought from Jerusalem.",
+  "refs": [
+   "1Ne.18.12",
+   "1Ne.18.24"
+  ]
+ },
+ "event:nephi-gives-jacob-the-records": {
+  "text": "Nephi tells his brother Jacob to write down only what is most precious. The people now go by several names, but Jacob calls them all either Nephites or Lamanites.",
+  "refs": [
+   "Jacob.1.2",
+   "Jacob.1.13",
+   "Jacob.1.14"
+  ]
+ },
+ "event:zeniff-returns": {
+  "text": "Zeniff first came to the land as a spy. King Laman agrees to let his people live there, but the book says he is planning to make them his servants.",
+  "refs": [
+   "Mosiah.9.10",
+   "Mosiah.9.12"
+  ]
+ },
+ "event:abinadi-killed": {
+  "text": "Abinadi warns King Noah’s people in God’s name. He is condemned for saying that God himself will come down among people, and he will not take back his words. One of the priests, Alma, believes him.",
+  "refs": [
+   "Mosiah.12.1",
+   "Mosiah.17.2",
+   "Mosiah.17.8"
+  ]
+ },
+ "event:alma-at-the-waters-of-mormon": {
+  "text": "Alma teaches in secret after fleeing the king’s servants. Those who are baptized promise to carry one another’s burdens and comfort those who mourn. About 204 people join.",
+  "refs": [
+   "Mosiah.18.1",
+   "Mosiah.18.9"
+  ]
+ },
+ "event:king-benjamin-speaks": {
+  "text": "The crowd is too large for the temple, so the king speaks from a tower. He reminds them that he has worked with his own hands so as not to burden them with taxes. He tells them to help the poor.",
+  "refs": [
+   "Mosiah.2.7",
+   "Mosiah.2.14",
+   "Mosiah.4.16"
+  ]
+ },
+ "event:jaredite-records-found": {
+  "text": "Forty-three people sent to find Zarahemla lose their way. They come to a land covered with bones and bring back twenty-four gold plates. King Mosiah later translates them.",
+  "refs": [
+   "Mosiah.8.7",
+   "Mosiah.8.8",
+   "Mosiah.28.11",
+   "Mosiah.28.13"
+  ]
+ },
+ "event:reign-of-the-judges": {
+  "text": "None of King Mosiah’s sons wants to be king. Mosiah asks the people to choose judges by their own voice instead, to judge them by the law.",
+  "refs": [
+   "Mosiah.29.3",
+   "Mosiah.29.11",
+   "Mosiah.29.25"
+  ]
+ },
+ "event:title-of-liberty": {
+  "text": "Amalickiah wants to be king, and many judges support him. Moroni tears his coat, writes his call on it, and fastens it to a pole. The people who join him make a covenant to keep their rights and their religion.",
+  "refs": [
+   "Alma.46.4",
+   "Alma.46.13",
+   "Alma.46.20"
+  ]
+ },
+ "event:helaman-young-warriors": {
+  "text": "Their parents had sworn never to fight again, but the sons made no such promise. They say their mothers taught them that God would save them if they did not doubt. Two hundred faint from their wounds, but none are killed.",
+  "refs": [
+   "Alma.53.11",
+   "Alma.53.16",
+   "Alma.56.47",
+   "Alma.57.25"
+  ]
+ },
+ "event:ships-of-hagoth": {
+  "text": "In one year 5,400 men leave with their families for the land to the north. Two ships are never heard from again.",
+  "refs": [
+   "Alma.63.4",
+   "Alma.63.8"
+  ]
+ },
+ "event:samuel-the-lamanite": {
+  "text": "Samuel says there will be a night with no darkness when the Savior is born, and three days of darkness when he dies. Some people throw stones and shoot arrows at him, but he is not hit. He escapes to his own land.",
+  "refs": [
+   "Hel.14.3",
+   "Hel.14.4",
+   "Hel.14.27",
+   "Hel.16.7"
+  ]
+ },
+ "event:signs-of-jesus-birth": {
+  "text": "Unbelievers have set a day to kill the believers if the sign does not come. That evening the sun goes down, but it stays light all night. A new star also appears.",
+  "refs": [
+   "3Ne.1.9",
+   "3Ne.1.13"
+  ]
+ },
+ "event:jesus-visits-the-nephites": {
+  "text": "Jesus comes down from heaven in a white robe. The people come one by one to touch the marks of the nails. He heals the sick and blesses the children.",
+  "refs": [
+   "3Ne.8.23",
+   "3Ne.11.8",
+   "3Ne.11.15",
+   "3Ne.17.7",
+   "3Ne.17.9",
+   "3Ne.17.21"
+  ]
+ },
+ "event:nephites-share-all-things": {
+  "text": "There are no rich or poor, and no quarrels, because the love of God is in the people’s hearts. The peace lasts until some grow proud of costly clothes, about two hundred years after the first sign.",
+  "refs": [
+   "4Ne.1.15",
+   "4Ne.1.24",
+   "4Ne.1.25"
+  ]
+ },
+ "event:nephites-and-lamanites-divide-again": {
+  "text": "Those who believe in Christ take the name Nephites. Those who reject the gospel are called Lamanites. So the names now mark what people believe.",
+  "refs": [
+   "4Ne.1.38"
+  ]
+ },
+ "event:cumorah-battle": {
+  "text": "Mormon asks the Lamanite king to let him gather his people for one last battle at the hill Cumorah. Only twenty-four of those with him are still alive after it, among them his son Moroni.",
+  "refs": [
+   "Morm.6.2",
+   "Morm.6.6"
+  ]
+ },
+ "event:moroni-seals-the-record": {
+  "text": "Moroni has been hiding from those who would kill him. He asks anyone who reads the record to pray and ask God whether it is true.",
+  "refs": [
+   "Moro.1.1",
+   "Moro.10.4"
+  ]
+ },
+ "event:priesthood-restored": {
+  "text": "The two men are translating the Book of Mormon and stop to ask God about baptism. They say a messenger came in a cloud of light, laid his hands on their heads, and gave them the priesthood of Aaron.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "the question of baptism for the remission of sins was mentioned several times in the record"
+   },
+   {
+    "source": "smith-1922",
+    "text": "a heavenly messenger descended in a cloud of light"
+   },
+   {
+    "source": "smith-1922",
+    "text": "to confer on Joseph and Oliver the Aaronic Priesthood"
+   }
+  ]
+ },
+ "event:three-witnesses": {
+  "text": "The Book of Mormon itself says that three witnesses will see the plates. The men say an angel turned the leaves one by one before them. Harris sees them a little later, after praying with Joseph Smith.",
+  "refs": [
+   "2Ne.27.12"
+  ],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "before they had prayed very long the same vision burst upon their presence"
+   },
+   {
+    "source": "smith-1922",
+    "text": "The angel again turned the leaves one by one"
+   }
+  ]
+ },
+ "event:book-of-mormon-published": {
+  "text": "Martin Harris promises to pay the printer 3,000 dollars for 5,000 copies. The book sells slowly at first.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "consented to print five thousand copies of the Book of Mormon for three thousand dollars"
+   },
+   {
+    "source": "smith-1922",
+    "text": "came to the rescue with a promise to pay for the printing"
+   },
+   {
+    "source": "linn-1902",
+    "text": "But it did not sell"
+   }
+  ]
+ },
+ "event:expelled-from-jackson-county": {
+  "text": "In July a mob destroys the church’s printing press in Independence. By the end of the year its members have been driven from the county and have lost their property.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "the destruction of the printing press in Independence in July, 1833"
+   },
+   {
+    "source": "smith-1922",
+    "text": "driven from Jackson County in 1833, and all their property was lost to them"
+   }
+  ]
+ },
+ "event:mission-to-england": {
+  "text": "The missionaries are invited to preach in a minister’s chapel. After many people ask to be baptized, he closes his doors to them. They go on to preach in private homes, and the church spreads.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "The invitation was joyfully accepted"
+   },
+   {
+    "source": "smith-1922",
+    "text": "the Rev. Fielding closed the doors of his chapel against the elders"
+   },
+   {
+    "source": "smith-1922",
+    "text": "the brethren received many invitations to preach in private homes"
+   }
+  ]
+ },
+ "event:hauns-mill": {
+  "text": "State militiamen ride in on the afternoon of October 30, two days after agreeing to peace. They fire through the walls of the blacksmith shop where men and boys are hiding. A boy of ten and an old soldier are among the dead.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "Tuesday the 30th was clear and pleasant"
+   },
+   {
+    "source": "smith-1922",
+    "text": "they poured volley after volley through the cracks with deadly effect"
+   },
+   {
+    "source": "smith-1922",
+    "text": "killed the little boy Sardius Smith, 10 years of age"
+   },
+   {
+    "source": "smith-1922",
+    "text": "was an old soldier of the Revolution"
+   }
+  ]
+ },
+ "event:nauvoo-founded": {
+  "text": "The Saints settle at a place called Commerce, on a bend of the Mississippi. They rename it Nauvoo, which Joseph Smith says comes from a Hebrew word for a beautiful place.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "The Mississippi makes a half circle around the place"
+   },
+   {
+    "source": "smith-1922",
+    "text": "The name \"Commerce\" was soon changed to \"The City of Nauvoo.\" This word is of Hebrew origin, and \"signifies a beautiful situation, or place,\""
+   }
+  ]
+ },
+ "event:orson-hyde-on-the-mount-of-olives": {
+  "text": "Hyde makes the journey alone after his companion turns back. He prays for scattered Judah to be gathered, for Jerusalem to be rebuilt, and for a temple to be raised.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "leaving Elder Hyde to make the journey alone"
+   },
+   {
+    "source": "smith-1922",
+    "text": "for the building of Jerusalem again after it has been trodden down"
+   },
+   {
+    "source": "smith-1922",
+    "text": "rearing a temple to the name of the Lord"
+   }
+  ]
+ },
+ "event:relief-society": {
+  "text": "Its work is to help the poor and to nurse the sick. Elizabeth Ann Whitney and Sarah Cleveland serve beside Emma Smith.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "to aid the poor, nurse the sick and afflicted"
+   },
+   {
+    "source": "smith-1922",
+    "text": "with Elizabeth Ann Whitney and Sarah M. Cleveland, as counselors"
+   }
+  ]
+ },
+ "event:plural-marriage-revelation": {
+  "text": "William Clayton writes it down as Joseph Smith speaks. Before then the practice had been taught only in private. Brigham Young says in 1852 that the people had believed in it for many years.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "linn-1902",
+    "text": "William Clayton was the man who wrote it from the mouth of the Prophet"
+   },
+   {
+    "source": "linn-1902",
+    "text": "but taught it \"confidentially,\""
+   },
+   {
+    "source": "linn-1902",
+    "text": "this people have believed in it for many years"
+   }
+  ]
+ },
+ "event:nauvoo-exodus": {
+  "text": "The first wagons cross the Mississippi on February 4, and ferries run day and night. Brigham Young’s group crosses on the ice and camps at Sugar Creek, in Iowa.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "Wednesday, February 4, 1846, the first of the Saints left Nauvoo"
+   },
+   {
+    "source": "smith-1922",
+    "text": "kept up day and night"
+   },
+   {
+    "source": "smith-1922",
+    "text": "crossed the Mississippi on the ice and continued their journey about nine miles to Sugar Creek"
+   }
+  ]
+ },
+ "event:brigham-young-leads": {
+  "text": "The apostles meet at Orson Hyde’s house at Winter Quarters, their camp on the way west. A conference in a log tabernacle elects Young as president, with Heber Kimball and Willard Richards as counselors.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "linn-1902",
+    "text": "at a council at Orson Hyde's house on December 5, 1847"
+   },
+   {
+    "source": "linn-1902",
+    "text": "in the log tabernacle at Winter Quarters"
+   },
+   {
+    "source": "linn-1902",
+    "text": "Young selected Heber C. Kimball and Willard Richards to be his counsellors"
+   }
+  ]
+ },
+ "event:handcart-companies": {
+  "text": "The first three companies arrive safely. The Willie and Martin companies set out too late, with carts made of unseasoned wood. Seventy-seven people die in the first of these, and about a quarter of the 576 in the second.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "these companies all arrived in Salt Lake City in good condition"
+   },
+   {
+    "source": "smith-1922",
+    "text": "constructed of unseasoned wood"
+   },
+   {
+    "source": "smith-1922",
+    "text": "seventy-seven had perished. Of the Martin company about one-fourth of the five hundred and seventy-six who started"
+   }
+  ]
+ },
+ "event:utah-war": {
+  "text": "Troops travel west with Alfred Cumming, the new governor. As he takes office, many families leave their homes and move south. In April 1858 President Buchanan offers a free pardon to those who accept the law.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "With them traveled Alfred Cumming, of Georgia, the newly appointed governor"
+   },
+   {
+    "source": "smith-1922",
+    "text": "had left their homes. Others were journeying toward the south"
+   },
+   {
+    "source": "smith-1922",
+    "text": "offering to the inhabitants of Utah, who shall submit to the laws, a free pardon"
+   }
+  ]
+ },
+ "event:mountain-meadows": {
+  "text": "The travelers are tricked into leaving their defenses and are killed. Only seventeen small children are spared. Years later a church member, John Lee, is executed for his part.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "linn-1902",
+    "text": "decoy the emigrants out and spare nothing but the small children"
+   },
+   {
+    "source": "linn-1902",
+    "text": "The only persons spared in this whole company were seventeen children"
+   },
+   {
+    "source": "smith-1922",
+    "text": "In later years Lee was convicted of the crime and paid the penalty with his life"
+   }
+  ]
+ },
+ "event:reorganized-church": {
+  "text": "Its members hold that the next leader must be a descendant of Joseph Smith. They reject plural marriage as against the law of God.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "linn-1902",
+    "text": "must of necessity be the seed of Joseph Smith, Jr."
+   },
+   {
+    "source": "linn-1902",
+    "text": "the doctrines of a plurality and community of wives are heresies, and are opposed to the law of God"
+   }
+  ]
+ },
+ "event:death-of-brigham-young": {
+  "text": "He dies at home in Salt Lake City at seventy-six, with his family around him. He is said to have spoken Joseph Smith’s name three times as he died.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "then in his seventy-seventh year, passed away after a brief illness, at his home in Salt Lake City"
+   },
+   {
+    "source": "smith-1922",
+    "text": "The last words he uttered were \"Joseph, Joseph, Joseph!\""
+   }
+  ]
+ },
+ "event:manifesto-on-plural-marriage": {
+  "text": "Woodruff advises members not to enter any marriage that the law forbids. A church conference in October accepts it. Families formed earlier are generally left alone.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "to refrain from contracting any marriage forbidden by the law of the land"
+   },
+   {
+    "source": "smith-1922",
+    "text": "was accepted by the Latter-day Saints by unanimous vote"
+   },
+   {
+    "source": "smith-1922",
+    "text": "men were not to be compelled to desert their wives and children"
+   }
+  ]
+ },
+ "event:salt-lake-temple": {
+  "text": "The capstone is laid a year earlier, on April 6, 1892, before about forty thousand people. The dedication falls exactly forty years after the cornerstones.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "The capstone had been laid April 6, 1892"
+   },
+   {
+    "source": "smith-1922",
+    "text": "numbering about forty thousand people"
+   },
+   {
+    "source": "smith-1922",
+    "text": "the corner stones were laid forty years before--April 6, 1853"
+   }
+  ]
+ },
+ "event:utah-statehood": {
+  "text": "Church members and others work side by side for sixty-six days on a state constitution, and voters approve it by a wide margin. Heber Wells is elected the first governor.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "sat side by side in this convention for sixty-six days"
+   },
+   {
+    "source": "smith-1922",
+    "text": "ratified by an overwhelming vote"
+   },
+   {
+    "source": "smith-1922",
+    "text": "Heber M. Wells, son of Daniel H. Wells, was elected the first governor"
+   }
+  ]
+ },
+ "event:hawaii-temple": {
+  "text": "Church president Heber Grant leads five services, attended by 1,239 people. The temple is built for members across the Pacific islands. The Hawaiian mission had begun in 1850.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1922",
+    "text": "five services being held to accommodate all the people--1,239 souls attending the services"
+   },
+   {
+    "source": "smith-1922",
+    "text": "for the benefit of the native Saints of the islands of the Pacific"
+   },
+   {
+    "source": "smith-1922",
+    "text": "The mission in the Hawaiian Islands was opened in 1850"
+   }
+  ]
+ },
+ "event:death-of-columbanus": {
+  "text": "He left Ireland with twelve companions and preached in Gaul and the Alps. He wrote boldly to the pope, but called Rome the head of all the churches except Jerusalem.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "he left his native land with twelve companions"
+   },
+   {
+    "source": "schaff-4",
+    "text": "the head of the churches of the whole world, excepting only"
+   }
+  ]
+ },
+ "event:synod-of-whitby": {
+  "text": "Colman argues for the Irish date, and Wilfrid for the Roman one. King Oswy sides with Rome because Peter holds the keys of heaven. Colman goes home to Scotland.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "Wilfrid rested the Roman observance on the authority of Peter"
+   },
+   {
+    "source": "schaff-4",
+    "text": "I will not contradict the door-keeper"
+   },
+   {
+    "source": "schaff-4",
+    "text": "Colman, being worsted, returned with his sympathizers to Scotland"
+   }
+  ]
+ },
+ "event:theodore-of-tarsus": {
+  "text": "He comes from the same city as the apostle Paul. He travels through all of England, settles the date of Easter, and appoints bishops.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "Theodore was a native of Tarsus, where Paul was born"
+   },
+   {
+    "source": "schaff-4",
+    "text": "visited the whole of England, established the Roman rule of Easter, and settled bishops"
+   }
+  ]
+ },
+ "event:third-council-of-constantinople": {
+  "text": "The emperor himself leads the meetings, held in his palace. The teaching follows a letter from Pope Agatho. The patriarch Macarius, who holds to one will, is removed.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "It convened in the imperial palace at Constantinople"
+   },
+   {
+    "source": "schaff-4",
+    "text": "The emperor presided in person"
+   },
+   {
+    "source": "schaff-4",
+    "text": "almost in the very language of the letter of Pope Agatho"
+   }
+  ]
+ },
+ "event:leo-bans-images": {
+  "text": "At first he forbids people only to worship them. Four years later he orders all of them removed. Monks and crowds resist, and John of Damascus writes in defense of icons.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "At first he only prohibited their worship"
+   },
+   {
+    "source": "schaff-4",
+    "text": "in a second edict (730), he commanded the removal or destruction of all the images"
+   },
+   {
+    "source": "schaff-4",
+    "text": "John of Damascus and Germanus, already known to us as hymnists, were the chief opponents"
+   }
+  ]
+ },
+ "event:death-of-boniface": {
+  "text": "He was camped by a river, waiting to confirm new believers, when armed men attacked. His companions died with him. He was buried at Fulda.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "waiting for a large number of converts to be confirmed"
+   },
+   {
+    "source": "schaff-4",
+    "text": "he was assailed and slain, with his companions, by armed pagans"
+   },
+   {
+    "source": "schaff-4",
+    "text": "at last in Fulda"
+   }
+  ]
+ },
+ "event:death-of-jafar-al-sadiq": {
+  "text": "He was descended from Ali. He brought the school of learning in Medina back to life, and later scholars looked back to him.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "ameer-ali-1909",
+    "text": "It was revived by Ali’s great-grandson, Jaafar the Trusty"
+   },
+   {
+    "source": "ameer-ali-1909",
+    "text": "The thinkers and scholars who flourished later derived their inspiration from him"
+   }
+  ]
+ },
+ "event:second-council-of-nicaea": {
+  "text": "The empress Irene calls it after a first attempt fails. About 350 bishops come. They allow images of Christ, Mary, angels and saints in churches, in homes and by the road.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "Her first attempt to hold such a council at Constantinople in 786 completely failed"
+   },
+   {
+    "source": "schaff-4",
+    "text": "about three hundred and fifty bishops"
+   },
+   {
+    "source": "schaff-4",
+    "text": "placed in churches, in houses, and in the street"
+   }
+  ]
+ },
+ "event:charlemagne-crowned": {
+  "text": "He is kneeling in prayer in Rome when the pope sets a gold crown on his head. The crowd cheers him as emperor of the Romans. He said it surprised him.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "placed a golden crown upon his head"
+   },
+   {
+    "source": "schaff-4",
+    "text": "the great and pacific emperor of the Romans"
+   },
+   {
+    "source": "schaff-4",
+    "text": "may have been unexpected by Charles (if we are to believe his word)"
+   }
+  ]
+ },
+ "event:see-of-hamburg": {
+  "text": "Ansgar had already visited Sweden at its king’s invitation. A few years later a Danish fleet burns Hamburg, with his church and his library, and he has to flee.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "an invitation from the Swedish king, Björn, gave Ansgar an opportunity to visit Sweden"
+   },
+   {
+    "source": "schaff-4",
+    "text": "The city was taken, sacked and burnt"
+   },
+   {
+    "source": "schaff-4",
+    "text": "Ansgar fled from hiding-place to hiding-place"
+   }
+  ]
+ },
+ "event:icons-restored": {
+  "text": "Icons are carried back into the churches of Constantinople on the first Sunday in Lent. At the yearly service, clergy honor those who defended the faith and kiss the icons.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "on the first Sunday in Lent by a solemn procession"
+   },
+   {
+    "source": "schaff-4",
+    "text": "the images were again introduced into the churches of Constantinople"
+   },
+   {
+    "source": "schaff-4",
+    "text": "the bishops, archimandrites and priests kiss the sacred icons"
+   }
+  ]
+ },
+ "event:cyril-and-methodius": {
+  "text": "Prince Rastislav invites the two brothers. Cyril makes an alphabet for the language and translates the liturgy. In Rome the pope agrees to the use of Slavic in worship.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "to Moravia, on the invitation of Rastislaw"
+   },
+   {
+    "source": "schaff-4",
+    "text": "by inventing a suitable alphabet"
+   },
+   {
+    "source": "schaff-4",
+    "text": "with respect to the use of the Slavic language in religious service"
+   }
+  ]
+ },
+ "event:bulgaria-baptized": {
+  "text": "Some of his subjects revolt, and he punishes them harshly. He sends the pope 106 questions about the new faith. In the end his church comes under Constantinople.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "occasioned a revolt among his subjects"
+   },
+   {
+    "source": "schaff-4",
+    "text": "one hundred and six questions concerning Christian doctrines, morals and ritual"
+   },
+   {
+    "source": "schaff-4",
+    "text": "came under the authority of the patriarch of Constantinople"
+   }
+  ]
+ },
+ "event:photius-against-rome": {
+  "text": "The pope had taken the side of a rival patriarch and sent priests to Bulgaria. Photius also objects to fasting on Saturdays and to priests not being allowed to marry.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "decided in favor of the innocent Ignatius"
+   },
+   {
+    "source": "schaff-4",
+    "text": "enraged by this conduct and the Bulgarian interference"
+   },
+   {
+    "source": "schaff-4",
+    "text": "for fasting on Saturday"
+   },
+   {
+    "source": "schaff-4",
+    "text": "for enforcing clerical celibacy"
+   }
+  ]
+ },
+ "event:council-of-constance": {
+  "text": "Pope John XXIII, one of the rivals, calls it together with King Sigismund. The new pope is chosen by 53 electors, shut into small rooms in the town’s trading hall.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-6",
+    "text": "called together by the joint act of Pope John XXIII. and Sigismund, king of the Romans"
+   },
+   {
+    "source": "schaff-6",
+    "text": "Fifty-three electors participated"
+   },
+   {
+    "source": "schaff-6",
+    "text": "The building was walled up with boards and divided into cells"
+   }
+  ]
+ },
+ "event:servetus-burned": {
+  "text": "He was a Spanish doctor. Catholic judges had already condemned him before he came to Geneva. Calvin asked for a quicker death by the sword, but the city chose burning.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-8",
+    "text": "the Spanish physician, Michael Servetus"
+   },
+   {
+    "source": "schaff-8",
+    "text": "Servetus was condemned to death at the stake, and burnt in effigy, by a Roman Catholic tribunal"
+   },
+   {
+    "source": "schaff-8",
+    "text": "he wished to substitute the milder punishment of the sword for the stake"
+   }
+  ]
+ },
+ "event:the-hidden-imam": {
+  "text": "Muhammad ibn al-Hasan disappears, and his followers do not accept that he is dead. They say he has withdrawn from sight for a time.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "nicholson-1907",
+    "text": "refusing to believe that they were dead"
+   },
+   {
+    "source": "nicholson-1907",
+    "text": "had withdrawn himself for a season from mortal sight"
+   }
+  ]
+ },
+ "event:baptism-of-vladimir": {
+  "text": "He is baptized on the day he marries Anne, the Byzantine emperor’s sister. An idol of the god Perun is thrown into the Dnieper. Crowds then step into the river while priests read prayers from the shore.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "was baptized on the day of his wedding"
+   },
+   {
+    "source": "schaff-4",
+    "text": "The wooden image of Perun was dragged at a horse's tail"
+   },
+   {
+    "source": "schaff-4",
+    "text": "the priests read the prayers from the shore"
+   }
+  ]
+ },
+ "event:iceland-becomes-christian": {
+  "text": "Earlier missionaries had failed. Close ties with Norway, now becoming Christian, helped to change minds. Timber for the first church came from Norway.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "the intimate relation between Iceland and Norway"
+   },
+   {
+    "source": "schaff-4",
+    "text": "The first church was built shortly after from timber sent by Olaf the Saint"
+   }
+  ]
+ },
+ "event:stephen-of-hungary": {
+  "text": "Many of the priests are German and cannot speak the people’s language, so the king travels from town to town and preaches himself. Christianity takes a long time to settle.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "the king himself travelled about from town to town, preached, prayed"
+   },
+   {
+    "source": "schaff-4",
+    "text": "it took a long time before Christianity really took hold of the Magyars"
+   }
+  ]
+ },
+ "event:east-west-schism": {
+  "text": "The envoys leave their letter on the altar of Hagia Sophia. The quarrel is about bread for communion, the creed and church customs. The other eastern patriarchs stay with Constantinople.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-4",
+    "text": "They placed the writ on the altar of the church of Hagia Sophia"
+   },
+   {
+    "source": "schaff-4",
+    "text": "The Filioque was also mentioned"
+   },
+   {
+    "source": "schaff-4",
+    "text": "The patriarchs of Alexandria, Antioch, and Jerusalem adhered to the see of Constantinople"
+   }
+  ]
+ },
+ "event:canossa": {
+  "text": "Henry crosses the Alps in a hard winter with his wife and small son. For three days he stands barefoot at the castle gate before Gregory VII lets him in.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "He was accompanied by his wife with her infant son Conrad"
+   },
+   {
+    "source": "schaff-5",
+    "text": "For three days, from the 25th to the 28th of January, he stood in the court"
+   },
+   {
+    "source": "schaff-5",
+    "text": "with bare head and feet"
+   }
+  ]
+ },
+ "event:council-of-clermont": {
+  "text": "The crowd answers him with the cry “God wills it.” Those who go wear a red cross. Urban dies two weeks after Jerusalem falls.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "una vociferatio \"Deus vult, Deus vult.\""
+   },
+   {
+    "source": "schaff-5",
+    "text": "In the First Crusade all the crosses were red"
+   },
+   {
+    "source": "schaff-5",
+    "text": "a fortnight after the capture of Jerusalem"
+   }
+  ]
+ },
+ "event:rhineland-massacres": {
+  "text": "Count Emich leads one of the bands, which kills and robs Jews in cities along the Rhine. These groups leave ahead of the main army.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "Another band, under count Emich of Leiningen, began its career, May, 1096"
+   },
+   {
+    "source": "schaff-5",
+    "text": "shared the spoils taken from the Jews"
+   }
+  ]
+ },
+ "event:citeaux": {
+  "text": "Robert of Molesme settles there with twenty companions on marshy ground. Silence is kept, and meat is not eaten. The order grows to hundreds of houses.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "settled with twenty companions on some swampy ground near Citeaux"
+   },
+   {
+    "source": "schaff-5",
+    "text": "The rule of silence was emphasized and flesh forbidden"
+   },
+   {
+    "source": "schaff-5",
+    "text": "in 1168, 288"
+   }
+  ]
+ },
+ "event:crusaders-take-jerusalem": {
+  "text": "The army reaches the city in early June with about twenty thousand fighting men. A first attack fails. They bring wood from far away to build ladders and towers.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "The army was then reduced to twenty thousand fighting men"
+   },
+   {
+    "source": "schaff-5",
+    "text": "A desperate but futile assault was made on the fifth day"
+   },
+   {
+    "source": "schaff-5",
+    "text": "Ladders, scaling towers, and other engines of war were constructed"
+   }
+  ]
+ },
+ "event:bernard-at-clairvaux": {
+  "text": "He comes with twelve companions to a place that robbers had used. The name means “clear valley.” Princes and church leaders travel there to see him.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "Clear Valley--in a locality which before had been called Wormwood, and been the seat of robbers"
+   },
+   {
+    "source": "schaff-5",
+    "text": "received princes and high ecclesiastics"
+   }
+  ]
+ },
+ "event:concordat-of-worms": {
+  "text": "The pope wins the right to give a bishop his ring and staff, the signs of his spiritual office. The emperor may be present at elections and grants the lands that go with the post.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "the right of investiture by delivery of the ring and crosier"
+   },
+   {
+    "source": "schaff-5",
+    "text": "should be made in the emperor's presence"
+   },
+   {
+    "source": "schaff-5",
+    "text": "should receive from the emperor the temporalities of his see"
+   }
+  ]
+ },
+ "event:second-crusade": {
+  "text": "King Louis VII of France and King Conrad III of Germany lead it. Quarrels between the camps ruin the siege. Bernard feels the failure deeply and writes to explain it.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "Louis received the oriflamme from Eugenius's own hands at St. Denis, Easter, 1147"
+   },
+   {
+    "source": "schaff-5",
+    "text": "The siege ended in complete failure, owing to the disgraceful quarrels between the camps"
+   },
+   {
+    "source": "schaff-5",
+    "text": "Bernard felt the humiliation of the failure keenly"
+   }
+  ]
+ },
+ "event:notre-dame-begun": {
+  "text": "Its flying buttresses, the stone arches that hold up the walls from outside, are among the finest. Its two towers were left unfinished.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "At Notre Dame we have one of the finest specimens of flying buttresses"
+   },
+   {
+    "source": "schaff-5",
+    "text": "The cathedrals of Paris, Amiens, and Rheims have unfinished towers"
+   }
+  ]
+ },
+ "event:becket-killed": {
+  "text": "Four knights of King Henry II come for him in armor. He refuses to run and says he is ready to die for the church’s freedom. A monk, Edward Grim, tries to shield him and is badly hurt.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "Four warlike knights of high birth and large estate, chamberlains to the king"
+   },
+   {
+    "source": "schaff-5",
+    "text": "I am ready to die. May the Church through my blood obtain peace and liberty"
+   },
+   {
+    "source": "schaff-5",
+    "text": "Edward Grim, standing by, interposed his arm, which was almost severed"
+   }
+  ]
+ },
+ "event:waldo-of-lyons": {
+  "text": "He is moved by Jesus’ words to sell all and give to the poor. He pays for the Gospels to be translated. The archbishop tries to stop the preaching, but they say they must obey God first.",
+  "refs": [
+   "Matt.19.21"
+  ],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "to translate into the vernacular the Gospels and other parts of the Scriptures"
+   },
+   {
+    "source": "schaff-5",
+    "text": "they ought to obey God, rather than men"
+   }
+  ]
+ },
+ "event:death-of-hildegard": {
+  "text": "She said she had seen visions since childhood, while awake, with an inner eye. Four popes and two emperors wrote to her.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "the recipient of visions from her childhood"
+   },
+   {
+    "source": "schaff-5",
+    "text": "not with the external eye of sense but with the inner eye"
+   },
+   {
+    "source": "schaff-5",
+    "text": "She received letters from four popes"
+   }
+  ]
+ },
+ "event:sack-of-constantinople": {
+  "text": "Baldwin of Flanders is chosen as emperor. The Greeks win the city back in 1261. The attack leaves the two churches further apart.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "elected Baldwin of Flanders, emperor"
+   },
+   {
+    "source": "schaff-5",
+    "text": "lasted from 1204 to 1261"
+   },
+   {
+    "source": "schaff-5",
+    "text": "It widened the schism of the Greek and the Latin churches"
+   }
+  ]
+ },
+ "event:francis-hears-the-call": {
+  "text": "He throws away his staff, purse and shoes. A few companions join him, and they live without money. The next year they go to Rome to see Pope Innocent III.",
+  "refs": [
+   "Matt.10.9"
+  ],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "Throwing away his staff, purse, and, shoes"
+   },
+   {
+    "source": "schaff-5",
+    "text": "In 1210 Francis and some of his companions went to Rome, and were received by Innocent III."
+   }
+  ]
+ },
+ "event:fourth-lateran-council": {
+  "text": "Pope Innocent III opens it with a sermon. More than 400 bishops and 800 abbots and priors come. Jews are also kept from public office, and a new crusade is planned.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "412 bishops, 800 abbots and priors"
+   },
+   {
+    "source": "schaff-5",
+    "text": "The sessions were opened with a sermon by the pope"
+   },
+   {
+    "source": "schaff-5",
+    "text": "excluded from holding civil office"
+   },
+   {
+    "source": "schaff-5",
+    "text": "The appointment of a new crusade was the council's last act"
+   }
+  ]
+ },
+ "event:dominicans-confirmed": {
+  "text": "The pope had told Dominic to take an existing rule, and he chose the rule of St. Augustine. His preachers later live without property, as the Franciscans do.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "bade him adopt one of the existing monastic constitutions"
+   },
+   {
+    "source": "schaff-5",
+    "text": "Dominic decided to embrace mendicancy, which his order adopted in 1220"
+   }
+  ]
+ },
+ "event:death-of-francis": {
+  "text": "He can no longer see. Turned to face Assisi, he prays for the city. Two years earlier, companions said, he received marks like the wounds of Jesus.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "He could no longer see, but he could pray, and so he made a supplication to heaven for the city"
+   },
+   {
+    "source": "schaff-5",
+    "text": "corresponding to the five wounds on Christ's crucified body"
+   },
+   {
+    "source": "schaff-5",
+    "text": "This occurred in 1224"
+   }
+  ]
+ },
+ "event:papal-inquisition": {
+  "text": "The Franciscans soon have a part in it too. Church law already obliged rulers and townspeople to report heretics.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "the order of Francis demanded and secured a share"
+   },
+   {
+    "source": "schaff-5",
+    "text": "were obliged to swear to inform on heretics"
+   }
+  ]
+ },
+ "event:death-of-clare": {
+  "text": "With Francis’ help she had left her father’s house to join him, and her younger sister Agnes followed. Three of his first friends are beside her when she dies.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "With Francis' aid she escaped from her father's house"
+   },
+   {
+    "source": "schaff-5",
+    "text": "A younger sister, Agnes, followed Clara"
+   },
+   {
+    "source": "schaff-5",
+    "text": "in the presence of brothers Leo, Angelo, and Ginefro"
+   }
+  ]
+ },
+ "event:death-of-aquinas": {
+  "text": "He is forty-eight and on his way to a church council at Lyons. He dies in a monastery near Terracina, in Italy. He had taught in Paris, Bologna, Rome and Naples.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "He died on his way to the oecumenical council of Lyons, March 7, 1274, only forty-eight years of age"
+   },
+   {
+    "source": "schaff-5",
+    "text": "taught successively in Bologna, Rome, and other Italian cities"
+   }
+  ]
+ },
+ "event:fall-of-acre": {
+  "text": "Acre had been the center of the crusader lands. The military orders there were rivals. Its people are killed or enslaved.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-5",
+    "text": "the bitter rivalry between the Military Orders hastened the surrender of Acre"
+   },
+   {
+    "source": "schaff-5",
+    "text": "was reduced to slavery or put to the sword"
+   }
+  ]
+ },
+ "event:unam-sanctam": {
+  "text": "He writes it during a quarrel with King Philip IV of France. It says there is one church, and no salvation outside it, and compares the church to Noah’s ark.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-6",
+    "text": "issued against Philip the Fair, Nov. 18, 1302"
+   },
+   {
+    "source": "schaff-6",
+    "text": "outside of her there is no salvation"
+   },
+   {
+    "source": "schaff-6",
+    "text": "the single ark of Noah, which prefigures the one Church"
+   }
+  ]
+ },
+ "event:papacy-at-avignon": {
+  "text": "Clement V, a Frenchman, never goes to Rome as pope. Seven French popes follow one another there, and other countries see them as too close to France’s king.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-6",
+    "text": "He never crossed the Alps"
+   },
+   {
+    "source": "schaff-6",
+    "text": "included seven popes, all Frenchmen"
+   },
+   {
+    "source": "schaff-6",
+    "text": "It was in danger of becoming a French institution"
+   }
+  ]
+ },
+ "event:templars-abolished": {
+  "text": "Many knights had confessed to heresy. The last grand master, Jacques de Molay, takes back his confession and says it was forced by torture. He is burned in 1314.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-6",
+    "text": "many of the Templars had confessed to heresies and other offences"
+   },
+   {
+    "source": "schaff-6",
+    "text": "he had confessed to them under the strain of torture"
+   },
+   {
+    "source": "schaff-6",
+    "text": "that night, March 11, 1314, the prisoners were burned"
+   }
+  ]
+ },
+ "event:julian-of-norwich": {
+  "text": "She is thirty and receives sixteen visions. She lives alone in a small room beside a church. She writes that God is life, light and love.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-6",
+    "text": "She received 16 revelations, the first in 1373, when she was 30 years old"
+   },
+   {
+    "source": "schaff-6",
+    "text": "having her cell in the churchyard of St. Julian's church"
+   },
+   {
+    "source": "schaff-6",
+    "text": "in three properties, life, light and love"
+   }
+  ]
+ },
+ "event:great-western-schism": {
+  "text": "It begins when Pope Gregory XI dies. One line of popes rules from Rome and another from Avignon, and each says it is the true one.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-6",
+    "text": "The death of Gregory XI. was followed by the schism of Western Christendom"
+   },
+   {
+    "source": "schaff-6",
+    "text": "the one at Rome, the other in Avignon, and both claiming to be in the legitimate succession"
+   }
+  ]
+ },
+ "event:wycliffe-bible": {
+  "text": "It is made from the Latin Bible, and a second version follows in 1388. A chronicler complains that lay people, even women, can now read the Gospel.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-6",
+    "text": "These editors place the dates of the versions in 1382 and 1388"
+   },
+   {
+    "source": "schaff-6",
+    "text": "translated out of the Latin into the Anglican tongue"
+   },
+   {
+    "source": "schaff-6",
+    "text": "more open to the lay folk and to women"
+   }
+  ]
+ },
+ "event:jan-hus-burned": {
+  "text": "Hus came to the council willingly, and King Sigismund had promised to protect him. He was accused of teaching Wycliffe’s ideas.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-6",
+    "text": "The Reformer expressed his readiness to go"
+   },
+   {
+    "source": "schaff-6",
+    "text": "at the same time promising him safe conduct"
+   },
+   {
+    "source": "schaff-6",
+    "text": "has passed down to Huss from Wyclif"
+   }
+  ]
+ },
+ "event:joan-of-arc": {
+  "text": "Born to a peasant family, she believes that heavenly voices guide her. She leads French troops to victory and is then captured. The English try her for heresy and sorcery, and she dies at about twenty.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-6",
+    "text": "born of peasant parentage, was only twenty when she was burnt at the stake"
+   },
+   {
+    "source": "schaff-6",
+    "text": "the subject of angelic communications and divine guidance"
+   },
+   {
+    "source": "schaff-6",
+    "text": "Her trial by the English on the charges of heresy and sorcery"
+   }
+  ]
+ },
+ "event:council-of-florence": {
+  "text": "The Greeks hope for help against the Ottomans. When their delegates come home, people jeer at them, and three eastern patriarchs reject the union.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-6",
+    "text": "Eugenius promised for the defence of Constantinople a garrison"
+   },
+   {
+    "source": "schaff-6",
+    "text": "On their return, the delegates were hooted"
+   },
+   {
+    "source": "schaff-6",
+    "text": "The patriarchs of Jerusalem, Antioch, and Alexandria issued a letter from Jerusalem, 1443, denouncing the council"
+   }
+  ]
+ },
+ "event:gutenberg-bible": {
+  "text": "It is the Latin Bible, printed at Mainz in two volumes. By 1520 there are about 199 printed editions of the whole Bible, most of them in Latin.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-6",
+    "text": "The first printed Latin Bible, which appeared at Mainz without date and in two volumes"
+   },
+   {
+    "source": "schaff-6",
+    "text": "Before 1520, no less than 199 printed editions of the entire volume appeared"
+   }
+  ]
+ },
+ "event:spanish-inquisition": {
+  "text": "Ferdinand and Isabella ask Pope Sixtus IV for it. Tomás de Torquemada becomes its head in 1483 and writes its rules. Its courts spread to Spain’s other lands.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-6",
+    "text": "Ferdinand and his consort applied to the papal see for the establishment of the Inquisition in Castile"
+   },
+   {
+    "source": "schaff-6",
+    "text": "The first incumbent was Thomas de Torquemada"
+   },
+   {
+    "source": "schaff-6",
+    "text": "it extended its methods to the Spanish dependencies"
+   }
+  ]
+ },
+ "event:savonarola-executed": {
+  "text": "A rival preacher dares him to prove himself by walking through fire. The test is called off after hours of argument, and the city turns against him.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-6",
+    "text": "resort was to be had to ordeal by fire"
+   },
+   {
+    "source": "schaff-6",
+    "text": "The signory called the ordeal off. Savonarola's power was gone"
+   }
+  ]
+ },
+ "event:erasmus-greek-testament": {
+  "text": "The Greek is printed beside his own Latin translation. He works quickly, from three medieval copies, to be out before a rival edition from Spain.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-6",
+    "text": "contained the Greek text in one column and Erasmus' own Latin version in the other"
+   },
+   {
+    "source": "schaff-6",
+    "text": "It was hurried through the press"
+   },
+   {
+    "source": "schaff-6",
+    "text": "The editor used three manuscripts of the 12th century"
+   }
+  ]
+ },
+ "event:ninety-five-theses": {
+  "text": "They are written in Latin for a scholars’ debate, and tradition says he put them on the church door at Wittenberg. No one comes to debate. Protestants keep October 31 as Reformation Day.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-7",
+    "text": "to the doors of the castle-church at Wittenberg, ninety-five Latin Theses"
+   },
+   {
+    "source": "schaff-7",
+    "text": "No one accepted the challenge"
+   },
+   {
+    "source": "schaff-7",
+    "text": "celebrated in Protestant Germany as the birthday of the Reformation"
+   }
+  ]
+ },
+ "event:diet-of-worms": {
+  "text": "Luther says that church councils have made mistakes. He is remembered for the words “Here I stand,” though he may not have said exactly that. He had already been excommunicated.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-7",
+    "text": "protesting against his assertion that Councils may err and have erred"
+   },
+   {
+    "source": "schaff-7",
+    "text": "The sentence, if not strictly historical, is true to the situation"
+   },
+   {
+    "source": "schaff-7",
+    "text": "by which Luther was finally excommunicated"
+   }
+  ]
+ },
+ "event:luther-new-testament": {
+  "text": "Five thousand copies are printed, at a high price. Duke George of Saxony orders people to hand them in, but few do. Craftsmen, farmers and women carry it in their pockets.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-7",
+    "text": "five thousand copies were printed and sold before December of the same year"
+   },
+   {
+    "source": "schaff-7",
+    "text": "commanded that all copies should be delivered up at cost, but few were returned"
+   },
+   {
+    "source": "schaff-7",
+    "text": "Mechanics, peasants, and women carried the New Testament in their pockets"
+   }
+  ]
+ },
+ "event:peasants-war": {
+  "text": "Luther at first says most of their demands are fair and blames the nobles. After castles and monasteries are burned, he calls for the revolt to be put down.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-7",
+    "text": "He admitted that most of them were just"
+   },
+   {
+    "source": "schaff-7",
+    "text": "burned convents and libraries"
+   },
+   {
+    "source": "schaff-7",
+    "text": "Luther advises a wholesale Suppression of the Rebellion"
+   }
+  ]
+ },
+ "event:first-anabaptists": {
+  "text": "At a private meeting in Zurich, George Blaurock asks Conrad Grebel to baptize him. He then baptizes the others, and they share the Lord’s Supper.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-8",
+    "text": "Blaurock asked Grebel to give him the true Christian baptism on confession of his faith"
+   },
+   {
+    "source": "schaff-8",
+    "text": "Then he baptized all others who were present"
+   }
+  ]
+ },
+ "event:tyndale-new-testament": {
+  "text": "Tyndale wants an ordinary farm worker to know the Bible. The bishop of London will not help, so he works in Germany. He is later put to death.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1920",
+    "text": "to make the holy book more familiar to the ploughboy than to the bishop"
+   },
+   {
+    "source": "smith-1920",
+    "text": "Applying for help in his project to the bishop of London and finding none"
+   },
+   {
+    "source": "schaff-6",
+    "text": "Tyndale himself was strangled and burnt to death"
+   }
+  ]
+ },
+ "event:name-protestant": {
+  "text": "Lutheran princes and cities object to a majority decision against their faith. Their motto is “The Word of God abideth forever.” The emperor does not accept their appeal.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-7",
+    "text": "to defend themselves against every act of violence of the majority"
+   },
+   {
+    "source": "schaff-7",
+    "text": "\"The Word of God abideth forever.\""
+   },
+   {
+    "source": "schaff-7",
+    "text": "The appeal was not entertained"
+   }
+  ]
+ },
+ "event:marburg-colloquy": {
+  "text": "They agree on fourteen of fifteen points. Luther holds that Christ’s body is truly present in the bread, and Zwingli that it is present in a spiritual way. Luther will not call the Swiss his brothers, only wish them peace.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-7",
+    "text": "Luther and Zwingli agreed in fourteen and a half out of fifteen articles of faith"
+   },
+   {
+    "source": "schaff-7",
+    "text": "the opposite party wants to have only bread in the Lord's Supper, and acknowledge the spiritual presence of Christ"
+   },
+   {
+    "source": "schaff-7",
+    "text": "we want no brothership and membership, only peace and good-will"
+   }
+  ]
+ },
+ "event:augsburg-confession": {
+  "text": "Philip Melanchthon, Luther’s friend, writes it. It is read aloud in German for almost two hours. Even opponents are surprised by its mild tone.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-7",
+    "text": "the author of the Augsburg Confession, the chief symbol of the Lutheran Church"
+   },
+   {
+    "source": "schaff-7",
+    "text": "The reading occupied nearly two hours"
+   },
+   {
+    "source": "schaff-7",
+    "text": "surprised at the moderation of the Confession"
+   }
+  ]
+ },
+ "event:death-of-zwingli": {
+  "text": "He goes with Zurich’s troops as their chaplain and dies at Kappel. It is not known whether he fought. His helmet and sword were kept for centuries.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-8",
+    "text": "Cappel has become famous by the battle of 1531 and the death of Zwingli"
+   },
+   {
+    "source": "schaff-8",
+    "text": "There is no evidence that Zwingli actually fought in any battle"
+   },
+   {
+    "source": "schaff-8",
+    "text": "were kept in the arsenal at Luzern till 1848"
+   }
+  ]
+ },
+ "event:act-of-supremacy": {
+  "text": "Henry had already pressed the clergy to call him head of the church. They agreed, but only “as far as the law of Christ allows”, in their words.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1920",
+    "text": "to force them to declare the king \"sole protector and supreme head of the church and clergy of England.\""
+   },
+   {
+    "source": "smith-1920",
+    "text": "as far as the law of Christ allows, even Supreme Head"
+   }
+  ]
+ },
+ "event:luther-bible": {
+  "text": "It has many woodcut pictures. He includes the Apocrypha as good to read, but not equal to Scripture. He keeps improving the text until the year before he dies.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-7",
+    "text": "printed with numerous woodcuts"
+   },
+   {
+    "source": "schaff-7",
+    "text": "books not equal to the Holy Scriptures, yet useful and good to read"
+   },
+   {
+    "source": "schaff-7",
+    "text": "the last in 1545, a year before his death"
+   }
+  ]
+ },
+ "event:fall-of-munster": {
+  "text": "John of Leiden had made himself king and allowed men several wives. The city’s bishop besieges it, and many people suffer. After this, rulers distrust peaceful Anabaptists too.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1920",
+    "text": "crowned himself king under the title of John of Leyden"
+   },
+   {
+    "source": "smith-1920",
+    "text": "besieged by its suzerain, the Bishop of Muenster"
+   },
+   {
+    "source": "smith-1920",
+    "text": "no one would trust even those Anabaptists who claimed to be innocent"
+   }
+  ]
+ },
+ "event:calvin-institutes": {
+  "text": "Calvin dedicates it to King Francis I of France and asks him to hear the Protestants. He keeps adding to it until the last Latin edition in 1559.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "schaff-8",
+    "text": "Calvin dedicated to him his Institutes, with a most eloquent preface"
+   },
+   {
+    "source": "schaff-8",
+    "text": "5th Latin ed., Geneva, 1559"
+   }
+  ]
+ },
+ "event:jesuits-approved": {
+  "text": "They promise special obedience to the pope and go wherever he sends them. Their work is preaching, helping the poor and, above all, teaching.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1920",
+    "text": "bound by a vow of special obedience to the pope"
+   },
+   {
+    "source": "smith-1920",
+    "text": "especially for the education of children and ignorant persons in Christianity"
+   }
+  ]
+ },
+ "event:xavier-in-goa": {
+  "text": "He is one of the first Jesuits. He preaches along the coast of India, in Ceylon and in the Moluccas, and baptizes thousands. He does not master the local languages.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1920",
+    "text": "among the natives of the coast and of Ceylon"
+   },
+   {
+    "source": "smith-1920",
+    "text": "thence to the Moluccas and to Japan, preaching in every place and baptizing by the thousand"
+   },
+   {
+    "source": "smith-1920",
+    "text": "He never mastered one of the languages of the countries which he visited"
+   }
+  ]
+ },
+ "event:council-of-trent": {
+  "text": "It meets in three periods, in a town chosen to be near both Germany and Italy. It names the Latin Vulgate as the church’s authentic Bible text.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1920",
+    "text": "The council was held at three separate periods with long intervals"
+   },
+   {
+    "source": "smith-1920",
+    "text": "to yield to the demand for a German town while at the same time selecting that one nearest to Italy"
+   },
+   {
+    "source": "smith-1920",
+    "text": "the Vulgate was declared to be the authentic form of the Scriptures"
+   }
+  ]
+ },
+ "event:book-of-common-prayer": {
+  "text": "Archbishop Thomas Cranmer writes it and translates many of its prayers from the older Latin ones. A law orders every priest to use it.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1920",
+    "text": "The first Book of Common Prayer was the work of Cranmer"
+   },
+   {
+    "source": "smith-1920",
+    "text": "were translations from the Roman Breviary"
+   },
+   {
+    "source": "smith-1920",
+    "text": "Its use was enforced by the Act of Uniformity"
+   }
+  ]
+ },
+ "event:peace-of-augsburg": {
+  "text": "People who do not share their ruler’s faith must accept it or move away. Calvinists and other groups are left out.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1920",
+    "text": "their subjects must either conform to this faith"
+   },
+   {
+    "source": "smith-1920",
+    "text": "All other confessions were to be barred--a provision aimed chiefly at Calvinists"
+   }
+  ]
+ },
+ "event:thirty-nine-articles": {
+  "text": "It shortens an earlier list of forty-two. It is written in part to avoid giving offense to Lutherans and even Catholics.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1920",
+    "text": "Three of the Forty-two Articles of Religion of Edward were dropped"
+   },
+   {
+    "source": "smith-1920",
+    "text": "tried to avoid offence to Lutherans, Zwinglians, and even to Roman Catholics"
+   }
+  ]
+ },
+ "event:netherlands-iconoclasm": {
+  "text": "It starts among poor workers and spreads within days to Antwerp and Ghent. Statues, paintings and books are destroyed, but the churches’ gold is left alone.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1920",
+    "text": "first among the unemployed at Armentieres, but spreading rapidly to Antwerp, Brussels, Ghent"
+   },
+   {
+    "source": "smith-1920",
+    "text": "Books and manuscripts as well as pictures were destroyed"
+   },
+   {
+    "source": "smith-1920",
+    "text": "The gold in the churches was left untouched"
+   }
+  ]
+ },
+ "event:saint-bartholomews-day": {
+  "text": "It begins in Paris with the murder of their leader, Admiral Coligny. Crowds then join in. The king sends word to other cities to kill the leading Protestants there.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1920",
+    "text": "went with armed men to the house of the admiral and murdered him"
+   },
+   {
+    "source": "smith-1920",
+    "text": "the mob rose and massacred all the Huguenots they could find"
+   },
+   {
+    "source": "smith-1920",
+    "text": "with verbal orders to kill all the leading Protestants"
+   }
+  ]
+ },
+ "event:edict-of-nantes": {
+  "text": "King Henry IV, once a Protestant himself, wants to avoid another civil war. Protestants may hold public office and keep two hundred towns, but may not worship in Paris.",
+  "refs": [],
+  "evidence": [
+   {
+    "source": "smith-1920",
+    "text": "the king was determined at all costs to avoid another civil war"
+   },
+   {
+    "source": "smith-1920",
+    "text": "The king agreed to leave two hundred towns in their hands"
+   },
+   {
+    "source": "smith-1920",
+    "text": "Protestant worship was forbidden at Paris"
+   }
+  ]
  }
 }

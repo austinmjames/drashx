@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Longer texts for Latter-day Saint and later church events
+Branch `claude/timeline-details-3`, stacked on `claude/timeline-details-2` (#695). All 41 Latter-day Saint events and all 78 church history events gain a two or three sentence text when their card is opened. Book of Mormon events rest on listed verses. The others rest on quotations from the cited books, both church and outside histories, which the inventory check looks up. No new events, no migration.
+
 ### Longer texts for Christian and Islamic events
 Branch `claude/timeline-details-2`, stacked on `claude/timeline-kings-prophets` (#695). 107 events gain a two or three sentence text when their card is opened: all 51 early Christian events and 56 of 63 Islamic events. Each text rests on listed verses or on quotations from the cited books, which the inventory check now looks up. Seven Islamic events keep only their short line, because the cited books say too little about them. No new events, no migration.
 
