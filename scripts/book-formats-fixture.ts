@@ -27,6 +27,6 @@ export const bookData: ExportData = {
   ],
 };
 export const bookOptions = {
-  ...defaultsForExport("Synthetic Book", [1, 2]), contentsPage: true, referenceIndex: true,
+  ...defaultsForExport("Synthetic Book", [1, 2]), verseLayout:"stacked" as const, contentsPage: true, referenceIndex: true,
   subjectTerms: "Sabbath; Shabbat; שבת\nCreation\nRest", authorTerms: "Buber, Martin; Buber\nRashi",
 };

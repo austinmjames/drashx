@@ -1,14 +1,22 @@
-/** Checks the researched event inventory (#495). Not shown in the app until the owner reviews it. */
-export const EVENT_TRADITIONS = ["islamic", "latter-day-saint"] as const;
+/** Checks the researched event inventory (#495). The owner approved showing its events on the timeline. */
+export const EVENT_TRADITIONS = ["jewish", "christian", "islamic", "latter-day-saint"] as const;
 /** recorded: dated by records. traditional: dated by a tradition's own account. approximate: sources differ. undated: no year claimed. */
 export const EVENT_DATINGS = ["recorded", "traditional", "approximate", "undated"] as const;
-export type InventoryEvent = { id: string; tradition: (typeof EVENT_TRADITIONS)[number]; title: string; startYear: number | null; endYear: number | null; dating: (typeof EVENT_DATINGS)[number]; place: string | null; description: string; refs: string[]; evidence: { source: string; text: string }[] };
+export type InventoryEvent = { id: string; tradition: (typeof EVENT_TRADITIONS)[number]; title: string; startYear: number | null; endYear: number | null; dating: (typeof EVENT_DATINGS)[number]; place: string | null; description: string; refs: string[]; evidence: ({ source: string; text: string } | { verse: string; text: string })[];
+  /** Years from creation in the tradition's own count; the common years are worked out from it. */ hebrewYear?: number;
+  /** How the count reaches this event: so many years after another. */ reckoning?: { from: string; years: number };
+  /** Known only as a matter of belief. */ theology?: true; /** Has no date and no order. */ beforeCreation?: true;
+  /** The same event as others date it. */ differs?: string[] };
 export type EventInventory = { sources: Record<string, { title: string; author: string; year: number; url: string; license: string; standpoint: string }>; events: InventoryEvent[] };
+
+/** A year of the Hebrew count runs from one autumn to the next. Creation is year 0, the start of the count. */
+export const commonYears = (hebrew: number): [number, number] => hebrew ? [hebrew < 3762 ? hebrew - 3762 : hebrew - 3761, hebrew < 3761 ? hebrew - 3761 : hebrew - 3760] : [-3761, -3761];
 
 const filled = (value: unknown): value is string => typeof value === "string" && value.trim() !== "" && value.length <= 400;
 const year = (value: unknown) => Number.isInteger(value) && value !== 0;
-export function eventInventoryIssues({ sources, events }: EventInventory, hasVerse: (osis: string) => boolean): string[] {
+export function eventInventoryIssues({ sources, events }: EventInventory, verse: (osis: string) => string | undefined, others: readonly { id: string; hebrewYear?: number }[] = []): string[] {
   const issues: string[] = [], seen = new Set<string>();
+  const byId = new Map([...others, ...events].map(event => [event.id, event]));
   for (const [id, source] of Object.entries(sources)) if (![source.title, source.author, source.license, source.standpoint].every(filled) || !source.url.startsWith("https://") || !year(source.year)) issues.push(`${id}: incomplete source`);
   for (const event of events) {
     const say = (text: string) => issues.push(`${event.id}: ${text}`);
@@ -17,12 +25,21 @@ export function eventInventoryIssues({ sources, events }: EventInventory, hasVer
     if (!EVENT_TRADITIONS.includes(event.tradition) || !EVENT_DATINGS.includes(event.dating)) say("unknown tradition or dating");
     if (!filled(event.title) || !filled(event.description) || (event.place !== null && !filled(event.place))) say("missing text");
     if (event.dating === "undated" ? event.startYear !== null || event.endYear !== null : !year(event.startYear) || !year(event.endYear) || event.endYear! < event.startYear!) say("years do not fit the dating");
-    if (event.dating !== "approximate" && event.startYear !== event.endYear) say("a range must be marked approximate");
-    if (!event.evidence.length || event.evidence.some(item => !Object.hasOwn(sources, item.source) || !filled(item.text))) say("no evidence");
+    if (event.dating !== "approximate" && event.hebrewYear === undefined && event.startYear !== event.endYear) say("a range must be marked approximate");
+    if (!event.evidence.length || event.evidence.some(item => !filled(item.text) || ("verse" in item ? !verse(item.verse)?.includes(item.text) : !Object.hasOwn(sources, item.source)))) say("no evidence");
+    for (const ref of event.refs) if (verse(ref) === undefined) say(`unknown verse ${ref}`);
+    if (event.beforeCreation && (event.dating !== "undated" || !event.theology)) say("before creation there are no dates, only belief");
+    for (const id of event.differs ?? []) if (id === event.id || !byId.has(id)) say(`unknown event ${id}`);
+    if (event.hebrewYear !== undefined) {
+      const from = event.reckoning && byId.get(event.reckoning.from);
+      if (event.reckoning ? from?.hebrewYear === undefined || from.hebrewYear + event.reckoning.years !== event.hebrewYear : event.hebrewYear !== 0) say("the count of years does not add up");
+      const [start, end] = commonYears(event.hebrewYear);
+      if (event.startYear !== start || event.endYear !== end || event.dating !== "traditional") say("common years do not match the count");
+      continue;
+    }
     // The year must be in the words quoted, so none can be added from memory.
     const words = event.evidence.map(item => item.text).join(" ");
-    for (const value of [event.startYear, event.endYear]) if (value !== null && !words.includes(String(value)) && !(value === 1820 && words.includes("eighteen hundred and twenty"))) say(`the evidence does not give ${value}`);
-    for (const ref of event.refs) if (!hasVerse(ref)) say(`unknown verse ${ref}`);
+    for (const value of [event.startYear, event.endYear]) if (value !== null && !new RegExp(`\\b${Math.abs(value)}\\b`).test(words) && !(value === 1820 && words.includes("eighteen hundred and twenty"))) say(`the evidence does not give ${value}`);
   }
   return issues;
 }

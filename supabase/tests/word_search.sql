@@ -1,4 +1,8 @@
 begin;
+do $$ begin
+ if public.word_key('λόγον,')<>public.word_key('λόγον') or public.word_key('[[(αὐτοῦ).')<>public.word_key('αὐτοῦ') or public.word_key('ἀλλ’')<>public.word_key('ἀλλ') or public.word_key('εἴκοσι(ν)')<>'εικοσι(ν)' or public.word_key(',.') is not null then raise exception 'punctuation beside a word';end if;
+ if public.word_spelling('θεὸς,')<>public.word_spelling('θεός') or public.word_spelling('λόγος')=public.word_spelling('λόγου') or public.word_spelling(U&'\05D0\0591\05D5\05B9\05E8\05C3')<>U&'\05D0\05D5\05B9\05E8' then raise exception 'spelling';end if;
+end $$;
 do $$ declare k text; begin
  if public.word_key(U&'\05D7\05B6\05E1\05B6\05D3')<>public.word_key(U&'\05D7\05E1\05D3') or public.word_key(U&'\05E9\05C1\05B8\05DC\05D5\05B9\05DD')<>public.word_key(U&'\05E9\05DC\05D5\05DE') or public.word_key(U&'\03BB\1F79\03B3\03BF\03C2')<>public.word_key(U&'\039B\039F\0393\039F\03A3') or public.word_key(U&' \05B8 ') is not null then raise exception 'word key';end if;
 end $$;

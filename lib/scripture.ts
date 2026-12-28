@@ -358,6 +358,7 @@ export async function loadChapter(
     translationTitle: loaded?.baseTitle ?? book.translationTitle,
     translationEditing: projectTranslationEditingStatus(book, catalog().works?.find(work => work.slug === book.work)),
     ...(choices.length ? { publicTranslationChoices: choices } : {}),
+    ...(!projectStandard && process.env.DRASHX_SCRIPTURE_EDITIONS_ENABLED === "1" ? { sourceEditionDiscovery: true } : {}),
     ...(originalChoices.length?{publicOriginalChoices:originalChoices}:{}),
     workTitle: scriptureWorkTitle(book.work),
     work: book.work,

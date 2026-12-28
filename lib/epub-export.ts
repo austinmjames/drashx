@@ -5,6 +5,7 @@ import { locateMarks, sectionLabel } from "./ebook-locators";
 import { paragraphStyleCss } from "./export-paragraph-styles";
 import { planEpubPackage } from "./epub-package-paths";
 import { parseMarkup, type MarkupNode } from "./print-markup";
+import { researchPrintCss } from "./project-research-print";
 import type { PrintSection } from "./project-export-content";
 import type { ExportOptions } from "./project-export-options";
 import { collectTocEntries } from "./toc-entries";
@@ -24,6 +25,7 @@ blockquote{margin:0 1.5em}
 .locator{margin:.2em 0}.depth-2{margin-inline-start:1.2em}
 .footnotes{border-top:1px solid;margin-top:1.5em;font-size:.85em}
 svg{max-width:100%}
+${researchPrintCss}
 `;
 
 export function composeProjectEpub(sections: readonly PrintSection[], options: Pick<ExportOptions, "fields" | "paragraphStyles">, projectTitle: string, modified = new Date()): Buffer {

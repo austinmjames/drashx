@@ -35,7 +35,10 @@ export function occurrenceKey(value: unknown): string | null {
   const folded = value.normalize("NFD").replace(IGNORABLE, "").normalize("NFC").toLowerCase()
     .replace(/[\u05DA\u05DD\u05DF\u05E3\u05E5]/gu, ch => HEBREW_FINALS[ch]).replace(/\u03C2/gu, "\u03C3")
     .replace(/\s+/gu, " ").trim();
-  return folded === "" ? null : folded;
+  // Punctuation beside a word is not part of it. A closing bracket stays when the word opens one, as in "εἴκοσι(ν)".
+  const start = folded.replace(/^[[\]()0-9,.;\u00B7\u0387\u037E\u2014\u2019 ]+/u, "");
+  const key = start.includes("(") ? start : start.replace(/[[\])0-9,.;\u00B7\u0387\u037E\u2014\u2019 ]+$/u, "");
+  return key === "" ? null : key;
 }
 
 const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);

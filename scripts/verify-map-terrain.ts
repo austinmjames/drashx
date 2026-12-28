@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {existsSync,readdirSync,readFileSync,statSync} from "node:fs";
 import geography from "../data/research/map-world.json";
-import {placeTerrainNames,scaleBar,terrainBounds,terrainBox,terrainInView,terrainNames,terrainTiles,terrainZoomMax,terrainZoomMin,zoomLimitAt,type TerrainData} from "../lib/map-terrain";
+import {placeMapNames,scaleBar,terrainBounds,terrainBox,terrainInView,terrainNames,terrainTiles,terrainZoomMax,terrainZoomMin,zoomLimitAt,type TerrainData} from "../lib/map-terrain";
 import {fitMapViewport,mapViewportDefault,panMapViewport,worldZoomMax,zoomMapViewport} from "../lib/research-map-viewport";
 import {mapPosition,type MapRegion} from "../lib/research-maps";
 
@@ -50,8 +50,13 @@ for(const [name,latitude,longitude] of [["Jordan",31.76,35.56],["Yarkon",32.1,34
 // Names stay in the region, keep clear of pins, edges and each other, and never put a modern border or state on the ground.
 for(const {name,at:[x,y]} of terrainNames)assert(x>terrainBounds[0]&&x<terrainBounds[2]&&y>terrainBounds[1]&&y<terrainBounds[3],name);
 for(const zoom of [20,45,120,300,700]){
- const v=view(jerusalem,zoom),unit=world.width/600/v.zoom,names=placeTerrainNames(world,v,unit,[jerusalem]);
+ const v=view(jerusalem,zoom),unit=world.width/600/v.zoom,names=placeMapNames(world,v,unit,[jerusalem]);
  for(const n of names){assert(n.x>0&&n.y>0&&n.x<600);const [mx,my]=[(jerusalem[0]-v.x)/unit,(jerusalem[1]-v.y)/unit];assert(Math.hypot(n.x-mx,n.y-my)>14,n.name);}
  if(zoom===45)assert(names.length>=5);if(zoom===120)assert(names.some(n=>n.name==="Dead Sea"));
 }
+// Marked places are named first, under their markers; each kind can be left out (#724).
+{const at=mapPosition(world,{longitude:35.2137,latitude:31.7683})!,v=fitMapViewport([at],world.width,world.height),unit=world.width/900/v.zoom;
+ const all=placeMapNames(world,v,unit,[at],[{name:"Jerusalem",xy:at}]);assert.equal(all[0].kind,"place");assert(all.length>1);
+ assert.deepEqual(placeMapNames(world,v,unit,[at],[{name:"Jerusalem",xy:at},{name:"Again",xy:at}],[]).map(n=>n.name),["Jerusalem"],"a second name never covers the first");
+ assert.deepEqual(placeMapNames(world,v,unit,[at],[],[]),[]);assert(placeMapNames(world,v,unit,[at],[],["water"]).every(n=>n.kind==="water"));}
 console.log(`Map terrain checks passed: ${files} pictures, ${Math.round(bytes/1024)} KB.`);

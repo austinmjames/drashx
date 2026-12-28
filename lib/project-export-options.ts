@@ -1,3 +1,4 @@
+import { RESEARCH_MAP_SIZES, type ResearchMapSize, type ResearchTimelineDetail } from "./research-print-choices";
 import type { CitationStyle } from "./citation-formatting";
 import { parseParagraphStyles } from "./export-paragraph-styles";
 import type { ParagraphStylePreset } from "./paragraph-style-presets";
@@ -18,6 +19,7 @@ export type ExportFields = Record<typeof EXPORT_FIELDS[number], string>;
 export const MAX_INDEX_TEXT = 8000;
 
 export const VERSE_LAYOUTS = [
+  {value:"study-facing",label:"Study edition · translation left, original right"},
   {value:"stacked",label:"Stacked on each page"},
   {value:"parallel",label:"Side by side on each page"},
   {value:"original-left",label:"Original on left page · English on right"},
@@ -52,6 +54,9 @@ export type ExportOptions = {
   // Exclusions keep newly created articles selected, even with a saved preset.
   excludedArticles?: string[];
   researchArtifacts?: string[];
+  // Half page, and titles with dates, when absent.
+  researchMapSize?: ResearchMapSize;
+  researchTimelineDetail?: ResearchTimelineDetail;
   contentsPage?: boolean;
   referenceIndex?: boolean;
   // One index term per line; alternate spellings follow after semicolons.
@@ -72,10 +77,10 @@ export function effectiveVerseLayout(options: Pick<ExportOptions,"original"|"tra
 
 export function defaultsForExport(title: string, bookIds: number[] = []): ExportOptions {
   return {
-    trim: DEFAULT_HARDCOVER_TRIM_INDEX, margins: "standard",
+    trim: DEFAULT_HARDCOVER_TRIM_INDEX, margins: "minimal",
     original: true, translation: true, commentary: true, annotatedOnly: false, articlePlacement: "inline",
     numbering: "project", range: "project", book: 0, bookIds, start: 1, end: 1,
-    verseColumns: 1, commentaryColumns: 2, footnoteColumns: 2, sidenotes: true,
+    verseColumns: 1, verseLayout:"study-facing", commentaryColumns: 2, footnoteColumns: 2, sidenotes: true,
     front: true, back: true,
     fields: { title, subtitle: "", author: "", translator: "", edition: "", publisher: "", year: "", copyrightHolder: "", isbn: "", rights: "" },
   };
@@ -118,6 +123,8 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
   const research=input.researchArtifacts;
   if(research!==undefined&&(!Array.isArray(research)||research.length>40||research.some(x=>typeof x!=="string"||!(/^(map|timeline):[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u).test(x))))return "Choose a valid set of research maps and timelines.";
   const researchArtifacts=Array.isArray(research)?[...new Set(research as string[])]:undefined;
+  if (input.researchMapSize !== undefined && !RESEARCH_MAP_SIZES.some(size => size === input.researchMapSize)) return "Choose a map size.";
+  if (input.researchTimelineDetail !== undefined && input.researchTimelineDetail !== "titles" && input.researchTimelineDetail !== "full") return "Choose how much of a timeline to print.";
   if (["contentsPage","referenceIndex"].some(key => input[key] !== undefined && typeof input[key] !== "boolean")) return "Choose valid contents and index options.";
   if (["subjectTerms","authorTerms"].some(key => input[key] !== undefined && (typeof input[key] !== "string" || (input[key] as string).length > MAX_INDEX_TEXT))) return "Shorten the index terms.";
   if (input.bibliography !== undefined && input.bibliography !== "author-date" && input.bibliography !== "numeric") return "Choose a bibliography style.";
@@ -145,6 +152,8 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
     sidenotes: input.commentary === true && input.sidenotes === true, front: input.front as boolean, back: input.back as boolean,
     ...(excludedArticles?.length ? {excludedArticles} : {}),
     ...(researchArtifacts?.length?{researchArtifacts}:{}),
+    ...(input.researchMapSize==="page"||input.researchMapSize==="sideways"?{researchMapSize:input.researchMapSize}:{}),
+    ...(input.researchTimelineDetail==="full"?{researchTimelineDetail:"full" as const}:{}),
     ...(input.contentsPage === true ? {contentsPage:true} : {}),
     ...(input.referenceIndex === true ? {referenceIndex:true} : {}),
     ...(typeof input.subjectTerms === "string" && input.subjectTerms.trim() ? {subjectTerms:input.subjectTerms.trim()} : {}),

@@ -116,7 +116,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
               </div>
             </div>
               <label className={label}>Username
-                <span className="flex min-h-12 min-w-0 items-center rounded-lg border border-border-control bg-surface px-3 focus-within:ring-2 focus-within:ring-focus-ring">
+                <span className="flex min-h-11 min-w-0 items-center rounded-3xl border border-border-control bg-surface px-3 focus-within:ring-2 focus-within:ring-focus-ring">
                   <span aria-hidden="true" className="shrink-0 text-xs font-normal text-fg-secondary">{urlPrefix}</span>
                   <input name="handle" form="profile-editor" aria-label="Username" aria-describedby="profile-username-eligibility" className="min-w-0 flex-1 border-0 bg-transparent py-2 text-base text-fg-primary outline-none" defaultValue={d.handle??""} readOnly={!username.canChange} maxLength={30} placeholder="username" autoCapitalize="none"/>
                 </span>

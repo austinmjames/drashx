@@ -43,6 +43,10 @@ const nextConfig: NextConfig = {
       "./node_modules/@fontsource/noto-serif/files/*-700-normal.woff2",
       "./node_modules/@fontsource/noto-serif/files/*-400-italic.woff2",
       "./node_modules/@fontsource/noto-serif*/package.json",
+      "./node_modules/@fontsource/noto-sans*/files/*-400-normal.woff2",
+      "./node_modules/@fontsource/noto-sans/files/*-700-normal.woff2",
+      "./node_modules/@fontsource/noto-sans/files/*-400-italic.woff2",
+      "./node_modules/@fontsource/noto-sans*/package.json",
       "./public/fonts/NotoNaskhArabic-Regular.ttf",
     ],
     "/projects/\\[slug\\]/sections/export": [

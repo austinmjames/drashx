@@ -1,3 +1,4 @@
+import { nodeDirection, proseDirection } from "./prose-direction";
 import { footnoteRuns } from "./footnote-format";
 import { exportCreditLabel } from "./export-credits";
 import { footnoteNode, readFootnoteBody } from "./manuscript-footnotes";
@@ -7,10 +8,14 @@ import { effectiveVerseLayout, type ExportOptions } from "./project-export-optio
 
 // `marks` name index entries found in this block; the paginator turns them into page numbers.
 export type PrintBlock = { html: string; notes: string[]; verse?: string; lead?: string; marks?: string[] };
+export type PrintStudyRow = { verse: PrintBlock; commentary: PrintBlock[] };
+export type PrintStudySpreadRow = { left: PrintBlock; right: PrintBlock; commentary: PrintBlock[] };
 export type PrintFacingRow = { left?: PrintBlock; right?: PrintBlock; verse?: string };
 export type PrintSection = {
   title: string; folio: "none" | "roman" | "arabic"; startOnRecto: boolean; chapter?: number; blocks: PrintBlock[]; mark?: string;
   facing?: { rows: PrintFacingRow[] };
+  studyRows?: PrintStudyRow[];
+  studyFacing?: { opener: PrintFacingRow; rows: PrintStudySpreadRow[]; flowing?:boolean; originalLanguage?:string; originalDirection?:"rtl"|"ltr" };
 };
 
 const markTags = {bold:"strong",italic:"em",underline:"u"} as const;
@@ -71,7 +76,8 @@ function richHtml(node: RichNode, text: (value: string) => string, notes: string
   const orderedStyle = node.attrs?.listStyle === "lower-alpha" ? "a" : node.attrs?.listStyle === "upper-alpha" ? "A" : "1";
   const start = Number(node.attrs?.start);
   const ordered = tag === "ol" ? ` type="${orderedStyle}" start="${Number.isInteger(start) && start > 0 && start < 10000 ? start : 1}"` : "";
-  return tag ? `<${tag}${ordered}${tag === "p" ? ' class="prose"' : ""}>${children}</${tag}>` : children;
+  const side = tag && /^(?:p|h3|ul|ol)$/u.test(tag) && nodeDirection(node) === "rtl" ? ' dir="rtl"' : "";
+  return tag ? `<${tag}${ordered}${side}${tag === "p" ? ' class="prose"' : ""}>${children}</${tag}>` : children;
 }
 
 function prose(body: string, doc: unknown, footnotes: Note[] = []): PrintBlock[] {
@@ -83,7 +89,7 @@ function prose(body: string, doc: unknown, footnotes: Note[] = []): PrintBlock[]
   }
   return body.trim().split(/\n\s*\n/u).filter(Boolean).map(paragraph => {
     const notes: string[] = [];
-    return { html: `<p class="prose">${formatter(footnotes, notes)(paragraph).replaceAll("\n","<br>")}</p>`, notes };
+    return { html: `<p${proseDirection(paragraph) === "rtl" ? ' dir="rtl"' : ""} class="prose">${formatter(footnotes, notes)(paragraph).replaceAll("\n","<br>")}</p>`, notes };
   });
 }
 
@@ -115,8 +121,9 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
   const sourceCredits = [
     options.original && sources.has("he") && "Hebrew text: Open Scriptures Hebrew Bible, CC BY 4.0 (creativecommons.org/licenses/by/4.0; github.com/openscriptures/morphhb). The reading text joins prefixed morphemes and uses qere where marked.",
     options.original && sources.has("grc") && "Greek text: SBL Greek New Testament, copyright 2010 Society of Biblical Literature and Logos Bible Software, CC BY 4.0 (creativecommons.org/licenses/by/4.0; github.com/LogosBible/SBLGNT).",
-    options.translation && sources.has("he") && "Base English for the Hebrew Bible: JPS 1917, public domain.",
-    options.translation && sources.has("grc") && "Base English for the New Testament: World English Bible, public domain.",
+    options.translation && data.baseTranslation!=="dxt-2026" && sources.has("he") && "Base English for the Hebrew Bible: JPS 1917, public domain.",
+    options.translation && data.baseTranslation!=="dxt-2026" && sources.has("grc") && "Base English for the New Testament: World English Bible, public domain.",
+    options.translation && data.baseTranslation==="dxt-2026" && "Base English: DrashX Translation (DXT 2026), public domain. Source edition notes are identified separately.",
   ].filter((credit): credit is string => Boolean(credit)).map(credit => ({ html: `<p>${escapePrint(credit)}</p>`, notes: [] }));
   // Edition metadata supplements, never replaces, the existing original attribution.
   if(options.translation)sourceCredits.push(...(data.namedTranslationCredits??[]).map(credit=>({html:`<p>${isolatedText(credit)}</p>`,notes:[]})));
@@ -128,6 +135,7 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
   const titleLine = (text: string): PrintBlock => ({
     html: `<p style="text-align:center;overflow-wrap:anywhere">${isolatedText(text)}</p>`, notes:[],
   });
+  const rights = [[f.year,f.copyrightHolder].filter(Boolean).join(" "),f.isbn && `ISBN ${f.isbn}`,f.rights].filter(Boolean);
   const sections: PrintSection[] = [
     title ? {...matter(title), folio:"none", startOnRecto:true, blocks:[...matter(title).blocks,
       ...(contributed ?? []).map(credit => ({html:`<p>${isolatedText(credit)}</p>`,notes:[]}))]} : {
@@ -136,10 +144,11 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
         ? [titleMain([f.subtitle]), ...[...contributed,f.edition,f.year].filter(Boolean).map(titleLine)]
         : [titleMain([f.subtitle,f.author,f.translator && `Translated by ${f.translator}`,f.edition,f.publisher,f.year])],
     },
-    copyright ? {...matter(copyright), folio:"none", startOnRecto:false, blocks:[...matter(copyright).blocks,...sourceCredits]} : {
-      title:"Copyright", folio:"none", startOnRecto:false,
-      blocks:[{html:`<h1>Copyright</h1>${[[f.year,f.copyrightHolder].filter(Boolean).join(" "),f.isbn && `ISBN ${f.isbn}`,f.rights].filter(Boolean).map(t=>`<p>${isolatedText(t)}</p>`).join("")}`,notes:[]},...sourceCredits],
-    },
+    // A heading with nothing under it is not a page worth printing.
+    ...(copyright ? [{...matter(copyright), folio:"none" as const, startOnRecto:false, blocks:[...matter(copyright).blocks,...sourceCredits]}] : rights.length || sourceCredits.length ? [{
+      title:"Copyright", folio:"none" as const, startOnRecto:false,
+      blocks:[{html:`<h1>Copyright</h1>${rights.map(t=>`<p>${isolatedText(t)}</p>`).join("")}`,notes:[]},...sourceCredits],
+    }] : []),
     ...front.filter(p=>p !== title && p !== copyright).map(matter),
   ];
   {
@@ -150,7 +159,8 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
   }
   const seenNotes = new Set<number>();
   const layout = effectiveVerseLayout(options);
-  const facing = layout === "original-left" || layout === "translation-left";
+  const studyFacing=layout==="study-facing";
+  const facing = layout === "original-left" || layout === "translation-left" || studyFacing;
   const originalOnLeft = layout === "original-left";
   const verseHtml = (label: string, html: string, parallel = false, cues = "") =>
     `<div class="verse"><span class="verse-number">${escapePrint(label)}${cues}</span><div class="${parallel?"parallel":"scripture"}">${html}</div></div>`;
@@ -162,12 +172,17 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
     const heading: PrintBlock = {html:`<h1>${title}</h1>`,notes:[]};
     const blocks: PrintBlock[] = facing ? [] : [heading];
     const rows: PrintFacingRow[] = [];
+    const studyRows: PrintStudySpreadRow[]=[];
     const addFacing = (original?: PrintBlock, english?: PrintBlock, verse?: string) => rows.push(originalOnLeft
       ? {left:original,right:english,verse} : {left:english,right:original,verse});
     const addCommentary = (block:PrintBlock) => {
       // Both physical pages carry the same annotations, so their reading order
       // and page-local footnote numbering stay synchronized.
-      if (facing) addFacing(block,block,block.verse);
+      if(studyFacing){
+        const row=studyRows.at(-1);
+        if(row)row.commentary.push(block);
+        else blocks.push(block);
+      }else if (facing) addFacing(block,block,block.verse);
       else blocks.push(block);
     };
     let hasStandaloneArticles = false;
@@ -196,7 +211,14 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
       const original = options.original && verse.original ? `<p class="original" lang="${language}" dir="${direction}">${escapePrint(verse.original)}</p>` : "";
       const english = options.translation && verse.translation ? `<p lang="en" dir="ltr">${formatter(verse.footnotes, notes)(verse.translation)}</p>` : "";
       if (original || english) {
-        if (facing) {
+        if(studyFacing){
+          const marker='<sup class="study-verse-num">'+escapePrint(verse.label)+'</sup> ';
+          studyRows.push({
+            left:{html:'<span class="study-verse">'+marker+english.replace(/^<p[^>]*>|<\/p>$/gu,"")+'</span>',notes,verse:verse.label},
+            right:{html:'<span class="study-verse">'+marker+escapePrint(verse.original)+'</span>',notes:[],verse:verse.label},
+            commentary:[],
+          });
+        }else if (facing) {
           // Translation footnotes are shared across the spread. The translation
           // keeps its inline references; the original page points to the same
           // notes from the verse label without modifying the original text.
@@ -219,12 +241,23 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
         const label = note.lemma || note.title;
         const prefix = label ? `<strong>${isolatedText(label)}</strong>` : note.kind === "note" ? "□" : "";
         for (const [index, part] of parts.entries()) {
-          addCommentary({...part,verse:verse.label,html:`<div class="commentary${note.kind === "sidenote" ? " sidenote" : ""}">${index === 0 && prefix ? `<span>${prefix}</span>` : ""}${part.html}</div>`});
+          addCommentary({...part,verse:verse.label,html:`<div class="commentary${note.kind === "sidenote" ? " sidenote" : ""}${studyFacing&&note.kind==="callout"?" study-callout":""}">${index === 0 && prefix ? `<span>${prefix}</span>` : ""}${part.html}</div>`});
         }
       }
     }
     // An articles-only chapter does not need an empty scripture page.
-    if (facing && rows.length) {
+    if(studyFacing&&studyRows.length){
+      for(const row of studyRows){
+        if(row.commentary[0]?.html.startsWith('<h4 class="reference">')&&row.commentary[1]){
+          const reference=row.commentary[0].html.replace(/^<h4 class="reference">|<\/h4>$/gu,"");
+          row.commentary[1]={...row.commentary[1],html:row.commentary[1].html.replace(/^(<div class="commentary[^"]*">)/u,`$1<span class="study-reference">${reference} </span>`) };
+          row.commentary.shift();
+        }
+      }
+      if(blocks.length)sections.push({title:chapter.book.title,folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks});
+      const opener=(label:string):PrintBlock=>({html:'<h1 class="study-chapter-heading"><span>'+escapePrint(chapter.book.title)+'</span> <strong>'+chapter.number+'</strong></h1><p class="facing-language">'+escapePrint(label)+'</p>',notes:[]});
+      sections.push({title:chapter.book.title,folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks:[],studyFacing:{opener:{left:opener("English translation"),right:opener("Original language")},rows:studyRows,flowing:true,originalLanguage:language,originalDirection:direction}});
+    } else if (facing && rows.length) {
       // Article preludes are ordinary pages. Scripture starts on a true even/odd spread.
       const opener = (label:string):PrintBlock => ({html:`<h1>${title}</h1><p class="facing-language">${label}</p>`,notes:[]});
       if (blocks.length) sections.push({title:chapter.book.title, folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks});
@@ -236,5 +269,11 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
       sections.push({title:chapter.book.title, folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks:blocks.length?blocks:[heading]});
     }
   }
-  return [...sections,...back.map(matter),...(data.researchAppendices??[]).map(row=>({title:row.title,folio:"arabic" as const,startOnRecto:true,blocks:[{html:`<h1>${isolatedText(row.title)}</h1>`,notes:[]},...row.blocks.map(html=>({html,notes:[]}))]}))];
+  const research=data.researchAppendices??[];
+  const heading=(tag:string,title:string)=>`<${tag}>${isolatedText(title)}</${tag}>`;
+  const plain=(html:string):PrintBlock=>({html,notes:[]});
+  return [...sections,...back.map(matter),
+    ...research.map(row=>({title:row.title,folio:"arabic" as const,startOnRecto:true,blocks:[plain(heading("h1",row.title)),...row.blocks.map(plain)]})),
+    ...(research.length?[{title:"Map and timeline sources",folio:"arabic" as const,startOnRecto:false,blocks:[plain(heading("h1","Map and timeline sources")),
+      ...research.flatMap(row=>row.sources.map((html,i)=>i?plain(html):{...plain(html),lead:heading("h3",row.title)}))]}]:[])];
 }

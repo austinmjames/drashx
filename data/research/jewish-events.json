@@ -1,0 +1,1178 @@
+{
+ "sources": {
+  "harris-1943": {
+   "title": "Hebraic Literature",
+   "author": "Maurice H. Harris",
+   "year": 1943,
+   "url": "https://www.gutenberg.org/ebooks/14368",
+   "license": "Public domain in the United States",
+   "standpoint": "Selections from the Talmud and Midrash in English"
+  },
+  "ginzberg-1909": {
+   "title": "The Legends of the Jews, Volume 1",
+   "author": "Louis Ginzberg",
+   "year": 1909,
+   "url": "https://www.gutenberg.org/ebooks/1493",
+   "license": "Public domain in the United States",
+   "standpoint": "Rabbinic traditions retold in one narrative"
+  },
+  "ginzberg-1910": {
+   "title": "The Legends of the Jews, Volume 2",
+   "author": "Louis Ginzberg",
+   "year": 1910,
+   "url": "https://www.gutenberg.org/ebooks/1494",
+   "license": "Public domain in the United States",
+   "standpoint": "Rabbinic traditions retold in one narrative"
+  },
+  "talmage-1915": {
+   "title": "Jesus the Christ",
+   "author": "James E. Talmage",
+   "year": 1915,
+   "url": "https://www.gutenberg.org/ebooks/22542",
+   "license": "Public domain in the United States",
+   "standpoint": "Written for the Church of Jesus Christ of Latter-day Saints"
+  },
+  "talmage-1919": {
+   "title": "The Articles of Faith",
+   "author": "James E. Talmage",
+   "year": 1919,
+   "url": "https://www.gutenberg.org/ebooks/42238",
+   "license": "Public domain in the United States",
+   "standpoint": "Written for the Church of Jesus Christ of Latter-day Saints"
+  }
+ },
+ "events": [
+  {
+   "id": "event:seven-things-before-the-world",
+   "tradition": "jewish",
+   "title": "Seven things before the world",
+   "startYear": null,
+   "endYear": null,
+   "dating": "undated",
+   "place": null,
+   "description": "The Sages name the Torah, repentance, Paradise, Gehenna, the Throne of Glory, the Temple and the name of the Messiah.",
+   "refs": [
+    "Prov.8.22",
+    "Ps.90.2",
+    "Jer.17.12"
+   ],
+   "evidence": [
+    {
+     "source": "harris-1943",
+     "text": "Seven things were formed before the creation of the world:--The Law, Repentance, Paradise, Gehenna, the Throne of Glory, the Temple, and the name of the Messiah."
+    }
+   ],
+   "beforeCreation": true,
+   "theology": true
+  },
+  {
+   "id": "event:counsel-with-the-torah",
+   "tradition": "jewish",
+   "title": "God takes counsel with the Torah",
+   "startYear": null,
+   "endYear": null,
+   "dating": "undated",
+   "place": null,
+   "description": "A midrash pictures God consulting the Torah before making the world.",
+   "refs": [
+    "Prov.8.22",
+    "Prov.8.23"
+   ],
+   "evidence": [
+    {
+     "source": "ginzberg-1909",
+     "text": "When God resolved upon the creation of the world, He took counsel with the Torah."
+    }
+   ],
+   "beforeCreation": true,
+   "theology": true
+  },
+  {
+   "id": "event:premortal-life",
+   "tradition": "latter-day-saint",
+   "title": "Life before birth",
+   "startYear": null,
+   "endYear": null,
+   "dating": "undated",
+   "place": null,
+   "description": "Every person lived as a spirit before being born on earth.",
+   "refs": [
+    "Jer.1.5"
+   ],
+   "evidence": [
+    {
+     "source": "talmage-1919",
+     "text": "the spirits of mankind passed through a stage of existence prior to the earthly probation"
+    }
+   ],
+   "beforeCreation": true,
+   "theology": true
+  },
+  {
+   "id": "event:council-in-heaven",
+   "tradition": "latter-day-saint",
+   "title": "Council in heaven",
+   "startYear": null,
+   "endYear": null,
+   "dating": "undated",
+   "place": null,
+   "description": "The Father’s plan is accepted, and Jesus is chosen as Redeemer.",
+   "refs": [
+    "Gen.1.26",
+    "Job.38.7"
+   ],
+   "evidence": [
+    {
+     "source": "talmage-1919",
+     "text": "was adopted by the Council in heaven to the rejection of Lucifer's plan of compulsion"
+    },
+    {
+     "source": "talmage-1915",
+     "text": "at the time when He was chosen and ordained to be the Savior of the unborn race of mortals"
+    }
+   ],
+   "beforeCreation": true,
+   "theology": true
+  },
+  {
+   "id": "event:creation",
+   "tradition": "jewish",
+   "title": "Creation",
+   "startYear": -3761,
+   "endYear": -3761,
+   "dating": "traditional",
+   "place": null,
+   "description": "The starting point of this count of years.",
+   "refs": [
+    "Gen.1.1",
+    "Gen.1.27"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.1.1",
+     "text": "In the beginning God created the heaven and the earth."
+    }
+   ],
+   "theology": true,
+   "hebrewYear": 0
+  },
+  {
+   "id": "event:birth-of-seth",
+   "tradition": "jewish",
+   "title": "Birth of Seth",
+   "startYear": -3632,
+   "endYear": -3631,
+   "dating": "traditional",
+   "place": null,
+   "description": "Adam was 130.",
+   "refs": [
+    "Gen.5.3"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.5.3",
+     "text": "Adam lived a hundred and thirty years, and begot a son"
+    }
+   ],
+   "reckoning": {
+    "from": "event:creation",
+    "years": 130
+   },
+   "hebrewYear": 130
+  },
+  {
+   "id": "event:birth-of-enosh",
+   "tradition": "jewish",
+   "title": "Birth of Enosh",
+   "startYear": -3527,
+   "endYear": -3526,
+   "dating": "traditional",
+   "place": null,
+   "description": "Seth was 105.",
+   "refs": [
+    "Gen.5.6"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.5.6",
+     "text": "Seth lived a hundred and five years, and begot Enosh"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-seth",
+    "years": 105
+   },
+   "hebrewYear": 235
+  },
+  {
+   "id": "event:birth-of-kenan",
+   "tradition": "jewish",
+   "title": "Birth of Kenan",
+   "startYear": -3437,
+   "endYear": -3436,
+   "dating": "traditional",
+   "place": null,
+   "description": "Enosh was 90.",
+   "refs": [
+    "Gen.5.9"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.5.9",
+     "text": "Enosh lived ninety years, and begot Kenan"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-enosh",
+    "years": 90
+   },
+   "hebrewYear": 325
+  },
+  {
+   "id": "event:birth-of-mahalalel",
+   "tradition": "jewish",
+   "title": "Birth of Mahalalel",
+   "startYear": -3367,
+   "endYear": -3366,
+   "dating": "traditional",
+   "place": null,
+   "description": "Kenan was 70.",
+   "refs": [
+    "Gen.5.12"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.5.12",
+     "text": "Kenan lived seventy years, and begot Mahalalel"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-kenan",
+    "years": 70
+   },
+   "hebrewYear": 395
+  },
+  {
+   "id": "event:birth-of-jared",
+   "tradition": "jewish",
+   "title": "Birth of Jared",
+   "startYear": -3302,
+   "endYear": -3301,
+   "dating": "traditional",
+   "place": null,
+   "description": "Mahalalel was 65.",
+   "refs": [
+    "Gen.5.15"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.5.15",
+     "text": "Mahalalel lived sixty and five years, and begot Jared"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-mahalalel",
+    "years": 65
+   },
+   "hebrewYear": 460
+  },
+  {
+   "id": "event:birth-of-enoch",
+   "tradition": "jewish",
+   "title": "Birth of Enoch",
+   "startYear": -3140,
+   "endYear": -3139,
+   "dating": "traditional",
+   "place": null,
+   "description": "Jared was 162.",
+   "refs": [
+    "Gen.5.18"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.5.18",
+     "text": "Jared lived a hundred sixty and two years, and begot Enoch"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-jared",
+    "years": 162
+   },
+   "hebrewYear": 622
+  },
+  {
+   "id": "event:birth-of-methuselah",
+   "tradition": "jewish",
+   "title": "Birth of Methuselah",
+   "startYear": -3075,
+   "endYear": -3074,
+   "dating": "traditional",
+   "place": null,
+   "description": "Enoch was 65.",
+   "refs": [
+    "Gen.5.21"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.5.21",
+     "text": "Enoch lived sixty and five years, and begot Methuselah"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-enoch",
+    "years": 65
+   },
+   "hebrewYear": 687
+  },
+  {
+   "id": "event:birth-of-lamech",
+   "tradition": "jewish",
+   "title": "Birth of Lamech",
+   "startYear": -2888,
+   "endYear": -2887,
+   "dating": "traditional",
+   "place": null,
+   "description": "Methuselah was 187.",
+   "refs": [
+    "Gen.5.25"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.5.25",
+     "text": "Methuselah lived a hundred eighty and seven years, and begot Lamech"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-methuselah",
+    "years": 187
+   },
+   "hebrewYear": 874
+  },
+  {
+   "id": "event:death-of-adam",
+   "tradition": "jewish",
+   "title": "Death of Adam",
+   "startYear": -2832,
+   "endYear": -2831,
+   "dating": "traditional",
+   "place": null,
+   "description": "Adam was 930.",
+   "refs": [
+    "Gen.5.5"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.5.5",
+     "text": "all the days that Adam lived were nine hundred and thirty years; and he died"
+    }
+   ],
+   "reckoning": {
+    "from": "event:creation",
+    "years": 930
+   },
+   "hebrewYear": 930
+  },
+  {
+   "id": "event:enoch-taken",
+   "tradition": "jewish",
+   "title": "God takes Enoch",
+   "startYear": -2775,
+   "endYear": -2774,
+   "dating": "traditional",
+   "place": null,
+   "description": "Enoch was 365.",
+   "refs": [
+    "Gen.5.23",
+    "Gen.5.24"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.5.23",
+     "text": "all the days of Enoch were three hundred sixty and five years"
+    },
+    {
+     "verse": "Gen.5.24",
+     "text": "he was not; for God took him"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-enoch",
+    "years": 365
+   },
+   "hebrewYear": 987
+  },
+  {
+   "id": "event:birth-of-noah",
+   "tradition": "jewish",
+   "title": "Birth of Noah",
+   "startYear": -2706,
+   "endYear": -2705,
+   "dating": "traditional",
+   "place": null,
+   "description": "Lamech was 182.",
+   "refs": [
+    "Gen.5.28"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.5.28",
+     "text": "Lamech lived a hundred eighty and two years, and begot a son"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-lamech",
+    "years": 182
+   },
+   "hebrewYear": 1056
+  },
+  {
+   "id": "event:death-of-methuselah",
+   "tradition": "jewish",
+   "title": "Death of Methuselah",
+   "startYear": -2106,
+   "endYear": -2105,
+   "dating": "traditional",
+   "place": null,
+   "description": "Methuselah was 969, the longest life in the Torah. This is also the year of the flood.",
+   "refs": [
+    "Gen.5.27"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.5.27",
+     "text": "all the days of Methuselah were nine hundred sixty and nine years; and he died"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-methuselah",
+    "years": 969
+   },
+   "hebrewYear": 1656
+  },
+  {
+   "id": "event:the-flood",
+   "tradition": "jewish",
+   "title": "The flood",
+   "startYear": -2106,
+   "endYear": -2105,
+   "dating": "traditional",
+   "place": null,
+   "description": "Noah was 600.",
+   "refs": [
+    "Gen.7.6"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.7.6",
+     "text": "Noah was six hundred years old when the flood of waters was upon the earth"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-noah",
+    "years": 600
+   },
+   "hebrewYear": 1656
+  },
+  {
+   "id": "event:birth-of-arpachshad",
+   "tradition": "jewish",
+   "title": "Birth of Arpachshad",
+   "startYear": -2104,
+   "endYear": -2103,
+   "dating": "traditional",
+   "place": null,
+   "description": "Two years after the flood.",
+   "refs": [
+    "Gen.11.10"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.11.10",
+     "text": "begot Arpachshad two years after the flood"
+    }
+   ],
+   "reckoning": {
+    "from": "event:the-flood",
+    "years": 2
+   },
+   "hebrewYear": 1658
+  },
+  {
+   "id": "event:birth-of-shelah",
+   "tradition": "jewish",
+   "title": "Birth of Shelah",
+   "startYear": -2069,
+   "endYear": -2068,
+   "dating": "traditional",
+   "place": null,
+   "description": "Arpachshad was 35.",
+   "refs": [
+    "Gen.11.12"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.11.12",
+     "text": "Arpachshad lived five and thirty years, and begot Shelah"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-arpachshad",
+    "years": 35
+   },
+   "hebrewYear": 1693
+  },
+  {
+   "id": "event:birth-of-eber",
+   "tradition": "jewish",
+   "title": "Birth of Eber",
+   "startYear": -2039,
+   "endYear": -2038,
+   "dating": "traditional",
+   "place": null,
+   "description": "Shelah was 30.",
+   "refs": [
+    "Gen.11.14"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.11.14",
+     "text": "Shelah lived thirty years, and begot Eber"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-shelah",
+    "years": 30
+   },
+   "hebrewYear": 1723
+  },
+  {
+   "id": "event:birth-of-peleg",
+   "tradition": "jewish",
+   "title": "Birth of Peleg",
+   "startYear": -2005,
+   "endYear": -2004,
+   "dating": "traditional",
+   "place": null,
+   "description": "Eber was 34.",
+   "refs": [
+    "Gen.11.16"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.11.16",
+     "text": "Eber lived four and thirty years, and begot Peleg"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-eber",
+    "years": 34
+   },
+   "hebrewYear": 1757
+  },
+  {
+   "id": "event:birth-of-reu",
+   "tradition": "jewish",
+   "title": "Birth of Reu",
+   "startYear": -1975,
+   "endYear": -1974,
+   "dating": "traditional",
+   "place": null,
+   "description": "Peleg was 30.",
+   "refs": [
+    "Gen.11.18"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.11.18",
+     "text": "Peleg lived thirty years, and begot Reu"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-peleg",
+    "years": 30
+   },
+   "hebrewYear": 1787
+  },
+  {
+   "id": "event:birth-of-serug",
+   "tradition": "jewish",
+   "title": "Birth of Serug",
+   "startYear": -1943,
+   "endYear": -1942,
+   "dating": "traditional",
+   "place": null,
+   "description": "Reu was 32.",
+   "refs": [
+    "Gen.11.20"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.11.20",
+     "text": "Reu lived two and thirty years, and begot Serug"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-reu",
+    "years": 32
+   },
+   "hebrewYear": 1819
+  },
+  {
+   "id": "event:birth-of-nahor",
+   "tradition": "jewish",
+   "title": "Birth of Nahor",
+   "startYear": -1913,
+   "endYear": -1912,
+   "dating": "traditional",
+   "place": null,
+   "description": "Serug was 30.",
+   "refs": [
+    "Gen.11.22"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.11.22",
+     "text": "Serug lived thirty years, and begot Nahor"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-serug",
+    "years": 30
+   },
+   "hebrewYear": 1849
+  },
+  {
+   "id": "event:birth-of-terah",
+   "tradition": "jewish",
+   "title": "Birth of Terah",
+   "startYear": -1884,
+   "endYear": -1883,
+   "dating": "traditional",
+   "place": null,
+   "description": "Nahor was 29.",
+   "refs": [
+    "Gen.11.24"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.11.24",
+     "text": "Nahor lived nine and twenty years, and begot Terah"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-nahor",
+    "years": 29
+   },
+   "hebrewYear": 1878
+  },
+  {
+   "id": "event:birth-of-abraham",
+   "tradition": "jewish",
+   "title": "Birth of Abraham",
+   "startYear": -1814,
+   "endYear": -1813,
+   "dating": "traditional",
+   "place": null,
+   "description": "Terah was 70.",
+   "refs": [
+    "Gen.11.26"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.11.26",
+     "text": "Terah lived seventy years, and begot Abram"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-terah",
+    "years": 70
+   },
+   "hebrewYear": 1948
+  },
+  {
+   "id": "event:death-of-noah",
+   "tradition": "jewish",
+   "title": "Death of Noah",
+   "startYear": -1756,
+   "endYear": -1755,
+   "dating": "traditional",
+   "place": null,
+   "description": "350 years after the flood.",
+   "refs": [
+    "Gen.9.28",
+    "Gen.9.29"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.9.28",
+     "text": "Noah lived after the flood three hundred and fifty years"
+    },
+    {
+     "verse": "Gen.9.29",
+     "text": "all the days of Noah were nine hundred and fifty years; and he died"
+    }
+   ],
+   "reckoning": {
+    "from": "event:the-flood",
+    "years": 350
+   },
+   "hebrewYear": 2006
+  },
+  {
+   "id": "event:abram-leaves-haran",
+   "tradition": "jewish",
+   "title": "Abram leaves Haran",
+   "startYear": -1739,
+   "endYear": -1738,
+   "dating": "traditional",
+   "place": "Haran",
+   "description": "Abram was 75.",
+   "refs": [
+    "Gen.12.4"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.12.4",
+     "text": "Abram was seventy and five years old when he departed out of Haran"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-abraham",
+    "years": 75
+   },
+   "hebrewYear": 2023
+  },
+  {
+   "id": "event:birth-of-ishmael",
+   "tradition": "jewish",
+   "title": "Birth of Ishmael",
+   "startYear": -1728,
+   "endYear": -1727,
+   "dating": "traditional",
+   "place": null,
+   "description": "Abram was 86.",
+   "refs": [
+    "Gen.16.16"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.16.16",
+     "text": "Abram was fourscore and six years old, when Hagar bore Ishmael"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-abraham",
+    "years": 86
+   },
+   "hebrewYear": 2034
+  },
+  {
+   "id": "event:covenant-of-circumcision",
+   "tradition": "jewish",
+   "title": "Covenant of circumcision",
+   "startYear": -1715,
+   "endYear": -1714,
+   "dating": "traditional",
+   "place": null,
+   "description": "Abraham was 99.",
+   "refs": [
+    "Gen.17.24"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.17.24",
+     "text": "Abraham was ninety years old and nine, when he was circumcised"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-abraham",
+    "years": 99
+   },
+   "hebrewYear": 2047
+  },
+  {
+   "id": "event:birth-of-isaac",
+   "tradition": "jewish",
+   "title": "Birth of Isaac",
+   "startYear": -1714,
+   "endYear": -1713,
+   "dating": "traditional",
+   "place": null,
+   "description": "Abraham was 100.",
+   "refs": [
+    "Gen.21.5"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.21.5",
+     "text": "Abraham was a hundred years old, when his son Isaac was born"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-abraham",
+    "years": 100
+   },
+   "hebrewYear": 2048
+  },
+  {
+   "id": "event:death-of-sarah",
+   "tradition": "jewish",
+   "title": "Death of Sarah",
+   "startYear": -1677,
+   "endYear": -1676,
+   "dating": "traditional",
+   "place": "Hebron",
+   "description": "Sarah was 127. She was 90 when Isaac was promised, so 37 years after his birth.",
+   "refs": [
+    "Gen.23.1",
+    "Gen.17.17"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.23.1",
+     "text": "the life of Sarah was a hundred and seven and twenty years"
+    },
+    {
+     "verse": "Gen.17.17",
+     "text": "shall Sarah, that is ninety years old, bear"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-isaac",
+    "years": 37
+   },
+   "hebrewYear": 2085
+  },
+  {
+   "id": "event:isaac-marries-rebekah",
+   "tradition": "jewish",
+   "title": "Isaac marries Rebekah",
+   "startYear": -1674,
+   "endYear": -1673,
+   "dating": "traditional",
+   "place": null,
+   "description": "Isaac was 40.",
+   "refs": [
+    "Gen.25.20"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.25.20",
+     "text": "Isaac was forty years old when he took Rebekah"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-isaac",
+    "years": 40
+   },
+   "hebrewYear": 2088
+  },
+  {
+   "id": "event:birth-of-esau-and-jacob",
+   "tradition": "jewish",
+   "title": "Birth of Esau and Jacob",
+   "startYear": -1654,
+   "endYear": -1653,
+   "dating": "traditional",
+   "place": null,
+   "description": "Isaac was 60.",
+   "refs": [
+    "Gen.25.26"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.25.26",
+     "text": "Isaac was threescore years old when she bore them"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-isaac",
+    "years": 60
+   },
+   "hebrewYear": 2108
+  },
+  {
+   "id": "event:death-of-abraham",
+   "tradition": "jewish",
+   "title": "Death of Abraham",
+   "startYear": -1639,
+   "endYear": -1638,
+   "dating": "traditional",
+   "place": null,
+   "description": "Abraham was 175.",
+   "refs": [
+    "Gen.25.7"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.25.7",
+     "text": "Abraham’s life which he lived, a hundred threescore and fifteen years"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-abraham",
+    "years": 175
+   },
+   "hebrewYear": 2123
+  },
+  {
+   "id": "event:death-of-isaac",
+   "tradition": "jewish",
+   "title": "Death of Isaac",
+   "startYear": -1534,
+   "endYear": -1533,
+   "dating": "traditional",
+   "place": null,
+   "description": "Isaac was 180.",
+   "refs": [
+    "Gen.35.28"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.35.28",
+     "text": "the days of Isaac were a hundred and fourscore years"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-isaac",
+    "years": 180
+   },
+   "hebrewYear": 2228
+  },
+  {
+   "id": "event:jacob-goes-to-egypt",
+   "tradition": "jewish",
+   "title": "Jacob goes down to Egypt",
+   "startYear": -1524,
+   "endYear": -1523,
+   "dating": "traditional",
+   "place": "Egypt",
+   "description": "Jacob was 130.",
+   "refs": [
+    "Gen.47.9",
+    "Gen.46.6"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.47.9",
+     "text": "The days of the years of my sojournings are a hundred and thirty years"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-esau-and-jacob",
+    "years": 130
+   },
+   "hebrewYear": 2238
+  },
+  {
+   "id": "event:death-of-jacob",
+   "tradition": "jewish",
+   "title": "Death of Jacob",
+   "startYear": -1507,
+   "endYear": -1506,
+   "dating": "traditional",
+   "place": "Egypt",
+   "description": "Jacob was 147.",
+   "refs": [
+    "Gen.47.28"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.47.28",
+     "text": "the years of his life, were a hundred forty and seven years"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-esau-and-jacob",
+    "years": 147
+   },
+   "hebrewYear": 2255
+  },
+  {
+   "id": "event:the-exodus",
+   "tradition": "jewish",
+   "title": "The Exodus",
+   "startYear": -1314,
+   "endYear": -1313,
+   "dating": "traditional",
+   "place": "Egypt",
+   "description": "400 years after the birth of Isaac, where the Sages begin the count of Genesis 15:13.",
+   "refs": [
+    "Gen.15.13",
+    "Exod.12.40"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.15.13",
+     "text": "they shall afflict them four hundred years"
+    },
+    {
+     "source": "ginzberg-1910",
+     "text": "the four hundred years of bondage began with the birth of Isaac"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-isaac",
+    "years": 400
+   },
+   "hebrewYear": 2448
+  },
+  {
+   "id": "event:torah-at-sinai",
+   "tradition": "jewish",
+   "title": "The Torah is given at Sinai",
+   "startYear": -1314,
+   "endYear": -1313,
+   "dating": "traditional",
+   "place": "Sinai",
+   "description": "In the third month after the Exodus.",
+   "refs": [
+    "Exod.19.1"
+   ],
+   "evidence": [
+    {
+     "verse": "Exod.19.1",
+     "text": "In the third month after the children of Israel were gone forth out of the land of Egypt"
+    }
+   ],
+   "reckoning": {
+    "from": "event:the-exodus",
+    "years": 0
+   },
+   "hebrewYear": 2448
+  },
+  {
+   "id": "event:tabernacle-raised",
+   "tradition": "jewish",
+   "title": "The Tabernacle is raised",
+   "startYear": -1313,
+   "endYear": -1312,
+   "dating": "traditional",
+   "place": "Sinai",
+   "description": "On the first day of the second year.",
+   "refs": [
+    "Exod.40.17"
+   ],
+   "evidence": [
+    {
+     "verse": "Exod.40.17",
+     "text": "in the first month in the second year, on the first day of the month, that the tabernacle was reared up"
+    }
+   ],
+   "reckoning": {
+    "from": "event:the-exodus",
+    "years": 1
+   },
+   "hebrewYear": 2449
+  },
+  {
+   "id": "event:israel-crosses-the-jordan",
+   "tradition": "jewish",
+   "title": "Israel crosses the Jordan",
+   "startYear": -1274,
+   "endYear": -1273,
+   "dating": "traditional",
+   "place": "Gilgal",
+   "description": "After 40 years in the wilderness.",
+   "refs": [
+    "Num.14.33",
+    "Josh.4.19"
+   ],
+   "evidence": [
+    {
+     "verse": "Num.14.33",
+     "text": "your children shall be wanderers in the wilderness forty years"
+    },
+    {
+     "verse": "Josh.4.19",
+     "text": "the people came up out of the Jordan on the tenth day of the first month"
+    }
+   ],
+   "reckoning": {
+    "from": "event:the-exodus",
+    "years": 40
+   },
+   "hebrewYear": 2488
+  },
+  {
+   "id": "event:solomon-begins-the-temple",
+   "tradition": "jewish",
+   "title": "Solomon begins the Temple",
+   "startYear": -834,
+   "endYear": -833,
+   "dating": "traditional",
+   "place": "Jerusalem",
+   "description": "In the 480th year after the Exodus.",
+   "refs": [
+    "1Kgs.6.1"
+   ],
+   "evidence": [
+    {
+     "verse": "1Kgs.6.1",
+     "text": "in the four hundred and eightieth year after the children of Israel were come out of the land of Egypt"
+    }
+   ],
+   "reckoning": {
+    "from": "event:the-exodus",
+    "years": 480
+   },
+   "hebrewYear": 2928
+  },
+  {
+   "id": "event:first-temple-destroyed",
+   "tradition": "jewish",
+   "title": "First Temple destroyed",
+   "startYear": -424,
+   "endYear": -423,
+   "dating": "traditional",
+   "place": "Jerusalem",
+   "description": "The Talmud counts 410 years for the First Temple.",
+   "refs": [
+    "2Kgs.25.9"
+   ],
+   "evidence": [
+    {
+     "verse": "2Kgs.25.9",
+     "text": "he burnt the house of the LORD"
+    },
+    {
+     "source": "harris-1943",
+     "text": "the four hundred and ten years the first Temple stood"
+    }
+   ],
+   "reckoning": {
+    "from": "event:solomon-begins-the-temple",
+    "years": 410
+   },
+   "hebrewYear": 3338,
+   "differs": [
+    "timeline:jerusalem-first-temple"
+   ]
+  },
+  {
+   "id": "event:second-temple-built",
+   "tradition": "jewish",
+   "title": "Second Temple built",
+   "startYear": -354,
+   "endYear": -353,
+   "dating": "traditional",
+   "place": "Jerusalem",
+   "description": "After 70 years without a Temple.",
+   "refs": [
+    "Zech.1.12",
+    "Ezra.6.15"
+   ],
+   "evidence": [
+    {
+     "verse": "Zech.1.12",
+     "text": "these threescore and ten years"
+    }
+   ],
+   "reckoning": {
+    "from": "event:first-temple-destroyed",
+    "years": 70
+   },
+   "hebrewYear": 3408
+  }
+ ]
+}

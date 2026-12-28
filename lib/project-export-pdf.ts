@@ -1,3 +1,4 @@
+import { researchPrintCss } from "./project-research-print";
 import { paragraphStyleCss } from "./export-paragraph-styles";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -17,8 +18,16 @@ const fontFaces = [
   ["Greek polytonic", "@fontsource/noto-serif/files/noto-serif-greek-ext-400-normal.woff2", 400],
   ["Greek polytonic", "@fontsource/noto-serif/files/noto-serif-greek-ext-400-italic.woff2", 400, "italic"],
 ] as const;
-const fontCSS = async (includeArabic:boolean) => {
-  const existing=await Promise.all(fontFaces.map(async ([name,path,weight,style="normal"]) => {
+const studyFontFaces = [
+  ["Study Latin","@fontsource/noto-sans/files/noto-sans-latin-400-normal.woff2",400],
+  ["Study Latin","@fontsource/noto-sans/files/noto-sans-latin-700-normal.woff2",700],
+  ["Study Latin","@fontsource/noto-sans/files/noto-sans-latin-400-italic.woff2",400,"italic"],
+  ["Study Hebrew","@fontsource/noto-sans-hebrew/files/noto-sans-hebrew-hebrew-400-normal.woff2",400],
+  ["Study Greek","@fontsource/noto-sans/files/noto-sans-greek-400-normal.woff2",400],
+  ["Study Greek Extended","@fontsource/noto-sans/files/noto-sans-greek-ext-400-normal.woff2",400],
+] as const;
+const fontCSS = async (includeArabic:boolean,includeStudy:boolean) => {
+  const existing=await Promise.all([...fontFaces,...(includeStudy?studyFontFaces:[])].map(async ([name,path,weight,style="normal"]) => {
     const buffer = await readFile(join(process.cwd(), "node_modules", path));
     return `@font-face{font-family:"${name}";src:url(data:font/woff2;base64,${buffer.toString("base64")}) format("woff2");font-weight:${weight};font-style:${style};font-display:block}`;
   }));
@@ -37,7 +46,7 @@ export async function composeProjectPdf(sections: PrintSection[], options: Expor
   let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
   try {
     const includeArabic=/\p{Script=Arabic}/u.test(JSON.stringify(sections));
-    const fonts = await fontCSS(includeArabic);
+    const fonts = await fontCSS(includeArabic,sections.some(section=>section.studyFacing?.flowing));
     const customPath = process.env.DRASHX_CHROMIUM_PATH;
     browser = await chromium.launch({
       executablePath: customPath || await serverChromium.executablePath(),
@@ -83,12 +92,50 @@ h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
 .commentary{columns:${options.commentaryColumns};column-gap:12pt;margin-bottom:4pt}
 .sidenote{background:#eee;border:.5pt solid #666;padding:5pt}
 .reference{border-top:.5pt solid #000;padding-top:3pt}
+.study-commentary{border-top:.5pt solid #000;padding-top:6pt;margin-top:6pt;columns:${options.commentaryColumns};column-gap:12pt;font-size:9.75pt;line-height:13pt}
+.study-commentary .commentary{columns:1;break-inside:auto}
+.study-commentary .reference{border-top:0;padding-top:0;break-after:avoid}
+.study-commentary .commentary>span:first-child{display:inline-block;max-width:100%;break-inside:avoid;break-after:avoid-column}
+.study-commentary .commentary strong{break-inside:avoid}
+.study-commentary .prose{orphans:2;widows:2}
+.study-commentary:empty{display:none}
+.study-continuation{font-size:9pt;margin-bottom:4pt;font-weight:600}
+.study-scripture{margin-bottom:4pt;line-height:15pt;overflow-wrap:anywhere}
+.study-scripture[dir=rtl]{text-align:right}
+.study-scripture[lang=he]{font-size:12pt;line-height:18pt}
+.study-flow-verse{display:inline;min-height:0!important}
+.study-verse-num{font:700 8pt/0 "Latin",serif;vertical-align:super;margin-inline-end:2pt;unicode-bidi:isolate;direction:ltr}
+.study-chapter-heading span{font-size:21pt;font-weight:600}
+.study-chapter-heading strong{font-size:34pt;line-height:38pt}
+/* Openly licensed, sans-serif study edition inspired by compact print
+   commentary: dense comparable text, inline lemmas, quiet italic notes. */
+.study-sheet{font-family:"Study Latin","Study Hebrew","Study Greek Extended","Study Greek","Arabic",sans-serif;font-size:9pt;line-height:12pt}
+.study-sheet .running{font-variant:normal;font-weight:700;text-transform:uppercase;font-size:10pt;line-height:13pt;margin-bottom:13pt}
+.study-sheet .study-scripture{font-size:10pt;line-height:13.6pt;margin-bottom:6pt}
+.study-sheet .study-scripture[lang=he]{font-family:"Study Hebrew","Hebrew",sans-serif;font-size:11pt;line-height:15pt}
+.study-sheet .study-scripture[lang=grc]{font-family:"Study Greek Extended","Study Greek","Study Latin",sans-serif;font-size:10pt;line-height:13.6pt}
+.study-sheet [lang=he]{font-family:"Study Hebrew","Hebrew",sans-serif}
+.study-sheet [lang=grc]{font-family:"Study Greek Extended","Study Greek","Study Latin",sans-serif}
+.study-sheet .study-chapter-num{font:700 20pt/1 "Study Latin",sans-serif;vertical-align:baseline;margin-inline-end:4pt;unicode-bidi:isolate}
+.study-sheet .study-verse-num{font-family:"Study Latin",sans-serif;font-size:7.3pt}
+.study-sheet .study-commentary{font-size:8.4pt;line-height:11.4pt;column-gap:25pt;border-top:.5pt solid #000;padding-top:7pt;margin-top:7pt}
+.study-sheet .commentary{margin-bottom:7pt}
+.study-sheet .study-reference{font-weight:700}
+.study-sheet .study-commentary .commentary>span:first-child{display:inline;max-width:none}
+.study-sheet .study-commentary .commentary>span:not(.study-reference):after{content:" — "}
+.study-sheet .study-commentary .commentary>span+p{display:inline}
+.study-sheet .study-commentary .commentary>span+p:after{content:"";display:block}
+.study-sheet .study-commentary .study-callout{background:#f3f3f3;border:.5pt dotted #666;padding:7pt;break-inside:avoid}
+.study-sheet .footnotes{font-family:"Study Latin","Study Hebrew","Study Greek Extended","Study Greek",sans-serif;font-size:7.5pt;line-height:10.1pt;font-style:italic;color:#555;column-gap:25pt}
+.study-sheet .footnotes sup{font-size:6.5pt}
+.study-sheet .folio{font-size:8pt;color:#666}
 .facing-line{display:flow-root;min-width:0}
 .locator{display:flex;justify-content:space-between;gap:10pt;margin-bottom:2pt}
 .locator.depth-2{padding-left:14pt}
 .locator span:first-child{min-width:0}
 .locator span:last-child{flex:none;min-width:28pt;max-width:60%;text-align:right}
 .facing-language{font-size:9pt;text-transform:uppercase;margin-bottom:12pt}
+${researchPrintCss}
 ${paragraphStyleCss(options.paragraphStyles,"pt")}
 </style><body><span style="position:absolute;visibility:hidden"><b>Latin</b> <bdi lang="he">עִבְרִית</bdi> <bdi lang="grc">ἄνθρωπος</bdi>${includeArabic?'<bdi lang="ar" dir="rtl">العربية</bdi>':""}</span><main id="pages"></main></body></html>`,{waitUntil:"load",timeout:15000});
       await page.evaluate(async () => { await document.fonts.ready; });
@@ -134,12 +181,13 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
         make(section: PrintSection, opening: boolean, blank = false) {
           const paper = document.createElement("article");
           paper.className = ++physical % 2 === 0 ? "sheet even" : "sheet";
+          if(section.studyFacing?.flowing)paper.classList.add("study-sheet");
           const running = document.createElement("header");
           running.className="running";
           const title = document.createElement("span");
           title.textContent = section.title;
           const range = document.createElement("span");
-          if (!opening && !blank) running.append(title,range);
+          if ((!opening || section.studyFacing?.flowing) && !blank) running.append(title,range);
           const flow = document.createElement("div");
           flow.className="flow";
           const notes = document.createElement("div");
@@ -148,7 +196,7 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
           folio.className="folio";
           const number = blank || section.folio === "none" ? "" : section.folio === "roman" ? this.toRoman(++roman) : String(++arabic);
           // Reserve the same bottom space on chapter openers even when the folio is suppressed.
-          folio.textContent = opening && section.chapter ? "\u00a0" : number;
+          folio.textContent = opening && section.chapter && !section.studyFacing?.flowing ? "\u00a0" : number;
           paper.append(running,flow,notes,folio);
           pages.append(paper);
           if (opening && !blank && section.mark) this.locate([section.mark], number);
@@ -171,10 +219,15 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
           // Indexes come last, so their pages are known now and take part in line breaking.
           helpers.fill(content);
           const noteNodes = (block?.notes ?? []).map((note,i) => {
-            const ordinal = sheet.notes.childElementCount+1;
-            const glyph = section.chapter ? String(ordinal) : helpers.alpha(ordinal);
+            const letteredVerse=Boolean(section.studyFacing?.flowing&&block?.html.startsWith('<span class="study-verse">'));
+            const verseNotes=sheet.notes.querySelectorAll("[data-study-verse-note]").length;
+            const ordinal=section.studyFacing?.flowing
+              ? (letteredVerse?verseNotes:sheet.notes.childElementCount-verseNotes)+1
+              : sheet.notes.childElementCount+1;
+            const glyph=letteredVerse?helpers.alpha(ordinal).toLowerCase():section.chapter?String(ordinal):helpers.alpha(ordinal);
             const item = document.createElement("div");
             item.className="footnote";
+            if(letteredVerse)item.setAttribute("data-study-verse-note","");
             const index = document.createElement("sup");
             index.textContent=glyph;
             const body = document.createElement("span");
@@ -186,7 +239,7 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
             return item;
           });
           sheet.flow.append(content);
-          return {content, undo() { content.remove(); noteNodes.forEach(node=>node.remove()); }};
+          return {content, noteNodes, undo() { content.remove(); noteNodes.forEach(node=>node.remove()); }};
         },
         range(sheet:Sheet,section:PrintSection,verse?:string) {
           if (!verse) return;
@@ -234,6 +287,211 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
         },
         };
         for (const section of input) {
+          if (section.studyFacing) {
+            // One English-left/Hebrew-right spread, with aligned scripture
+            // rows and a nonduplicated commentary stream flowing across the
+            // two bottom areas. English notes stay under their markers.
+            if(physical % 2 === 0)helpers.make(section,true,true);
+            let spread=ops.newSpread(section,true);
+            let leftBox=document.createElement("div"),rightBox=document.createElement("div");
+            let leftText=document.createElement("div"),rightText=document.createElement("div");
+            let accepted:PrintBlock[]=[],selectedSplit=0;
+            const study={
+              boxes(opening=false){
+                leftBox=document.createElement("div");rightBox=document.createElement("div");
+                leftBox.className="study-commentary";rightBox.className="study-commentary";
+                leftText=document.createElement("div");rightText=document.createElement("div");
+                if(section.studyFacing?.flowing){
+                  leftText.className=rightText.className="study-scripture";
+                  leftText.lang="en";leftText.dir="ltr";
+                  rightText.lang=section.studyFacing.originalLanguage??"und";
+                  rightText.dir=section.studyFacing.originalDirection??"ltr";
+                  if(opening&&section.chapter){
+                    for(const target of [leftText,rightText]){
+                      const number=document.createElement("span");
+                      number.className="study-chapter-num";number.textContent=String(section.chapter);
+                      target.append(number," ");
+                    }
+                  }
+                  spread.left.flow.append(leftText);spread.right.flow.append(rightText);
+                }
+                spread.left.flow.append(leftBox);spread.right.flow.append(rightBox);
+              },
+              commit(){
+                for(const b of accepted.slice(0,selectedSplit))helpers.locate(b.marks,spread.left.label);
+                for(const b of accepted.slice(selectedSplit))helpers.locate(b.marks,spread.right.label);
+              },
+              next(){
+                this.commit();
+                spread=ops.newSpread(section,false);
+                accepted=[];selectedSplit=0;
+                this.boxes();
+              },
+              clear(box:HTMLElement,sheet:Sheet){
+                box.replaceChildren();
+                sheet.notes.querySelectorAll("[data-study-commentary-note]").forEach(el=>el.remove());
+              },
+              fill(box:HTMLElement,sheet:Sheet,blocks:PrintBlock[]){
+                this.clear(box,sheet);
+                const first=blocks[0];
+                if(first?.verse&&!first.html.startsWith('<h4 class="reference">')&&!first.html.includes('class="study-reference"')){
+                  const mark=document.createElement("h4");
+                  mark.className="reference";
+                  mark.textContent=section.title+" "+section.chapter+":"+first.verse+" (continued)";
+                  box.append(mark);
+                }
+                for(const block of blocks){
+                  const inserted=ops.append(sheet,section,block);
+                  box.append(inserted.content);
+                  for(const node of inserted.noteNodes)node.setAttribute("data-study-commentary-note","");
+                }
+              },
+              layout(blocks:PrintBlock[]){
+                let chosen=-1,best=Infinity;
+                for(let split=0;split<=blocks.length;split++){
+                  this.fill(leftBox,spread.left,blocks.slice(0,split));this.fill(rightBox,spread.right,blocks.slice(split));
+                  if(!ops.fits(spread.left)||!ops.fits(spread.right))continue;
+                  // Balance against each page's remaining area, out of which
+                  // the English page has reserved its own translation notes.
+                  const leftHeight=leftBox.getBoundingClientRect().height;
+                  const rightHeight=rightBox.getBoundingClientRect().height;
+                  const leftRoom=Math.max(1,spread.left.flow.clientHeight-leftBox.offsetTop+spread.left.flow.offsetTop);
+                  const rightRoom=Math.max(1,spread.right.flow.clientHeight-rightBox.offsetTop+spread.right.flow.offsetTop);
+                  const score=Math.abs(leftHeight/leftRoom-rightHeight/rightRoom);
+                  if(score<best){best=score;chosen=split;}
+                }
+                if(chosen<0){this.clear(leftBox,spread.left);this.clear(rightBox,spread.right);return false;}
+                this.fill(leftBox,spread.left,blocks.slice(0,chosen));this.fill(rightBox,spread.right,blocks.slice(chosen));
+                selectedSplit=chosen;
+                return true;
+              },
+              verse(row:NonNullable<PrintSection["studyFacing"]>["rows"][number]){
+                this.clear(leftBox,spread.left);this.clear(rightBox,spread.right);
+                const l=ops.append(spread.left,section,row.left,true,true);
+                const r=ops.append(spread.right,section,row.right,true,true);
+                if(section.studyFacing?.flowing){
+                  const lastHeight=leftText.style.minHeight;
+                  l.content.className=r.content.className="study-flow-verse";
+                  l.content.append(" ");r.content.append(" ");
+                  leftText.append(l.content);rightText.append(r.content);
+                  leftText.style.minHeight=rightText.style.minHeight="";
+                  const height=Math.max(leftText.getBoundingClientRect().height,rightText.getBoundingClientRect().height);
+                  leftText.style.minHeight=rightText.style.minHeight=height+"px";
+                  return {undo(){l.undo();r.undo();leftText.style.minHeight=rightText.style.minHeight=lastHeight;}};
+                }
+                spread.left.flow.insertBefore(l.content,leftBox);
+                spread.right.flow.insertBefore(r.content,rightBox);
+                const height=Math.max(l.content.getBoundingClientRect().height,r.content.getBoundingClientRect().height);
+                l.content.style.minHeight=r.content.style.minHeight=height+"px";
+                return {undo(){l.undo();r.undo();}};
+              },
+              range(row:NonNullable<PrintSection["studyFacing"]>["rows"][number]){
+                ops.range(spread.left,section,row.left.verse);ops.range(spread.right,section,row.right.verse);
+                helpers.locate(row.left.marks,spread.left.label);helpers.locate(row.right.marks,spread.right.label);
+              },
+              tryRow(row:NonNullable<PrintSection["studyFacing"]>["rows"][number]){
+                const v=this.verse(row);
+                const combined=[...accepted,...row.commentary];
+                if(this.layout(combined)){
+                  accepted=combined;this.range(row);return true;
+                }
+                v.undo();this.layout(accepted);return false;
+              }
+            };
+            if(!section.studyFacing.flowing&&!ops.placeFacing(section,spread,section.studyFacing.opener))throw new Error(oversized);
+            study.boxes(true);
+            for(const row of section.studyFacing.rows){
+              if(study.tryRow(row))continue;
+              if(spread.left.first){study.next();if(study.tryRow(row))continue;}
+              const inserted=study.verse(row);
+              if(!ops.fits(spread.left)||!ops.fits(spread.right)){inserted.undo();throw new Error(oversized);}
+              study.range(row);
+              let pending=[...row.commentary];
+              while(pending.length){
+                let count=pending.length;
+                while(count>0&&!study.layout(pending.slice(0,count)))count--;
+                if(count===0&&accepted.length)throw new Error(oversized);
+                if(count){accepted=pending.slice(0,count);pending=pending.slice(count);}
+                if(!pending.length)break;
+                study.next();
+                const heading=document.createElement("p");
+                heading.className="study-continuation";
+                heading.textContent=section.title+" "+section.chapter+":"+row.left.verse+" — commentary continued";
+                spread.left.flow.insertBefore(heading,leftBox);
+                const heading2=heading.cloneNode(true);
+                spread.right.flow.insertBefore(heading2,rightBox);
+                study.range(row);
+                if(!study.layout([pending[0]]))throw new Error(oversized);
+              }
+            }
+            study.commit();
+            continue;
+          }
+          if (section.studyRows) {
+            // Private study-edition sample layout: the scripture block stays
+            // above one shared commentary column flow, with verse footnotes
+            // in the ordinary two-column footer. Measure complete groups
+            // against the actual mirrored print margins before accepting.
+            let sheet = helpers.make(section,true);
+            let commentBox = document.createElement("div");
+            commentBox.className="study-commentary";
+            for(const block of section.blocks) {
+              if(!ops.placeBlock(section,sheet,block))throw new Error(oversized);
+            }
+            sheet.flow.append(commentBox);
+            const study={
+            begin(opening:boolean){
+              sheet=helpers.make(section,opening);
+              commentBox=document.createElement("div");
+              commentBox.className="study-commentary";
+              sheet.flow.append(commentBox);
+            },
+            insertCommentary(blocks:PrintBlock[]){
+              const added=blocks.map(block=>{
+                if(block.notes.length)throw new Error("Study sample commentary must preserve citations inline.");
+                const el=document.createElement("div");
+                el.innerHTML=(block.lead??"")+block.html;
+                commentBox.append(el);
+                return el;
+              });
+              return {undo(){added.forEach(el=>el.remove());}};
+            },
+            tryGroup(row:NonNullable<PrintSection["studyRows"]>[number]){
+              const verse=ops.append(sheet,section,row.verse);
+              sheet.flow.insertBefore(verse.content,commentBox);
+              const result=this.insertCommentary(row.commentary);
+              if(!ops.fits(sheet)){result.undo();verse.undo();return false;}
+              ops.range(sheet,section,row.verse.verse);
+              helpers.locate(row.verse.marks,sheet.label);
+              return true;
+            }
+            };
+            for(const row of section.studyRows){
+              if(study.tryGroup(row))continue;
+              // A page break before a group prevents orphan commentary.
+              if(sheet.first){study.begin(false);ops.limit();if(study.tryGroup(row))continue;}
+              // Very dense verses can have a commentary continuation. Keep
+              // the source verse and its own translation footnotes together.
+              const verse=ops.append(sheet,section,row.verse);
+              sheet.flow.insertBefore(verse.content,commentBox);
+              if(!ops.fits(sheet)){verse.undo();throw new Error(oversized);}
+              ops.range(sheet,section,row.verse.verse);
+              for(const block of row.commentary){
+                let result=study.insertCommentary([block]);
+                if(!ops.fits(sheet)){
+                  result.undo();study.begin(false);ops.limit();
+                  const mark=document.createElement("p");
+                  mark.className="study-continuation";
+                  mark.textContent=section.title+" "+section.chapter+":"+row.verse.verse+" — commentary continued";
+                  sheet.flow.insertBefore(mark,commentBox);
+                  ops.range(sheet,section,row.verse.verse);
+                  result=study.insertCommentary([block]);
+                  if(!ops.fits(sheet)){result.undo();throw new Error(oversized);}
+                }
+              }
+            }
+            continue;
+          }
           if (section.facing) {
             // In a left-bound book, even physical pages are on the left and
             // odd pages on the right. Insert an unnumbered recto if needed.

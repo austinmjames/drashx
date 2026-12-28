@@ -5,7 +5,9 @@ import type { ExportData } from "../lib/project-export-data";
 
 const book = { id: 1, title:"Genesis",osis:"Gen",chapterCount:50,sort:1,work:1,language:"he" };
 const catalog = [book];
-const old = defaultsForExport("Book proof",[1]);
+const current = defaultsForExport("Book proof",[1]);
+assert.equal(effectiveVerseLayout(current),"study-facing");
+const {verseLayout: _newLayout,...old}=current;
 assert.equal(effectiveVerseLayout({...old,verseColumns:2}),"parallel");
 assert.equal(effectiveVerseLayout(old),"stacked");
 const parsed = parseExportOptions({...old,verseLayout:"translation-left"},catalog);
@@ -53,4 +55,12 @@ for(const layout of ["original-left","translation-left"] as const){
   assert.deepEqual(rows[3][englishSide]?.notes,["Commentary-side footnote"]);
   assert.equal(rows[4].verse,"2");
 }
+const study=sectionsForPrint(data,current).at(-1)!;
+assert(study.studyFacing?.flowing);
+assert.equal(study.studyFacing?.rows.length,2);
+assert.match(study.studyFacing!.rows[0].left.html,/study-verse-num">1<\/sup>/);
+assert.deepEqual(study.studyFacing!.rows[0].left.notes,["English-side footnote"]);
+assert.deepEqual(study.studyFacing!.rows[0].right.notes,[]);
+assert.match(study.studyFacing!.rows[0].commentary[0].html,/Commentary body/);
+assert.deepEqual(study.studyFacing!.rows[0].commentary[0].notes,["Commentary-side footnote"]);
 console.log("Book layout parsing, legacy compatibility, same-page and facing placement, direction and shared annotations passed.");

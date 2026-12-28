@@ -4,6 +4,60 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Map sizes and a drawn timeline in exports
+Branch `claude/research-print-layouts`, stacked on `claude/maps-timeline-release`. No migration. A project map prints as a half page (default), a full page, or a full page turned sideways, framed and zoomed to its places. Only places whose names are not on the map are listed under it. A timeline prints as a line down the page, continuing over as many pages as it needs, with titles and dates (default) or full details. Coordinates, notes and sources gather in one "Map and timeline sources" section at the back. PDF, Word and EPUB share the choices; Word prints the timeline as dated lines, and EPUB keeps maps upright. Verified by `verify-project-research-print.ts`, `verify-world-map.ts`, `verify-research-events.ts` and `verify-printed-research-appendices.mjs`, and by real exports from the export page. (#724, #332)
+
+### Add a timeline event to a project
+Branch `claude/timeline-add-to-project`, stacked on `claude/timeline-compact-cards`. A plus button on each event copies it to a timeline in any project the person may edit, or to a new one, without changing the current project. The copy keeps the event's id, source, tradition and uncertainty, and trying again never adds it twice. Migration `20261227040000` keeps the list of approved events that project timelines may point to, and adds an event in one step so two saves at once stay one copy. Apply it first. Shown only while `DRASHX_PROJECT_TIMELINES_ENABLED=1`. (#724, #695)
+
+### Compact timeline cards
+Branch `claude/timeline-compact-cards`, stacked on `claude/timeline-church-history`. No migration. Each event is one row with its date, title and labels. The row opens the details, and several can stay open. The arrow sits at the far edge. Sources open from a labelled button inside the open card. (#695, #332)
+
+### Church history from 600 to 1600 on the timeline
+Branch `claude/timeline-church-history`, stacked on `claude/timeline-filter`. No migration. 76 Christian events and 2 about the Shia imams in `data/research/church-history-events.json`, approved by Austin on December 27; the list is in `docs/qa/timeline-batch-6.md`. (#695)
+
+### Timeline filter and opening religion
+Branch `claude/timeline-filter`, stacked on `claude/timeline-latter-day-saint`. No migration. The timeline opens on the current project's religion, then the reader's own, then everything. One filter button holds religion, time, calendar and matters of belief, and stays under the header with the search box. Checked by `scripts/verify-timeline-religion-browser.mjs` and `scripts/verify-maps-timelines-browser.mjs`. Project settings offer only Judaism and Christianity today, so Islam and Latter-day Saint come from the reader's profile until more are added there. (#695)
+
+### More Latter-day Saint events on the timeline
+Branch `claude/timeline-latter-day-saint`, stacked on `claude/timeline-islamic`. No migration. Austin approved the 41 events in `data/research/latter-day-saint-events.json`, 20 from the Book of Mormon and 21 from church history to 1919, so they show with nothing to switch on; the list is in `docs/qa/timeline-batch-5.md`. (#695)
+
+### More Islamic events on the timeline
+Branch `claude/timeline-islamic`, stacked on `claude/timeline-christian`. No migration. Austin approved the 63 events in `data/research/islamic-events.json`, from 615 to 1610 CE, so they show with nothing to switch on; the list is in `docs/qa/timeline-batch-4.md`. (#695)
+
+### Christian events on the timeline
+Branch `claude/timeline-christian`, stacked on `claude/timeline-second-temple`. No migration. Austin approved the 51 events in `data/research/christian-events.json`, from the birth of Jesus to 597 CE, so they show with nothing to switch on; the list is in `docs/qa/timeline-batch-3.md`. (#695)
+
+### Kings to the Mishnah on the timeline
+Branch `claude/timeline-second-temple`, stacked on `claude/timeline-jewish`. No migration. Austin approved the 48 events in `data/research/jewish-events-2.json`, so they show with nothing to switch on; the list is in `docs/qa/timeline-batch-2.md`. Early kings use the Jewish count, because Graetz's dates for them are decades off. (#695)
+
+### Jewish count of years and "Before creation" on the timeline
+Branch `claude/timeline-jewish`, stacked on `claude/timeline-events`. No migration. Austin approved the 46 events in `data/research/jewish-events.json`, so they show with nothing to switch on; the list is in `docs/qa/timeline-batch-1.md`. Each year is worked out from the verse that gives it, and a test checks the sums and the quotations. Matters of belief carry a theology label, and events dated differently link to each other. The first tab now reads "By date". (#695)
+
+### Islamic and Latter-day Saint events on the timeline
+Branch `claude/timeline-events`, stacked on `claude/map-view`. No migration. Austin approved the 17 researched events (8 Islamic, 9 Latter-day Saint). They now show with a tradition filter, traditional dates are marked, and `DRASHX_TIMELINE_INVENTORY_ENABLED` is gone, so there is nothing to switch on. (#695, #495)
+
+### Map layers, full screen and remembered view
+Branch `claude/map-view`, stacked on `claude/timeline-search`. No migration. The research map has one Layers button in place of the Terrain button: Terrain, Place names, Regions, Mountains and Water names each have a switch. Listed and added places are now named on the map where there is room. Full screen gives the map the whole window; on a phone the list keeps to the bottom part. The map opens where it was left, with the same layers, in this browser only. Checked with the map and project map browser tests at 320/390/768/1280. (#724)
+
+### Timeline search and Hebrew years
+Branch `claude/timeline-search`, on top of `claude/map-save`. No migration. Find events by words, or jump to a year; the calendar menu shows Hebrew years. The period buttons are gone, since search covers them. The 17 researched Islamic and Latter-day Saint events, with tradition and traditional-date pills, stay hidden until the owner has reviewed them (`DRASHX_TIMELINE_INVENTORY_ENABLED=1`). (#695, #495)
+
+### Save places from the research map to a project
+Branch `claude/map-save`, on top of `claude/map-workspace`. No migration. Shown only where project maps are switched on (`DRASHX_PROJECT_MAPS_ENABLED`). Add places while searching, see them stay on the map, remove or undo, then save them as a private map in a project you can edit. The list is kept in this browser, also through sign-in. Trying again after a lost answer never makes a second map. (#724)
+
+### Bigger research map
+Branch `claude/map-workspace`, from main. No migration. Slice 1 of #724. On a computer the map now fills the page, with search and places in a panel beside it that can be hidden. On a phone it is larger and spans the page. Search, terrain, sources and the project map editor work as before. Later slices: added locations, label switches, saving to a project, timeline search. (#724)
+
+### Softer text boxes and dropdowns, awaiting review
+Branch `claude/soft-fields`, from main. No migration. Text boxes, dropdowns and their menus now have the same soft shape and 44px height as search, everywhere in the app. Text areas keep space above the first line. Styling only: no field, label or save changed. (#332)
+### No empty Copyright page in exports, awaiting review
+Branch `claude/export-empty-copyright`, from main. No migration. PDF, Word and EPUB leave the Copyright page out when it has no credits or rights to print, as with a Book of Mormon project. Bible exports keep their source credits. (#193, #195)
+### Hebrew and English paragraphs each keep their own side, awaiting review
+Branch `claude/paragraph-direction`, from main. No migration. In articles and commentary, each paragraph, heading and list starts on the right or left by the script most of its letters use, while writing, reading and in PDF, Word and EPUB. Before, the first letter of the whole text decided, and an English note opening with a Hebrew word could turn right-to-left. Saved text is unchanged. (#332)
+### Word search finds words beside punctuation, awaiting review
+Branch `claude/word-search-punctuation`, from main. Migration `20261227060000_word_search_punctuation.sql` rebuilds three indexes, about 10 seconds on a full local copy. Exact spelling now finds the 19,623 Greek New Testament words stored with a comma, full stop or bracket beside them, and the spelling list no longer repeats a word for its punctuation, chant marks or Greek grave. Word search itself stays off until the owner turns it on. (#174, #175)
+
 ### Public page reflow at enlarged text, awaiting review
 Branch `dot/26-public-text-reflow` from main. No migration. On phones with text at 200%, the footer community links, homepage, Library loading placeholders and User Guide now wrap within the viewport without losing actions, links or keyboard access. Real optimized browser regression: five guest routes at 320/390/1280, 100/200% and LTR/RTL; baseline failed 27 assertions, corrected candidate passes all 60 cases. (#26, #332)
 

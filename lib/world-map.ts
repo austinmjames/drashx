@@ -1,6 +1,6 @@
 // One world frame for research, project and printed maps (#492, #493, #494). Every map is linear in
 // longitude and latitude, so the sharper regional outlines sit on the world by scaling alone.
-import type {MapViewport} from "./research-map-viewport";
+import {viewHeight,type MapViewport} from "./research-map-viewport";
 import type {MapRegion} from "./research-maps";
 
 /** scale x, scale y, move x, move y */
@@ -19,7 +19,7 @@ export function regionBox(world:MapRegion,region:MapRegion){
 export function geographyLayers(world:MapRegion,regions:readonly MapRegion[],view:MapViewport):GeographyLayer[]{
  const base:GeographyLayer={region:world,place:[1,1,0,0],box:{x:0,y:0,width:world.width,height:world.height}};
  if(view.zoom<3)return [base];
- const right=view.x+world.width/view.zoom,bottom=view.y+world.height/view.zoom;
+ const right=view.x+world.width/view.zoom,bottom=view.y+viewHeight(view,world.height);
  const detail=regions.map(region=>{const box=regionBox(world,region);return {region,place:[box.width/region.width,box.height/region.height,box.x,box.y] as LayerPlacement,box};})
   .sort((a,b)=>b.box.width-a.box.width);
  const inside=detail.filter(({box})=>box.x<=view.x&&box.y<=view.y&&box.x+box.width>=right&&box.y+box.height>=bottom).at(-1);

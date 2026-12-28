@@ -13,6 +13,7 @@
 // same script ranges as the print renderer's `isolatedText`, so bidirectional text keeps its
 // direction. Text is never normalized: points, cantillation, accents and direction marks survive.
 
+import { proseDirection } from "./prose-direction";
 export type WordRichNode = { type?: string; text?: string; attrs?: Record<string, unknown>; marks?: { type?: string }[]; content?: WordRichNode[] };
 export type WordPrintableBlock = { rich?: WordRichNode; text?: string };
 export type WordPrintableSection = { title: string; blocks: readonly WordPrintableBlock[] };
@@ -51,13 +52,10 @@ const HEBREW = "[\\u0590-\\u05ff\\ufb1d-\\ufb4f]";
 const GREEK = "[\\u0370-\\u03ff\\u1f00-\\u1fff]";
 // Runs of Hebrew (words joined by spaces or maqaf) and runs of Greek, as in the print renderer.
 const SCRIPT_SPLIT = new RegExp(`(${HEBREW}+(?:[ \\u05be]+${HEBREW}+)*|${GREEK}+(?: +${GREEK}+)*)`, "u");
-const FIRST_STRONG = new RegExp(`(${HEBREW}|[\\u0600-\\u06ff\\u0750-\\u077f])|([A-Za-z\\u00c0-\\u024f]|${GREEK})`, "u");
 const MARKS = { bold: "bold", italic: "italic", underline: "underline" } as const;
 
 export function paragraphDirection(runs: WordRun[]): "ltr" | "rtl" {
-  const text = runs.map(run => ("text" in run ? run.text : "")).join("");
-  const found = FIRST_STRONG.exec(text);
-  return found && found[1] ? "rtl" : "ltr";
+  return proseDirection(runs.map(run => ("text" in run ? run.text : "")).join(""));
 }
 
 export type WordFormat = { bold?: true; italic?: true; underline?: true };

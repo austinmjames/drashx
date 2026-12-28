@@ -7,8 +7,10 @@ const widths = {
   split: "max-w-5xl",
   /** A list beside its preview. */
   wide: "max-w-6xl",
-  /** Maps. */
+  /** Project maps. */
   full: "max-w-7xl",
+  /** A map beside its panel: all the room there is. */
+  workspace: "max-w-[120rem]",
 } as const;
 
 /** The one frame for a page: the title starts at the same place on every route, so moving

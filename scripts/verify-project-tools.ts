@@ -35,7 +35,10 @@ const design = layoutSettings({ ...options, trim: 1, margins: "minimal", comment
 const mine = { ...options, bookIds: [1], fields: { ...options.fields, isbn: "x" }, contentsPage: true };
 const applied = applyLayout(mine, design);
 assert.deepEqual([applied.trim, applied.margins, applied.verseLayout, applied.fields.isbn, applied.bookIds, applied.contentsPage], [1, "minimal", "parallel", "x", [1], true]);
-assert.equal(applyLayout(applied, layoutSettings(options)).verseLayout, undefined);
+assert.equal(applyLayout(applied, layoutSettings(options)).verseLayout, "study-facing", "new Study Edition template restores the requested default");
+const { verseLayout: legacyLayout, ...legacySettings } = layoutSettings(options);
+assert.equal(legacyLayout, "study-facing");
+assert.equal(applyLayout(applied, legacySettings).verseLayout, undefined, "legacy templates still clear an explicit language layout");
 
 // Bibliography: sorted, numbered in print order, markup-safe, and never double punctuated.
 const { records } = normalizeCitations(samples.sources);

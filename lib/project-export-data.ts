@@ -1,7 +1,9 @@
 import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
 import {namedTranslationPublicationCredit} from "@/lib/named-project-translations";
+import {researchPrintLayout} from "./project-research-print";
 import {loadResearchPrintAppendices,type ResearchPrintAppendix} from "./project-research-export-server";
 import { EXPANSION_COLLECTIONS } from "@/data/scripture-collections";
+import {appendDxtPrintFootnotes,readProjectDxtBaseChapter} from "./project-dxt-base";
 import { bundledEdition } from "@/lib/bundled-translation-editions";
 import { findCatalogBook, publicReferenceVerse } from "@/lib/scripture";
 import { readProjectTranslationSettings, standardTranslationSlug, workingTranslation, type ProjectTranslationBase } from "./project-translation-base";
@@ -25,7 +27,7 @@ export type PrintIntro = { key?: string; title?: string; hide_title?: boolean; b
 export type PrintArticleGroup = { title: string; articles: PrintIntro[] };
 export type PrintChapter = { book: ExportBook; number: number; verses: PrintVerse[]; bookIntro?: PrintIntro; bookIntros?: PrintIntro[]; chapterIntro?: PrintIntro; chapterIntros?: PrintIntro[]; parshahArticleGroups?: PrintArticleGroup[] };
 export type PrintMatter = { id: number; section: "front" | "back"; kind: string; position: number; title: string; content: unknown; start_on_recto: boolean; project_page_footnotes: Footnote[] };
-export type ExportData = { namedTranslationCredits?:string[]; researchAppendices?:ResearchPrintAppendix[]; title: string; chapters: PrintChapter[]; matter: PrintMatter[]; projectIntro?: PrintIntro; projectIntros?: PrintIntro[]; notices: string[] };
+export type ExportData = { baseTranslation?:ProjectTranslationBase; namedTranslationCredits?:string[]; researchAppendices?:ResearchPrintAppendix[]; title: string; chapters: PrintChapter[]; matter: PrintMatter[]; projectIntro?: PrintIntro; projectIntros?: PrintIntro[]; notices: string[] };
 
 function data<T>(result: Result): T {
   if (result.error) throw new Error("Project data could not be read. Try again.");
@@ -90,6 +92,9 @@ async function getChapter(db: DB, project: number, chapter: { id: number; number
   const bundle = canonicalBook && edition === "asv-1901" ? bundledEdition(canonicalBook)?.bodies : undefined;
   const ids = verses.map(v => v.id);
   if (!ids.length) return { book: chapter.book, number: chapter.number, verses: [] };
+  const dxt=options.translation&&!texts&&edition==="dxt-2026"?await readProjectDxtBaseChapter(db,project,chapter.id,verses.map(v=>({id:v.id,osis_id:v.osis_id??""}))):null;
+  if(options.translation&&!texts&&edition==="dxt-2026"&&!dxt)throw new Error("The selected DXT base could not be read for the export. No standard text was substituted.");
+  const dxtByVerse=new Map(dxt?.verses.map(v=>[v.verseId,v])??[]);
   const [noteResult, editResult, footnoteResult] = await Promise.all([
     options.commentary || options.annotatedOnly ? db.from("commentaries").select("*,commentary_footnotes(sort_order,body)")
       .eq("project_id", project).in("verse_id", ids).order("sort_order").order("id") : Promise.resolve({data: [], error: null}),
@@ -110,14 +115,17 @@ async function getChapter(db: DB, project: number, chapter: { id: number; number
   for (const note of footnotes) footnotesByVerse.set(note.verse_id, [...(footnotesByVerse.get(note.verse_id) ?? []), note]);
   return {
     book: chapter.book, number: chapter.number,
-    verses: verses.filter(v => !options.annotatedOnly || notesByVerse.has(v.id)).map(v => ({
-      label: `${v.number}${v.suffix}`, original: v.original_text,
-      translation: texts ? texts.get(v.id) ?? "" : workingTranslation(edition, v.verse_translations?.find(t => t.translation_id === baseId)?.body ||
+    verses: verses.filter(v => !options.annotatedOnly || notesByVerse.has(v.id)).map(v => {
+      const sourceDxt=dxtByVerse.get(v.id);
+      const translation=texts ? texts.get(v.id) ?? "" : !options.translation&&edition==="dxt-2026" ? "" : workingTranslation(edition,
+        v.verse_translations?.find(t => t.translation_id === baseId)?.body ||
         (canonicalBook ? publicReferenceVerse(canonicalBook, chapter.number, v.number)?.translation ?? "" : ""),
-        bundle?.get(v.osis_id ?? ""), edited.get(v.id)),
-      notes: notesByVerse.get(v.id) ?? [],
-      footnotes: texts ? [] : footnotesByVerse.get(v.id) ?? [],
-    })),
+        edition==="dxt-2026"?sourceDxt?.body:bundle?.get(v.osis_id ?? ""), edited.get(v.id));
+      const ownFootnotes=texts?[]:footnotesByVerse.get(v.id)??[];
+      const print=sourceDxt?appendDxtPrintFootnotes(translation,ownFootnotes,sourceDxt):{body:translation,notes:ownFootnotes};
+      return {label:`${v.number}${v.suffix}`,original:v.original_text,translation:print.body,
+              notes:notesByVerse.get(v.id)??[],footnotes:print.notes};
+    }),
   };
 }
 
@@ -203,8 +211,8 @@ export async function loadExportData(db: DB, project: {id: number; title: string
   const named=options.translation&&!texts?await readNamedProjectTranslations(db,project.id):{state:"off" as const};
   const namedTranslationCredits=named.state==="ready"?named.items.filter(e=>e.editionId!==null&&e.name&&e.consistent&&printedWorks.has(e.workId)).map(namedTranslationPublicationCredit):[];
   if(named.state==="unavailable")notices.push("The project translation edition name could not be read. Review publication credits before exporting.");
-  const researchAppendices=options.researchArtifacts?.length?await loadResearchPrintAppendices(db,project.id,options.researchArtifacts):undefined;
-  return { ...(namedTranslationCredits.length?{namedTranslationCredits}:{}),title: project.title, chapters: grouping?.chapters ?? printed, matter: printedMatter, projectIntros: articles.filter(article => article.scope === "project"), notices,...(researchAppendices?{researchAppendices}:{}) };
+  const researchAppendices=options.researchArtifacts?.length?await loadResearchPrintAppendices(db,project.id,options.researchArtifacts,researchPrintLayout(options)):undefined;
+  return { ...(options.translation&&!texts?{baseTranslation:edition}:{}),...(namedTranslationCredits.length?{namedTranslationCredits}:{}),title: project.title, chapters: grouping?.chapters ?? printed, matter: printedMatter, projectIntros: articles.filter(article => article.scope === "project"), notices,...(researchAppendices?{researchAppendices}:{}) };
 }
 
 type ScopedArticle = PrintIntro & {

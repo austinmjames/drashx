@@ -25,7 +25,7 @@ function session(id){
 }
 
 const writingQueries=[];
-let maps=[], mapGate=true;
+let maps=[], mapGate=true, loseReply=false;
 const publicId='a1500000-0000-4000-8000-000000000001',announcementId='a1500000-0000-4000-8000-000000000002';
 let enabled=true,visible=true,entries=[],following=new Set();
 const publication={enabled:true,published:true,public_id:publicId,revision:1,current_title:'Search fixture',current_about:'Public description',current_icon:null,published_title:'Search fixture',published_about:'Public description',published_icon:null};
@@ -46,7 +46,7 @@ const api=createServer(async(req,res)=>{
   switch(path.pathname.split("/").at(-1)){
     case "project_maps_available": return send(authorized&&mapGate);
     case "list_project_maps": return send(authorized&&mapGate?maps:null);
-    case "save_project_map": {const chunks=[];for await(const chunk of req)chunks.push(chunk);const x=JSON.parse(Buffer.concat(chunks));if(id!==jewish||!mapGate)return send({code:"42501"},403);const old=maps.find(m=>m.id===x.p_id);if(x.p_id&&(!old||old.revision!==x.p_revision))return send({code:"40001"},400);if(x.p_delete){maps=maps.filter(m=>m.id!==x.p_id);return send(old);}const result={id:x.p_id??crypto.randomUUID(),title:x.p_title,document:x.p_doc,revision:x.p_revision+1};maps=[result,...maps.filter(m=>m.id!==result.id)];return send(result);}
+    case "save_project_map": {const chunks=[];for await(const chunk of req)chunks.push(chunk);const x=JSON.parse(Buffer.concat(chunks));if(id!==jewish||!mapGate)return send({code:"42501"},403);const old=maps.find(m=>m.id===x.p_id);if(x.p_id&&(!old||old.revision!==x.p_revision))return send({code:"40001"},400);if(x.p_delete){maps=maps.filter(m=>m.id!==x.p_id);return send(old);}const result={id:x.p_id??crypto.randomUUID(),title:x.p_title,document:x.p_doc,revision:x.p_revision+1};maps=[result,...maps.filter(m=>m.id!==result.id)];if(loseReply){loseReply=false;return send({message:"Lost"},500);}return send(result);}
     case "user": return accounts[id]?send(makeUser(id)):send({message:"Not signed in"},401);
     case "profiles": return send(accounts[id]?[{id,full_name:"Fixture Account",details_prompted_at:"2026-01-01"}]:[]);
     case "legal_documents": return send(fixturePublication);
@@ -143,6 +143,32 @@ try {
   await p.getByRole('button',{name:'Delete',exact:true}).click();await p.getByRole('dialog').waitFor();await p.keyboard.press('Escape');assert.equal(maps.length,2);await p.getByRole('button',{name:'Delete',exact:true}).click();await p.getByRole('dialog').getByRole('button',{name:'Delete map'}).click();await p.getByText('Map deleted',{exact:true}).waitFor();assert.equal(maps.length,1);
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);await p.screenshot({path:'/tmp/drashx-project-map-'+width+'.png'});await c.close();console.log(width+'px create/disputed candidates, custom undo, route/zoom/reset, save/reopen/duplicate/delete PASS');
  }
+ // Gather places on the research map and save them to a project (#724).
+ for(const width of [320,390,768,1280]){
+  maps=[];mapGate=true;loseReply=false;
+  const c=await browser.newContext({viewport:{width,height:860},hasTouch:width<768,isMobile:width<768,colorScheme:width===390?'dark':'light',serviceWorkers:'block'});await c.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  const p=await c.newPage(),errors=[];p.setDefaultTimeout(20000);p.on('pageerror',e=>errors.push(e.message));
+  const find=async name=>{const box=p.getByRole('searchbox',{name:'Find a place'});await box.fill(name);await box.press('Enter');await p.getByRole('region',{name:'Map place list'}).getByRole('button',{name:new RegExp('^'+name+' ')}).first().click();await p.getByRole('region',{name:'Selected place'}).getByRole('heading',{name}).waitFor();};
+  await p.goto(base+'/research/maps-timelines');await p.getByRole('heading',{name:'Maps and timelines'}).waitFor();assert.equal(await p.getByRole('region',{name:'Added places'}).count(),0);
+  await find('Capernaum');const add=p.getByRole('button',{name:'Add Tell Hum to your map'}),hit=await add.boundingBox();const name=await p.getByRole('region',{name:'Selected place'}).getByText('Tell Hum',{exact:true}).boundingBox();assert(hit.width>=44&&hit.height>=44&&hit.y<name.y+name.height&&hit.x>name.x+20,'beside the name');await add.click();assert.equal(await add.getAttribute('aria-pressed'),'true');
+  await find('Jericho');await p.getByRole('region',{name:'Selected place'}).getByRole('button',{name:/^Add .* to your map$/}).first().click();
+  const added=p.getByRole('region',{name:'Added places'});await added.getByText('Added places (2)').click();
+  assert.equal(await p.locator('svg[data-zoom] [data-added]').count(),2,'both stay on the map');
+  await added.getByRole('button',{name:'Remove Capernaum: Tell Hum'}).click();await added.getByText('Added places (1)').waitFor();await added.getByRole('button',{name:'Undo'}).click();await added.getByText('Added places (2)').waitFor();
+  // Signed out: nothing is lost by signing in.
+  await added.getByRole('button',{name:'Save to project'}).click();const dialog=p.getByRole('dialog',{name:'Save to project'});assert.match(await dialog.getByRole('link',{name:'Sign in'}).getAttribute('href'),/next=\/research\/maps-timelines/);await p.keyboard.press('Escape');await dialog.waitFor({state:'detached'});
+  await c.addCookies([{name:'sb-127-auth-token',value:session(jewish),url:base}]);await p.reload();await added.getByText('Added places (2)').waitFor();
+  await added.getByRole('button',{name:'Save to project'}).click();await dialog.getByRole('combobox',{name:'Project'}).waitFor();
+  assert.equal(await dialog.getByRole('button',{name:'Save map'}).isDisabled(),true);await dialog.getByLabel('Map name').fill('Galilee');
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.screenshot({path:'/tmp/drashx-save-map-'+width+'.png'});
+  // The save lands but its answer is lost: the places stay, and trying again does not make a second map.
+  loseReply=true;await dialog.getByRole('button',{name:'Save map'}).click();await dialog.getByText(/not saved\. Your places are still here/).waitFor();assert.equal(maps.length,1);
+  await dialog.getByRole('button',{name:'Save map'}).click();await p.getByRole('link',{name:'Open map'}).waitFor();assert.equal(maps.length,1);assert.equal(maps[0].title,'Galilee');assert.deepEqual(maps[0].document.points.map(x=>x.kind),['catalog','catalog']);
+  assert.equal(await added.count(),0);await p.getByRole('link',{name:'Open map'}).click();await p.getByRole('heading',{name:'Points (2)',exact:true}).waitFor();
+  assert.deepEqual(errors,[]);await c.close();console.log(width+'px gather, undo, sign in, save, lost answer and retry, open in project PASS');
+ }
+ // A viewer has no project to save to.
+ {const c=await browser.newContext({viewport:{width:390,height:850}});await c.addCookies([{name:'sb-127-auth-token',value:session(christian),url:base}]);const p=await c.newPage();await p.goto(base+'/research/maps-timelines?place=place-e8580642996e05d0e06de50b');await p.getByRole('button',{name:/^Add .* to your map$/}).click();await p.getByRole('button',{name:'Save to project'}).click();await p.getByText(/no project you can add a map to/).waitFor();await c.close();}
  const viewer=await browser.newContext({viewport:{width:390,height:850}});await viewer.addCookies([{name:'sb-127-auth-token',value:session(christian),url:base}]);const v=await viewer.newPage();await v.goto(base+'/projects/search-fixture/maps');await v.getByRole('heading',{name:'Project maps'}).waitFor();assert.equal(await v.getByRole('button',{name:'Edit map'}).count(),0);mapGate=false;await v.reload();assert.equal(await v.getByRole('heading',{name:'Project maps'}).count(),0);await viewer.close();
  const outsider=await browser.newContext();await outsider.addCookies([{name:'sb-127-auth-token',value:session(admin),url:base}]);const o=await outsider.newPage();await o.goto(base+'/projects/search-fixture/maps');assert.equal(await o.getByRole('heading',{name:'Project maps'}).count(),0);await outsider.close();console.log('Read-only, feature gate off and outsider isolation PASS');
 } finally {await browser?.close();app.kill();api.close();}

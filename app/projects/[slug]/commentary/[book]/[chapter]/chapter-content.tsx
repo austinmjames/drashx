@@ -1,3 +1,5 @@
+import { DisclosureSummary } from "@/app/components/disclosure-summary";
+import { nodeDirection } from "@/lib/prose-direction";
 import { IconAction } from "@/app/components/icon-action";
 import { translationEditingBlockedMessage } from "@/lib/project-translation-display";
 import { FootnoteText } from "@/app/components/footnote-text";
@@ -18,6 +20,8 @@ import { createHash } from "node:crypto";
 import {translationDraftAvailable} from "@/lib/translation-draft-feature";
 import { CommentaryReply } from "./commentary-reply";
 import { bundledEdition } from "@/lib/bundled-translation-editions";
+import {readProjectDxtBaseChapter} from "@/lib/project-dxt-base";
+import {stagingDxtFixtureAllowed} from "@/lib/staging-qa-identity.mjs";
 import { projectTranslationBaseLabel, readProjectTranslationSettings, workingTranslation } from "@/lib/project-translation-base";
 import { loadAccountShell } from "@/lib/account-shell";
 import { readerBookName } from "@/lib/reader-names";
@@ -116,8 +120,8 @@ function Rich({ node, anchor, notes = [], project }: { node: CommentaryNode; anc
     return value;
   }
   const children = Array.isArray(node.content) ? node.content.map((child, i) => <Rich key={i} node={child} anchor={anchor} notes={notes} project={project} />) : null;
-  if (node.type === "paragraph") return <p className="break-words">{children || <br />}</p>;
-  if (node.type === "bulletList") return <ul className="list-disc space-y-1 ps-5">{children}</ul>;
+  if (node.type === "paragraph") return <p dir={nodeDirection(node)} className="break-words">{children || <br />}</p>;
+  if (node.type === "bulletList") return <ul dir={nodeDirection(node)} className="list-disc space-y-1 ps-5">{children}</ul>;
   if (node.type === "listItem") return <li>{children}</li>;
   return <div className="space-y-2">{children}</div>;
 }
@@ -219,7 +223,7 @@ type ChapterContent = {
 };
 export async function loadProjectChapterContent(route:CommentaryRoute, query:ChapterQuery={}):Promise<ChapterContent> {
   const { error, edit, verse: requestedVerse, v, intro: introScope } = query;
-  const { supabase, user, project, book, chapter, catalog, number, canEdit, access } = await commentaryReaderContext(route);
+  const { supabase, user, project, book, chapter, catalog, number, canEdit, access, isOwner } = await commentaryReaderContext(route);
   const names = parshahNames(catalog.osis,number);
   // Reads that do not need each other start together: on a slow connection every wait in a row adds up.
   const settingsRead=readProjectTranslationSettings(supabase,project.id);
@@ -238,6 +242,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const alternate = numbering === "english" && resolvesEnglishNumbering(loaded.osis);
   const verseLabel = (verse: number) => projectVerseLabel(numbering, loaded.osis, {chapter: number, verse});
   if (!book || !chapter) {
+    if(settings?.edition==="dxt-2026")throw new Error("The selected DXT base is temporarily unavailable for this chapter. Your project is unchanged.");
     const highlight = parseVerseQuery(v);
     const initial = loaded.verses.find(row => row.number === highlight?.start);
     const selection = initial ? { id: initial.osisId, book: loaded.slug, chapter: number, verse: initial.number, title: displayTitle } : null;
@@ -249,6 +254,17 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
 
   }
   const verseRows=verseRead?.data,verseError=verseRead?.error;
+  const dxt=settings?.edition==="dxt-2026"&&!verseError&&verseRows?await readProjectDxtBaseChapter(supabase,project.id,chapter.id,verseRows):null;
+  if(settings?.edition==="dxt-2026"&&!dxt)throw new Error("The selected DXT base is temporarily unavailable for this chapter. Your project is unchanged.");
+  const dxtByOsis=new Map(dxt?.verses.map(row=>[row.osisId,row])??[]);
+  // The isolated hosted QA fixture intentionally stores only a few native references.
+  // Test only those exact anchors; never truncate or substitute real project text.
+  if(dxt&&stagingDxtFixtureAllowed(process.env,route.slug,user.email,isOwner,process.env.NEXT_PUBLIC_DRASHX_QA_BUILD_COMMIT)){
+    const fixtureVerses=loaded.verses.filter(verse=>dxtByOsis.has(verse.osisId));
+    if(fixtureVerses.length!==dxt.verses.length)throw new Error("The protected DXT fixture has mismatched native references.");
+    loaded.verses=fixtureVerses;
+  }
+
   const families=namedTranslations.state==="ready"&&namedTranslations.items[0]?.editionId===null?await readProjectTranslationFamilies(supabase,project.id):{state:"off" as const};
   const familyChoices=families.state==="ready"?reuseChoices(families.items,book.work_id):undefined;
   const namedEdition=namedTranslations.state==="ready"&&namedTranslations.items[0]?.consistent?namedTranslations.items[0]:undefined;
@@ -311,7 +327,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     ?namedComparisonChoice(project.id,book.work_id,catalog.work,settings.edition,namedEdition):undefined;
   const comparisonCells=comparisonChoice?namedComparisonCells(loaded.osis,number,loaded.verses.map(verse=>{
     const entry=(translations?.data??[]).find(row=>row.verse_id===ids.get(verse.osisId));
-    return {osisId:verse.osisId,number:verse.number,translation:asv?bundle?.bodies.get(verse.osisId)??"":verse.translation,hasProjectVerse:ids.has(verse.osisId),edited:entry?.is_edited?entry.body:undefined};
+    return {osisId:verse.osisId,number:verse.number,translation:dxt?dxtByOsis.get(verse.osisId)?.body??"":asv?bundle?.bodies.get(verse.osisId)??"":verse.translation,hasProjectVerse:ids.has(verse.osisId),edited:entry?.is_edited?entry.body:undefined};
   })):null;
   const comparisonChoices=comparisonChoice?[comparisonChoice,...(loaded.publicTranslationChoices??[])]:loaded.publicTranslationChoices;
   if(comparisonChoice)loaded.publicTranslationChoices=comparisonChoices;
@@ -321,7 +337,8 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const projectEnglish = (translations?.data ?? []).find((entry) => entry.verse_id === verseId);
     const base = settings?.edition ?? "standard";
     const edited = projectEnglish?.is_edited ? projectEnglish.body : undefined;
-    const alternateBase = bundle?.bodies.get(verse.osisId);
+    const sourceDxt = dxtByOsis.get(verse.osisId);
+    const alternateBase = settings?.edition==="dxt-2026"?sourceDxt?.body:bundle?.bodies.get(verse.osisId);
     const english = workingTranslation(base, verse.translation, alternateBase, edited);
     const standardFallback = asv && !alternateBase && edited === undefined;
     const remaining = notes.filter((note) => !english.includes(`{{fn:${note.sort_order}}}`));
@@ -421,6 +438,15 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
       </StudioEditor> : translation}
       {catalog.work !== "quran" && access.allows("edit_translation")&&(namedEditingBlocked||(namedEdition&&!translationRevision))&&<p className="text-xs text-fg-secondary">{translationEditingBlockedMessage(loaded.translationEditing,access.allows("add_commentary"))}</p>}
       <Footnotes notes={notes} anchor={verse.osisId} />
+      {sourceDxt&&sourceDxt.notes.length>0&&<details className="min-w-0 text-sm text-fg-secondary">
+        <DisclosureSummary>DXT 2026 source notes ({sourceDxt.notes.length})</DisclosureSummary>
+        <ol className="grid min-w-0 gap-3 ps-4">{sourceDxt.notes.map(note=><li key={note.id} className="grid min-w-0 gap-1">
+          {(note.title||note.label)&&<p className="font-medium wrap-anywhere">{note.title??note.label}</p>}
+          {note.anchor&&<p className="text-xs wrap-anywhere">Source edition anchor: {note.anchor}</p>}
+          <p className="whitespace-pre-wrap wrap-anywhere"><FootnoteText body={note.body}/></p>
+          {note.sources.length>0&&<p className="text-xs wrap-anywhere">Sources: {note.sources.join("; ")}</p>}
+        </li>)}</ol>
+      </details>}
     </div>;
   }
   const parsed = parseVerseQuery(v);

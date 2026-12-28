@@ -13,10 +13,12 @@ import { createPortal } from "react-dom";
 import type { ReaderChapter } from "@/lib/reader-types";
 import {OriginalSourceSelector,originalDefaultTitle,useOriginalSource} from "./public-original-source";
 import { PublicTranslationSelector } from "@/app/components/public-translation-choice";
+import { isTranslationSlug, type PublicTranslationChoice } from "@/lib/public-translation-choice";
 import { chapterDisplayOptions,useSectionDisplayOptions, type ChapterDisplayOptions,type SectionDisplayOptions } from "@/app/components/reader-display-options";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import {setInterlinear,useInterlinear} from "@/app/components/use-interlinear";
 import { Switch } from "@/app/components/switch";
+import {ReaderProjectBaseSelector} from "./reader-project-base";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import { COVERAGE_COLORS,COVERAGE_LABELS,chooseCoverageColor,resolveCoverageColor,type CoverageLane,type ReaderCoveragePrefs } from "@/lib/reader-coverage";
 import { FONT_STEP_LABELS, updateReaderPrefs, type FontStep, type ThemePreference } from "@/lib/reader-prefs";
@@ -159,6 +161,27 @@ function ReaderOptions({ chapter, project,section,inline=false,active=true }: { 
 
 function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOptions | null; project?: string }) {
   const prefs = useReaderPrefs();
+  const editionKey=!project&&chapter?.sourceEditionDiscovery&&chapter.chapterNumber?`${chapter.slug}/${chapter.chapterNumber}`:null;
+  const [discovered,setDiscovered]=useState<{key:string;choices:PublicTranslationChoice[];error:boolean}|null>(null);
+  useEffect(()=>{
+    if(!editionKey)return;
+    const abort=new AbortController();let disposed=false;
+    fetch(`/api/read/${editionKey}/source-editions`,{signal:abort.signal})
+      .then(async response=>{if(!response.ok)throw new Error("Unavailable");return response.json() as Promise<unknown>;})
+      .then(result=>{
+        if(!Array.isArray(result))throw new Error("Unexpected source editions");
+        const choices:PublicTranslationChoice[]=[];
+        for(const choice of result){
+          if(!choice||choice.kind!=="source-edition"||!isTranslationSlug(choice.slug)||typeof choice.title!=="string"||!choice.title.trim()||
+            choice.title.length>160||choice.editionHref!==`/read/${editionKey}/edition/${choice.slug}`)throw new Error("Unexpected source edition");
+          if(!choices.some(item=>item.slug===choice.slug))choices.push(choice);
+        }
+        if(!disposed)setDiscovered({key:editionKey,choices,error:false});
+      }).catch(()=>{if(!disposed&&!abort.signal.aborted)setDiscovered({key:editionKey,choices:[],error:true});});
+    return ()=>{disposed=true;abort.abort();};
+  },[editionKey]);
+  const sourceChoices=discovered?.key===editionKey?discovered.choices:[];
+  const translationChoices=[...(chapter?.publicTranslationChoices??[]),...sourceChoices.filter(choice=>!chapter?.publicTranslationChoices.some(current=>current.slug===choice.slug))];
   const interlinear=useInterlinear(project,chapter?.slug??"");
   const selectedSource=useOriginalSource(chapter?.slug??"",project);
   const alternativeSource=chapter?.publicOriginalChoices.some(choice=>choice.slug===selectedSource)??false;
@@ -190,11 +213,13 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
       )}
 
       {chapter&&chapter.publicOriginalChoices.length>0&&prefs.show!=="translation"&&<OriginalSourceSelector book={chapter.slug} project={project} choices={chapter.publicOriginalChoices} defaultTitle={originalDefaultTitle(chapter.originalDirection)}/>}
-      {chapter && (chapter.publicTranslationChoices.length ? (
+      {project&&chapter&&<ReaderProjectBaseSelector project={project}/>}
+      {chapter && (translationChoices.length ? (
         <PublicTranslationSelector project={project} book={chapter.slug} defaultTitle={chapter.translationTitle}
-          choices={chapter.publicTranslationChoices}
+          choices={translationChoices}
           onChoose={edition => { if (edition && prefs.show === "original") updateReaderPrefs({ show: "both" }); }} />
       ) : null)}
+      {editionKey&&discovered?.key===editionKey&&discovered.error&&<p className="mb-4 text-xs text-fg-secondary" role="status">Additional editions could not be loaded. Reopen Reader options to try again.</p>}
 
       {chapter?.hasInterlinear&&!alternativeSource&&prefs.show!=="translation"&&<fieldset className="mb-4 min-w-0"><legend className="sr-only">Word study</legend><Switch label="Interlinear glosses" checked={interlinear} onChange={enabled=>setInterlinear(project,chapter.slug,enabled)}/><p className="text-[13px] leading-[1.5] text-fg-secondary">Dictionary glosses, not a translation. <Link prefetch={false} className="text-md-primary underline" href="/legal/attributions">Sources</Link></p></fieldset>}
       {chapter?.hasHebrew && !alternativeSource && prefs.show !== "translation" && <fieldset className="mb-4 min-w-0">

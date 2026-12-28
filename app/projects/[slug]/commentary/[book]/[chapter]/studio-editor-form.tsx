@@ -1,4 +1,5 @@
 "use client";
+import { ParagraphDirection } from "@/app/components/paragraph-direction";
 import { EditorFooter,EditorToolbar,editorCardClass,editorTextClass,editorTitleClass,editorToolClass } from "@/app/components/editor-chrome";
 
 import { Extension,Node as EditorNode,type JSONContent } from "@tiptap/core";
@@ -64,7 +65,7 @@ const translationExtensions = [translationKit, FootnoteReference.configure({
 const extensions = [StarterKit.configure({
   blockquote: false, code: false, codeBlock: false, heading: false, horizontalRule: false,
   orderedList: false, strike: false, link: false, hardBreak: false,
-}), FootnoteReference, ArticleReferenceNode];
+}), FootnoteReference, ArticleReferenceNode, ParagraphDirection];
 
 /** The writing form itself. It brings the rich-text editor with it, so `StudioEditor` loads it on demand. */
 export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslationName, proposedTranslationMetadata, proposedFamilyChoice, action, adminEditConfirmed, searchArticles, sources, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, translationDraftScope, translationRevision, toggleFullPanel, onResult, onCancel }:

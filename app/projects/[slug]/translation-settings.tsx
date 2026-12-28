@@ -8,7 +8,7 @@ import {NamedTranslationName,type NameSaveResult} from "./named-translation-name
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { StatusNotice } from "@/app/components/status-notice";
-import { PROJECT_TRANSLATION_BASES, parseProjectTranslationBase, projectTranslationBaseLabel, type ProjectTranslationSettings } from "@/lib/project-translation-base";
+import { PROJECT_TRANSLATION_BASES, DXT_PROJECT_TRANSLATION_BASE, projectDxtBaseAvailable, parseProjectTranslationBase, projectTranslationBaseLabel, type ProjectTranslationSettings } from "@/lib/project-translation-base";
 import { currentUser } from "@/lib/supabase/server";
 
 async function chooseTranslation(slug: string, form: FormData) {
@@ -66,15 +66,19 @@ async function saveTranslationMetadata(slug:string,expected:NamedProjectTranslat
 export async function TranslationSettings({ slug, settings, owner, result, named }: {
   slug: string; settings: ProjectTranslationSettings; owner: boolean; result: unknown; named?:NamedTranslationState;
 }) {
-  const {supabase,user}=named?.state==="ready"?await currentUser():{supabase:null,user:null};
+  const {supabase,user}=named?.state==="ready"||(owner&&!settings.locked)?await currentUser():{supabase:null,user:null};
   const project=supabase&&user?await supabase.from("projects").select("id").eq("slug",slug).maybeSingle():null;
   const families=supabase&&project?.data?await readProjectTranslationFamilies(supabase,project.data.id):{state:"off" as const};
+  const dxtAvailable=Boolean(owner&&!settings.locked&&supabase&&project?.data&&await projectDxtBaseAvailable(supabase,project.data.id));
+  // A selected but temporarily disabled base stays visible; selecting it on a
+  // different project still requires the database's owner/scope gate.
+  const bases=dxtAvailable||settings.edition==="dxt-2026"?[...PROJECT_TRANSLATION_BASES,DXT_PROJECT_TRANSLATION_BASE]:PROJECT_TRANSLATION_BASES;
   return <section id="project-translation" className="grid gap-2" aria-labelledby="project-translation-title">
     <h2 id="project-translation-title" className="font-semibold">Project base translation</h2>
     {settings.locked || !owner ? <p className="text-sm">{projectTranslationBaseLabel(settings.edition)}</p> :
       <form action={chooseTranslation.bind(null, slug)}>
         <SaveSelect label="Base edition" name="edition" initial={settings.edition} descriptionId="project-translation-help"
-          options={PROJECT_TRANSLATION_BASES.map(edition=>({value:edition.key,label:edition.label}))} saveLabel="Save base translation" pendingLabel="Saving translation…"/>
+          options={bases.map(edition=>({value:edition.key,label:edition.label}))} saveLabel="Save base translation" pendingLabel="Saving translation…"/>
       </form>}
     <p id="project-translation-help" className="text-sm text-fg-secondary">
       {settings.locked ? "Locked after the first saved edit." : "The project owner can change this until the first saved edit."}

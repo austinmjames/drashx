@@ -16,7 +16,7 @@ const bible=(work:unknown):work is "tanakh"|"nt"=>work==="tanakh"||work==="nt";
 /** A text whose license forbids changes is refused here even if the server offered it. */
 const editableWork=(work:unknown):work is ScriptureWork=>bible(work)||EXPANSION_COLLECTIONS.some(collection=>collection.id===work&&editableCatalogRights(collection.translation));
 /** The American Standard Version covers the Bible only; another collection always keeps its own base. */
-const expectedOriginal=(work:ScriptureWork,base:ProjectTranslationBase)=>bible(work)&&base==="asv-1901"?"asv-1901":standardTranslationSlug(work);
+const expectedOriginal=(work:ScriptureWork,base:ProjectTranslationBase)=>base==="dxt-2026"?"dxt-2026":bible(work)&&base==="asv-1901"?"asv-1901":standardTranslationSlug(work);
 
 export function normalizeNamedTranslation(raw:unknown):string|null{
   if(typeof raw!=="string")return null;
@@ -86,5 +86,6 @@ export function originalNamedTranslationLabel(edition:NamedProjectTranslation){
   if(edition.originalSlug==="web")return "World English Bible";
   if(edition.originalSlug==="jps-1917")return "JPS 1917";
   if(edition.originalSlug==="asv-1901")return "American Standard Version (1901)";
+  if(edition.originalSlug==="dxt-2026")return "DrashX Translation (DXT 2026)";
   return scriptureCollection(edition.workSlug)?.translationTitle??edition.workTitle;
 }

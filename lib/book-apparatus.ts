@@ -45,12 +45,13 @@ function termMatcher(terms: readonly IndexTerm[]) {
   return (text: string) => [...new Set([...fold(text).text.matchAll(pattern)].flatMap(match => byAlias.get(match[0]) ?? []))];
 }
 
-const isVerse = (html: string) => html.startsWith('<div class="verse">');
+const isVerse = (html: string) => html.startsWith('<div class="verse">') || html.startsWith('<span class="study-verse">');
 const isStructure = (html: string) => /^<h[14][ >]/u.test(html);
 // The author's own prose and every printed footnote. Scripture and generated headings are not index entries.
 function indexableText(block: PrintBlock): string {
   const parts = [...block.notes];
-  if (!isVerse(block.html) && !isStructure(block.html)) parts.push(block.html);
+  if (!isVerse(block.html) && !isStructure(block.html)) parts.push(block.html.replace(/<span class="study-reference">.*?<\/span>/gu,""));
+  else if (block.html.startsWith('<h4 class="reference">') && block.html.includes("</h4><div")) parts.push(block.html.slice(block.html.indexOf("</h4>")+5));
   return parts.map(html => markupText(parseMarkup(html))).join("\n");
 }
 const refKey = (ref: ParsedReference) => `${ref.osis}|${ref.chapter}|${ref.verseStart}|${ref.verseEnd}`;
@@ -84,6 +85,7 @@ export function withBookApparatus(input: readonly PrintSection[], options: Pick<
   let sections = input.map((section): PrintSection => indexing && section.folio !== "none" ? {
     ...section, blocks: section.blocks.map(once),
     ...(section.facing ? { facing: { rows: section.facing.rows.map(r => ({ ...r, ...(r.left ? { left: once(r.left) } : {}), ...(r.right ? { right: once(r.right) } : {}) })) } } : {}),
+    ...(section.studyFacing ? { studyFacing: {...section.studyFacing,rows:section.studyFacing.rows.map(row=>({...row,left:once(row.left),right:once(row.right),commentary:row.commentary.map(once)}))} } : {}),
   } : section);
 
   const bibliography = options.bibliography && bibliographySection(sources, options.bibliography);

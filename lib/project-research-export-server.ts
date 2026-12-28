@@ -6,11 +6,12 @@ import land from "@/data/research/map-land.json";
 import geography from "@/data/research/map-world.json";
 import {type MapRegion} from "./research-maps";
 import {mapEvidence,pointEvidence,type ProjectMap} from "./project-maps";
-import {decodeTimelineData,timelineCatalog,timelineDate,sortedTimeline,type ProjectTimeline} from "./project-timelines";
-import {printProjectMap,printProjectTimeline,type PrintMapPoint} from "./project-research-print";
+import {decodeTimelineData,printedTimelineDates,sortedTimeline,type ProjectTimeline,type TimelineEvent} from "./project-timelines";
+import {isBeforeCreation,researchEvent} from "./research-events-server";
+import {printMapSources,printProjectMap,printProjectTimeline,printTimelineSources,type PrintMapPoint,type ResearchPrintLayout} from "./project-research-print";
 type DB=NonNullable<Awaited<ReturnType<typeof currentUser>>["supabase"]>;
 export type ResearchExportChoice={key:string;title:string;kind:"map"|"timeline";revision:number};
-export type ResearchPrintAppendix={title:string;blocks:string[];key:string;revision:number};
+export type ResearchPrintAppendix={title:string;blocks:string[];sources:string[];key:string;revision:number};
 export const artifactKey=/^(map|timeline):[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/u;
 const record=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==="object"&&!Array.isArray(v);
 function isMap(v:unknown):v is ProjectMap{
@@ -28,7 +29,7 @@ export async function loadResearchExportPicker(db:DB,project:number):Promise<Res
  const {maps,timelines}=await load(db,project);
  return [...maps.map(x=>({key:"map:"+x.id,title:x.title,kind:"map" as const,revision:x.revision})),...timelines.map(x=>({key:"timeline:"+x.id,title:x.title,kind:"timeline" as const,revision:x.revision}))];
 }
-export async function loadResearchPrintAppendices(db:DB,project:number,keys:string[]):Promise<ResearchPrintAppendix[]>{
+export async function loadResearchPrintAppendices(db:DB,project:number,keys:string[],layout:ResearchPrintLayout):Promise<ResearchPrintAppendix[]>{
  if(!keys.length)return [];
  const {maps,timelines}=await load(db,project);
  const evidence=mapEvidence(researchCatalog().entities);
@@ -40,16 +41,17 @@ export async function loadResearchPrintAppendices(db:DB,project:number,keys:stri
     const verified=pointEvidence(p,evidence);if(!verified)throw new Error("A selected research artifact contains an unverified location. Review it before exporting.");
     return {id:p.id,label:p.label,latitude:verified.latitude,longitude:verified.longitude,certainty:verified.association??"Catalog candidate; association uncertain",source:[verified.source,...verified.refs.map(researchReferenceLabel)].join(" · "),note:p.note};
    });
-   const blocks=printProjectMap({id:map.id,title:map.title,points,routes:map.document.routes,display:map.document.display==="labels"?"labels":undefined},land.regions as MapRegion[],geography.world as MapRegion);
-   return {key,title:map.title,revision:map.revision,blocks};
+   const print={id:map.id,title:map.title,points,routes:map.document.routes,display:map.document.display==="labels"?"labels" as const:undefined};
+   return {key,title:map.title,revision:map.revision,blocks:printProjectMap(print,land.regions as MapRegion[],geography.world as MapRegion,layout),sources:printMapSources(print)};
   }
   const t=timelines.find(x=>"timeline:"+x.id===key);if(!t)throw new Error("A selected research artifact is unavailable. Choose it again.");
-  const events=sortedTimeline(t.events).map(e=>{
-   const source=e.catalogId?timelineCatalog.find(c=>c.id===e.catalogId):null;
+  const ordered=sortedTimeline(t.events),early=(e:TimelineEvent)=>isBeforeCreation(e.catalogId)&&e.startYear===null;
+  const events=[...ordered.filter(early),...ordered.filter(e=>!early(e))].map(e=>{
+   const source=researchEvent(e.catalogId);
    if(e.catalogId&&!source)throw new Error("A selected research artifact contains an unverified event. Review it before exporting.");
-   return {title:e.title,modern:timelineDate(e,"modern"),hebrew:timelineDate(e,"hebrew"),group:e.group,opinion:e.opinion,source:source?[source.citation,source.url,...source.refs.map(researchReferenceLabel)].filter(Boolean).join(" · "):"Project-authored date or chronology",note:e.note};
+   return {title:e.title,...(early(e)?{modern:"Before creation",hebrew:""}:printedTimelineDates(e)),description:source?.description,group:e.group,opinion:e.opinion,source:source?[source.citation,source.url,...source.refs.map(researchReferenceLabel)].filter(Boolean).join(" · "):"",note:e.note};
   });
-  return {key,title:t.title,revision:t.revision,blocks:printProjectTimeline({id:t.id,title:t.title,events})};
+  return {key,title:t.title,revision:t.revision,blocks:printProjectTimeline({id:t.id,title:t.title,events},layout.detail),sources:printTimelineSources({id:t.id,title:t.title,events})};
  });
 }
 export async function researchAppendicesUnchanged(db:DB,project:number,rows:ResearchPrintAppendix[]):Promise<boolean>{

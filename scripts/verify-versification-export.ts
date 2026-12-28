@@ -57,7 +57,8 @@ assert.equal(unresolved.withheld,1);
 
 async function pdf() {
   const printed=sectionsForPrint({title:"Fixture",chapters:printing.chapters,notices:[],matter:[]},options);
-  assert(printed.at(-1)!.blocks.some(block=>block.html.includes("Joel 2:28")));
+  const last=printed.at(-1)!;
+  assert([...last.blocks,...(last.studyFacing?.rows.flatMap(row=>row.commentary)??[])].some(block=>block.html.includes("Joel 2:28")));
   const result=await composeProjectPdf(printed,options,true);
   assert(result.pdf);
   const dir=mkdtempSync(join(tmpdir(),"numbered-export-"));
