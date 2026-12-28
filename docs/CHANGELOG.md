@@ -4,8 +4,8 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
-### Two dates for the kings (waiting for review)
-Branch `claude/timeline-two-dates`, stacked on #786 (#695). The live timeline mixes the Hebrew count with historical dates, so Ahab (853 BCE) comes before the kingdom divides (798 BCE). Austin chose to show both as separate cards. `jewish-events-5.json` adds the Jewish count for nine later events, counted back from the destruction of the First Temple by the reigns in 2 Kings. `historical-kings.json` adds historical dates for 13 events from David to Josiah, each linked to its Jewish-count card by `differs`. Nothing is shown yet. A "Dates" filter is requested from Dot. The registry migration follows approval.
+### Two dates for the kings
+Branch `claude/timeline-two-dates`, stacked on #786 (#695). The live timeline mixes the Hebrew count with historical dates, so Ahab (853 BCE) comes before the kingdom divides (798 BCE). Austin chose to show both as separate cards. `jewish-events-5.json` adds the Jewish count for nine later events, counted back from the destruction of the First Temple by the reigns in 2 Kings. `historical-kings.json` adds historical dates for 13 events from David to Josiah, each linked to its Jewish-count card by `differs`. Approved by Austin on December 27, to be released once the "Dates" filter requested from Dot is ready. Migration `20261228030000` adds the 22 ids to the registry.
 
 ### More Hebrew Bible events
 Branch `claude/timeline-bible-events`, stacked on `claude/timeline-descriptions` (#695). 33 events in `data/research/jewish-events-4.json`, from the end of the flood to Shishak's raid. Each year is counted from a live event by the number of years a verse gives, except the binding of Isaac, where Ginzberg gives Isaac's age. Topics came partly from the owner's master list; none of its text or dates was used. Approved by Austin on December 27. Migration `20261228020000` adds the 33 ids to the registry, so apply it before or with the release, after `20261228010000`.

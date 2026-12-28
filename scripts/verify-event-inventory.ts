@@ -11,8 +11,8 @@ const inventory = JSON.parse(readFileSync("data/research/event-inventory.json", 
 const jewish = JSON.parse(readFileSync("data/research/jewish-events.json", "utf8")) as EventInventory, second = JSON.parse(readFileSync("data/research/jewish-events-2.json", "utf8")) as EventInventory;
 const third = JSON.parse(readFileSync("data/research/jewish-events-3.json", "utf8")) as EventInventory, details = JSON.parse(readFileSync("data/research/event-details.json", "utf8")) as EventDetails;
 const fourth = JSON.parse(readFileSync("data/research/jewish-events-4.json", "utf8")) as EventInventory;
-const fifth = JSON.parse(readFileSync("data/research/jewish-events-5.json", "utf8")) as EventInventory; // The Jewish count of the later kings. Not shown until the owner has reviewed it.
-const kings = JSON.parse(readFileSync("data/research/historical-kings.json", "utf8")) as EventInventory; // The historical dates of the kings, each beside its Jewish count. Not shown yet either.
+const fifth = JSON.parse(readFileSync("data/research/jewish-events-5.json", "utf8")) as EventInventory; // The Jewish count of the later kings.
+const kings = JSON.parse(readFileSync("data/research/historical-kings.json", "utf8")) as EventInventory; // The historical dates of the kings, each beside its Jewish count.
 const christian = JSON.parse(readFileSync("data/research/christian-events.json", "utf8")) as EventInventory;
 const islamic = JSON.parse(readFileSync("data/research/islamic-events.json", "utf8")) as EventInventory;
 const saints = JSON.parse(readFileSync("data/research/latter-day-saint-events.json", "utf8")) as EventInventory;
