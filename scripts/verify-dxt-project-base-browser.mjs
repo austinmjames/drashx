@@ -26,7 +26,7 @@ function session(id){
 }
 
 // DRASHX_BOM_TRANSLATE=1: the database has this collection switched on for editing (#502).
-const translating=true;let edition=null,edited=null,baseEdition="standard";
+const translating=true;let edition=null,edited=null,baseEdition="standard",abbreviation=null,editionYear=null;
 const notes=[];
 const writes=[];
 const bom=JSON.parse(readFileSync("data/texts/tanakh/genesis.json","utf8"));
@@ -71,7 +71,7 @@ const api=createServer(async(req,res)=>{
     case "work_base_translations": return send([{work_id:1,translation_id:77,translations:{title:"JPS 1917"}}]);
     case "translations": return send([{id:77,slug:"jps-1917",title:"JPS 1917"}]);
     case "named_project_translations_available": return send(true);
-    case "my_project_named_translations": return send({editable:id===jewish,metadataAvailable:true,items:translating?[{workId:1,workSlug:"tanakh",workTitle:"Hebrew Bible",editionId:edition?18:null,name:edition,revision:edition?1:0,baseEdition,originalSlug:baseEdition==="dxt-2026"?"dxt-2026":"jps-1917",legacy:false,consistent:true,abbreviation:null,editionYear:null}]:[]});
+    case "my_project_named_translations": return send({editable:id===jewish,metadataAvailable:true,items:translating?[{workId:1,workSlug:"tanakh",workTitle:"Hebrew Bible",editionId:edition?18:null,name:edition,revision:edition?1:0,baseEdition,originalSlug:baseEdition==="dxt-2026"?"dxt-2026":"jps-1917",legacy:false,consistent:true,abbreviation,editionYear}]:[]});
     case "translation_draft_recovery_available": return send(translating);
     case "editable_translation_works": return send([{work:"tanakh",translation:"jps-1917"}]);
     case "project_translation_settings": return send(translating?[{edition:baseEdition,locked_at:edited?"2026-01-02T00:00:00Z":null}]:[]);
@@ -83,7 +83,7 @@ const api=createServer(async(req,res)=>{
     case "studio_save_named_translation_checked": {
       const chunks=[];for await(const chunk of req)chunks.push(chunk);const info=JSON.parse(Buffer.concat(chunks));writes.push(info);
       if(!translating||role!=="owner")return send({code:"42501",message:"Denied"},403);
-      edition??=info.p_name;edited={verse_id:info.p_verse,body:info.p_body,is_edited:true,base_edition:baseEdition,updated_at:"2026-01-02T00:00:00Z"};return send(18);
+      edition??=info.p_name;abbreviation=info.p_abbreviation??null;editionYear=info.p_edition_year??null;edited={verse_id:info.p_verse,body:info.p_body,is_edited:true,base_edition:baseEdition,updated_at:"2026-01-02T00:00:00Z"};return send(18);
     }
     case "commentaries": return send(authorized?notes.filter(n=>!params.has("id")||n.id===Number(params.get("id").slice(3))):[]);
     case "studio_save_commentary":
@@ -120,7 +120,7 @@ try {
  for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(5000)})).ok;}catch{await sleep(200);}}
  assert(ready);browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
  for(const width of [320,390,768,1280]){
-   edition=null;edited=null;baseEdition="standard";writes.length=0;
+   edition=null;edited=null;baseEdition="standard";abbreviation=null;editionYear=null;writes.length=0;
    const c=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,isMobile:width<768,serviceWorkers:"block"});
    await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
    await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
@@ -128,18 +128,20 @@ try {
    const route=base+"/projects/dxt-fixture/commentary/genesis/1";await page.goto(route);
    const verse=page.locator("article[id='Gen.1.1']");await verse.waitFor();
    const options=page.getByRole("button",{name:"Reader options",exact:true}).filter({visible:true});
+   const badge=()=>page.locator('[data-reader-active="true"] [data-reader-translation-badge]').first();await badge().waitFor();assert.equal(await badge().innerText(),"JPS 1917");
    await options.first().click();
    const selector=page.getByRole("combobox",{name:"Base translation",exact:true});
    await selector.waitFor();await selector.click();await page.getByRole("option",{name:"DrashX Translation (DXT 2026)",exact:true}).click();
    await page.waitForFunction(()=>document.body.innerText.includes("DXT fixture verse 1"));
    assert.equal(baseEdition,"dxt-2026");await page.keyboard.press("Escape");
-   await verse.getByText("DXT fixture verse 1",{exact:true}).first().waitFor();
+   await verse.getByText("DXT fixture verse 1",{exact:true}).first().waitFor();assert.equal(await badge().innerText(),"DXT");
    const sourceNotes=verse.getByText("DXT 2026 source notes (1)",{exact:true});await sourceNotes.waitFor();await sourceNotes.click();
    await verse.getByText("Inherited DXT source note.",{exact:true}).waitFor();
    const edit=verse.getByRole("button",{name:"Edit translation for Genesis 1:1",exact:true});
    await edit.press("Enter");
    const dialog=page.getByRole("dialog").filter({visible:true});
    await dialog.getByRole("textbox",{name:"Edited translation name"}).fill("My Genesis");
+   if(width>=768){await dialog.getByRole("button",{name:/Expand edition details/i}).click();await dialog.getByRole("textbox",{name:"Abbreviation",exact:true}).fill("MGT");await dialog.getByRole("textbox",{name:"Edition year",exact:true}).fill("2026");}
    await dialog.getByRole("button",{name:"Continue editing",exact:true}).click();
    const field=page.getByRole("textbox",{name:"English translation",exact:true});
    assert.match(await field.innerText()||await field.inputValue(),/DXT fixture verse 1/);
@@ -147,7 +149,7 @@ try {
    await page.getByRole("button",{name:"Save translation",exact:true}).click();
    await page.getByText("Translation saved.",{exact:true}).first().waitFor();
    assert.equal(writes[0].p_edition,"dxt-2026");assert.equal(writes[0].p_body,"My edited Genesis verse.");
-   await page.reload();await verse.getByText("My edited Genesis verse.",{exact:true}).first().waitFor();
+   await page.reload();await verse.getByText("My edited Genesis verse.",{exact:true}).first().waitFor();assert.equal(await badge().innerText(),width>=768?"MGT 2026":"My Ge…");assert.match(await options.first().getAttribute("title"),/My Genesis/);
    await options.first().click();
    await page.getByRole("dialog",{name:"Reader options",exact:true}).waitFor();
    await page.waitForTimeout(500);assert.equal(await selector.count(),0,"Locked project must not show base selector");

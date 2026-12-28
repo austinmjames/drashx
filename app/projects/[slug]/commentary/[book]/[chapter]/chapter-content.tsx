@@ -268,6 +268,11 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const families=namedTranslations.state==="ready"&&namedTranslations.items[0]?.editionId===null?await readProjectTranslationFamilies(supabase,project.id):{state:"off" as const};
   const familyChoices=families.state==="ready"?reuseChoices(families.items,book.work_id):undefined;
   const namedEdition=namedTranslations.state==="ready"&&namedTranslations.items[0]?.consistent?namedTranslations.items[0]:undefined;
+  // The reader badge must describe the working edition, not the native default
+  // title returned by the canonical source loader.
+  if(namedEdition?.name)loaded.activeTranslation={title:namedEdition.name,abbreviation:namedEdition.abbreviation,editionYear:namedEdition.editionYear,custom:true};
+  else if(settings?.edition==="dxt-2026")loaded.activeTranslation={title:"DrashX Translation (DXT 2026)",slug:"dxt-2026"};
+  else if(asv)loaded.activeTranslation={title:"American Standard Version (1901)",slug:"asv-1901"};
   const namedEditingBlocked=families.state==="unavailable"||namedTranslations.state==="unavailable"||(namedTranslations.state==="ready"&&(!namedEdition||!namedTranslations.editable));
   const notesForm = writeCommentary.bind(null, route);
   const studio = mutateStudio.bind(null, route);

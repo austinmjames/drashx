@@ -33,7 +33,7 @@ export function PeoplePlacesSearch({sourceUrl}:{sourceUrl:string}){
   return()=>controller.abort();
  },[query,kind,page,key]);
  return <main className={pageFrame()}>
-  <PageHeader title="People and places" back={{href:"/research/resources",label:"Back to Resources"}} actions={<Link href="/research/maps-timelines" className={actionButtonClass("quiet",true)} aria-label="Maps &amp; timelines" title="Maps &amp; timelines"><Map className="size-5" aria-hidden="true"/></Link>}/>
+  <PageHeader title="People and places" back={{href:"/research/resources",label:"Back to Resources"}} actions={<Link href="/research/maps" className={actionButtonClass("quiet",true)} aria-label="Maps" title="Maps"><Map className="size-5" aria-hidden="true"/></Link>}/>
   <form role="search" aria-label="People and places" className="min-w-0" onSubmit={event=>{event.preventDefault();setQuery(draft.trim());setPage(1);setAttempt(n=>n+1);}}>
    <SearchField label="Find a person or place" value={draft} onChange={e=>setDraft(e.target.value)} pending={!current}/>
   </form>
