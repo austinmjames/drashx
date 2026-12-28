@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {historicalEvents} from "../lib/research-timelines";
 import  {eventInventoryIssues,type EventInventory} from "../lib/event-inventory";
-import {eventDate,everyEvent,filtersOn,findEvents,linkDates,hebrewYears,inDateOrder,inventoryEvents,nearestEvent,parseYear,timelineTimes,timelineAvailableTags,timelineLongDetail,type TimelineEvent} from "../lib/timeline-search";
+import {eventDate,everyEvent,filtersOn,findEvents,linkDates,hebrewYears,inDateOrder,inventoryEvents,nearestEvent,parseYear,timelineTimes,timelineAvailableTags,timelineLongDetail,timelineDateBases,type TimelineEvent} from "../lib/timeline-search";
 import {timelineEventKind,timelineEventKindLabels} from "../lib/timeline-event-kind";
 import {openingTradition} from "../lib/timeline-religion";
 const inventory=inventoryEvents(JSON.parse(readFileSync("data/research/event-inventory.json","utf8")) as EventInventory);
@@ -29,7 +29,7 @@ assert(inventory.every(e=>e.sources.length&&e.tradition)&&inventory.some(e=>e.tr
 const jewish=inventoryEvents(JSON.parse(readFileSync("data/research/jewish-events.json","utf8")) as EventInventory),all=linkDates(inDateOrder([...events,...jewish])),one=(id:string):TimelineEvent=>all.find(e=>e.id===id)!;
 assert.equal(eventDate(one("event:the-exodus"),"hebrew"),"2448 AM");assert.equal(eventDate(one("event:the-exodus"),"common"),"1314–1313 BCE");assert.equal(eventDate(one("event:creation"),"hebrew"),"Year 0");assert.equal(eventDate({startYear:-1,endYear:1,approximate:false},"common"),"1 BCE–1 CE");
 assert.deepEqual(one("event:first-temple-destroyed").differs,["timeline:jerusalem-first-temple"]);assert.deepEqual(one("timeline:jerusalem-first-temple").differs,["event:first-temple-destroyed"]);
-assert.equal(findEvents(all,"before creation").length,4);assert.equal(findEvents(all,"",{...everyEvent,tradition:"Jewish"}).length,44);
+assert.equal(findEvents(all,"before creation").length,4);assert.equal(findEvents(all,"",{...everyEvent,tradition:"Jewish"}).length,45);
 assert.equal(nearestEvent(all,parseYear("2449","hebrew")!)?.id,"event:tabernacle-raised","its own Hebrew year, not the one beside it");
 // Thousands of events stay quick to search.
 // Filters (#695): time keeps anything that touches it and drops unknown years; beliefs can be left out.
@@ -71,4 +71,27 @@ for(const mutate of detailMutations){
  const bad=structuredClone(fixture);mutate(bad.events[0]);assert(eventInventoryIssues(bad,()=>undefined).length);
 }
 
+// Opposing dates are linked explicitly, not inferred from a conversion or a religion label.
+const current=linkDates<TimelineEvent>(inDateOrder<TimelineEvent>([...events,...["jewish-events","jewish-events-2","jewish-events-3","jewish-events-4","jewish-events-5","historical-kings","kings-and-prophets","christian-events","islamic-events","latter-day-saint-events","church-history-events"].flatMap(name=>inventoryEvents(JSON.parse(readFileSync(`data/research/${name}.json`,"utf8")) as EventInventory))]));
+const bases=timelineDateBases(current),byId=new Map(current.map(e=>[e.id,e]));
+assert.equal(bases.get("event:birth-of-david"),"jewish");assert.equal(bases.get("event:birth-of-david-historical"),"historical");
+assert.equal(bases.get("event:first-temple-destroyed"),"jewish");assert.equal(bases.get("timeline:jerusalem-first-temple"),"historical");
+assert.equal(bases.get("event:bava-ben-buta-and-herod"),undefined);assert.equal(bases.get("event:creation"),undefined);
+assert.equal(bases.get("event:the-exodus"),undefined);
+assert(findEvents(current,"",{...everyEvent,tradition:"Jewish",dates:"historical"}).some(e=>e.id==="timeline:jerusalem-first-temple"),"historical counterpart remains reachable with Jewish religion selected");
+assert.equal(filtersOn({...everyEvent,dates:"both"}),0);assert.equal(filtersOn({...everyEvent,dates:"jewish"}),1);
+assert.equal(findEvents(current,"",{...everyEvent,dates:"both"}).length,current.length);
+for(const choice of ["jewish","historical"] as const){
+ const selected=new Set(findEvents(current,"",{...everyEvent,dates:choice}).map(e=>e.id));
+ for(const e of current)assert.equal(selected.has(e.id),!bases.has(e.id)||bases.get(e.id)===choice,e.id);
+ const david=findEvents(current,"Birth of David",{...everyEvent,dates:choice});
+ assert.deepEqual(david.map(e=>e.id),[choice==="jewish"?"event:birth-of-david":"event:birth-of-david-historical"]);
+ assert(findEvents(current,"",{...everyEvent,dates:choice,beliefs:false}).every(e=>!e.theology));
+}
+for(const [id,basis] of bases){const e=byId.get(id)!;assert(e.differs?.some(other=>bases.get(other)&&bases.get(other)!==basis));}
+const known=byId.get("event:birth-of-david")!,historical=byId.get("event:birth-of-david-historical")!;
+for(const fixture of [[known],[{...known,differs:["missing"]}],[{...known,theology:true},historical],[known,{...historical,startYear:null,endYear:null}],[known,{...historical,traditional:true,hebrewYear:2000}]]){
+ assert.equal(timelineDateBases(fixture).size,0,"unpaired, unknown, belief, same system stays visible");
+}
+console.log(`Timeline dates: ${bases.size} explicitly paired cards, Both and both choices, unrelated/single/undated/belief, search and filters PASS`);
 console.log("Timeline search: words, years in both calendars, no year 0, undated last PASS");

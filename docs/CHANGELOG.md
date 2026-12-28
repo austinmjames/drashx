@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 27, 2026
 
+### Compare timeline dating systems
+The Dates filter separates linked Jewish traditional and historical date cards while retaining events with only one dating and undated beliefs. Both is the default; the calendar selector changes display only. Paired cards carry plain-text dating labels, and historical counterparts stay available when Jewish religion is selected. Following an alternative date restores Both when necessary. (#791)
+
 ### Kings and prophets on the timeline
 Branch `claude/timeline-kings-prophets`, stacked on `claude/timeline-two-dates` (#695). 28 events in `data/research/kings-and-prophets.json`, from Saul to Nehemiah, among them Elijah, Amos, Jeremiah and Ezekiel. Dates are historical and approximate: a reign from the cited tables, or counted from one by the years a verse gives. An event known only to fall in a reign shows the whole reign. Josiah's death moves from 608 to 609 BCE and Jehoiachin's exile from 596 to 597 BCE, following the same tables. Covered by Austin's approval of all batches on December 27. Migration `20261228040000` adds the 28 ids to the registry.
 

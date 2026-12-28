@@ -66,6 +66,22 @@ try{
    await line.locator("[data-timeline-event]").first().waitFor();assert.equal(await line.locator("[data-timeline-event]").count(),1);
    await lookup.fill("");await lookup.press("Enter");
   }
+  // Dates are separate from calendar and only remove cards with a linked alternative.
+  const traditional=line.locator("#event-birth-of-david"),historical=line.locator("#event-birth-of-david-historical");
+  assert.equal(await traditional.locator("[data-timeline-qualifications]").innerText(),"Jewish tradition");
+  assert.equal(await historical.locator("[data-timeline-qualifications]").innerText(),"Historical");
+  const single=line.locator("#event-the-exodus"),unknown=line.locator("#event-bava-ben-buta-and-herod"),beliefGroup=line.getByRole("region",{name:"Before creation"});
+  const chooseDates=async value=>{await filter.click();await filterDialog.waitFor();await selectMenuValue(filterDialog.getByRole("combobox",{name:"Dates",exact:true}),value);await page.keyboard.press("Escape");await filterDialog.waitFor({state:"detached"});};
+  const bothCount=await line.locator("[data-timeline-event]").count(),jewishCount=await line.locator("[data-date-basis=jewish]").count(),historicalCount=await line.locator("[data-date-basis=historical]").count();
+  assert(jewishCount>=18&&historicalCount>=18);
+  await chooseDates("jewish");assert.equal(await historical.count(),0);assert.equal(await traditional.count(),1);assert.equal(await line.locator("[data-timeline-event]").count(),bothCount-historicalCount);assert.equal(await single.count(),1);assert.equal(await unknown.count(),1);assert.equal(await beliefGroup.count(),1);
+  assert.equal(await filter.getAttribute("aria-label"),"Filter timeline, 1 on");
+  await traditional.getByRole("button",{name:"Birth of David",exact:true}).click();
+  await traditional.getByRole("button",{name:/Another date:/}).click();
+  await page.waitForFunction(()=>document.activeElement?.id==="event-birth-of-david-historical");
+  assert.equal(await historical.count(),1);assert.equal(await filter.getAttribute("aria-label"),"Filter timeline");
+  await chooseDates("historical");assert.equal(await traditional.count(),0);assert.equal(await historical.count(),1);assert.equal(await line.locator("[data-timeline-event]").count(),bothCount-jewishCount);assert.equal(await single.count(),1);assert.equal(await beliefGroup.count(),1);
+  await chooseDates("both");assert.equal(await line.locator("[data-timeline-event]").count(),bothCount);
   await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight/3));await page.waitForTimeout(150);
   const sticky=await page.evaluate(()=>{
    const bar=document.querySelector("[data-timeline-bar]"),r=bar.getBoundingClientRect(),track=document.querySelector("ol[data-timeline-track]"),left=track.getBoundingClientRect().left,
