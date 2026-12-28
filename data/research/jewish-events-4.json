@@ -1,0 +1,985 @@
+{
+ "sources": {
+  "ginzberg-1909": {
+   "title": "The Legends of the Jews, Volume 1",
+   "author": "Louis Ginzberg",
+   "year": 1909,
+   "url": "https://www.gutenberg.org/ebooks/1493",
+   "license": "Public domain in the United States",
+   "standpoint": "Rabbinic traditions retold in one narrative"
+  }
+ },
+ "events": [
+  {
+   "id": "event:flood-ends",
+   "tradition": "jewish",
+   "title": "The flood ends",
+   "startYear": -2105,
+   "endYear": -2104,
+   "dating": "traditional",
+   "place": "Mountains of Ararat",
+   "description": "Noah was in his 601st year.",
+   "detail": "The ground dries, and God tells Noah to leave the ark with his family and the animals. Noah builds an altar. God promises never again to destroy the earth by a flood, and gives the rainbow as the sign.",
+   "refs": [
+    "Gen.8.13",
+    "Gen.8.16",
+    "Gen.8.20",
+    "Gen.9.11",
+    "Gen.9.13"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.8.13",
+     "text": "in the six hundred and first year"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-noah",
+    "years": 601
+   },
+   "hebrewYear": 1657
+  },
+  {
+   "id": "event:hagar-given-to-abram",
+   "tradition": "jewish",
+   "title": "Sarai gives Hagar to Abram",
+   "startYear": -1729,
+   "endYear": -1728,
+   "dating": "traditional",
+   "place": "Canaan",
+   "description": "After ten years in Canaan.",
+   "detail": "Sarai has no children, so she gives Abram her Egyptian handmaid, Hagar, as a wife. When Hagar is expecting, Sarai treats her harshly and she flees. An angel sends her back and says her son will be called Ishmael.",
+   "refs": [
+    "Gen.16.3",
+    "Gen.16.2",
+    "Gen.16.4",
+    "Gen.16.6",
+    "Gen.16.9",
+    "Gen.16.11"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.16.3",
+     "text": "after Abram had dwelt ten years in the land of Canaan"
+    }
+   ],
+   "reckoning": {
+    "from": "event:abram-leaves-haran",
+    "years": 10
+   },
+   "hebrewYear": 2033
+  },
+  {
+   "id": "event:promise-at-mamre",
+   "tradition": "jewish",
+   "title": "Three visitors at Mamre",
+   "startYear": -1715,
+   "endYear": -1714,
+   "dating": "traditional",
+   "place": "Mamre",
+   "description": "The year before Isaac is born.",
+   "detail": "Abraham runs to welcome three strangers and gives them a meal. He is told that Sarah will have a son when the season comes round again. Sarah laughs, because she and Abraham are old.",
+   "refs": [
+    "Gen.18.14",
+    "Gen.18.2",
+    "Gen.18.8",
+    "Gen.18.10",
+    "Gen.18.11",
+    "Gen.18.12"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.18.14",
+     "text": "At the set time I will return unto thee, when the season cometh round, and Sarah shall have a son"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-isaac",
+    "years": -1
+   },
+   "hebrewYear": 2047
+  },
+  {
+   "id": "event:sodom-destroyed",
+   "tradition": "jewish",
+   "title": "Sodom and Gomorrah are destroyed",
+   "startYear": -1715,
+   "endYear": -1714,
+   "dating": "traditional",
+   "place": "Sodom",
+   "description": "The night after the visit at Mamre.",
+   "detail": "Abraham pleads for Sodom, and God agrees to spare it if ten righteous people are there. Two angels lead Lot and his family out before fire falls on the cities. Lot’s wife looks back and becomes a pillar of salt.",
+   "refs": [
+    "Gen.19.1",
+    "Gen.18.32",
+    "Gen.19.16",
+    "Gen.19.24",
+    "Gen.19.26"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.19.1",
+     "text": "the two angels came to Sodom at even"
+    }
+   ],
+   "reckoning": {
+    "from": "event:promise-at-mamre",
+    "years": 0
+   },
+   "hebrewYear": 2047
+  },
+  {
+   "id": "event:death-of-terah",
+   "tradition": "jewish",
+   "title": "Death of Terah",
+   "startYear": -1679,
+   "endYear": -1678,
+   "dating": "traditional",
+   "place": "Haran",
+   "description": "He lived 205 years.",
+   "detail": "Terah, Abraham’s father, had set out from Ur of the Chaldees for Canaan but stopped in Haran and lived there. By this count he dies long after Abraham has gone on to Canaan.",
+   "refs": [
+    "Gen.11.32",
+    "Gen.11.31",
+    "Gen.12.4"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.11.32",
+     "text": "two hundred and five years"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-terah",
+    "years": 205
+   },
+   "hebrewYear": 2083
+  },
+  {
+   "id": "event:binding-of-isaac",
+   "tradition": "jewish",
+   "title": "The binding of Isaac",
+   "startYear": -1677,
+   "endYear": -1676,
+   "dating": "traditional",
+   "place": "Moriah",
+   "description": "The Sages say Isaac was 37. Genesis gives no age.",
+   "detail": "God tests Abraham by telling him to offer Isaac on a mountain in Moriah. Abraham binds him on the altar, but an angel stops him. A ram caught in a thicket is offered instead.",
+   "refs": [
+    "Gen.22.2",
+    "Gen.22.1",
+    "Gen.22.9",
+    "Gen.22.12",
+    "Gen.22.13"
+   ],
+   "evidence": [
+    {
+     "source": "ginzberg-1909",
+     "text": "but thirty-seven years of age"
+    },
+    {
+     "verse": "Gen.22.2",
+     "text": "get thee into the land of Moriah"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-isaac",
+    "years": 37
+   },
+   "hebrewYear": 2085
+  },
+  {
+   "id": "event:esau-marries",
+   "tradition": "jewish",
+   "title": "Esau marries two Hittite women",
+   "startYear": -1614,
+   "endYear": -1613,
+   "dating": "traditional",
+   "place": "Canaan",
+   "description": "Esau was 40.",
+   "detail": "Esau marries Judith and Basemath, daughters of Hittite families. The marriages bring bitterness to Isaac and Rebekah. Rebekah later says she could not bear for Jacob to marry a Hittite too.",
+   "refs": [
+    "Gen.26.34",
+    "Gen.26.35",
+    "Gen.27.46"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.26.34",
+     "text": "Esau was forty years old"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-esau-and-jacob",
+    "years": 40
+   },
+   "hebrewYear": 2148
+  },
+  {
+   "id": "event:death-of-shem",
+   "tradition": "jewish",
+   "title": "Death of Shem",
+   "startYear": -1604,
+   "endYear": -1603,
+   "dating": "traditional",
+   "place": null,
+   "description": "500 years after his son Arpachshad was born.",
+   "detail": "Shem was one of Noah’s three sons and came through the flood in the ark. By this count he outlives Abraham and is still alive when Jacob and Esau are grown.",
+   "refs": [
+    "Gen.11.11",
+    "Gen.7.13",
+    "Gen.9.18"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.11.11",
+     "text": "five hundred years"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-arpachshad",
+    "years": 500
+   },
+   "hebrewYear": 2158
+  },
+  {
+   "id": "event:death-of-ishmael",
+   "tradition": "jewish",
+   "title": "Death of Ishmael",
+   "startYear": -1591,
+   "endYear": -1590,
+   "dating": "traditional",
+   "place": null,
+   "description": "He lived 137 years.",
+   "detail": "Ishmael had grown up in the wilderness and become an archer. He and Isaac buried their father Abraham together. Genesis names his twelve sons as princes of their nations.",
+   "refs": [
+    "Gen.25.17",
+    "Gen.21.20",
+    "Gen.25.9",
+    "Gen.25.16"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.25.17",
+     "text": "a hundred and thirty and seven years"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-ishmael",
+    "years": 137
+   },
+   "hebrewYear": 2171
+  },
+  {
+   "id": "event:jacob-reaches-laban",
+   "tradition": "jewish",
+   "title": "Jacob reaches Laban’s house",
+   "startYear": -1577,
+   "endYear": -1576,
+   "dating": "traditional",
+   "place": "Haran",
+   "description": "Counted back 14 years from Joseph’s birth.",
+   "detail": "Jacob flees because Esau plans to kill him over their father’s blessing. On the way he dreams of a ladder reaching to heaven, with angels going up and down. In Haran he meets Rachel and works for her father, Laban.",
+   "refs": [
+    "Gen.31.41",
+    "Gen.27.41",
+    "Gen.27.43",
+    "Gen.28.12",
+    "Gen.29.10",
+    "Gen.30.25"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.31.41",
+     "text": "I served thee fourteen years"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-joseph",
+    "years": -14
+   },
+   "hebrewYear": 2185
+  },
+  {
+   "id": "event:jacob-marries",
+   "tradition": "jewish",
+   "title": "Jacob marries Leah and Rachel",
+   "startYear": -1570,
+   "endYear": -1569,
+   "dating": "traditional",
+   "place": "Haran",
+   "description": "After seven years of work for Laban.",
+   "detail": "Jacob works seven years to marry Rachel, but Laban gives him her older sister Leah instead. A week later he marries Rachel as well, in return for seven more years of work.",
+   "refs": [
+    "Gen.29.20",
+    "Gen.29.23",
+    "Gen.29.25",
+    "Gen.29.27",
+    "Gen.29.28"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.29.20",
+     "text": "Jacob served seven years for Rachel"
+    }
+   ],
+   "reckoning": {
+    "from": "event:jacob-reaches-laban",
+    "years": 7
+   },
+   "hebrewYear": 2192
+  },
+  {
+   "id": "event:birth-of-joseph",
+   "tradition": "jewish",
+   "title": "Birth of Joseph",
+   "startYear": -1563,
+   "endYear": -1562,
+   "dating": "traditional",
+   "place": "Haran",
+   "description": "Thirty years before he stood before Pharaoh.",
+   "detail": "Rachel has waited years for a child, and Joseph is her first son. After his birth, Jacob asks Laban to let him go home.",
+   "refs": [
+    "Gen.41.46",
+    "Gen.30.1",
+    "Gen.30.23",
+    "Gen.30.24",
+    "Gen.30.25"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.41.46",
+     "text": "Joseph was thirty years old when he stood before Pharaoh"
+    }
+   ],
+   "reckoning": {
+    "from": "event:joseph-before-pharaoh",
+    "years": -30
+   },
+   "hebrewYear": 2199
+  },
+  {
+   "id": "event:jacob-leaves-laban",
+   "tradition": "jewish",
+   "title": "Jacob leaves Laban",
+   "startYear": -1557,
+   "endYear": -1556,
+   "dating": "traditional",
+   "place": "Haran",
+   "description": "After 20 years in Laban’s house.",
+   "detail": "Jacob leaves for Canaan with his family and flocks. On the journey he wrestles through the night with a stranger, who gives him the name Israel. Then Esau runs to meet him, and the brothers weep together.",
+   "refs": [
+    "Gen.31.41",
+    "Gen.31.18",
+    "Gen.32.25",
+    "Gen.32.29",
+    "Gen.33.4"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.31.41",
+     "text": "These twenty years have I been in thy house"
+    }
+   ],
+   "reckoning": {
+    "from": "event:jacob-reaches-laban",
+    "years": 20
+   },
+   "hebrewYear": 2205
+  },
+  {
+   "id": "event:joseph-sold",
+   "tradition": "jewish",
+   "title": "Joseph is sold into Egypt",
+   "startYear": -1546,
+   "endYear": -1545,
+   "dating": "traditional",
+   "place": "Dothan",
+   "description": "Joseph was 17.",
+   "detail": "Jacob gives Joseph a coat of many colours, and his brothers hate him for being the favorite. They throw him into a pit, and he is sold for twenty pieces of silver. In Egypt he becomes a servant of Potiphar, Pharaoh’s captain of the guard.",
+   "refs": [
+    "Gen.37.2",
+    "Gen.37.3",
+    "Gen.37.4",
+    "Gen.37.17",
+    "Gen.37.24",
+    "Gen.37.28",
+    "Gen.37.36"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.37.2",
+     "text": "Joseph, being seventeen years old"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-joseph",
+    "years": 17
+   },
+   "hebrewYear": 2216
+  },
+  {
+   "id": "event:joseph-before-pharaoh",
+   "tradition": "jewish",
+   "title": "Joseph explains Pharaoh’s dreams",
+   "startYear": -1533,
+   "endYear": -1532,
+   "dating": "traditional",
+   "place": "Egypt",
+   "description": "Seven years of plenty before the famine.",
+   "detail": "Joseph is brought out of prison to explain Pharaoh’s dreams. He says seven years of plenty will come, then seven of famine, and advises storing grain. Pharaoh puts him in charge of all Egypt.",
+   "refs": [
+    "Gen.41.53",
+    "Gen.41.14",
+    "Gen.41.29",
+    "Gen.41.30",
+    "Gen.41.35",
+    "Gen.41.41"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.41.53",
+     "text": "the seven years of plenty, that was in the land of Egypt, came to an end"
+    }
+   ],
+   "reckoning": {
+    "from": "event:famine-in-egypt",
+    "years": -7
+   },
+   "hebrewYear": 2229
+  },
+  {
+   "id": "event:famine-in-egypt",
+   "tradition": "jewish",
+   "title": "Seven years of famine begin",
+   "startYear": -1526,
+   "endYear": -1525,
+   "dating": "traditional",
+   "place": "Egypt",
+   "description": "Two years before Jacob comes to Egypt.",
+   "detail": "The famine reaches every land, but Egypt has the grain Joseph stored. People come from other countries to buy it. Among them are Joseph’s brothers, who do not recognize him.",
+   "refs": [
+    "Gen.45.6",
+    "Gen.41.54",
+    "Gen.41.56",
+    "Gen.41.57",
+    "Gen.42.3",
+    "Gen.42.8"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.45.6",
+     "text": "these two years hath the famine been in the land"
+    }
+   ],
+   "reckoning": {
+    "from": "event:jacob-goes-to-egypt",
+    "years": -2
+   },
+   "hebrewYear": 2236
+  },
+  {
+   "id": "event:death-of-joseph",
+   "tradition": "jewish",
+   "title": "Death of Joseph",
+   "startYear": -1453,
+   "endYear": -1452,
+   "dating": "traditional",
+   "place": "Egypt",
+   "description": "He was 110.",
+   "detail": "Before he dies, Joseph tells his brothers that God will bring them back to the land promised to Abraham, Isaac and Jacob. They swear to carry his bones with them. Moses later takes them out of Egypt.",
+   "refs": [
+    "Gen.50.26",
+    "Gen.50.24",
+    "Gen.50.25",
+    "Exod.13.19"
+   ],
+   "evidence": [
+    {
+     "verse": "Gen.50.26",
+     "text": "a hundred and ten years old"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-joseph",
+    "years": 110
+   },
+   "hebrewYear": 2309
+  },
+  {
+   "id": "event:birth-of-moses",
+   "tradition": "jewish",
+   "title": "Birth of Moses",
+   "startYear": -1394,
+   "endYear": -1393,
+   "dating": "traditional",
+   "place": "Egypt",
+   "description": "He was 80 when he spoke to Pharaoh.",
+   "detail": "Pharaoh has ordered every newborn Hebrew boy thrown into the river. Moses’ mother hides him for three months, then sets him among the reeds in a basket. Pharaoh’s daughter finds him and raises him as her son.",
+   "refs": [
+    "Exod.7.7",
+    "Exod.1.22",
+    "Exod.2.2",
+    "Exod.2.3",
+    "Exod.2.5",
+    "Exod.2.10"
+   ],
+   "evidence": [
+    {
+     "verse": "Exod.7.7",
+     "text": "Moses was fourscore years old"
+    }
+   ],
+   "reckoning": {
+    "from": "event:the-exodus",
+    "years": -80
+   },
+   "hebrewYear": 2368
+  },
+  {
+   "id": "event:first-passover",
+   "tradition": "jewish",
+   "title": "The first Passover",
+   "startYear": -1314,
+   "endYear": -1313,
+   "dating": "traditional",
+   "place": "Egypt",
+   "description": "The night Israel leaves Egypt.",
+   "detail": "After nine plagues Pharaoh still refuses to let Israel go. Each family marks its doorposts with the blood of a lamb, and death passes over those houses. The firstborn of Egypt die, and Pharaoh sends Israel out that night.",
+   "refs": [
+    "Exod.12.42",
+    "Exod.11.1",
+    "Exod.12.3",
+    "Exod.12.7",
+    "Exod.12.13",
+    "Exod.12.29",
+    "Exod.12.31"
+   ],
+   "evidence": [
+    {
+     "verse": "Exod.12.42",
+     "text": "this same night is a night of watching unto the LORD"
+    }
+   ],
+   "reckoning": {
+    "from": "event:the-exodus",
+    "years": 0
+   },
+   "hebrewYear": 2448
+  },
+  {
+   "id": "event:crossing-the-sea",
+   "tradition": "jewish",
+   "title": "Israel crosses the sea",
+   "startYear": -1314,
+   "endYear": -1313,
+   "dating": "traditional",
+   "place": "The sea",
+   "description": "Soon after Israel leaves Egypt.",
+   "detail": "Pharaoh chases Israel to the sea with his chariots. A strong east wind parts the water, Israel walks through on dry ground, and the sea closes over the army. Moses and Israel sing, and Miriam leads the women in dance.",
+   "refs": [
+    "Exod.14.30",
+    "Exod.14.9",
+    "Exod.14.21",
+    "Exod.14.22",
+    "Exod.14.28",
+    "Exod.15.1",
+    "Exod.15.20"
+   ],
+   "evidence": [
+    {
+     "verse": "Exod.14.30",
+     "text": "the LORD saved Israel that day out of the hand of the Egyptians"
+    }
+   ],
+   "reckoning": {
+    "from": "event:the-exodus",
+    "years": 0
+   },
+   "hebrewYear": 2448
+  },
+  {
+   "id": "event:manna-begins",
+   "tradition": "jewish",
+   "title": "Manna begins to fall",
+   "startYear": -1314,
+   "endYear": -1313,
+   "dating": "traditional",
+   "place": "Wilderness of Sin",
+   "description": "One month after leaving Egypt.",
+   "detail": "The people are hungry in the wilderness, and each morning they find bread on the ground. They gather one day’s portion at a time, and a double portion before the sabbath. It feeds them for forty years.",
+   "refs": [
+    "Exod.16.1",
+    "Exod.16.3",
+    "Exod.16.4",
+    "Exod.16.14",
+    "Exod.16.15",
+    "Exod.16.22",
+    "Exod.16.35"
+   ],
+   "evidence": [
+    {
+     "verse": "Exod.16.1",
+     "text": "on the fifteenth day of the second month after their departing out of the land of Egypt"
+    }
+   ],
+   "reckoning": {
+    "from": "event:the-exodus",
+    "years": 0
+   },
+   "hebrewYear": 2448
+  },
+  {
+   "id": "event:battle-with-amalek",
+   "tradition": "jewish",
+   "title": "The battle with Amalek",
+   "startYear": -1314,
+   "endYear": -1313,
+   "dating": "traditional",
+   "place": "Rephidim",
+   "description": "Before Israel reaches Sinai.",
+   "detail": "Joshua leads the fight while Moses stands on a hill with his hands raised. Israel wins while his hands are up and loses when they drop. Aaron and Hur hold them steady until sunset.",
+   "refs": [
+    "Exod.17.8",
+    "Exod.17.9",
+    "Exod.17.10",
+    "Exod.17.11",
+    "Exod.17.12",
+    "Exod.17.13",
+    "Exod.19.2"
+   ],
+   "evidence": [
+    {
+     "verse": "Exod.17.8",
+     "text": "Then came Amalek, and fought with Israel in Rephidim"
+    }
+   ],
+   "reckoning": {
+    "from": "event:the-exodus",
+    "years": 0
+   },
+   "hebrewYear": 2448
+  },
+  {
+   "id": "event:golden-calf",
+   "tradition": "jewish",
+   "title": "The golden calf",
+   "startYear": -1314,
+   "endYear": -1313,
+   "dating": "traditional",
+   "place": "Mount Sinai",
+   "description": "Forty days after Moses goes up Sinai.",
+   "detail": "When Moses does not come down, the people ask Aaron for a god to lead them, and he makes a calf of gold. Moses sees it and breaks the two stone tablets. God later has him cut two new ones.",
+   "refs": [
+    "Exod.24.18",
+    "Exod.32.1",
+    "Exod.32.4",
+    "Exod.32.19",
+    "Exod.34.1",
+    "Exod.34.4"
+   ],
+   "evidence": [
+    {
+     "verse": "Exod.24.18",
+     "text": "Moses was in the mount forty days and forty nights"
+    }
+   ],
+   "reckoning": {
+    "from": "event:torah-at-sinai",
+    "years": 0
+   },
+   "hebrewYear": 2448
+  },
+  {
+   "id": "event:first-census",
+   "tradition": "jewish",
+   "title": "The first census of Israel",
+   "startYear": -1313,
+   "endYear": -1312,
+   "dating": "traditional",
+   "place": "Wilderness of Sinai",
+   "description": "In the second year after the Exodus.",
+   "detail": "Moses and Aaron count the men aged twenty and over who can go to war. The total is 603,550. The Levites are left out because they are given charge of the Tabernacle.",
+   "refs": [
+    "Num.1.1",
+    "Num.1.2",
+    "Num.1.3",
+    "Num.1.46",
+    "Num.1.47",
+    "Num.1.50"
+   ],
+   "evidence": [
+    {
+     "verse": "Num.1.1",
+     "text": "in the second year after they were come out of the land of Egypt"
+    }
+   ],
+   "reckoning": {
+    "from": "event:the-exodus",
+    "years": 1
+   },
+   "hebrewYear": 2449
+  },
+  {
+   "id": "event:israel-leaves-sinai",
+   "tradition": "jewish",
+   "title": "Israel leaves Mount Sinai",
+   "startYear": -1313,
+   "endYear": -1312,
+   "dating": "traditional",
+   "place": "Wilderness of Sinai",
+   "description": "In the second year after the Exodus.",
+   "detail": "The cloud lifts from the Tabernacle, and Israel sets out for the wilderness of Paran. The ark goes ahead of them for three days to find a place to rest.",
+   "refs": [
+    "Num.10.11",
+    "Num.10.12",
+    "Num.10.33"
+   ],
+   "evidence": [
+    {
+     "verse": "Num.10.11",
+     "text": "in the second year, in the second month"
+    }
+   ],
+   "reckoning": {
+    "from": "event:the-exodus",
+    "years": 1
+   },
+   "hebrewYear": 2449
+  },
+  {
+   "id": "event:twelve-spies",
+   "tradition": "jewish",
+   "title": "Twelve spies go into Canaan",
+   "startYear": -1313,
+   "endYear": -1312,
+   "dating": "traditional",
+   "place": "Kadesh",
+   "description": "38 years before Israel leaves the wilderness.",
+   "detail": "Moses sends one man from each tribe to see the land. They praise its fruit, but ten of them say its people are too strong. The people lose heart, and God says they will wander for forty years.",
+   "refs": [
+    "Deut.2.14",
+    "Num.13.2",
+    "Num.13.27",
+    "Num.13.31",
+    "Num.14.1",
+    "Num.14.6",
+    "Num.14.33"
+   ],
+   "evidence": [
+    {
+     "verse": "Deut.2.14",
+     "text": "were thirty and eight years"
+    }
+   ],
+   "reckoning": {
+    "from": "event:death-of-aaron",
+    "years": -38
+   },
+   "hebrewYear": 2449
+  },
+  {
+   "id": "event:death-of-aaron",
+   "tradition": "jewish",
+   "title": "Death of Aaron",
+   "startYear": -1275,
+   "endYear": -1274,
+   "dating": "traditional",
+   "place": "Mount Hor",
+   "description": "In the fortieth year after the Exodus.",
+   "detail": "Moses takes Aaron and his son Eleazar up the mountain and puts Aaron’s priestly garments on Eleazar. Aaron dies there at 123. Israel mourns him for thirty days.",
+   "refs": [
+    "Num.33.38",
+    "Num.20.25",
+    "Num.20.28",
+    "Num.20.29",
+    "Num.33.39"
+   ],
+   "evidence": [
+    {
+     "verse": "Num.33.38",
+     "text": "in the fortieth year after the children of Israel were come out of the land of Egypt"
+    }
+   ],
+   "reckoning": {
+    "from": "event:the-exodus",
+    "years": 39
+   },
+   "hebrewYear": 2487
+  },
+  {
+   "id": "event:death-of-moses",
+   "tradition": "jewish",
+   "title": "Death of Moses",
+   "startYear": -1274,
+   "endYear": -1273,
+   "dating": "traditional",
+   "place": "Mount Nebo",
+   "description": "He was 120.",
+   "detail": "God shows Moses the whole land from Mount Nebo but does not let him enter it. He dies in Moab, and no one knows where he is buried. Israel mourns for thirty days, and Joshua leads after him.",
+   "refs": [
+    "Deut.34.7",
+    "Deut.34.1",
+    "Deut.34.4",
+    "Deut.34.5",
+    "Deut.34.6",
+    "Deut.34.8",
+    "Deut.34.9"
+   ],
+   "evidence": [
+    {
+     "verse": "Deut.34.7",
+     "text": "Moses was a hundred and twenty years old when he died"
+    }
+   ],
+   "reckoning": {
+    "from": "event:birth-of-moses",
+    "years": 120
+   },
+   "hebrewYear": 2488
+  },
+  {
+   "id": "event:fall-of-jericho",
+   "tradition": "jewish",
+   "title": "Jericho falls",
+   "startYear": -1274,
+   "endYear": -1273,
+   "dating": "traditional",
+   "place": "Jericho",
+   "description": "Soon after the first Passover in Canaan.",
+   "detail": "Israel marches around the city once a day for six days, and seven times on the seventh. The priests blow rams’ horns, the people shout, and the wall falls. Rahab and her family are spared because she hid the spies.",
+   "refs": [
+    "Josh.5.10",
+    "Josh.6.3",
+    "Josh.6.4",
+    "Josh.6.20",
+    "Josh.6.25"
+   ],
+   "evidence": [
+    {
+     "verse": "Josh.5.10",
+     "text": "they kept the passover on the fourteenth day of the month at even in the plains of Jericho"
+    }
+   ],
+   "reckoning": {
+    "from": "event:israel-crosses-the-jordan",
+    "years": 0
+   },
+   "hebrewYear": 2488
+  },
+  {
+   "id": "event:birth-of-david",
+   "tradition": "jewish",
+   "title": "Birth of David",
+   "startYear": -908,
+   "endYear": -907,
+   "dating": "traditional",
+   "place": "Bethlehem",
+   "description": "He became king at 30.",
+   "detail": "David is the youngest son of Jesse and looks after the sheep. While Saul is still king, God sends the prophet Samuel to Bethlehem, and he anoints David.",
+   "refs": [
+    "2Sam.5.4",
+    "1Sam.16.1",
+    "1Sam.16.11",
+    "1Sam.16.13",
+    "1Sam.17.12"
+   ],
+   "evidence": [
+    {
+     "verse": "2Sam.5.4",
+     "text": "David was thirty years old when he began to reign"
+    }
+   ],
+   "reckoning": {
+    "from": "event:david-becomes-king",
+    "years": -30
+   },
+   "hebrewYear": 2854
+  },
+  {
+   "id": "event:david-takes-jerusalem",
+   "tradition": "jewish",
+   "title": "David takes Jerusalem",
+   "startYear": -871,
+   "endYear": -870,
+   "dating": "traditional",
+   "place": "Jerusalem",
+   "description": "33 years before Solomon becomes king.",
+   "detail": "David captures the stronghold of Zion from the Jebusites and makes it his home. It becomes known as the city of David. He later brings the ark there with shouting, the sound of the horn and dancing.",
+   "refs": [
+    "2Sam.5.5",
+    "2Sam.5.6",
+    "2Sam.5.7",
+    "2Sam.5.9",
+    "2Sam.6.14",
+    "2Sam.6.15"
+   ],
+   "evidence": [
+    {
+     "verse": "2Sam.5.5",
+     "text": "in Jerusalem he reigned thirty and three years over all Israel and Judah"
+    }
+   ],
+   "reckoning": {
+    "from": "event:solomon-becomes-king",
+    "years": -33
+   },
+   "hebrewYear": 2891
+  },
+  {
+   "id": "event:solomon-finishes-his-palace",
+   "tradition": "jewish",
+   "title": "Solomon finishes his palace",
+   "startYear": -814,
+   "endYear": -813,
+   "dating": "traditional",
+   "place": "Jerusalem",
+   "description": "After 13 years of building.",
+   "detail": "Solomon builds his palace after the Temple. It has a great cedar hall and a porch for the throne, where he judges cases. The Temple and the palace take twenty years in all.",
+   "refs": [
+    "1Kgs.7.1",
+    "1Kgs.7.2",
+    "1Kgs.7.7",
+    "1Kgs.9.10"
+   ],
+   "evidence": [
+    {
+     "verse": "1Kgs.7.1",
+     "text": "Solomon was building his own house thirteen years"
+    }
+   ],
+   "reckoning": {
+    "from": "event:solomon-finishes-the-temple",
+    "years": 13
+   },
+   "hebrewYear": 2948
+  },
+  {
+   "id": "event:shishak-raids-jerusalem",
+   "tradition": "jewish",
+   "title": "Shishak of Egypt raids Jerusalem",
+   "startYear": -793,
+   "endYear": -792,
+   "dating": "traditional",
+   "place": "Jerusalem",
+   "description": "In Rehoboam’s fifth year.",
+   "detail": "Shishak, king of Egypt, takes the treasures of the Temple and the palace, including Solomon’s gold shields. Rehoboam replaces them with shields of brass.",
+   "refs": [
+    "1Kgs.14.25",
+    "1Kgs.14.26",
+    "1Kgs.14.27"
+   ],
+   "evidence": [
+    {
+     "verse": "1Kgs.14.25",
+     "text": "in the fifth year of king Rehoboam"
+    }
+   ],
+   "reckoning": {
+    "from": "event:kingdom-divides",
+    "years": 5
+   },
+   "hebrewYear": 2969
+  }
+ ]
+}
