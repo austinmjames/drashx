@@ -27,7 +27,7 @@ export type PrintIntro = { key?: string; title?: string; hide_title?: boolean; b
 export type PrintArticleGroup = { title: string; articles: PrintIntro[] };
 export type PrintChapter = { book: ExportBook; number: number; verses: PrintVerse[]; bookIntro?: PrintIntro; bookIntros?: PrintIntro[]; chapterIntro?: PrintIntro; chapterIntros?: PrintIntro[]; parshahArticleGroups?: PrintArticleGroup[] };
 export type PrintMatter = { id: number; section: "front" | "back"; kind: string; position: number; title: string; content: unknown; start_on_recto: boolean; project_page_footnotes: Footnote[] };
-export type ExportData = { baseTranslation?:ProjectTranslationBase; namedTranslationCredits?:string[]; researchAppendices?:ResearchPrintAppendix[]; title: string; chapters: PrintChapter[]; matter: PrintMatter[]; projectIntro?: PrintIntro; projectIntros?: PrintIntro[]; notices: string[] };
+export type ExportData = { baseTranslation?:ProjectTranslationBase; namedTranslationCredits?:string[]; researchAppendices?:ResearchPrintAppendix[]; title: string; chapters: PrintChapter[]; matter: PrintMatter[]; projectIntro?: PrintIntro; projectIntros?: PrintIntro[]; notices: string[]; /** Every article of the project, printed or not. */ articleIds?: number[] };
 
 function data<T>(result: Result): T {
   if (result.error) throw new Error("Project data could not be read. Try again.");
@@ -212,7 +212,7 @@ export async function loadExportData(db: DB, project: {id: number; title: string
   const namedTranslationCredits=named.state==="ready"?named.items.filter(e=>e.editionId!==null&&e.name&&e.consistent&&printedWorks.has(e.workId)).map(namedTranslationPublicationCredit):[];
   if(named.state==="unavailable")notices.push("The project translation edition name could not be read. Review publication credits before exporting.");
   const researchAppendices=options.researchArtifacts?.length?await loadResearchPrintAppendices(db,project.id,options.researchArtifacts,researchPrintLayout(options)):undefined;
-  return { ...(options.translation&&!texts?{baseTranslation:edition}:{}),...(namedTranslationCredits.length?{namedTranslationCredits}:{}),title: project.title, chapters: grouping?.chapters ?? printed, matter: printedMatter, projectIntros: articles.filter(article => article.scope === "project"), notices,...(researchAppendices?{researchAppendices}:{}) };
+  return { ...(options.translation&&!texts?{baseTranslation:edition}:{}),...(namedTranslationCredits.length?{namedTranslationCredits}:{}),title: project.title, chapters: grouping?.chapters ?? printed, matter: printedMatter, projectIntros: articles.filter(article => article.scope === "project"), notices, articleIds: articleSource.flatMap(article => article.id ? [article.id] : []),...(researchAppendices?{researchAppendices}:{}) };
 }
 
 type ScopedArticle = PrintIntro & {

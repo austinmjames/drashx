@@ -1,3 +1,4 @@
+import { DXT_EXACT_REVIEWED_BOOKS } from "../data/dxt-exact-reviewed-books";
 import assert from "node:assert/strict";
 import { readerNaming, hebrewBibleName, readerBookName } from "../lib/reader-names";
 import { searchPublicVerseText, searchPublicVersePage, findCatalogBook } from "../lib/scripture";
@@ -50,7 +51,7 @@ const nt=searchPublicVersePage("mercy",{...filter,corpus:"nt"});
 const tanakh=searchPublicVersePage("mercy",{...filter,corpus:"tanakh"});
 const bom=searchPublicVersePage("mercy",{...filter,corpus:"book-of-mormon"});
 const quran=searchPublicVersePage("mercy",{...filter,corpus:"quran"});
-assert(nt.total>0&&tanakh.total>0&&bom.total>0&&quran.total>0&&nt.total+tanakh.total+bom.total+quran.total===firstPage.total);
+assert(nt.total>0&&tanakh.total>0&&bom.total>0&&quran.total>0&&nt.total+tanakh.total+bom.total+quran.total+DXT_EXACT_REVIEWED_BOOKS.reduce((n,work)=>n+searchPublicVersePage("mercy",{...filter,corpus:work.id}).total,0)===firstPage.total);
 assert(quran.results.every(row=>findCatalogBook(row.book)?.work==="quran"));
 const arMarked=searchPublicVersePage("بِسْمِ",{...filter,corpus:"quran"});
 assert(arMarked.total>0);

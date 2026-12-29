@@ -25,20 +25,21 @@ try{
   await page.getByRole("link",{name:"Read without an account"}).waitFor();
   for(const retired of ["Study on your phone.","Illustrative collaborators, actual DrashX controls.","Make space for deeper study."])assert.equal(await page.getByText(retired,{exact:true}).count(),0,`Retired image caption: ${retired}`);
   for(const device of [/Actual DrashX mobile reader/,/Actual DrashX desktop editor/,/A reader studying a printed book/])assert.equal(await page.getByRole("img",{name:device}).count(),1,"Device and hero imagery retained with alternative text");
-  const book=page.getByRole("figure",{name:"Interactive Genesis Study Edition sample"});
-  if(width<1024)await page.getByText("See the original sample note",{exact:true}).click();assert.equal(await page.locator("p:visible").filter({hasText:"From a verse-linked note · Genesis 12:1"}).count(),1);
+  const book=page.getByRole("figure",{name:"Interactive Job Study Edition sample"});
+  if(width<1024)await page.getByText("See the original sample note",{exact:true}).click();assert.equal(await page.locator("p:visible").filter({hasText:"From a verse-linked note · Job 25:1"}).count(),1);
   await book.scrollIntoViewIfNeeded();
   const next=book.getByRole("button",{name:"Next book preview"});
   const prev=book.getByRole("button",{name:"Previous book preview"});
   const assertPage=async(text)=>{await book.getByRole("status").filter({hasText:text}).waitFor();};
-  await assertPage("Abraham · Genesis 12:1–17 · 3 of 5");
+  await assertPage("Commentary · Job 25:1–26:1 · 3 of 5");
   assert(requested.size<=2,"Only the initial spread should load");
   if(width<640){
-   await book.getByRole("button",{name:"hebrew",exact:true}).click();
-   assert(await book.getByRole("img",{name:"Genesis Study Edition, Hebrew page of abraham · genesis 12:1–17"}).isVisible());
-   await book.getByRole("button",{name:"english",exact:true}).click();
+   await book.getByRole("button",{name:"Hebrew",exact:true}).click();
+   assert(await book.getByRole("img",{name:"Job Study Edition, Hebrew page of commentary · job 25:1–26:1"}).isVisible());
+   await book.getByRole("button",{name:"English",exact:true}).click();
   }
-  await next.click();await assertPage("Jacob · Genesis 32:24–32 · 4 of 5");
+  await next.click();await assertPage("Appendix · Map and timeline · 4 of 5");
+  if(width<640){await book.getByRole("button",{name:"Timeline",exact:true}).click();assert(await book.getByRole("img",{name:"Job Study Edition, Timeline page of appendix · map and timeline"}).isVisible()); await book.getByRole("button",{name:"Map",exact:true}).click();}
   await next.click();await assertPage("Back cover · 5 of 5");assert(await next.isDisabled());
   if(width===1280)await book.screenshot({path:join(dest,"back-cover.png")});
   await book.getByRole("button",{name:"Front cover",exact:true}).click();await assertPage("Front cover · 1 of 5");
@@ -48,11 +49,11 @@ try{
   if(width===1280)await book.screenshot({path:join(dest,"front-cover.png")});
   const reader=book.getByLabel("Book preview; use left or right arrow to turn");
   await reader.focus();await page.keyboard.press("ArrowRight");
-  await assertPage("Creation · Genesis 1:1–4 · 2 of 5");
-  await book.getByRole("button",{name:"Abraham · Genesis 12:1–17",exact:true}).click();await assertPage("Abraham · Genesis 12:1–17 · 3 of 5");
-  const imgs=page.locator('img[src^="/marketing/dxt-genesis"]');
+  await assertPage("Opening · Job 1:1–6 · 2 of 5");
+  await book.getByRole("button",{name:"Commentary · Job 25:1–26:1",exact:true}).click();await assertPage("Commentary · Job 25:1–26:1 · 3 of 5");
+  const imgs=page.locator('img[src^="/marketing/"]');
   for(const el of await imgs.all()) if(await el.isVisible()) await el.scrollIntoViewIfNeeded();
-  await page.waitForFunction(()=>Array.from(document.querySelectorAll('img[src^="/marketing/dxt-genesis"]')).filter(x=>x.getClientRects().length>0).every(x=>x.complete&&x.naturalWidth>0));
+  await page.waitForFunction(()=>Array.from(document.querySelectorAll('img[src^="/marketing/"]')).filter(x=>x.getClientRects().length>0).every(x=>x.complete&&x.naturalWidth>0));
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);
   assert.equal(await book.getByRole("link",{name:/\bPDF\b|Download sample/i}).count(),0,"interactive sampler exposes no PDF download");
   assert.equal(await book.getByRole("link",{name:"Open Scriptures Hebrew Bible"}).count(),1,"Source attribution retained");

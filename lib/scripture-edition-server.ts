@@ -33,7 +33,7 @@ export async function publishedEditionChoices(book:CatalogBook,chapter:number):P
     if(!object(edition)||!isTranslationSlug(edition.edition_slug)||typeof edition.edition_title!=="string"||
        !edition.edition_title.trim()||edition.edition_title.length>160)return null;
     if(choices.some(other=>other.slug===edition.edition_slug))return null;
-    choices.push({slug:edition.edition_slug,title:edition.edition_title,kind:"source-edition",
+    choices.push({slug:edition.edition_slug,title:edition.edition_title===book.translationTitle?edition.edition_title+" · with notes":edition.edition_title,kind:"source-edition",
       editionHref:`/read/${book.slug}/${chapter}/edition/${edition.edition_slug}`});
   }
   return choices.sort((a,b)=>a.title.localeCompare(b.title));

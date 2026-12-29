@@ -300,7 +300,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     supabase.rpc("studio_member_names",{p_project:project.id}),
     supabase.rpc("studio_member_looks",{p_project:project.id}),
     supabase.rpc("work_publication_available"),supabase.rpc("link_share_available"),supabase.rpc("project_link_shares",{p_project:project.id}),supabase.rpc("project_work_publications",{p_project:project.id}),supabase.rpc("project_published_commentary_links",{p_project:project.id,p_chapter:chapter.id}),
-    searchArticles?projectToolsAvailable(supabase,project.id):false,
+    searchArticles||canEdit?projectToolsAvailable(supabase,project.id):false,
     verseIds.length?supabase.rpc("project_bulk_translation_verses",{p_project:project.id,p_verses:verseIds}):null,
   ]);
   const fallback=legacyIntroFallback(articles.error?.code);
@@ -312,7 +312,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   ]) : [];
   const {result:comments,threaded}=commentData;
   const bulkOnly=new Set<number>(!bulkMarks?.error&&Array.isArray(bulkMarks?.data)?bulkMarks.data.filter(Number.isSafeInteger):[]);
-  const sources=toolsAvailable?projectSources(project.id,route.slug):undefined;
+  const sources=searchArticles&&toolsAvailable?projectSources(project.id,route.slug):undefined;
 
   const managedPublications=decodeManagedWorks(publicationRows.error?null:publicationRows.data);
   const linkShares=decodeManagedLinkShares(linkShareRows.error?null:linkShareRows.data);
@@ -465,7 +465,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     })),
   }))}));
   const requested=tabs.some(tab=>tab.kind===introScope || tab.choices.some(choice=>choice.key===introScope))?introScope:undefined;
-  const introductionPanel=!articles.error?{tabs:panelTabs,initial:requested,canEdit,move:moveIntro.bind(null,route),remove:deleteIntro.bind(null,route)}:undefined;
+  const introductionPanel=!articles.error?{history:canEdit&&toolsAvailable?`/projects/${encodeURIComponent(route.slug)}/tools/history?book=${loaded.slug}&chapter=${number}`:undefined,tabs:panelTabs,initial:requested,canEdit,move:moveIntro.bind(null,route),remove:deleteIntro.bind(null,route)}:undefined;
   const fallbackIntro=fallback ? <details className="group mb-5">
     <summary className={summary}><FileText aria-hidden="true" className="size-4" /> Articles <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" /></summary>
     <div className="grid gap-2 pt-2">

@@ -8,13 +8,16 @@ import { ReviewCountBadge } from "@/app/components/review-count-badge";
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { ProjectContextControl, useWorkspaceProject } from "@/app/components/workspace-project-context";
-import type { ReaderProject } from "@/lib/project-passage";
+import {projectCreationHref,type ReaderProject} from "@/lib/project-passage";
+import {parseVerseQuery} from "@/lib/reader-types";
 import { LockKeyhole } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ExpandCollapse } from "@/app/components/expand-collapse";
 import { MobileWorkspaceNavigation } from "@/app/components/mobile-workspace-navigation";
-import { GuardedWorkspaceLink } from "@/app/components/guarded-workspace-link";
+import { GuardedWorkspaceLink,useWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
+import {useActionConfirmation} from "@/app/components/action-confirmation";
+import {useRouteFeedback} from "@/app/components/route-feedback";
 import { isMarketingPath, projectNavigationGroups } from "@/lib/project-navigation";
 
 type RailTooltip = { label: string; top: number; left?: number; right?: number };
@@ -23,8 +26,8 @@ const tileBase = "group relative inline-flex w-full min-w-0 items-center rounded
 const active = " hover:bg-md-surface-high aria-[current=page]:bg-md-surface-high aria-[current=page]:text-fg-primary aria-[current=page]:ring-1 aria-[current=page]:ring-border-subtle";
 const icons=projectDestinationIcons;
 
-export function ProjectNavigation({ projects, resumeSlug, resumeHref, activeSlug, storageKey, ownerPublicHref,ownerAvatar, initialPath, reviewAttention, communityAttention, messageAttention=null, invitationCount=0 }: {
-  projects: readonly ReaderProject[]; resumeSlug:string|null; resumeHref:string|null; activeSlug?:string|null; storageKey:string; ownerPublicHref:string|null; ownerAvatar?:Avatar|null; initialPath:string; reviewAttention:number|null; messageAttention?:number|null; communityAttention?:number|null; invitationCount?:number;
+export function ProjectNavigation({ projects, emptyConfirmed=false, resumeSlug, resumeHref, activeSlug, storageKey, ownerPublicHref,ownerAvatar, initialPath, reviewAttention, communityAttention, messageAttention=null, invitationCount=0 }: {
+  projects: readonly ReaderProject[]; emptyConfirmed?:boolean; resumeSlug:string|null; resumeHref:string|null; activeSlug?:string|null; storageKey:string; ownerPublicHref:string|null; ownerAvatar?:Avatar|null; initialPath:string; reviewAttention:number|null; messageAttention?:number|null; communityAttention?:number|null; invitationCount?:number;
 }) {
   const [avatarOverride,setAvatarOverride]=useState<{base:string;value:Avatar|null}|null>(null);
   const avatarBase=JSON.stringify(ownerAvatar??null);
@@ -37,6 +40,23 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, activeSlug
   const {pathname,selected,activeResumeHref}=useWorkspaceProject({projects,resumeSlug,resumeHref,activeSlug,storageKey,initialPath});
   const query=useSearchParams(),router=useRouter();
   const slug=selected?.slug??null;
+  const {confirm,confirmationDialog}=useActionConfirmation();
+  const confirmNavigation=useWorkspaceNavigation(),{navigate}=useRouteFeedback();
+  const canPromptForProject=emptyConfirmed&&projects.length===0;
+  const startProject=async(trigger:HTMLButtonElement)=>{
+    if(!canPromptForProject)return;
+    setTooltip(null);
+    const origin=location.href;
+    if(!await confirm({title:"Create a project",description:"Create a project to start writing commentary and articles.",action:"Create project"},trigger)||location.href!==origin||!trigger.isConnected)return;
+    if(!await confirmNavigation(document,trigger)||location.href!==origin||!trigger.isConnected)return;
+    if(pathname==="/projects/new"){
+      document.querySelector<HTMLElement>("main input[name=title]")?.focus();
+      return;
+    }
+    const route=/^\/read\/([a-z0-9-]+)\/([1-9]\d{0,3})$/.exec(pathname);
+    const href=projectCreationHref(route?{book:route[1],chapter:Number(route[2]),verse:parseVerseQuery(query.get("v")??undefined)?.start}:{});
+    navigate(href);
+  };
   // Keep former People/Settings bookmarks working now that their panels
   // are route-backed tabs. Unknown fragments and explicit tabs are untouched.
   useEffect(()=>{
@@ -85,6 +105,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, activeSlug
       <ul className={`grid min-w-0 gap-1 grid-cols-4 xl:grid-cols-1 xl:content-start xl:overflow-y-auto xl:min-h-0 xl:flex-1`}>
         {primary.destinations.filter(destination=>destination.id!=="overview").map(destination=>{
           const Icon=icons[destination.id];
+          const invite=!destination.href&&canPromptForProject&&(destination.id==="reader"||destination.id==="articles");
           const content=<>
             <span data-review-icon={destination.id==="review"?"":undefined}
               className="relative inline-flex size-5 shrink-0 items-center justify-center [--review-badge-keyline:var(--md-sys-color-surface-container)] group-hover:[--review-badge-keyline:var(--md-sys-color-surface-high)] group-aria-[current=page]:[--review-badge-keyline:var(--md-sys-color-surface-high)]">
@@ -93,12 +114,12 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, activeSlug
             </span>
             {iconsOnly?<span className={text}>{destination.label}</span>:<span className="inline-flex min-w-0 items-center justify-start gap-1"><span className={text}>{destination.label}</span><ReviewCountBadge count={destination.badge}/></span>}
           </>;
-          return <li key={destination.id} className="min-w-0" {...tooltipEvents(!destination.href ? `${destination.label} unavailable` : destination.label)}>
+          return <li key={destination.id} className="min-w-0" {...tooltipEvents(invite?`${destination.label}: Create a project`:!destination.href ? `${destination.label} unavailable` : destination.label)}>
             {destination.href ? <GuardedWorkspaceLink href={destination.href} prefetch={false}
               aria-current={destination.current?"page":undefined} aria-label={destination.attentionLabel??(destination.badge?`${destination.label}, ${destination.badge} items need review`:undefined)} className={tile+active}
               onNavigate={()=>setTooltip(null)}>{content}</GuardedWorkspaceLink>
-              : <button type="button" disabled={!iconsOnly} aria-disabled="true" aria-label={`${destination.label} unavailable`} title={iconsOnly ? undefined : `${destination.label} unavailable`}
-                  className={tile+" cursor-not-allowed text-fg-secondary opacity-65"}>
+              : <button type="button" disabled={!invite&&!iconsOnly} aria-disabled={invite?undefined:true} aria-haspopup={invite?"dialog":undefined} aria-label={invite?`${destination.label}, requires a project`:`${destination.label} unavailable`} title={iconsOnly ? undefined : invite?`${destination.label}: Create a project`:`${destination.label} unavailable`}
+                  onClick={invite?e=>void startProject(e.currentTarget):undefined} className={tile+(invite?active+" text-fg-secondary":" cursor-not-allowed text-fg-secondary opacity-65")}>
                   {content}<LockKeyhole className="absolute end-1 top-1 size-3" aria-hidden="true"/>
                 </button>}
           </li>;
@@ -106,7 +127,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, activeSlug
       </ul>
       <ul className="mt-auto grid shrink-0 gap-1 border-t border-border-subtle pt-1">
         <li className="min-w-0" {...tooltipEvents("Profile")}>
-          <GuardedWorkspaceLink href="/profile/view" prefetch={false} aria-current={pathname.startsWith("/profile")||pathname===ownerPublicHref?"page":undefined} className={tile+active} onNavigate={()=>setTooltip(null)}>{visibleOwnerAvatar?<ProfileAvatar style={visibleOwnerAvatar} variant="navigation" className="size-7"/>:<semanticIcons.profile className="size-5" aria-hidden="true"/>}<span className={text}>Profile</span></GuardedWorkspaceLink>
+          <GuardedWorkspaceLink href="/profile/view" prefetch={false} aria-current={pathname.startsWith("/profile")||pathname===ownerPublicHref?"page":undefined} className={tile+active} onNavigate={()=>setTooltip(null)}>{visibleOwnerAvatar?<ProfileAvatar style={visibleOwnerAvatar} variant="navigation"/>:<semanticIcons.profile className="size-5" aria-hidden="true"/>}<span className={text}>Profile</span></GuardedWorkspaceLink>
         </li>
         <li className="min-w-0" {...tooltipEvents("Settings")}><GuardedWorkspaceLink href="/settings" prefetch={false} aria-current={pathname.startsWith("/settings")?"page":undefined} className={tile+active} onNavigate={()=>setTooltip(null)}><semanticIcons.settings className="size-5" aria-hidden="true"/><span className={text}>Settings</span></GuardedWorkspaceLink></li>
       </ul>
@@ -114,7 +135,7 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, activeSlug
   }
 
   return <>
-    <MobileWorkspaceNavigation ownerAvatar={visibleOwnerAvatar} primary={primary} pathname={pathname} profileCurrent={pathname.startsWith("/profile")||pathname===ownerPublicHref} settingsCurrent={pathname.startsWith("/settings")}/>
+    <MobileWorkspaceNavigation onCreateProject={canPromptForProject?startProject:undefined} ownerAvatar={visibleOwnerAvatar} primary={primary} pathname={pathname} profileCurrent={pathname.startsWith("/profile")||pathname===ownerPublicHref} settingsCurrent={pathname.startsWith("/settings")}/>
     {/* Reserve the rail width in the document, but keep controls fixed to the viewport. */}
     {!isMarketingPath(pathname)&&<div data-global-navigation data-project-rail className={`hidden shrink-0 self-stretch xl:block ${wideCompact ? "w-14" : "w-52"}`}>
       <div data-project-navigation="wide" data-collapsed={wideCompact}
@@ -136,5 +157,6 @@ export function ProjectNavigation({ projects, resumeSlug, resumeHref, activeSlug
         )}
       </div>
     </div>}
+    {confirmationDialog}
   </>;
 }

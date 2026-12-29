@@ -53,9 +53,9 @@ export async function loadToolChapter(db: DB, project: number, book: { id: numbe
   }) };
 }
 
-export type RevisionItem = { id: number; kind: "commentary" | "translation" | "article"; title: string; before: string; after: string; replacedAt: string; replacedBy: string | null; reference: { slug: string; title: string; chapter: number; verse: string } | null };
-export async function listRevisions(db: DB, project: number, before: number | null): Promise<RevisionItem[] | null> {
-  const { data, error } = await db.rpc("list_project_revisions", { p_project: project, p_before: before });
+export type RevisionItem = { id: number; kind: "commentary" | "translation" | "article"; title: string; replacedAt: string; replacedBy: string | null; canRestore: boolean; /** No verse for a chapter article; null for an article about a book or the whole project. */ reference: { slug: string; title: string; chapter: number; verse: string | null } | null };
+export async function listRevisions(db: DB, project: number, before: number | null, chapter: number | null = null): Promise<RevisionItem[] | null> {
+  const { data, error } = await db.rpc("list_project_revisions", { p_project: project, p_before: before, p_chapter: chapter });
   return error || !Array.isArray(data) ? null : data as RevisionItem[];
 }
 export type Review = { state: "draft" | "in_review" | "changes_requested" | "approved"; revision: number; updatedAt: string; updatedBy: string | null };

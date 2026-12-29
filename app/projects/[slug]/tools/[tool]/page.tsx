@@ -1,9 +1,11 @@
 import { EmptyState } from "@/app/components/empty-state";
 import { pageFrame } from "@/app/components/page-frame";
 import { PageHeader } from "@/app/components/page-header";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
 import { ProjectLoading } from "@/app/components/project-loading";
 import { StatusNotice } from "@/app/components/status-notice";
 import { memberNames } from "@/lib/collaboration-identity";
@@ -45,6 +47,31 @@ async function Tool({ params, searchParams }: Props) {
   </main>;
 }
 
+/** History of the whole project, or of one chapter. The choice is in the address. */
+function HistoryScope({ slug, chapter }: { slug: string; chapter: boolean }) {
+  const path = `/projects/${encodeURIComponent(slug)}/tools/history`;
+  return <nav aria-label="Show history for" className={`${segmentTrackClass} grid w-full max-w-sm grid-cols-2`}>
+    <Link className={segmentClass} href={path} aria-current={chapter ? undefined : "page"}>Whole project</Link>
+    <Link className={segmentClass} href={`${path}?book=genesis&chapter=1`} aria-current={chapter ? "page" : undefined}>One chapter</Link>
+  </nav>;
+}
+async function HistoryList({ slug, chapter = null }: { slug: string; chapter?: number | null }) {
+  const { supabase, project } = await requireProjectTools(slug);
+  const [items, names] = await Promise.all([listRevisions(supabase, project.id, null, chapter), supabase.rpc("studio_member_names", { p_project: project.id })]);
+  return items ? <HistoryTool key={chapter} project={project.id} slug={slug} chapter={chapter} initial={items} names={Object.fromEntries(memberNames(names.error ? null : names.data))} /> : unreadable;
+}
+async function ChapterHistory({ slug, book: asked, chapter: wanted }: { slug: string; book: string | string[]; chapter?: string | string[] }) {
+  const { supabase } = await requireProjectTools(slug);
+  const [access, account] = await Promise.all([loadExportProject(slug), loadAccountShell()]);
+  if (access.kind !== "ok") notFound();
+  const books: PickerBook[] = access.books.map(book => ({ slug: book.slug, title: displayExportBook(book, account.readerNaming), chapters: book.chapterCount }));
+  const book = access.books.find(item => item.slug === asked) ?? access.books[0];
+  if (!book) return <EmptyState>No books are available yet.</EmptyState>;
+  const number = Number(wanted), chapter = Number.isInteger(number) && number >= 1 && number <= book.chapterCount ? number : 1;
+  const { data } = await supabase.from("chapters").select("id").eq("book_id", book.id).eq("number", chapter).maybeSingle();
+  return <><PassagePicker books={books} book={book.slug} chapter={chapter} />{data ? <HistoryList slug={slug} chapter={data.id} /> : unreadable}</>;
+}
+
 async function ToolBody({ slug, tool, search }: { slug: string; tool: string; search: Record<string, string | string[] | undefined> }) {
   const { supabase, project } = await requireProjectTools(slug);
   const lists: Partial<Record<string, DocumentKind>> = { sources: "sources", glossary: "glossary", "style-guide": "style_guide" };
@@ -58,8 +85,9 @@ async function ToolBody({ slug, tool, search }: { slug: string; tool: string; se
     return document ? <OutlineTool project={project.id} initial={document} /> : unreadable;
   }
   if (tool === "history") {
-    const [items, names] = await Promise.all([listRevisions(supabase, project.id, null), supabase.rpc("studio_member_names", { p_project: project.id })]);
-    return items ? <HistoryTool project={project.id} slug={slug} initial={items} names={Object.fromEntries(memberNames(names.error ? null : names.data))} /> : unreadable;
+    const scope = <HistoryScope slug={slug} chapter={Boolean(search.book)} />;
+    if (search.book) return <>{scope}<ChapterHistory slug={slug} book={search.book} chapter={search.chapter} /></>;
+    return <>{scope}<HistoryList slug={slug} /></>;
   }
 
   const [access, account] = await Promise.all([loadExportProject(slug), loadAccountShell()]);

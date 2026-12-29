@@ -9,7 +9,7 @@ import { StudioProjectTitle, StudioProjectSwitcher } from "@/app/components/stud
 import { ExpandCollapse } from "@/app/components/expand-collapse";
 import { PageBackChevron, pageBackControlClass } from "@/app/components/page-back-link";
 
-import { ChevronLeft, MessageSquare, FolderPlus } from "lucide-react";
+import { ChevronLeft, History, MessageSquare, FolderPlus } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ContextProps, useWorkspaceProject } from "@/app/components/workspace-project-context";
@@ -34,13 +34,13 @@ function subscribe(cb: () => void) {
   return () => m.removeEventListener("change", cb);
 }
 const screen = () => window.matchMedia(query).matches;
-export type IntroductionPanelData = { tabs:IntroPanelTab[]; initial?:string; canEdit:boolean; move:(id:number,delta:-1|1|null,target:number|null)=>Promise<{error?:string}>; remove:(id:number)=>Promise<{error?:string}> };
+export type IntroductionPanelData = { /** Version history for this chapter, for editors while project tools are on. */ history?:string; tabs:IntroPanelTab[]; initial?:string; canEdit:boolean; move:(id:number,delta:-1|1|null,target:number|null)=>Promise<{error?:string}>; remove:(id:number)=>Promise<{error?:string}> };
 type ChapterRegistration = { panels:Record<string,ReactNode>; introductionPanel?:IntroductionPanelData };
 const RegisterChapter = createContext<(key:string,value:ChapterRegistration)=>void>(()=>{});
 export const useChapterRegistration = () => useContext(RegisterChapter);
 const IntroNavigation = createContext<{
   open: (chapter: string, tab: string) => void;
-  chapterActions: (chapter: string) => { available: boolean };
+  chapterActions: (chapter: string) => { available: boolean; history?: string };
 }>({ open: () => {}, chapterActions: () => ({ available: false }) });
 const FreshCommentary = createContext<Readonly<Record<string,number>>>({});
 const Selection = createContext<{ selected: ReaderSelection | null; select: (passage: ReaderSelection) => void }>({ selected: null, select: () => {} });
@@ -278,7 +278,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   async function closeSheet(){const dialog=sheet.current;if(dialog?.open&&await confirmWorkspaceNavigation(dialog)&&dialog.open)dialog.close();}
   function chapterActions(chapter: string) {
     const data = chapter === initialKey ? introductions : adjacent[chapter]?.introductionPanel;
-    return { available: !!data?.tabs.length };
+    return { available: !!data?.tabs.length, history: data?.history };
   }
 
   return (
@@ -318,13 +318,17 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
 export function ChapterArticleActions({ chapter, label }: { chapter: string; label: string }) {
   const { open, chapterActions } = useContext(IntroNavigation);
   const confirmWorkspaceNavigation = useWorkspaceNavigation();
-  if (!chapterActions(chapter).available) return null;
+  const { available, history } = chapterActions(chapter);
+  if (!available) return null;
   const actionLabel = `View articles for ${label}`;
-  return <button type="button" data-introduction-trigger={chapter} aria-label={actionLabel} title={actionLabel}
-    className={actionButtonClass("quiet",true)+" ms-auto"} onClick={async event=>{
+  return <span className="ms-auto inline-flex">
+    {history && <GuardedWorkspaceLink href={history} prefetch={false} aria-label={`Version history for ${label}`} title="Version history" className={actionButtonClass("quiet",true)}><History aria-hidden="true" className="size-5"/></GuardedWorkspaceLink>}
+    <button type="button" data-introduction-trigger={chapter} aria-label={actionLabel} title={actionLabel}
+    className={actionButtonClass("quiet",true)} onClick={async event=>{
       const trigger=event.currentTarget;
       if(await confirmWorkspaceNavigation(document,trigger))open(chapter,"chapter");
-    }}><semanticIcons.articles aria-hidden="true" className="size-5"/></button>;
+    }}><semanticIcons.articles aria-hidden="true" className="size-5"/></button>
+  </span>;
 }
 
 export function VerseCard({ passage, marked, children, displayLabel, permalink, resumeAnchor, coverage, commentaryCount=0, translated=false }: { coverage?:ReaderCoveragePrefs; commentaryCount?:number; translated?:boolean; resumeAnchor?: string; passage: ReaderSelection; displayLabel?: string; permalink?: string; marked: boolean; children: ReactNode }) {

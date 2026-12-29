@@ -8,7 +8,7 @@ import {geographyLayers,placeMapLabels,spreadMapNumbers,type LayerPlacement} fro
 export type PrintMapPoint={id:string;label:string;latitude:number;longitude:number;certainty:string;source:string;note:string};
 export type PrintTravelRoute={label:string;waypoints:string[];style:"solid"|"dash"|"dot";note:string};
 export type PrintProjectMap={id:string;title:string;points:PrintMapPoint[];routes:PrintTravelRoute[];display?:"labels"};
-export type PrintTimelineEvent={title:string;modern:string;hebrew:string;group:string;opinion:string;description?:string;source:string;note:string};
+export type PrintTimelineEvent={title:string;modern:string;hebrew:string;group:string;opinion:string;periodLabel?:string;description?:string;source:string;note:string};
 export type PrintProjectTimeline={id:string;title:string;events:PrintTimelineEvent[]};
 /** The page a map or timeline is drawn for, in inches inside the margins. */
 export type ResearchPrintLayout={mapSize:ResearchMapSize;detail:ResearchTimelineDetail;widthIn:number;heightIn:number};
@@ -111,17 +111,32 @@ export function printMapSources(map:PrintProjectMap):string[]{
  return [...points.map((p,i)=>sourceLine('<strong>'+(i+1)+'. '+span(p.label)+'</strong> · '+num(p.latitude)+'°, '+num(p.longitude)+'° · '+[p.certainty,p.note,p.source].filter(Boolean).map(span).join(' · '))),
   sourceLine((points.length===map.points.length?'':'Some source locations could not be verified; they were omitted rather than guessed. ')+(map.routes.length?'Routes are the author’s interpretation, not confirmed historical paths. ':'')+e(naturalEarthSource.attribution)+', public domain.')];
 }
+/** Only compact chronological labels belong in the narrow date column.
+ * Imported period descriptions are retained with the event, not broken into
+ * individual words beside the timeline. A day is a sequence, not a BCE date.
+ */
+function timelinePrintLabels(event:PrintTimelineEvent){
+ const date=/^(?:c\.\s*)?(?:\d{1,5}\s*[–-]\s*\d{1,5}\s+(?:BCE|CE|AM)|\d{1,5}\s+(?:BCE|CE|AM)(?:\s*[–-]\s*\d{1,5}\s+(?:BCE|CE|AM))?)$/u;
+ const day=/^Day\s+\d{1,3}(?:\s*[–-]\s*\d{1,3})?$/iu;
+ const modern=event.modern.trim(),hebrew=event.hebrew.trim();
+ const temporal=date.test(modern)||day.test(modern)||modern==="Before creation";
+ const sequence=event.title.match(/^Day\s+\d{1,3}(?=[:\s.–-]|$)/iu)?.[0];
+ const hebrewValid=date.test(hebrew)&&hebrew.endsWith(" AM");
+ const short=temporal?modern:sequence??(hebrewValid?hebrew:"Undated");
+ const context=[event.periodLabel,!temporal&&modern&&modern!=="Undated"?modern:"",!hebrewValid?hebrew:""].filter((v):v is string=>!!v&&v!==short);
+ return {modern:short,hebrew:hebrewValid&&short!==hebrew?hebrew:"",context:[...new Set(context)]};
+}
 /** A line down the page: dates on one side, events on the other. Each event is one block, so the line runs on over any number of pages. */
 export function printProjectTimeline(timeline:PrintProjectTimeline,detail:ResearchTimelineDetail):string[]{
  if(!timeline.events.length)return ['<p>No timeline events have been added.</p>'];
  // A label every event shares is said once, at the top.
- const label=(event:PrintTimelineEvent)=>[event.group,event.opinion].filter(Boolean).map(span).join(' · ');
+ const label=(event:PrintTimelineEvent)=>[...new Set([event.group,event.opinion,...timelinePrintLabels(event).context].filter(Boolean))].map(span).join(' · ');
  const first=label(timeline.events[0]),shared=timeline.events.length>1&&!!first&&timeline.events.every(event=>label(event)===first);
  return [...(shared?['<p><small>'+first+'</small></p>']:[]),...timeline.events.map(event=>{
   // Whose account or opinion an event is stays with it, so a disputed date is never printed as settled.
-  const meta=shared?'':label(event);
+  const meta=shared?'':label(event),dates=timelinePrintLabels(event);
   const more=detail==="full"?[event.description,event.note].filter(x=>!!x).map(x=>'<p>'+span(x!)+'</p>').join(""):"";
-  return '<div class="timeline-event"><span class="timeline-date">'+span(event.modern)+(event.hebrew?'<small><i> · </i>'+span(event.hebrew)+'</small>':'')+'</span><div class="timeline-body"><p><strong>'+span(event.title)+'</strong>'+(meta?'<br><small>'+meta+'</small>':'')+'</p>'+more+'</div></div>';
+  return '<div class="timeline-event"><span class="timeline-date">'+span(dates.modern)+(dates.hebrew?'<small><i> · </i>'+span(dates.hebrew)+'</small>':'')+'</span><div class="timeline-body"><p><strong>'+span(event.title)+'</strong>'+(meta?'<br><small>'+meta+'</small>':'')+'</p>'+more+'</div></div>';
  })];
 }
 export function printTimelineSources(timeline:PrintProjectTimeline):string[]{

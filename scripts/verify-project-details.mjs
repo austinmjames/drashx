@@ -30,8 +30,12 @@ const progress = {
   ],
 };
 let estimateFixture = "normal";
+const milestoneFixture=process.argv.includes("--milestones-only");
+let milestoneCount=3,milestonePublic=false,milestoneDue=["support","collaborate","share"],milestoneShare=false,milestoneSupportUrl="",milestonePrefWrites=[];
+
 const automaticIdentityFixture=process.argv.includes("--public-identity-only");
 const dashboardFixture=automaticIdentityFixture||process.argv.includes("--project-dashboard-only");
+let dashboardNoUpdates=false;
 const identityResaves=[];
 const publicId="00000000-0000-4000-8000-000000000401";
 const publicUpdate={id:"00000000-0000-4000-8000-000000000402",title:"Approved milestone",body:"The public sees only this approved update.",updated_at:"2026-12-20T12:00:00Z"};
@@ -74,12 +78,26 @@ const fixture = createServer(async (req, res) => {
         : Array.from(memberships, ([member, role]) => ({ role, project_id: 1, user_id: actors[member] })));
     }
     if (entity === "studio_member_icons") return send(role === "owner" ? [{ user_id: actors.editor, initials: "ED" }] : []);
+    if(milestoneFixture){
+      if(entity==="my_project_due_milestones")return send(role==="owner"?milestoneDue:null);
+      if(entity==="set_my_project_milestone_preference"){
+        const input=await read();assert.equal(role,"owner");assert.equal(input.p_project,1);
+        milestonePrefWrites.push(input);milestoneDue=[];return send(true);
+      }
+      if(entity==="my_project_publication"&&role==="owner")return send({enabled:true,published:milestonePublic,public_id:milestonePublic?publicId:null,revision:1,current_title:project.title,current_about:project.description,current_icon:null,current_start_date:"2026-12-13",current_collaborator_count:memberships.size,current_progress:{verses:3,commentary:milestoneCount,articles:0},published_title:milestonePublic?project.title:null,published_about:milestonePublic?project.description:null,published_icon:null,published_start_date:milestonePublic?"2026-12-13":null,published_collaborator_count:milestonePublic?1:null,published_progress:null,show_public_works:false});
+      if(entity==="my_project_public_page_path")return send(milestonePublic?"/published-projects/"+publicId:null);
+      if(entity==="my_project_support")return send({url:milestoneSupportUrl,revision:1,published:milestonePublic});
+      if(entity==="link_share_available")return send(milestoneShare);
+      if(entity==="work_publication_available")return send(false);
+      if(entity==="commentaries")return send([{id:123}]);
+      if(entity==="project_progress")return send({...progress,commentaries:milestoneCount,articleCount:0,books:[]});
+    }
     if(dashboardFixture&&entity==="my_project_public_page_path")return send(role?"/published-projects/"+publicId:null);
     if(dashboardFixture&&entity==="my_project_community"){
       assert.equal(role,"owner");
-      return send({published:true,announcements:[{...publicUpdate,active:true,revision:1},{...hiddenUpdate,active:false,revision:2}]});
+      return send({published:true,announcements:dashboardNoUpdates?[]:[{...publicUpdate,active:true,revision:1},{...hiddenUpdate,active:false,revision:2}]});
     }
-    if(dashboardFixture&&entity==="read_project_community")return send({announcements:[publicUpdate],can_follow:true,following:false});
+    if(dashboardFixture&&entity==="read_project_community")return send({announcements:dashboardNoUpdates?[]:[publicUpdate],can_follow:true,following:false});
     if(dashboardFixture&&entity==="link_share_available")return send(role==="owner");
     if(dashboardFixture&&entity==="work_publication_available")return send(role==="owner");
     if(dashboardFixture&&entity==="my_project_publication"){
@@ -178,7 +196,60 @@ try {
     if (actor) await tab.context().addCookies([{ name: "sb-127-auth-token", value: token(actor), url: base }]);
     return tab;
   };
-  if(automaticIdentityFixture){
+  if(milestoneFixture){
+    for(const width of [320,390,768,1280]){
+      memberships.clear();memberships.set("owner","owner");
+      milestoneCount=3;milestonePublic=false;milestoneDue=["support","collaborate","share"];milestoneShare=false;
+      const tab=await page("owner",width,width===390||width===1280);await tab.goto(details);
+      let dialog=tab.getByRole("dialog",{name:"Build your project together"});
+      await dialog.waitFor();assert.equal(await dialog.getByRole("button",{name:"Invite a collaborator"}).count(),1);
+      assert.equal(await dialog.getByRole("button",{name:"Review public settings"}).count(),1);
+      assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      assert.ok(await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth));
+      for(const btn of await dialog.getByRole("button").all()){const box=await btn.boundingBox();assert(box&&box.height>=44);}
+      if(width===320){
+        await dialog.getByRole("button",{name:"Invite a collaborator"}).tap();
+        await tab.waitForURL(url=>url.searchParams.get("tab")==="people");
+        await tab.locator("#project-invites[open]").waitFor();
+        assert.equal(writes.invite,0);
+      }else if(width===390){
+        await tab.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});
+        assert.equal(milestonePrefWrites.at(-1).p_dismiss,false);
+      }else if(width===768){
+        await dialog.getByRole("button",{name:"Review public settings"}).click();
+        await tab.locator("#project-publication details[open]").waitFor();
+        await tab.getByRole("button",{name:"Make public",exact:true}).waitFor();
+        assert.equal(milestonePublic,false);
+      }else{
+        await dialog.getByRole("button",{name:"Don’t show again"}).click();await dialog.waitFor({state:"hidden"});
+        assert.equal(milestonePrefWrites.at(-1).p_dismiss,true);
+        await tab.reload();await tab.waitForTimeout(1900);assert.equal(await dialog.count(),0);
+      }
+      await tab.close();console.log(width,"growth milestone, responsive dismiss/action navigation PASS");
+    }
+    milestoneCount=30;milestonePublic=true;milestoneDue=["support","collaborate","share"];
+    const support=await page("owner",390);await support.goto(details);
+    const prompt=support.getByRole("dialog",{name:"Invite support for your work"});await prompt.waitFor();
+    await prompt.getByRole("button",{name:"Add a support link"}).click();
+    await support.waitForURL(url=>url.searchParams.get("tab")==="settings");await support.getByRole("heading",{name:"Support link"}).waitFor();
+    await support.close();
+    milestoneCount=29;milestoneDue=["support"];const below=await page("owner",390);await below.goto(details);await below.waitForTimeout(1900);assert.equal(await below.getByRole("dialog").count(),0);await below.close();
+    milestoneCount=10;milestonePublic=false;milestoneShare=true;milestoneDue=["share"];const share=await page("owner",390);await share.goto(details);
+    await share.getByRole("dialog",{name:"Share an insight"}).getByRole("button",{name:"Share commentary"}).waitFor();
+    await share.getByRole("button",{name:"Not now"}).click();await share.close();
+    milestoneCount=3;milestoneShare=false;milestoneDue=["collaborate"];
+    const editing=await page("owner",390);await editing.goto(details);
+    await editing.getByRole("button",{name:"Edit Project name",exact:true}).click();
+    await editing.getByRole("textbox",{name:"Project name",exact:true}).focus();
+    await editing.waitForTimeout(1800);assert.equal(await editing.getByRole("dialog").count(),0);
+    await editing.close();
+    const firstRun=await page("owner",390);await firstRun.goto(details+"?created=1");
+    await firstRun.waitForTimeout(1800);assert.equal(await firstRun.getByRole("dialog").count(),0);await firstRun.close();
+    milestoneCount=1;milestoneDue=["support","collaborate","share"];const one=await page("owner",390);await one.goto(details);
+    await one.getByRole("link",{name:"Preview & export",exact:true}).waitFor();await one.waitForTimeout(1900);assert.equal(await one.getByRole("dialog").count(),0);await one.close();
+    memberships.set("viewer","viewer");milestoneCount=100;const viewer=await page("viewer",390);await viewer.goto(details);await viewer.waitForTimeout(1900);assert.equal(await viewer.getByRole("dialog").count(),0);await viewer.close();
+    console.log("30 commentary support threshold, 10-note share, one-note preview, viewer suppression PASS");
+  } else if(automaticIdentityFixture){
     for(const [width,dark] of [[390,true],[1280,false]]){
       const tab=await page("owner",width,dark);await tab.goto(details);
       const dashboard=tab.locator("[data-project-dashboard]"),publication=dashboard.locator("#project-publication");
@@ -207,9 +278,9 @@ try {
       const tab=await page(actor,width,dark);await tab.goto(details);
       const dashboard=tab.locator("[data-project-dashboard]");
       const identity=dashboard.getByRole("region",{name:"Project details",exact:true}),latest=dashboard.locator("[data-project-latest-update]"),work=dashboard.locator("[data-project-core-progress]"),tools=dashboard.locator("[data-project-management]");
-      await identity.waitFor();await latest.waitFor();await work.getByRole("heading",{name:"Project progress"}).waitFor();await tools.waitFor();
-      assert.equal(await dashboard.getByRole("link",{name:"Export",exact:true}).count(),1);
-      assert.equal(await identity.getByRole("link",{name:"Export",exact:true}).getAttribute("href"),"/projects/fixture-project/export");
+      await identity.waitFor();await latest.waitFor();await work.getByRole("heading",{name:"Project progress"}).waitFor();if(actor==="owner")await tools.waitFor();else assert.equal(await tools.count(),0,"no empty management panel for read-only members");
+      assert.equal(await dashboard.getByRole("link",{name:/^(Preview & export|Export)$/}).count(),1);
+      assert.equal(await identity.getByRole("link",{name:/^(Preview & export|Export)$/}).getAttribute("href"),"/projects/fixture-project/export");
       assert.equal(await identity.getByRole("link",{name:"View public page",exact:true}).getAttribute("href"),"/published-projects/"+publicId);
       assert.equal(await latest.getByRole("heading",{name:actor==="owner"?"Hidden newer draft":"Approved milestone"}).count(),1);
       if(actor==="owner"){
@@ -230,14 +301,36 @@ try {
         assert.equal(await dashboard.getByRole("link",{name:"Manage share links",exact:true}).count(),0);
         assert.equal(await dashboard.getByRole("button",{name:"New announcement",exact:true}).count(),0);
       }
-      const [a,b,c,d]=await Promise.all([identity.boundingBox(),latest.boundingBox(),work.boundingBox(),tools.boundingBox()]);
-      assert(a&&b&&c&&d);
-      if(width<1024){assert(b.y>=a.y+a.height-1&&c.y>=b.y+b.height-1&&d.y>=c.y+c.height-1,"mobile visual order: identity, latest, progress, management");}
-      else{assert(Math.abs(a.y-b.y)<2&&Math.abs(c.y-d.y)<2&&b.x>a.x+a.width-2&&d.x>c.x+c.width-2,"desktop two-column dashboard");}
+      const [a,b,c,d]=await Promise.all([identity.boundingBox(),latest.boundingBox(),work.boundingBox(),actor==="owner"?tools.boundingBox():Promise.resolve(null)]);
+      assert(a&&b&&c&&(actor!=="owner"||d));
+      assert(await dashboard.evaluate(el=>{
+        const items=[el.querySelector('[aria-label="Project details"]'),el.querySelector('[data-project-latest-update]'),el.querySelector('[data-project-core-progress]'),el.querySelector('[data-project-management]')];
+        const present=items.filter(Boolean);return present.every((x,i)=>i===0||Boolean(present[i-1].compareDocumentPosition(x)&Node.DOCUMENT_POSITION_FOLLOWING));
+      }),"DOM order follows visual/keyboard reading order");
+      if(width<1024){assert(b.y>=a.y+a.height-1&&c.y>=b.y+b.height-1&&(!d||d.y>=c.y+c.height-1),"mobile visual order: identity, latest, progress, management");}
+      else{assert(Math.abs(a.y-b.y)<2&&b.x>a.x+a.width-2,"desktop two-column headings");if(d)assert(Math.abs(c.y-d.y)<2&&d.x>c.x+c.width-2,"desktop management row aligns with progress");else assert(c.width>=a.width+b.width-2,"read-only progress fills the available width");}
+      const latestAction=latest.getByRole("link",{name:actor==="owner"?"Manage updates":"Read update",exact:true});
+      await latestAction.focus();await tab.keyboard.press("Tab");
+      assert(await work.evaluate(el=>el.contains(document.activeElement)),"keyboard tab moves from the latest update into project progress");
       assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       if(process.env.DRASHX_DASHBOARD_SHOTS)await tab.screenshot({path:process.env.DRASHX_DASHBOARD_SHOTS+`/project-dashboard-${actor}-${width}.png`,fullPage:true});
       await tab.close();
       console.log(width,dark?"dark":"light",actor,"dashboard priority, role-gated latest/update controls, public identity review and contextual actions PASS");
+    }
+    dashboardNoUpdates=true;
+    for(const [actor,width] of [["owner",390],["owner",1280],["viewer",390],["viewer",1280]]){
+      const tab=await page(actor,width,width>=1024);await tab.goto(details);
+      const dashboard=tab.locator("[data-project-dashboard]"),identity=dashboard.getByRole("region",{name:"Project details",exact:true}),work=dashboard.locator("[data-project-core-progress]"),tools=dashboard.locator("[data-project-management]");
+      await identity.waitFor();await work.getByRole("heading",{name:"Project progress"}).waitFor();
+      if(actor==="owner")await tools.waitFor();else assert.equal(await tools.count(),0);
+      assert.equal(await dashboard.locator("[data-project-latest-update]").count(),0);
+      const [a,c,d]=await Promise.all([identity.boundingBox(),work.boundingBox(),actor==="owner"?tools.boundingBox():Promise.resolve(null)]);assert(a&&c&&(actor!=="owner"||d));
+      if(width<1024)assert(c.y>=a.y+a.height-1&&(!d||d.y>=c.y+c.height-1),"no empty latest-update card on mobile");
+      else if(d)assert(Math.abs(a.y-d.y)<2&&d.x>a.x+a.width-2,"when no update management begins at the top of the desktop side column");
+      else {const area=await dashboard.boundingBox();assert(area&&a.width>=area.width-2&&c.width>=area.width-2,"empty read-only dashboard uses full available width");}
+      assert(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await tab.close();
+      console.log(width,actor,"no-update dashboard has no empty card or delayed management PASS");
     }
     assert.deepEqual(writes,{title:0,description:0,invite:0,revoke:0});
     process.exitCode=0;
@@ -249,7 +342,7 @@ try {
       const nav = tab.getByRole("navigation",{name:"Workspace navigation"});await nav.waitFor();await control.waitFor();
       const utility=width<1280?tab.getByRole("navigation",{name:"More navigation"}):nav;
       if(width<1280){const hit=await control.boundingBox();assert(hit&&hit.height>=44);await control.click();await utility.waitFor();}
-      assert.equal(await utility.getByRole("link",{name:"Export",exact:true}).count(),0);
+      assert.equal(await utility.getByRole("link",{name:/^(Preview & export|Export)$/}).count(),0);
       assert.equal(await utility.getByRole("link",{name:"Profile",exact:true}).getAttribute("href"),"/profile/view");
       if(width<1280)await tab.getByRole("button",{name:"Close navigation"}).click();
       await tab.getByRole("button",{name:/^Project menu, current:/}).filter({visible:true}).waitFor();
@@ -380,7 +473,7 @@ try {
   await phone.getByRole("button",{name:"Close navigation"}).tap();
   assert.equal(await phone.getByRole("main").getByRole("link", { name: "Open editor", exact: true }).count(),0);
   assert.equal(await phone.getByRole("link", { name: "Editor", exact: true }).filter({visible:true}).first().getAttribute("href"), "/projects/fixture-project/commentary/genesis/1");
-  assert.equal(await phone.getByRole("main").getByRole("link", { name: "Export", exact: true }).getAttribute("href"), "/projects/fixture-project/export");
+  assert.equal(await phone.getByRole("main").getByRole("link", { name:/^(Preview & export|Export)$/ }).getAttribute("href"), "/projects/fixture-project/export");
   assert.ok(await phone.getByLabel("Project name", { exact: true }).isHidden());
   await phone.getByRole("button",{name:"Edit Project name",exact:true}).tap();
   await phone.getByRole("textbox",{name:"Project name",exact:true}).fill("Cannot save");

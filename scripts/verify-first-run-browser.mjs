@@ -33,7 +33,7 @@ const fixture=createServer(async(req,res)=>{
  if(name==="my_username_status")return send(signed?{handle:"first-run",has_claimed:true,pro:false,can_change:false,next_change_at:"2027-01-01T00:00:00Z"}:null);
  return send([]);
 });
-fixture.listen(0,"127.0.0.1");await once(fixture,"listening");
+fixture.listen(Number(process.env.DRASHX_TEST_API_PORT)||4567,"127.0.0.1");await once(fixture,"listening");
 const port=Number(process.env.DRASHX_TEST_PORT||4843),base="http://localhost:"+port;
 const server=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p",String(port)],{env:{...process.env,NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+fixture.address().port,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture",NEXT_PUBLIC_SITE_URL:base,NEXT_TELEMETRY_DISABLED:"1",DRASHX_PUBLIC_METRICS_ENABLED:"0"},stdio:"inherit"});
 let browser;
@@ -48,7 +48,7 @@ try{
   const errors=[];page.on("pageerror",e=>errors.push(e.message));
   if(width===390){
    await page.goto(base);
-   const link=page.getByRole("link",{name:"Start a project",exact:true}).first();
+   const link=page.getByRole("link",{name:"Get Started",exact:true}).first();
    await link.click();await page.waitForURL(u=>u.pathname==="/register"&&u.searchParams.get("next")===target);
   }else await page.goto(base+"/register?next="+encodeURIComponent(target));
   await page.getByLabel("Name",{exact:true}).fill("First run fixture");

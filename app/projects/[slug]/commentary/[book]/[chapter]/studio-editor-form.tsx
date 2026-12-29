@@ -1,5 +1,6 @@
 "use client";
 import { ParagraphDirection } from "@/app/components/paragraph-direction";
+import { WritingScopeNotice } from "@/app/components/writing-scope-notice";
 import { EditorFooter,EditorToolbar,editorCardClass,editorTextClass,editorTitleClass,editorToolClass } from "@/app/components/editor-chrome";
 
 import { Extension,Node as EditorNode,type JSONContent } from "@tiptap/core";
@@ -160,7 +161,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
     onCreate: ({editor})=>{if(!translation)setCommentaryOriginal(JSON.stringify({title:title??"",style:style??"lemma",end:endChoices ? (endChoices.some(choice=>choice.value===end)?String(end):"") : (end==null?"":String(end)),document:editor.getJSON(),notes}));},
     content: (initialTranslation?.document ?? initialDraft?.document) as JSONContent | undefined,
     // Delegate spelling suggestions to the browser and its selected dictionaries.
-    editorProps: { attributes: { role: "textbox", "aria-labelledby": commentaryLabel, "aria-multiline": "true", spellcheck: "true", dir: "auto", "data-editor-text": "",
+    editorProps: { attributes: { role: "textbox", "aria-labelledby": commentaryLabel, ...(!translation?{"aria-describedby":commentaryLabel+"-scope"}:{}), "aria-multiline": "true", spellcheck: "true", dir: "auto", "data-editor-text": "",
       class: `${editorTextClass} min-h-32 ${translation ? "scripture-en whitespace-pre-wrap" : "[&_ul]:list-disc [&_ul]:ps-5 [&_p+p]:mt-2"}` } },
   }, [commentaryLabel, translation]);
   useEffect(() => {
@@ -547,6 +548,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
         <fieldset disabled={pending || resetPending || Boolean(recovered)||translationBlocked} inert={Boolean(recovered)||translationBlocked||(!translation&&pending)} className="grid min-w-0 gap-3">
           <div className={editorCardClass}>
           <span id={commentaryLabel} className="sr-only">{translation ? "English translation" : "Commentary"}</span>
+          {!translation&&<WritingScopeNotice kind="manuscript" id={commentaryLabel+"-scope"} className="px-3 pt-2"/>}
           {!translation && <div className="flex min-w-0 items-center border-b border-border-subtle">
             <input ref={titleBox} name="title" aria-label="Title" spellCheck dir="auto" maxLength={200} value={draftTitle} onChange={event=>setDraftTitle(event.currentTarget.value)} required={noteType === "callout"}
               placeholder={noteType === "callout" ? "Title" : "Title (optional)"} className={editorTitleClass} />

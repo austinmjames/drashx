@@ -61,11 +61,27 @@ begin
 end $$;
 
 select set_config('request.jwt.claim.sub','11111111-1111-4111-8111-111111111111',true);
+-- A formerly shared project is still not directly deletable by its owner.
+do $$ begin
+  begin
+    delete from public.projects where id=current_setting('drashx.revocation_project')::bigint;
+    raise exception 'Formerly shared project was directly deletable';
+  exception when insufficient_privilege then null;
+  end;
+  if not exists (select from public.projects where id=current_setting('drashx.revocation_project')::bigint) then
+    raise exception 'Formerly shared project disappeared';
+  end if;
+end $$;
+reset role;
+-- Privileged disposable cleanup remains possible, never a client action.
 delete from public.projects where id=current_setting('drashx.revocation_project')::bigint;
 do $$
 begin
   if exists (select from public.projects where id=current_setting('drashx.revocation_project')::bigint) then
-    raise exception 'An authorized project deletion could not cascade';
+    raise exception 'Privileged fixture cleanup could not cascade';
+  end if;
+  if not exists (select from public.projects where id=current_setting('drashx.revocation_other')::bigint) then
+    raise exception 'Unrelated project was affected';
   end if;
 end $$;
 rollback;

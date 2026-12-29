@@ -84,7 +84,7 @@ export function MarketingBookSample(){
  return <section id="book-preview" className="mx-auto w-full max-w-6xl scroll-mt-24 border-t border-border-subtle px-4 py-8 sm:px-8 sm:py-12" aria-labelledby="book-preview-title">
   <div className="mx-auto mb-3 max-w-[37rem] px-2 text-center sm:mb-6">
    <h2 id="book-preview-title" className="font-display text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">See what your notes can become.</h2>
-   <p className="mt-3 text-base leading-7 text-fg-secondary">Explore this sample Genesis study edition. Turn the pages and see Scripture, commentary, and footnotes together in a finished book layout.</p>
+   <p className="mt-3 text-base leading-7 text-fg-secondary">Explore this sample study edition of Job. Turn the pages to see Scripture, commentary, footnotes, maps and timelines in a finished book layout.</p>
   </div>
   <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:items-center lg:gap-5">
    <div className="min-w-0 lg:self-center"><details className="lg:hidden rounded-2xl border border-border-subtle px-3"><DisclosureSummary>See the original sample note</DisclosureSummary><SampleNote/></details><div className="hidden lg:block rounded-2xl border border-border-subtle p-4"><SampleNote/></div></div>
@@ -94,8 +94,8 @@ export function MarketingBookSample(){
 }
 
 function SampleNote(){return <div className="grid gap-2 py-2 text-sm leading-relaxed">
- <p className="font-medium text-fg-secondary">From a verse-linked note · Genesis 12:1</p>
- <p className="font-semibold">Lekh Lekha: &lsquo;Go for Yourself&rsquo;</p>
- <p>Hebrew <i>lekh lekha</i> literally reads &lsquo;go for yourself&rsquo;&mdash;an emphatic reflexive idiom meaning &lsquo;go away, for your own benefit.&rsquo;</p>
- <p className="text-xs text-fg-secondary">Excerpt from the sample commentary printed in the Abraham spread.</p>
+ <p className="font-medium text-fg-secondary">From a verse-linked note · Job 25:1</p>
+ <p className="font-semibold">Collapse of Cycle 3</p>
+ <p>Bildad&apos;s third speech shrinks to just six short verses&mdash;and Zophar never speaks at all! The crumbling poetic structure mirrors the intellectual exhaustion of the friends&apos; formula.</p>
+ <p className="text-xs text-fg-secondary">Excerpt from the sample commentary printed in the Job 25–26 spread.</p>
  </div>;}

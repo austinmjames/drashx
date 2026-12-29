@@ -4,6 +4,38 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## December 28, 2026
 
+### PDF preview warnings
+Branch `claude/pdf-preflight` (#200, #332). No migration. Not released. Build preview now names what to fix and links to it. Warnings: references to verses that do not exist, links to deleted or excluded articles, footnote markers with no footnote, footnotes over a quarter of the page, passages that jump a page and leave a gap, and maps or timelines with nothing on them. Blocking: a deleted map or timeline (one button removes it), an unverified place or event, images, page links, and any passage too long for a page, all named at once. A reference is wrong only if neither Hebrew nor English numbering has it (`data/versification/counts.json`, built from the bundled texts). Fixes a "too long for one page" message that never reached the page, and a failed read that looked like a deleted map. Word positions are identical to before in five layouts. Checked: `verify-export-preflight.ts`, `verify-export-preflight-pdf.mts`, and the research export browser flow at 390 and 1280. Word and EPUB show the blocking messages only.
+
+### Chapter history and restoration
+Branch `claude/chapter-history` (#153, #332), on top of the reader fix below. Needs `20261229010000_chapter_history.sql`. Not released, and off with the other project tools. Editors open Version history from the chapter they are in, or choose One chapter on the history page: commentary, articles and translation together, with who changed each and when. Opening a version compares its title, text and footnotes with the current wording. Restoring uses normal save rules, keeps the author, keeps the wording it replaces, and is refused if the entry changed since it was shown. Edits to footnotes alone are now kept, and a verse reset to the base text can be put back. Checked by the schema suite and `scripts/verify-chapter-history-browser.mjs` at 390, 768 and 1280 px. Not tested on staging.
+
+### Project editor stays on the chapter you opened
+Branch `claude/reader-chapter-jump`. No migration. Not released. Opening a chapter in the project editor could blank the reader for a moment and then land on the previous chapter, changing the address too. The previous chapter now appears only once it is ready, and the opened one keeps its place. Regression check at phone and desktop widths in `scripts/verify-project-commentary-search-browser.mjs`.
+
+### Start with one chapter (local candidate, not released)
+
+#267/#804: New project has an optional starting chapter picker (search by book or chapter, or choose a book then a chapter). A valid choice opens the new project reader directly; it does not restrict the project to one chapter. Existing reader-originated passage and section creation, named translation starts and explicit auth return paths are unchanged. Invalid submitted choices are refused rather than creating an unintended generic project. Guide describes single-chapter export using the existing Chapter range; the newly created owner's reader/overview points directly to the existing invitation controls, with no automatic invitation. No migration or account/entitlement changes.
+
+### Private research notebooks (local candidate, not released)
+
+#161: signed-in Resources → Private notebooks; create, find, reopen, update, delete and download personal text notes. Notebook names and optional passage/source fields organize research. Account-owned data is isolated from project members, site-admin UI, book exports, public shares, indexing and analytics. Stale edits are refused, with a text-copy option for unsaved work; saving never publishes anything. Migration `20261228190500_private_research_notebooks.sql` requires protected QA and release approval.
+
+### Admin project totals (local candidate, not released)
+
+The Admin overview shows the current total project count beside registered and confirmed users, plus projects created in the selected date range. Uses the existing authorized aggregate response, without a new query, migration or tracking.
+
+### Writing audience clarity (local candidate, not released)
+
+At commentary and article writing entry points, explain that manuscript writing may be included in selected book exports and saving is not online publication. Reply composers and article Project discussion show that authorized project members may read them and they are excluded from book exports and public shares. Export setup repeats the boundary. No data, permissions, publication, or export format changes. Author-only research notebooks are a separate feature (#161); project discussion remains member-visible. Local build, package checks, shared printable projection exclusion, and responsive commentary/article/reply/export audience workflows pass. Protected QA pending.
+
+
+
+### Contextual project milestones (local candidate, not released)
+
+#813: optional owner collaboration/publication guidance, early support after 30 retained commentary notes, and share review for an actual note when enabled. The project export action makes preview discoverable after any commentary. No implied book completeness, automatic communication/publication or payment. Private preference migration `20261228181000_project_milestone_preferences.sql` adds explicit snooze/dismiss only; no analytics. Local production build, types, scoped lint, full package chain, 142 migrations + 72 sequential schema fixtures, and actual 320/390/768/1280px reminder flows pass. Protected release pending.
+
+
 ### Longer timeline descriptions, last set
 Branch `claude/timeline-details-4` (#695). Two or three sentences for the 67 events that had one line and a source to draw on: 17 founding events of Islam and the Latter-day Saints, 16 from the first Jewish set, and 34 from Alexander to the Babylonian academies. The last group quotes volumes 1 and 2 of Graetz, newly listed as sources, with the Talmud (Bava Batra 21a, Gittin 56b, Ketubot 106a) for the schools, Yavneh and Sura, and Josephus for Pompey, his own surrender and Masada. Details that rest on one writer or tradition name it. Seven Islamic events keep their one line, because the books in hand support nothing more. No new events and no migration. Every quotation was found in its book. Not released yet.
 

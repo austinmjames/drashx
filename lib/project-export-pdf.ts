@@ -5,6 +5,7 @@ import { join } from "node:path";
 import serverChromium from "@sparticuz/chromium";
 import { chromium } from "playwright-core";
 import { hardcoverPageCountWarning, hardcoverPreset } from "./print";
+import { ExportProblem } from "./export-problem";
 import type { PrintBlock, PrintFacingRow, PrintSection } from "./project-export-content";
 import type { ExportOptions } from "./project-export-options";
 
@@ -38,8 +39,30 @@ const fontCSS = async (includeArabic:boolean,includeStudy:boolean) => {
   return existing;
 };
 
+// Contiguous chapters of the same study-edition book share a flowing
+// spread. A chapter opener and its locator travel with its first verse,
+// so a short final fragment does not force two mostly empty pages.
+function flowingStudySections(input:PrintSection[]):PrintSection[]{
+  const output:PrintSection[]=[];
+  for(const section of input){
+    const study=section.studyFacing;
+    if(!study?.flowing||!section.chapter||!study.rows.length){output.push(section);continue;}
+    const rows=study.rows.map((row,i)=>({...row,chapter:section.chapter,chapterOpening:i===0,left:{...row.left,chapter:section.chapter},right:{...row.right,chapter:section.chapter},
+      ...(i===0&&section.mark?{chapterMark:section.mark}:{}),
+      commentary:row.commentary.map(block=>({...block,chapter:section.chapter}))}));
+    const previous=output.at(-1);
+    if(previous?.studyFacing?.flowing&&previous.title===section.title&&
+      previous.studyFacing.originalLanguage===study.originalLanguage&&previous.studyFacing.originalDirection===study.originalDirection&&
+      (previous.studyFacing.rows.at(-1)?.chapter??0)<section.chapter){
+      previous.studyFacing.rows.push(...rows);
+    }else output.push({...section,studyFacing:{...study,rows}});
+  }
+  return output;
+}
 let active = 0;
 export class ExportCapacityError extends Error {}
+/** Something measured while laying out pages. `start` is the opening words when there is no verse. */
+export type PageFinding = { kind: "overflow" | "long-note" | "gap"; title: string; chapter?: number; verse?: string; start?: string; page: number };
 export async function composeProjectPdf(sections: PrintSection[], options: ExportOptions, allowOutOfRange = false) {
   if (active >= 1) throw new ExportCapacityError("Another export is running. Try again shortly.");
   active++;
@@ -57,7 +80,22 @@ export async function composeProjectPdf(sections: PrintSection[], options: Expor
     const page = await browser.newPage({offline: true, javaScriptEnabled: true});
     await page.route("**/*", route => route.abort());
     await page.emulateMedia({media:"print"});
-    let band = 1;
+    const flowing=sections.some(section=>section.studyFacing?.flowing);
+    // Start large dense study books in a conservative estimated gutter band
+    // to avoid repeating a full pagination run. The measured page count
+    // still increases the gutter whenever necessary.
+    let band=1;
+    if(flowing){
+      const initial=hardcoverPreset(options.trim,options.margins,1);
+      const words=(block:PrintBlock)=>[block.html,...block.notes].reduce((total,value)=>total+(value.replace(/<[^>]*>/gu," ").match(/\S+/gu)?.length??0),0);
+      let count=0;
+      for(const section of sections){
+        count+=section.blocks.reduce((total,b)=>total+words(b),0);
+        for(const row of section.studyFacing?.rows??[])count+=words(row.left)+words(row.right)+row.commentary.reduce((total,b)=>total+words(b),0);
+      }
+      const area=(initial.widthIn-initial.outsideIn-initial.gutterIn)*(initial.heightIn-initial.topIn-initial.bottomIn);
+      band=Math.max(1,Math.floor(count/(500*Math.max(.35,area/54))));
+    }
     for (let attempt = 0; attempt < 5; attempt++) {
       const size = hardcoverPreset(options.trim, options.margins, band);
       await page.setContent(`<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:">
@@ -69,10 +107,10 @@ html,body{margin:0;padding:0;color:#000;background:#fff;font:10.5pt/14.5pt "Lati
 .sheet.even{padding-left:${size.outsideIn}in;padding-right:${size.gutterIn}in}
 .sheet:last-child{break-after:auto}
 .flow{flex:1;min-height:0;overflow-wrap:anywhere}
-.running,.folio{font-size:8.5pt;line-height:11.5pt}
+.running,.folio{font-size:8.5pt;line-height:11.5pt;flex-shrink:0}
 .running{font-variant:small-caps;display:flex;justify-content:space-between;margin-bottom:6pt}
 .folio{text-align:center;margin-top:6pt}
-.footnotes{font-size:8.5pt;line-height:11.5pt;margin-top:7pt;padding-top:3pt;border-top:.5pt solid #000;columns:${options.footnoteColumns};column-gap:14pt}
+.footnotes{flex-shrink:0;font-size:8.5pt;line-height:11.5pt;margin-top:7pt;padding-top:3pt;border-top:.5pt solid #000;columns:${options.footnoteColumns};column-gap:14pt}
 .footnotes:empty{display:none}
 .footnote{margin-bottom:2pt;break-inside:avoid}
 sup{font-size:8.5pt;line-height:0;margin-left:1pt}
@@ -112,7 +150,8 @@ h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
 .study-sheet{font-family:"Study Latin","Study Hebrew","Study Greek Extended","Study Greek","Arabic",sans-serif;font-size:9pt;line-height:12pt}
 .study-sheet .running{font-variant:normal;font-weight:700;text-transform:uppercase;font-size:10pt;line-height:13pt;margin-bottom:13pt}
 .study-sheet .study-scripture{font-size:10pt;line-height:13.6pt;margin-bottom:6pt}
-.study-sheet .study-scripture[lang=he]{font-family:"Study Hebrew","Hebrew",sans-serif;font-size:11pt;line-height:15pt}
+.study-sheet .study-scripture[lang=he]{font-family:"Study Hebrew","Hebrew",sans-serif;font-size:13.25pt;line-height:18pt}
+.study-sheet .study-scripture:empty{display:none}
 .study-sheet .study-scripture[lang=grc]{font-family:"Study Greek Extended","Study Greek","Study Latin",sans-serif;font-size:10pt;line-height:13.6pt}
 .study-sheet [lang=he]{font-family:"Study Hebrew","Hebrew",sans-serif}
 .study-sheet [lang=grc]{font-family:"Study Greek Extended","Study Greek","Study Latin",sans-serif}
@@ -134,14 +173,31 @@ h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
 .locator.depth-2{padding-left:14pt}
 .locator span:first-child{min-width:0}
 .locator span:last-child{flex:none;min-width:28pt;max-width:60%;text-align:right}
+.contents-sheet .locator{font-size:10pt;line-height:11.75pt;margin-bottom:.5pt}
+.contents-sheet h1{margin-bottom:7pt}
+.contents-sheet .toc-group{font-size:13pt;line-height:16pt;margin:9pt 0 4pt;border-bottom:.5pt solid #aaa;padding-bottom:2pt}
+.contents-sheet .toc-book{font-size:11pt;line-height:14pt;margin:5pt 0 3pt}
 .facing-language{font-size:9pt;text-transform:uppercase;margin-bottom:12pt}
 ${researchPrintCss}
 ${paragraphStyleCss(options.paragraphStyles,"pt")}
 </style><body><span style="position:absolute;visibility:hidden"><b>Latin</b> <bdi lang="he">עִבְרִית</bdi> <bdi lang="grc">ἄνθρωπος</bdi>${includeArabic?'<bdi lang="ar" dir="rtl">العربية</bdi>':""}</span><main id="pages"></main></body></html>`,{waitUntil:"load",timeout:15000});
-      await page.evaluate(async () => { await document.fonts.ready; });
-      const pageCount = await page.evaluate(input => {
+      await page.evaluate(async () => {
+        // The first sheet is measured after this callback. Load every
+        // embedded face now, including study fonts absent from the initial
+        // hidden specimen, so a one-pass export cannot paginate fallback
+        // glyphs and reflow after Chromium swaps in the real typeface.
+        await Promise.all(Array.from(document.fonts,face=>face.load()));
+        await document.fonts.ready;
+      });
+      const {pageCount, findings, tooMany} = await page.evaluate(input => {
         const pages = document.querySelector("#pages")!;
+        // Closed sheets never participate in another fit decision. Keep only
+        // the current two sheets attached while measuring a long manuscript;
+        // reinsert closed sheets in order before resolving locators/printing.
+        // This avoids relayout of hundreds of finished pages for every note.
+        const completed=document.createDocumentFragment();
         let physical = 0, roman = 0, arabic = 0;
+        const findings: PageFinding[] = [];
         // Printed page labels where each contents or index entry occurs, in page order.
         const located = new Map<string, string[]>();
         const helpers = {
@@ -182,6 +238,7 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
           const paper = document.createElement("article");
           paper.className = ++physical % 2 === 0 ? "sheet even" : "sheet";
           if(section.studyFacing?.flowing)paper.classList.add("study-sheet");
+          if(section.title==="Contents"&&section.blocks.some(b=>b.lead?.includes('class="toc-group"')))paper.classList.add("contents-sheet");
           const running = document.createElement("header");
           running.className="running";
           const title = document.createElement("span");
@@ -199,18 +256,20 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
           folio.textContent = opening && section.chapter && !section.studyFacing?.flowing ? "\u00a0" : number;
           paper.append(running,flow,notes,folio);
           pages.append(paper);
+          while(pages.childElementCount>2)completed.append(pages.firstElementChild!);
           if (opening && !blank && section.mark) this.locate([section.mark], number);
           return {flow, notes, range, label:number, first:"", last:""};
         },
         };
         type Sheet = ReturnType<typeof helpers.make>;
-        const oversized = "A paragraph or its footnotes are too long for one page. Shorten it or choose a larger trim.";
+        // Thrown inside the page to stop laying out; the reasons travel back as findings.
+        const oversized = "oversized", overlong = "overlong";
         // Browser-executed helpers are object methods so this callback remains
         // self-contained when Playwright serializes it after compilation.
         type Spread = {left: Sheet; right: Sheet};
         const ops = {
         limit() {
-          if (physical > 900) throw new Error("This export is more than 900 pages. Split it into smaller chapter ranges.");
+          if (physical > 900) throw new Error(overlong);
         },
         append(sheet: Sheet, section: PrintSection, block?: PrintBlock, withLead = true, facing = false) {
           const content = document.createElement("div");
@@ -230,6 +289,7 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
             if(letteredVerse)item.setAttribute("data-study-verse-note","");
             const index = document.createElement("sup");
             index.textContent=glyph;
+            if(section.studyFacing&&block?.verse){item.dataset.noteVerse=block.verse;if(block.chapter)item.dataset.noteChapter=String(block.chapter);}
             const body = document.createElement("span");
             body.innerHTML=note;
             item.append(index," ",body);
@@ -246,6 +306,27 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
           sheet.first ||= verse;
           sheet.last = verse;
           sheet.range.textContent = `${section.chapter}/${sheet.first}${sheet.first === sheet.last ? "" : "-" + sheet.last}`;
+        },
+        report(kind:PageFinding["kind"],section:PrintSection,block?:PrintBlock,page=physical) {
+          const probe=document.createElement("div");
+          if(!block?.verse)probe.innerHTML=block?.html??"";
+          const start=(probe.textContent??"").replace(/\s+/gu," ").trim().slice(0,60);
+          const row:PageFinding={kind,title:section.title,page,...((block?.chapter??section.chapter)?{chapter:block?.chapter??section.chapter}:{}),...(block?.verse?{verse:block.verse}:start?{start}:{})};
+          // Facing pages repeat the same notes on both sides.
+          if(!findings.some(old=>old.kind===kind&&old.title===row.title&&old.chapter===row.chapter&&old.verse===row.verse&&old.start===row.start))findings.push(row);
+        },
+        // A note never breaks across columns, so its height is what it takes from the page.
+        measureNotes(sheet:Sheet,section:PrintSection,block:PrintBlock|undefined,items:HTMLElement[]) {
+          const style=getComputedStyle(sheet.flow.parentElement!);
+          const room=sheet.flow.parentElement!.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+          if(items.some(item=>item.getBoundingClientRect().height>room/4))this.report("long-note",section,block);
+        },
+        // Call before starting a new page: how much of this one stays empty.
+        measureGap(sheet:Sheet,section:PrintSection,block?:PrintBlock,page=physical) {
+          const last=sheet.flow.lastElementChild;
+          if(!last)return;
+          const box=sheet.flow.getBoundingClientRect();
+          if(box.bottom-last.getBoundingClientRect().bottom>sheet.flow.parentElement!.clientHeight/3)this.report("gap",section,block,page);
         },
         fits(sheet:Sheet) { return sheet.flow.scrollHeight <= sheet.flow.clientHeight + 1; },
         newSpread(section:PrintSection,opening:boolean):Spread {
@@ -272,6 +353,8 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
             notes.forEach((node, i) => { node.style.minHeight = previousNoteHeights[i]; });
             return false;
           }
+          this.measureNotes(spread.left,section,row.left,l.noteNodes);
+          this.measureNotes(spread.right,section,row.right,r.noteNodes);
           this.range(spread.left,section,row.verse);
           helpers.locate(row.left?.marks, spread.left.label);
           helpers.locate(row.right?.marks, spread.right.label);
@@ -281,12 +364,17 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
         placeBlock(section:PrintSection,sheet:Sheet,block:PrintBlock,withLead=true) {
           const inserted = this.append(sheet,section,block,withLead);
           if (!this.fits(sheet)) { inserted.undo(); return false; }
+          this.measureNotes(sheet,section,block,inserted.noteNodes);
           this.range(sheet,section,block.verse);
           helpers.locate(block.marks, sheet.label);
           return true;
         },
         };
+        let tooMany = false;
+        let at: [PrintSection, PrintBlock?] | undefined;
+        try {
         for (const section of input) {
+          at = [section];
           if (section.studyFacing) {
             // One English-left/Hebrew-right spread, with aligned scripture
             // rows and a nonduplicated commentary stream flowing across the
@@ -297,7 +385,7 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
             let leftText=document.createElement("div"),rightText=document.createElement("div");
             let accepted:PrintBlock[]=[],selectedSplit=0;
             const study={
-              boxes(opening=false){
+              boxes(){
                 leftBox=document.createElement("div");rightBox=document.createElement("div");
                 leftBox.className="study-commentary";rightBox.className="study-commentary";
                 leftText=document.createElement("div");rightText=document.createElement("div");
@@ -306,18 +394,16 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
                   leftText.lang="en";leftText.dir="ltr";
                   rightText.lang=section.studyFacing.originalLanguage??"und";
                   rightText.dir=section.studyFacing.originalDirection??"ltr";
-                  if(opening&&section.chapter){
-                    for(const target of [leftText,rightText]){
-                      const number=document.createElement("span");
-                      number.className="study-chapter-num";number.textContent=String(section.chapter);
-                      target.append(number," ");
-                    }
-                  }
+
                   spread.left.flow.append(leftText);spread.right.flow.append(rightText);
                 }
                 spread.left.flow.append(leftBox);spread.right.flow.append(rightBox);
               },
               commit(){
+                // Every note on the finished spread, with the verse it belongs to.
+                for(const sheet of [spread.left,spread.right])for(const item of sheet.notes.querySelectorAll<HTMLElement>("[data-note-verse]")){
+                  ops.measureNotes(sheet,section,{html:"",notes:[],verse:item.dataset.noteVerse,chapter:item.dataset.noteChapter?Number(item.dataset.noteChapter):section.chapter},[item]);
+                }
                 for(const b of accepted.slice(0,selectedSplit))helpers.locate(b.marks,spread.left.label);
                 for(const b of accepted.slice(selectedSplit))helpers.locate(b.marks,spread.right.label);
               },
@@ -337,7 +423,7 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
                 if(first?.verse&&!first.html.startsWith('<h4 class="reference">')&&!first.html.includes('class="study-reference"')){
                   const mark=document.createElement("h4");
                   mark.className="reference";
-                  mark.textContent=section.title+" "+section.chapter+":"+first.verse+" (continued)";
+                  mark.textContent=section.title+" "+(first.chapter??section.chapter)+":"+first.verse+" (continued)";
                   box.append(mark);
                 }
                 for(const block of blocks){
@@ -348,7 +434,29 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
               },
               layout(blocks:PrintBlock[]){
                 let chosen=-1,best=Infinity;
-                for(let split=0;split<=blocks.length;split++){
+                // A split moves an ordered prefix from right to left. Search
+                // the measured fit boundary instead of rebuilding every
+                // possible split for every verse of a long book.
+                let low=0,high=blocks.length;
+                while(low<=high){
+                  const split=Math.floor((low+high)/2);
+                  this.fill(leftBox,spread.left,blocks.slice(0,split));this.fill(rightBox,spread.right,blocks.slice(split));
+                  const leftFits=ops.fits(spread.left),rightFits=ops.fits(spread.right);
+                  if(!leftFits&&!rightFits){break;}
+                  if(!leftFits){high=split-1;continue;}
+                  if(!rightFits){low=split+1;continue;}
+                  const leftHeight=leftBox.getBoundingClientRect().height;
+                  const rightHeight=rightBox.getBoundingClientRect().height;
+                  const leftRoom=Math.max(1,spread.left.flow.clientHeight-leftBox.offsetTop+spread.left.flow.offsetTop);
+                  const rightRoom=Math.max(1,spread.right.flow.clientHeight-rightBox.offsetTop+spread.right.flow.offsetTop);
+                  const delta=leftHeight/leftRoom-rightHeight/rightRoom,score=Math.abs(delta);
+                  if(score<best){best=score;chosen=split;}
+                  if(delta>0)high=split-1;else if(delta<0)low=split+1;else break;
+                }
+                // A CSS column can shift unexpectedly around an unbreakable
+                // note. Preserve the exhaustive correctness fallback.
+                if(chosen<0){
+                  for(let split=0;split<=blocks.length;split++){
                   this.fill(leftBox,spread.left,blocks.slice(0,split));this.fill(rightBox,spread.right,blocks.slice(split));
                   if(!ops.fits(spread.left)||!ops.fits(spread.right))continue;
                   // Balance against each page's remaining area, out of which
@@ -359,6 +467,7 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
                   const rightRoom=Math.max(1,spread.right.flow.clientHeight-rightBox.offsetTop+spread.right.flow.offsetTop);
                   const score=Math.abs(leftHeight/leftRoom-rightHeight/rightRoom);
                   if(score<best){best=score;chosen=split;}
+                }
                 }
                 if(chosen<0){this.clear(leftBox,spread.left);this.clear(rightBox,spread.right);return false;}
                 this.fill(leftBox,spread.left,blocks.slice(0,chosen));this.fill(rightBox,spread.right,blocks.slice(chosen));
@@ -372,6 +481,16 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
                 if(section.studyFacing?.flowing){
                   const lastHeight=leftText.style.minHeight;
                   l.content.className=r.content.className="study-flow-verse";
+                  if(row.chapterOpening&&row.chapter){
+                    for(const target of [l.content,r.content]){
+                      const number=document.createElement("span");
+                      number.className="study-chapter-num";number.textContent=String(row.chapter);
+                      target.prepend(number," ");
+                      // A chapter can share the physical spread, but never
+                      // run into the preceding chapter's final verse.
+                      if(leftText.childElementCount)target.prepend(document.createElement("br"));
+                    }
+                  }
                   l.content.append(" ");r.content.append(" ");
                   leftText.append(l.content);rightText.append(r.content);
                   leftText.style.minHeight=rightText.style.minHeight="";
@@ -386,8 +505,29 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
                 return {undo(){l.undo();r.undo();}};
               },
               range(row:NonNullable<PrintSection["studyFacing"]>["rows"][number]){
-                ops.range(spread.left,section,row.left.verse);ops.range(spread.right,section,row.right.verse);
+                if(section.studyFacing?.flowing&&row.chapter){
+                  for(const sheet of [spread.left,spread.right]){
+                    const ref=String(row.chapter)+"/"+row.left.verse;
+                    sheet.first||=ref;sheet.last=ref;
+                    const same=sheet.first.split("/")[0]===String(row.chapter);
+                    sheet.range.textContent=sheet.first===ref?ref:sheet.first+"–"+(same?row.left.verse:ref);
+                  }
+                  if(row.chapterMark)helpers.locate([row.chapterMark],spread.left.label);
+                }else{
+                  ops.range(spread.left,section,row.left.verse);ops.range(spread.right,section,row.right.verse);
+                }
                 helpers.locate(row.left.marks,spread.left.label);helpers.locate(row.right.marks,spread.right.label);
+              },
+              placePrefix(row:NonNullable<PrintSection["studyFacing"]>["rows"][number],allowEmpty:boolean){
+                  const v=this.verse(row);
+                  for(let count=row.commentary.length-1;count>=0;count--){
+                    if(count===0&&row.commentary.length&&!allowEmpty)break;
+                    const combined=[...accepted,...row.commentary.slice(0,count)];
+                    if(this.layout(combined)){
+                      accepted=combined;this.range(row);return count;
+                    }
+                  }
+                  v.undo();this.layout(accepted);return -1;
               },
               tryRow(row:NonNullable<PrintSection["studyFacing"]>["rows"][number]){
                 const v=this.verse(row);
@@ -399,9 +539,35 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
               }
             };
             if(!section.studyFacing.flowing&&!ops.placeFacing(section,spread,section.studyFacing.opener))throw new Error(oversized);
-            study.boxes(true);
+            study.boxes();
             for(const row of section.studyFacing.rows){
+              at=[section,row.left];
               if(study.tryRow(row))continue;
+              if(section.studyFacing.flowing){
+                // Do not eject an entire annotated verse merely because its
+                // last commentary paragraph will not fit. Keep the verse and
+                // as much sequential commentary as fits, carrying the rest
+                // into the following spread. A continuation can share that
+                // spread with subsequent verses if space permits.
+                let count=study.placePrefix(row,!spread.left.first);
+                if(count<0&&spread.left.first){
+                  study.next();
+                  if(study.tryRow(row))continue;
+                  count=study.placePrefix(row,true);
+                }
+                if(count<0)throw new Error(oversized);
+                let pending=row.commentary.slice(count);
+                while(pending.length){
+                  study.next();
+                  study.range(row);
+                  let taken=pending.length;
+                  while(taken>0&&!study.layout(pending.slice(0,taken)))taken--;
+                  if(!taken)throw new Error(oversized);
+                  accepted=pending.slice(0,taken);
+                  pending=pending.slice(taken);
+                }
+                continue;
+              }
               if(spread.left.first){study.next();if(study.tryRow(row))continue;}
               const inserted=study.verse(row);
               if(!ops.fits(spread.left)||!ops.fits(spread.right)){inserted.undo();throw new Error(oversized);}
@@ -467,6 +633,7 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
             }
             };
             for(const row of section.studyRows){
+              at=[section,row.verse];
               if(study.tryGroup(row))continue;
               // A page break before a group prevents orphan commentary.
               if(sheet.first){study.begin(false);ops.limit();if(study.tryGroup(row))continue;}
@@ -499,9 +666,15 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
             let spread = ops.newSpread(section,true);
             for (const row of section.facing.rows) {
               if (!ops.placeFacing(section,spread,row)) {
-                if (!spread.left.flow.childElementCount && !spread.right.flow.childElementCount) throw new Error(oversized);
-                spread = ops.newSpread(section,false);
-                if (!ops.placeFacing(section,spread,row)) throw new Error(oversized);
+                const block = row.left ?? row.right;
+                if (spread.left.flow.childElementCount || spread.right.flow.childElementCount) {
+                  const fuller = spread.left.flow.lastElementChild ? spread.left : spread.right;
+                  ops.measureGap(fuller,section,block,physical - 1);
+                  spread = ops.newSpread(section,false);
+                  if (ops.placeFacing(section,spread,row)) continue;
+                }
+                // Keep going, so every passage that cannot fit is named at once.
+                ops.report("overflow",section,block);
               }
             }
             continue;
@@ -509,24 +682,36 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
           if (section.startOnRecto && physical % 2 !== 0) helpers.make(section,true,true);
           let page = helpers.make(section,true);
           for (const block of section.blocks) {
+            if(block.breakBefore&&page.flow.childElementCount)page=helpers.make(section,false);
             if (!ops.placeBlock(section,page,block)) {
-              if (page.flow.childElementCount > 0) page = helpers.make(section,false);
+              if (page.flow.childElementCount > 0) {
+                ops.measureGap(page,section,block);
+                page = helpers.make(section,false);
+              }
               if (!ops.placeBlock(section,page,block)) {
-                if (!block.lead) throw new Error(oversized);
+                if (!block.lead) { ops.report("overflow",section,block); continue; }
                 // Keep the scope heading with the first article when possible. If a
                 // full-page paragraph needs all the space, don't fail the export.
                 page.flow.innerHTML = block.lead;
                 page = helpers.make(section,false);
-                if (!ops.placeBlock(section,page,block,false)) throw new Error(oversized);
+                if (!ops.placeBlock(section,page,block,false)) ops.report("overflow",section,block);
               }
             }
             ops.limit();
           }
         }
+        } catch (error) {
+          if (!(error instanceof Error) || error.message !== oversized && error.message !== overlong) throw error;
+          tooMany = error.message === overlong;
+          if (!tooMany) ops.report("overflow",...at!);
+        }
+        pages.prepend(completed);
         // The contents page prints before the pages it lists; its number column is already reserved.
-        for (const slot of pages.querySelectorAll<HTMLElement>('[data-pages^="toc:"]')) slot.textContent = located.get(slot.dataset.pages!)?.[0] ?? "";
-        return physical;
-      }, sections);
+        for (const slot of pages.querySelectorAll<HTMLElement>('[data-pages^="toc:"],[data-pages^="article-toc:"]')) slot.textContent = located.get(slot.dataset.pages!)?.[0] ?? "";
+        return {pageCount: physical, findings, tooMany};
+      }, flowingStudySections(sections));
+      if (tooMany) throw new ExportProblem("This export is more than 900 pages. Split it into smaller chapter ranges.");
+      if (findings.some(row => row.kind === "overflow")) return {pageCount, warning: null, pdf: null, findings};
       // Never shrink a previously selected gutter. That prevents a range near
       // a KDP breakpoint from oscillating between two pagination results.
       const nextBand = Math.max(band, pageCount);
@@ -536,9 +721,9 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
       }
       const warning = hardcoverPageCountWarning(pageCount);
       const pdf = warning && !allowOutOfRange ? null : await page.pdf({preferCSSPageSize:true,printBackground:true});
-      return { pageCount, warning, pdf };
+      return { pageCount, warning, pdf, findings };
     }
-    throw new Error("The preview could not be paginated. Try a smaller chapter range.");
+    throw new ExportProblem("The preview could not be paginated. Try a smaller chapter range.");
   } finally {
     try { await browser?.close(); } finally { active--; }
   }

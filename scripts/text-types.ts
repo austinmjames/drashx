@@ -1,3 +1,5 @@
+import type { ScriptureWork } from "../data/scripture-collections";
+
 export type VerseRecord = {
   osisId: string;
   chapter: number;
@@ -53,7 +55,7 @@ export type CatalogBook = {
   title: string;
   abbreviation: string;
   sortOrder: number;
-  work: "tanakh" | "nt" | "book-of-mormon" | "doctrine-and-covenants" | "pearl-of-great-price" | "quran";
+  work: ScriptureWork;
   direction: "rtl" | "ltr";
   languageCode: string;
   translationTitle: string;

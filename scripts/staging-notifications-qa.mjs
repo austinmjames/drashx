@@ -77,7 +77,7 @@ export async function verifyStagedNotifications(page,origin,width,mark,{slug="qa
 
  mark("article notes");
  await inbox();await row("QA article reply").getByRole("button").click();await page.waitForURL(url=>url.pathname.includes("/introductions/"));
- const notes=page.getByRole("complementary",{name:"Private notes"}),note=text=>notes.locator("[data-article-note]").filter({hasText:text});
+ const notes=page.getByRole("complementary",{name:"Project discussion"}),note=text=>notes.locator("[data-article-note]").filter({hasText:text});
  const settledNotes=notes.getByRole("button",{name:/^\d+ resolved notes?$/}),openNotes=notes.locator('button[aria-controls$="-open"]');
  const root=note("QA article note"),answer=note("QA article reply"),done=note("QA article settled");
  await answer.waitFor();assert(!await done.isVisible(),"a settled article reply is in the open list");

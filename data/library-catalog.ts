@@ -1,3 +1,4 @@
+import { DXT_EXACT_REVIEWED_BOOKS } from "./dxt-exact-reviewed-books";
 import { scriptureCollection } from "@/data/scripture-collections";
 import { NT_BOOKS, TANAKH_DIVISIONS, type BookSpec } from "@/scripts/catalog";
 
@@ -71,7 +72,7 @@ const CHRISTIAN_CANON = ["Catholic", "Protestant", "Latter-day Saint"] as const 
  * Category, then subcategory, then book. Chapters stay on /read/[book]/[chapter].
  * A category with no books is shown as Coming soon and is not hidden.
  */
-export const LIBRARY_ROOTS: readonly LibraryCategory[] = [
+const BASE_LIBRARY_ROOTS: readonly LibraryCategory[] = [
   {
     slug: "tanakh",
     name: "Tanakh",
@@ -172,4 +173,16 @@ export const LIBRARY_ROOTS: readonly LibraryCategory[] = [
     books: [],
     children: [],
   },
+];
+
+// Only source-reviewed books are placed, preserving the existing category order.
+const reviewedGroups = new Map<string,{name:string;religions:Religion[];books:string[]}>();
+for(const work of DXT_EXACT_REVIEWED_BOOKS){
+  const group=reviewedGroups.get(work.category)??{name:work.categoryTitle,religions:[...work.religions] as Religion[],books:[]};
+  group.books.push(...work.books.map(book=>book.slug));
+  reviewedGroups.set(work.category,group);
+}
+export const LIBRARY_ROOTS: readonly LibraryCategory[]=[
+  ...BASE_LIBRARY_ROOTS.map(root=>({...root,books:[...root.books,...(reviewedGroups.get(root.slug)?.books??[])]})),
+  ...Array.from(reviewedGroups).filter(([slug])=>!BASE_LIBRARY_ROOTS.some(root=>root.slug===slug)).map(([slug,group])=>({...group,slug,children:[]})),
 ];

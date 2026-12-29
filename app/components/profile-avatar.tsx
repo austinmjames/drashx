@@ -8,8 +8,8 @@ export function AvatarImage({ src, className, variant = "default" }: { src: stri
   return <img src={src} alt="" width={96} height={96} decoding="sync" fetchPriority="low" draggable={false} data-avatar="custom" className={`inline-block shrink-0 ${variant === "navigation" ? "" : "rounded-full bg-fg-primary/10"} ${className}`} />;
 }
 /** Someone's avatar, or the plain default: their initial if there is one, else a person. */
-export function ProfileAvatar({ style, className = "size-8", fallback, variant = "default" }: { style: Avatar | null | undefined; className?: string; fallback?: string; variant?: "default" | "navigation" }) {
+export function ProfileAvatar({ style, className, fallback, variant = "default" }: { style: Avatar | null | undefined; className?: string; fallback?: string; variant?: "default" | "navigation" }) {
   const avatar = parseAvatar(style);
-  if (avatar) return <AvatarImage src={avatarSrc(avatar, variant)} className={className} variant={variant} />;
-  return <span aria-hidden="true" data-avatar="default" className={`inline-flex shrink-0 items-center justify-center rounded-full bg-fg-primary/10 font-semibold text-fg-secondary ${className}`}>{fallback || <semanticIcons.profile className="size-1/2" />}</span>;
+  if (avatar) return <AvatarImage src={avatarSrc(avatar, variant)} className={className ?? (variant === "navigation" ? "size-6" : "size-8")} variant={variant} />;
+  return <span aria-hidden="true" data-avatar="default" className={`inline-flex shrink-0 items-center justify-center rounded-full bg-fg-primary/10 font-semibold text-fg-secondary ${className ?? "size-8"}`}>{fallback || <semanticIcons.profile className="size-1/2" />}</span>;
 }

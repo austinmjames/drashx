@@ -5,16 +5,16 @@ import { cache } from "react";
 import { currentUser } from "@/lib/supabase/server";
 import { parseVerseNumbering } from "./verse-numbering";
 import { projectAccessFor } from "@/lib/project-access";
-import { loadOwnProjectMemberships } from "@/lib/project-membership";
+import { loadOwnProjectMembershipDirectory } from "@/lib/project-membership";
 import { parseProjectBadge, type ProjectBadgeStyle } from "./project-badge";
 import type { ReaderProject } from "@/lib/project-passage";
 
 /** Only the signed-in reader's visible project names and routes. Never seeds or accepts invites. */
-export const currentReaderProjectDirectory = cache(async (): Promise<{ projects: ReaderProject[]; badgesReady: boolean }> => {
+export const currentReaderProjectDirectory = cache(async (): Promise<{ projects: ReaderProject[]; badgesReady: boolean; emptyConfirmed:boolean }> => {
   const { supabase, user } = await currentUser();
-  if (!supabase || !user) return { projects: [], badgesReady: false };
-  const membership = await loadOwnProjectMemberships(supabase, user.id);
-  if (!membership?.length) return { projects: [], badgesReady: false };
+  if (!supabase || !user) return { projects: [], badgesReady: false, emptyConfirmed:false };
+  const {rows:membership,loaded} = await loadOwnProjectMembershipDirectory(supabase, user.id);
+  if (!membership.length) return { projects: [], badgesReady: false, emptyConfirmed:loaded };
   const roles = new Map(membership.map(row => {
     const access = projectAccessFor(row);
     const canWrite = access.canEditProject || access.allows("add_commentary") || access.allows("edit_commentary") || access.allows("edit_translation");
@@ -61,6 +61,7 @@ export const currentReaderProjectDirectory = cache(async (): Promise<{ projects:
       reviewAttention: attention.error ? undefined : counts.get(id) ?? 0,
     })),
     badgesReady: ids.length > 0 && !badges.error,
+    emptyConfirmed:false,
   };
 });
 

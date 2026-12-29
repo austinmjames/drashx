@@ -37,6 +37,15 @@ export function ImportReviewClient({pro,slug,projectTitle,allowed,defaultNumberi
  const busy=pending||committing||undoing||opening;
  const request=useRef<AbortController|null>(null),input=useRef<HTMLInputElement|null>(null),heading=useRef<HTMLHeadingElement|null>(null);
  useEffect(()=>()=>request.current?.abort(),[]);
+ // Wait for React to commit the successful preview, then put its heading and
+ // preview-only status below the sticky header, above the mobile navigation.
+ // No jump on canceled/failed requests or while paging an existing review;
+ // a completed review with flagged rows is still a useful preview.
+ useEffect(()=>{
+   if(!review||!heading.current)return;
+   heading.current.focus({preventScroll:true});
+   heading.current.scrollIntoView({block:"start",inline:"nearest",behavior:"instant"});
+ },[review]);
  function change(pick:()=>void){if(committing||undoing)return;setConfirm(false);applyRequest.current=null;setMutationError("");request.current?.abort();request.current=null;setPending(false);setReview(null);setError("");setFilter("all");setPage(0);pick();}
  function loadPart(parts:ExchangePart[],index:number){setPart(index);setFile(new File([parts[index].csv],"translation.csv",{type:"text/csv"}));}
  async function choose(next:File|null){
@@ -62,7 +71,7 @@ export function ImportReviewClient({pro,slug,projectTitle,allowed,defaultNumberi
    const data=await res.json().catch(()=>null);
    if(controller.signal.aborted)return;
    if(!res.ok||!validReview(data?.review)||data.review.kind!==kind||data.review.numbering!==numbering){setError(typeof data?.error==="string"?data.error:"Could not review the file. No changes were made.");return;}
-   setReview(data.review);applyRequest.current=crypto.randomUUID();setConfirm(false);setMutationError("");requestAnimationFrame(()=>heading.current?.focus({preventScroll:true}));
+   setReview(data.review);applyRequest.current=crypto.randomUUID();setConfirm(false);setMutationError("");
   }catch{if(!controller.signal.aborted)setError("Could not review the file. Check your connection and try again.");}
   finally{if(request.current===controller){setPending(false);request.current=null;}}
  }
@@ -124,7 +133,7 @@ export function ImportReviewClient({pro,slug,projectTitle,allowed,defaultNumberi
   </section>}
   {mutationError&&<StatusNotice tone="error">{mutationError}</StatusNotice>}
   {review&&<section aria-labelledby="import-review-title" className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-4">
-   <h2 ref={heading} tabIndex={-1} id="import-review-title" className="text-lg font-semibold">Import review</h2>
+   <h2 ref={heading} tabIndex={-1} id="import-review-title" className="scroll-mt-[calc(var(--site-header-height,4rem)+1rem)] text-lg font-semibold">Import review</h2>
    <p role="status" className="text-sm font-medium">Preview only. No writing has been changed.</p>
    <p className="text-xs text-fg-secondary"><bdi>{review.projectTitle}</bdi> · {review.kind==="commentary"?"Commentary":"English (en)"} · {verseNumberingName(review.numbering)}</p>
    <dl className="grid grid-cols-2 gap-2 rounded-xl bg-canvas p-3 text-sm sm:grid-cols-5">{[["Rows",review.totalRows],["Ready",review.ready],["Conflicts",review.needsReview],["Duplicates",review.rows.filter(r=>r.status==="duplicate").length],["Errors",review.invalid]].map(([label,value])=><div key={label}><dt className="text-xs text-fg-secondary">{label}</dt><dd className="font-semibold tabular-nums">{value}</dd></div>)}</dl>

@@ -8,7 +8,7 @@ import { readerPositionAge, readerPositionAnchor, serializeReaderPosition } from
 import { sameReaderCollection } from "@/lib/library";
 import { StatusNotice } from "@/app/components/status-notice";
 import { pageTitleRowClass } from "@/app/components/page-back-link";
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, useMemo, type ReactNode } from "react";
+import { startTransition, useCallback, useEffect, useLayoutEffect, useRef, useState, useMemo, type ReactNode } from "react";
 import { PROJECT_READER_SELECTION, READER_VISIBLE_REFERENCE, projectPassageHref, publicPassageHref } from "@/lib/project-passage";
 import { ChapterArticleActions, VerseCard, useChapterRegistration } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
 import { loadAdjacentProjectChapter } from "@/app/projects/[slug]/commentary/[book]/[chapter]/chapter-batch";
@@ -121,7 +121,7 @@ export function Reader({
   const loadedKeys = useRef(new Set([`${initial.slug}:${initial.chapter}`]));
   const loading = useRef({ prev: false, next: false });
   const stalled = useRef({ prev: false, next: false });
-  const scrollAdjust = useRef<{key:string; top:number}|null>(null);
+  const scrollAdjust = useRef<{key:string; /** Distance from the top of the page, so scrolling while a chapter loads does not count as movement. */ offset:number}|null>(null);
   const prependSelection = useRef<{key:string; y:number}|null>(null);
   const lastScroll = useRef(0);
   const readingForward = useRef(true);
@@ -183,13 +183,14 @@ export function Reader({
 
   useIsoLayoutEffect(() => {
     if (scrollAdjust.current == null) return;
-    const {key,top}=scrollAdjust.current;
-    scrollAdjust.current=null;
+    const {key,offset}=scrollAdjust.current;
     const root=rootRef.current;
     const anchor=root?.querySelector<HTMLElement>(`[data-reader-key="${CSS.escape(key)}"] [data-reader-chapter-intro]`);
     if(anchor) {
-      const delta=anchor.getBoundingClientRect().top-top;
+      const delta=anchor.getBoundingClientRect().top+window.scrollY-offset;
       if(delta) window.scrollBy({top:delta,behavior:"instant"});
+      // Hold on until the previous chapter is in place; the next one may arrive first.
+      scrollAdjust.current=pending.prev?{key,offset:offset+delta}:null;
       const header=root?.querySelector<HTMLElement>("[data-reader-sticky-header]");
       const heading=anchor.parentElement?.querySelector<HTMLElement>("[data-reader-chapter-heading]:not([data-reader-heading-hidden])");
       // Prepending above a directly opened chapter can expose its formerly
@@ -214,22 +215,25 @@ export function Reader({
       if (direction !== "prev") return;
       const key = `${edge.slug}:${edge.chapter}`;
       const anchor = rootRef.current?.querySelector<HTMLElement>(`[data-reader-key="${CSS.escape(key)}"] [data-reader-chapter-intro]`);
-      if (anchor) scrollAdjust.current = { key, top: anchor.getBoundingClientRect().top };
+      if (anchor) scrollAdjust.current = { key, offset: anchor.getBoundingClientRect().top + window.scrollY };
     };
     loading.current[direction] = true;
     stalled.current[direction] = false;
     holdPreviousAnchor();
     setPending(current => ({ ...current, [direction]: true }));
     if (retry) setErrors(current => ({ ...current, [direction]: false }));
+    let placed = false;
     try {
-      let chapter:ReaderChapter;
+      let chapter:ReaderChapter, register: (() => void) | undefined;
       if(project){
         const data=await loadAdjacentProjectChapter({slug:project,book:target.slug,chapter:String(target.chapter)});
         chapter=data.chapter;
         if (rootRef.current?.closest("[data-studio-sheet-active]") || !sameReaderCollection(edge.slug, chapter.slug)) return;
         const key=`${chapter.slug}:${chapter.chapter}`;
-        registerChapter(key,{panels:data.panels,introductionPanel:data.introductionPanel});
-        setAdjacent(before=>({...before,[key]:data}));
+        register=()=>{
+          registerChapter(key,{panels:data.panels,introductionPanel:data.introductionPanel});
+          setAdjacent(before=>({...before,[key]:data}));
+        };
       }else{
         const response=await fetch(`/api/read/${target.slug}/${target.chapter}`);
         if(!response.ok) throw new Error("Could not load that chapter.");
@@ -240,23 +244,32 @@ export function Reader({
       // Mark it before React commits so observer callbacks cannot reissue it.
       loadedKeys.current.add(targetKey);
       loadedKeys.current.add(`${chapter.slug}:${chapter.chapter}`);
-      setChapters((current) => {
-        if (current.some((item) => item.slug === chapter.slug && item.chapter === chapter.chapter)) {
-          return current;
-        }
-        return direction === "next" ? [...current, chapter] : [chapter, ...current];
+      // A project chapter can still be waiting for its code. A transition keeps the page as it is
+      // until the chapter is ready; without it the reader blanks and loses the reading position.
+      holdPreviousAnchor();
+      startTransition(() => {
+        register?.();
+        setChapters((current) => {
+          if (current.some((item) => item.slug === chapter.slug && item.chapter === chapter.chapter)) {
+            return current;
+          }
+          return direction === "next" ? [...current, chapter] : [chapter, ...current];
+        });
+        setPending(current => ({ ...current, [direction]: false }));
       });
+      placed = true;
     } catch {
       // A true failure stays put until the reader explicitly retries. Scroll
       // callbacks must not keep starting the same failed request.
       stalled.current[direction] = true;
       setErrors(current => ({ ...current, [direction]: true }));
     } finally {
-      // Keep the existing chapter at the same screen position as the previous
-      // placeholder is replaced by content, a retry, or nothing.
-      holdPreviousAnchor();
       loading.current[direction] = false;
-      setPending(current => ({ ...current, [direction]: false }));
+      if (!placed) {
+        // Keep the existing chapter in place as the placeholder becomes a retry, or nothing.
+        holdPreviousAnchor();
+        setPending(current => ({ ...current, [direction]: false }));
+      }
     }
   },[project,registerChapter]);
 

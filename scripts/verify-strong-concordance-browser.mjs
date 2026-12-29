@@ -22,6 +22,7 @@ try{
    await db.query("insert into public.verse_tokens(verse_id,position,surface,lemma,root,gloss,lexicon_id) values($1,0,$2,$3,$4,$5,$6),($1,1,$2,$3,$4,$5,$7)",[row.id,verse.original.split(/\s+/)[0],work==="tanakh"?"רֵאשִׁית":"λόγος",null,"Synthetic exact gloss",strong,strong+" · "+(work==="tanakh"?"H999995":"G999994")]);
    // Deliberate opposite-language corrupted token must never cross corpora.
    if(work==="nt")await db.query("insert into public.verse_tokens(verse_id,position,surface,lexicon_id) values($1,2,'Decoy','H999997')",[row.id]);
+   if(work==="tanakh"&&verse.number===1)await db.query("insert into public.verse_tokens(verse_id,position,surface,lemma,gloss,lexicon_id) values($1,2,'בְּרֵאשִׁית','רֵאשִׁית','the first','H7225')",[row.id]);
   }
  }
  // A noncanonical work of the same language is deliberately not eligible in the UI.
@@ -62,6 +63,15 @@ try{
  assert(b.matches.every(x=>x.book==="genesis"));assert.equal((await data("G999996")).matches.length,3);
  assert.equal((await data("H999999")).matches.length,0);
  assert.equal((await fetch(base+"/api/search/concordance",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({id:"H1/G1"})})).status,400);
+ const lexicalData=async(query)=>{const res=await fetch(base+"/api/search/strongs-lexicon",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({query})});return {status:res.status,body:await res.json(),cache:res.headers.get("cache-control")};};
+ const beforeText=metadataScoped;
+ for(const [term,id] of [["רֵאשִׁית","H7225"],["בראשית","H7225"],["bereshit","H7225"],["λογου","G3056"],["logos","G3056"],["faith","G4102"]]){
+  const r=await lexicalData(term);assert.equal(r.status,200);assert.equal(r.body.matches[0].id,id);assert.match(r.cache,/no-store/);
+ }
+ assert.equal((await lexicalData("xyzzyqzx")).body.total,0);
+ assert.equal((await lexicalData("H 0000")).status,400);
+ assert.equal((await lexicalData("x".repeat(81))).status,400);
+ assert.equal(metadataScoped,beforeText,"text search uses only the bundled index, never verse-token metadata queries");
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
  for(const [width,scheme] of [[320,"dark"],[390,"light"],[768,"dark"],[1280,"light"]]){
   const page=await browser.newPage({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,colorScheme:scheme});
@@ -83,7 +93,25 @@ try{
   await input.fill("g999996");await input.press("Enter");
   await page.getByRole("heading",{name:"G999996 · Greek New Testament"}).waitFor();
   assert(await page.locator('p[lang="grc"][dir="ltr"]').first().isVisible());
-  console.log(width+"px "+scheme+": exact Hebrew/Greek lookup, distinct paging, direction, public jump and no overflow PASS");
+  await input.fill("בראשית");await input.press("Enter");
+  await page.getByRole("heading",{name:"Best matches"}).waitFor();
+  const lexical=page.getByRole("region",{name:"Lexical search results"});
+  await lexical.getByText("Attested word form",{exact:true}).waitFor();
+  assert(await lexical.locator('bdi[lang="he"][dir="rtl"]').first().isVisible());
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+  const match=lexical.getByRole("link",{name:/H7225/}).first();
+  assert.equal(await match.getAttribute("href"),"/search/concordance?id=H7225");
+  await match.click();await page.getByRole("heading",{name:"H7225 · Hebrew Bible"}).waitFor();
+  await page.getByText("1 verse on this page",{exact:true}).waitFor();
+  await page.getByRole("link",{name:/Genesis 1:1/}).waitFor();
+  await input.fill("logos");await input.press("Enter");
+  await page.getByRole("heading",{name:"Best matches"}).waitFor();
+  assert(await page.locator('bdi[lang="grc"][dir="ltr"]').first().isVisible());
+  await lexical.getByRole("link",{name:/G3056/}).first().waitFor();
+  await input.fill("xyzzyqzx");await input.press("Enter");await page.getByText("No matches",{exact:true}).waitFor();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+
+  console.log(width+"px "+scheme+": exact IDs, Hebrew/Greek spelling, transliteration, no match, distinct paging, direction, public jump and no overflow PASS");
   await page.close();
  }
  const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
@@ -93,11 +121,18 @@ try{
  await page.getByText("Strong’s H999997",{exact:true}).waitFor();
  await global.press("Enter");
  await page.getByRole("heading",{name:"H999997 · Hebrew Bible"}).waitFor();
- failed=true;await page.getByRole("searchbox",{name:/^Strong’s number/}).fill("G999996");await page.getByRole("button",{name:"Search",exact:true}).click();
- await page.getByText("The concordance index is unavailable. Try again when connected.",{exact:true}).waitFor();
+ failed=true;const exactSearch=page.getByRole("search",{name:"Strong’s concordance",exact:true});await exactSearch.getByRole("searchbox").fill("G999996");await exactSearch.getByRole("button",{name:"Search",exact:true}).click();
+ try{await page.getByRole("status").filter({hasText:"The concordance index is unavailable. Try again when connected."}).waitFor();}catch(e){console.log("UNAVAILABLE INDEX DIAGNOSTIC",page.url(),await page.locator("main:visible").allTextContents(),await page.getByRole("searchbox",{name:/^Strong’s number/}).inputValue());throw e;}
  failed=false;await page.getByRole("button",{name:"Try again",exact:true}).click();await page.getByRole("heading",{name:"G999996 · Greek New Testament"}).waitFor();
- await page.getByRole("searchbox",{name:/^Strong’s number/}).fill("H999999");await page.getByRole("button",{name:"Search",exact:true}).click();
+ await exactSearch.getByRole("searchbox").fill("H999999");await exactSearch.getByRole("button",{name:"Search",exact:true}).click();
  await page.getByText("No indexed verses for H999999.",{exact:true}).waitFor();
+ let lexicalCalls=0;await page.route("**/api/search/strongs-lexicon",async r=>{lexicalCalls++;if(lexicalCalls===1)await r.fulfill({status:503,body:"Unavailable"});else await r.continue();});
+ const textInput=page.getByRole("searchbox",{name:/^Strong’s number/});await textInput.fill("bereshit");
+ await page.waitForTimeout(200);assert.equal(lexicalCalls,0,"typing does not send a lexicon request");
+ await textInput.press("Enter");await page.getByRole("status").filter({hasText:"Lexical search is unavailable. Try again when connected."}).waitFor();
+ await page.getByRole("button",{name:"Try again",exact:true}).click();
+ await page.getByRole("link",{name:/H7225/}).first().waitFor();assert.equal(lexicalCalls,2,"one explicit retry");
+
  await page.goto(base+"/read/genesis/1?v=1&resume=0");
  await page.locator('[id="Gen.1.1"] button[data-word-study]').first().click();
  const wordLink=page.getByRole("link",{name:"H999997",exact:true});await wordLink.waitFor();

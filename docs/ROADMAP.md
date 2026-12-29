@@ -30,6 +30,7 @@
 [2][p3] [In Progress] #059 (x1): Follow and unfollow from public profiles
 [2][p3] [Backlog] #060 (x1): Invite a user to a project from profile
 [2][p3] [Backlog] #061 (x1): Rename original-size toggle to translation size
+[2b][p1] [In Progress] #813 (x1): Contextual project milestones and optional growth reminders
 [2b][p2] [Done:2026-12-24] #010 (x1): SEO, analytics, previews, and monitoring
 [2b][p2] [Planned] #026 (x2): Reserve handles and footer social links
 [2b][p3] [Planned] #015 (x1): Share commentary to social platforms

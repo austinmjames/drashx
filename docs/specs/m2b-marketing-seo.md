@@ -105,3 +105,10 @@ Added Dec 12, 2026 (Austin). After core functionality is in (R1–R6).
 ## #243 — Public release RSS
 
 GrokBot can propose one concise entry in `data/public-releases.ts` through the normal reviewed release workflow. Use only verified production changes and public copy; never copy the engineering changelog or private ticket details. Use an unused stable, URL-safe version ID, ISO date (`YYYY-MM-DD`), display date, plain-text title and summary, and short highlights. Add the newest entry first. The public changelog and RSS are rendered from this file; neither a draft nor a branch publishes a release. Check the feed entry and its changelog anchor on the verified build. Do not enable any separate social posting.
+
+
+## #813 — Contextual project milestones
+
+On a stable project details page only, offer eligible project owners collaboration/publication review after seven days and three retained commentary entries, articles or edited verses. A 30-commentary-entry threshold triggers optional support guidance, regardless of coverage or readiness; where public and support is available but no link exists, authorized project admins may add one. A 10-entry share reminder may open the existing review flow for an actual authored note only with the corresponding capability and no existing visible commentary share. Never auto-send, publish, charge, or infer a book is complete. The same export action reads Preview & export once commentary exists, without new restrictions.
+
+Use existing progress counts and capability checks. No new analytics, visitor identifiers, or event trail. Private per-account/project/milestone explicit preferences (migration `20261228181000_project_milestone_preferences.sql`) snooze for seven UTC calendar days or dismiss permanently, with a common cooldown across project reminders. Fail closed without successful preference and permission checks. Show only on Details, never on initial creation/status, in editing fields, during another dialog, or on hidden/pending routes. Shared ModalDialog, keyboard/close, 44px targets and actual responsive checks per #332. No public activation from this feature.

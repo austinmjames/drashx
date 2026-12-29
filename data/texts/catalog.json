@@ -5046,6 +5046,42 @@
         114
       ],
       "verses": 6
+    },
+    {
+      "osis": "Didache",
+      "slug": "didache",
+      "title": "Didache",
+      "abbreviation": "Didache",
+      "sortOrder": 1,
+      "work": "didache",
+      "direction": "ltr",
+      "languageCode": "grc",
+      "translationTitle": "DrashX Translation (DXT 2026)",
+      "license": "cc-by-sa-4.0",
+      "attribution": "James Tauber and Seumas Macdonald, Open Apostolic Fathers v1.0 (2019), corrected Lake Greek edition, CC BY-SA 4.0. Source revision a07f9207902d2a7a88aa3e7c8fb3671d7ef6f0ff.",
+      "editable": false,
+      "translationLicense": "public-domain",
+      "translationAttribution": "DrashX Translation (DXT 2026). Owner-released public-domain English rendering; original witness credited separately.",
+      "translationEditable": true,
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "verses": 100
     }
   ],
   "works": [
@@ -5077,6 +5113,21 @@
         "attribution": "Translation by Talal Itani, ClearQuran.com, Allah Edition, October 9, 2026. CC BY-ND 4.0.\n#===================================================================\n# Name: Clear Quran (Allah Edition)\n# Translator: Talal Itani\n# Language: English\n# Last Update: October 9, 2026\n# Source: https://ClearQuran.com\n# License: CC BY-ND 4.0 (https://creativecommons.org/licenses/by-nd/4.0/)\n#===================================================================",
         "sourceUrl": "https://clearquran.com/download/",
         "editable": false
+      }
+    },
+    {
+      "slug": "didache",
+      "original": {
+        "license": "cc-by-sa-4.0",
+        "attribution": "James Tauber and Seumas Macdonald, Open Apostolic Fathers v1.0 (2019), corrected Lake Greek edition, CC BY-SA 4.0. Source revision a07f9207902d2a7a88aa3e7c8fb3671d7ef6f0ff.",
+        "sourceUrl": "https://doi.org/10.5281/zenodo.2555673",
+        "editable": false
+      },
+      "translation": {
+        "license": "public-domain",
+        "attribution": "DrashX Translation (DXT 2026). Owner-released public-domain English rendering; original witness credited separately.",
+        "sourceUrl": "https://www.drashx.com/legal/attributions",
+        "editable": true
       }
     }
   ]

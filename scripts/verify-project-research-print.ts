@@ -34,6 +34,13 @@ assert(titles.join("").includes("&lt;script&gt;")&&titles.join("").includes("586
 assert(titles[0].includes("Opinion A")&&titles[1].includes("Opinion B"),"differing opinions stay with their events");
 for(const text of ["What happened","Date uncertain"]){assert(!titles.join("").includes(text));assert(full.includes(text));}
 assert(!full.includes("Citation"));assert.match(printTimelineSources(timeline).join(""),/Citation[\s\S]*Other dates are the author’s own/u);
+const sequence=printProjectTimeline({id:"s",title:"Creation sequence",events:[{...event,title:"Day 1: Light",modern:"Creation Week — Day 1 (literary/traditional)",hebrew:"",periodLabel:"Creation Week — Day 1 (literary/traditional)"},{...event,title:"Day 2: Expanse",modern:"Undated",hebrew:""},{...event,title:"Literary tradition",modern:"Timeless / Parabolic",hebrew:""},{...event,title:"Early reception",modern:"c. 45–100 CE",hebrew:"c. 3805–3861 AM",periodLabel:"Early Christian reception"}]},"full");
+const dateCol=(html:string)=>html.split('<div class="timeline-body">')[0];
+assert.match(dateCol(sequence[0]),/>Day 1</u);assert(!dateCol(sequence[0]).includes("Creation Week"));assert(sequence[0].includes("Creation Week"));
+assert.match(dateCol(sequence[1]),/>Day 2</u);
+assert.match(dateCol(sequence[2]),/>Undated</u);assert(sequence[2].includes("Timeless / Parabolic"));
+assert.match(dateCol(sequence[3]),/c\. 45–100 CE/u);assert.match(dateCol(sequence[3]),/c\. 3805–3861 AM/u);assert(!dateCol(sequence[3]).includes("Early Christian reception"));
+
 const same=printProjectTimeline({...timeline,events:[event,event]},"titles");assert.equal(same.length,3);assert.equal(same.join("").split("Opinion A").length,2,"a shared label is said once");
 
 const dates=(startYear:number|null,endYear=startYear,hebrewYear:number|null=null,approximate=false)=>{const d=printedTimelineDates({...emptyEvent("x"),startYear,endYear,hebrewYear,approximate});return [d.modern,d.hebrew].filter(Boolean).join(" | ");};

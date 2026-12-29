@@ -11,14 +11,15 @@ import { loadExportData, loadExportProject } from "@/lib/project-export-data";
 import { hasPrintableChapter, parseExportOptions } from "@/lib/project-export-options";
 import { sectionsForPrint } from "@/lib/project-export-content";
 import { exportOutline } from "@/lib/export-outline";
-import { describePreflight, exportPreflight, selectedBookIds } from "@/lib/export-preflight";
+import { contentPreflight, describePreflight, encodeNotices, exportPreflight, overflowProblem, pageNotices, pagePlace, problemPlaces, selectedBookIds } from "@/lib/export-preflight";
+import { ExportProblem } from "@/lib/export-problem";
 import { withBookApparatus } from "@/lib/book-apparatus";
 import { readProjectDocument } from "@/lib/project-tools-server";
 import { composeProjectEpub } from "@/lib/epub-export";
 import { composeProjectWord } from "@/lib/word-export";
 import { ExchangeWriteError, writeScriptureExchange } from "@/lib/scripture-exchange";
 import { writeZip } from "@/lib/zip-writer";
-import { composeProjectPdf, ExportCapacityError } from "@/lib/project-export-pdf";
+import { composeProjectPdf, ExportCapacityError, type PageFinding } from "@/lib/project-export-pdf";
 
 export const maxDuration = 60;
 
@@ -103,9 +104,12 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
     const books = access.books.map(book=>({...book,title:displayExportBook(book,naming)}));
     const project = await loadExportData(access.supabase,access.project,books,options,options.numbering === "project" || !options.numbering ? access.numbering : options.numbering);
     // Warnings are for the preview only; they never enter the PDF or its notices.
+    const numbering = options.numbering === "project" || !options.numbering ? access.numbering : options.numbering;
     const advice = describePreflight(exportPreflight(project, options), selectedBookIds(options).map(id => books.find(book => book.id === id)?.title));
     project.chapters = project.chapters.filter(chapter => hasPrintableChapter(chapter, options));
     if (!project.chapters.length) return reply({error:advice.blocking ?? "No printable verses or notes match this range and selection."},422);
+    const context = {slug, numbering, options};
+    const contentWarnings = body.intent === "outline" ? [] : contentPreflight(project, context, access.books);
     // A chosen bibliography that cannot be read stops the export; it is never left out quietly.
     const saved = options.bibliography ? await readProjectDocument(access.supabase,access.project.id,"sources") : null;
     if (options.bibliography && !saved) return reply({error:"Your saved sources could not be loaded. Try again, or turn off the bibliography."},503);
@@ -131,19 +135,27 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
     }
     const result = await composeProjectPdf(withBookApparatus(sectionsForPrint(project,options),options,sources),options,true);
     if(project.researchAppendices?.length&&!await researchAppendicesUnchanged(access.supabase,access.project.id,project.researchAppendices))return reply({error:"A selected research artifact changed during preview. Build the preview again."},409);
-    if (!result.pdf) return reply({pageCount:result.pageCount,warning:result.warning,notices:project.notices,warnings:advice.warnings});
+    const placeOf = (finding: PageFinding) => pagePlace(finding, project, context);
+    const overflow = overflowProblem(result.findings, placeOf);
+    if (overflow) throw overflow;
+    const warnings = [...advice.warnings, ...contentWarnings, ...pageNotices(result.findings, placeOf)];
+    if (!result.pdf) return reply({pageCount:result.pageCount,warning:result.warning,notices:project.notices,warnings});
     if (result.pdf.byteLength > 4_250_000) return reply({error:"The PDF is too large for one download. Export a smaller range.",pageCount:result.pageCount},413);
     return new Response(new Uint8Array(result.pdf),{headers:{
       ...privateHeaders, "Content-Type":"application/pdf", "Content-Disposition":`inline; filename="${file}-${result.warning ? "print" : "kdp"}.pdf"`,
       "X-DrashX-Pages":String(result.pageCount),
       ...(result.warning ? {"X-DrashX-KDP-Warning":encodeURIComponent(result.warning)} : {}),
       "X-DrashX-Export-Notices":encodeURIComponent(JSON.stringify(project.notices)),
-      "X-DrashX-Export-Warnings":encodeURIComponent(JSON.stringify(advice.warnings)),
+      "X-DrashX-Export-Warnings":encodeNotices(warnings),
     }});
   } catch(error) {
     if (error instanceof ExchangeWriteError) return reply({error:error.message},422);
+    if (error instanceof ExportProblem) {
+      const places = error.details.places?.map(place => ({...place,...(place.href && !place.href.startsWith("/") ? {href:`/projects/${encodeURIComponent(slug)}/${place.href}`} : {})}));
+      return reply({error:error.message,...problemPlaces(places),...(error.details.unavailable ? {unavailable:error.details.unavailable} : {})},error.details.status ?? 422);
+    }
     if (error instanceof ExportCapacityError) return reply({error:error.message},429);
-    if (error instanceof Error && /^(?:A selected research artifact|A book page reference|A selected book page|A paragraph or its footnotes|This export is more than|The preview could not)/.test(error.message)) return reply({error:error.message},422);
+    if (error instanceof Error && /^(?:A book page reference|A selected book page)/.test(error.message)) return reply({error:error.message},422);
     return reply({error:"The export could not be built. Try a smaller range or try again later."},500);
   }
 }

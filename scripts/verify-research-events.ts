@@ -27,7 +27,7 @@ async function main(){
  const [early]=await loadResearchPrintAppendices(db([copy,copyResearchEvent(uuid.replace(/1$/u,"2"),before.id)!]),1,["timeline:"+uuid],layout);
  assert.match(early.blocks[0],/Before creation/);assert(early.blocks[0].includes(before.title)&&!early.blocks[1].includes("Before creation"),"events before creation come first");
 
- await assert.rejects(loadResearchPrintAppendices(db([{...copy,catalogId:"event:invented"}]),1,["timeline:"+uuid],layout),/unverified event/);
+ await assert.rejects(loadResearchPrintAppendices(db([{...copy,catalogId:"event:invented"}]),1,["timeline:"+uuid],layout),/no verified source/);
  const snapshot=(catalogId:string)=>{const {title,group,opinion,startYear,endYear,hebrewYear,approximate}=copy,rest={title,group,opinion,startYear,endYear,hebrewYear,approximate};return {title:"T",sourceRevision:1,catalogVersion:catalogVersion(),events:[{...rest,catalogId}]};};
  const shown=decodeResearchSnapshot("timeline",snapshot(copy.catalogId!));assert(shown?.kind==="timeline"&&/Nicholson/.test(shown.events[0].attribution));assert.equal(decodeResearchSnapshot("timeline",snapshot("event:invented")),null);
  assert.equal(usedResearch([{events:[copy,copy]}]).length,1);

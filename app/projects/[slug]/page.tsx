@@ -1,3 +1,4 @@
+import {NewProjectGuidance} from "@/app/components/new-project-guidance";
 import { DisclosureSummary } from "@/app/components/disclosure-summary";
 import { pageFrame } from "@/app/components/page-frame";
 import { SaveSelect } from "@/app/components/save-select";
@@ -45,6 +46,9 @@ import { readProjectVerseNumbering } from "@/lib/project-verse-numbering";
 import { VERSE_NUMBERINGS, verseNumberingName } from "@/lib/verse-numbering";
 import { AccessFields } from "./access-fields";
 import { ProjectProgress, type ProjectProgressData } from "./project-progress";
+import { ProjectMilestoneLoader } from "./project-milestone-loader";
+import { decodeManagedWorks } from "@/lib/public-work-publication";
+import { decodeManagedLinkShares } from "@/lib/link-share";
 import { ProFeaturePrompts } from "@/app/projects/pro-feature-prompts";
 import { ProjectLoading } from "@/app/components/project-loading";
 import { RedirectErrorToast, RedirectSuccessToast } from "@/app/components/action-toast";
@@ -172,6 +176,7 @@ async function ProjectDetail({
   const projectHasPublicPage=isOwner?publication?.published===true&&publication.enabled:!!publicPageHref&&/^\/published-projects\/[0-9a-f-]{36}$/.test(publicPageHref);
   const canManageShareLinks=isOwner&&(linkCapability?.data===true||Array.isArray(linkRows?.data)&&linkRows.data.length>0);
   const canManagePublicWorks=workCapability?.data===true||Array.isArray(workRows?.data)&&workRows.data.length>0;
+  const hasDashboardManagement=isAdmin||!!publication||canManageShareLinks||canManagePublicWorks;
   const wordContributions=wordResult.error?null:decodeProjectWordContributions(wordResult.data);
   const contributions=countResult.error?null:decodeProjectContributions(countResult.data);
   const unavailableWords=!!wordResult.error&&!["PGRST202","42883"].includes(wordResult.error.code??"")||!!wordResult.data&&!wordContributions;
@@ -202,7 +207,7 @@ async function ProjectDetail({
     : inviteError === "access" ? "The invitation may have changed, expired or been accepted. Refresh and try again."
     : null
   );
-  const openInvites = Boolean(inviteNotice || query.inviteCreated === "1" || query.inviteRevoked === "1" || query.usernameRequested==="1" || query.inviteAccessSaved==="1" || query.singleInviteCreated==="1" || mailStatus);
+  const openInvites = Boolean(query.openInvite==="1" || inviteNotice || query.inviteCreated === "1" || query.inviteRevoked === "1" || query.usernameRequested==="1" || query.inviteAccessSaved==="1" || query.singleInviteCreated==="1" || mailStatus);
   const [translationSettings, numbering, browseTradition,namedTranslations] = activeSection === "settings"
     ? await Promise.all([readProjectTranslationSettings(supabase, project.id), readProjectVerseNumbering(supabase, project.id),readProjectBrowseTradition(supabase,project.id),readNamedProjectTranslations(supabase,project.id)])
     : [null, null, null,undefined];
@@ -240,6 +245,14 @@ async function ProjectDetail({
 
       {activeSection === "details" ? (
         <section id="project-details" aria-label="Details" className="grid min-w-0 gap-4">
+      {isAdmin&&!progressError&&(Object.keys(query).length===0||(Object.keys(query).length===1&&query.tab==="details"))&&
+        <Suspense fallback={null}><ProjectMilestoneLoader projectId={project.id} slug={project.slug}
+          createdAt={project.created_at} isOwner={isOwner} isAdmin={isAdmin} memberCount={members?.length??null}
+          progress={progress} canPublish={publication?.enabled===true&&publication.detailsReady}
+          isPublic={projectHasPublicPage} workEnabled={workCapability?.data===true&&!workCapability.error}
+          linkEnabled={linkCapability?.data===true&&!linkCapability.error}
+          hasSharedWork={!!workRows?.error||!!linkRows?.error||decodeManagedWorks(workRows?.data).some(w=>w.kind==="commentary"&&w.visible)||decodeManagedLinkShares(linkRows?.data).some(w=>w.kind==="commentary"&&w.visible)}/>
+        </Suspense>}
       {query.inviteAccepted==="1"&&<RedirectSuccessToast message="You joined this project." parameter="inviteAccepted"/>}
       {error && !memberError ? (
         <StatusNotice tone="error">{projectError}</StatusNotice>
@@ -250,14 +263,14 @@ async function ProjectDetail({
       ) : query.created === "1" && canEdit ? (
         <RedirectSuccessToast message="Project created." parameter="created" />
       ) : null}
+      {query.created==="1"&&isOwner&&<NewProjectGuidance slug={project.slug}/>}
       {error && query.saveFailed === "1" ? <RedirectErrorToast message={projectError} parameter="saveFailed" /> : null}
       {query.publicationError==="1"&&<StatusNotice tone="error">Project visibility was not changed. Review the current details and try again.</StatusNotice>}
       {query.publicationSaved==="1"&&<RedirectSuccessToast message="Project visibility updated." parameter="publicationSaved"/>}
       {query.publicationIconSaved==="1"&&<RedirectSuccessToast message="Public project icon updated." parameter="publicationIconSaved"/>}
       {query.publicationIconError==="1"&&<RedirectErrorToast message="The public icon was not changed. Refresh and review it again." parameter="publicationIconError"/>}
-      <div data-project-dashboard className="grid min-w-0 items-start gap-3 sm:gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-      <div className="grid min-w-0 content-start gap-3 sm:gap-4">
-      <section aria-label="Project details" className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4">
+      <div data-project-dashboard className={`group/dashboard grid min-w-0 items-start gap-3 sm:gap-4 ${hasDashboardManagement?"lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]":"lg:has-[[data-project-latest-update]]:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]"}`}>
+      <section aria-label="Project details" className="grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4 lg:col-start-1 lg:row-start-1">
         <div className="grid min-w-0 grid-cols-[4.5rem_minmax(0,1fr)] items-start gap-2 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-4">
           <div data-project-identity-badge className="grid min-w-0 justify-items-center pt-1">
             {isOwner&&directory.badgesReady?<ProjectBadgeSettings slug={project.slug} name={project.title} saved={badge}/>:<ProjectBadge slug={project.slug} name={project.title} badge={badge} size="preview"/>}
@@ -275,16 +288,15 @@ async function ProjectDetail({
         <div data-project-context-actions className="flex min-w-0 flex-wrap items-center gap-2">
           <ProjectPublicPageLink href={publicPageHref}/>
           <PendingRouteLink href={`/projects/${encodeURIComponent(slug)}/export`} className={actionButtonClass("outlined")+" shrink-0"}>
-            <Download aria-hidden="true" className="size-4 shrink-0" /> Export
+            <Download aria-hidden="true" className="size-4 shrink-0" /> {typeof progress?.commentaries==="number"&&progress.commentaries>0?"Preview & export":"Export"}
           </PendingRouteLink>
         </div>
       </section>
-      <div data-project-core-progress className="min-w-0">
+      <ProjectLatestUpdate projectId={project.id} canManage={isAdmin} publicPath={publicPageHref}/>
+      <div data-project-core-progress className={`min-w-0 lg:col-start-1 lg:row-start-2 ${hasDashboardManagement?"":"lg:col-end-[-1]"}`}>
         <ProjectProgress progress={progressError ? null : progress as ProjectProgressData | null} slug={project.slug}/>
       </div>
-      </div>
-      <div data-project-management className="grid min-w-0 content-start gap-3">
-        <ProjectLatestUpdate projectId={project.id} canManage={isAdmin} publicPath={publicPageHref}/>
+      {hasDashboardManagement&&<div data-project-management className="grid min-w-0 content-start gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:group-has-[[data-project-latest-update]]/dashboard:row-span-1 lg:group-has-[[data-project-latest-update]]/dashboard:row-start-2">
         {(isAdmin||publication?.enabled||publication?.published||canManageShareLinks||canManagePublicWorks)&&<h2 className="sr-only">Sharing</h2>}
                 {isAdmin&&<ProjectAnnouncementManager projectId={project.id} slug={project.slug}/>}
         {publication&&<ProjectPublication slug={project.slug} value={publication} scope={publicScope}/>}
@@ -292,7 +304,7 @@ async function ProjectDetail({
           {canManageShareLinks&&<PendingRouteLink className="flex min-h-11 min-w-0 items-center gap-2 px-3 py-2 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring" href={"/projects/"+encodeURIComponent(project.slug)+"/link-share"}><span className="min-w-0 flex-1">Manage share links</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></PendingRouteLink>}
           {canManagePublicWorks&&<PendingRouteLink className="flex min-h-11 min-w-0 items-center gap-2 px-3 py-2 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring" href={"/projects/"+encodeURIComponent(project.slug)+"/publication"}><span className="min-w-0 flex-1">Manage public works</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></PendingRouteLink>}
         </section>}
-      </div>
+      </div>}
       </div>
         </section>
       ) : null}
