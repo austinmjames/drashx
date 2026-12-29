@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## Not yet released
+
+### Study notes and related verses on chapter pages
+Branch `claude/chapter-study-links` (#824, #241, #332, AUS-263). No migration. A public chapter ends with one closed row. Thirteen chapters have written notes, questions and a link to start a book; other Bible chapters list related verses, and Hebrew Bible chapters stay within the Hebrew Bible. A verse link such as `#Jer.17.8` now opens at that verse when followed inside the site. `/read` lets search engines follow it but stays out of results. Homepage collection links and the Read navigation link are unchanged. Check: `scripts/verify-chapter-studies-browser.mjs`.
+
 ## December 28, 2026
 
 ### PDF preview warnings
