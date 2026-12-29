@@ -4,6 +4,7 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {gunzipSync} from "node:zlib";
 import {entityIdPattern,type ResearchCatalog,type ResearchEntity,type ResearchEntitySummary,type EntityKind} from "@/lib/research-entities";
+import {encyclopediaEntry,indexEncyclopedia,searchEncyclopedia,type EncyclopediaSummary} from "@/lib/encyclopedia";
 import {additionalJerusalemPoint} from "@/lib/research-maps";
 const file=join(process.cwd(),"data","research","entities.json.gz");
 const pageSize=24;
@@ -57,10 +58,15 @@ export function researchEntitySearch(raw:unknown,kind:unknown,page:unknown){
 }
 
 /** Server-only search projection retains all source aliases for matching, not API display. */
-export function researchResourceEntities(raw:string):ResearchEntitySummary[]{
- const result=researchEntitySearch(raw,"all",1);
+export function researchResourceEntities(raw:string):EncyclopediaSummary[]{
+ const result=researchEncyclopediaSearch(raw,"all","all",1);
  return (result?.items??[]).map(item=>{
   const entity=readResearchEntity(item.id);
-  return entity?{...item,aliases:entity.aliases,forms:entity.forms}:item;
+  return entity?{...item,aliases:[...entity.aliases,...(encyclopediaEntry(item.id)?.aliases??[])],forms:entity.forms}:item;
  });
+}
+
+let encyclopediaIndex:ReturnType<typeof indexEncyclopedia>|null=null;
+export function researchEncyclopediaSearch(raw:unknown,kind:unknown,perspective:unknown,page:unknown){
+ return searchEncyclopedia(encyclopediaIndex??=indexEncyclopedia(researchCatalog().entities,summarize),raw,kind,perspective,page);
 }

@@ -15,6 +15,8 @@ import {readFileSync} from "node:fs";
 import {gunzipSync} from "node:zlib";
 import {createHash} from "node:crypto";
 import {additionalJerusalemPoint,dateLabel,filterMapPlaces,mapPlaces,mapPosition,naturalEarthSource,type MapRegion} from "../lib/research-maps";
+import {archaeologicalMapPlaces} from "../lib/archaeological-map-sites";
+import {parseDraft} from "../lib/map-draft";
 import {historicalEvents,narrativeSections} from "../lib/research-timelines";
 import type {ResearchCatalog} from "../lib/research-entities";
 import type {BookFile,TextCatalog} from "./text-types";
@@ -29,6 +31,37 @@ assert.deepEqual(derived.regions.map(r=>r.id),["levant","near-east","mediterrane
 for(const r of derived.regions){assert(r.width===800&&r.height>0&&r.paths.length>0&&r.lakes.length>0&&r.rivers.length>0);for(const p of [...r.paths,...r.lakes,...r.rivers]){assert(/^[MLZ0-9,.-]+$/.test(p));for(const match of p.matchAll(/(-?[0-9.]+),(-?[0-9.]+)/g))assert(Number(match[1])>=-0.1&&Number(match[1])<=r.width+0.1&&Number(match[2])>=-0.1&&Number(match[2])<=r.height+0.1);}}
 const research=JSON.parse(gunzipSync(readFileSync("data/research/entities.json.gz")).toString()) as ResearchCatalog;
 const places=mapPlaces(research.entities),levant=derived.regions[0];assert.equal(places.length,996);assert.equal(places.filter(p=>p.locations.length).length,491);
+const archaeological=archaeologicalMapPlaces(),combined=[...places,...archaeological];
+assert.equal(archaeological.length,23);
+assert.equal(archaeological.reduce((n,p)=>n+(p.archaeology?.phases.length??0),0),26);
+const qids=new Set(places.flatMap(p=>p.locations.map(l=>l.wikidataId)));
+assert.equal(new Set(archaeological.map(p=>p.locations[0].wikidataId)).size,23);
+assert.equal(new Set(archaeological.map(p=>JSON.stringify([p.locations[0].longitude,p.locations[0].latitude]))).size,23);
+assert(archaeological.every(p=>!qids.has(p.locations[0].wikidataId)));
+assert.equal(new Set(combined.map(p=>p.id)).size,combined.length);
+for(const p of archaeological){
+ assert(/^archaeology:Q[0-9]+$/.test(p.id)&&p.referenceCount===0&&p.geographyId===null&&p.locations.length===1);
+ assert(p.archaeology?.coordinateSource.license==="CC0-1.0");
+ assert(p.archaeology?.coordinateSource.url.includes("oldid="));
+ assert(p.archaeology?.phases.every(s=>Number.isInteger(s.startYear)&&Number.isInteger(s.endYear)&&s.startYear!==0&&s.endYear!==0&&s.startYear<=s.endYear&&s.dateCertainty==="approximate"&&s.sources.every(url=>url.startsWith("https://"))));
+ assert.deepEqual(parseDraft(JSON.stringify([{id:"11111111-1111-4111-a111-111111111111",catalogId:p.id,modernId:p.locations[0].modernId}])),[]);
+}
+assert.equal(filterMapPlaces(combined,levant,"Bishapur")[0].id,"archaeology:Q477898");
+assert.equal(archaeological.find(p=>p.name==="Tell Leilan")?.archaeology?.phases.length,2);
+assert(archaeological.find(p=>p.name==="Bishapur")!.archaeology!.phases[0].startYear>0);
+for(const [query,qid] of [["Ancient Jericho","Q2402267"],["Petra","Q5788"],["Gerasa (Jerash)","Q56072866"],["Byblos (Gebal)","Q173532"],["Ugarit (Ras Shamra)","Q191369"],["Delos","Q173148"],["Ostia Antica","Q1012797"],["Carthage","Q6343"]]) {
+ const site=archaeological.find(p=>p.id==="archaeology:"+qid)!;
+ assert(site,query);
+ assert(filterMapPlaces(combined,levant,query).some(p=>p.id===site.id),query);
+ assert(site.locations[0].longitude>=-180&&site.locations[0].longitude<=180&&site.locations[0].latitude>=-90&&site.locations[0].latitude<=90);
+}
+const ancientJericho=archaeological.find(p=>p.id==="archaeology:Q2402267")!;
+assert.deepEqual(ancientJericho.archaeology?.phases.map(p=>[p.startYear,p.endYear]),[[-9000,-7001],[-1550,-1550]]);
+assert(places.some(p=>p.name==="Jericho"&&p.locations.some(l=>l.wikidataId==="Q2460244")));
+const ostia=archaeological.find(p=>p.id==="archaeology:Q1012797")!;
+assert.deepEqual(ostia.archaeology?.phases.map(p=>[p.startYear,p.endYear]),[[-400,-301],[42,110]]);
+assert.equal(archaeological.find(p=>p.id==="archaeology:Q6343")?.archaeology?.phases[0].endYear,-146);
+
 const jerusalem=research.entities.find(e=>e.id==="place:e8580642996e05d0e06de50b")!;
 assert.equal(additionalJerusalemPoint(jerusalem)?.wikidataId,"Q213274");assert.equal(additionalJerusalemPoint({...jerusalem,id:"place:wrong"}),null);
 const pos=mapPosition(levant,additionalJerusalemPoint(jerusalem)!);assert(pos&&pos[0]>0&&pos[0]<levant.width&&pos[1]>0&&pos[1]<levant.height);

@@ -7,6 +7,22 @@ import {timelineEventKind,timelineEventKindLabels} from "../lib/timeline-event-k
 import {openingTradition} from "../lib/timeline-religion";
 const inventory=inventoryEvents(JSON.parse(readFileSync("data/research/event-inventory.json","utf8")) as EventInventory);
 const events=inDateOrder([...historicalEvents.map(e=>({id:e.id as string,title:e.title as string,startYear:e.startYear as number|null,endYear:e.endYear as number|null,approximate:"approximate" in e&&e.approximate,traditional:false,tradition:null as string|null,period:e.period as string|null,description:e.description as string,placeName:null as string|null,sources:[]})),...inventory]);
+const neutral=inventoryEvents(JSON.parse(readFileSync("data/research/world-history-events.json","utf8")) as EventInventory);
+assert.equal(neutral.length,99);
+assert(neutral.every(e=>e.tradition===null&&!e.theology&&!e.traditional&&e.sources.length));
+assert.equal(nearestEvent(inDateOrder([...events,...neutral]),parseYear("70 CE","common")!)?.id,"timeline:titus","a point date beats a longer interval containing the selected year");
+assert.equal(nearestEvent([{startYear:69,endYear:79},{startYear:70,endYear:70}],parseYear("70 CE","common")!)?.startYear,70);
+assert(findEvents(neutral,"Solon").some(e=>e.id==="event:world-solon-reforms-athens-594bce"));
+assert.equal(findEvents(neutral,"",{...everyEvent,tradition:"Christian"}).length,0);
+assert.equal(findEvents(neutral,"",{...everyEvent,beliefs:false}).length,99);
+assert.equal(eventDate(neutral.find(e=>e.id==="event:world-plato-founds-academy-387bce")!,"common"),"c. 389–380 BCE");
+assert.equal(eventDate(neutral.find(e=>e.id==="event:world-augustus-roman-empire-27bce")!,"common"),"27 BCE–14 CE");
+assert(findEvents(neutral,"Diamond Sutra").some(e=>e.id==="event:world-diamond-sutra-printed-868ce"));
+assert.equal(eventDate(neutral.find(e=>e.id==="event:world-aksum-gold-coinage-endubis-270ce")!,"common"),"c. 270–290 CE");
+assert.equal(eventDate(neutral.find(e=>e.id==="event:world-paris-climate-2015")!,"common"),"2015 CE");
+assert(findEvents(neutral,"Newgrange").some(e=>e.id==="event:world-newgrange-atlantic-megaliths-3000bce"));
+assert.equal(eventDate(neutral.find(e=>e.id==="event:world-newgrange-atlantic-megaliths-3000bce")!,"common"),"c. 3200 BCE");
+assert.equal(eventDate(neutral.find(e=>e.id==="event:world-dholavira-water-reservoirs-2400bce")!,"common"),"c. 3000–1500 BCE");
 const near=(text:string,calendar:"common"|"hebrew"="common")=>nearestEvent(events,parseYear(text,calendar)!)?.id;
 // Order: dated first, undated last.
 const firstUndated=events.findIndex(e=>e.startYear===null);assert(firstUndated>0&&events.slice(firstUndated).every(e=>e.startYear===null));
