@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import Module from "node:module";
-import { formatSpan, hasRelatedPassages, parseSpan, spanHref, spanLabel, spansOverlap, type Topic } from "../lib/related-passages";
+import { formatSpan, hasRelatedPassages, parseSpan, spanEnd, spanLabel, spansOverlap, type Topic } from "../lib/related-passages";
 import { openingRelatedCollection, matchesRelatedCollection, parseRelatedCollection, relatedCollectionHref, hasRelatedCollectionData } from "../lib/related-passage-collection";
 import { TOPIC_EXCLUDED } from "./topic-choices";
 import { NT_BOOKS, TANAKH_BOOKS } from "./catalog";
@@ -12,7 +12,7 @@ for (const text of ["Gen.1.1", "Gen.1.1-3", "Gen.1.31-2.3", "1Cor.13.4-8"]) asse
 for (const text of ["", "Gen.1", "Gen.0.1", "Gen.1.3-1", "Gen.2.1-1.5", "../x.1.1", "Gen.1.1-3-4"]) assert.equal(parseSpan(text), null, text);
 assert.ok(spansOverlap(s("Gen.1.31-2.3"), s("Gen.2.1"))); assert.ok(!spansOverlap(s("Gen.1.1-3"), s("Gen.1.4"))); assert.ok(!spansOverlap(s("Gen.1.1"), s("Exod.1.1")));
 assert.equal(spanLabel(s("Gen.1.31-2.3"), "Genesis"), "Genesis 1:31–2:3");
-assert.equal(spanHref(s("Gen.1.1-3"), "genesis"), "/read/genesis/1?v=1-3&resume=0"); assert.equal(spanHref(s("Gen.1.31-2.3"), "genesis"), "/read/genesis/1?v=31&resume=0");
+assert.equal(spanEnd(s("Gen.1.1-3")), 3); assert.equal(spanEnd(s("Gen.1.31-2.3")), undefined);
 assert.ok(hasRelatedPassages("Gen") && !hasRelatedPassages("Quran.1"));
 assert.equal(openingRelatedCollection({ project: "judaism", religion: "Christianity" }), "tanakh");
 assert.equal(openingRelatedCollection({ project: "christianity", religion: "Judaism" }), "bible");

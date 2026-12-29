@@ -122,7 +122,7 @@ export function chapterSeo(bookParam: string, chapterParam: string | number) {
   const description = truncateText(`Read ${heading} in ${pair}${edition}.${excerpt ? ` ${excerpt}` : ""}`, 190);
   const image = `/share/${book.slug}/${chapter}/card.png`;
   const crumbs = [{ name: "Browse texts", path: "/browse" }, ...bookCrumbs(book.slug), { name: heading, path }];
-  return { book, chapter, heading, original, translation, excerpt, path, title, description, image, crumbs };
+  return { book, chapter, heading, original, languages: pair, translation, excerpt, path, title, description, image, crumbs };
 }
 
 function truncateText(value: string, limit: number): string {
@@ -180,8 +180,8 @@ export function verseSeo(bookParam: string, chapterParam: string, verseParam: st
   const heading = `${chapter.heading}:${number}`;
   const path = `${chapter.path}/${number}`;
   const excerpt = truncateText((verse.translation || verse.original).replace(/\s+/gu, " ").trim(), 210);
-  const title = `${heading} — ${chapter.book.languageCode === "en" ? "English" : chapter.original + " & English"} | DrashX`;
-  const description = truncateText(`Read ${heading} in ${chapter.book.languageCode === "en" ? "English" : chapter.original + " and English"}. ${excerpt}`, 190);
+  const title = `${heading} — ${chapter.languages} | DrashX`;
+  const description = truncateText(`Read ${heading} in ${chapter.languages.replace("&", "and")}. ${excerpt}`, 190);
   return {...chapter, verse, number, heading, path, title, description, excerpt,
     image: `/share/${chapter.book.slug}/${chapter.chapter}/${number}/card.png`,
     chapterPath: chapter.path, crumbs: [...chapter.crumbs, {name: heading, path}]};

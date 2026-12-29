@@ -1,10 +1,10 @@
 import { pageFrame } from "@/app/components/page-frame";
 import type { Metadata } from "next";
 import { BookOpen } from "lucide-react";
-import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { JsonLd } from "@/app/components/json-ld";
+import { PublicVerseLink } from "@/app/components/public-verse-link";
 import { PublicBreadcrumbs } from "@/app/components/public-breadcrumbs";
 import { breadcrumbsData, publicMetadata, verseSeo } from "@/lib/public-seo";
 
@@ -28,11 +28,11 @@ export default async function ReadVerse({params}: Params) {
       <PublicBreadcrumbs trail={info.crumbs} />
       <header className="grid gap-2">
         <h1 className="font-display text-4xl font-semibold tracking-tight">{info.heading}</h1>
-        <p className="text-fg-secondary">{info.original} &amp; English</p>
+        <p className="text-fg-secondary">{info.languages}</p>
       </header>
       <div className="grid gap-4 sm:grid-cols-2">
         <figure className="m-0 grid min-w-0 content-start gap-3 rounded-3xl bg-md-surface-container p-5">
-          <figcaption className="text-sm font-medium text-fg-secondary">{info.original}</figcaption>
+          <figcaption className="text-sm font-medium text-fg-secondary">{info.book.work === "book-of-mormon" ? "English · 1830 edition" : info.original}</figcaption>
           {info.verse.original ? <blockquote lang={info.book.languageCode === "hbo" ? "he" : info.book.languageCode} dir={info.book.direction} className={`wrap-anywhere text-xl leading-relaxed ${info.book.languageCode === "ar" ? "scripture-ar" : info.book.languageCode === "hbo" ? "scripture-he" : ""}`}>{info.verse.original}</blockquote>
             : <p className="text-sm text-fg-secondary">This verse is omitted in the base edition.</p>}
         </figure>
@@ -42,9 +42,9 @@ export default async function ReadVerse({params}: Params) {
             : <p className="text-sm text-fg-secondary">No translation is available in this edition.</p>}
         </figure>
       </div>
-      <Link href={`${info.chapterPath}?v=${info.number}#${encodeURIComponent(info.verse.osisId)}`} className={`${accountSecondaryButtonClass} w-fit`}>
+      <PublicVerseLink slug={info.book.slug} chapter={info.chapter} verse={info.number} className={`${accountSecondaryButtonClass} w-fit`}>
         <BookOpen aria-hidden="true" className="size-4"/> Read the full chapter
-      </Link>
+      </PublicVerseLink>
     </main>
   );
 }
