@@ -3,17 +3,18 @@ import { footnoteRuns } from "./footnote-format";
 import { exportCreditLabel } from "./export-credits";
 import { footnoteNode, readFootnoteBody } from "./manuscript-footnotes";
 import { parseArticleReference } from "./article-reference";
-import type { ExportData, PrintIntro } from "./project-export-data";
-import { effectiveVerseLayout, type ExportOptions } from "./project-export-options";
+import type { ExportData, PrintIntro, PrintVerse } from "./project-export-data";
+import { effectiveVerseLayout, inlineAnnotatedScripture, type ExportOptions } from "./project-export-options";
 
 // `marks` name index entries found in this block; the paginator turns them into page numbers.
-export type PrintBlock = { html: string; notes: string[]; verse?: string; lead?: string; marks?: string[]; chapter?: number; breakBefore?: boolean };
+export type PrintBlock = { html: string; notes: string[]; verse?: string; lead?: string; marks?: string[]; chapter?: number; breakBefore?: boolean; keepWithNext?: boolean };
 export type PrintStudyRow = { verse: PrintBlock; commentary: PrintBlock[] };
 export type PrintStudySpreadRow = { left: PrintBlock; right: PrintBlock; commentary: PrintBlock[]; chapter?:number; chapterOpening?:boolean; chapterMark?:string };
 export type PrintFacingRow = { left?: PrintBlock; right?: PrintBlock; verse?: string };
 export type PrintSection = {
   title: string; folio: "none" | "roman" | "arabic"; startOnRecto: boolean; chapter?: number; blocks: PrintBlock[]; mark?: string;
   tocArticles?: {label: string; mark: string}[];
+  inlinePassages?: boolean;
   facing?: { rows: PrintFacingRow[] };
   studyRows?: PrintStudyRow[];
   studyFacing?: { opener: PrintFacingRow; rows: PrintStudySpreadRow[]; flowing?:boolean; originalLanguage?:string; originalDirection?:"rtl"|"ltr" };
@@ -126,7 +127,7 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
   });
   const title = front.find(p => p.kind === "title" || p.kind === "title_page");
   const copyright = front.find(p => p.kind === "copyright");
-  const sources = new Set(data.chapters.map(chapter => chapter.book.language));
+  const sources = new Set(data.chapters.map(chapter => chapter.book.language.toLowerCase()==="hbo"?"he":chapter.book.language.toLowerCase()));
   const sourceCredits = [
     options.original && sources.has("he") && "Hebrew text: Open Scriptures Hebrew Bible, CC BY 4.0 (creativecommons.org/licenses/by/4.0; github.com/openscriptures/morphhb). The reading text joins prefixed morphemes and uses qere where marked.",
     options.original && sources.has("grc") && "Greek text: SBL Greek New Testament, copyright 2010 Society of Biblical Literature and Logos Bible Software, CC BY 4.0 (creativecommons.org/licenses/by/4.0; github.com/LogosBible/SBLGNT).",
@@ -170,6 +171,7 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
     if (blocks.length) sections.push({title, folio:"roman", startOnRecto:true, blocks,tocArticles});
   }
   const seenNotes = new Set<number>();
+  const inlinePassages=inlineAnnotatedScripture(options);
   const layout = effectiveVerseLayout(options);
   const studyFacing=layout==="study-facing";
   const facing = layout === "original-left" || layout === "translation-left" || studyFacing;
@@ -177,9 +179,9 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
   const verseHtml = (label: string, html: string, parallel = false, cues = "") =>
     `<div class="verse"><span class="verse-number">${escapePrint(label)}${cues}</span><div class="${parallel?"parallel":"scripture"}">${html}</div></div>`;
   for (const chapter of data.chapters) {
-    const rawLanguage = chapter.book.language.toLowerCase();
+    const rawLanguage = chapter.book.language.toLowerCase()==="hbo"?"he":chapter.book.language.toLowerCase();
     const language = /^[a-z]{2,3}(?:-[a-z0-9]{2,8})*$/.test(rawLanguage) ? rawLanguage : "und";
-    const direction = ["he","ar","fa","ur","yi"].includes(language.split("-")[0]) ? "rtl" : "ltr";
+    const direction = ["he","arc","syr","ar","fa","ur","yi"].includes(language.split("-")[0]) ? "rtl" : "ltr";
     const title = `${escapePrint(chapter.book.title)} ${chapter.number}`;
     const heading: PrintBlock = {html:`<h1>${title}</h1>`,notes:[]};
     const blocks: PrintBlock[] = facing ? [] : [heading];
@@ -220,7 +222,50 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
         }
       }
     }
-    for (const verse of chapter.verses) {
+    const includedNotes=(verse:PrintVerse)=>options.sidenotes?verse.notes:verse.notes.filter(note=>note.kind!=="sidenote");
+    const ref=(verse:PrintVerse)=>verse.reference??`${chapter.number}:${verse.label}`;
+    const refRange=(first:PrintVerse,last:PrintVerse)=>{
+      if(first===last)return ref(first);
+      const a=ref(first),b=ref(last),start=/^(\d+):(\d+[a-z]?)$/u.exec(a),end=/^(\d+):(\d+[a-z]?)$/u.exec(b);
+      return a+"–"+(start&&end&&start[1]===end[1]?end[2]:b);
+    };
+    if(inlinePassages){
+      const groups:PrintVerse[][]=[];
+      for(const verse of chapter.verses){
+        if(verse.passageGroup===undefined&&!includedNotes(verse).length)continue;
+        const last=groups.at(-1);
+        if(last&&verse.passageGroup!==undefined&&last[0].passageGroup===verse.passageGroup)last.push(verse);
+        else groups.push([verse]);
+      }
+      for(const group of groups){
+        if(!group.some(verse=>includedNotes(verse).length))continue;
+        const printed=group.filter(verse=>(options.original&&verse.original)||(options.translation&&verse.translation));
+        const range=refRange(group[0],group.at(-1)!);
+        const anchors=group.filter(verse=>includedNotes(verse).length);
+        for(const [index,verse] of printed.entries()){
+          const notes:string[]=[];
+          const original=options.original&&verse.original?`<p class="original" lang="${language}" dir="${direction}">${escapePrint(verse.original)}</p>`:"";
+          const translation=options.translation&&verse.translation?`<p lang="en" dir="ltr">${formatter(verse.footnotes,notes)(verse.translation)}</p>`:"";
+          const first=index===0,last=index===printed.length-1;
+          const header=first?`<p class="inline-passage-ref"><span class="inline-quote-mark" aria-hidden="true">“</span> <strong>${isolatedText(chapter.book.title)} ${escapePrint(range)}</strong></p>`:"";
+          blocks.push({html:`<blockquote class="inline-passage${first?" inline-passage-start":""}${last?" inline-passage-end":""}">${header}<div class="inline-passage-verse"><span class="verse-number">${escapePrint(verse.label)}</span><div class="scripture">${original}${translation}</div></div></blockquote>`,notes,verse:verse.label,...(last?{keepWithNext:true}:{})});
+        }
+        for(const verse of group){
+          const verseNotes=includedNotes(verse);
+          if(!verseNotes.length)continue;
+          if(printed.length===0)blocks.push({html:`<h4 class="inline-commentary-reference">${isolatedText(chapter.book.title)} ${escapePrint(ref(verse))}</h4>`,notes:[],verse:verse.label,keepWithNext:true});
+          for(const note of verseNotes){
+            const parts=prose(note.body,note.body_doc,note.commentary_footnotes??[]);
+            const label=note.lemma||note.title;
+            const end=group.find(candidate=>candidate.sourceId!==undefined&&candidate.sourceId===note.end_verse_id);
+            const noteRange=refRange(verse,end??verse);
+            const span=anchors.length>1||noteRange!==range?`<span class="inline-note-range">${escapePrint(noteRange)} </span>`:"";
+            const prefix=label?`<span class="inline-commentary-label"><strong>${isolatedText(label)}</strong> — </span>`:"";
+            for(const [index,part] of parts.entries())blocks.push({...part,verse:verse.label,html:`<div class="commentary inline-commentary${note.kind==="sidenote"?" sidenote":""}">${index===0?span+prefix:""}${part.html}</div>`});
+          }
+        }
+      }
+    }else for (const verse of chapter.verses) {
       const notes: string[] = [];
       const original = options.original && verse.original ? `<p class="original" lang="${language}" dir="${direction}">${escapePrint(verse.original)}</p>` : "";
       const english = options.translation && verse.translation ? `<p lang="en" dir="ltr">${formatter(verse.footnotes, notes)(verse.translation)}</p>` : "";
@@ -279,8 +324,8 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
       const right = opener(originalOnLeft?"English translation":"Original language");
       sections.push({title:chapter.book.title,folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks:[],
         facing:{rows:[{left,right},...rows]}});
-    } else if (blocks.length > (facing ? 0 : 1) || !hasStandaloneArticles) {
-      sections.push({title:chapter.book.title, folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks:blocks.length?blocks:[heading],tocArticles:chapterTocArticles});
+    } else if (blocks.length > (facing ? 0 : 1) || (!hasStandaloneArticles&&!inlinePassages)) {
+      sections.push({title:chapter.book.title, folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks:blocks.length?blocks:[heading],tocArticles:chapterTocArticles,...(inlinePassages?{inlinePassages:true}:{})});
     }
   }
   const research=data.researchAppendices??[];

@@ -28,8 +28,8 @@ function PlacementIcon({value}:{value:VerseLayout}){
   </svg>;
 }
 
-export function ExportLanguageLayout({original,translation,commentary,layout,onTextChange,onLayoutChange}:{
-  original:boolean;translation:boolean;commentary:boolean;layout:VerseLayout;
+export function ExportLanguageLayout({original,translation,commentary,layout,inlinePassages=false,onTextChange,onLayoutChange}:{
+  original:boolean;translation:boolean;commentary:boolean;layout:VerseLayout;inlinePassages?:boolean;
   onTextChange:(original:boolean,translation:boolean)=>void;onLayoutChange:(layout:VerseLayout)=>void;
 }){
   const id=useId();
@@ -47,7 +47,7 @@ export function ExportLanguageLayout({original,translation,commentary,layout,onT
         </label>)}
       </div>
     </fieldset>
-    {choice==="both"&&<fieldset className="grid min-w-0 gap-1.5" aria-describedby={`${id}-layout-help`}>
+    {choice==="both"&&!inlinePassages&&<fieldset className="grid min-w-0 gap-1.5" aria-describedby={`${id}-layout-help`}>
       <legend className="text-sm font-medium">Language placement</legend>
       <div className="grid min-w-0 grid-cols-2 gap-1.5 sm:grid-cols-5">
         {VERSE_LAYOUTS.map(({value,label})=><label key={value} className="relative min-w-0">
@@ -58,5 +58,6 @@ export function ExportLanguageLayout({original,translation,commentary,layout,onT
       </div>
       <p id={`${id}-layout-help`} className="text-xs text-fg-secondary">{layout==="study-facing"?"The same verses flow across facing pages, with superscript verse numbers and lettered verse footnotes. Commentary is shared across the spread, not repeated.":facing?"Both pages show the same passage. Enabled commentary, footnotes and sidenotes print on both.":"O = Original language. T = Translation."}</p>
     </fieldset>}
+    {choice==="both"&&inlinePassages&&<p className="text-xs text-fg-secondary">Original and translation appear together in each inline quotation.</p>}
   </div>;
 }

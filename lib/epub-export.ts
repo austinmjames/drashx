@@ -22,6 +22,14 @@ h1{font-size:1.6em;line-height:1.25}h2,h3{font-size:1.2em}h4{font-size:1em}
 .verse p{margin:.1em 0}.original{font-size:1.2em;line-height:1.8}
 .sidenote{border:1px solid;padding:.5em}
 blockquote{margin:0 1.5em}
+.inline-passage{margin:0;padding:.3em 0;font-size:1.12em}
+.inline-passage-start{border-top:1px solid;padding-top:.5em;margin-top:.8em}
+.inline-passage-end{border-bottom:1px solid;padding-bottom:.5em;margin-bottom:.8em}
+.inline-passage-ref{font-size:.9em;font-weight:600;margin:0 0 .3em}
+.inline-quote-mark{font-size:2em;line-height:.5;vertical-align:-.15em}
+.inline-passage-verse{display:flex;gap:.5em}.inline-passage-verse .scripture{flex:1}
+.inline-passage-verse p{margin:.15em 0}
+.inline-commentary-reference,.inline-note-range{font-size:.9em;font-weight:600}
 .locator{margin:.2em 0}.depth-2{margin-inline-start:1.2em}
 .footnotes{border-top:1px solid;margin-top:1.5em;font-size:.85em}
 svg{max-width:100%}

@@ -5,12 +5,13 @@ import { composeProjectPdf } from "../lib/project-export-pdf";
 import { sectionsForPrint } from "../lib/project-export-content";
 import type { ExportData } from "../lib/project-export-data";
 import { defaultsForExport, parseExportOptions } from "../lib/project-export-options";
-import { KDP_HARDCOVER_TRIMS, hardcoverPreset } from "../lib/print";
+import { KDP_HARDCOVER_TRIMS, KDP_MINIMAL_GUTTER_INK_ALLOWANCE_IN, hardcoverPreset } from "../lib/print";
 
 async function main() {
   const genesis = {id:1,title:"Genesis",chapterCount:50,sort:1,work:1,language:"he"};
   const matthew = {id:2,title:"Matthew",chapterCount:28,sort:2,work:2,language:"grc"};
-  const options = defaultsForExport("Test Book", [genesis.id, matthew.id]);
+  // These legacy block assertions exercise the explicitly supported stacked layout.
+  const options = {...defaultsForExport("Test Book", [genesis.id, matthew.id]),verseLayout:"stacked" as const};
   const chapters: ExportData["chapters"] = [
     {book:genesis,number:1,verses:[{
       label:"1",original:"בְּרֵאשִׁית בָּרָא אֱלֹהִים",translation:"In the beginning {{fn:7}}.",
@@ -42,7 +43,7 @@ async function main() {
   const noCommentary = sectionsForPrint(data,{...options,commentary:false,front:false});
   assert(!noCommentary[3].blocks.some(b=>b.html.includes("Beginning")));
   assert.equal(hardcoverPreset(3,"standard",151).gutterIn,.95);
-  assert.equal(hardcoverPreset(3,"minimal",151).gutterIn,.5);
+  assert.equal(hardcoverPreset(3,"minimal",151).gutterIn,.5 + KDP_MINIMAL_GUTTER_INK_ALLOWANCE_IN);
   const report = await composeProjectPdf(sections,options);
   assert.equal(report.pdf,null,"warning does not release an out-of-range PDF");
   assert.match(report.warning ?? "", /needs at least 75/);

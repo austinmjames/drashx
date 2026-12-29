@@ -17,6 +17,7 @@ import { currentUser } from "@/lib/supabase/server";
 import { parseVerseQuery } from "@/lib/reader-types";
 import { loadChapter, publicBooks } from "@/lib/scripture";
 import { Reader } from "./reader";
+import {personalMarksAvailable} from "@/lib/personal-reading-marks-server";
 
 export async function generateMetadata({
   params,
@@ -66,7 +67,7 @@ async function Chapter({
   const openingSavedPosition = typeof query.resume === "string" && /^(0|[1-9]\d{0,3})$/.test(query.resume);
   const workspace = await currentWorkspaceProject();
   if (!openingSavedPosition && workspace) redirect(projectPassageHref(workspace.slug, seo.book.slug, number, highlight?.start, highlight?.end));
-  const [loaded, account, { user }, projects, resume, requestHeaders] = await Promise.all([loadChapter(book, number),loadAccountShell(),currentUser(),currentReaderProjects(),currentProjectResume(),headers()]);
+  const [loaded, account, { user, supabase }, projects, resume, requestHeaders] = await Promise.all([loadChapter(book, number),loadAccountShell(),currentUser(),currentReaderProjects(),currentProjectResume(),headers()]);
   if (!loaded) notFound();
 
   return (
@@ -87,6 +88,7 @@ async function Chapter({
         highlight={highlight}
         resumeVerse={parseResumeVerse(query.resume)}
         positionCookie={user ? readerResumeCookie(user.id) : undefined}
+        personalMarks={!!user&&!user.is_anonymous&&await personalMarksAvailable(supabase)}
       />} />
     </main>
   );

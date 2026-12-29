@@ -55,7 +55,8 @@ const namedMetadataFixture=process.env.DRASHX_NAMED_METADATA_FIXTURE==="1";
 const findReplaceFixture=process.env.DRASHX_MANUSCRIPT_REPLACE_FIXTURE==="1"||namedMetadataFixture;
 const comparisonFixture=process.env.DRASHX_NAMED_COMPARISON_FIXTURE==="1";
 const projectTimelineFixture=process.env.DRASHX_PROJECT_TIMELINE_FIXTURE==="1";
-const researchExportFixture=process.env.DRASHX_RESEARCH_EXPORT_FIXTURE==="1";
+const inlineExportFixture=process.env.DRASHX_INLINE_EXPORT_FIXTURE==="1";
+const researchExportFixture=process.env.DRASHX_RESEARCH_EXPORT_FIXTURE==="1"||inlineExportFixture;
 const translationFamilyFixture=process.env.DRASHX_TRANSLATION_FAMILY_FIXTURE==="1";
 const namedTranslationFixture=process.env.DRASHX_NAMED_TRANSLATION_FIXTURE==="1"||comparisonFixture;
 const translationDraftFixture=process.env.DRASHX_TRANSLATION_DRAFT_FIXTURE==="1";
@@ -1415,6 +1416,33 @@ try{
   const options=defaultsForExport("Synthetic replacement proof",[book.id]);const data={title:"Synthetic replacement proof",matter:[],notices:[],chapters:[{book:{id:book.id,title:"Genesis",chapterCount:1,sort:1,work:book.work_id,language:"he"},number:1,bookIntros:[snapshot.article],verses:[{label:"1",original:snapshot.original.original_text,translation:snapshot.translation.body,notes:[{...snapshot.commentary,commentary_footnotes:[]}],footnotes:snapshot.notes}]}]};
   const proof=await composeProjectPdf(sectionsForPrint(data,options),options,true);assert.equal(proof.pdf.subarray(0,4).toString(),"%PDF");const extracted=spawnSync("pdftotext",["-","-"],{input:proof.pdf,encoding:"utf8"});assert.equal(extracted.status,0);assert.match(extracted.stdout,/Anointed, anointed! ANOINTED/);assert.match(extracted.stdout,/Anointed\s+commentary/);assert.match(extracted.stdout,/Anointed article body/);assert.match(extracted.stdout,/Keep Messiah note/);
   await p.getByRole("button",{name:"Undo 7 replacements"}).click();await p.getByText("Replacement undone.",{exact:true}).waitFor();assert.equal((await text()).body,original);await c.close();console.log("All three scopes, selected-only apply, real saved structured prose/footnote/source and actual PDF PASS");
+ }else if(inlineExportFixture){
+  await q("insert into public.project_books(project_id,book_id) values($1,$2) on conflict do nothing",[project.id,book.id]);
+  const other=await first("insert into public.verses(chapter_id,number,osis_id,original_text) values($1,2,'Gen.1.2','והארץ') returning id",[chapter.id]);
+  await q("insert into public.verse_translations(verse_id,translation_id,body) values($1,$2,'UNANNOTATEDMARKER')",[other.id,translation.id]);
+  await q("update public.commentaries set body='INLINECOMMENTARYMARKER',body_doc=$1::jsonb where id=$2",[JSON.stringify({type:"doc",content:[{type:"paragraph",content:[{type:"text",text:"INLINECOMMENTARYMARKER"}]}]}),commentary.id]);
+  const route=base+"/projects/review-fixture/export";
+  for(const width of [320,390,768,1280]){
+   const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(30000);await p.goto(route);
+   await p.getByRole("button",{name:/Book Layout/}).click();
+   const full=p.getByRole("button",{name:"Full text",exact:true}),annotated=p.getByRole("button",{name:"Only text with commentary",exact:true});
+   await full.click();
+   await p.getByRole("radio",{name:"Original language and English translation",exact:true}).check();
+   const facing=p.getByRole("radio",{name:"Study edition · translation left, original right",exact:true});await facing.check();
+   await p.getByRole("button",{name:"About verses to include",exact:true}).click();
+   await p.getByText(/Unannotated passages are omitted/).waitFor();
+   await p.keyboard.press("Escape");
+   await annotated.click();assert.equal(await annotated.getAttribute("aria-pressed"),"true");assert.equal(await facing.count(),0);
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   if(process.env.DRASHX_SHOTS)await p.screenshot({path:process.env.DRASHX_SHOTS+"/inline-layout-"+width+".png",fullPage:true});
+   const proof=p.waitForResponse(r=>r.url().endsWith("/export/pdf")&&r.request().method()==="POST",{timeout:90000});await p.getByRole("button",{name:"Build preview",exact:true}).click();const response=await proof;
+   assert.equal(response.status(),200);const options=response.request().postDataJSON().options;assert.equal(options.annotatedOnly,true);assert.equal(options.verseLayout,"study-facing");
+   const pdf=spawnSync("pdftotext",["-layout","-","-"],{input:await response.body(),encoding:"utf8"});assert.equal(pdf.status,0);assert(pdf.stdout.includes("INLINECOMMENTARYMARKER"),pdf.stdout);assert(!pdf.stdout.includes("UNANNOTATEDMARKER"));
+   await full.click();assert(await facing.isChecked());
+   const allProof=p.waitForResponse(r=>r.url().endsWith("/export/pdf")&&r.request().method()==="POST",{timeout:90000});await p.getByRole("button",{name:"Build preview",exact:true}).click();const all=await allProof;assert.equal(all.status(),200);
+   const allPdf=spawnSync("pdftotext",["-layout","-","-"],{input:await all.body(),encoding:"utf8"});assert.equal(allPdf.status,0);assert(allPdf.stdout.includes("UNANNOTATEDMARKER"));
+   await c.close();console.log(width,"inline commentary choice, help, no overflow, actual PDF omissions, full-text restoration PASS");
+  }
  }else if(researchExportFixture){
   const mapDoc={points:[{id:"11111111-1111-4111-8111-111111111111",kind:"custom",label:"Fixture Sinai A",note:"Uncertain candidate",icon:"mountain",latitude:28,longitude:34,certainty:"approximate",source:"Fixture source"},{id:"22222222-2222-4222-8222-222222222222",kind:"custom",label:"Fixture Sinai B",note:"Alternative",icon:"mountain",latitude:31,longitude:35,certainty:"user-entered",source:"Author hypothesis"}],routes:[{id:"33333333-3333-4333-8333-333333333333",label:"Fixture journey",waypoints:["11111111-1111-4111-8111-111111111111","22222222-2222-4222-8222-222222222222"],style:"dash",note:"Illustrative route"}]};
   const map=await first("insert into private.project_maps(project_id,title,document) values($1,'Fixture research map',$2::jsonb) returning id",[project.id,JSON.stringify(mapDoc)]);

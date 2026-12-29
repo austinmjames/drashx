@@ -4,6 +4,7 @@ const legacy=documentBySlug("privacy");
 const current={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
 const fixturePublication=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(current),requires_acceptance:true}];
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
@@ -32,7 +33,21 @@ let needsDetails=false;
 const roundtrip=process.argv.includes("--profile-roundtrip");
 const focusFixture=process.argv.includes("--dec23-focus");
 const delayedFixture=process.argv.includes("--delayed-interaction");
-const contextFixture=delayedFixture||focusFixture||process.argv.includes("--mobile-parity")||process.argv.includes("--sidebar-edge")||process.argv.includes("--resources-directory")||process.argv.includes("--project-resume");
+const attentionFixture=process.argv.includes("--reader-attention");
+const joelSource=attentionFixture?JSON.parse(readFileSync("data/texts/tanakh/joel.json","utf8")).verses:[];
+const receiptCalls=[],receipts=new Map();
+let attentionReady=true,replyResolved=false,lateAdded=false;
+const discussion={id:152,author_id:christian,body:"Synthetic open reply",created_at:"2026-12-01T12:00:00Z",resolved_at:null,reply_to_id:null,thread_root_id:null};
+const card=(id,verse,author,title,replies=[])=>({id,verse_id:verse,author_id:author,title,kind:"note",body:"Synthetic collaborative note "+id,project_commentary_discussions:replies,commentary_footnotes:[]});
+const attentionCards=()=>[
+ card(101,301,jewish,"Own commentary"),
+ card(102,302,christian,"New only"),
+ card(103,303,christian,"New and review",[{...discussion,resolved_at:replyResolved?"2026-12-02":null}]),
+ card(104,304,jewish,"Review only",[{...discussion,id:153}]),
+ ...Array.from({length:18},(_,i)=>card(200+i,305,christian,"Scrollable note "+(i+1))),
+ ...(lateAdded?[card(300,302,christian,"Arrived after reading")]:[]),
+];
+const contextFixture=attentionFixture||delayedFixture||focusFixture||process.argv.includes("--mobile-parity")||process.argv.includes("--sidebar-edge")||process.argv.includes("--resources-directory")||process.argv.includes("--project-resume");
 // Model the expanded profile schema while remaining compatible with the
 // legacy release candidate, which never requests these columns/RPCs.
 const profileSchemaDefaults=()=>({show_bio_public:false,show_status_public:false,
@@ -122,10 +137,32 @@ const api=createServer(async(req,res)=>{
       const high = Number(bounds.find(x=>x.startsWith("lte."))?.slice(4) ?? 4);
       return send([1,2,3,4].filter(number=>number>=low&&number<=high).map(number=>({id:number,number})));
     }
-    case "verses": if(n===201||n===301){const osis=n===201?"Jarom":"Omni";return send(Array.from({length:n===201?15:30},(_,i)=>({id:n*100+i+1,number:i+1,suffix:"",osis_id:`${osis}.1.${i+1}`,original_text:`Synthetic ${osis} passage ${i+1}`,verse_translations:[{body:`Synthetic ${osis} translation ${i+1}`,translation_id:1}]})));}return send(Array.from({length:[0,20,27,5,21][n]??1},(_,i)=>({id:n*100+i+1,number:i+1,suffix:"",osis_id:`Joel.${n}.${i+1}`,original_text:"בראשית",verse_translations:[{body:n===3&&i===0?"SPIRIT BOUNDARY TEXT":("Sample verse text "+(i+1)),translation_id:1}]})));
+    case "verses": if(attentionFixture)return send(joelSource.filter(row=>row.chapter===n&&(!params.has("id")||params.get("id")==="eq."+(n*100+row.number))).map(row=>({id:n*100+row.number,number:row.number,suffix:"",osis_id:row.osisId,original_text:row.original,verse_translations:[{body:row.translation,translation_id:1}]}))); if(n===201||n===301){const osis=n===201?"Jarom":"Omni";return send(Array.from({length:n===201?15:30},(_,i)=>({id:n*100+i+1,number:i+1,suffix:"",osis_id:`${osis}.1.${i+1}`,original_text:`Synthetic ${osis} passage ${i+1}`,verse_translations:[{body:`Synthetic ${osis} translation ${i+1}`,translation_id:1}]})));}return send(Array.from({length:[0,20,27,5,21][n]??1},(_,i)=>({id:n*100+i+1,number:i+1,suffix:"",osis_id:`Joel.${n}.${i+1}`,original_text:"בראשית",verse_translations:[{body:n===3&&i===0?"SPIRIT BOUNDARY TEXT":("Sample verse text "+(i+1)),translation_id:1}]})));
     case "work_base_translations": return send([{work_id:1,translation_id:1},{work_id:2,translation_id:1}]);
     case "translations": return send([{id:1,slug:"jps-1917",title:"JPS 1917"}]);
-    case "commentaries": return send(authorized?[{id:22,verse_id:301,title:"Fixture commentary",kind:"note",body:"The matching private commentary.",author_id:id,project_commentary_discussions:[],commentary_footnotes:[]}]:[]);
+    case "reader_chapter_commentary_unread": {
+      if(!attentionFixture)return send([]);
+      const chunks=[];for await(const chunk of req)chunks.push(chunk);const p=JSON.parse(Buffer.concat(chunks));
+      if(!attentionReady)return send({code:"PGRST202",message:"missing fixture migration"},404);
+      return send(authorized&&p.p_project===10&&p.p_chapter===3?attentionCards().filter(c=>c.author_id!==id&&!receipts.get(id)?.has(c.id)).map(c=>({commentary_id:c.id})):[]);
+    }
+    case "mark_reader_commentaries_read": {
+      const chunks=[];for await(const chunk of req)chunks.push(chunk);const p=JSON.parse(Buffer.concat(chunks));
+      if(!attentionFixture||!authorized||p.p_project!==10||p.p_chapter!==3||!p.p_commentary_ids.every(cid=>attentionCards().some(c=>c.id===cid&&c.verse_id===p.p_verse&&c.author_id!==id)))return send(null);
+      const read=receipts.get(id)??new Set();receipts.set(id,read);p.p_commentary_ids.forEach(cid=>read.add(cid));receiptCalls.push({id,...p});
+      return send(p.p_commentary_ids);
+    }
+    case "project_commentary_discussions": {
+      if(!attentionFixture)return send([]);
+      const rid=Number(params.get("id")?.slice(3));
+      if(rid!==152&&rid!==153)return send([]);
+      if(req.method==="PATCH"){const chunks=[];for await(const chunk of req)chunks.push(chunk);const row=JSON.parse(Buffer.concat(chunks));assert.equal(id,jewish);assert.equal(rid,152);replyResolved=row.resolved_at!==null;return send([{id:rid}]);}
+      return send([{...discussion,id:rid,resolved_at:rid===152&&replyResolved?"2026-12-02":null}]);
+    }
+    case "commentaries": if(attentionFixture){
+      const verse=params.get("verse_id"),selected=params.get("id");
+      return send(authorized&&params.get("project_id")==="eq.10"?attentionCards().filter(c=>(!selected||selected==="eq."+c.id)&&(!verse||verse==="eq."+c.verse_id||verse.startsWith("in.(")&&verse.slice(4,-1).split(",").includes(String(c.verse_id)))):[]);
+    } return send(authorized?[{id:22,verse_id:301,title:"Fixture commentary",kind:"note",body:"The matching private commentary.",author_id:id,project_commentary_discussions:[],commentary_footnotes:[]}]:[]);
     case "chapter_intro_articles": return send(authorized?[{id:18,scope:"chapter",book_id:null,section_id:null,chapter_id:3,project_id:10,title:"Fixture article",body:"The matching private article.",body_doc:null,position:0}]:[]);
     case "accept_project_invite": return send(null);
     case "read_public_profile": if(roundtrip)return send(savedProfile.published?{public_name:savedProfile.public_name,handle:savedProfile.handle,bio:savedProfile.bio,status:savedProfile.status,image_data:savedProfile.image_data,author_url:savedProfile.author_url,organization_name:savedProfile.organization_name,organization_url:savedProfile.organization_url,religion:savedProfile.show_religion?savedProfile.religion:"",denomination:savedProfile.show_denomination?savedProfile.denomination:"",project_titles:savedProfile.show_projects?savedProfile.project_titles:[],interests:savedProfile.interests,primary_language:savedProfile.primary_language}:null);return send(ownerPublished?{public_name:"Fixture Author",handle:"fixture-author",bio:"Synthetic author biography",status:"",image_data:null,author_url:"",organization_name:"",organization_url:"",religion:"Judaism",denomination:"",project_titles:[],interests:[],primary_language:"en"}:null);
@@ -158,6 +195,80 @@ try {
 let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(5000)})).ok;}catch{await sleep(200);}}assert(ready);
 browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
 
+if(attentionFixture){
+ for(const width of [320,390,768,1280]){
+  receipts.clear();receiptCalls.length=0;replyResolved=false;lateAdded=false;attentionReady=true;
+  const c=await browser.newContext({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,reducedMotion:"reduce",colorScheme:width===390||width===768?"dark":"light",serviceWorkers:"block"});
+  await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+  const p=await c.newPage();const faults=[];p.on("pageerror",e=>faults.push(e.message));p.setDefaultTimeout(12000);
+  const path="/projects/search-fixture/commentary/joel/3";
+  const verse=n=>p.locator('[id="Joel.3.'+n+'"]');
+  const marker=n=>verse(n).locator("[data-verse-attention]");
+  const trigger=n=>verse(n).locator(".verse-commentary-trigger");
+  const hasMarker=async(n,kind)=>{await marker(n).waitFor();assert.equal(await marker(n).getAttribute("data-verse-attention"),kind);};
+  const saved=id=>receipts.get(jewish)?.has(id);
+  const closePane=async()=>{if(width<768){const sheet=p.locator("dialog.studio-commentary-sheet");await sheet.getByRole("button",{name:"Back to reader",exact:true}).click();await sheet.waitFor({state:"hidden"});}};
+  const waitRead=async id=>{for(let n=0;n<50&&!saved(id);n++)await sleep(100);assert(saved(id),"visible card receipt missing "+id);};
+  try{
+   await p.goto(base+path);await hasMarker(2,"new");await hasMarker(3,"review");await hasMarker(4,"review");await hasMarker(5,"new");
+   assert.equal(await marker(1).count(),0);
+   assert.match(await trigger(3).getAttribute("aria-label"),/New collaborator commentary; Unresolved replies/);
+   assert.match(await trigger(4).getAttribute("aria-label"),/Unresolved replies/);
+   await sleep(400);assert.equal(receiptCalls.length,0,"prefetched/hidden cards must not be marked read");
+   const before=await verse(3).locator('[data-verse-coverage="commentary"]').count();assert.equal(before,1);
+   // Actual full pointed Hebrew and exact translation from the repository.
+   const source=joelSource.find(row=>row.chapter===3&&row.number===3);
+   assert(source&&source.original.length>10);
+   assert((await verse(3).innerText()).includes(source.translation));
+   const geom=await trigger(3).boundingBox();assert(geom&&geom.width>=44&&geom.height>=44);
+   const overflow=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1);assert(!overflow);
+   const appearance=await p.evaluate(()=>{
+    const a=document.querySelector('[id="Joel.3.2"] [data-verse-attention]'),b=document.querySelector('[id="Joel.3.3"] [data-verse-attention]');
+    const styles=[a,b].map(el=>{const style=getComputedStyle(el),box=el.getBoundingClientRect();return {text:el.textContent,width:box.width,height:box.height,fill:style.backgroundColor,ink:style.color,radius:style.borderRadius,pointerEvents:style.pointerEvents,hidden:el.getAttribute("aria-hidden")};});
+    return styles;
+   });
+   assert.equal(appearance[0].text,"");assert.equal(appearance[1].text,"!");
+   assert(appearance[1].width>appearance[0].width&&appearance[1].height>appearance[0].height);
+   assert(appearance[1].fill!==appearance[1].ink&&appearance[1].fill!==appearance[0].fill&&appearance[1].radius==="50%");
+   assert(appearance.every(a=>a.pointerEvents==="none"&&a.hidden==="true"));
+   await p.emulateMedia({forcedColors:"active"});
+   assert(await marker(3).evaluate(el=>{const st=getComputedStyle(el);return st.backgroundColor!==st.color&&st.forcedColorAdjust==="none"&&el.textContent==="!";}),"forced colors preserve ! inside badge");
+   await p.emulateMedia({forcedColors:"none"});
+   if(width===390||width===1280){
+     await p.waitForTimeout(1000);
+     await verse(2).evaluate(el=>el.scrollIntoView({block:"start",behavior:"instant"}));await sleep(350);
+     await p.evaluate(()=>window.scrollBy({top:-120,behavior:"instant"}));await sleep(500);
+     const badge=await marker(3).boundingBox(),dot=await marker(2).boundingBox();assert(dot&&dot.y>=100&&dot.y<720&&badge&&badge.y>=100&&badge.y<720,JSON.stringify({dot,badge}));
+     await p.screenshot({path:"/tmp/drashx-reader-attention/reader-attention-filled-"+width+".png",fullPage:false});
+   }
+   if(width===768)await p.evaluate(()=>document.documentElement.dir="rtl");
+   // Click/keyboard activation is the same existing commentary button, not a separate target.
+   await trigger(2).scrollIntoViewIfNeeded();if(width>=768){await trigger(2).focus();await p.keyboard.press("Enter");}else await trigger(2).tap();
+   await p.locator('[data-commentary-card][id="commentary-102"]:visible').waitFor();
+   await waitRead(102);await closePane();await marker(2).waitFor({state:"detached"});
+   assert(!saved(103)&&!saved(200),"opening one verse marked another");
+   assert.equal(await verse(2).locator('[data-verse-coverage="commentary"]').count(),1);
+   assert(receiptCalls.every(call=>call.p_project===10&&call.p_chapter===3&&call.p_verse===302),"receipt scope");
+   // Review has priority and remains after reading; current panel and marker share resolution data.
+   await trigger(3).click();await p.locator('[data-commentary-card][id="commentary-103"]:visible').waitFor();await waitRead(103);
+   await closePane();await hasMarker(3,"review");
+   assert(!((await trigger(3).getAttribute("aria-label"))??"").includes("New collaborator"));
+   // Long pane: only visible cards are read; a far-off card remains unread.
+   await trigger(5).click();await p.locator('[data-commentary-card][id="commentary-200"]:visible').waitFor();await waitRead(200);
+   assert(!saved(217),"offscreen card marked read");
+   await closePane();
+   // Same account reading persists on refresh/new device; new note remains unread.
+   lateAdded=true;replyResolved=true;
+   await p.goto(base+path);await hasMarker(2,"new");await marker(3).waitFor({state:"detached"});
+   replyResolved=false;await p.reload();await hasMarker(3,"review");
+   // Switch active project: no stale markers; absent database migration falls closed.
+   await p.goto(base+"/projects/second-fixture/commentary/joel/3");await trigger(2).waitFor();assert.equal(await p.locator("[data-verse-attention]").count(),0);
+   attentionReady=false;await p.goto(base+path);await trigger(2).waitFor();assert.equal(await p.locator("[data-verse-attention]").count(),0);assert.equal(await verse(2).locator('[data-verse-coverage="commentary"]').count(),1);
+   assert.deepEqual(faults,[]);
+   console.log(width,"attention shape priority/accessible label, rails, visible card-only account receipts, refresh/reopen, project boundary and missing migration PASS");
+  }finally{await c.close();}
+ }
+}else
 for(const width of [390,1280]){
  const c=await browser.newContext({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,reducedMotion:"reduce",serviceWorkers:"block"});
  await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);

@@ -121,6 +121,18 @@ h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
 .title-page{padding-top:.75in;text-align:center}
 .verse{display:grid;grid-template-columns:25pt minmax(0,1fr);gap:3pt;margin-bottom:4pt}
 .verse-number{font-size:9pt}
+.inline-passage{margin:0;padding:4pt 0;font-size:12pt;line-height:16pt}
+.inline-passage-start{border-top:.75pt solid #111;padding-top:6pt;margin-top:7pt}
+.inline-passage-end{border-bottom:.75pt solid #111;padding-bottom:6pt;margin-bottom:7pt}
+.inline-passage-ref{font-size:10pt;font-weight:600;line-height:15pt;margin:0 0 5pt}
+.inline-quote-mark{font-size:26pt;line-height:0;vertical-align:-5pt;margin-right:4pt}
+.inline-passage-verse{display:grid;grid-template-columns:23pt minmax(0,1fr);gap:4pt}
+.inline-passage .scripture>p{margin-bottom:3pt;font-size:12pt;line-height:16pt}
+.inline-passage .scripture>.original{font-size:14pt;line-height:19pt}
+.inline-commentary-reference,.inline-note-range{font-size:9pt;font-weight:600}
+.inline-commentary>span:first-child{display:inline}
+.inline-commentary>span+.prose{display:inline}
+.inline-commentary>span+.prose:after{content:"";display:block}
 .scripture,.parallel{min-width:0}
 .parallel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10pt}
 .original{font-size:12.5pt;line-height:18pt}
@@ -278,9 +290,9 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
           // Indexes come last, so their pages are known now and take part in line breaking.
           helpers.fill(content);
           const noteNodes = (block?.notes ?? []).map((note,i) => {
-            const letteredVerse=Boolean(section.studyFacing?.flowing&&block?.html.startsWith('<span class="study-verse">'));
+            const letteredVerse=Boolean(section.studyFacing?.flowing&&block?.html.startsWith('<span class="study-verse">')||section.inlinePassages&&block?.html.startsWith('<blockquote class="inline-passage'));
             const verseNotes=sheet.notes.querySelectorAll("[data-study-verse-note]").length;
-            const ordinal=section.studyFacing?.flowing
+            const ordinal=(section.studyFacing?.flowing||section.inlinePassages)
               ? (letteredVerse?verseNotes:sheet.notes.childElementCount-verseNotes)+1
               : sheet.notes.childElementCount+1;
             const glyph=letteredVerse?helpers.alpha(ordinal).toLowerCase():section.chapter?String(ordinal):helpers.alpha(ordinal);
@@ -681,8 +693,18 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
           }
           if (section.startOnRecto && physical % 2 !== 0) helpers.make(section,true,true);
           let page = helpers.make(section,true);
-          for (const block of section.blocks) {
+          for (const [blockIndex,block] of section.blocks.entries()) {
             if(block.breakBefore&&page.flow.childElementCount)page=helpers.make(section,false);
+            if(block.keepWithNext&&page.flow.childElementCount&&section.blocks[blockIndex+1]){
+              // Probe the quote/reference and its first commentary together. A
+              // long passage can still flow across pages when it cannot fit.
+              const trial=[ops.append(page,section,block)];
+              let next=blockIndex+1;
+              do {trial.push(ops.append(page,section,section.blocks[next]));} while(section.blocks[next++].keepWithNext&&section.blocks[next]);
+              const together=ops.fits(page);
+              trial.reverse().forEach(item=>item.undo());
+              if(!together){ops.measureGap(page,section,block);page=helpers.make(section,false);}
+            }
             if (!ops.placeBlock(section,page,block)) {
               if (page.flow.childElementCount > 0) {
                 ops.measureGap(page,section,block);

@@ -1,12 +1,12 @@
 import { pageFrame } from "@/app/components/page-frame";
 import { PageHeader } from "@/app/components/page-header";
 import { infoPillClass } from "@/app/components/neutral-pill";
-import { AddActionLink } from "@/app/components/action-button";
+import { AddActionLink, actionButtonClass } from "@/app/components/action-button";
 import {LandingReferralReminder} from "@/app/components/landing-referral-reminder";
 import {loadInviteCreditOptions} from "@/lib/publication-credit-data";
 import { ProjectBadge } from "@/app/components/project-badge";
 import { currentReaderProjects } from "@/lib/reader-projects";
-import { FolderPlus, Mail } from "lucide-react";
+import { FolderPlus, Mail, Upload } from "lucide-react";
 import { ProjectInvitationResponse } from "@/app/components/project-invitation-response";
 import { StatusNotice } from "@/app/components/status-notice";
 import { decodeInboundInvitations, formatInvitationExpiry } from "@/lib/project-invitations";
@@ -47,6 +47,7 @@ async function ProjectList({searchParams}:{searchParams:Promise<Record<string,st
   await supabase.rpc("accept_my_invites");
 
   const [memberships,invitesResult,query]=await Promise.all([loadOwnProjectMemberships(supabase,user.id),supabase.rpc("my_project_invitations"),searchParams]);
+  const backupAvailable=process.env.DRASHX_PROJECT_BACKUP_ENABLED==="1"&&(await supabase.rpc("project_backup_available")).data===true;
   const invitations=decodeInboundInvitations(invitesResult.data);
   const creditOptions=invitations.length?await loadInviteCreditOptions(supabase):null;
   const ids = (memberships ?? []).map((row) => row.project_id as number);
@@ -66,6 +67,7 @@ async function ProjectList({searchParams}:{searchParams:Promise<Record<string,st
     <main className={pageFrame()}>
       {!invitations.length&&!query.inviteResponse&&<Suspense fallback={null}><LandingReferralReminder landing="/projects"/></Suspense>}
       <PageHeader title="Projects" actions={<AddActionLink href="/projects/new" label="New project" icon={FolderPlus} variant="primary"/>}/>
+      {backupAvailable&&<Link href="/projects/import/backup" className={actionButtonClass("outlined")+" justify-self-start"}><Upload aria-hidden="true" className="size-4"/>Restore backup</Link>}
       {(invitations.length>0||query.inviteResponse)&&<section id="invitations" aria-labelledby="invitations-title" className="grid min-w-0 gap-3 scroll-mt-32">
         <h2 id="invitations-title" className="flex items-center gap-2 text-base font-semibold"><Mail aria-hidden="true" className="size-5"/>Project invitations{invitations.length>0&&<span className="rounded-full bg-inverted px-2 py-0.5 text-xs text-fg-inverted">{invitations.length}</span>}</h2>
         {query.inviteResponse==="declined"&&<StatusNotice tone="success">Invitation declined.</StatusNotice>}

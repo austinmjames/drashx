@@ -30,12 +30,20 @@ export function groupEnglishExport(source: PrintChapter[], range?: ChapterRange)
       return group;
     };
     const used = new Set<number>();
+    const annotationBuckets=new Map<number,number>();
+    for(const verse of chapter.verses){
+      if(verse.passageGroup===undefined||!verse.notes.length||annotationBuckets.has(verse.passageGroup))continue;
+      const aliases=verseAddresses(chapter,verse),active=aliases.filter(address=>contains(range,address.chapter));
+      if(aliases.length&&!active.length||!aliases.length&&!contains(range,chapter.number))continue;
+      annotationBuckets.set(verse.passageGroup,active[0]?.chapter??chapter.number);
+    }
     for (const verse of chapter.verses) {
       const aliases = verseAddresses(chapter, verse);
       const active = aliases.filter(address => contains(range, address.chapter));
       if (aliases.length && !active.length) continue;
       if (!aliases.length && !contains(range, chapter.number)) continue;
-      const displayChapter = active[0]?.chapter ?? chapter.number;
+      if(verse.passageGroup!==undefined&&!annotationBuckets.has(verse.passageGroup))continue;
+      const displayChapter = verse.passageGroup!==undefined?annotationBuckets.get(verse.passageGroup)!:active[0]?.chapter ?? chapter.number;
       const suffix = verse.label.replace(/^\d+/, "");
       const label = active.length ? active.map(address => englishLabel(address, displayChapter, suffix)).join(", ") : `Hebrew ${chapter.number}:${verse.label}`;
       const reference = active.length ? active.map(address => address.verse === 0 ? `${address.chapter} heading` : `${address.chapter}:${address.verse}${suffix}`).join(", ") : label;

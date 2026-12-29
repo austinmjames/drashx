@@ -70,7 +70,12 @@ export type ExportOptions = {
   creditExclusions?: string[];
 };
 
-export function effectiveVerseLayout(options: Pick<ExportOptions,"original"|"translation"|"verseColumns"|"verseLayout">): VerseLayout {
+export function inlineAnnotatedScripture(options: Pick<ExportOptions,"original"|"translation"> & Partial<Pick<ExportOptions,"commentary"|"annotatedOnly">>): boolean {
+  return Boolean(options.commentary && options.annotatedOnly && (options.original || options.translation));
+}
+
+export function effectiveVerseLayout(options: Pick<ExportOptions,"original"|"translation"|"verseColumns"|"verseLayout"> & Partial<Pick<ExportOptions,"commentary"|"annotatedOnly">>): VerseLayout {
+  if (inlineAnnotatedScripture(options)) return "stacked";
   if (!options.original || !options.translation) return "stacked";
   return options.verseLayout ?? (options.verseColumns === 2 ? "parallel" : "stacked");
 }

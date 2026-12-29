@@ -17,6 +17,7 @@ export type BookLayoutPreviewProps = {
   footnoteColumns: 1 | 2;
   verseLayout: VerseLayout;
   originalDirection?: "ltr" | "rtl";
+  inlinePassages?: boolean;
 };
 
 type Language = "original" | "translation";
@@ -78,6 +79,15 @@ function PageSample({ sample, page, languages, parallel, config }: {
       </div>
     ) : (
       <>
+        {config.inlinePassages ? <div className="grid min-w-0 gap-2">
+          {[1,2].map(number=><div key={number} className="grid min-w-0 gap-1">
+            <div className="grid min-w-0 gap-1 border-y border-fg-secondary py-1.5">
+              <span className="text-[10px] font-semibold leading-tight"><span className="me-1 text-base leading-none">“</span>Passage {number}</span>
+              {languages.map(language=><Lines key={language} count={2} end={language==="original"&&config.originalDirection==="rtl"}/>)}
+            </div>
+            <Section label="Commentary" columns={config.commentaryColumns} count={3}/>
+          </div>)}
+        </div>:<>
         {languages.length > 0 && <div className={`grid min-w-0 gap-2 ${parallel ? "grid-cols-2" : ""}`}>
           {languages.map(language => <Section key={language}
             label={language === "original" ? "Original" : "Translation"}
@@ -91,6 +101,7 @@ function PageSample({ sample, page, languages, parallel, config }: {
             </div>}
           </div>
         )}
+        </>}
         {hasFootnotes && <div className="mt-auto border-t border-border-subtle pt-1.5">
           <Section label="Footnotes" columns={config.footnoteColumns} count={2} />
         </div>}
@@ -127,7 +138,7 @@ export function BookLayoutPreview(props: BookLayoutPreviewProps) {
     if (target) setSelectedSpread(target);
   }
 
-  const placement = study ? "Flowing translation on the left, original on the right. Commentary continues across both pages." : facing
+  const placement = props.inlinePassages ? "Only passages with commentary. Ruled inline quotations alternate with their commentary." : study ? "Flowing translation on the left, original on the right. Commentary continues across both pages." : facing
     ? (leftLanguage === "original" ? "Original on the left page; translation on the right." : "Translation on the left page; original on the right.")
     : parallel ? "Original and translation side by side on each page."
     : both ? "Original above the translation on each page."

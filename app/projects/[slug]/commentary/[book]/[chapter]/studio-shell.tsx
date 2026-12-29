@@ -21,7 +21,8 @@ import { bindMobileStudioModal } from "@/app/components/mobile-studio-modal";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { IntroPanel, type IntroPanelTab } from "./introductions/intro-panel";
 import { readProjectVersePanel } from "./chapter-batch";
-import {resolveCoverageColor,type ReaderCoveragePrefs} from "@/lib/reader-coverage";
+import {resolveCoverageColor,readerAttentionState,type ReaderCoveragePrefs,type VerseAttention} from "@/lib/reader-coverage";
+import { ReaderReceipts,useConfirmedCommentaryReads } from "./reader-receipts-client";
 import { CommentaryRefresh } from "./commentary-refresh";
 import { PROJECT_READER_SELECTION, projectCreationHref, projectPassageHref, projectCommentaryHref } from "@/lib/project-passage";
 
@@ -42,10 +43,11 @@ const IntroNavigation = createContext<{
   open: (chapter: string, tab: string) => void;
   chapterActions: (chapter: string) => { available: boolean; history?: string };
 }>({ open: () => {}, chapterActions: () => ({ available: false }) });
-const FreshCommentary = createContext<Readonly<Record<string,number>>>({});
+const FreshCommentary = createContext<Readonly<Record<string,{count?:number;attention?:VerseAttention}>>>({});
 const Selection = createContext<{ selected: ReaderSelection | null; select: (passage: ReaderSelection) => void }>({ selected: null, select: () => {} });
 
-export function StudioShell({ initial = null, reader, panels, project, projectIdentity, projectDirectory=[], resumeSlug=null, resumeHref=null, introductions, initialKey, focusCommentary, focusReply, reviewReturn, publicContext, autoOpenCommentary=false }: {
+export function StudioShell({ initial = null, reader, panels, project, projectIdentity, projectDirectory=[], resumeSlug=null, resumeHref=null, introductions, initialKey, focusCommentary, focusReply, reviewReturn, publicContext, autoOpenCommentary=false,receiptAccount }: {
+  receiptAccount?:string;
   initial?: ReaderSelection | null; reader: ReactNode; panels?: Record<string, ReactNode>; project?: string;projectIdentity?:ReaderProject;projectDirectory?:readonly ReaderProject[];resumeSlug?:string|null;resumeHref?:string|null;
   focusCommentary?: string;focusReply?:number;reviewReturn?:string; publicContext?:ContextProps; autoOpenCommentary?:boolean;
   introductions?:IntroductionPanelData; initialKey?:string;
@@ -63,10 +65,10 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   const registerChapter=useCallback((key:string,value:ChapterRegistration)=>setAdjacent(before=>({...before,[key]:value})),[]);
   const activeIntro=intro?(intro.chapter===initialKey?introductions:adjacent[intro.chapter]?.introductionPanel):undefined;
   const allPanels:Record<string,ReactNode>|undefined=panels?{...Object.assign({},...Object.values(adjacent).map(c=>c.panels)),...panels}:undefined;
-  const [updatedPanels,setUpdatedPanels]=useState<Record<string,{baseline:ReactNode;panel:ReactNode;count?:number}>>({});
+  const [updatedPanels,setUpdatedPanels]=useState<Record<string,{baseline:ReactNode;panel:ReactNode;count?:number;attention?:VerseAttention}>>({});
   const freshCommentary = Object.fromEntries(Object.entries(updatedPanels)
     .filter(([id, entry]) => entry.count !== undefined && entry.baseline === allPanels?.[id])
-    .map(([id, entry]) => [id, entry.count!]));
+    .map(([id, entry]) => [id, {count:entry.count,attention:entry.attention}]));
   const panelRequests = useRef<Record<string,number>>({});
   const latestPanels = useRef(allPanels);
   useEffect(() => { latestPanels.current = allPanels; });
@@ -80,7 +82,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
     if (panelRequests.current[passage.id] === generation) {
       const baseline = latestPanels.current?.[passage.id];
       // Keep what is on screen until the new panel is ready, instead of blinking to the loading page.
-      startTransition(() => setUpdatedPanels(before => ({...before,[passage.id]:{baseline,panel:result.panel,count:result.commentaryCount}})));
+      startTransition(() => setUpdatedPanels(before => ({...before,[passage.id]:{baseline,panel:result.panel,count:result.commentaryCount,attention:result.attention}})));
     }
   }
   const [open, setOpen] = useState(false);
@@ -282,7 +284,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   }
 
   return (
-    <StudioProjectTitle.Provider value={projectIdentity?{selected:projectIdentity,projects:projectDirectory,resumeSlug,resumeHref}:undefined}><RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={{ open: openIntro, chapterActions }}><Selection.Provider value={{ selected, select }}>
+    <StudioProjectTitle.Provider value={projectIdentity?{selected:projectIdentity,projects:projectDirectory,resumeSlug,resumeHref}:undefined}><RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={{ open: openIntro, chapterActions }}><Selection.Provider value={{ selected, select }}><ReaderReceipts key={(project??"guest")+":"+(receiptAccount??"guest")}>
       <div ref={readerShell} data-reader-workspace data-opened-path={project && initialKey ? projectPassageHref(project, initialKey.split(":")[0], Number(initialKey.split(":")[1])) : undefined} data-project-panel-open={project && desktopOpen ? "true" : undefined} className={`grid w-full min-w-0 grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? (desktopOpen ? "md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]" : "md:grid-cols-[minmax(0,1fr)_3.75rem]") : ""}`}>
         <section aria-label="Scripture reader" className="min-w-0"><FreshCommentary.Provider value={freshCommentary}>{reader}</FreshCommentary.Provider></section>
         {!mobile && (project || selected) && (
@@ -310,7 +312,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
           </div>}
         </dialog>
       </div>
-    </Selection.Provider></IntroNavigation.Provider></RegisterChapter.Provider></StudioProjectTitle.Provider>
+    </ReaderReceipts></Selection.Provider></IntroNavigation.Provider></RegisterChapter.Provider></StudioProjectTitle.Provider>
   );
 }
 
@@ -331,10 +333,14 @@ export function ChapterArticleActions({ chapter, label }: { chapter: string; lab
   </span>;
 }
 
-export function VerseCard({ passage, marked, children, displayLabel, permalink, resumeAnchor, coverage, commentaryCount=0, translated=false }: { coverage?:ReaderCoveragePrefs; commentaryCount?:number; translated?:boolean; resumeAnchor?: string; passage: ReaderSelection; displayLabel?: string; permalink?: string; marked: boolean; children: ReactNode }) {
+export function VerseCard({ passage, marked, children, displayLabel, permalink, resumeAnchor, coverage, commentaryCount=0, translated=false, readingMarksAction, attention }: { attention?:VerseAttention; coverage?:ReaderCoveragePrefs; commentaryCount?:number; translated?:boolean; resumeAnchor?: string; passage: ReaderSelection; displayLabel?: string; permalink?: string; marked: boolean; children: ReactNode; readingMarksAction?:ReactNode }) {
   const selection = useContext(Selection);
   const active = selection.selected?.id === passage.id;
-  const hasCommentary = (useContext(FreshCommentary)[passage.id] ?? commentaryCount) > 0;
+  const fresh=useContext(FreshCommentary)[passage.id];
+  const hasCommentary = (fresh?.count ?? commentaryCount) > 0;
+  const confirmed=useConfirmedCommentaryReads();
+  const status=readerAttentionState(coverage?(fresh?fresh.attention:attention):undefined,confirmed);
+  const actionLabel=`Open commentary for ${passage.title} ${displayLabel ?? `${passage.chapter}:${passage.verse}`}`;
   const trigger = useRef<HTMLButtonElement>(null);
   return <article id={passage.id} data-studio-verse-card aria-labelledby={`${passage.id}-commentary-trigger`}
     className={`relative scroll-mt-[calc(var(--site-header-height,7.5625rem)+4.5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+4.5rem)] cursor-pointer py-4 ${active || (marked && !selection.selected) ? "bg-highlight-selection" : ""}`}
@@ -350,17 +356,18 @@ export function VerseCard({ passage, marked, children, displayLabel, permalink, 
     <span id={resumeAnchor} aria-hidden="true" className="relative -top-4 block h-0 scroll-mt-[calc(var(--site-header-height,7.5625rem)+4.5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+4.5rem)]" />
     <div className="relative">
       <button ref={trigger} id={`${passage.id}-commentary-trigger`} type="button" aria-pressed={active}
-        aria-label={`Open commentary for ${passage.title} ${displayLabel ?? `${passage.chapter}:${passage.verse}`}`}
-        className="verse-commentary-trigger absolute start-0 top-0 inline-flex min-h-11 w-12 items-start justify-start rounded-xl pt-1 ps-1 text-start font-mono text-[11px] leading-[1.2] text-fg-secondary"
+        aria-label={status.label?actionLabel+", "+status.label:actionLabel} title={status.label||undefined}
+        className="verse-commentary-trigger absolute start-0 top-0 inline-flex min-h-11 w-12 items-start justify-start gap-1 rounded-xl pt-1 ps-1 text-start font-mono text-[11px] leading-[1.2] text-fg-secondary"
         onClick={() => selection.select(passage)}>
-        {displayLabel ?? passage.verse}
+        <span className="min-w-0 wrap-anywhere">{displayLabel ?? passage.verse}</span>
+        {status.marker&&<span aria-hidden="true" data-verse-attention={status.marker} className="dx-verse-attention">{status.marker==="review"?"!":null}</span>}
       </button>
-      {permalink && <Link href={permalink} prefetch={false}
+      {readingMarksAction??(permalink && <Link href={permalink} prefetch={false}
         aria-label={`Permalink for ${passage.title} ${passage.chapter}:${passage.verse}`} title="Open verse permalink"
         className="absolute end-0 top-0 inline-flex size-11 items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">
         <Link2 aria-hidden="true" className="size-4"/>
-      </Link>}
-      <div className={`min-w-0 ps-14 ${permalink ? "pe-12" : ""}`}>{children}</div>
+      </Link>)}
+      <div className={`min-w-0 ps-14 ${permalink||readingMarksAction ? "pe-12" : ""}`}>{children}</div>
     </div>
   </article>;
 }
