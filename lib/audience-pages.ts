@@ -1,3 +1,4 @@
+import { costQuestion, type Question } from "./guides";
 // Public pages for each audience (#241). Every claim here must describe something that already works.
 export const AUDIENCES = ["authors", "translators", "readers"] as const;
 export type Audience = typeof AUDIENCES[number];
@@ -9,14 +10,13 @@ export type AudiencePage = {
   /** A short worked example, from first verse to finished page. */
   example: { title: string; body: string[] };
   sample: "opening" | "commentary";
-  questions: { question: string; answer: string }[];
+  questions: Question[];
 };
-const free = "Core features are free with no paywall, with optional Pro features coming soon.";
 export const audiencePath = (audience: Audience) => `/for/${audience}`;
 export const audiencePages: Record<Audience, AudiencePage> = {
   authors: {
     label: "For biblical authors", title: "Write the commentary, then print the book.", metaTitle: "Write a Bible commentary | DrashX for authors",
-    description: "Keep every note beside its verse, add chapter articles and footnotes, and export the finished manuscript as a print-ready PDF.",
+    description: "Keep every note beside its verse, add chapter articles and footnotes, and export the finished manuscript as a PDF you can print.",
     proofTitle: "A note stays with its verse", verse: { book: "genesis", chapter: 1, verse: 3 },
     steps: [
       { title: "Choose a verse", body: "Open any chapter in Hebrew or Greek with English, and add a note to the verse you are reading." },
@@ -32,9 +32,9 @@ export const audiencePages: Record<Audience, AudiencePage> = {
     questions: [
       { question: "Can I write with a coauthor?", answer: "Yes. Invite coauthors, editors or reviewers, decide who can edit, and choose how each contributor is credited in the book." },
       { question: "Which formats can I export?", answer: "A formatted PDF with your choice of page size and margins, an editable Word file, or EPUB." },
-      { question: "Can I publish through Amazon KDP?", answer: "Yes. The preview tells you your page count and whether it fits KDP’s hardcover limits, which start at 75 pages. You upload the PDF to KDP yourself." },
+      { question: "Can I publish through Amazon KDP?", answer: "Often, but KDP decides. It accepts hardcovers of 75 to 550 pages in certain sizes and languages, and does not offer right-to-left hardcovers for Hebrew or Yiddish books. The preview shows your page count and warns you about problems it finds. You upload the file, and KDP makes the final check. A local print shop can use the same PDF." },
       { question: "Who owns what I write?", answer: "You do. A project is private to you and the people you invite unless you choose to share it." },
-      { question: "What does it cost?", answer: free },
+      costQuestion,
     ],
   },
   translators: {
@@ -57,7 +57,7 @@ export const audiencePages: Record<Audience, AudiencePage> = {
       { question: "Can I start from an existing translation?", answer: "Yes. Choose a supported edition as your starting point, then change the verses you want. Verses you don’t change keep the original wording." },
       { question: "Can a team work on one translation?", answer: "Yes. Invite people as editors or readers, discuss a verse in replies, and mark the discussion resolved when you agree." },
       { question: "Can I take my translation elsewhere?", answer: "Yes. Export it as USFM or USX for other Bible translation tools, or as a formatted PDF, Word file or EPUB." },
-      { question: "What does it cost?", answer: free },
+      costQuestion,
     ],
   },
   readers: {
@@ -80,7 +80,7 @@ export const audiencePages: Record<Audience, AudiencePage> = {
       { question: "Which texts are in the library?", answer: "The Hebrew Bible, the Greek New Testament, the Quran, the Book of Mormon and the Didache, each with an English edition." },
       { question: "Can I read without a connection?", answer: "Yes. Save available texts to your device from the offline library in Resources." },
       { question: "Can I compare translations?", answer: "Yes. Where more than one edition is available, open Reader options to choose or compare them." },
-      { question: "What does it cost?", answer: free },
+      costQuestion,
     ],
   },
 };

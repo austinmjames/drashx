@@ -2,7 +2,7 @@ import { findCatalogBook } from "./scripture";
 
 // Public writing guides (#825). Each is written for one reader and keeps to that reader's own texts.
 // Every claim must describe something that already works. People in the openings are imagined, never quoted as customers.
-export type Question = { question: string; answer: string };
+export type Question = { question: string; answer: string; link?: { href: string; label: string } };
 export type Guide = {
   slug: string; label: string; title: string; metaTitle: string; description: string; published: string;
   opening: string[];
@@ -14,7 +14,8 @@ export type Guide = {
   questions: Question[];
   start: { book: string; chapter: number; label: string };
 };
-const free = "Core features are free with no paywall, with optional Pro features coming soon.";
+/** Must say the same as the Pricing page: what is true today, what stays free, and what the later plans will change. */
+export const costQuestion: Question = { question: "What does it cost?", answer: "DrashX is free to use today, and there is no billing. Reading, research, writing your own commentary and editable Word export will stay free. When the optional Pro plan launches, the Free plan will include two formatted book PDFs a month in one standard size, with a Created with DrashX credit page. Articles, translation editing, larger teams and PDFs without the credit page are planned for Pro.", link: { href: "/pricing", label: "See pricing" } };
 
 export const guides: readonly Guide[] = [
   {
@@ -38,7 +39,7 @@ export const guides: readonly Guide[] = [
       { question: "How long should a note be?", answer: "Two to five sentences is plenty for most verses. If a note keeps growing, turn it into a chapter article." },
       { question: "Do I need to know Hebrew or Greek?", answer: "No. Where study data is available, you can select a word in the original to see its dictionary form, grammar and a short definition." },
       { question: "Is my writing public?", answer: "No. A project is private to you and the people you invite unless you choose to share it." },
-      { question: "What does it cost?", answer: free },
+      costQuestion,
     ],
     start: { book: "psalms", chapter: 1, label: "Start with Psalm 1" },
   },
@@ -46,7 +47,7 @@ export const guides: readonly Guide[] = [
     slug: "turn-study-notes-into-a-printed-book", label: "Printing", published: "2026-12-30",
     title: "How to turn your study notes into a printed book",
     metaTitle: "Turn your Bible study notes into a printed book | DrashX",
-    description: "Gather years of Scripture notes, place each one beside its verse, and prepare a print-ready PDF. What to keep, what to cut, and how to choose a page size.",
+    description: "Gather years of Scripture notes, place each one beside its verse, and prepare a PDF you can print. What to keep, what to cut, and how to choose a page size.",
     opening: [
       "Imagine Ruth, clearing a shelf and finding nine notebooks. Sermon notes, questions from a small group, a page written the week her father died. Her daughter asks if she can have them. Ruth would rather give her a book.",
       "Most people already have enough material. The work is gathering it, choosing, and putting each thought beside the verse that started it.",
@@ -56,7 +57,7 @@ export const guides: readonly Guide[] = [
       { title: "Choose what the book is about", body: ["Nine notebooks are not one book. Look for the passage or theme you return to most, and let that be the first one. A small, complete book is more likely to be read, and you can always make another."] },
       { title: "Move your notes beside the verses", body: ["In DrashX you write each note on the verse it belongs to. When you export, the Scripture, your notes and your footnotes are laid out together."], steps: ["Create a project and open the first passage.", "Add each note to its verse, tidying the wording as you go.", "Write an introduction. Say who the book is for and why you wrote it.", "Use the arrows to put several notes on one verse in the order you want."] },
       { title: "Prepare the pages", body: ["Do this part on a computer or tablet, where you can see the preview."], steps: ["Choose the books or chapters to include.", "Pick a page size and margins. 7 × 10 inches gives Scripture and notes room to breathe; 6 × 9 is easier to hold.", "Build a preview and read every page, not only the first few.", "Download the PDF, or a Word file if you want to keep editing elsewhere."] },
-      { title: "Print one copy first", body: ["Order a single copy or print it at home before you order more. You will see things on paper that you missed on screen. A hardcover from Amazon KDP needs at least 75 pages; a shorter book can still be a PDF for a local print shop."] },
+      { title: "Print one copy first", body: ["Order a single copy or print it at home before you order more. You will see things on paper that you missed on screen. A local print shop can work from the PDF at any length. Amazon KDP accepts hardcovers of 75 to 550 pages in certain sizes and languages, and checks every file itself before it prints."] },
     ],
     example: { book: "genesis", chapter: 28, verse: 16, noteTitle: "I did not know", note: "I wrote this in a hospital waiting room. Jacob only recognises the place after he has slept on the ground there. Some places become holy to us afterwards." },
     sample: "commentary",
@@ -64,7 +65,7 @@ export const guides: readonly Guide[] = [
       { question: "Can I print a book for my family only?", answer: "Yes. Download the PDF and print it at home or take it to a print shop. Nothing has to be published or sold." },
       { question: "Can I include maps and timelines?", answer: "Yes. Maps and timelines saved to your project can be added at the back of the book." },
       { question: "Can someone help me edit?", answer: "Yes. Invite people to your project and choose who can edit and who can only read." },
-      { question: "What does it cost?", answer: free },
+      costQuestion,
     ],
     start: { book: "genesis", chapter: 28, label: "Start your book" },
   },
@@ -89,7 +90,7 @@ export const guides: readonly Guide[] = [
       { question: "Which Bible text does DrashX use?", answer: "The New Testament is the World English Bible beside the Greek, and the Old Testament is the 1917 Jewish Publication Society translation beside the Hebrew. These are public-domain texts, not the translations read at Mass." },
       { question: "Are the deuterocanonical books included?", answer: "Not yet. Books such as Tobit, Sirach and Wisdom are not in the library today, so a passage from them can’t have verse notes yet." },
       { question: "Can we keep it private?", answer: "Yes. Only the people you invite can see the project unless you choose to share it." },
-      { question: "What does it cost?", answer: free },
+      costQuestion,
     ],
     start: { book: "luke", chapter: 1, label: "Start with Luke 1" },
   },
@@ -114,7 +115,7 @@ export const guides: readonly Guide[] = [
       { question: "Which scriptures can I add notes to?", answer: "The Book of Mormon (1920 edition), the Old Testament and the New Testament. The Doctrine and Covenants and the Pearl of Great Price are not in the library yet." },
       { question: "Is the King James Version available?", answer: "Not yet. The Bible texts are the 1917 Jewish Publication Society translation and the World English Bible, beside the Hebrew and Greek." },
       { question: "Is DrashX part of the Church?", answer: "No. DrashX is independent. It is not affiliated with or endorsed by The Church of Jesus Christ of Latter-day Saints, and it doesn’t include the Come, Follow Me manual." },
-      { question: "What does it cost?", answer: free },
+      costQuestion,
     ],
     start: { book: "alma", chapter: 32, label: "Start with Alma 32" },
   },
@@ -137,10 +138,11 @@ export const guides: readonly Guide[] = [
     sample: "commentary",
     questions: [
       { question: "How are the pages laid out?", answer: "In the Study edition layout the English is on the left page and the Hebrew on the right, with your commentary running below both." },
+      { question: "Where can I print it?", answer: "At home, or at a local print shop that works from a PDF. Amazon KDP does not offer right-to-left hardcovers for Hebrew or Yiddish books, so check its current rules before you plan on it." },
       { question: "Can I hide the nikud or te’amim?", answer: "Yes. In the reader you can turn vowels and cantillation marks on or off separately." },
       { question: "Can I use Hebrew names for the books?", answer: "Yes. A project set to Judaism uses names such as Bereishit and Shemot, and can use Hebrew Bible verse numbering." },
       { question: "Can I change the English translation?", answer: "Yes. You can edit the wording verse by verse in your project. The original edition stays as it is." },
-      { question: "What does it cost?", answer: free },
+      costQuestion,
     ],
     start: { book: "genesis", chapter: 12, label: "Start with Lech Lecha" },
   },
