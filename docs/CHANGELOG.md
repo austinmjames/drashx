@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## Not yet released
+
+### Book and collection pages have their own titles for search engines
+Branch `claude/browse-metadata` (#822, AUS-261). No migration. Every `/browse/...` page is now built by name, so the first response holds its own title, description, canonical address, introduction and chapter links instead of the shared "Books" loading page. The Books loading screen is removed because these pages no longer wait. Check after a build: `scripts/verify-browse-static-pages.mjs`.
+
 ## December 28, 2026
 
 ### PDF preview warnings
