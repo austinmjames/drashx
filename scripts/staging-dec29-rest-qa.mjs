@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {noteDesk,tools,verifyPreflightAndHistory} from "./staging-dec29-qa.mjs";
+import {noteDesk,saved,tools,verifyPreflightAndHistory} from "./staging-dec29-qa.mjs";
 
 // Runs only inside the existing trusted, exact-deployment staging QA workflow with its synthetic writer, and only when
 // verify_dec29_rest is ticked. Needs staging-dec29-fixture.sql first and staging-dec29-cleanup.sql after: everything written
@@ -79,7 +79,7 @@ export async function verifyHistoryLimits(page,origin,width,title,slug,viewer){
  await desk.act(await desk.open(),"Edit commentary");await desk.write(await paneOf(page,width),second);
  const other=await page.context().newPage();other.setDefaultTimeout(16000);
  try{
-  await other.goto(history(slug));const row=newest(other);await see(row,"the earlier version in a second tab");await row.locator("summary").click();await see(row.locator("del, ins"),"the comparison in a second tab");assert((await row.innerText()).includes("Oldest"),"the newest version is not this run’s note");
+  await other.goto(history(slug));const row=newest(other);await see(row,"the earlier version in a second tab");await row.locator("summary").click();await see(row.locator("del, ins"),"the comparison in a second tab");const words=(await row.innerText()).replace(/\s+/g," ");assert(words.includes("Oldest")&&words.includes(title),"the newest version is not this run’s note");
   await desk.act(await desk.open(),"Edit commentary");await desk.write(await paneOf(page,width),third);
   await row.getByRole("button",{name:"Restore version"}).click();const ask=other.getByRole("dialog",{name:"Restore this version?"}).or(other.getByRole("alertdialog",{name:"Restore this version?"}));await see(ask,"the restore question");await ask.getByRole("button",{name:"Restore version"}).click();
   await see(row.getByText("This entry changed after you opened this version. Nothing was replaced."),"the refusal of an outdated restore");
@@ -103,7 +103,7 @@ export async function verifyFullPdf(page,origin,width,title,slug){
  const editor=pane.locator("[data-dx-authoring-editor]");await see(editor,"the commentary editor");await editor.getByRole("textbox",{name:"Commentary",exact:true}).fill(`Long footnote ${title}`);
  await editor.getByRole("button",{name:"Add footnote",exact:true}).click();const ask=page.getByRole("dialog",{name:"Add footnote",exact:true});await see(ask,"the footnote window");
  await ask.getByRole("textbox").fill("Plain synthetic words for measuring a long footnote. ".repeat(100).trim());await ask.getByRole("button",{name:"Save footnote",exact:true}).click();await ask.waitFor({state:"hidden"});
- await editor.getByRole("button",{name:"Save commentary",exact:true}).click();await see(desk.note(pane).filter({hasText:"Long footnote"}),"the saved note with its footnote");
+ await saved(page,()=>editor.getByRole("button",{name:"Save commentary",exact:true}).click());await see(desk.note(pane).filter({hasText:"Long footnote"}),"the saved note with its footnote");
  await page.goto(home+"/maps");await main.getByRole("button",{name:"New map",exact:true}).click();await main.getByLabel("Map title").fill(title);await main.getByRole("searchbox",{name:"Find a place"}).fill("Capernaum");
  await main.getByRole("button",{name:"Add all shown candidates",exact:true}).click();await main.getByRole("button",{name:"Save map",exact:true}).click();await see(main.getByText("Map saved",{exact:true}),"the saved map");
  const file=async what=>{

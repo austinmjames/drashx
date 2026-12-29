@@ -86,6 +86,11 @@ export async function verifyNotebooks(page,origin,width,title){
  }finally{if(made)await remove().then(()=>say("private note removed after a failure"),()=>console.error(`${width}: private note "${title}" may remain in the synthetic account`));}
 }
 
+/** The new wording is on screen before it is stored, so this waits for the answer to the save itself. */
+export async function saved(page,act){
+ const [answer]=await Promise.all([page.waitForResponse(r=>r.request().method()==="POST"&&!!r.request().headers()["next-action"]).catch(()=>null),act()]);
+ assert(answer?.ok(),"the commentary was not saved");await answer.finished();
+}
 /** The synthetic note named `title` at one verse, and the export preview of its chapter. */
 export function noteDesk(page,origin,width,title,place){
  const {see,fits}=tools(page,width),{slug,book,chapter,verse,osis}=place,home=`${origin}/projects/${slug}`,reader=`${home}/commentary/${book.slug}/${chapter}`,main=page.getByRole("main");
@@ -105,7 +110,7 @@ export function noteDesk(page,origin,width,title,place){
  // A recognized verse becomes a link inside the saved text, so only the words before it are looked for.
  const write=async(pane,text,more="")=>{
   const editor=pane.locator("[data-dx-authoring-editor]");await see(editor,"the commentary editor");
-  await editor.getByRole("textbox",{name:"Commentary",exact:true}).fill(text+more);await editor.getByRole("button",{name:"Save commentary",exact:true}).click();
+  await editor.getByRole("textbox",{name:"Commentary",exact:true}).fill(text+more);await saved(page,()=>editor.getByRole("button",{name:"Save commentary",exact:true}).click());
   await see(note(pane).filter({hasText:text}),"the saved commentary");
  };
  const remove=async()=>{const pane=await open();await act(pane,"Delete commentary");await page.getByRole("dialog",{name:"Delete commentary?"}).getByRole("button",{name:"Delete commentary",exact:true}).click();await note(pane).waitFor({state:"detached"});};
