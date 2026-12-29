@@ -2,6 +2,7 @@ import { defaultsForExport, hasPrintableChapter } from "../lib/project-export-op
 import { sectionsForPrint } from "../lib/project-export-content";
 import {
   KDP_HARDCOVER_TRIMS,
+  KDP_MINIMAL_GUTTER_INK_ALLOWANCE_IN,
   PRINT_PRESET,
   hardcoverMargins,
   hardcoverPageCountWarning,
@@ -45,7 +46,7 @@ for (const [index, trim] of KDP_HARDCOVER_TRIMS.entries()) {
     assert(standard.outsideIn === 0.75 && standard.topIn === 0.75 && standard.bottomIn === 0.85, "roomier standard margin");
     assert(standard.gutterIn === [0.85,0.95,1.05,1.15][band], "standard gutter step");
     assert(minimal.outsideIn === 0.5 && minimal.topIn === 0.5 && minimal.bottomIn === 0.5, "minimal top, outside and bottom");
-    assert(minimal.gutterIn === [0.375,0.5,0.625,0.75][band], "minimal gutter step");
+    assert(minimal.gutterIn === [0.375,0.5,0.625,0.75][band] + KDP_MINIMAL_GUTTER_INK_ALLOWANCE_IN, "minimal gutter step");
   }
 }
 

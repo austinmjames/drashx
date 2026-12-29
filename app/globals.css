@@ -28,6 +28,7 @@
   --focus-ring: #5f6368;
   --status-confirm: #137832;
   --status-warning: #9c4e00;
+  --status-on-warning: #ffffff;
   --status-error: #c5221f;
   --md-toast-confirm: #90e7a2;
   --md-toast-error: #ffb4ab;
@@ -73,6 +74,7 @@
   --focus-ring: #b6b9bd;
   --status-confirm: #81c995;
   --status-warning: #fdd663;
+  --status-on-warning: #261300;
   --status-error: #f28b82;
   --md-toast-confirm: #147d35;
   --md-toast-error: #b81720;
@@ -116,6 +118,7 @@
   --focus-ring: #635547;
   --status-confirm: #1d6e35;
   --status-warning: #925400;
+  --status-on-warning: #ffffff;
   --status-error: #a51d2a;
   --md-toast-confirm: #90e7a2;
   --md-toast-error: #ffb4ab;
@@ -675,6 +678,19 @@ body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none
 .dx-verse-coverage-commentary { inset-inline-start: -10px; }
 .dx-verse-coverage-translation { inset-inline-start: -5px; }
 .dx-coverage-swatch { background: var(--coverage-ink); }
+/* One compact shape beside the existing 44px verse control, not a new target. */
+.dx-verse-attention { inline-size: 7px; block-size: 7px; flex: none; margin-block-start: 3px; pointer-events: none; }
+.dx-verse-attention[data-verse-attention="new"] { background: var(--md-sys-color-primary); border-radius: 50%; }
+.dx-verse-attention[data-verse-attention="review"] {
+  inline-size: 13px; block-size: 13px; margin-block-start: 0;
+  display: inline-grid; place-items: center; border-radius: 50%;
+  background: var(--status-warning); color: var(--status-on-warning);
+  font-family: sans-serif; font-size: 11px; font-weight: 800; line-height: 1;
+}
+@media (forced-colors: active) {
+  .dx-verse-attention[data-verse-attention="new"] { background: CanvasText; forced-color-adjust: none; }
+  .dx-verse-attention[data-verse-attention="review"] { background: CanvasText; color: Canvas; forced-color-adjust: none; }
+}
 @media (forced-colors: active) {
   .dx-verse-coverage-commentary { background: CanvasText; forced-color-adjust: none; }
   .dx-verse-coverage-translation { inline-size: 3px; background: transparent; border-inline: 1px solid CanvasText; forced-color-adjust: none; }
@@ -721,3 +737,13 @@ body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none
 
 /* The browser's own clear button, without its blue. */
 [data-search-field] input::-webkit-search-cancel-button { filter: grayscale(1); cursor: pointer; }
+
+/* Personal reading highlights: owner-selected colors, consistent contrast in every theme. */
+[data-personal-highlight="yellow"] { --personal-reading-fill:#f8e9a0; }
+[data-personal-highlight="green"] { --personal-reading-fill:#c5ecd0; }
+[data-personal-highlight="blue"] { --personal-reading-fill:#c8e0ff; }
+[data-personal-highlight="pink"] { --personal-reading-fill:#f6cce1; }
+.dx-personal-highlight { background:var(--personal-reading-fill); color:#232323; border-radius:2px; }
+@media (forced-colors:active) {
+ .dx-personal-highlight { background:Highlight; color:HighlightText; outline:1px solid; }
+}

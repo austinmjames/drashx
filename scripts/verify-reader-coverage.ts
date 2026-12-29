@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {chooseCoverageColor,COVERAGE_COLORS,DEFAULT_COVERAGE,parseCoverage,readCoverage,resolveCoverageColor} from "../lib/reader-coverage";
+import {chooseCoverageColor,COVERAGE_COLORS,DEFAULT_COVERAGE,parseCoverage,readCoverage,resolveCoverageColor,decodeReaderReceiptIds,decodeReaderUnreadRows,readerAttentionState} from "../lib/reader-coverage";
 import {DEFAULT_READER_PREFS,parseReaderPrefsInput,readerPrefsFromStored} from "../lib/reader-prefs";
 assert.deepEqual(readCoverage(null),DEFAULT_COVERAGE);
 assert.deepEqual(parseCoverage(DEFAULT_COVERAGE),DEFAULT_COVERAGE);
@@ -34,3 +34,26 @@ for(const theme of themes)for(const choice of COVERAGE_COLORS)for(const surface 
  assert((Math.max(fg,bg)+0.05)/(Math.min(fg,bg)+0.05)>=3,choice+" on "+surface);
 }
 console.log("All muted coverage colors retain 3:1 contrast on normal and selected light/dark/sepia surfaces.");
+
+// #227 shape, priority and exact per-entry confirmation (never whole-verse).
+assert.equal(decodeReaderReceiptIds([1,1]),null);
+assert.equal(decodeReaderReceiptIds([1,-1]),null);
+assert.equal(decodeReaderReceiptIds([1,"2"]),null);
+assert.equal(decodeReaderReceiptIds([1,2],1),null);
+assert.equal(decodeReaderUnreadRows([{wrong:3}]),null);
+assert.deepEqual(decodeReaderUnreadRows([{commentary_id:3},{commentary_id:7}]),[3,7]);
+assert.deepEqual(readerAttentionState(undefined,new Set()),{unread:false,unresolved:false,marker:null,label:""});
+const both={unreadIds:[3,7],unresolved:true};
+assert.deepEqual(readerAttentionState(both,new Set([3])),{unread:true,unresolved:true,marker:"review",label:"New collaborator commentary; Unresolved replies"});
+assert.equal(readerAttentionState(both,new Set([3,7])).label,"Unresolved replies");
+assert.equal(readerAttentionState({...both,unresolved:false},new Set([3])).marker,"new");
+assert.equal(readerAttentionState({...both,unresolved:false},new Set([3,7])).marker,null);
+for(const theme of themes)for(const role of ["md-sys-color-primary","status-warning"])for(const surface of ["bg-canvas","highlight-selection"]){
+ const fg=luminance(color(theme,role)),bg=luminance(color(theme,surface));
+ assert((Math.max(fg,bg)+0.05)/(Math.min(fg,bg)+0.05)>=3,role+" on "+surface);
+}
+for(const theme of themes){
+ const glyph=luminance(color(theme,"status-on-warning")),badge=luminance(color(theme,"status-warning"));
+ assert((Math.max(glyph,badge)+0.05)/(Math.min(glyph,badge)+0.05)>=4.5,"Review ! contrast against filled amber badge");
+}
+console.log("Reader attention: scoped confirmed IDs, priority, dual-status label, three-theme badge/surface and 4.5:1 glyph contrast PASS");

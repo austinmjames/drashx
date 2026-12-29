@@ -1,4 +1,5 @@
 import {NewProjectGuidance} from "@/app/components/new-project-guidance";
+import { ProjectBackupDownload } from "./backup-download";
 import { DisclosureSummary } from "@/app/components/disclosure-summary";
 import { pageFrame } from "@/app/components/page-frame";
 import { SaveSelect } from "@/app/components/save-select";
@@ -139,6 +140,7 @@ async function ProjectDetail({
   const { level, canEditProject: canEdit, isOwner, isAdmin, allows } = projectAccessFor(membership);
   const mayWrite = allows("add_commentary") || allows("edit_translation");
   const replaceAvailable=activeSection==="settings"&&(allows("edit_translation")||allows("edit_commentary"))&&process.env.DRASHX_MANUSCRIPT_REPLACE_ENABLED==="1"&&(await supabase.rpc("manuscript_replace_available")).data===true;
+  const backupAvailable=isOwner&&activeSection==="settings"&&process.env.DRASHX_PROJECT_BACKUP_ENABLED==="1"&&(await supabase.rpc("project_backup_available")).data===true;
   const importPreviewAvailable=activeSection==="settings"&&mayWrite&&process.env.DRASHX_PROJECT_IMPORT_PREVIEW_ENABLED==="1"&&(await supabase.rpc("project_import_preview_available",{p_project:project.id})).data===true;
 
   const [inviteCapability,pendingAccessCapability,singleCapability]=isOwner&&activeSection==="people"?await Promise.all([supabase.rpc("project_invitation_capability"),supabase.rpc("pending_invite_access_capability"),supabase.rpc("single_use_invite_capability")]):[null,null,null];
@@ -315,6 +317,7 @@ async function ProjectDetail({
           <ProjectResearchLinks tools projectId={project.id} slug={slug}/>
           {hasComplimentaryProjectPro(user, project.owner_id, role)&&<ProFeaturePrompts complimentaryPro/>}
           {isAdmin&&<ProjectSupportManager projectId={project.id} slug={slug}/>}
+          {backupAvailable&&<ProjectBackupDownload slug={slug}/>}
           {replaceAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/find-replace`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1">Find &amp; Replace</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
           {importPreviewAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/import`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Upload className="size-4 shrink-0" aria-hidden="true"/><span className="flex-1">Import commentary or translation</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
           <div className="rounded-2xl bg-md-surface-container p-4">

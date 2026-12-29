@@ -6,7 +6,7 @@ import type { CommentaryRoute } from "./context";
 export async function readProjectVersePanel(route: CommentaryRoute, verse: string) {
   const { panels, coverage, notice } = await loadProjectChapterContent(route);
   // A partial read can look like "No commentary on this verse yet". It never replaces what is already open.
-  return !notice && Object.hasOwn(panels, verse) ? { panel: panels[verse], commentaryCount: coverage[verse]?.commentaryCount } : null;
+  return !notice && Object.hasOwn(panels, verse) ? { panel: panels[verse], commentaryCount: coverage[verse]?.commentaryCount, attention: coverage[verse]?.attention } : null;
 }
 
 export async function loadAdjacentProjectChapter(route:CommentaryRoute) {
