@@ -81,8 +81,10 @@ async function ToolBody({ slug, tool, search }: { slug: string; tool: string; se
     return document ? <DocumentList project={project.id} kind={kind} initial={document} /> : unreadable;
   }
   if (tool === "outline") {
-    const document = await readProjectDocument(supabase, project.id, "outline");
-    return document ? <OutlineTool project={project.id} initial={document} /> : unreadable;
+    const [document, access, account] = await Promise.all([readProjectDocument(supabase, project.id, "outline"), loadExportProject(slug), loadAccountShell()]);
+    if (access.kind !== "ok") notFound();
+    const books: PickerBook[] = access.books.map(book => ({ slug: book.slug, title: displayExportBook(book, account.readerNaming), chapters: book.chapterCount }));
+    return document ? <OutlineTool project={project.id} slug={slug} books={books} initial={document} /> : unreadable;
   }
   if (tool === "history") {
     const scope = <HistoryScope slug={slug} chapter={Boolean(search.book)} />;

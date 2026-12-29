@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## Not yet released
+
+### Outline sections link to chapters
+Branch `claude/manuscript-outline` (#159, #332, AUS-241). No migration; the link is kept in the saved outline. Off with the other project tools. In Project tools, Outline, a section can be linked to the chapter it covers and opened from there, and a new section can be added inside the selected one. Existing outlines are unchanged. The X that drops every unsaved change is now called Discard changes, not Cancel. Check: `scripts/verify-outline-browser.mjs`.
+
 ## December 28, 2026
 
 ### PDF preview warnings

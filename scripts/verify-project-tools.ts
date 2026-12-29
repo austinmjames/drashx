@@ -96,4 +96,9 @@ assert.deepEqual(revisionChanges(older, { ...older, title: "אור", body: "Lamp
 assert.deepEqual(revisionChanges(older, structuredClone(older)), { changes: [], formatting: false });
 assert.deepEqual(revisionChanges(older, { ...older, document: text("Light", "bold") }), { changes: [], formatting: true });
 assert.deepEqual(revisionChanges(older, { ...older, style: "callout" }), { changes: [], formatting: true });
+// Outline sections can name the chapter they cover. Older sections are unchanged, and a broken link is refused.
+const planned = { id: "a", parentId: null, sortOrder: 0, title: "Part one" };
+assert.deepEqual(normalizeDocument("outline", [planned]).body, [planned]);
+assert.deepEqual(normalizeDocument("outline", [{ ...planned, book: "genesis", chapter: 1, extra: 1 }]).body, [{ ...planned, book: "genesis", chapter: 1 }]);
+for (const bad of [{ book: "genesis" }, { chapter: 1 }, { book: "../x", chapter: 1 }, { book: "genesis", chapter: 0 }, { book: "genesis", chapter: 1.5 }, { book: "genesis", chapter: "1" }]) assert(normalizeDocument("outline", [{ ...planned, ...bad }]).problem, JSON.stringify(bad));
 console.log("Project tools: documents, templates, bibliography, term checks and review rules passed.");
