@@ -35,6 +35,8 @@ const missed=[],miss=(width,name,error)=>{missed.push(name);console.error(`${wid
 const dec29=process.env.DRASHX_QA_DEC29==="true",dec29Rest=process.env.DRASHX_QA_DEC29_REST==="true";
 // One needs project tools off, the other on, in its own disposable projects.
 if(dec29&&dec29Rest)throw Error("Tick verify_dec29 or verify_dec29_rest, never both");
+// It runs with project tools on, so it leaves the shared project and the writer's own profile alone and runs nothing else.
+if(dec29Rest&&["PROJECT_ICON","NAV_AVATAR","NAV_HEAD","FIND_REPLACE","EDITION_METADATA","START_FROM","RELEASE","STATUS","NOTIFICATIONS","PUBLIC_HEADER"].some(name=>process.env["DRASHX_QA_"+name]==="true"))throw Error("verify_dec29_rest runs on its own: untick the others");
 try{
  const issuer=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL??"https://invalid.invalid");
  if(issuer.protocol!=="https:"||!(issuer.hostname==="token.actions.githubusercontent.com"||issuer.hostname.endsWith(".actions.githubusercontent.com"))||issuer.username||issuer.password||!process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN)throw Error("Missing trusted GitHub OIDC environment");
@@ -89,11 +91,17 @@ try{
   async function openNote(){const verse=page.getByRole("button",{name:/Open commentary for .*1:1/}).first();await verse.waitFor();await verse.click();const pane=width<768?page.getByRole("dialog",{name:"Commentary"}):page.getByRole("complementary",{name:"Commentary panel"});await pane.waitFor();return pane;}
   async function searchPassage(text){const search=page.getByRole("combobox",{name:"Search DrashX"});await search.fill(text);await search.press("Enter");await page.waitForURL(url=>url.origin===origin&&url.pathname===`/projects/${project}/commentary/matthew/1`);}
   async function options(){const trigger=page.locator('[data-reader-sticky-header][data-reader-active="true"]:visible').getByRole("button",{name:"Reader options",exact:true});await trigger.click();return page.getByRole("dialog",{name:"Reader options"});}
+  const signIn=async()=>{step=`${width} authenticate synthetic writer`;await page.goto(origin+"/login");await page.getByLabel("Email",{exact:true}).fill(email);await page.getByLabel("Password",{exact:true}).fill(password);await page.getByRole("button",{name:"Log in",exact:true}).click();await page.waitForURL(url=>url.origin===origin&&url.pathname!=="/login");};
   try{
+   if(dec29Rest){
+    await signIn();step=`${width} Rest of release #818`;
+    for(const [name,error] of await verifyStagedDec29Rest(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`))miss(width,name,error);
+    assert.deepEqual(faults,[]);console.log(`${width}: rest of release #818 finished, the standard writing checks were left out`);continue;
+   }
    if(dec29){step=`${width} Job sample`;await verifyStagedJobPreview(page,origin,width).catch(error=>miss(width,"Job sample",error));}
    step=`${width} registration links`;await verifyStagedRegistrationLinks(page,origin,width);
    step=`${width} registration avatar, nothing submitted`;await verifyStagedRegistrationAvatar(page,origin,width);
-   step=`${width} authenticate synthetic writer`;await page.goto(origin+"/login");await page.getByLabel("Email",{exact:true}).fill(email);await page.getByLabel("Password",{exact:true}).fill(password);await page.getByRole("button",{name:"Log in",exact:true}).click();await page.waitForURL(url=>url.origin===origin&&url.pathname!=="/login");
+   await signIn();
    step=`${width} project passage search`;await page.goto(origin+`/projects/${project}/commentary/genesis/1`);await searchPassage("Matthew 1");
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    step=`${width} search type and reader options`;const input=page.getByRole("combobox",{name:"Search DrashX"});await input.focus();const types=page.getByRole("button",{name:/Search type:/});await types.click();const menu=page.getByRole("menu",{name:"Search type"});await menu.waitFor();assert(await menu.getByRole("menuitemradio",{name:"All",exact:true}).isVisible());await page.keyboard.press("Escape");await input.blur();
@@ -135,7 +143,6 @@ try{
    if(process.env.DRASHX_QA_START_FROM==="true")await verifyStagedStartFrom(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`,part=>{step=`${width} Start from a translation, ${part}`;});
    if(process.env.DRASHX_QA_RELEASE==="true")await verifyStagedRelease(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`,part=>{step=`${width} Release #768, ${part}`;});
    if(dec29){step=`${width} Release #818`;for(const [name,error] of await verifyStagedDec29(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`))miss(width,name,error);}
-   if(dec29Rest){step=`${width} Rest of release #818`;for(const [name,error] of await verifyStagedDec29Rest(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`))miss(width,name,error);}
    if(process.env.DRASHX_QA_STATUS==="true")await verifyStagedStatus(page,origin,width,part=>{step=`${width} Followed status, ${part}`;});
    if(process.env.DRASHX_QA_NOTIFICATIONS==="true")await verifyStagedNotifications(page,origin,width,part=>{step=`${width} Notifications, ${part}`;});
    // Neither needs the avatar maker, so neither depends on the icon check.

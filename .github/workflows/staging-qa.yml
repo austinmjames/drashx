@@ -51,7 +51,7 @@ on:
         default: false
         type: boolean
       verify_dec29_rest:
-        description: "Also check the rest of release #818 in disposable projects, never together with verify_dec29 (run staging-dec29-fixture.sql first and staging-dec29-cleanup.sql after)"
+        description: "Also check the rest of release #818 in disposable projects, on its own and with no other option (run staging-dec29-fixture.sql first and staging-dec29-cleanup.sql after)"
         required: false
         default: false
         type: boolean

@@ -111,8 +111,8 @@ export async function ownVersion(list,verse,was,now,what){
 }
 /** Restores that version. A request for any other id is stopped before it leaves the browser. */
 export async function restoreOwn(page,{row,id},see){
- const sent=[],guard=async route=>{
-  const input=actionInput(route.request());
+ let done=false;const sent=[],guard=async route=>{
+  const input=done?null:actionInput(route.request());
   // restoreRevision(project, slug, version, what was shown)
   if(input?.length===4&&typeof input[1]==="string"){sent.push(input[2]);if(input[2]!==id)return route.abort();}
   return route.fallback();
@@ -123,7 +123,7 @@ export async function restoreOwn(page,{row,id},see){
   await Promise.all([page.waitForRequest(q=>actionInput(q)?.length===4).catch(()=>assert.fail("no restore was asked for")),ask.getByRole("button",{name:"Restore version"}).click()]);
   await ask.waitFor({state:"hidden"});assert.deepEqual(sent,[id],"the restore was for another version than the one compared, so it was stopped");
   await see(page.getByText("Version restored.").or(row.getByText("Nothing was replaced.",{exact:false})),"the answer to the restore");
- }finally{await page.unroute("**/*",guard);}
+ }finally{done=true;/* Not unrouted: that would answer requests still on their way a second time. */}
 }
 /** The new wording is on screen before it is stored, so this waits for the answer to the save itself. */
 export async function saved(page,act){
