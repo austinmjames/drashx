@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
-import {readFile} from "node:fs/promises";
+import {readFile,writeFile} from "node:fs/promises";
 import {noteDesk,ownVersion,restoreOwn,saved,tools,verifyPreflightAndHistory} from "./staging-dec29-qa.mjs";
 
+// verifyStagedFootnotePdf (verify_footnote_pdf) stands alone and is described where it is. The rest of this file
 // Runs only inside the existing trusted, exact-deployment staging QA workflow with its synthetic writer, and only when
 // verify_dec29_rest is ticked. Needs staging-dec29-fixture.sql first and staging-dec29-cleanup.sql after: everything written
 // here is in that fixture's disposable projects, or in the one project each width starts, which the cleanup deletes too. (#818)
@@ -96,30 +97,42 @@ export async function verifyHistoryLimits(page,origin,width,title,slug,viewer){
 }
 const paneOf=async(page,width)=>width<768?page.getByRole("dialog",{name:"Commentary",exact:true}):page.getByRole("complementary",{name:"Commentary panel"});
 
-/** A long footnote and a map in a real PDF: warned about, downloaded, and longer than the same chapter without the map. */
-export async function verifyFullPdf(page,origin,width,title,slug){
- const {say,see,fits}=tools(page,width),desk=noteDesk(page,origin,width,title,place(slug)),{home,main,pick}=desk;
+/** Downloads the PDF the export page offers. */
+async function savedPdf(page,main,what){
+ const link=main.getByRole("link",{name:/Download (standard|KDP hardcover) PDF/}).first(),[saved]=await Promise.all([page.waitForEvent("download",{timeout:30000}).catch(()=>assert.fail(`${what} did not download`)),link.click()]);
+ const bytes=await readFile(await saved.path());assert(bytes.subarray(0,5).toString()==="%PDF-"&&bytes.subarray(-64).includes("%%EOF"),`${what} is not a complete PDF`);
+ // Page objects are not compressed in Chromium's PDFs.
+ return {bytes,pages:(bytes.toString("latin1").match(/\/Type\s*\/Page\b/g)??[]).length};
+}
+/** Writes one note with a long footnote, then follows it through the warning into a downloaded PDF. The caller removes the note. */
+async function longFootnotePdf(page,width,desk,title,credits){
+ const {say,see}=tools(page,width),{main}=desk;
  const pane=await desk.open();await pane.getByRole("button",{name:"Add commentary",exact:true}).first().click();const heading=pane.getByLabel("Title",{exact:true});await see(heading,"the title of a new note");await heading.fill(title);
  const editor=pane.locator("[data-dx-authoring-editor]");await see(editor,"the commentary editor");await editor.getByRole("textbox",{name:"Commentary",exact:true}).fill(`Long footnote ${title}`);
  await editor.getByRole("button",{name:"Add footnote",exact:true}).click();const ask=page.getByRole("dialog",{name:"Add footnote",exact:true});await see(ask,"the footnote window");
  await ask.getByRole("textbox").fill("Plain synthetic words for measuring a long footnote. ".repeat(100).trim());await ask.getByRole("button",{name:"Save footnote",exact:true}).click();await ask.waitFor({state:"hidden"});
  await saved(page,()=>editor.getByRole("button",{name:"Save commentary",exact:true}).click());await see(desk.note(pane).filter({hasText:"Long footnote"}),"the saved note with its footnote");
- await page.goto(home+"/maps");await main.getByRole("button",{name:"New map",exact:true}).click();await main.getByLabel("Map title").fill(title);await main.getByRole("searchbox",{name:"Find a place"}).fill("Capernaum");
+ await desk.preview(credits);await see(main.getByText("These footnotes fill more than a quarter of the page.",{exact:false}),"the warning about the long footnote");await see(main.getByRole("listitem").getByRole("link",{name:/Genesis 1:1\b|Bereishit 1:1\b/}),"the place of the long footnote");
+ const plain=await savedPdf(page,main,"the PDF");assert(plain.pages>0,"the PDF has no pages");
+ say(`long footnote warned about, PDF downloaded, ${plain.pages} pages PASS`);
+ if(process.env.DRASHX_QA_KEEP_PDF)await writeFile(`${process.env.DRASHX_QA_KEEP_PDF}-note-${width}.pdf`,plain.bytes);
+ return plain;
+}
+/** A long footnote and a map in a real PDF: warned about, downloaded, and longer than the same chapter without the map. */
+export async function verifyFullPdf(page,origin,width,title,slug){
+ const {say,see,fits}=tools(page,width),desk=noteDesk(page,origin,width,title,place(slug)),{home,main,pick}=desk;
+ const plain=await longFootnotePdf(page,width,desk,title);
+ // Project maps have switches of their own, on the deployment and in the database.
+ await page.goto(home+"/maps");const add=main.getByRole("button",{name:"New map",exact:true}),missing=page.getByRole("heading",{name:"Page not found",exact:true});await see(add.or(missing),"project maps or its missing page");
+ if(await missing.isVisible()){say("map in the PDF NOT CHECKED, project maps are switched off on staging");return;}
+ await add.click();await main.getByLabel("Map title").fill(title);await main.getByRole("searchbox",{name:"Find a place"}).fill("Capernaum");
  await main.getByRole("button",{name:"Add all shown candidates",exact:true}).click();await main.getByRole("button",{name:"Save map",exact:true}).click();await see(main.getByText("Map saved",{exact:true}),"the saved map");
- const file=async what=>{
-  const link=main.getByRole("link",{name:/Download (standard|KDP hardcover) PDF/}).first(),[saved]=await Promise.all([page.waitForEvent("download",{timeout:30000}).catch(()=>assert.fail(`${what} did not download`)),link.click()]);
-  const bytes=await readFile(await saved.path());assert(bytes.subarray(0,5).toString()==="%PDF-"&&bytes.subarray(-64).includes("%%EOF"),`${what} is not a complete PDF`);
-  // Page objects are not compressed in Chromium's PDFs.
-  return {bytes,pages:(bytes.toString("latin1").match(/\/Type\s*\/Page\b/g)??[]).length};
- };
- await desk.preview();await see(main.getByText("These footnotes fill more than a quarter of the page.",{exact:false}),"the warning about the long footnote");await see(main.getByRole("listitem").getByRole("link",{name:/Genesis 1:1\b|Bereishit 1:1\b/}),"the place of the long footnote");
- const plain=await file("the PDF without the map");
- await main.getByRole("button",{name:/^Book Layout/}).click();const box=page.getByRole("group",{name:"Maps and timelines"});await box.getByRole("checkbox",{name:new RegExp(title+".*Map$")}).check().catch(()=>assert.fail("the map is not offered for export"));
+ await desk.preview();await main.getByRole("button",{name:/^Book Layout/}).click();const box=page.getByRole("group",{name:"Maps and timelines"});await box.getByRole("checkbox",{name:new RegExp(title+".*Map$")}).check().catch(()=>assert.fail("the map is not offered for export"));
  await pick(box.getByRole("combobox",{name:"Map size"}),"Full page","the size of the map");
  await main.getByRole("button",{name:"Build preview",exact:true}).click();await main.getByRole("status").filter({hasText:/PDF preview ready/}).waitFor({state:"detached",timeout:8000}).catch(()=>{});await see(main.getByRole("status").filter({hasText:/PDF preview ready/}),"the PDF preview with the map",60000);await fits("the export page");
- const mapped=await file("the PDF with the map");if(process.env.DRASHX_QA_KEEP_PDF)await (await import("node:fs/promises")).writeFile(`${process.env.DRASHX_QA_KEEP_PDF}-${width}.pdf`,mapped.bytes);
- assert(plain.pages>0&&mapped.pages>plain.pages,`the map added no page (${plain.pages}, then ${mapped.pages})`);
- say(`long footnote warned about, PDF downloaded, ${plain.pages} pages and ${mapped.pages} with the map PASS`);
+ const mapped=await savedPdf(page,main,"the PDF with the map");if(process.env.DRASHX_QA_KEEP_PDF)await writeFile(`${process.env.DRASHX_QA_KEEP_PDF}-${width}.pdf`,mapped.bytes);
+ assert(mapped.pages>plain.pages,`the map added no page (${plain.pages}, then ${mapped.pages})`);
+ say(`map on its own page in the PDF, ${mapped.pages} pages PASS`);
 }
 
 /** Signed in. Every part runs even if an earlier one failed; returns [part, error] for each failure. */
@@ -131,5 +144,33 @@ export async function verifyStagedDec29Rest(page,origin,width,run){
   ["menu avatar",()=>verifyNavAvatar(page,origin,width,slug)],["project next steps",()=>verifyMilestone(page,origin,width,slug,viewer)],["chapter jump",()=>verifyChapterJump(page,origin,width,slug)],["starting chapter",()=>verifyStarter(page,origin,width,run)],
   ["history restore",()=>verifyPreflightAndHistory(page,origin,width,title("a"),place(slug))],["history limits",()=>verifyHistoryLimits(page,origin,width,title("b"),slug,viewer)],["full PDF",()=>verifyFullPdf(page,origin,width,title("c"),slug)],
  ])await Promise.resolve().then(check).then(more=>failures.push(...(more??[])),error=>failures.push([name,error]));
+ return failures;
+}
+
+/** Only the long footnote PDF, in the standard synthetic project. Needs no switch and no fixture, and changes nothing that was there. */
+export async function verifyStagedFootnotePdf(page,origin,width,run,slug="staging-reader-qa"){
+ assert.match(String(run??""),/^\d{1,20}-\d{1,3}$/,"a workflow run is needed to name what this writes");
+ const {say,see}=tools(page,width),title=`QA818 PDF ${run} ${width}`,desk=noteDesk(page,origin,width,title,place(slug)),{main}=desk,failures=[];
+ // The other notes at this verse, word for word. Loading them can follow the panel, so this waits until they stop changing.
+ const others=async()=>{
+  const pane=await desk.open();assert.equal(new URL(page.url()).pathname,`/projects/${slug}/commentary/genesis/1`,"this is not the synthetic project");
+  let was,now=null;for(let i=0;i<12&&(i<4||was!==now);i++){was=now;await page.waitForTimeout(500);now=JSON.stringify((await pane.locator("[data-commentary-card]").allInnerTexts()).map(x=>x.replace(/\s+/g," ").trim()).sort());}
+  assert.equal(was,now,"the notes at this verse did not settle");return now;
+ };
+ // Leaves unapproved credits out of this one build. Nothing is saved: the page keeps this until it is left.
+ const credits=async()=>{
+  const pending=main.getByText(/^Ask contributors to approve their Credit/);if(!await pending.count())return;
+  await main.getByRole("button",{name:/^Credits/}).click();const rows=main.getByRole("list",{name:"Credits in print order"}).getByRole("listitem");await see(rows.first(),"the credits");
+  assert(await main.getByRole("button",{name:"Add Credit"}).isVisible(),"the test account does not own this project");
+  for(let left=await rows.count();left>0&&await pending.count();left--){const row=rows.filter({hasText:"Pending approved credit"}).first();await row.getByRole("button",{name:/^Remove credit \d+$/}).click();await page.waitForTimeout(200);}
+ };
+ const before=await others();assert(!before.includes(title),"a note of this run is already there");
+ try{await longFootnotePdf(page,width,desk,title,credits);}catch(error){failures.push(["long footnote PDF",error]);}
+ // Whatever happened above, nothing of this run may stay. A note left behind fails the run.
+ try{
+  await others();const left=await desk.note(await desk.open()).count();assert(left<2,"more than one note carries this run’s name, so none was removed");
+  if(left)await desk.remove();
+  assert.equal(await others()===before,true,"the notes at this verse are not what they were");say("synthetic commentary removed, the other notes at this verse are unchanged");
+ }catch(error){failures.push([`removing "${title}" from ${slug}`,error]);}
  return failures;
 }

@@ -154,10 +154,11 @@ export function noteDesk(page,origin,width,title,place){
  };
  const remove=async()=>{const pane=await open();await act(pane,"Delete commentary");await page.getByRole("dialog",{name:"Delete commentary?"}).getByRole("button",{name:"Delete commentary",exact:true}).click();await note(pane).waitFor({state:"detached"});};
  const pick=async(select,name,what)=>{await see(select,`the menu for ${what}`);await select.click();const option=page.getByRole("option",{name});await see(option,`${what} in its menu`);await option.first().click();};
- const preview=async()=>{
+ const preview=async credits=>{
   await page.goto(home+"/export");await pick(main.getByRole("combobox",{name:"Export range"}),"Chapter range","a chapter range");
   const books=main.getByRole("combobox",{name:"Book",exact:true});if(await books.count())await pick(books,new RegExp("^("+book.names.join("|")+")"),"the book to export");
   await main.getByLabel("First chapter").fill(String(chapter));await main.getByLabel("Last chapter").fill(String(chapter));
+  if(credits)await credits();
   assert.equal(await main.getByText(/^Ask contributors to approve their Credit/).count(),0,"an unapproved credit blocks exports in this project");
   await main.getByRole("button",{name:"Build preview",exact:true}).click();await see(main.getByRole("status").filter({hasText:/PDF preview ready/}),"the PDF preview",60000);
   await see(main.getByRole("link",{name:/Download (standard|KDP hardcover) PDF/}),"the PDF download");await fits("the export page");
