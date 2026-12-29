@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {noteDesk,ownVersion,saved,tools,verifyPreflightAndHistory} from "./staging-dec29-qa.mjs";
+import {noteDesk,ownVersion,restoreOwn,saved,tools,verifyPreflightAndHistory} from "./staging-dec29-qa.mjs";
 
 // Runs only inside the existing trusted, exact-deployment staging QA workflow with its synthetic writer, and only when
 // verify_dec29_rest is ticked. Needs staging-dec29-fixture.sql first and staging-dec29-cleanup.sql after: everything written
@@ -79,15 +79,15 @@ export async function verifyHistoryLimits(page,origin,width,title,slug,viewer){
  await desk.act(await desk.open(),"Edit commentary");await desk.write(await paneOf(page,width),second);
  const other=await page.context().newPage();other.setDefaultTimeout(16000);
  try{
-  await other.goto(history(slug));const row=await ownVersion(versions(other),1,[first],"this run’s earlier version in a second tab");
+  await other.goto(history(slug));const version=await ownVersion(versions(other),1,[first],[second],"this run’s earlier version in a second tab");
   await desk.act(await desk.open(),"Edit commentary");await desk.write(await paneOf(page,width),third);
-  await row.getByRole("button",{name:"Restore version"}).click();const ask=other.getByRole("dialog",{name:"Restore this version?"}).or(other.getByRole("alertdialog",{name:"Restore this version?"}));await see(ask,"the restore question");await ask.getByRole("button",{name:"Restore version"}).click();
-  await see(row.getByText("This entry changed after you opened this version. Nothing was replaced."),"the refusal of an outdated restore");
+  await restoreOwn(other,version,see);
+  await see(version.row.getByText("This entry changed after you opened this version. Nothing was replaced."),"the refusal of an outdated restore");
   await see(desk.note(await desk.open()).filter({hasText:third}),"the newer wording, still there after the refusal");
  }finally{await other.close();}
  await page.goto(history(viewer));
  if(await versions(page).waitFor({timeout:12000}).then(()=>true,()=>false)){
-  const row=await ownVersion(versions(page),3,["Before, synthetic note 3"],"the fixture’s earlier version");await see(row.getByText("Only its author or a project admin can restore this."),"why a reader cannot restore");assert.equal(await row.getByRole("button",{name:"Restore version"}).count(),0,"a reader is offered Restore version");await fits("version history for a reader");
+  const {row}=await ownVersion(versions(page),3,["Before, synthetic note 3"],["After, synthetic note 3"],"the fixture’s earlier version");await see(row.getByText("Only its author or a project admin can restore this."),"why a reader cannot restore");assert.equal(await row.getByRole("button",{name:"Restore version"}).count(),0,"a reader is offered Restore version");await fits("version history for a reader");
   say("outdated restore refused, and a reader can look but not restore PASS");
  }else{
   await see(page.getByRole("heading",{name:"Page not found",exact:true}),"version history or its missing page for a reader");

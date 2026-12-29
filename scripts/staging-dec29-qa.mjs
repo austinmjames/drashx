@@ -86,21 +86,44 @@ export async function verifyNotebooks(page,origin,width,title){
  }finally{if(made)await remove().then(()=>say("private note removed after a failure"),()=>console.error(`${width}: private note "${title}" may remain in the synthetic account`));}
 }
 
-/** The one earlier version whose wording holds all of `marks`, opened and compared. Found by its text, never by its place in the list. */
-export async function ownVersion(list,verse,marks,what){
+/** What a server action was called with, or null for any other request. */
+const actionInput=request=>{if(request.method()!=="POST"||!request.headers()["next-action"])return null;try{const input=JSON.parse(request.postData()??"");return Array.isArray(input)?input:null;}catch{return null;}};
+/**
+ * The one version at this verse whose earlier wording holds all of `was` and whose current wording holds all of `now`.
+ * Every version is opened and compared, which only reads. `id` is the one its own compare request asked for.
+ */
+export async function ownVersion(list,verse,was,now,what){
  const rows=list.locator("li").filter({hasText:"Commentary, changed"}).filter({hasText:new RegExp(`(Verse |:)${verse}(?!\\d)`)}),found=[];
  await rows.first().waitFor().catch(()=>assert.fail(`${what} did not appear`));const count=await rows.count();assert(count<=30,"too many earlier versions to look through");
  for(let i=0;i<count;i++){
-  const row=rows.nth(i);if(!await row.locator("details").evaluate(x=>x.open))await row.locator("summary").click();
+  const row=rows.nth(i);assert(!await row.locator("details").evaluate(x=>x.open),"a version was already open");
+  // compareRevision(project, version)
+  const [asked]=await Promise.all([list.page().waitForRequest(q=>actionInput(q)?.length===2).catch(()=>assert.fail(`${what} was not asked for`)),row.locator("summary").click()]),id=actionInput(asked)[1];assert(Number.isSafeInteger(id)&&id>0,"a version was compared without its id");
   await row.getByRole("status",{name:"Loading this version"}).waitFor({state:"detached"});await row.locator("del, ins").or(row.getByText(/^(This matches the current wording|Only the formatting or settings changed)\.$/)).first().waitFor().catch(()=>assert.fail(`a comparison for ${what} did not load`));
-  // Without the added words, this is the earlier wording.
-  const earlier=await row.evaluate(x=>{const copy=x.cloneNode(true);for(const added of copy.querySelectorAll("ins, .sr-only"))added.remove();return copy.textContent.replace(/\s+/g," ");});
-  if(marks.every(mark=>earlier.includes(mark)))found.push(i);
+  // Without the added words this is the earlier wording, and without the removed ones the current wording.
+  const without=tag=>row.evaluate((x,tag)=>{const copy=x.cloneNode(true);for(const part of copy.querySelectorAll(tag+", .sr-only"))part.remove();return copy.textContent.replace(/\s+/g," ");},tag),earlier=await without("ins"),current=await without("del");
+  if(was.every(mark=>earlier.includes(mark))&&now.every(mark=>current.includes(mark)))found.push({i,id});
  }
  assert.equal(found.length,1,`${found.length} versions match ${what}, so nothing was restored`);
  // Closes the others, so that only this one offers a restore.
- for(let i=0;i<count;i++)if(i!==found[0])await rows.nth(i).locator("summary").click();
- return rows.nth(found[0]);
+ for(let i=0;i<count;i++)if(i!==found[0].i)await rows.nth(i).locator("summary").click();
+ return {row:rows.nth(found[0].i),id:found[0].id};
+}
+/** Restores that version. A request for any other id is stopped before it leaves the browser. */
+export async function restoreOwn(page,{row,id},see){
+ const sent=[],guard=async route=>{
+  const input=actionInput(route.request());
+  // restoreRevision(project, slug, version, what was shown)
+  if(input?.length===4&&typeof input[1]==="string"){sent.push(input[2]);if(input[2]!==id)return route.abort();}
+  return route.fallback();
+ };
+ await page.route("**/*",guard);
+ try{
+  await row.getByRole("button",{name:"Restore version"}).click();const ask=page.getByRole("dialog",{name:"Restore this version?"}).or(page.getByRole("alertdialog",{name:"Restore this version?"}));await see(ask,"the restore question");
+  await Promise.all([page.waitForRequest(q=>actionInput(q)?.length===4).catch(()=>assert.fail("no restore was asked for")),ask.getByRole("button",{name:"Restore version"}).click()]);
+  await ask.waitFor({state:"hidden"});assert.deepEqual(sent,[id],"the restore was for another version than the one compared, so it was stopped");
+  await see(page.getByText("Version restored.").or(row.getByText("Nothing was replaced.",{exact:false})),"the answer to the restore");
+ }finally{await page.unroute("**/*",guard);}
 }
 /** The new wording is on screen before it is stored, so this waits for the answer to the save itself. */
 export async function saved(page,act){
@@ -170,10 +193,9 @@ export async function verifyPreflightAndHistory(page,origin,width,title,place){
    await page.waitForTimeout(1500);await touch(link,"Version history");await link.first().click();await page.waitForURL(url=>url.pathname.endsWith("/tools/history")&&url.searchParams.get("chapter")===String(chapter)).catch(()=>assert.fail("version history did not open for this chapter"));
    const list=page.getByRole("region",{name:"Earlier versions"});await see(list,"earlier versions");
    // Restoring writes, so the version must be this run's own note, never someone else's newer change.
-   const version=await ownVersion(list,verse,[first,wrong],"this run’s earlier commentary");await see(version.locator("del, ins"),"the comparison");
+   const version=await ownVersion(list,verse,[first,wrong],[second],"this run’s earlier commentary");await see(version.row.locator("del, ins"),"the comparison");
    await fits("version history");
-   await version.getByRole("button",{name:"Restore version"}).click();const ask=page.getByRole("dialog",{name:"Restore this version?"}).or(page.getByRole("alertdialog",{name:"Restore this version?"}));await see(ask,"the restore question");
-   await ask.getByRole("button",{name:"Restore version"}).click();await see(page.getByText("Version restored."),"the restore message");
+   await restoreOwn(page,version,see);await see(page.getByText("Version restored."),"the restore message");
    await see(note(await open()).filter({hasText:first}),"the restored wording in the chapter");say("chapter history compared and restored PASS");
   });
  }finally{if(made)await remove().then(()=>say("synthetic commentary removed"),()=>console.error(`${width}: synthetic commentary "${title}" may remain in ${slug}`));}
