@@ -10,6 +10,7 @@ import {verifyStagedStartFrom} from "./staging-start-from-qa.mjs";
 import {verifyStagedNotifications} from "./staging-notifications-qa.mjs";
 import {verifyStagedStatus} from "./staging-status-qa.mjs";
 import {verifyStagedRelease} from "./staging-release-qa.mjs";
+import {verifyStagedDec29,verifyStagedJobPreview} from "./staging-dec29-qa.mjs";
 import {verifySettledPhoneCommentary} from "./staging-qa-layout.mjs";
 // Local or GitHub-hosted execution. No static bypass URL, no secrets printed.
 // Vercel Trusted Sources validates short-lived OIDC tokens issued to this exact workflow.
@@ -28,6 +29,9 @@ const verifyNavAvatar=process.env.DRASHX_QA_NAV_AVATAR==="true",verifyNavHead=pr
 if(verifyNavHead&&!verifyNavAvatar)throw Error("Head-only navigation avatar QA requires the navigation avatar check");
 if(verifyNavAvatar&&process.env.DRASHX_QA_PROJECT_ICON!=="true")throw Error("Navigation avatar QA requires the existing synthetic project icon/avatar save and restore check");
 let step="OIDC authentication",browser;
+// Checks that may fail without hiding the ones after them. The run still fails at the end.
+const missed=[],miss=(width,name,error)=>{missed.push(name);console.error(`${width}: ${name} FAILED. Reason: ${safeReason(error)}`);};
+const dec29=process.env.DRASHX_QA_DEC29==="true";
 try{
  const issuer=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL??"https://invalid.invalid");
  if(issuer.protocol!=="https:"||!(issuer.hostname==="token.actions.githubusercontent.com"||issuer.hostname.endsWith(".actions.githubusercontent.com"))||issuer.username||issuer.password||!process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN)throw Error("Missing trusted GitHub OIDC environment");
@@ -83,6 +87,7 @@ try{
   async function searchPassage(text){const search=page.getByRole("combobox",{name:"Search DrashX"});await search.fill(text);await search.press("Enter");await page.waitForURL(url=>url.origin===origin&&url.pathname===`/projects/${project}/commentary/matthew/1`);}
   async function options(){const trigger=page.locator('[data-reader-sticky-header][data-reader-active="true"]:visible').getByRole("button",{name:"Reader options",exact:true});await trigger.click();return page.getByRole("dialog",{name:"Reader options"});}
   try{
+   if(dec29){step=`${width} Job sample`;await verifyStagedJobPreview(page,origin,width).catch(error=>miss(width,"Job sample",error));}
    step=`${width} registration links`;await verifyStagedRegistrationLinks(page,origin,width);
    step=`${width} registration avatar, nothing submitted`;await verifyStagedRegistrationAvatar(page,origin,width);
    step=`${width} authenticate synthetic writer`;await page.goto(origin+"/login");await page.getByLabel("Email",{exact:true}).fill(email);await page.getByLabel("Password",{exact:true}).fill(password);await page.getByRole("button",{name:"Log in",exact:true}).click();await page.waitForURL(url=>url.origin===origin&&url.pathname!=="/login");
@@ -126,6 +131,7 @@ try{
    if(process.env.DRASHX_QA_EDITION_METADATA==="true")await verifyStagedEditionMetadata(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`,part=>{step=`${width} Edition metadata, ${part}`;});
    if(process.env.DRASHX_QA_START_FROM==="true")await verifyStagedStartFrom(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`,part=>{step=`${width} Start from a translation, ${part}`;});
    if(process.env.DRASHX_QA_RELEASE==="true")await verifyStagedRelease(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`,part=>{step=`${width} Release #768, ${part}`;});
+   if(dec29){step=`${width} Release #818`;for(const [name,error] of await verifyStagedDec29(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`))miss(width,name,error);}
    if(process.env.DRASHX_QA_STATUS==="true")await verifyStagedStatus(page,origin,width,part=>{step=`${width} Followed status, ${part}`;});
    if(process.env.DRASHX_QA_NOTIFICATIONS==="true")await verifyStagedNotifications(page,origin,width,part=>{step=`${width} Notifications, ${part}`;});
    // Neither needs the avatar maker, so neither depends on the icon check.
@@ -145,5 +151,6 @@ try{
     }catch{console.error("Synthetic QA note may remain; inspect the dedicated staging project only.");}
    }await ctx.close();}
  }
+ if(missed.length)process.exitCode=1;
 }catch(error){console.error(`Protected staging QA failed at: ${step}. Reason: ${safeReason(error)}. Sensitive transport/browser diagnostics suppressed.`);process.exitCode=1;}
 finally{await browser?.close();}

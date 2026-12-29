@@ -45,6 +45,11 @@ on:
         required: false
         default: false
         type: boolean
+      verify_dec29:
+        description: Also check the Job sample, Strong's, private notebooks, PDF preflight and chapter history of release #818 (removes what it writes)
+        required: false
+        default: false
+        type: boolean
       verify_notifications:
         description: Also check notifications and resolved replies in the seeded QA 700 inbox project (run its fixture first)
         required: false
@@ -99,6 +104,7 @@ jobs:
           DRASHX_QA_EDITION_METADATA: ${{ inputs.verify_edition_metadata }}
           DRASHX_QA_START_FROM: ${{ inputs.verify_start_from }}
           DRASHX_QA_RELEASE: ${{ inputs.verify_release }}
+          DRASHX_QA_DEC29: ${{ inputs.verify_dec29 }}
           DRASHX_QA_NOTIFICATIONS: ${{ inputs.verify_notifications }}
           DRASHX_QA_STATUS: ${{ inputs.verify_status }}
           DRASHX_QA_PUBLIC_HEADER: ${{ inputs.verify_public_header }}
