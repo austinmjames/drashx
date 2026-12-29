@@ -5,6 +5,7 @@ import { withBookApparatus } from "../lib/book-apparatus";
 import { defaultsForExport, parseExportOptions } from "../lib/project-export-options";
 import { applyLayout, layoutSettings, normalizeDocument, parseDocument, readingLanguage, textDirection, type DocumentKind } from "../lib/project-tools";
 import { bibliographySection, formatSources } from "../lib/source-formatting";
+import { revisionChanges } from "../lib/revision-changes";
 import { compareRevisions } from "../lib/revision-comparison";
 import { checkTerms } from "../lib/term-check";
 import { REVIEW_STATES, availableReviewActions, transitionReview, type ReviewAction, type ReviewCapability } from "../lib/review-transitions";
@@ -87,4 +88,12 @@ for (const [action, from, to, needs] of rows) {
 // People read whole changed words, in both directions of text, and nothing is lost.
 const wording = compareRevisions("The first word is רֵאשִׁית here.", "The opening word is בְּרֵאשִׁית here.", "word");
 assert.deepEqual(wording.segments.map(part => [part.op, part.text]), [["equal", "The "], ["delete", "first "], ["insert", "opening "], ["equal", "word is "], ["delete", "רֵאשִׁית "], ["insert", "בְּרֵאשִׁית "], ["equal", "here."]]);
+// Version comparison: each part that differs, footnotes by number, and formatting-only edits.
+const text = (value: string, mark?: string) => ({ type: "doc", content: [{ type: "paragraph", content: [{ type: "text", text: value, ...(mark ? { marks: [{ type: mark }] } : {}) }] }] });
+const older = { title: null, body: "Light{{fn:1}}", document: text("Light"), style: "note", end: null, notes: [{ sort_order: 1, body: "First" }] };
+assert.deepEqual(revisionChanges(older, { ...older, title: "אור", body: "Lamp{{fn:1}}", notes: [{ sort_order: 1, body: "First" }, { sort_order: 2, body: "Second" }] }).changes,
+  [{ label: "Title", before: "", after: "אור" }, { label: "Text", before: "Light[1]", after: "Lamp[1]" }, { label: "Footnote 2", before: "", after: "Second" }]);
+assert.deepEqual(revisionChanges(older, structuredClone(older)), { changes: [], formatting: false });
+assert.deepEqual(revisionChanges(older, { ...older, document: text("Light", "bold") }), { changes: [], formatting: true });
+assert.deepEqual(revisionChanges(older, { ...older, style: "callout" }), { changes: [], formatting: true });
 console.log("Project tools: documents, templates, bibliography, term checks and review rules passed.");

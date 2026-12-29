@@ -475,9 +475,21 @@ exception
     end if;
 end $$;
 
-delete from public.projects where slug = 'numash';
+-- #237: authenticated owners cannot directly delete an existing shared project.
+do $$ begin
+  begin
+    delete from public.projects where slug = 'numash';
+    raise exception 'owner was allowed to directly delete a shared project';
+  exception when insufficient_privilege then null;
+  end;
+  if not exists (select 1 from public.projects where slug = 'numash') then
+    raise exception 'shared project disappeared';
+  end if;
+end $$;
 
+-- Disposable maintenance cleanup is still possible with privileged access.
 reset role;
+delete from public.projects where slug = 'numash';
 
 do $$
 begin

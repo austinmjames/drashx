@@ -1,3 +1,4 @@
+import { DXT_EXACT_REVIEWED_BOOKS } from "../data/dxt-exact-reviewed-books";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { PARASHOT } from "../data/parashot";
@@ -129,7 +130,21 @@ function main() {
   assert(Object.keys(expected).length === 66, "expected verse table should list 66 books");
 
   const catalog = JSON.parse(readFileSync(path.join(TEXTS, "catalog.json"), "utf8")) as TextCatalog;
-  assert(catalog.books.length === 195, `catalog has ${catalog.books.length} books`);
+  assert(catalog.books.length === 195 + DXT_EXACT_REVIEWED_BOOKS.reduce((n,w)=>n+w.books.length,0), `catalog has ${catalog.books.length} books`);
+  const registry=JSON.parse(readFileSync(path.join(ROOT,"data/dxt-exact-reviewed-books.json"),"utf8"));
+  assert(JSON.stringify(registry)===JSON.stringify(DXT_EXACT_REVIEWED_BOOKS),"Reviewed source identity registry is out of sync");
+  for(const work of DXT_EXACT_REVIEWED_BOOKS){
+    const native=manifest.works.find(w=>w.slug===work.id);
+    assert(native?.sourceUrl===work.original.sourceUrl&&native?.license===work.original.license,"Reviewed source witness provenance differs");
+    for(const spec of work.books){
+      const row=catalog.books.find(book=>book.slug===spec.slug&&book.work===work.id);
+      assert(Boolean(row),"Missing reviewed catalog book");
+      const book=loadBook(`${work.id}/${spec.slug}.json`);
+      const refs=new Set(book.verses.map(v=>v.osisId));
+      assert(refs.size===book.verses.length&&row!.verses===book.verses.length,"Duplicate or missing reviewed native unit");
+      assert(book.verses.every(v=>v.osisId===`${spec.osis}.${v.chapter}.${v.number}`&&v.original.trim().length>0&&v.translation.trim().length>0&&!v.omittedInBase),"Reviewed native text or translation missing");
+    }
+  }
   const tanakhBooks = catalog.books.filter((book) => book.work === "tanakh");
   const ntBooks = catalog.books.filter((book) => book.work === "nt");
   const bomBooks = catalog.books.filter((book) => book.work === "book-of-mormon");

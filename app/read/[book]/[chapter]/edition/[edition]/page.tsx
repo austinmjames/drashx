@@ -1,3 +1,4 @@
+import { DXT_EXACT_REVIEWED_BOOKS } from "@/data/dxt-exact-reviewed-books";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {Suspense} from "react";
@@ -31,6 +32,7 @@ async function Content({params}:{params:Params}){
   if(result.status==="missing")notFound();
   if(result.status==="unavailable")return <main className={pageFrame("reading")}><PageHeader title="Translation edition" back={{href:back,label:"Back to reader"}}/><StatusNotice tone="error">This edition is temporarily unavailable. Your default Scripture text is unchanged.</StatusNotice><Link className="text-md-primary underline" href={back}>Return to original text</Link></main>;
   const content=result.chapter,units=editionDisplayUnits(content);
+  const witness=DXT_EXACT_REVIEWED_BOOKS.find(work=>work.id===book.work)?.original;
   return <main className={pageFrame("reading")} data-source-edition={content.edition.slug}>
     <PageHeader title={`${book.title} ${number}`} back={{href:back,label:"Back to reader"}}/>
     <div className="mb-4 grid min-w-0 gap-1"><h2 className="text-lg font-medium">{content.edition.title}</h2><p className="text-sm text-fg-secondary">Edition numbering and notes are retained, including passages with different or missing original witnesses.</p>
@@ -56,6 +58,7 @@ async function Content({params}:{params:Params}){
     </ol>
     <footer className="mt-5 grid gap-2 text-sm text-fg-secondary">
       <p>{content.edition.attribution} · {content.edition.license}</p>
+      {witness&&<p>Original witness: {witness.attribution} <a className="text-md-primary underline" href={witness.sourceUrl} target="_blank" rel="noreferrer">Original source</a>{witness.license==="cc-by-sa-4.0"&&<> · <a className="text-md-primary underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a></>}</p>}
       <p><a href={content.edition.sourceUrl} rel="noreferrer" target="_blank" className="text-md-primary underline">Edition source and attribution</a></p>
       <Link href={back} className="text-md-primary underline">Back to the standard reader</Link>
     </footer>

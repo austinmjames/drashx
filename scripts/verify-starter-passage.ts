@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {starterChoices,starterLabel} from "../lib/starter-passage";
+import data from "../data/texts/catalog.json";
+const books=data.books.filter(b=>b.chapters.length).map(({slug,title,work,chapters})=>({slug,title,work,chapters}));
+assert(books.length>100);
+const match=starterChoices(books,"Job 2");
+assert.deepEqual(match.map(x=>[x.book.slug,x.chapter]),[["job",2]]);
+assert.equal(starterLabel(match[0].book,2),"Job 2");
+assert(starterChoices(books,"Job").some(x=>x.book.slug==="job"&&x.chapter===undefined));
+assert.deepEqual(starterChoices(books,"Job 999"),[]);
+assert.deepEqual(starterChoices(books,"Job 43"),[]);
+assert(starterChoices(books,"Genesis 1:4").some(x=>x.book.slug==="genesis"&&x.chapter===1));
+const single=books.find(b=>b.chapters.length===1);
+assert(single&&starterChoices(books,single.title).some(x=>x.book.slug===single.slug&&x.chapter===single.chapters[0]));
+assert(starterChoices(books,"").length===books.length);
+console.log("Optional starting chapter: exact, alias, range, single-chapter book, missing chapter and no selection PASS");

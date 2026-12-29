@@ -20,6 +20,8 @@ export type HebrewLexeme = {
   lemma: string | null;
   gloss: string | null;
   root: string | null;
+  transliteration?: string;
+  usage?: string;
 };
 
 export type HebrewLexicon = Map<string, HebrewLexeme>;
@@ -136,6 +138,8 @@ export function parseHebrewStrongXml(xml: string): HebrewLexicon {
       lemma,
       gloss: glosses.get(id) ?? null,
       root: rootFromSource(entry, lemma, lemmas),
+      ...(attr(entryChildren(entry).find(item => "w" in item) ?? {}, "xlit") ? {transliteration: attr(entryChildren(entry).find(item => "w" in item) ?? {}, "xlit")} : {}),
+      ...(clean(sectionText(entry,"usage")) ? {usage: clean(sectionText(entry,"usage"))!} : {}),
     });
   }
   return lexicon;
@@ -156,10 +160,9 @@ function put(map: Map<string, GlossSlot>, key: string, gloss: GreekGloss) {
   if (previous === "ambiguous" || previous.id !== gloss.id) map.set(key, "ambiguous");
 }
 
-export function parseDodsonXml(xml: string): GreekLexicon {
+export function parseDodsonEntries(xml: string): Array<GreekGloss & {lemma: string;definition: string}> {
   const root = asNodes(parser.parse(xml));
-  const exact = new Map<string, GlossSlot>();
-  const folded = new Map<string, GlossSlot>();
+  const entries: Array<GreekGloss & {lemma: string;definition: string}> = [];
   const visit = (nodes: OrderedNode[]) => {
     for (const node of nodes) {
       if ("entry" in node) {
@@ -169,9 +172,8 @@ export function parseDodsonXml(xml: string): GreekLexicon {
         const brief = asNodes(node.entry).find((child) => "def" in child && attr(child, "role") === "brief");
         const gloss = brief ? clean(flatten(brief.def)) : null;
         if (lemmaRaw && Number.isInteger(number) && number > 0 && gloss) {
-          const entry = { id: `G${number}`, gloss };
-          put(exact, lemmaRaw.normalize("NFC"), entry);
-          put(folded, foldGreek(lemmaRaw), entry);
+          const full=asNodes(node.entry).find(child=>"def" in child&&attr(child,"role")==="full");
+          entries.push({id: `G${number}`, gloss, lemma: lemmaRaw.normalize("NFC"),definition:full?clean(flatten(full.def))??"":""});
         }
       }
       for (const [key, value] of Object.entries(node)) {
@@ -181,7 +183,17 @@ export function parseDodsonXml(xml: string): GreekLexicon {
     }
   };
   visit(root);
+  return entries;
+}
 
+export function parseDodsonXml(xml: string): GreekLexicon {
+  const exact = new Map<string, GlossSlot>();
+  const folded = new Map<string, GlossSlot>();
+  for (const {lemma,id,gloss} of parseDodsonEntries(xml)) {
+    const entry = {id,gloss};
+    put(exact,lemma,entry);
+    put(folded,foldGreek(lemma),entry);
+  }
   return {
     lookup(lemma: string): GreekGloss | null {
       const normalized = lemma.trim().normalize("NFC");

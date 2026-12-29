@@ -13,8 +13,8 @@ const activityOrder:ActivityKey[]=["commentary","likes","posts","replies","trans
 const fmt=(num:number)=>num.toLocaleString("en-US");
 const dayLabel=(day:string)=>new Date(day+"T00:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",timeZone:"UTC"});
 
-function Stat({label,value,detail}:{label:string;value:number;detail:string}){
- return <div className="grid min-w-0 gap-1 rounded-2xl bg-md-surface-container px-4 py-3"><dt className="text-sm font-medium text-fg-secondary">{label}</dt><dd className="text-3xl font-semibold tabular-nums" data-stat={label}>{fmt(value)}</dd><dd className="text-xs text-fg-secondary">{detail}</dd></div>;
+function Stat({label,value,detail,className=""}:{label:string;value:number;detail:string;className?:string}){
+ return <div className={`grid min-w-0 gap-1 rounded-2xl bg-md-surface-container px-4 py-3 ${className}`}><dt className="text-sm font-medium text-fg-secondary">{label}</dt><dd className="text-3xl font-semibold tabular-nums" data-stat={label}>{fmt(value)}</dd><dd className="text-xs text-fg-secondary">{detail}</dd></div>;
 }
 
 /** No chart dependency, no account data; the data table is an accessible alternative. */
@@ -73,12 +73,13 @@ export function AdminOverviewPanel({range,data,analytics}:{range:Range;data:Admi
   </div>
   {!data?<StatusNotice tone="error" retry>Overview could not be loaded.</StatusNotice>:<>
    <section aria-labelledby="admin-user-growth" className="grid min-w-0 gap-3">
-    <h2 id="admin-user-growth" className="text-lg font-semibold">User growth</h2>
-    <dl className="grid min-w-0 grid-cols-2 gap-2">
+    <h2 id="admin-user-growth" className="text-lg font-semibold">Users and projects</h2>
+    <dl className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3">
       <Stat label="Registered users" value={data.registeredTotal} detail={`${fmt(data.registeredInRange)} registered in range`}/>
       <Stat label="Email confirmed" value={data.confirmedTotal} detail={`${fmt(data.confirmedInRange)} confirmed in range`}/>
+      <Stat label="Total projects" value={data.activity.projects.total} detail={`${fmt(data.activity.projects.range)} created in range`} className="col-span-2 sm:col-span-1"/>
     </dl>
-    <p className="text-xs text-fg-secondary">Totals are current accounts, including internal accounts. Confirmations use the confirmation date, not the registration date.</p>
+    <p className="text-xs text-fg-secondary">Totals count current accounts and retained projects, including internal accounts and projects. Confirmations use the confirmation date, not the registration date.</p>
     <div className="min-w-0 rounded-2xl border border-border-subtle bg-canvas p-3"><GrowthChart series={data.series}/></div>
    </section>
    <section aria-labelledby="admin-activity-heading" className="grid min-w-0 gap-3">

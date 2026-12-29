@@ -7,7 +7,7 @@ const urlLimit = 1_000;
 type Entry = { path: string; lastmod: string };
 
 export const sitemapFiles = [
-  "/sitemap-pages.xml", "/sitemap-tanakh.xml", "/sitemap-new-testament.xml", "/sitemap-book-of-mormon.xml", "/sitemap-quran.xml",
+  "/sitemap-pages.xml", "/sitemap-tanakh.xml", "/sitemap-new-testament.xml", "/sitemap-book-of-mormon.xml", "/sitemap-quran.xml", "/sitemap-additional-texts.xml",
 ] as const;
 type SitemapFile = (typeof sitemapFiles)[number];
 
@@ -35,6 +35,10 @@ export function sitemapEntries(file: SitemapFile): Entry[] {
     const browse = publicSitemapPaths().filter(path => path === "/browse" || path.startsWith("/browse/"))
       .map(path => ({ path, lastmod: browseLastmod }));
     return [...staticPages, ...legal, ...browse];
+  }
+  if (file === "/sitemap-additional-texts.xml") {
+    const core=new Set(["tanakh","nt","quran","book-of-mormon"]);
+    return publicBooks().filter(book=>!core.has(book.work)).flatMap(book=>book.chapters.map(chapter=>({path:`/read/${book.slug}/${chapter}`,lastmod:"2026-12-28"})));
   }
   const work = file === "/sitemap-tanakh.xml" ? "tanakh" : file === "/sitemap-new-testament.xml" ? "nt" : file === "/sitemap-quran.xml" ? "quran" : "book-of-mormon";
   return publicBooks().filter(book => book.work === work).flatMap(book => book.chapters.map(chapter => ({

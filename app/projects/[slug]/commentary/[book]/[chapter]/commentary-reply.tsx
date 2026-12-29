@@ -1,4 +1,5 @@
 "use client";
+import { WritingScopeNotice } from "@/app/components/writing-scope-notice";
 import { IconAction } from "@/app/components/icon-action";
 import {IdentityCardTrigger,IdentityMentionText} from "@/app/components/identity-card-provider";
 
@@ -30,7 +31,7 @@ export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDele
   const trigger = useRef<HTMLButtonElement>(null);
   const popup = useRef<HTMLDialogElement>(null);
   const input = useRef<HTMLTextAreaElement>(null);
-  const popupId = useId();
+  const popupId = useId(), scopeId=useId();
 
   function fields(op: string) {
     return <><input type="hidden" name="op" value={op} /><input type="hidden" name="verse" value={verse} />
@@ -77,7 +78,7 @@ export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDele
     {editing ? <StudioActionForm action={action} onSaved={closeEdit} className="ms-10 min-w-0">
       {fields("edit-reply")}
       {adminEdit && <input type="hidden" name="adminEditConfirmed" value="1" />}
-      <div className="grid min-w-0 gap-1 text-sm"><span>Reply text</span>{mentionCandidates.length?<MentionTextarea label="Reply text" rows={3} initialBody={body} initialTargets={mentionTargets} candidates={mentionCandidates} inputRef={input}/>:<textarea ref={input} name="comment" rows={3} required maxLength={4000} defaultValue={body} aria-label="Reply text" className={`${accountControlClass} resize-y py-2`} />}</div>
+      <WritingScopeNotice kind="discussion" id={scopeId}/><div className="grid min-w-0 gap-1 text-sm"><span>Reply text</span>{mentionCandidates.length?<MentionTextarea label="Reply text" rows={3} initialBody={body} initialTargets={mentionTargets} candidates={mentionCandidates} inputRef={input} descriptionId={scopeId}/>:<textarea ref={input} name="comment" rows={3} required maxLength={4000} defaultValue={body} aria-label="Reply text" aria-describedby={scopeId} className={`${accountControlClass} resize-y py-2`} />}</div>
       <div className="flex flex-wrap gap-1">
         <IconAction action="save" label="Save reply" />
         <button className={accountSecondaryButtonClass} type="button" onClick={closeEdit}><X aria-hidden="true" className="size-4" /> Cancel</button>

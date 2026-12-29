@@ -231,6 +231,7 @@ try {
       const stored=()=>page.evaluate(key=>JSON.parse(sessionStorage.getItem(key)??"null")?.draft??null,key);
       const open=async()=>{await page.locator("[data-reader-workspace]:not([aria-busy])").waitFor();await page.getByRole("button",{name:"Open commentary for Genesis 1:3",exact:true}).click();await panel.getByRole("button",{name:"Add commentary",exact:true}).click();await region.waitFor();await save.waitFor();};
       await page.goto(route);await open();
+      await body.waitFor();assert.match(await body.evaluate(el=>document.getElementById(el.getAttribute("aria-describedby"))?.textContent??""),/May appear in selected book exports/);
       await title.fill("Review title");await body.fill("Prior draft אור");
       await page.waitForFunction(key=>sessionStorage.getItem(key)?.includes("Prior draft"),key);
       await page.evaluate(()=>{const original=Storage.prototype.setItem;window.__rejectCommentaryStorage=true;Storage.prototype.setItem=function(k,v){if(window.__rejectCommentaryStorage&&String(k).startsWith("drashx:commentary-draft"))throw new DOMException("Synthetic quota","QuotaExceededError");return original.call(this,k,v);};});
@@ -315,6 +316,7 @@ try {
       if(sepia)await page.evaluate(()=>{document.documentElement.classList.remove("dark");document.documentElement.dataset.theme="sepia";});
       const input=thread.getByRole("textbox",{name:"Write a reply"}), send=thread.getByRole("button",{name:"Send reply",exact:true});
       await send.waitFor();await input.focus();await page.keyboard.press("Tab");await input.focus();
+      assert.match(await input.evaluate(el=>document.getElementById(el.getAttribute("aria-describedby"))?.textContent??""),/Visible to project members.*Never included in book exports/);
       const inspect=()=>send.evaluate(el=>{
         const input=el.closest("form").querySelector("textarea");
         const theme=getComputedStyle(document.documentElement);
@@ -801,7 +803,9 @@ try {
       if(width>=768){await options.focus();assert.equal(await opacity(options),"1");await options.press("Enter");}else await options.tap();
       const menu=page.getByRole("dialog",{name:"Reply actions"});
       await menu.getByRole("button",{name:"Edit reply"}).click();
-      await mine.getByRole("textbox",{name:"Reply text"}).fill("Updated scratch reply");
+      const editReply=mine.getByRole("textbox",{name:"Reply text"});await editReply.waitFor();
+      assert.match(await editReply.evaluate(el=>document.getElementById(el.getAttribute("aria-describedby"))?.textContent??""),/Visible to project members.*Never included in book exports/);
+      await editReply.fill("Updated scratch reply");
       await mine.getByRole("button",{name:"Save reply"}).click();
       await mine.getByText("Updated scratch reply",{exact:true}).waitFor();
       assert.equal(await summary.getAttribute("aria-expanded"),"true");
@@ -1214,6 +1218,7 @@ try {
       const body = editPane.getByRole("textbox", {name:"Commentary",exact:true});
       await body.locator("strong").getByText("Observation",{exact:true}).waitFor();
       await body.getByText("Compare the original wording.",{exact:true}).waitFor();
+      assert.match(await body.evaluate(el=>document.getElementById(el.getAttribute("aria-describedby"))?.textContent??""),/May appear in selected book exports.*Saving does not publish it online/);
       const reading=editPane.locator("[data-writing-word-count]");
       try{ await reading.and(page.getByText("5 words",{exact:true})).waitFor({timeout:3000}); }
       catch{ console.log("count rendered for saved draft: "+await reading.textContent()); throw Error("Saved note count did not initialize"); }
@@ -1271,6 +1276,7 @@ try {
       await separate.goto(route+"/introductions/new?scope=chapter",{timeout:90000,waitUntil:"domcontentloaded"});
       const article = separate.getByRole("textbox",{name:"Article text",exact:true});
       await article.fill("Another אור λόγος");
+      assert.match(await article.evaluate(el=>document.getElementById(el.getAttribute("aria-describedby"))?.textContent??""),/May appear in selected book exports.*Saving does not publish it online/);
       await separate.getByText("3 words",{exact:true}).waitFor();
       await expectSimplified(separate);
       assert.equal(await separate.evaluate(()=>document.documentElement.scrollWidth > innerWidth),false);

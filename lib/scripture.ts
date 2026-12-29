@@ -1,3 +1,4 @@
+import { DXT_EXACT_REVIEWED_BOOKS } from "@/data/dxt-exact-reviewed-books";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
@@ -364,7 +365,7 @@ export async function loadChapter(
     work: book.work,
     chapterLabel: collectionForBookSlug(book.slug)?.chapterLabel ?? "Chapter",
     verseLabel: collectionForBookSlug(book.slug)?.verseLabel ?? "Verse",
-    ...(book.work === "quran" ? { sourceAttribution: [book.attribution, book.translationAttribution].filter(Boolean).join("\n\n") } : {}),
+    ...((book.work === "quran" || DXT_EXACT_REVIEWED_BOOKS.some(work=>work.id===book.work)) ? { sourceAttribution: [book.attribution, book.translationAttribution].filter(Boolean).join("\n\n") } : {}),
     showWorkTitle: chapter === (book.chapters[0] ?? 1),
     source,
     notice,

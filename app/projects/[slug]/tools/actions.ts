@@ -5,6 +5,7 @@ import { normalizeStudioDocument, studioFootnotes } from "@/lib/studio-document"
 import { normalizeDocument, type DocumentKind } from "@/lib/project-tools";
 import type { CitationRecord } from "@/lib/citation-records";
 import { listRevisions, listVerseReviews, projectToolsAvailable, readProjectDocument, type ChapterReview, type RevisionItem, type VerseReview, type VerseReviews } from "@/lib/project-tools-server";
+import { revisionChanges, type EntryContent, type RevisionChanges } from "@/lib/revision-changes";
 import { createEditionSnapshot } from "@/lib/edition-snapshot";
 
 const KINDS: readonly string[] = ["sources", "outline", "glossary", "style_guide", "layouts", "alignment"] satisfies DocumentKind[];
@@ -68,54 +69,66 @@ export async function recordEdition(project: number, number: number, metadata: R
   return error ? { error: "The edition was not recorded. Try again." } : { edition: { number, snapshot, createdAt: new Date().toISOString() } };
 }
 
-export async function earlierRevisions(project: number, before: number): Promise<{ items?: RevisionItem[]; error?: string }> {
-  const ctx = id(before) ? await session(project) : null;
-  const items = ctx && await listRevisions(ctx.supabase, project, before);
+export async function earlierRevisions(project: number, before: number, chapter: number | null): Promise<{ items?: RevisionItem[]; error?: string }> {
+  const ctx = id(before) && (chapter === null || id(chapter)) ? await session(project) : null;
+  const items = ctx && await listRevisions(ctx.supabase, project, before, chapter);
   return items ? { items } : { error: "Earlier changes could not be loaded. Try again." };
 }
 
-type Kept = { title?: string | null; body?: string; document?: unknown; style?: string; end?: number | null; notes?: unknown; edition?: string };
-const asDocument = (kept: Kept) => normalizeStudioDocument(JSON.stringify(kept.document ?? { type: "doc", content: (kept.body ?? "").split(/\n+/u).map(text => ({ type: "paragraph", ...(text ? { content: [{ type: "text", text }] } : {}) })) }));
+type StoredRevision = { kind: RevisionItem["kind"]; entityId: number; content: EntryContent; current: EntryContent | null; seen: string | null };
+/** Compares one earlier version with the current wording. `seen` names the current wording, so a restore replaces only what was shown. */
+export async function compareRevision(project: number, revision: number): Promise<{ changes?: RevisionChanges; seen?: string; error?: string }> {
+  const ctx = id(revision) ? await session(project) : null;
+  if (!ctx) return { error: unavailable };
+  const { data, error } = await ctx.supabase.rpc("read_project_revision", { p_project: project, p_revision: revision });
+  if (error) return { error: "This version could not be loaded." };
+  const row = data as StoredRevision | null;
+  if (!row?.current || !row.seen) return { error: "This version is no longer available." };
+  return { changes: revisionChanges(row.content, row.current), seen: row.seen };
+}
+
+const asDocument = (kept: EntryContent) => normalizeStudioDocument(JSON.stringify(kept.document ?? { type: "doc", content: (kept.body ?? "").split(/\n+/u).map(text => ({ type: "paragraph", ...(text ? { content: [{ type: "text", text }] } : {}) })) }));
 
 /** Puts earlier wording back through the same saves the editors use, so every access rule still applies. */
-export async function restoreRevision(project: number, slug: string, revision: number): Promise<{ error?: string }> {
-  const ctx = id(revision) ? await session(project) : null;
+export async function restoreRevision(project: number, slug: string, revision: number, seen: string): Promise<{ error?: string; /** The current wording is not what was shown; compare again. */ changed?: boolean }> {
+  const ctx = id(revision) && typeof seen === "string" && /^[0-9a-f]{32}$/.test(seen) ? await session(project) : null;
   if (!ctx) return { error: unavailable };
   const { supabase } = ctx;
   const { data } = await supabase.rpc("read_project_revision", { p_project: project, p_revision: revision });
-  const row = data as { kind: "commentary" | "translation" | "article"; entityId: number; content: Kept } | null;
+  const row = data as StoredRevision | null;
   if (!row) return { error: "This version is no longer available." };
   const kept = row.content, notes = studioFootnotes(JSON.stringify(kept.notes ?? []));
   const missing = { error: "The original was deleted, so this version can’t be restored." };
-  const failed = (code?: string) => ({ error: code === "42501" ? "You can only restore entries you are allowed to edit." : code === "40001" ? "This entry changed while you were restoring it. Reload the page and try again." : "This version was not restored. Nothing was changed." });
-  // The wording being replaced is kept first. If that fails, nothing is replaced.
-  const keep = async () => { const { data: done, error } = await supabase.rpc("keep_current_wording", { p_project: project, p_kind: row.kind, p_entity: row.entityId }); return !error && done === true; };
+  const failed = (code?: string) => code === "40001" ? { changed: true, error: "This entry changed after you opened this version. Nothing was replaced." }
+    : { error: code === "42501" ? "You can only restore entries you are allowed to edit." : "This version was not restored. Nothing was changed." };
+  // Checks the current wording is still what was shown, then keeps it. If either fails, nothing is replaced.
+  const keep = async () => { const { data: done, error } = await supabase.rpc("keep_seen_wording", { p_project: project, p_kind: row.kind, p_entity: row.entityId, p_seen: seen }); return error ? failed(error.code) : done === true ? null : missing; };
 
   if (row.kind === "commentary") {
-    const { data: entry } = await supabase.from("commentaries").select("verse_id").eq("project_id", project).eq("id", row.entityId).maybeSingle();
-    if (!entry) return missing;
     const value = asDocument(kept);
     if (!value || !notes) return failed();
-    if (!await keep()) return failed();
-    const { error } = await supabase.rpc("studio_save_commentary", { p_project: project, p_verse: entry.verse_id, p_entry: row.entityId, p_style: kept.style, p_title: kept.title ?? "", p_body: value.body, p_document: value.document, p_end: kept.end ?? null, p_notes: notes });
+    const { data: done, error } = await supabase.rpc("restore_commentary_wording", { p_project: project, p_entry: row.entityId, p_seen: seen, p_style: kept.style, p_title: kept.title ?? "", p_body: value.body, p_document: value.document, p_end: kept.end ?? null, p_notes: notes });
     if (error) return failed(error.code);
+    if (done === null) return missing;
   } else if (row.kind === "translation") {
     const [{ data: verse }, { data: current }, { data: currentNotes }] = await Promise.all([
       supabase.from("verses").select("chapters!inner(number,books!inner(slug))").eq("id", row.entityId).maybeSingle(),
-      supabase.from("project_verse_translations").select("updated_at,is_edited").eq("project_id", project).eq("verse_id", row.entityId).maybeSingle(),
+      supabase.from("project_verse_translations").select("updated_at").eq("project_id", project).eq("verse_id", row.entityId).maybeSingle(),
       supabase.from("project_verse_translation_footnotes").select("sort_order,body").eq("project_id", project).eq("verse_id", row.entityId).order("sort_order"),
     ]);
     const chapter = (verse as unknown as { chapters: { number: number; books: { slug: string } } } | null)?.chapters;
-    if (!chapter || !current?.is_edited) return missing;
+    if (!chapter || !current) return missing;
     if (!notes || !kept.body || !currentNotes) return failed();
-    if (!await keep()) return failed();
+    const refused = await keep();
+    if (refused) return refused;
     const { error } = await supabase.rpc("studio_save_translation_checked", { p_project: project, p_book: chapter.books.slug, p_chapter: chapter.number, p_verse: row.entityId, p_body: kept.body, p_notes: notes, p_edition: kept.edition ?? "standard", p_expected_updated_at: current.updated_at, p_expected_notes: currentNotes });
     if (error) return failed(error.code);
   } else {
     const { data: article } = await supabase.from("chapter_intro_articles").select("updated_at").eq("project_id", project).eq("id", row.entityId).maybeSingle();
     if (!article) return missing;
     if (!kept.body || !kept.title) return failed();
-    if (!await keep()) return failed();
+    const refused = await keep();
+    if (refused) return refused;
     const { data: saved, error } = await supabase.from("chapter_intro_articles").update({ title: kept.title, body: kept.body, body_doc: kept.document ?? null })
       .eq("project_id", project).eq("id", row.entityId).eq("updated_at", article.updated_at).select("id").maybeSingle();
     if (error || !saved) return failed(error?.code ?? "40001");

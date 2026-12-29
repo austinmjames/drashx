@@ -112,7 +112,7 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
   async function erase(id:number,title:string,trigger:HTMLElement|null){
     if(pending||running.current)return;
     running.current=true;
-    if(!await confirm({title:"Delete this article?",description:`“${title}” and its private notes will be permanently deleted. You cannot undo this action.`,action:"Delete article",destructive:true},trigger)){running.current=false;return;}
+    if(!await confirm({title:"Delete this article?",description:`“${title}” and its project discussion notes will be permanently deleted. You cannot undo this action.`,action:"Delete article",destructive:true},trigger)){running.current=false;return;}
     setOperation({id,kind:"delete"});
     setError("");
     start(async()=>{

@@ -84,7 +84,8 @@ try {
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: await bundled.executablePath(), args: bundled.args });
   const stalePreview = process.argv.includes("--stale-preview");
-  for (const [width, id, theme] of stalePreview ? [[320,editor,"light"],[390,editor,"dark"],[768,viewer,"light"],[1280,editor,"dark"]] : [...(process.argv.includes("--navigation-only")?[[320,editor,"light"],[390,viewer,"dark"]]:[]),[390, editor, "dark"], [1280, editor, "light"], [1280, viewer, "dark"]]) {
+  const guideOnly=process.argv.includes("--guide-only");
+  for (const [width, id, theme] of guideOnly ? [[320,editor,"light"],[390,viewer,"dark"],[768,editor,"light"],[1280,editor,"dark"]] : stalePreview ? [[320,editor,"light"],[390,editor,"dark"],[768,viewer,"light"],[1280,editor,"dark"]] : [...(process.argv.includes("--navigation-only")?[[320,editor,"light"],[390,viewer,"dark"]]:[]),[390, editor, "dark"], [1280, editor, "light"], [1280, viewer, "dark"]]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: width < 768, isMobile: width < 768, colorScheme: theme });
     await context.addCookies([{ name: "sb-127-auth-token", value: session(id), url: base }]);
     if(process.argv.includes("--sepia"))await context.addInitScript(()=>{if(!localStorage.getItem("drashx-reader-prefs"))localStorage.setItem("drashx-reader-prefs",JSON.stringify({theme:"sepia"}));});
@@ -133,6 +134,16 @@ try {
       console.log(width,theme,id===viewer?"viewer":"editor","same-settings rebuild revokes previous proof, failed preview hides download, retry restores it, save failure retains it PASS");
       await context.close(); continue;
     }
+    if(process.argv.includes("--audience-only")){
+      await page.goto(base+"/projects/"+project.slug+"/export");
+      const audience=page.locator('[data-writing-scope="export"]');
+      await audience.waitFor();assert.match(await audience.innerText(),/discussion notes and replies are excluded from PDF, Word and EPUB/i);
+      assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.goto(base+"/help/user-guide");
+      await page.getByText(/Discussion is visible to project members and never included in book exports or public shares/).waitFor();
+      console.log(width,theme,"author-visible export boundary and User Guide PASS");
+      await context.close();continue;
+    }
     if(process.argv.includes("--navigation-only")) await page.goto(base+"/help/user-guide");
     else {
       await page.goto(base + "/settings");
@@ -142,18 +153,33 @@ try {
     }
     await page.getByRole("heading", { name: "User Guide", exact: true }).waitFor();
     assert.equal(await page.getByRole("heading", { name: "Export a PDF" }).count(), 1);
+    await page.getByText(/Read without an account on the homepage/).waitFor();
+    await page.getByText(/Study edition under Language placement/).waitFor();
+    await page.getByText(/Editable Word export stays free/).waitFor();
+    await page.getByText(/When signed in, choose Resources, then Private notebooks when available/).waitFor();
+    await page.getByText(/search by H\/G number, English definition, transliteration or Hebrew\/Greek spelling/).waitFor();
+
     assert.match(await page.getByText(/Open a project’s Details and choose Export/).textContent(),/choose Export/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    if(guideOnly){
+      await page.getByText(/Discussion is visible to project members and never included in book exports or public shares/).waitFor();
+      const support=page.getByRole("link",{name:"support@drashx.com",exact:true});await support.waitFor();assert.equal(await support.getAttribute("href"),"mailto:support@drashx.com");
+      const back=page.getByRole("link",{name:"Back to DrashX",exact:true});await back.waitFor();assert.equal(await back.getAttribute("href"),"/");
+      await back.focus();assert(await back.evaluate(e=>document.activeElement===e));
+      await page.keyboard.press("Enter");await page.waitForURL(base+"/");assert.deepEqual(errors,[]);
+      console.log(width,theme,"Settings Help → User Guide, up-to-date writing/privacy/export/Strong’s instructions, support and Back PASS");
+      await context.close();continue;
+    }
     if(process.argv.includes("--navigation-only")){
       const detailsUrl=base+"/projects/"+project.slug;
       await page.goto(detailsUrl);
-      await page.getByRole("heading",{name:"Project details",exact:true}).waitFor();
-      const contextual=page.getByRole("main").getByRole("link",{name:"Export",exact:true});
+      await page.getByRole("heading",{name:project.title,exact:true}).waitFor();
+      const contextual=page.locator("main:visible").getByRole("link",{name:/^(Preview & export|Export)$/});
       await contextual.waitFor();
       assert.equal(await contextual.getAttribute("href"),"/projects/"+project.slug+"/export");
       const hit=await contextual.boundingBox();assert(hit&&hit.height>=44&&hit.width>=44);
-      const nav=page.getByRole("navigation",{name:"Workspace navigation"});
-      if(width<1280){await nav.getByRole("button",{name:"More",exact:true}).click();const more=page.getByRole("navigation",{name:"More navigation"});await more.waitFor();assert.equal(await more.getByText("Export",{exact:true}).count(),0);await page.keyboard.press("Escape");await more.waitFor({state:"hidden"});}
+      const nav=page.getByRole("navigation",{name:"Workspace navigation"}).filter({visible:true});
+      if(width<1280){await nav.getByRole("button",{name:"Profile",exact:true}).click();const more=page.getByRole("navigation",{name:"Profile navigation"});await more.waitFor();assert.equal(await more.getByText("Export",{exact:true}).count(),0);await page.keyboard.press("Escape");await more.waitFor({state:"hidden"});}
       else assert.equal(await nav.getByText("Export",{exact:true}).count(),0);
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
       if(width<1280)await contextual.tap();else {await contextual.focus();assert(await contextual.evaluate(el=>el===document.activeElement));await page.keyboard.press("Enter");}
@@ -174,6 +200,7 @@ try {
     }
     await page.goto(base + "/projects/" + project.slug + "/export");
     await page.getByRole("heading", { name: "Export", exact: true }).waitFor();
+    const audience=page.locator('[data-writing-scope="export"]');await audience.waitFor();assert.match(await audience.innerText(),/discussion notes and replies are excluded from PDF, Word and EPUB/i);
     if(process.argv.includes("--sepia"))assert.equal(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor),"rgb(244, 239, 230)");
     await page.getByRole("button",{name:"Book Layout",exact:true}).click();
     await page.getByRole("combobox",{name:"Trim size",exact:true}).waitFor();

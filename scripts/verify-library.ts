@@ -1,3 +1,4 @@
+import { DXT_EXACT_REVIEWED_BOOKS } from "../data/dxt-exact-reviewed-books";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { ALL_BOOKS } from "./catalog";
@@ -19,7 +20,7 @@ function assert(condition: boolean, message: string) {
 
 function main() {
   const placed = bookRefs();
-  assert(placed.length === 195, `placed ${placed.length} books, expected Bible, Book of Mormon and 114 Quran surahs`);
+  assert(placed.length === 195 + DXT_EXACT_REVIEWED_BOOKS.reduce((n,w)=>n+w.books.length,0), `placed ${placed.length} books, expected Bible, Book of Mormon and 114 Quran surahs`);
   const placedSlugs = new Set(placed.map((book) => book.slug));
   for (const book of ALL_BOOKS.slice(0, 66)) {
     assert(placedSlugs.has(book.slug), `${book.slug} is missing from the library catalog`);
@@ -57,7 +58,7 @@ function main() {
     "pearl-of-great-price",
   ]) {
     assert(categoryBySlug(slug) != null, `missing category ${slug}`);
-    assert(!categoryHasText(slug), `${slug} should show as coming soon`);
+    assert(categoryHasText(slug) === DXT_EXACT_REVIEWED_BOOKS.some(work=>work.category===slug), `${slug} availability should match reviewed catalog`);
   }
   assert(categoryBySlug("book-of-mormon") != null, "missing category book-of-mormon");
   assert(categoryHasText("book-of-mormon"), "Book of Mormon should have loaded text");

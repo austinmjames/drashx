@@ -1,5 +1,6 @@
 "use client";
 
+import { WritingScopeNotice } from "@/app/components/writing-scope-notice";
 import { EditorFooter, EditorToolbar, editorCardClass, editorTitleClass } from "@/app/components/editor-chrome";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import { ParagraphDirection } from "@/app/components/paragraph-direction";
@@ -54,7 +55,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
   const [initialDocument] = useState(() => document ? numberedArticleEditorDocument(document) : undefined);
   const editor = useEditor({extensions, immediatelyRender:false, content:initialDocument,
     onCreate:({editor:created})=>setBaselineProse(created.state.doc),
-    editorProps:{attributes:{role:"textbox","aria-labelledby":label,"aria-multiline":"true",spellcheck:"true",dir:"auto","data-editor-text":"",
+    editorProps:{attributes:{role:"textbox","aria-labelledby":label,"aria-describedby":label+"-scope","aria-multiline":"true",spellcheck:"true",dir:"auto","data-editor-text":"",
       class:"mx-auto w-full min-w-0 min-h-[50dvh] max-w-[76ch] px-3 py-4 leading-relaxed sm:px-4 sm:py-5 [overflow-wrap:anywhere] focus:outline-none [&_h2]:my-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:my-3 [&_h3]:text-xl [&_h3]:font-semibold [&_ul]:list-disc [&_ol]:list-decimal [&_ol]:ps-7 [&_ul]:ps-7 [&_p+p]:mt-3"}},
   });
   const prose = useEditorState({ editor, selector: ({ editor }) => editor?.state.doc });
@@ -159,6 +160,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
       <div className="border-b border-border-subtle"><input name="title" aria-label="Title" placeholder="Title" dir="auto" required pattern={".*\\S.*"} spellCheck maxLength={200}
         className={editorTitleClass} value={draftTitle} onChange={event=>setDraftTitle(event.target.value)}/></div>
       <span id={label} className="sr-only">Article text</span>
+      <WritingScopeNotice kind="manuscript" id={label+"-scope"} className="px-3 pt-2"/>
       <EditorToolbar tools={tools} disabled={!editor||pending} className="sticky top-[var(--site-header-height,5rem)] z-10">
         {button}
         {editor&&sources&&<CitationInsert editor={editor} sources={sources}/>}

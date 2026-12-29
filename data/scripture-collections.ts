@@ -1,3 +1,5 @@
+import { DXT_EXACT_REVIEWED_BOOKS } from "./dxt-exact-reviewed-books";
+
 /** Catalog work identifiers. Bible works stay `tanakh` and `nt`. */
 export const SCRIPTURE_WORKS = [
   "tanakh",
@@ -6,6 +8,7 @@ export const SCRIPTURE_WORKS = [
   "doctrine-and-covenants",
   "pearl-of-great-price",
   "quran",
+  ...DXT_EXACT_REVIEWED_BOOKS.map(book=>book.id),
 ] as const;
 
 export type ScriptureWork = (typeof SCRIPTURE_WORKS)[number];
@@ -312,6 +315,7 @@ export const EXPANSION_COLLECTIONS: readonly ScriptureCollection[] = [
     ),
     books: QURAN_SURAHS,
   },
+  ...DXT_EXACT_REVIEWED_BOOKS,
 ];
 
 export const EXPANSION_BOOKS: readonly CollectionBook[] = EXPANSION_COLLECTIONS.flatMap((collection) => [...collection.books]);

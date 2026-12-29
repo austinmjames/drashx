@@ -12,6 +12,7 @@ import type { RecordedEdition } from "@/lib/project-tools-server";
 import { SelectMenu } from "@/app/components/select-menu";
 import { ExportLanguageLayout } from "./language-layout-controls";
 import { BookLayoutPreview } from "./book-layout-preview";
+import { WritingScopeNotice } from "@/app/components/writing-scope-notice";
 import { ExportOutline } from "./export-outline";
 import { ExportBookSelection } from "./book-selection";
 import type { BookChoiceNode } from "@/app/projects/new/project-book-taxonomy";
@@ -24,6 +25,8 @@ import { ParagraphStyles } from "./paragraph-styles";
 import { HelpPopover } from "@/app/components/help-popover";
 import { showActionToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
+import { ExportNotice } from "./preflight-notice";
+import { isPreflightNotice, type PreflightNotice } from "@/lib/export-problem";
 import { Skeleton } from "@/app/components/skeleton";
 import { KDP_HARDCOVER_TRIMS } from "@/lib/print";
 import { exportLastChapter, VERSE_NUMBERINGS, verseNumberingName, type VerseNumbering } from "@/lib/verse-numbering";
@@ -72,12 +75,12 @@ function ExportSection({label, icon: Icon, detail, open, onToggle, children}:{
   </section>;
 }
 export type ExportTools = { project:number; layouts:ProjectDocument<LayoutTemplate>|null; editions:RecordedEdition[]|null; canRecord:boolean };
-type Preview = { url?: string; filename?: string; count: number; warning?: string; notices: string[]; warnings: string[]; settings: string };
+type Preview = { url?: string; filename?: string; count: number; warning?: string; notices: string[]; warnings: PreflightNotice[]; settings: string };
 
 const fileFormats = { docx: "Word", epub: "EPUB", usfm: "USFM", usx: "USX" } as const;
 type FileFormat = keyof typeof fileFormats;
 const printsCredits = (format: FileFormat) => format === "docx" || format === "epub";
-export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, projectNamingInherited=false, canEdit, endpoint, articlePicker,creditCatalog,researchPicker=[],isOwner=true,tools=null}: {
+export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, projectNamingInherited=false, canEdit, endpoint, articlePicker,creditCatalog,researchPicker:savedResearch=[],isOwner=true,tools=null}: {
   options:ExportOptions; books:(ExportBook & {slug:string})[]; projectNumbering:VerseNumbering;
   taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; projectNamingInherited?:boolean; canEdit:boolean; endpoint:string; articlePicker?:{rows:ExportArticle[];referencesComplete:boolean}|null;creditCatalog?:CreditCatalog|null;researchPicker?:{key:string;title:string;kind:"map"|"timeline"}[];isOwner?:boolean;tools?:ExportTools|null;
 }) {
@@ -98,6 +101,17 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   const [preview,setPreview] = useState<Preview>();
   const [pending,setPending] = useState<"save"|"preview"|FileFormat>();
   const [message,setMessage] = useState("");
+  // Where to fix a blocked export, and maps or timelines deleted since this page opened.
+  const [problem,setProblem] = useState<PreflightNotice>();
+  const [gone,setGone] = useState<string[]>([]);
+  const researchPicker = savedResearch.filter(item=>!gone.includes(item.key));
+  const missingResearch = !!values.researchArtifacts?.some(key=>!researchPicker.some(item=>item.key===key));
+  const removeMissingResearch = () => { set("researchArtifacts",(values.researchArtifacts??[]).filter(key=>researchPicker.some(item=>item.key===key))); setProblem(undefined); };
+  function refuse(result: {error?:string;places?:unknown;more?:unknown;unavailable?:unknown}, fallback: string) {
+    if (Array.isArray(result.unavailable)) setGone(result.unavailable.filter(key=>typeof key==="string"));
+    const next = {text:result.error||fallback,places:result.places,more:result.more};
+    if ((result.places||result.unavailable) && isPreflightNotice(next)) setProblem(next); else setMessage(next.text);
+  }
   const previewHeading = useRef<HTMLHeadingElement>(null);
   const urlRef = useRef<string|undefined>(undefined);
   const requestRef = useRef<AbortController|undefined>(undefined);
@@ -119,18 +133,18 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   }
   const set = <K extends keyof ExportOptions>(key: K, value: ExportOptions[K]) => {
     setValues(before => ({...before,[key]:value}));
-    setMessage("");
+    setMessage(""); setProblem(undefined);
   };
   // USFM and USX hold the translation only. Word and EPUB use the same authorized content; the response is a file, not a preview.
   async function download(format: FileFormat) {
     if (!validContent || !validRange || printsCredits(format) && !printCreditsReady || requestRef.current) return;
     const controller = new AbortController();
     requestRef.current = controller;
-    setPending(format); setMessage("");
+    setPending(format); setMessage(""); setProblem(undefined);
     try {
       countEvent("export_started");
       const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({intent:format,options:outputSettings}),signal:controller.signal});
-      if (!response.ok) { setMessage((await response.json()).error || "The file could not be built."); return; }
+      if (!response.ok) { refuse(await response.json(),"The file could not be built."); return; }
       const url = URL.createObjectURL(await response.blob());
       const link = document.createElement("a");
       link.href = url;
@@ -147,7 +161,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   }
   async function request(intent: "save"|"preview") {
     if (!validContent || !validRange || !validCredits || creditCatalog?.unavailable || intent==="preview"&&!printCreditsReady || requestRef.current) return;
-    setPending(intent); setMessage("");
+    setPending(intent); setMessage(""); setProblem(undefined);
     const settings = JSON.stringify(outputSettings);
     const controller = new AbortController();
     requestRef.current = controller;
@@ -171,7 +185,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
         const count = Number(response.headers.get("X-DrashX-Pages"));
         const notices = JSON.parse(decodeURIComponent(response.headers.get("X-DrashX-Export-Notices") ?? "[]"));
         const warnings = JSON.parse(decodeURIComponent(response.headers.get("X-DrashX-Export-Warnings") ?? "[]"));
-        if (!Number.isSafeInteger(count) || count < 1 || !Array.isArray(notices) || !Array.isArray(warnings) || ![...notices,...warnings].every(text=>typeof text === "string")) throw new Error("Invalid PDF details");
+        if (!Number.isSafeInteger(count) || count < 1 || !Array.isArray(notices) || !Array.isArray(warnings) || !notices.every(text=>typeof text === "string") || !warnings.every(isPreflightNotice)) throw new Error("Invalid PDF details");
         const warningText = warning ? decodeURIComponent(warning) : undefined;
         const blob = await response.blob();
         if (controller.signal.aborted || requestRef.current !== controller) return;
@@ -183,7 +197,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       }
       const result = await response.json();
       if (controller.signal.aborted || requestRef.current !== controller) return;
-      if (!response.ok) { fail(result.error || "The request failed."); return; }
+      if (!response.ok) { refuse(result,"The request failed."); return; }
       if (intent === "save") { showActionToast("Project defaults saved."); return; }
       if (!Number.isSafeInteger(result.pageCount) || result.pageCount < 1) throw new Error("Invalid preview details");
       setPreview({count:result.pageCount,warning:result.warning,notices:result.notices ?? [],warnings:result.warnings ?? [],settings});
@@ -199,6 +213,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   return <div className="grid min-w-0 gap-6 xl:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
     <section aria-labelledby="export-settings" className="flex min-w-0 flex-col gap-4">
       <h2 id="export-settings" className="text-xl font-semibold">Book setup</h2>
+      <WritingScopeNotice kind="export" />
       <fieldset disabled={!!pending} aria-busy={pending === "save"} className="grid min-w-0 gap-2">
         <ExportSection label="Books to export" icon={BookOpen} detail={values.range==="project"?`${values.bookIds.length} selected`:undefined} open={active==="books"} onToggle={show("books")}>
           <div className={fields}>
@@ -284,7 +299,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
                   onChange={value=>set("researchTimelineDetail",value==="full"?value:undefined)}/>
               </div>}
             </div>
-            {values.researchArtifacts?.some(key=>!researchPicker.some(item=>item.key===key))&&<button type="button" className={button} onClick={()=>set("researchArtifacts",(values.researchArtifacts??[]).filter(key=>researchPicker.some(item=>item.key===key)))}>Remove unavailable selections</button>}
+            {missingResearch&&<button type="button" className={button} onClick={removeMissingResearch}>Remove unavailable selections</button>}
           </fieldset>}
           <div className={fields}>
             <div className={field}><span>Trim size</span>
@@ -362,6 +377,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       </p>
       {previewReady && <button type="button" className={`${button} w-fit`} onClick={goToPreview}><ArrowDown size={16} aria-hidden/>Go to PDF preview</button>}
       {message && <StatusNotice tone="error">{message}</StatusNotice>}
+      {problem && <ExportNotice tone="error" notice={problem}>{missingResearch && <button type="button" className={`${button} mt-2`} onClick={removeMissingResearch}>Remove unavailable selections</button>}</ExportNotice>}
     </section>
     <section aria-labelledby="export-preview" className="min-w-0 self-start rounded-2xl border border-border-subtle bg-surface p-4 xl:sticky xl:top-[calc(var(--site-header-height,5rem)+1rem)]" aria-busy={pending==="preview"}>
       <h2 ref={previewHeading} id="export-preview" tabIndex={-1} className="mb-4 scroll-mt-[calc(var(--site-header-height,5rem)+1rem)] text-xl font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring">PDF preview</h2>
@@ -370,7 +386,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
         <div className="grid gap-3">
           <p>{preview.count} {preview.count === 1 ? "page" : "pages"}</p>
           {preview.warning && <StatusNotice tone="warning">{preview.warning}</StatusNotice>}
-          {preview.warnings.map(text=><StatusNotice key={text} tone="warning">{text}</StatusNotice>)}
+          {preview.warnings.map(notice=><ExportNotice key={notice.text} tone="warning" notice={notice}/>)}
           {preview.notices.map(notice=><p key={notice} className="text-fg-secondary">{notice}</p>)}
           <ExportOutline endpoint={endpoint} settings={preview.settings}/>
           {preview.url && <>

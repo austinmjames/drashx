@@ -665,6 +665,30 @@
           "file": "quran/an-nas.json"
         }
       ]
+    },
+    {
+      "slug": "didache",
+      "title": "Didache",
+      "languageCode": "grc",
+      "direction": "ltr",
+      "license": "cc-by-sa-4.0",
+      "attribution": "James Tauber and Seumas Macdonald, Open Apostolic Fathers v1.0 (2019), corrected Lake Greek edition, CC BY-SA 4.0. Source revision a07f9207902d2a7a88aa3e7c8fb3671d7ef6f0ff.",
+      "sourceUrl": "https://doi.org/10.5281/zenodo.2555673",
+      "editable": false,
+      "baseTranslation": {
+        "slug": "dxt-2026-didache",
+        "title": "DrashX Translation (DXT 2026)",
+        "languageCode": "en",
+        "license": "public-domain",
+        "attribution": "DrashX Translation (DXT 2026). Owner-released public-domain English rendering; original witness credited separately.",
+        "sourceUrl": "https://www.drashx.com/legal/attributions",
+        "editable": true
+      },
+      "books": [
+        {
+          "file": "didache/didache.json"
+        }
+      ]
     }
   ]
 }

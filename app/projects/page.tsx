@@ -81,7 +81,7 @@ async function ProjectList({searchParams}:{searchParams:Promise<Record<string,st
       </section>}
       {(projects ?? []).length === 0 ? (
         <p className="text-sm leading-6 text-fg-secondary">
-          Create a project, or open an invite link.
+          Start with a single chapter and add more whenever you are ready, or open an invite link.
         </p>
       ) : (
         <ul className="divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">

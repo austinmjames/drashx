@@ -93,7 +93,7 @@ try {
       assert.equal(await cta.getAttribute("href"),"/register?next=%2Fprojects%2Fnew");
       assert(await cta.evaluate(el=>el.getBoundingClientRect().height>=44));
     }
-    assert.equal(await main.getByRole("figure",{name:"Interactive Genesis Study Edition sample"}).count(),1,"homepage retains the interactive book");
+    assert.equal(await main.getByRole("figure",{name:"Interactive Job Study Edition sample"}).count(),1,"homepage retains the interactive book");
     const sample=main.getByRole("region",{name:"See what your notes can become."});await sample.waitFor();
     assert(await sample.evaluate(el=>el.previousElementSibling?.getAttribute("aria-labelledby")==="drashx-hero"&&el.nextElementSibling?.getAttribute("aria-labelledby")==="workflow-title"),"book sample is immediately after hero and before features");
     const sampleLink=main.getByRole("link",{name:"Explore sample book",exact:true});assert.equal(await sampleLink.getAttribute("href"),"#book-preview");await sampleLink.click();await page.waitForURL(url=>url.hash==="#book-preview");

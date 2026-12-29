@@ -52,7 +52,7 @@ export function ArticleActions({slug,id,canUp,canDown,location}:{slug:string;id:
       {error&&<StatusNotice tone="error">{error}</StatusNotice>}
     </ModalDialog>}
     {view==="location"&&location&&<ArticleLocation slug={slug} id={id} {...location} onClose={()=>close()}/>}
-    {view==="delete"&&<ModalDialog key="delete" title="Delete article?" description="This deletes the article and its private notes." onClose={()=>{if(!pending&&!running.current)close();}} busy={pending} initialFocus={cancel}
+    {view==="delete"&&<ModalDialog key="delete" title="Delete article?" description="This deletes the article and its project discussion notes." onClose={()=>{if(!pending&&!running.current)close();}} busy={pending} initialFocus={cancel}
       footer={<><button ref={cancel} type="button" className={actionButtonClass("quiet")} disabled={pending} onClick={()=>close()}>Cancel</button>
       <button ref={confirmButton} type="button" className={actionButtonClass("tonal")+" text-status-error"} disabled={pending} aria-busy={active==="delete"||undefined} onClick={()=>act("delete")}><ButtonProgress pending={active==="delete"}>Delete article</ButtonProgress></button></>}>
       {active==="delete"&&<p role="status" className="sr-only">Deleting article…</p>}

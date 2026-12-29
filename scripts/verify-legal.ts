@@ -122,7 +122,9 @@ function main() {
   const attribution = documentBySlug("attributions");
   if (!attribution) throw new Error("attributions document is missing");
   // Every imported text is credited on the page, with its source and, where it has one, its license.
-  const credits = JSON.stringify(attribution) + readFileSync("app/legal/[slug]/page.tsx", "utf8");
+  const creditsPage=readFileSync("app/legal/[slug]/page.tsx", "utf8");
+  assert(creditsPage.includes("DXT_EXACT_REVIEWED_BOOKS.map")&&creditsPage.includes("href={work.original.sourceUrl}"),"Reviewed DXT witness credits must be rendered");
+  const credits = JSON.stringify(attribution) + creditsPage + readFileSync("data/dxt-exact-reviewed-books.ts","utf8");
   type Edition = { title: string; sourceUrl: string; license: string; baseTranslation?: Edition };
   const imported = JSON.parse(readFileSync("data/texts/manifest.json", "utf8")).works as Edition[];
   for (const edition of imported.flatMap((work) => [work, ...(work.baseTranslation ? [work.baseTranslation] : [])])) {

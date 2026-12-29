@@ -4,10 +4,11 @@ import {ActiveProjectResearchLinks} from "@/app/components/project-research-link
 import type {Metadata} from "next";
 import {Suspense} from "react";
 import Link from "next/link";
-import {CalendarRange,ChevronRight,Columns2,Download,GitCompareArrows,Hash,Map,MapPin,Tags,WholeWord} from "lucide-react";
+import {CalendarRange,ChevronRight,Columns2,Download,GitCompareArrows,Hash,Lock,Map,MapPin,Tags,WholeWord} from "lucide-react";
 import {PageHeader} from "@/app/components/page-header";
 import {semanticIcons} from "@/app/components/semantic-icons";
 import {GuardedWorkspaceLink} from "@/app/components/guarded-workspace-link";
+import {currentUser} from "@/lib/supabase/server";
 
 export const metadata: Metadata = noindexPublicMetadata("Resources · DrashX", "Browse sacred books, word study, maps, timelines and other Scripture research tools.", "/research/resources");
 const groups=[
@@ -28,6 +29,11 @@ const groups=[
  ]},
 ];
 const row="flex min-h-12 min-w-0 items-center gap-3 rounded-xl p-3 text-start hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring";
+async function PrivateNotebooksRow(){
+ const {user}=await currentUser();
+ if(!user)return null;
+ return <li><GuardedWorkspaceLink href="/account/notebooks" prefetch={false} className={row}><Lock aria-hidden="true" className="size-5 shrink-0 text-fg-secondary"/><span className="grid min-w-0 flex-1 gap-0.5"><span className="font-medium">Private notebooks</span><span className="text-xs text-fg-secondary">Research notes only you can access</span></span><ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary rtl:rotate-180"/></GuardedWorkspaceLink></li>;
+}
 export default function ResourcesPage(){
  return <main className={pageFrame()}>
   <PageHeader title="Resources"/>
@@ -40,6 +46,7 @@ export default function ResourcesPage(){
      <span className="grid min-w-0 flex-1 gap-0.5"><span className="font-medium">{label}</span><span className="text-xs text-fg-secondary">{detail}</span></span>
      <ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary rtl:rotate-180"/>
     </>;return <li key={href}>{href.startsWith("/offline/")?<a href={href} className={row}>{contents}</a>:href==="/browse"?<GuardedWorkspaceLink href={href} aria-label={label} prefetch={false} className={row}>{contents}</GuardedWorkspaceLink>:<Link href={href} prefetch={false} className={row}>{contents}</Link>}</li>})}
+    {group.title==="Study tools"&&<Suspense fallback={null}><PrivateNotebooksRow/></Suspense>}
    </ul>
   </section>)}
  </main>

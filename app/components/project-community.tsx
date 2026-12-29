@@ -41,7 +41,7 @@ export async function ProjectLatestUpdate({projectId,canManage,publicPath}:{proj
  const approved=!managed&&publicProjectIdPattern.test(publicId)?await readCommunity(publicId):null;
  const entry=(managed??approved)?.announcements[0];
  if(!entry)return null;
- return <aside data-project-latest-update aria-labelledby="project-latest-update-heading" className="grid min-w-0 content-start gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4">
+ return <aside data-project-latest-update aria-labelledby="project-latest-update-heading" className="grid min-w-0 content-start gap-2 rounded-2xl bg-md-surface-container p-3 sm:p-4 lg:col-start-2 lg:row-start-1">
   <h2 id="project-latest-update-heading" className="text-base font-semibold">Latest update</h2>
   <><div className="flex flex-wrap items-baseline justify-between gap-1"><h3 dir="auto" className="min-w-0 font-medium wrap-anywhere">{entry.title}</h3>{managed&&<span className="rounded-full bg-surface px-2 py-0.5 text-xs text-fg-secondary">{entry.active&&managed.published?'Public':'Hidden'}</span>}</div>
   <time dateTime={entry.updated_at} className="text-xs text-fg-secondary">{new Intl.DateTimeFormat('en',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(entry.updated_at))}</time>

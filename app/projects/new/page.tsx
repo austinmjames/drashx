@@ -20,6 +20,8 @@ import { projectCreationPassage } from "@/lib/project-creation-passage";
 import { currentUser } from "@/lib/supabase/server";
 import { decodeStartTranslations } from "@/lib/start-translations";
 import { StartFrom } from "./start-from";
+import {StarterPassagePicker} from "./starter-passage-picker";
+import {findCatalogBook,publicBooks} from "@/lib/scripture";
 
 export default function NewProjectPage({
   searchParams,
@@ -62,6 +64,8 @@ async function NewProject({
       <PageHeader title="New project" back={{href:"/projects",label:"Back to projects"}} actions={!sectionRequested&&<Suspense fallback={null}><ImportMyWorkLink/></Suspense>}/>
       {sectionRequested&&!eligible&&<LegalFormError>The requested original source is not available for a translation project.</LegalFormError>}
       {eligible&&<p className="text-sm text-fg-secondary">Starting source: {eligible.work.title} · {eligible.node?.title}</p>}
+      {!sectionRequested&&from&&<p className="text-sm text-fg-secondary">Starting passage: {findCatalogBook(from.book)?.title??from.book} {from.chapter}{from.verse?":"+from.verse:""}</p>}
+      {params.error === "invalidPassage" ? <LegalFormError>Choose an available starting chapter, or leave it blank.</LegalFormError> : null}
       {params.error === "invalid" ? <LegalFormError>Enter a project name.</LegalFormError> : null}
       {params.error === "changed" ? <LegalFormError>That translation changed. Choose it again.</LegalFormError> : null}
       {params.error === "save" ? <LegalFormError>The project could not be saved. Please try again.</LegalFormError> : null}
@@ -83,9 +87,11 @@ async function NewProject({
             Description (optional)
             <textarea name="description" rows={3} className={`${accountControlClass} py-2`} />
           </label>
+          {!sectionRequested&&!from&&<StarterPassagePicker books={publicBooks().map(({slug,title,work,chapters})=>({slug,title,work,chapters}))}/>}
           {starts.length > 0 && <StartFrom choices={starts} />}</FormLock>
           <PendingSubmitButton disabled={sectionRequested&&!eligible} className={`${accountButtonClass} w-fit`} pendingLabel="Creating project…"><FolderPlus aria-hidden="true" className="size-4" /> Create project</PendingSubmitButton>
         </form>
+      <p className="text-sm text-fg-secondary">Your new project is private. You can invite collaborators from the People tab whenever you are ready.</p>
     </main>
   );
 }

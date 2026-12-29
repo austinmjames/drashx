@@ -7,12 +7,13 @@ import type { ExportData, PrintIntro } from "./project-export-data";
 import { effectiveVerseLayout, type ExportOptions } from "./project-export-options";
 
 // `marks` name index entries found in this block; the paginator turns them into page numbers.
-export type PrintBlock = { html: string; notes: string[]; verse?: string; lead?: string; marks?: string[] };
+export type PrintBlock = { html: string; notes: string[]; verse?: string; lead?: string; marks?: string[]; chapter?: number; breakBefore?: boolean };
 export type PrintStudyRow = { verse: PrintBlock; commentary: PrintBlock[] };
-export type PrintStudySpreadRow = { left: PrintBlock; right: PrintBlock; commentary: PrintBlock[] };
+export type PrintStudySpreadRow = { left: PrintBlock; right: PrintBlock; commentary: PrintBlock[]; chapter?:number; chapterOpening?:boolean; chapterMark?:string };
 export type PrintFacingRow = { left?: PrintBlock; right?: PrintBlock; verse?: string };
 export type PrintSection = {
   title: string; folio: "none" | "roman" | "arabic"; startOnRecto: boolean; chapter?: number; blocks: PrintBlock[]; mark?: string;
+  tocArticles?: {label: string; mark: string}[];
   facing?: { rows: PrintFacingRow[] };
   studyRows?: PrintStudyRow[];
   studyFacing?: { opener: PrintFacingRow; rows: PrintStudySpreadRow[]; flowing?:boolean; originalLanguage?:string; originalDirection?:"rtl"|"ltr" };
@@ -98,8 +99,16 @@ function introduction(intro: PrintIntro, fallback: string): PrintBlock[] {
   return intro.hide_title ? blocks : [{html: `<h3>${isolatedText(intro.title || fallback)}</h3>`,notes:[]}, ...blocks];
 }
 
-function articleGroup(title: string, articles: PrintIntro[], fallback: string, standalone: boolean): PrintBlock[] {
-  const blocks = articles.flatMap(article => introduction(article, fallback));
+function articleGroup(title: string, articles: PrintIntro[], fallback: string, standalone: boolean, toc: {label: string; mark: string}[], nextMark: () => string): PrintBlock[] {
+  const blocks = articles.flatMap(article => {
+    const parts=introduction(article,fallback);
+    if(parts.length){
+      const mark=nextMark();
+      toc.push({label:article.hide_title?fallback:article.title || fallback,mark});
+      parts[0]={...parts[0],marks:[...(parts[0].marks??[]),mark]};
+    }
+    return parts;
+  });
   if (!blocks.length) return [];
   const tag = standalone ? "h1" : "h2";
   const heading = `<${tag} class="article-section-title">${isolatedText(title)}</${tag}>`;
@@ -151,11 +160,14 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
     }] : []),
     ...front.filter(p=>p !== title && p !== copyright).map(matter),
   ];
+  let articleOrdinal=0;
+  const nextArticleMark=()=>`article-toc:${++articleOrdinal}`;
   {
     const projectArticles = data.projectIntros ?? (data.projectIntro ? [data.projectIntro] : []);
     const title = "Project introduction";
-    const blocks = articleGroup(title, projectArticles, "Introduction", true);
-    if (blocks.length) sections.push({title, folio:"roman", startOnRecto:true, blocks});
+    const tocArticles:NonNullable<PrintSection["tocArticles"]>=[];
+    const blocks = articleGroup(title, projectArticles, "Introduction", true,tocArticles,nextArticleMark);
+    if (blocks.length) sections.push({title, folio:"roman", startOnRecto:true, blocks,tocArticles});
   }
   const seenNotes = new Set<number>();
   const layout = effectiveVerseLayout(options);
@@ -186,6 +198,7 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
       else blocks.push(block);
     };
     let hasStandaloneArticles = false;
+    const chapterTocArticles:NonNullable<PrintSection["tocArticles"]>=[];
 
     {
       const groups = [
@@ -195,14 +208,15 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
       ];
       const separate = options.articlePlacement === "separate";
       for (const group of groups) {
-        const articles = articleGroup(group.title, group.articles, group.fallback, separate);
+        const tocArticles:NonNullable<PrintSection["tocArticles"]>=[];
+        const articles = articleGroup(group.title, group.articles, group.fallback, separate,tocArticles,nextArticleMark);
         if (!articles.length) continue;
         if (separate) {
-          sections.push({title:group.title, folio:"arabic", startOnRecto:false, blocks:articles});
+          sections.push({title:group.title, folio:"arabic", startOnRecto:false, blocks:articles,tocArticles});
           hasStandaloneArticles = true;
         } else {
           if (facing && !blocks.length) blocks.push(heading);
-          blocks.push(...articles);
+          blocks.push(...articles);chapterTocArticles.push(...tocArticles);
         }
       }
     }
@@ -254,26 +268,26 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
           row.commentary.shift();
         }
       }
-      if(blocks.length)sections.push({title:chapter.book.title,folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks});
+      if(blocks.length)sections.push({title:chapter.book.title,folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks,tocArticles:chapterTocArticles});
       const opener=(label:string):PrintBlock=>({html:'<h1 class="study-chapter-heading"><span>'+escapePrint(chapter.book.title)+'</span> <strong>'+chapter.number+'</strong></h1><p class="facing-language">'+escapePrint(label)+'</p>',notes:[]});
       sections.push({title:chapter.book.title,folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks:[],studyFacing:{opener:{left:opener("English translation"),right:opener("Original language")},rows:studyRows,flowing:true,originalLanguage:language,originalDirection:direction}});
     } else if (facing && rows.length) {
       // Article preludes are ordinary pages. Scripture starts on a true even/odd spread.
       const opener = (label:string):PrintBlock => ({html:`<h1>${title}</h1><p class="facing-language">${label}</p>`,notes:[]});
-      if (blocks.length) sections.push({title:chapter.book.title, folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks});
+      if (blocks.length) sections.push({title:chapter.book.title, folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks,tocArticles:chapterTocArticles});
       const left = opener(originalOnLeft?"Original language":"English translation");
       const right = opener(originalOnLeft?"English translation":"Original language");
       sections.push({title:chapter.book.title,folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks:[],
         facing:{rows:[{left,right},...rows]}});
     } else if (blocks.length > (facing ? 0 : 1) || !hasStandaloneArticles) {
-      sections.push({title:chapter.book.title, folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks:blocks.length?blocks:[heading]});
+      sections.push({title:chapter.book.title, folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks:blocks.length?blocks:[heading],tocArticles:chapterTocArticles});
     }
   }
   const research=data.researchAppendices??[];
   const heading=(tag:string,title:string)=>`<${tag}>${isolatedText(title)}</${tag}>`;
   const plain=(html:string):PrintBlock=>({html,notes:[]});
   return [...sections,...back.map(matter),
-    ...research.map(row=>({title:row.title,folio:"arabic" as const,startOnRecto:true,blocks:[plain(heading("h1",row.title)),...row.blocks.map(plain)]})),
+    ...research.map(row=>({title:row.title,folio:"arabic" as const,startOnRecto:!studyFacing,blocks:[plain(heading("h1",row.title)),...row.blocks.map(plain)]})),
     ...(research.length?[{title:"Map and timeline sources",folio:"arabic" as const,startOnRecto:false,blocks:[plain(heading("h1","Map and timeline sources")),
       ...research.flatMap(row=>row.sources.map((html,i)=>i?plain(html):{...plain(html),lead:heading("h3",row.title)}))]}]:[])];
 }

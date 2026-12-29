@@ -44,6 +44,7 @@ export async function createProject(formData: FormData) {
     if(loaded.kind!=="ok"||!loaded.node||!await sectionTranslationAvailable(loaded.node.id))redirect(sectionProjectCreationHref(section.work,section.segments,"invalidSection"));
     sourceId=loaded.node.id;
   }
+  if(!sectionRequested&&(formData.has("book")||formData.has("chapter")||formData.has("v"))&&!from)redirect(projectCreationHref({error:"invalidPassage"}));
   if (!title) redirect(section?sectionProjectCreationHref(section.work,section.segments,"invalid"):projectCreationHref({ ...from, error: "invalid" }));
 
   // An unclear choice is never treated as "Original text".

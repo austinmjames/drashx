@@ -1,5 +1,6 @@
 "use client";
 
+import { WritingScopeNotice } from "@/app/components/writing-scope-notice";
 import { ReplyContext, ReplySections, ResolvedPill, revealReply, unresolveConfirmation } from "@/app/components/reply-sections";
 import { pageTitleClass } from "@/app/components/page-header";
 import { AddAction } from "@/app/components/action-button";
@@ -7,7 +8,7 @@ import {IdentityCardTrigger,IdentityMentionText} from "@/app/components/identity
 import {ProfileAvatar} from "@/app/components/profile-avatar";
 import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-link";
 
-import { useEffect, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { Check,MessageSquarePlus, Pencil, Reply, Trash2, X } from "lucide-react";
 import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -24,7 +25,7 @@ import type { Article, Note } from "./data";
 
 type Result = {error?:string;href?:string};
 type Save = (data:FormData)=>Promise<Result>;
-function NoteForm({save, parent, quote, done, targetLabel, onCancelTarget, onPendingChange,candidates}: {save:Save; parent?:number; quote?:string; done?:()=>void;targetLabel?:string;onCancelTarget?:()=>void;onPendingChange?:(pending:boolean)=>void;candidates?:readonly MentionTarget[]}) {
+function NoteForm({save, parent, quote, done, targetLabel, onCancelTarget, onPendingChange,candidates,scopeId}: {save:Save; parent?:number; quote?:string; done?:()=>void;targetLabel?:string;onCancelTarget?:()=>void;onPendingChange?:(pending:boolean)=>void;candidates?:readonly MentionTarget[];scopeId:string}) {
   const router=useRouter();
   const [error,setError]=useState("");
   const [pending, start]=useTransition();
@@ -49,8 +50,8 @@ function NoteForm({save, parent, quote, done, targetLabel, onCancelTarget, onPen
       <button type="button" aria-label="Cancel article reply target" title="Cancel reply target" disabled={pending} onClick={onCancelTarget} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-focus-ring"><X aria-hidden="true" className="size-4"/></button>
     </div>}
     {quote && <><blockquote className="border-s-2 border-border-control ps-3 text-sm">{quote}</blockquote><input type="hidden" name="quote" value={quote}/></>}
-    {candidates?<MentionTextarea label={parent?"Reply":"Private note"} name="body" rows={3} candidates={candidates} disabled={pending} allowMentions={!!parent}/>:<label className="grid gap-1 text-sm">{parent ? "Reply" : "Private note"}
-      <textarea className={accountControlClass} name="body" rows={3} maxLength={4000} required disabled={pending}/>
+    {candidates?<MentionTextarea label={parent?"Reply":"Discussion note"} name="body" rows={3} candidates={candidates} disabled={pending} allowMentions={!!parent} descriptionId={scopeId}/>:<label className="grid gap-1 text-sm">{parent ? "Reply" : "Discussion note"}
+      <textarea className={accountControlClass} name="body" rows={3} maxLength={4000} required disabled={pending} aria-describedby={scopeId}/>
     </label>}
     <button className={`${accountSecondaryButtonClass} w-fit disabled:cursor-wait`} disabled={pending} aria-busy={pending || undefined}>{parent?"Post reply":"Add note"}</button>
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
@@ -70,6 +71,7 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
   const pointerQuote=useRef<string | null>(null);
   const [writing,setWriting]=useState(false);
   const [replyTarget,setReplyTarget]=useState<{id:number;label:string}|null>(null);
+  const scopeId=useId();
   const [notePending,setNotePending]=useState(false);
   const notePane=useRef<HTMLElement>(null);
   const {confirm,confirmationDialog}=useActionConfirmation();
@@ -96,7 +98,7 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
   async function erase(trigger:HTMLElement) {
     if(!remove||pending||notePending||deleting.current)return;
     deleting.current=true;
-    const accepted=await confirm({title:"Delete this article?",description:"This permanently deletes the article and its private notes. You cannot undo this action.",action:"Delete article",destructive:true},trigger);
+    const accepted=await confirm({title:"Delete this article?",description:"This permanently deletes the article and its project discussion notes. You cannot undo this action.",action:"Delete article",destructive:true},trigger);
     if(!accepted){deleting.current=false;return;}
     start(async()=>{
       try{
@@ -161,11 +163,11 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
       {error && <StatusNotice tone="error">{error}</StatusNotice>}
       <article ref={content} className="space-y-3 leading-relaxed [overflow-wrap:anywhere]">{children}</article>
     </div>
-    <aside ref={notePane} aria-label="Private notes" className="grid min-w-0 content-start gap-4 rounded-2xl bg-md-surface-container p-4">
-      <h2 className="font-semibold">Private notes</h2>
-      <p className="text-sm text-fg-secondary-elevated">{addNote && "Select a passage to attach it to a note. "}Only project members can see notes and replies.</p>
+    <aside ref={notePane} aria-label="Project discussion" aria-describedby={scopeId} className="grid min-w-0 content-start gap-4 rounded-2xl bg-md-surface-container p-4">
+      <h2 className="font-semibold">Project discussion</h2>
+      <WritingScopeNotice kind="discussion" id={scopeId}/>{addNote&&<p className="text-xs text-fg-secondary">Select a passage to attach it to a note.</p>}
       {addNote && <AddAction label="New note" icon={MessageSquarePlus} className="w-fit" disabled={notePending} onPointerDown={()=>{pointerQuote.current=selectedQuote();}} onMouseDown={e=>e.preventDefault()} onClick={startNote}/>}
-      {addNote && writing && <NoteForm save={addNote} candidates={articleMentions?mentionAliases.filter(m=>m.user_id!==me):undefined} quote={replyTarget?undefined:quote} parent={replyTarget?.id} targetLabel={replyTarget?.label} onCancelTarget={cancelTarget} onPendingChange={setNotePending} done={closeComposer}/>}
+      {addNote && writing && <NoteForm scopeId={scopeId} save={addNote} candidates={articleMentions?mentionAliases.filter(m=>m.user_id!==me):undefined} quote={replyTarget?undefined:quote} parent={replyTarget?.id} targetLabel={replyTarget?.label} onCancelTarget={cancelTarget} onPendingChange={setNotePending} done={closeComposer}/>}
       <ReplySections noun={["note","notes"]} count={notes.length-settled} resolvedCount={settled} open={<div className="grid gap-4 pt-2">{groups.map(group=><section key={group.rootId} data-article-thread-root={group.rootId} className="grid min-w-0 gap-2 rounded-xl bg-canvas p-3">
         {group.root?renderThreadNote(group.root):<p className="text-xs text-fg-secondary">Original note unavailable</p>}
         {group.replies.map(note=>renderThreadNote(note,true))}

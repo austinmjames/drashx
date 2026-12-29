@@ -77,7 +77,7 @@ export function withBookApparatus(input: readonly PrintSection[], options: Pick<
     }
     for (const i of matchSubject(text)) { usedSubjects.add(i); marks.push(`subject:${i}`); }
     for (const i of matchAuthor(text)) { usedAuthors.add(i); marks.push(`author:${i}`); }
-    return marks.length ? { ...block, marks } : block;
+    return marks.length ? { ...block, marks: [...(block.marks??[]),...marks] } : block;
   };
   // Facing layouts print the same note on both pages; mark each object once.
   const cache = new Map<PrintBlock, PrintBlock>();
@@ -110,7 +110,49 @@ export function withBookApparatus(input: readonly PrintSection[], options: Pick<
     const wanted = new Set(entries.map(entry => entry.sectionIndex));
     sections = sections.map((section, i) => wanted.has(i) ? { ...section, mark: `toc:${i}` } : section);
     const at = sections.findLastIndex(section => section.folio === "none") + 1;
-    if (entries.length) sections.splice(at, 0, { title: "Contents", folio: "roman", startOnRecto: true, blocks: [heading("Contents"), ...entries.map(entry => row(entry.label, `toc:${entry.sectionIndex}`, entry.depth))] });
+    if (entries.length) {
+      if(sections.some(section=>section.studyFacing?.flowing)){
+        // The printed study edition gets a concise, grouped index of actual
+        // chapter openings and individual article titles. A chapter prelude
+        // is not a second chapter. Reflowable legacy exports are unchanged.
+        const front:PrintBlock[]=[], scripture:PrintBlock[]=[], articles:PrintBlock[]=[], appendices:PrintBlock[]=[];
+        const books=new Set<string>(), chapterKeys=new Set<string>();
+        let lastBook:string|undefined;
+        const numbered=(label:string,mark:string,depth=1)=>row(label,mark,depth);
+        for(const [i,section] of sections.entries()){
+          if(section.folio==="none")continue;
+          for(const article of section.tocArticles??[])articles.push(numbered(article.label,article.mark));
+          if(section.chapter!==undefined){
+            if(!section.studyFacing?.flowing&&sections.some(s=>s.studyFacing?.flowing&&s.title===section.title&&s.chapter===section.chapter))continue;
+            const key=JSON.stringify([section.title,section.chapter]);
+            if(chapterKeys.has(key))continue;
+            chapterKeys.add(key);
+            if(!books.has(section.title)){
+              books.add(section.title);
+              if(!chapters){scripture.push(numbered(section.title,`toc:${i}`));continue;}
+            }
+            if(!chapters)continue;
+            // Book names are quiet subheads; chapter numbers use a short label.
+            const item=numbered(`Chapter ${section.chapter}`,`toc:${i}`,2);
+            if(lastBook!==section.title)item.lead=`<h3 class="toc-book">${isolatedText(section.title)}</h3>`;
+            lastBook=section.title;scripture.push(item);
+          }else if(!section.tocArticles?.length){
+            (section.folio==="roman"?front:appendices).push(numbered(section.title,`toc:${i}`));
+          }
+        }
+        const compact:PrintBlock[]=[heading("Contents")];
+        for(const [label,items] of [["Front matter",front],["Scripture",scripture],["Articles",articles],["Appendices and indexes",appendices]] as const){
+          if(!items.length)continue;
+          items[0]={...items[0],lead:`<h2 class="toc-group">${label}</h2>`+(items[0].lead??""),
+            ...((label==="Articles"||label==="Appendices and indexes"&&!articles.length)&&scripture.length>=30?{breakBefore:true}:{})};
+          compact.push(...items);
+        }
+        // Every chapter target must be marked even if its prelude supplied
+        // the old collector's first entry.
+        sections=sections.map((section,i)=>section.folio!=="none"?{...section,mark:`toc:${i}`}:section);
+        sections.splice(at,0,{title:"Contents",folio:"roman",startOnRecto:true,blocks:compact});
+      }else sections.splice(at, 0, { title: "Contents", folio: "roman", startOnRecto: true, blocks: [heading("Contents"), ...entries.map(entry => row(entry.label, `toc:${entry.sectionIndex}`, entry.depth))] });
+    }
   }
   return sections;
 }

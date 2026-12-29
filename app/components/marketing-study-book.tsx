@@ -4,12 +4,12 @@ import Image from "next/image";
 import {ChevronLeft, ChevronRight} from "lucide-react";
 import {useState} from "react";
 
-const PATH = "/marketing/dxt-genesis";
+const PATH = "/marketing/job-study";
 const PREVIEW = [
   { kind:"front", label:"Front cover" },
-  { kind:"spread", label:"Creation · Genesis 1:1–4", pages:[6,7] },
-  { kind:"spread", label:"Abraham · Genesis 12:1–17", pages:[56,57] },
-  { kind:"spread", label:"Jacob · Genesis 32:24–32", pages:[136,137] },
+  { kind:"spread", label:"Opening · Job 1:1–6", pages:[18,19], sides:["English","Hebrew"] },
+  { kind:"spread", label:"Commentary · Job 25:1–26:1", pages:[184,185], sides:["English","Hebrew"] },
+  { kind:"spread", label:"Appendix · Map and timeline", pages:[328,329], sides:["Map","Timeline"] },
   { kind:"back", label:"Back cover" },
 ] as const;
 
@@ -44,18 +44,18 @@ export function MarketingStudyBook() {
   const item=PREVIEW[position];
   const spread=item.kind==="spread";
   const go=(index:number)=>{setPosition(Math.max(0,Math.min(PREVIEW.length-1,index)));setSide("english");};
-  return <figure className="mx-auto w-full max-w-[56rem]" aria-label="Interactive Genesis Study Edition sample">
+  return <figure className="mx-auto w-full max-w-[56rem]" aria-label="Interactive Job Study Edition sample">
     <div className="relative px-3 pb-7 pt-5 sm:px-8 sm:pb-9 sm:pt-7">
       <div className={`relative mx-auto flex w-full items-stretch overflow-hidden rounded-[0.35rem] border-[3px] border-[#3c3c40] bg-white shadow-[0_14px_24px_-9px_rgba(0,0,0,.32),0_3px_0_1px_#c4c4c4,0_6px_0_1px_#a7a7a7,0_9px_0_1px_#777] ${spread?"max-w-[21rem] sm:max-w-[48rem]":"max-w-[21rem]"}`}
         onKeyDown={event=>{if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();go(position+(event.key==="ArrowLeft"?-1:1));}}}
         tabIndex={0} aria-label="Book preview; use left or right arrow to turn">
         {spread ? item.pages.map((page,index)=><div key={page} className={`relative min-w-0 flex-1 bg-white ${(index===0&&side==="english")||(index===1&&side==="hebrew")?"block":"hidden sm:block"}`}>
-          <Image unoptimized src={imagePath(page)} alt={`Genesis Study Edition, ${index===0?"English":"Hebrew"} page of ${item.label.toLowerCase()}`} width={700} height={1000} className="block aspect-[7/10] h-auto w-full object-contain" loading="lazy"/>
+          <Image unoptimized src={imagePath(page)} alt={`Job Study Edition, ${item.sides[index]} page of ${item.label.toLowerCase()}`} width={700} height={1000} className="block aspect-[7/10] h-auto w-full object-contain" loading="lazy"/>
           <span className={`pointer-events-none absolute inset-y-0 hidden w-[6%] sm:block ${index===0?"right-0 bg-gradient-to-l from-black/20 to-transparent":"left-0 bg-gradient-to-r from-black/15 to-transparent"}`} aria-hidden="true"/>
         </div>) : <Cover back={item.kind==="back"}/>}
       </div>
       {spread&&<div className="mt-6 flex justify-center gap-2 sm:hidden" aria-label="Choose side of spread">
-        {(["english","hebrew"] as const).map(lang=><button key={lang} type="button" aria-pressed={side===lang} onClick={()=>setSide(lang)} className={`min-h-10 rounded-full border border-border-subtle px-4 text-xs font-semibold capitalize ${side===lang?"bg-md-surface-container text-fg-primary":"text-fg-secondary"}`}>{lang}</button>)}
+        {(["english","hebrew"] as const).map((lang,index)=><button key={lang} type="button" aria-pressed={side===lang} onClick={()=>setSide(lang)} className={`min-h-10 rounded-full border border-border-subtle px-4 text-xs font-semibold capitalize ${side===lang?"bg-md-surface-container text-fg-primary":"text-fg-secondary"}`}>{item.sides[index]}</button>)}
       </div>}
       <div className="mt-7 flex flex-wrap items-center justify-center gap-3 text-fg-primary">
         <button type="button" onClick={()=>go(position-1)} disabled={position===0} aria-label="Previous book preview"
@@ -70,7 +70,7 @@ export function MarketingStudyBook() {
       </div>
     </div>
     <figcaption className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-xs leading-5 text-fg-secondary">
-      <span className="basis-full">DXT 2026 · Hebrew text: <a className="underline" href="https://github.com/openscriptures/morphhb">Open Scriptures Hebrew Bible</a> (<a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adapted for continuous reading. Sample commentary is draft editorial material.</span>
+      <span className="basis-full">DXT 2026 · Hebrew text: <a className="underline" href="https://github.com/openscriptures/morphhb">Open Scriptures Hebrew Bible</a> (<a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adapted for continuous reading. Sample commentary is illustrative editorial material. {position===3&&<>Map: <a className="underline" href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> (public domain); location identifications may be disputed.</>}</span>
     </figcaption>
   </figure>;
 }

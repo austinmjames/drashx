@@ -20,6 +20,7 @@ const users=new Map([admin,member,pending].map((id,i)=>[id,{id,email:`demo-${i}@
 await db.query("insert into auth.users(id,email,created_at,email_confirmed_at) values($1,'admin@example.invalid',now()-interval '3 days',now()-interval '2 days'),($2,'viewer@example.invalid',now()-interval '1 day',now()-interval '1 day'),($3,'unconfirmed@example.invalid',now(),null)",[admin,member,pending]);
 await db.query("insert into private.site_admins(user_id) values($1)",[admin]);
 const project=(await db.query("insert into public.projects(slug,title,owner_id) values('admin-overview-fixture','PRIVATE-MANUSCRIPT-TITLE',$1) returning id",[admin])).rows[0].id;
+await db.query("insert into public.projects(slug,title,owner_id,created_at) values('admin-overview-old-fixture','PRIVATE-OLDER-PROJECT',$1,now()-interval '60 days')",[admin]);
 await db.query("insert into private.project_announcements(id,project_id,title,body) values('81010000-0000-4000-8000-000000000101',$1,'Private fixture','PRIVATE-POST-CONTENT')",[project]);
 await db.query("insert into private.project_announcement_likes(announcement_id,user_id) values('81010000-0000-4000-8000-000000000101',$1)",[member]);
 await db.query("insert into private.project_maps(project_id,title,document) values($1,'Private fixture','{\"points\":[],\"routes\":[]}')",[project]);
@@ -31,9 +32,9 @@ function session(id){
  return "base64-"+encode({access_token:[encode({alg:"HS256"}),encode({sub:id,exp:expires_at}),"fixture"].join("."),expires_at,refresh_token:"fixture",user});
 }
 function who(req){try{const id=JSON.parse(Buffer.from((req.headers.authorization||"").split(".")[1],"base64url")).sub;return users.has(id)?id:null;}catch{return null;}}
-let chain=Promise.resolve(),statsCalls=0,failStats=false;
-function asActor(id,sql,params=[]){
- const work=async()=>{await db.exec("begin;set local role authenticated");try{await db.query("select set_config('request.jwt.claim.sub',$1,true)",[id??""]);const r=await db.query(sql,params);return r.rows[0]?.data??null;}finally{await db.exec("rollback");}};
+let chain=Promise.resolve(),statsCalls=0,failStats=false,reportCalls=0,failReport=false;
+function asActor(id,sql,params=[],write=false){
+ const work=async()=>{await db.exec("begin;set local role authenticated");try{await db.query("select set_config('request.jwt.claim.sub',$1,true)",[id??""]);const r=await db.query(sql,params);await db.exec(write?"commit":"rollback");return r.rows[0]?.data??null;}catch(e){await db.exec("rollback");throw e;}};
  const result=chain.then(work);chain=result.catch(()=>{});return result;
 }
 const legacy=documentBySlug("privacy"),privacy={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(s=>s.heading==="Cookies and analytics"?{...s,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:s)};
@@ -50,6 +51,7 @@ const api=createServer(async(req,res)=>{
   if(name==="my_admin_access")return send(await asActor(id,"select public.my_admin_access() data"));
   if(name==="admin_site_overview"){statsCalls++;const p=await body();if(failStats)return send({message:"Fixture unavailable",code:"XX000"},500);return send(await asActor(id,"select public.admin_site_overview($1::date,$2::date) data",[p.p_from,p.p_to]));}
   if(name==="admin_message_reports"){const p=await body();return send(await asActor(id,"select public.admin_message_reports($1::boolean,$2::bigint) data",[p.p_closed,p.p_before]));}
+  if(name==="admin_set_report_closed"){reportCalls++;const p=await body();await sleep(900);if(failReport)return send({code:"XX000",message:"Injected fixture failure"},500);return send(await asActor(id,"select public.admin_set_report_closed($1,$2) data",[p.p_report,p.p_closed],true));}
   return send([]);
  }catch(e){return send({code:e.code??"XX000",message:"Fixture database error"},e.code==="42501"?403:400);}
 });
@@ -69,10 +71,11 @@ try{
   const stat=label=>page.locator(`[data-stat="${label}"]`);
   await page.goto(base+"/admin");
   await stat("Registered users").waitFor();assert.equal(await stat("Registered users").innerText(),"3");assert.equal(await stat("Email confirmed").innerText(),"2");
+  assert.equal(await stat("Total projects").innerText(),"2");await stat("Total projects").locator("..").getByText("1 created in range",{exact:true}).waitFor();
   await page.getByRole("img",{name:/Registrations and email confirmations/}).waitFor();
   await page.getByRole("heading",{name:"Most-used features"}).waitFor();
   assert.equal(await stat("Likes").innerText(),"1");
-  assert.equal(await page.getByText(/PRIVATE-MANUSCRIPT-TITLE|PRIVATE-POST-CONTENT/).count(),0);
+  assert.equal(await page.getByText(/PRIVATE-MANUSCRIPT-TITLE|PRIVATE-OLDER-PROJECT|PRIVATE-POST-CONTENT/).count(),0);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
   if(process.env.DRASHX_ADMIN_SHOTS)await page.screenshot({path:`${process.env.DRASHX_ADMIN_SHOTS}/overview-${width}.png`,fullPage:true});
   await page.getByRole("link",{name:"7 days",exact:true}).click();await page.waitForURL(u=>u.searchParams.get("period")==="7");await page.getByRole("link",{name:"7 days",exact:true}).waitFor();
@@ -82,12 +85,48 @@ try{
   await page.getByText("Custom date range",{exact:true}).click();await page.getByLabel("From",{exact:true}).fill(yesterday);await page.getByLabel("To",{exact:true}).fill(yesterday);
   await page.getByRole("button",{name:"Apply",exact:true}).click();await page.waitForURL(u=>u.searchParams.get("from")===yesterday&&u.searchParams.get("to")===yesterday);
   await stat("Registered users").waitFor();assert.equal(await stat("Registered users").innerText(),"3");
+  assert.equal(await stat("Total projects").innerText(),"2");await stat("Total projects").locator("..").getByText("0 created in range",{exact:true}).waitFor();
   assert.equal(await stat("Likes").innerText(),"0");
   await page.getByText("No recorded activity in this date range.",{exact:true}).waitFor();
   await page.goto(base+"/admin?from=2026-02-31&to="+today);
   await page.getByText(/Choose a valid date range of up to 366 days/).waitFor();
   await page.getByRole("link",{name:"Message reports",exact:true}).click();await page.getByText("No open reports.",{exact:true}).waitFor();
   await page.getByRole("link",{name:"Closed",exact:true}).click();await page.getByText("No closed reports.",{exact:true}).waitFor();
+  // A real synthetic report and delayed admin mutation: compare the mounted
+  // compact button before/pending, then inspect the DB and retry safely.
+  const report=(await db.query("insert into private.message_reports(reporter_id,reported_id,reason,body) values($1,$2,'spam','Synthetic reported message') returning id",[member,pending])).rows[0].id;
+  await page.goto(base+"/admin?tab=reports");await page.getByText("Synthetic reported message",{exact:true}).waitFor();
+  await assert.rejects(asActor(member,"select public.admin_set_report_closed($1,true) data",[report],true),e=>e.code==="42501");
+  assert.equal((await db.query("select closed_at from private.message_reports where id=$1",[report])).rows[0].closed_at,null);
+  const reportAction=async(name,statusText,shouldFail=false)=>{
+   const button=page.getByRole("button",{name,exact:true});await button.waitFor();
+   const before=await button.boundingBox(),calls=reportCalls;
+   if(shouldFail)failReport=true;
+   await button.click();
+   await button.locator("svg.lucide-loader-circle").waitFor({timeout:750});
+   assert.equal(await button.getAttribute("aria-busy"),"true");
+   assert.equal(await button.isDisabled(),true);
+   await page.getByRole("status").filter({hasText:statusText}).waitFor();
+   const during=await button.boundingBox();assert(before&&during&&Math.abs(before.width-during.width)<1&&Math.abs(before.height-during.height)<1,"pending feedback must not resize the pill");
+   await button.evaluate(b=>b.click()); // a disabled native button cannot send a second action
+   if(shouldFail){
+    await page.getByRole("alert").filter({hasText:"That did not work. Refresh and try again."}).waitFor();
+    await button.waitFor();assert.equal(await button.isEnabled(),true);assert.notEqual(await button.getAttribute("aria-busy"),"true");
+    failReport=false;assert.equal(await button.locator("svg.lucide-loader-circle").count(),0);
+   }else await button.waitFor({state:"detached"});
+   assert.equal(reportCalls,calls+1,"one mutation per action");
+  };
+  await reportAction("Close report","Closing report…",true);
+  assert.equal((await db.query("select closed_at from private.message_reports where id=$1",[report])).rows[0].closed_at,null);
+  await reportAction("Close report","Closing report…");
+  await page.getByText("No open reports.",{exact:true}).waitFor();
+  assert.equal((await db.query("select closed_by from private.message_reports where id=$1",[report])).rows[0].closed_by,admin);
+  await page.getByRole("link",{name:"Closed",exact:true}).click();
+  await page.getByText("Synthetic reported message",{exact:true}).waitFor();
+  await reportAction("Reopen report","Reopening report…");
+  await page.getByText("No closed reports.",{exact:true}).waitFor();
+  assert.equal((await db.query("select closed_at from private.message_reports where id=$1",[report])).rows[0].closed_at,null);
+  await db.query("delete from private.message_reports where id=$1",[report]);
   await page.getByRole("link",{name:"Overview",exact:true}).click();await stat("Registered users").waitFor();
   if(width===1280){
    failStats=true;await page.reload();await page.getByText("Overview could not be loaded.",{exact:false}).waitFor();failStats=false;
@@ -96,8 +135,10 @@ try{
   const before=statsCalls;
   await c.addCookies([{name:"sb-127-auth-token",value:session(member),url:base}]);await page.goto(base+"/admin");
   await page.getByRole("heading",{name:"Page not found",exact:true}).waitFor();
-  assert.equal(await stat("Registered users").count(),0);assert.equal(statsCalls,before);
+  assert.equal(await stat("Registered users").count(),0);assert.equal(await stat("Total projects").count(),0);assert.equal(statsCalls,before);
+  await page.goto(base+"/admin?tab=reports");await page.getByRole("heading",{name:"Page not found",exact:true}).waitFor();
+  assert.equal(await page.getByRole("button",{name:"Close report",exact:true}).count(),0);
   await c.clearCookies();await page.goto(base+"/admin");await page.waitForURL(u=>u.pathname==="/login"&&u.searchParams.get("next")==="/admin");assert.equal(statsCalls,before);
-  await c.close();console.log(width,"admin aggregates/chart, date filtering, empty/error states, report tabs, guest and non-admin exclusion PASS");
+  await c.close();console.log(width,"admin aggregates/chart, date filtering, report close/reopen busy + retry, stable size, single mutation, guest and non-admin denial PASS");
  }
 }finally{await browser?.close();app.kill("SIGTERM");await new Promise(r=>api.close(r));await db.close();}

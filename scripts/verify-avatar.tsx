@@ -130,12 +130,14 @@ async function main() {
   assert.equal(await (await get(avatarCode(startingAvatar)+"-nav2-nav2.svg")).status, 404);
   assert.equal(await (await get("invalid-nav.svg")).status, 404);
   assert.equal(await (await get(avatarCode(startingAvatar)+"-nav-nav.svg")).status, 404);
-  const navMarkup=renderToStaticMarkup(<ProfileAvatar style={startingAvatar} variant="navigation" className="size-9" />);
+  const navMarkup=renderToStaticMarkup(<ProfileAvatar style={startingAvatar} variant="navigation" />);
   assert.match(navMarkup,/src="\/avatars\/3[0-9a-z]{32}-nav2\.svg" alt=""/u);
-  assert.match(navMarkup,/class="[^"]*size-9"/u);
+  assert.match(navMarkup,/class="[^"]*size-6"/u);
   assert.doesNotMatch(navMarkup,/rounded-full|bg-fg-primary/u);
   for (const bad of ["x.svg", "../secret", avatarCode(startingAvatar)]) assert.equal((await get(bad)).status, 404, bad);
   assert.match(renderToStaticMarkup(<ProfileAvatar style={startingAvatar} />), /^<img src="\/avatars\/3[0-9a-z]{32}\.svg" alt=""/u);
+  assert.match(renderToStaticMarkup(<ProfileAvatar style={startingAvatar} />), /class="[^"]*size-8"/u);
+  assert.match(renderToStaticMarkup(<ProfileAvatar style={null} variant="navigation" />), /class="[^"]*size-8"/u);
   assert.match(renderToStaticMarkup(<ProfileAvatar style={null} fallback="R" />), /data-avatar="default".*R<\/span>/u);
   console.log(`Avatars: ${drawings} drawings, every choice distinct on both faces, addresses, shuffling and unsafe input PASS`);
 }

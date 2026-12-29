@@ -95,13 +95,13 @@ function WriteExample() {
 
 function PrintExample() {
   return <div className="mt-8 grid items-center gap-7 rounded-3xl border border-border-subtle bg-surface p-4 sm:p-7 lg:grid-cols-[1.2fr_1fr]">
-    <div className="grid grid-cols-2 overflow-hidden rounded-md border border-border-subtle bg-white shadow-sm" aria-label="Sample facing pages from the Genesis Study Edition">
-      <Image unoptimized src="/marketing/dxt-genesis/pages/056.webp" alt="English page of the Abraham Genesis Study Edition sample, with verses and commentary." width={700} height={1000} loading="lazy" className="h-auto w-full"/>
-      <Image unoptimized src="/marketing/dxt-genesis/pages/057.webp" alt="Facing Hebrew page of the same Genesis Study Edition sample." width={700} height={1000} loading="lazy" className="h-auto w-full"/>
+    <div className="grid grid-cols-2 overflow-hidden rounded-md border border-border-subtle bg-white shadow-sm" aria-label="Sample facing pages from the Job Study Edition">
+      <Image unoptimized src="/marketing/job-study/pages/184.webp" alt="English page of the Job 25–26 Study Edition sample, with verses and commentary." width={700} height={1000} loading="lazy" className="h-auto w-full"/>
+      <Image unoptimized src="/marketing/job-study/pages/185.webp" alt="Facing Hebrew page of the same Job Study Edition sample." width={700} height={1000} loading="lazy" className="h-auto w-full"/>
     </div>
     <div><h3 className="text-xl font-semibold">See the finished book.</h3><p className="mt-2 text-sm leading-6 text-fg-secondary">A sample of facing Scripture pages, continuous verses, commentary and alphabetic footnotes.</p>
       <Link href="/#book-preview" prefetch={false} className={`${accountSecondaryButtonClass} mt-4`}>Open the interactive book<ArrowRight aria-hidden="true" className="size-4"/></Link>
-      <p className="mt-3 text-xs leading-5 text-fg-secondary">DXT 2026 · Hebrew: <a className="underline" href="https://github.com/openscriptures/morphhb">Open Scriptures Hebrew Bible</a> (<a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adapted for continuous reading. Sample commentary is draft editorial material.</p>
+      <p className="mt-3 text-xs leading-5 text-fg-secondary">DXT 2026 · Hebrew: <a className="underline" href="https://github.com/openscriptures/morphhb">Open Scriptures Hebrew Bible</a> (<a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adapted for continuous reading. Sample commentary is illustrative editorial material.</p>
     </div>
   </div>;
 }

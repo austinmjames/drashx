@@ -8,6 +8,7 @@ import { currentProjectResume, readerResumeCookie } from "@/lib/project-resume";
 import { currentUser } from "@/lib/supabase/server";
 import { RememberProject } from "@/app/components/remember-project";
 import { RedirectSuccessToast } from "@/app/components/action-toast";
+import {NewProjectGuidance} from "@/app/components/new-project-guidance";
 import { StatusNotice } from "@/app/components/status-notice";
 import { readerFontClass } from "@/lib/reader-fonts";
 import { ReaderSkeleton } from "@/app/components/reader-skeleton";
@@ -29,7 +30,7 @@ async function ProjectCommentary({params,searchParams}:{params:Promise<Commentar
   const reviewReturn=requestedReply?notificationReturn(query.reviewReturn,"commentary",requestedReply):undefined;
   return <main className={`flex w-full min-w-0 flex-1 flex-col ${readerFontClass}`}>
     <RememberProject cookie={data.cookie} project={route.slug} book={data.chapter.slug} chapter={data.chapter.chapter} verse={data.selection?.verse} end={data.highlight?.end} continuous/>
-    {query.created === "1" ? <RedirectSuccessToast message="Project created." parameter="created" /> : null}
+    {query.created === "1" ? <><RedirectSuccessToast message="Project created." parameter="created" />{projects.find(item=>item.slug===route.slug)?.role==="owner"&&<div className="mx-auto w-full max-w-7xl px-4"><NewProjectGuidance slug={route.slug} reader/></div>}</> : null}
     {data.notice&&<div className="mx-auto w-full max-w-7xl px-4 py-2"><StatusNotice tone={query.error?"error":"warning"}>{data.notice}</StatusNotice></div>}
     <LiveCommentaryOrder key={data.projectId} projectId={data.projectId}>
     <StudioShell key={`${route.slug}-${data.chapter.slug}-${data.chapter.chapter}-${data.numbering}-${data.highlight?.start ?? ""}-${data.highlight?.end ?? ""}-${requestedCommentary ?? ""}-${requestedReply??""}`} initial={data.selection} panels={data.panels} project={route.slug} projectIdentity={projects.find(item=>item.slug===route.slug)} projectDirectory={projects} resumeSlug={resume?.project.slug??null} resumeHref={resume?.href??null}

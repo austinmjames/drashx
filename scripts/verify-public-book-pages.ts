@@ -15,7 +15,7 @@ for (const book of readings) {
   assert(seo.title.includes(book.work === "quran" ? `Surah ${book.chapters[0]}, ${book.verses} ayahs` : book.chapters.length === 1 ? "1 chapter" : book.chapters.length + " chapters"));
   assert(seo.description.startsWith("Read " + book.title));
   const links = relatedBooks(book.slug);
-  assert(links.length >= 1 && links.length <= 4, book.slug);
+  assert(links.length <= 4 && (links.length >= 1 || readings.filter(other=>other.work===book.work).length===1), book.slug);
   assert.equal(new Set(links.map(link=>link.href)).size, links.length);
   const chapter = chapterSeo(book.slug, book.chapters[0]);
   assert(chapter);

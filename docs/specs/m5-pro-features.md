@@ -107,7 +107,7 @@ These were not separate items in the previous roadmap. Each one is backlog.
 - Members can read the tools. Editors can change them. Only owners and admins approve chapters and verses or record editions. Version history is for editors only.
 - Each list is saved whole with a revision number, so a second editor gets a conflict message instead of overwriting.
 - Checks are advice and never change text. Approval does not lock or publish anything. Edition records cannot be changed.
-- History keeps 20 versions of each commentary or translation entry and 10 of each article. Deleting an entry deletes its history. A restore uses the normal save rules and keeps the wording it replaces.
+- History keeps 20 versions of each commentary or translation entry and 10 of each article. Deleting an entry deletes its history. A restore uses the normal save rules and keeps the wording it replaces. It is refused if the entry changed after the version was opened. Editors can open one chapter's history from the reader; only the author or an admin restores commentary.
 
 **Citing.** Cite a source in the commentary, article and footnote editors adds plain text at the cursor: author and date in the text, the full reference in a footnote. Changing a source later does not change text already written.
 

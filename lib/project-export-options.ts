@@ -80,7 +80,7 @@ export function defaultsForExport(title: string, bookIds: number[] = []): Export
     trim: DEFAULT_HARDCOVER_TRIM_INDEX, margins: "minimal",
     original: true, translation: true, commentary: true, annotatedOnly: false, articlePlacement: "inline",
     numbering: "project", range: "project", book: 0, bookIds, start: 1, end: 1,
-    verseColumns: 1, verseLayout:"study-facing", commentaryColumns: 2, footnoteColumns: 2, sidenotes: true,
+    verseColumns: 1, verseLayout:"study-facing", commentaryColumns: 2, footnoteColumns: 1, sidenotes: true,
     front: true, back: true,
     fields: { title, subtitle: "", author: "", translator: "", edition: "", publisher: "", year: "", copyrightHolder: "", isbn: "", rights: "" },
   };

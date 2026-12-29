@@ -1,3 +1,4 @@
+import { DXT_EXACT_REVIEWED_BOOKS } from "../data/dxt-exact-reviewed-books";
 import { translationEditingBlockedMessage } from "../lib/project-translation-display";
 import assert from "node:assert/strict";
 import {
@@ -24,6 +25,7 @@ assert.deepEqual(EXPANSION_COLLECTIONS.map((collection) => collection.id), [
   "doctrine-and-covenants",
   "pearl-of-great-price",
   "quran",
+  ...DXT_EXACT_REVIEWED_BOOKS.map(book=>book.id),
 ]);
 assert.equal(scriptureCollection("quran")?.books.length, 114);
 assert.equal(scriptureCollection("book-of-mormon")?.books.length, 15);
@@ -66,7 +68,7 @@ assert.equal(projectTranslationEditingStatus({work:"future-work"},{...bomRights,
 assert.equal(projectTranslationEditingStatus({work:"nt",translationLicense:"cc-by-nd-4.0"},undefined),"read-only");
 assert.equal(publicBooks().filter(book=>book.work==="quran").reduce((n,book)=>n+book.verses,0),6236);
 assert.equal(publicBooks().filter(book=>book.work==="quran").every(book=>book.editable===false && book.translationEditable===false),true);
-assert.equal(EXPANSION_BOOKS.length, 15 + 1 + 5 + 114);
+assert.equal(EXPANSION_BOOKS.length, 15 + 1 + 5 + 114 + DXT_EXACT_REVIEWED_BOOKS.reduce((n,w)=>n+w.books.length,0));
 
 assert.equal(categoryBySlug("pearl-of-great-price")?.name, "Pearl of Great Price");
 assert.equal(categoryBySlug("quran")?.books.length, 114);

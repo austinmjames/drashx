@@ -1,0 +1,107 @@
+// Actual Resources-to-private-note workflow backed by a disposable PGlite database.
+// Only synthetic accounts and research notes. No hosted credentials/network.
+import assert from "node:assert/strict";
+import {readFile,readdir} from "node:fs/promises";
+import {createServer} from "node:http";
+import {spawn} from "node:child_process";
+import {once} from "node:events";
+import {setTimeout as sleep} from "node:timers/promises";
+import {chromium} from "playwright-core";
+import bundled from "@sparticuz/chromium";
+import {documentBySlug,documentBody} from "../lib/legal.ts";
+import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
+if(!process.env.DRASHX_PGLITE_MODULE)throw Error("Set DRASHX_PGLITE_MODULE to isolated test dependency");
+const {PGlite}=await import(process.env.DRASHX_PGLITE_MODULE),db=new PGlite();
+await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
+for(const file of (await readdir("supabase/migrations")).filter(f=>f.endsWith(".sql")).sort())await db.exec(await readFile("supabase/migrations/"+file,"utf8"));
+await db.exec("alter table auth.users add column if not exists email text,add column if not exists email_confirmed_at timestamptz,add column if not exists banned_until timestamptz");
+const admin="81010000-0000-4000-8000-000000000001",member="81010000-0000-4000-8000-000000000002",pending="81010000-0000-4000-8000-000000000003";
+const users=new Map([admin,member,pending].map((id,i)=>[id,{id,email:`demo-${i}@example.invalid`,aud:"authenticated",role:"authenticated",app_metadata:{},user_metadata:{}}]));
+await db.query("insert into auth.users(id,email,created_at,email_confirmed_at) values($1,'admin@example.invalid',now()-interval '3 days',now()-interval '2 days'),($2,'viewer@example.invalid',now()-interval '1 day',now()-interval '1 day'),($3,'unconfirmed@example.invalid',now(),null)",[admin,member,pending]);
+await db.query("insert into private.site_admins(user_id) values($1)",[admin]);
+await db.query("insert into public.legal_acceptances(user_id,slug,version) select u.id,d.slug,d.version from auth.users u cross join (select distinct on(slug) slug,version from public.legal_documents where requires_acceptance order by slug,published_at desc,version desc)d");
+const encode=v=>Buffer.from(JSON.stringify(v)).toString("base64url");
+function session(id){
+ const user=users.get(id),expires_at=Math.floor(Date.now()/1000)+3600;
+ return "base64-"+encode({access_token:[encode({alg:"HS256"}),encode({sub:id,exp:expires_at}),"fixture"].join("."),expires_at,refresh_token:"fixture",user});
+}
+function who(req){try{const id=JSON.parse(Buffer.from((req.headers.authorization||"").split(".")[1],"base64url")).sub;return users.has(id)?id:null;}catch{return null;}}
+let chain=Promise.resolve();
+function asActor(id,sql,params=[]){
+ const work=async()=>{await db.exec("begin;set local role authenticated");try{await db.query("select set_config('request.jwt.claim.sub',$1,true)",[id??""]);const r=await db.query(sql,params);await db.exec("commit");return r.rows[0]?.data??null;}catch(e){await db.exec("rollback");throw e;}};
+ const result=chain.then(work);chain=result.catch(()=>{});return result;
+}
+const legacy=documentBySlug("privacy"),privacy={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(s=>s.heading==="Cookies and analytics"?{...s,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:s)};
+const legalFixture=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(privacy),requires_acceptance:true}];
+const api=createServer(async(req,res)=>{
+ const name=new URL(req.url,"http://127.0.0.1").pathname.split("/").at(-1),id=who(req);
+ const send=(value,status=200)=>{if(req.headers.accept?.includes("object")&&Array.isArray(value))value=value[0]??null;res.writeHead(status,{"Content-Type":"application/json"}).end(JSON.stringify(value));};
+ const body=async()=>{const parts=[];for await(const chunk of req)parts.push(chunk);return parts.length?JSON.parse(Buffer.concat(parts)):{};};
+ try{
+  if(name==="user")return id?send(users.get(id)):send({message:"Sign in required"},401);
+  if(name==="profiles")return send(id?[{id,full_name:"Synthetic admin fixture",details_prompted_at:"2026-01-01"}]:[]);
+  if(name==="legal_documents")return send(legalFixture);
+  if(name==="legal_acceptances")return send(id?["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?notice.version:"2026-12-14.2"})):[]);
+  if(name==="my_research_notebook_notes"){const p=await body();return send(await asActor(id,"select public.my_research_notebook_notes($1,$2::integer) data",[p.p_query,p.p_offset]));}
+  if(name==="my_research_notebook_note"){const p=await body();return send(await asActor(id,"select public.my_research_notebook_note($1::uuid) data",[p.p_id]));}
+  if(name==="save_my_research_notebook_note"){const p=await body();return send(await asActor(id,"select public.save_my_research_notebook_note($1::uuid,$2::bigint,$3,$4,$5,$6) data",[p.p_id,p.p_revision,p.p_notebook,p.p_title,p.p_reference,p.p_body]));}
+  if(name==="delete_my_research_notebook_note"){const p=await body();return send(await asActor(id,"select public.delete_my_research_notebook_note($1::uuid,$2::bigint) data",[p.p_id,p.p_revision]));}
+  return send([]);
+ }catch(e){return send({code:e.code??"XX000",message:"Fixture database error"},e.code==="42501"?403:400);}
+});
+api.listen(Number(process.env.DRASHX_TEST_API_PORT)||4567,"127.0.0.1");await once(api,"listening");
+const port=process.env.DRASHX_TEST_PORT??"4568",base="http://127.0.0.1:"+port;
+const app=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p",port],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",DRASHX_PUBLIC_METRICS_ENABLED:"0",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+api.address().port,NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture"},stdio:"inherit"});
+let browser;
+try{
+ let ready=false;for(let i=0;i<80&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(3000)})).ok;}catch{await sleep(200);}}assert(ready);
+ browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
+ for(const width of [320,390,768,1280].filter(w=>!process.env.DRASHX_TEST_WIDTH||Number(process.env.DRASHX_TEST_WIDTH)===w)){
+  const c=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,colorScheme:width===390?"dark":"light",serviceWorkers:"block",acceptDownloads:true});
+  await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  await c.addCookies([{name:"sb-127-auth-token",value:session(member),url:base}]);
+  const page=await c.newPage();page.setDefaultTimeout(25000);
+  await page.goto(base+"/research/resources");await page.getByRole("link",{name:/Private notebooks/}).click();
+  await page.getByRole("heading",{name:"Private notebooks",exact:true}).waitFor();
+  await page.getByText("Only you can access these notes in DrashX.",{exact:false}).waitFor();
+  await page.getByRole("button",{name:"New note",exact:true}).click();
+  const title="Private note "+width,body="בְּרֵאשִׁית Ἐν ἀρχῇ";
+  await page.getByLabel("Notebook",{exact:true}).fill("Historical research");
+  await page.getByLabel("Title",{exact:true}).fill(title);
+  await page.getByLabel("Passage or source (optional)",{exact:true}).fill("Job 1:1");
+  await page.getByLabel("Research note",{exact:true}).fill(body);
+  await page.getByRole("button",{name:"Cancel",exact:true}).click();
+  await page.getByRole("dialog",{name:"Discard unsaved changes?"}).waitFor();
+  await page.getByRole("dialog").getByRole("button",{name:"Cancel",exact:true}).click();
+  try{assert.equal(await page.getByLabel("Research note",{exact:true}).inputValue(),body);}catch(e){console.error(await page.locator("main:visible").allInnerTexts(),page.url(),await page.locator("dialog").count());throw e;}
+  await page.getByRole("button",{name:"Save note",exact:true}).click();
+  await page.getByRole("button",{name:new RegExp(title)}).waitFor();
+  await page.getByRole("searchbox",{name:"Find a note"}).fill("no matching research");await page.getByRole("search",{name:"Private notebooks"}).getByRole("button",{name:"Search",exact:true}).click();await page.getByText(/No matching notes/).waitFor();
+  await page.getByRole("searchbox",{name:"Find a note"}).fill("Ἐν ἀρχῇ");await page.getByRole("search",{name:"Private notebooks"}).getByRole("button",{name:"Search",exact:true}).click();
+  await page.getByRole("button",{name:new RegExp(title)}).click();
+  await page.getByLabel("Research note",{exact:true}).waitFor();
+  assert.equal(await page.getByLabel("Research note",{exact:true}).inputValue(),body);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+  const [dl]=await Promise.all([page.waitForEvent("download"),page.getByRole("button",{name:"Download a text copy of this note"}).click()]);
+  assert.equal(dl.suggestedFilename(),"drashx-private-note.txt");
+  assert((await readFile(await dl.path(),"utf8")).includes(body));
+  if(width===1280){
+   await page.getByRole("button",{name:"Cancel",exact:true}).click();await page.getByRole("searchbox",{name:"Find a note"}).fill("");await page.getByRole("search",{name:"Private notebooks"}).getByRole("button",{name:"Search",exact:true}).click();await page.getByRole("button",{name:new RegExp(title)}).click();await page.getByLabel("Research note",{exact:true}).waitFor();
+   const other=await c.newPage();await other.goto(base+"/account/notebooks");await other.getByRole("button",{name:new RegExp(title)}).click();
+   await other.getByLabel("Research note",{exact:true}).fill("Latest other tab");await other.getByRole("button",{name:"Save note",exact:true}).click();await other.getByRole("button",{name:new RegExp(title)}).waitFor();await other.close();
+   await page.getByLabel("Research note",{exact:true}).fill("Older tab draft");await page.getByRole("button",{name:"Save note",exact:true}).click();
+   await page.getByText(/Your changes were not saved/).waitFor();assert.equal(await page.getByLabel("Research note",{exact:true}).inputValue(),"Older tab draft");
+   await page.getByRole("button",{name:"Cancel",exact:true}).click();await page.getByRole("button",{name:"Discard changes",exact:true}).click();
+   await page.getByRole("button",{name:new RegExp(title)}).click();assert.equal(await page.getByLabel("Research note",{exact:true}).inputValue(),"Latest other tab");
+  }
+  // A different authenticated site admin cannot access this account's note.
+  const c2=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
+  await c2.addCookies([{name:"sb-127-auth-token",value:session(admin),url:base}]);
+  const p2=await c2.newPage();await p2.goto(base+"/account/notebooks");await p2.getByText(/No notes yet/).waitFor();assert.equal(await p2.getByText(title,{exact:true}).count(),0);await c2.close();
+  await page.getByRole("button",{name:"Delete note",exact:true}).click();await page.getByRole("dialog",{name:"Delete this private note?"}).waitFor();await page.getByRole("dialog").getByRole("button",{name:"Cancel",exact:true}).click();
+  await page.getByRole("button",{name:"Delete note",exact:true}).click();await page.getByRole("dialog").getByRole("button",{name:"Delete note",exact:true}).click();
+  await page.getByText(/No matching notes|No notes yet/).waitFor();
+  await c.clearCookies();await page.goto(base+"/account/notebooks");await page.waitForURL(u=>u.pathname==="/login"&&u.searchParams.get("next")==="/account/notebooks");
+  await c.close();console.log(width,"notebook Resources entry, create/reopen, Unicode, discard, download, delete, isolation/guest denial PASS");
+ }
+}finally{await browser?.close();app.kill("SIGTERM");await new Promise(r=>api.close(r));await db.close();}

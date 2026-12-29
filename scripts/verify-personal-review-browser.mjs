@@ -1433,7 +1433,35 @@ try{
    const pdf=spawnSync("pdftotext",["-layout","-","-"],{input:await response.body(),encoding:"utf8"});assert.equal(pdf.status,0);const flat=pdf.stdout.replace(/\s+/g," ");
    for(const expected of ["Fixture research map","Fixture Sinai A","Fixture Sinai B","Fixture journey","Map and timeline sources","Fixture chronology","Fixture event A","Opinion B"])assert(flat.includes(expected),flat);
    const bad=await c.request.post(route+"/pdf",{data:{intent:"preview",options:{...options,researchArtifacts:["map:"+foreign.id]}}});
-   assert.equal(bad.status(),422);assert.match((await bad.json()).error,/selected research artifact is unavailable/);
+   assert.equal(bad.status(),422);const refused=await bad.json();assert.match(refused.error,/selected map or timeline is no longer available/);assert.deepEqual(refused.unavailable,["map:"+foreign.id]);
+   // Preflight (#200): a wrong reference, a long footnote and a lost link, each naming where to fix it.
+   const words=count=>"Plain synthetic words for measuring ".repeat(count/5).trim();
+   const write=(body,footnote)=>serial(()=>q("update public.commentaries set body=$1,body_doc=$2::jsonb where id=$3",[body,JSON.stringify({type:"doc",content:[{type:"paragraph",content:[{type:"text",text:body},...(footnote?[{type:"footnoteReference",attrs:{body:footnote}}]:[])]}]}),commentary.id]));
+   const before=await serial(()=>first("select body,body_doc from public.commentaries where id=$1",[commentary.id]));
+   const rebuild=async()=>{const answer=p.waitForResponse(r=>r.url().endsWith("/export/pdf")&&r.request().method()==="POST",{timeout:90000});await p.getByRole("button",{name:"Build preview",exact:true}).click();return answer;};
+   await write("See Genesis 60:1.",words(520));
+   assert.equal((await rebuild()).status(),200);
+   const preview=p.getByRole("region",{name:"PDF preview"});
+   const wrong=preview.getByRole("link",{name:/\(Genesis 60:1\) \(opens in a new tab\)/});await wrong.waitFor();
+   assert.match(await wrong.getAttribute("href"),/^\/projects\/review-fixture\/commentary\/genesis\/1\?v=1#verse-number-1$/);
+   await preview.getByText(/footnotes fill more than a quarter of the page/).waitFor();
+   if(process.env.DRASHX_SHOTS)await p.screenshot({path:process.env.DRASHX_SHOTS+"/preflight-warnings-"+width+".png",fullPage:true});
+   await write(words(3000));
+   const stopped=await rebuild();assert.equal(stopped.status(),422);
+   const problem=p.getByRole("alert").filter({hasText:"Too long for one page"});await problem.getByRole("link",{name:/1:1/}).waitFor();
+   if(process.env.DRASHX_SHOTS)await problem.screenshot({path:process.env.DRASHX_SHOTS+"/preflight-overflow-"+width+".png"});
+   await write("Fits again.");
+   // The map is deleted while this page is open: one tap removes it and the export works.
+   await serial(()=>q("alter table private.project_maps disable trigger user"));
+   await serial(()=>q("update private.project_maps set project_id=$1 where id=$2",[otherProject.id,map.id]));
+   assert.equal((await rebuild()).status(),422);
+   const lost=p.getByRole("alert").filter({hasText:"no longer available"});await lost.waitFor();
+   if(process.env.DRASHX_SHOTS)await lost.screenshot({path:process.env.DRASHX_SHOTS+"/preflight-lost-map-"+width+".png"});
+   await lost.getByRole("button",{name:"Remove unavailable selections",exact:true}).click();await lost.waitFor({state:"detached"});
+   assert.equal((await rebuild()).status(),200);
+   await serial(()=>q("update private.project_maps set project_id=$1 where id=$2",[project.id,map.id]));
+   await serial(()=>q("alter table private.project_maps enable trigger user"));
+   await serial(()=>q("update public.commentaries set body=$1,body_doc=$2 where id=$3",[before.body,before.body_doc,commentary.id]));
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await c.close();console.log(width,"select private research maps and timelines, actual PDF and foreign project denial PASS");
   }
@@ -2088,13 +2116,35 @@ try{
    await p.goto(base+"/projects/review-fixture?tab=settings");await p.getByRole("link",{name:/Import commentary or translation/}).click();await p.getByRole("heading",{name:"Import preview"}).waitFor();
    const template=await p.request.get(base+"/templates/commentary-v1.csv");assert.equal(await template.text(),await readFile("docs/templates/commentary-v1.csv","utf8"));
    await p.getByLabel("CSV file",{exact:true}).setInputFiles(csv(commentHeader+'\nGen,1,1,,  Fixture commentary  ,A private commentary.,note,,known\nGen,1,2,,New note,"<script>literal</script> אֵל",lemma,,new'));
-   await p.getByRole("button",{name:"Review file"}).click();await p.getByText("Preview only. No writing has been changed.",{exact:true}).waitFor();await p.getByText("Duplicate — skip",{exact:true}).waitFor();await p.getByText("Ready to append",{exact:true}).waitFor();if(!importCommitFixture)assert.equal(await p.getByRole("button",{name:/Import 1 ready/}).count(),0);await p.getByText("View text",{exact:true}).last().click();await p.getByText("<script>literal</script> אֵל",{exact:true}).waitFor();
+   if(width<768){
+     // Simulate a reader submitting from the lower visible part of a long form.
+     // The result must move to the preview before the next action, not remain
+     // under the persistent floating navigation.
+     await p.getByRole("button",{name:"Review file"}).evaluate(e=>{const r=e.getBoundingClientRect();window.scrollBy(0,r.bottom-(innerHeight-90));});
+   }
+   await p.getByRole("button",{name:"Review file"}).click();await p.getByText("Preview only. No writing has been changed.",{exact:true}).waitFor();
+   await p.waitForFunction(()=>document.activeElement?.id==="import-review-title");
+   const focusGeometry=await p.evaluate(()=>{
+     const title=document.getElementById("import-review-title"),notice=title.nextElementSibling;
+     const header=document.querySelector("header")?.getBoundingClientRect();
+     const bar=[...document.querySelectorAll("[data-mobile-workspace-bar]")].find(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0;})?.getBoundingClientRect();
+     return {top:title.getBoundingClientRect().top,bottom:notice.getBoundingClientRect().bottom,header:header?.bottom??0,limit:bar?.top??innerHeight};
+   });
+   console.log(width,"import preview focus geometry",JSON.stringify(focusGeometry));
+   assert(focusGeometry.top>=focusGeometry.header-1&&focusGeometry.bottom<=focusGeometry.limit+1,"preview heading and preview-only notice must be visible after successful review");await p.getByText("Duplicate — skip",{exact:true}).waitFor();await p.getByText("Ready to append",{exact:true}).waitFor();if(!importCommitFixture)assert.equal(await p.getByRole("button",{name:/Import 1 ready/}).count(),0);await p.getByText("View text",{exact:true}).last().click();await p.getByText("<script>literal</script> אֵל",{exact:true}).waitFor();
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    if(importCommitFixture){
      if(width===390){
        const later=(await first("insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,title,body) values($1,$2,$3,0,'lemma','New note','<script>literal</script> אֵל') returning id",[project.id,verse2.id,recipient])).id;
-       await p.getByRole("button",{name:"Import 1 ready row",exact:true}).click();await p.getByRole("button",{name:"Confirm import",exact:true}).click();
-       await p.getByText("The file or project changed. Review it again before importing. No new writing was changed.",{exact:true}).waitFor();
+       await p.getByRole("button",{name:"Import 1 ready row",exact:true}).click();
+       const staleResponse=p.waitForResponse(r=>r.url().includes("/import/apply?")&&r.request().method()==="POST");
+       await p.getByRole("button",{name:"Confirm import",exact:true}).click();
+       const stale=await staleResponse;assert.equal(stale.status(),409);
+       const staleCopy="The file or project changed. Review it again before importing. No new writing was changed.";
+       assert.equal((await stale.json()).error,staleCopy);
+       // StatusNotice includes a visually hidden "Error:" prefix; assert the
+       // real alert by role and copy, not an exact unprefixed text node.
+       await p.getByRole("alert").filter({hasText:staleCopy}).waitFor();
        assert.equal(Number((await first("select count(*) n from public.commentaries where project_id=$1",[project.id])).n),Number(before)+1);
        await q("delete from public.commentaries where id=$1",[later]);
        await p.getByRole("button",{name:"Review file"}).click();await p.getByText("Ready to append",{exact:true}).waitFor();
@@ -2563,7 +2613,7 @@ try{
       await self.waitFor({state:"attached"});if(width>=768)await thread.locator(`[data-commentary-reply="${preexisting.id}"]`).hover();await self.click();const draft=thread.getByRole("textbox",{name:"Write a reply",exact:true});await draft.waitFor();await draft.fill("Draft before cancellation");
       await thread.getByRole("button",{name:"Cancel reply target",exact:true}).click();await draft.waitFor({state:"hidden"});await collaborator.p.waitForFunction(id=>document.activeElement?.closest("[data-commentary-reply]")?.getAttribute("data-commentary-reply")===String(id),preexisting.id);
       await self.click();await draft.waitFor();assert.equal(await draft.inputValue(),"Draft before cancellation");
-      await collaborator.p.goto(base+articleHref);const notes=collaborator.p.getByRole("complementary",{name:"Private notes"});await notes.getByText("Owner article note",{exact:true}).waitFor();assert.equal(await notes.locator(`[data-article-note="${rootNote.id}"]`).getByRole("button",{name:/^Reply to /}).count(),0);
+      await collaborator.p.goto(base+articleHref);const notes=collaborator.p.getByRole("complementary",{name:"Project discussion"});await notes.getByText("Owner article note",{exact:true}).waitFor();assert.equal(await notes.locator(`[data-article-note="${rootNote.id}"]`).getByRole("button",{name:/^Reply to /}).count(),0);
       await author.p.goto(base+"/settings?section=security");const list=author.p.getByRole("heading",{name:"Blocked accounts",exact:true});await list.waitFor();
       await author.p.getByRole("button",{name:"Unblock @fixture-recipient",exact:true}).waitFor();
       await serial(()=>actor(recipient,()=>q("update public.public_profile_drafts set published=false,publication_consent_at=null where user_id=$1",[recipient])));
@@ -2583,13 +2633,15 @@ try{
    const article=await first("insert into public.chapter_intro_articles(project_id,scope,chapter_id,title,body) values($1,'chapter',$2,$3,'A fixture article') returning id",[project.id,chapter.id,"Article mention "+width]);
    const root=await actor(recipient,()=>first("insert into public.chapter_intro_notes(article_id,body) values($1,'Article reply target') returning id",[article.id]));
    const author=await make(owner,width),p=await author.newPage();p.setDefaultTimeout(18000);await p.emulateMedia({colorScheme:scheme});await p.goto(base+`/projects/review-fixture/commentary/genesis/1/introductions/${article.id}`);
-   const pane=p.getByRole("complementary",{name:"Private notes"});await pane.waitFor();
+   const pane=p.getByRole("complementary",{name:"Project discussion"});await pane.waitFor();
    const target=pane.locator(`[data-article-note="${root.id}"]`);await target.getByRole("button",{name:"Reply to "+recipientLabel,exact:true}).click();
-   const textarea=pane.getByRole("textbox",{name:"Reply",exact:true});await textarea.fill("@");
+   const textarea=pane.getByRole("textbox",{name:"Reply",exact:true});await textarea.waitFor();
+   assert.match(await textarea.evaluate(el=>document.getElementById(el.getAttribute("aria-describedby"))?.textContent??""),/Visible to project members.*Never included in book exports/);
+   await textarea.fill("@");
    const picker=pane.getByRole("listbox",{name:"Mention project member"});
    if(articleMentionLegacyFixture||articleMentionGateOffFixture){
     assert.equal(await picker.count(),0);
-    await textarea.fill("Legacy draft");await pane.getByRole("button",{name:"Cancel article reply target"}).click();assert.equal(await pane.getByRole("textbox",{name:"Private note",exact:true}).inputValue(),"Legacy draft");
+    await textarea.fill("Legacy draft");await pane.getByRole("button",{name:"Cancel article reply target"}).click();assert.equal(await pane.getByRole("textbox",{name:"Discussion note",exact:true}).inputValue(),"Legacy draft");
     await target.getByRole("button",{name:"Reply to "+recipientLabel,exact:true}).click();await pane.getByRole("button",{name:"Post reply",exact:true}).click();await pane.getByText("Legacy draft",{exact:true}).waitFor();
     console.log(articleMentionGateOffFixture?"Article mention gate off (thread gate on): no picker, reply and draft PASS":"Missing article mention capability: nested reply works, no picker and retained draft PASS");await author.close();continue;
    }
@@ -2601,7 +2653,7 @@ try{
    else await picker.getByRole("option",{name:viewerLabel,exact:true}).click();
    await textarea.press("End");await textarea.type("article reply "+width);const draft=await textarea.inputValue();
    await pane.getByText("2 tagged members",{exact:true}).waitFor();
-   await pane.getByRole("button",{name:"Cancel article reply target",exact:true}).click();assert.equal(await pane.getByRole("textbox",{name:"Private note",exact:true}).inputValue(),draft);
+   await pane.getByRole("button",{name:"Cancel article reply target",exact:true}).click();assert.equal(await pane.getByRole("textbox",{name:"Discussion note",exact:true}).inputValue(),draft);
    assert.equal(await pane.getByText("2 tagged members",{exact:true}).count(),0);
    await target.getByRole("button",{name:"Reply to "+recipientLabel,exact:true}).click();await pane.getByText("2 tagged members",{exact:true}).waitFor();
    assert.equal(await textarea.inputValue(),draft);
@@ -2628,7 +2680,7 @@ try{
   for(const [width,colorScheme] of [[320,"light"],[390,"dark"],[1280,"light"]]){
    const root=await first("insert into public.chapter_intro_notes(article_id,author_id,body,quote) values($1,$2,$3,'Existing quote') returning id",[article.id,owner,"Article root "+width]);
    const other=await first("insert into public.chapter_intro_notes(article_id,author_id,body) values($1,$2,$3) returning id",[article.id,owner,"Separate article root "+width]);
-   const open=async(id)=>{const c=await make(id,width),p=await c.newPage();p.setDefaultTimeout(15000);await p.emulateMedia({colorScheme});await p.goto(href);const pane=p.getByRole("complementary",{name:"Private notes"});await pane.waitFor();return {c,p,pane};};
+   const open=async(id)=>{const c=await make(id,width),p=await c.newPage();p.setDefaultTimeout(15000);await p.emulateMedia({colorScheme});await p.goto(href);const pane=p.getByRole("complementary",{name:"Project discussion"});await pane.waitFor();return {c,p,pane};};
    const author=await open(owner),collaborator=await open(recipient);
    const row=(t,id)=>t.pane.locator(`[data-article-note="${id}"]`);
    const text=t=>t.pane.locator('textarea[name="body"]');
@@ -2669,7 +2721,7 @@ try{
    assert(await author.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await collaborator.c.close();await author.c.close();console.log(width,colorScheme,"article nested reply, cancel retains draft, quote preserved, one group, readonly and removed-root display PASS");
   }
-  oldThreadSchema=true;const c=await make(recipient,390),p=await c.newPage();await p.goto(href);const pane=p.getByRole("complementary",{name:"Private notes"});await pane.getByRole("button",{name:"New note",exact:true}).waitFor();assert.equal(await pane.getByRole("button",{name:/^Reply to /}).count(),0);await c.close();console.log("Missing article thread column preserves legacy note UI PASS");
+  oldThreadSchema=true;const c=await make(recipient,390),p=await c.newPage();await p.goto(href);const pane=p.getByRole("complementary",{name:"Project discussion"});await pane.getByRole("button",{name:"New note",exact:true}).waitFor();assert.equal(await pane.getByRole("button",{name:/^Reply to /}).count(),0);await c.close();console.log("Missing article thread column preserves legacy note UI PASS");
  }else if(nestedFixture){
   const labels=await serial(()=>actor(recipient,()=>rows("select * from public.review_mention_candidates($1)",[project.id])));
   const ownerLabel=labels.find(x=>x.user_id===owner).label,recipientLabel=labels.find(x=>x.user_id===recipient).label;
