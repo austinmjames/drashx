@@ -37,7 +37,23 @@ export function chooseCoverageColor(prefs:ReaderCoveragePrefs,lane:CoverageLane,
  return {...prefs,translationColor:choice,commentaryColor:commentary===chosen?(translation==="blue"?"default":translation):prefs.commentaryColor};
 }
 
-export type VerseCoverageRow={verseId:number;edited:boolean;commentaryCount:number};
+export type VerseAttention={unreadIds:readonly number[];unresolved:boolean};
+export type VerseCoverageRow={verseId:number;edited:boolean;commentaryCount:number;attention?:VerseAttention};
+export function decodeReaderReceiptIds(value:unknown,limit=10000):number[]|null {
+ if(!Array.isArray(value)||value.length>limit||value.some(id=>!Number.isSafeInteger(id)||id<1)||new Set(value).size!==value.length)return null;
+ return value;
+}
+export function decodeReaderUnreadRows(value:unknown):number[]|null {
+ if(!Array.isArray(value)||value.some(row=>!row||typeof row!=="object"||Array.isArray(row)))return null;
+ return decodeReaderReceiptIds(value.map(row=>row.commentary_id));
+}
+export function readerAttentionState(attention:VerseAttention|undefined,confirmed:ReadonlySet<number>){
+ const unread=attention?.unreadIds.some(id=>!confirmed.has(id))??false;
+ const unresolved=attention?.unresolved??false;
+ const marker=unresolved?"review":unread?"new":null;
+ const label=[...(unread?["New collaborator commentary"]:[]),...(unresolved?["Unresolved replies"]:[])].join("; ");
+ return {unread,unresolved,marker,label};
+}
 export type ChapterCoverage=Record<string,VerseCoverageRow>;
 export type TranslationCoverageChange={project:string;verseId:number;edited:boolean};
 export const TRANSLATION_COVERAGE_CHANGED="drashx-project-translation-coverage";

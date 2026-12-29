@@ -21,6 +21,10 @@ export const KDP_HARDCOVER_PAGE_MAX = 550;
 /** Outside edges with no bleed. KDP's floor is 0.25 in; we set 0.5 in. */
 export const KDP_HARDCOVER_OUTSIDE_IN = 0.5;
 
+/** Allow glyph ink (especially Hebrew combining marks) to overhang its text box.
+ * Four points above the printer's minimum remains compact while keeping the ink inside it. */
+export const KDP_MINIMAL_GUTTER_INK_ALLOWANCE_IN = 4 / 72;
+
 export const PRINT_PRESET = {
   id: "kdp-hardcover-7x10",
   binding: "hardcover" as const,
@@ -69,7 +73,7 @@ export function hardcoverMargins(pageCount: number) {
     topIn: PRINT_PRESET.outsideIn,
     bottomIn: PRINT_PRESET.outsideIn,
     outsideIn: PRINT_PRESET.outsideIn,
-    gutterIn: kdpHardcoverGutterIn(pageCount),
+    gutterIn: kdpHardcoverGutterIn(pageCount) + KDP_MINIMAL_GUTTER_INK_ALLOWANCE_IN,
     warning: hardcoverPageCountWarning(pageCount),
   };
 }
@@ -88,6 +92,6 @@ export function hardcoverPreset(trimIndex: number, preset: HardcoverMarginPreset
     outsideIn: preset === "standard" ? 0.75 : KDP_HARDCOVER_OUTSIDE_IN,
     topIn: preset === "standard" ? 0.75 : KDP_HARDCOVER_OUTSIDE_IN,
     bottomIn: preset === "standard" ? 0.85 : KDP_HARDCOVER_OUTSIDE_IN,
-    gutterIn: preset === "standard" ? [0.85, 0.95, 1.05, 1.15][band] : kdpHardcoverGutterIn(pageCount),
+    gutterIn: preset === "standard" ? [0.85, 0.95, 1.05, 1.15][band] : kdpHardcoverGutterIn(pageCount) + KDP_MINIMAL_GUTTER_INK_ALLOWANCE_IN,
   };
 }

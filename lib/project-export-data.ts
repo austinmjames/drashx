@@ -16,13 +16,14 @@ import { parshahNames } from "./introduction-scope";
 import { projectBookTaxonomy } from "@/app/projects/new/project-book-taxonomy";
 import { currentUser } from "@/lib/supabase/server";
 import { collectArticleTargets, type ExportArticle } from "./export-article-selection";
-import { hasPrintableChapter, type ExportBook, type ExportOptions } from "./project-export-options";
+import { annotatedPassageIds } from "./annotated-export-passages";
+import { hasPrintableChapter, inlineAnnotatedScripture, type ExportBook, type ExportOptions } from "./project-export-options";
 
 type DB = NonNullable<Awaited<ReturnType<typeof currentUser>>["supabase"]>;
 type Result = { data: unknown; error: { code?: string } | null };
 type Footnote = { sort_order: number; body: string };
-export type PrintNote = { id: number; kind: string; title: string | null; lemma: string | null; body: string; body_doc?: unknown; commentary_footnotes: Footnote[] };
-export type PrintVerse = { label: string; reference?: string; original: string; translation: string; notes: PrintNote[]; footnotes: Footnote[] };
+export type PrintNote = { id: number; end_verse_id?: number | null; kind: string; title: string | null; lemma: string | null; body: string; body_doc?: unknown; commentary_footnotes: Footnote[] };
+export type PrintVerse = { sourceId?: number; passageGroup?: number; label: string; reference?: string; original: string; translation: string; notes: PrintNote[]; footnotes: Footnote[] };
 export type PrintIntro = { key?: string; title?: string; hide_title?: boolean; body: string; body_doc?: unknown };
 export type PrintArticleGroup = { title: string; articles: PrintIntro[] };
 export type PrintChapter = { book: ExportBook; number: number; verses: PrintVerse[]; bookIntro?: PrintIntro; bookIntros?: PrintIntro[]; chapterIntro?: PrintIntro; chapterIntros?: PrintIntro[]; parshahArticleGroups?: PrintArticleGroup[] };
@@ -112,10 +113,11 @@ async function getChapter(db: DB, project: number, chapter: { id: number; number
     if (!options.sidenotes && note.kind === "sidenote") continue;
     notesByVerse.set(note.verse_id, [...(notesByVerse.get(note.verse_id) ?? []), note]);
   }
+  const passageGroups = inlineAnnotatedScripture(options) ? annotatedPassageIds(ids,notes.filter(note => options.sidenotes || note.kind !== "sidenote")) : new Map<number,number>();
   for (const note of footnotes) footnotesByVerse.set(note.verse_id, [...(footnotesByVerse.get(note.verse_id) ?? []), note]);
   return {
     book: chapter.book, number: chapter.number,
-    verses: verses.filter(v => !options.annotatedOnly || notesByVerse.has(v.id)).map(v => {
+    verses: verses.filter(v => !options.annotatedOnly || notesByVerse.has(v.id) || passageGroups.has(v.id)).map(v => {
       const sourceDxt=dxtByVerse.get(v.id);
       const translation=texts ? texts.get(v.id) ?? "" : !options.translation&&edition==="dxt-2026" ? "" : workingTranslation(edition,
         v.verse_translations?.find(t => t.translation_id === baseId)?.body ||
@@ -123,7 +125,7 @@ async function getChapter(db: DB, project: number, chapter: { id: number; number
         edition==="dxt-2026"?sourceDxt?.body:bundle?.get(v.osis_id ?? ""), edited.get(v.id));
       const ownFootnotes=texts?[]:footnotesByVerse.get(v.id)??[];
       const print=sourceDxt?appendDxtPrintFootnotes(translation,ownFootnotes,sourceDxt):{body:translation,notes:ownFootnotes};
-      return {label:`${v.number}${v.suffix}`,original:v.original_text,translation:print.body,
+      return {...(passageGroups.has(v.id)?{sourceId:v.id,passageGroup:passageGroups.get(v.id)}:{}),label:`${v.number}${v.suffix}`,original:v.original_text,translation:print.body,
               notes:notesByVerse.get(v.id)??[],footnotes:print.notes};
     }),
   };

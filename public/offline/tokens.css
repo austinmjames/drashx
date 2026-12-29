@@ -26,6 +26,7 @@
   --focus-ring: #5f6368;
   --status-confirm: #137832;
   --status-warning: #9c4e00;
+  --status-on-warning: #ffffff;
   --status-error: #c5221f;
   --md-toast-confirm: #90e7a2;
   --md-toast-error: #ffb4ab;
@@ -71,6 +72,7 @@
   --focus-ring: #b6b9bd;
   --status-confirm: #81c995;
   --status-warning: #fdd663;
+  --status-on-warning: #261300;
   --status-error: #f28b82;
   --md-toast-confirm: #147d35;
   --md-toast-error: #b81720;
@@ -114,6 +116,7 @@
   --focus-ring: #635547;
   --status-confirm: #1d6e35;
   --status-warning: #925400;
+  --status-on-warning: #ffffff;
   --status-error: #a51d2a;
   --md-toast-confirm: #90e7a2;
   --md-toast-error: #ffb4ab;

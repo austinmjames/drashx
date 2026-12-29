@@ -82,7 +82,7 @@ export async function composeProjectWord(sections: readonly PrintSection[], opti
           case "h1": place(inline(node.children, notes), "Heading1"); break;
           case "h2": case "h3": case "h4": place(inline(node.children, notes), "Heading2"); break;
           case "p": place(inline(node.children, notes), style === "Normal" && node.attrs.class === "prose" ? "BodyText" : style); break;
-          case "blockquote": lead = await walk(node.children, notes, "Quote", list, item, lead); break;
+          case "blockquote": lead = await walk(node.children, notes, node.attrs.class?.split(" ").includes("inline-passage")?"ScriptureQuote":"Quote", list, item, lead); break;
           case "ul": case "ol": {
             const start = Number(node.attrs.start), level = Math.min(list ? list.level + 1 : 0, 8);
             const here: WordList = node.tag === "ul" ? { id: ++listId, kind: "bullet", level }
@@ -160,5 +160,6 @@ function stylesXml(chosen: ExportOptions["paragraphStyles"]): string {
   heading ? style("Heading2", "heading 2", `<w:keepNext/>${heading.paragraph}<w:outlineLvl w:val="1"/>`, heading.run) : style("Heading2", "heading 2", '<w:keepNext/><w:spacing w:before="160" w:after="80"/><w:outlineLvl w:val="1"/>', `<w:b/><w:bCs/>${size(24)}`)}${
   style("BodyText", "Body Text", body?.paragraph ?? "", body?.run ?? "")}${
   style("Quote", "Quote", quote?.paragraph ?? '<w:ind w:left="480" w:right="480"/>', quote?.run ?? "")}${
+  style("ScriptureQuote", "Scripture quotation", '<w:pBdr><w:top w:val="single" w:sz="6" w:space="5" w:color="222222"/><w:bottom w:val="single" w:sz="6" w:space="5" w:color="222222"/></w:pBdr><w:spacing w:after="80" w:line="320" w:lineRule="auto"/>',size(24))}${
   style("FootnoteText", "footnote text", '<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>', size(17))}<w:style w:type="character" w:styleId="FootnoteReference"><w:name w:val="footnote reference"/><w:rPr><w:vertAlign w:val="superscript"/></w:rPr></w:style></w:styles>`;
 }

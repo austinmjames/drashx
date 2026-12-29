@@ -48,6 +48,8 @@ done
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/personal_review_queue.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/my_notifications.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_attention_counts.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/reader_commentary_receipts.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/personal_reading_marks.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/followed_status_notifications.sql"
 bash "$ROOT/scripts/test-followed-status-concurrency.sh"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_article_relocation.sql"
@@ -102,6 +104,7 @@ bash "$ROOT/scripts/test-timeline-event-concurrency.sh"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/public_headers.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/analytics_choices.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/profile_badges.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_backup.sql"
 # Last, because it changes the current policy: the owner-run publishing step, then a second run that must refuse.
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/publish/2026-12-24.1-privacy.sql"
 if "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/publish/2026-12-24.1-privacy.sql" >/dev/null 2>&1; then echo "The privacy policy was published twice."; exit 1; fi

@@ -22,6 +22,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { ArrowDown, BookOpen, ChevronDown, Download, Eye, FileText, Languages, LibraryBig, ListTree, PanelsTopLeft, Check, UsersRound, type LucideIcon } from "lucide-react";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { ParagraphStyles } from "./paragraph-styles";
+import { Segmented } from "@/app/components/segmented";
 import { HelpPopover } from "@/app/components/help-popover";
 import { showActionToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -30,7 +31,7 @@ import { isPreflightNotice, type PreflightNotice } from "@/lib/export-problem";
 import { Skeleton } from "@/app/components/skeleton";
 import { KDP_HARDCOVER_TRIMS } from "@/lib/print";
 import { exportLastChapter, VERSE_NUMBERINGS, verseNumberingName, type VerseNumbering } from "@/lib/verse-numbering";
-import { effectiveVerseLayout, type ExportBook, type ExportOptions } from "@/lib/project-export-options";
+import { effectiveVerseLayout, inlineAnnotatedScripture, type ExportBook, type ExportOptions } from "@/lib/project-export-options";
 import { displayExportBook, type ExportBookCoverage } from "@/lib/export-book-picker";
 import { type ReaderNaming } from "@/lib/reader-names";
 import {type CreditCatalog,removeContributorCredit,restoreContributorCredits} from "@/lib/publication-credits";
@@ -45,7 +46,7 @@ const fields = "grid min-w-0 gap-3 sm:grid-cols-2 2xl:grid-cols-3";
 const field = "grid min-w-0 content-start gap-1 text-sm font-medium";
 type Step = "editions" | "books" | "articles" | "text" | "layout" | "contents" | "pages" | "credits";
 const flagLabels = [
-  ["commentary","Commentary and footnotes"], ["annotatedOnly","Only verses with commentary"],
+  ["commentary","Commentary and footnotes"],
   ["sidenotes","Sidenotes"], ["front","Front matter"], ["back","Back matter"],
 ] as const;
 type LayoutFlag = typeof flagLabels[number][0];
@@ -90,6 +91,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   const [active, setActive] = useState<Step | null>("books");
   const selectedArticleCount = articlePicker?.rows.filter(article=>!values.excludedArticles?.includes(article.key)).length;
   const verseLayout = effectiveVerseLayout(values);
+  const inlinePassages=inlineAnnotatedScripture(values);
   const naming = values.bookNaming ?? readerNaming;
   // The display and generated files use the same snapshot; a saved inherited setting stays unset.
   const outputSettings = {...values,bookNaming:naming};
@@ -266,12 +268,15 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           <BookLayoutPreview original={values.original} translation={values.translation} commentary={values.commentary}
             front={values.front} back={values.back} appendix={values.back}
             sidenotes={values.commentary&&values.sidenotes} commentaryColumns={values.commentaryColumns}
-            footnoteColumns={values.footnoteColumns} verseLayout={verseLayout} originalDirection={originalDirection}/>
-          <ExportLanguageLayout original={values.original} translation={values.translation} commentary={values.commentary} layout={verseLayout}
+            footnoteColumns={values.footnoteColumns} verseLayout={verseLayout} originalDirection={originalDirection} inlinePassages={inlinePassages}/>
+          <ExportLanguageLayout original={values.original} translation={values.translation} commentary={values.commentary} layout={verseLayout} inlinePassages={inlinePassages}
             onTextChange={(original,translation)=>{setValues(before=>({...before,original,translation}));setMessage("");}}
             onLayoutChange={chosen=>{setValues(before=>({...before,verseLayout:chosen,verseColumns:chosen==="parallel"?2:1}));setMessage("");}}/>
+          {values.commentary&&(values.original||values.translation)&&<Segmented label="Verses to include" value={values.annotatedOnly?"annotated":"full"} options={[{value:"full",label:"Full text"},{value:"annotated",label:"Only text with commentary"}] as const}
+              onChange={value=>set("annotatedOnly",value==="annotated")}
+              labelAccessory={<HelpPopover label="About verses to include">Full text includes every verse in the selected range. Only text with commentary puts the relevant passage in an inline quotation with divider lines, followed by its commentary. Unannotated passages are omitted. When both languages are selected, they appear together in each quotation rather than on facing pages.</HelpPopover>}/>}
           <div className={fields}>
-            {flagLabels.filter(([key])=>values.commentary || (key!=="annotatedOnly"&&key!=="sidenotes")).map(([key,label])=>{
+            {flagLabels.filter(([key])=>values.commentary || key!=="sidenotes").map(([key,label])=>{
               const help=layoutHelp[key];
               return <div key={key} className="min-w-0">
                 <div className="flex min-w-0 items-center gap-1">

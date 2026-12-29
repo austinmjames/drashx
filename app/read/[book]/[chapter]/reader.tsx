@@ -24,6 +24,7 @@ import {OriginalSourceScope,OriginalSourceLabel,OriginalSourceVerse} from "@/app
 import { QuranAttribution } from "@/app/components/quran-section-reader";
 import { OriginalWords, WordStudy } from "@/app/components/word-study";
 import { scriptureHtmlLang, scriptureScriptClass, wordStudyLang } from "@/lib/scripture-display";
+import {PersonalReadingScope,PersonalMarkAction,PersonalMarkedText} from "@/app/components/personal-reading-marks";
 import type { ChapterPointer, ReaderChapter, VerseHighlight } from "@/lib/reader-types";
 
 type BatchDirection = "prev" | "next";
@@ -77,6 +78,7 @@ export function Reader({
   verseStart = {},
   english = {},
   coverage,
+  personalMarks=false,
 }: {
   initial: ReaderChapter;
   chapterIndex: ChapterIndex;
@@ -91,6 +93,7 @@ export function Reader({
   verseStart?: Record<string, ReactNode>;
   english?: Record<string, ReactNode>;
   coverage?: ChapterCoverage;
+  personalMarks?: boolean;
 }) {
   const registerChapter=useChapterRegistration();
   const pickerChapters=useMemo(()=>numberedChapterIndex(chapterIndex,numbering),[chapterIndex,numbering]);
@@ -487,7 +490,7 @@ export function Reader({
           const hideHeading = first && chapter === chapters[0];
           return (
           <OriginalSourceScope key={`${chapter.slug}-${chapter.chapter}`} book={chapter.slug} project={project} choices={chapter.publicOriginalChoices}>
-          <section
+          <PersonalReadingScope enabled={personalMarks&&!project} chapter={chapter}><section
             data-reader-chapter
             data-reader-key={key}
             data-slug={chapter.slug}
@@ -529,7 +532,7 @@ export function Reader({
                 return (
                   <div key={verse.osisId} data-numbered-chapter={displayedChapter} data-reading-verse={verse.number}>
                     {(first?verseStart:extra?.verseStart)?.[verse.osisId]}
-                    <VerseCard resumeAnchor={readerPositionAnchor(chapter.slug, chapter.chapter, verse.number)} passage={{ id: verse.osisId, book: chapter.slug, chapter: chapter.chapter, verse: verse.number, title: readerBookName(naming, chapter.slug, chapter.title), translationEditing: chapter.translationEditing }} displayLabel={displayLabel} marked={marked} coverage={project?prefs.coverage:undefined} commentaryCount={coverageRow?.commentaryCount} translated={edited} permalink={!project && (verse.original.trim() || verse.translation.trim()) ? `${publicPassageHref(chapter.slug, chapter.chapter)}/${verse.number}` : undefined}>
+                    <VerseCard resumeAnchor={readerPositionAnchor(chapter.slug, chapter.chapter, verse.number)} passage={{ id: verse.osisId, book: chapter.slug, chapter: chapter.chapter, verse: verse.number, title: readerBookName(naming, chapter.slug, chapter.title), translationEditing: chapter.translationEditing }} displayLabel={displayLabel} readingMarksAction={personalMarks&&!project?<PersonalMarkAction chapter={chapter} verse={verse} label={displayLabel??String(verse.number)} permalink={verse.number>0?`${publicPassageHref(chapter.slug,chapter.chapter)}/${verse.number}`:undefined}/>:undefined} marked={marked} coverage={project?prefs.coverage:undefined} commentaryCount={coverageRow?.commentaryCount} translated={edited} attention={project?coverageRow?.attention:undefined} permalink={!project && (verse.original.trim() || verse.translation.trim()) ? `${publicPassageHref(chapter.slug, chapter.chapter)}/${verse.number}` : undefined}>
                       {verse.parashah && <p className="mb-2 text-xs tracking-wide text-fg-secondary">Parashah · {verse.parashah}</p>}
                       <div className={`min-w-0 ${verseLayout}`}>
                         {showOriginal && <OriginalSourceVerse texts={verse.publicOriginalTexts}>{verse.omittedInBase ? (
@@ -547,11 +550,11 @@ export function Reader({
                               className={scriptClass}
                             />
                           ) : (
-                            <p lang={originalLang} dir={chapter.direction} className={scriptClass}>{verse.original}</p>
+                            <p lang={originalLang} dir={chapter.direction} className={scriptClass}><PersonalMarkedText osis={verse.osisId} layer="original" body={verse.original}/></p>
                           )
                         )}</OriginalSourceVerse>}
                         {showEnglish && ((first?english:extra?.english)?.[verse.osisId] ?? <PublicVerseTranslation book={chapter.slug} osis={verse.osisId} project={project} alternatives={verse.publicTranslationTexts} choices={chapter.publicTranslationChoices}>
-                          <p lang="en" className="scripture-en">{verse.translation}</p>
+                          <p lang="en" className="scripture-en"><PersonalMarkedText osis={verse.osisId} layer="translation" body={verse.translation}/></p>
                         </PublicVerseTranslation>)}
                       </div>
                     </VerseCard>
@@ -559,7 +562,7 @@ export function Reader({
                 );
               })}
             </div>
-          </section>
+          </section></PersonalReadingScope>
           </OriginalSourceScope>
           );
         })}

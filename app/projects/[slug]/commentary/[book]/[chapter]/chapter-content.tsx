@@ -29,6 +29,9 @@ import { readProjectVerseNumbering } from "@/lib/project-verse-numbering";
 import { ReplyThreadProvider, ThreadReplyComposer } from "./reply-thread-composer";
 import { ReplyContext, ReplySections } from "@/app/components/reply-sections";
 import { partitionReplyResolution } from "@/lib/reply-branch-resolution";
+import { decodeReaderUnreadRows } from "@/lib/reader-coverage";
+import { markVisibleCommentariesRead } from "./reader-receipts";
+import { VisibleCommentaryReceipts } from "./reader-receipts-client";
 import { projectReplyAvailability } from "@/lib/project-reply-availability";
 import { nestedRepliesAvailable } from "@/lib/reply-thread-feature";
 import { parseMentionTargets, type MentionTarget } from "@/lib/personal-review";
@@ -292,7 +295,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const result=await fetch(true);
     return {result:result.error&&["42703","PGRST204"].includes(result.error.code)?await fetch(false):result,threaded:false};
   }
-  const [articles,commentData,candidates, translations, translationsNotes, profiles, identities, avatars,publicationAvailable,linkShareAvailable,linkShareRows,publicationRows,shareRows,toolsAvailable,bulkMarks] = await Promise.all([
+  const [articles,commentData,candidates, translations, translationsNotes, profiles, identities, avatars,publicationAvailable,linkShareAvailable,linkShareRows,publicationRows,shareRows,toolsAvailable,bulkMarks,unreadRows] = await Promise.all([
     introList(supabase,project.id,tabs),loadComments(),supabase.rpc("review_mention_candidates",{p_project:project.id}),
     verseIds.length ? supabase.from("project_verse_translations").select("verse_id,body,is_edited,updated_at").eq("project_id", project.id).in("verse_id", verseIds) : null,
     verseIds.length ? supabase.from("project_verse_translation_footnotes").select("verse_id,sort_order,body").eq("project_id", project.id).in("verse_id", verseIds) : null,
@@ -302,6 +305,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     supabase.rpc("work_publication_available"),supabase.rpc("link_share_available"),supabase.rpc("project_link_shares",{p_project:project.id}),supabase.rpc("project_work_publications",{p_project:project.id}),supabase.rpc("project_published_commentary_links",{p_project:project.id,p_chapter:chapter.id}),
     searchArticles||canEdit?projectToolsAvailable(supabase,project.id):false,
     verseIds.length?supabase.rpc("project_bulk_translation_verses",{p_project:project.id,p_verses:verseIds}):null,
+    verseIds.length?supabase.rpc("reader_chapter_commentary_unread",{p_project:project.id,p_chapter:chapter.id}):null,
   ]);
   const fallback=legacyIntroFallback(articles.error?.code);
   const [projectIntro,bookIntro,chapterIntro,portions]=fallback ? await Promise.all([
@@ -318,6 +322,10 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const linkShares=decodeManagedLinkShares(linkShareRows.error?null:linkShareRows.data);
   const shareUrls=decodePublishedCommentaryLinks(shareRows.error?null:shareRows.data,canonicalSiteUrl());
   const allEntries=(comments?.data??[]) as unknown as Entry[];
+  // Optional until the separately approved receipt migration exists. Fail
+  // closed on unavailable/malformed metadata; coverage rails still work.
+  const decodedUnread=unreadRows&&!unreadRows.error&&!comments?.error?decodeReaderUnreadRows(unreadRows.data):null;
+  const unread=new Set(decodedUnread??[]);
   const availability=access.allows("add_replies")?await projectReplyAvailability(supabase,project.id,allEntries.flatMap(e=>[e.author_id,...(e.project_commentary_discussions??[]).map(r=>r.author_id)])):null;
   const replyAllowed=(id:string|null|undefined)=>!id||availability===null||availability.includes(id);
   const collaborationNames=memberNames(identities.error?null:identities.data),styles=memberAvatars(avatars.error?null:avatars.data);
@@ -351,20 +359,29 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const section = sections?.data?.find((row) => row.title === verse.parashah);
     const portion = portions?.data?.find((row) => row.section_id === section?.id) ?? null;
     const entries = allEntries.filter((entry) => entry.verse_id === verseId);
-    if (verseId) coverage[verse.osisId] = { verseId, commentaryCount: entries.length, edited: projectEnglish?.is_edited === true && !bulkOnly.has(verseId) };
+    const resolution=new Map(entries.map(entry=>{
+      const rows=(entry.project_commentary_discussions??[]).map(row=>({...row,discussionId:entry.id,parentId:row.reply_to_id??null,rootId:row.thread_root_id??null,createdAt:row.created_at,resolvedAt:row.resolved_at}));
+      return [entry.id,partitionReplyResolution(entry.id,rows)] as const;
+    }));
+    const attention=decodedUnread!==null?{
+      unreadIds:entries.filter(entry=>entry.author_id!==user.id&&unread.has(entry.id)).map(entry=>entry.id),
+      unresolved:entries.some(entry=>Boolean(resolution.get(entry.id)?.unresolved.length)),
+    }:undefined;
+    if (verseId) coverage[verse.osisId] = { verseId, commentaryCount: entries.length, edited: projectEnglish?.is_edited === true && !bulkOnly.has(verseId),attention };
     const endChoices = alternate ? loaded.verses.filter(row => row.number >= verse.number).map(row => ({value: row.number, label: verseLabel(row.number)})) : undefined;
     const targetReference = `${displayTitle} ${verseLabel(verse.number)}`;
     const canReorder = canReorderProjectCommentary(access, entries.map(entry => entry.author_id), user.id);
     const canAdd = Boolean(verseId) && access.allows("add_commentary");
     const empty = !entries.length && <p className="text-sm text-fg-secondary">No commentary on this verse yet.</p>;
     panels[verse.osisId] = <>
+      {verseId&&attention&&attention.unreadIds.length>0?<VisibleCommentaryReceipts ids={attention.unreadIds} mark={markVisibleCommentariesRead.bind(null,route,verseId)}/>:null}
       {!canAdd && <><h2 className="font-display text-xl font-semibold">{targetReference}</h2>{empty}</>}
       {verseId && (canAdd || entries.length > 0) && <CommentaryOrder empty={empty} draftIdentity={access.allows("add_commentary") ? {accountId:user.id,projectId:project.id} : undefined} verse={verseId} targetReference={targetReference} canEdit={canReorder} canAdd={canAdd} endChoices={endChoices} action={studio} searchArticles={searchArticles} sources={sources} readOrder={readCommentaryOrder.bind(null, route, verseId)} items={entries.map(entry => {
         const endVerse = verseRows?.find(row => row.id === entry.end_verse_id)?.number ?? verse.number;
         const replies = [...(entry.project_commentary_discussions ?? [])].sort((a, b) => a.id - b.id);
-        const threadRows=replies.map(row=>({...row,discussionId:entry.id,parentId:row.reply_to_id??null,rootId:row.thread_root_id??null,createdAt:row.created_at,resolvedAt:row.resolved_at}));
-        // A resolved reply settles everything under it: all of it leaves the open list and takes no new replies.
-        const {unresolved:groups,resolved:resolvedBranches}=partitionReplyResolution(entry.id,threadRows);
+        // A resolved reply settles everything under it: both the panel and
+        // chapter marker use the same effective resolution.
+        const {unresolved:groups,resolved:resolvedBranches}=resolution.get(entry.id)!;
         const openCount=replies.length-resolvedBranches.reduce((total,branch)=>total+1+branch.replies.length,0);
         const replyById=new Map(replies.map(row=>[row.id,row]));
         const parentLabel=(parentId:number|null)=>{

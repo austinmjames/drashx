@@ -1,5 +1,7 @@
 "use client";
 
+import {paintHighlightText,useVerifiedReadingHighlights} from "./personal-reading-marks";
+
 import Link from "next/link";
 import {strongIdsForLanguage,strongConcordanceHref} from "@/lib/strongs-lookup";
 import type { ReaderNaming } from "@/lib/reader-names";
@@ -274,6 +276,8 @@ export function OriginalWords({
   className: string;
 }) {
   const words = renderedWords(original);
+  const marks=useVerifiedReadingHighlights(osisId,"original",original);
+  const wordOffsets=Array.from(original.matchAll(/\S+/g),m=>m.index);
   const prefs = useReaderPrefs();
   const choice=useInterlinear(project,book??"");
   const visible=choice&&interlinearEligible(sourceLang??lang);
@@ -302,6 +306,10 @@ export function OriginalWords({
     <p ref={ref} dir={dir} lang={lang} data-interlinear={showGloss?"on":undefined} className={className}>
       {words.map((word, position) => {
         const stripped = lang === "he" ? displayHebrew(word, prefs) : word;
+        const sourceOffset=wordOffsets[position]??-1;
+        const shown=stripped.length>0?stripped:word;
+        // If vowels/cantillation are hidden, don't paint mismatched offsets.
+        const marked=sourceOffset>=0&&shown===word?paintHighlightText(shown,marks,sourceOffset):shown;
         return (
           <span key={position}>
             {position > 0 ? " " : null}
@@ -310,7 +318,8 @@ export function OriginalWords({
               osisId={osisId}
               position={position}
               word={word}
-              shown={stripped.length > 0 ? stripped : word}
+              shown={shown}
+              marked={marked}
               lang={lang}
             />
             {showGloss&&<span lang="en" dir="ltr" data-interlinear-gloss className="max-w-[14ch] break-words text-center font-sans text-xs font-normal leading-tight text-fg-secondary">{aligned?.[position].gloss??"—"}</span>}
@@ -327,12 +336,14 @@ function WordButton({
   position,
   word,
   shown,
+  marked,
   lang,
 }: {
   osisId: string;
   position: number;
   word: string;
   shown: string;
+  marked?: React.ReactNode;
   lang: Lang;
 }) {
   const study = useWordStudy();
@@ -400,7 +411,7 @@ function WordButton({
       }}
     >
       {/* The span follows vowel and cantillation settings. The popover keeps `word`. */}
-      <span>{shown}</span>
+      <span>{marked??shown}</span>
     </button>
   );
 }
