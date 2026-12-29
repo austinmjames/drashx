@@ -130,7 +130,7 @@ try{
     assert.deepEqual(calls.change.at(-1),{id:targetId,password:fixturePassword});
     assert.deepEqual(calls.logout.at(-1),{id:targetId,scope:"global"});
     assert.equal((await c.cookies(base)).find(v=>v.name==="sb-127-auth-token")?.value,cookie);
-    assert.equal(await p.getByRole("link",{name:"Log in",exact:true}).getAttribute("href"),"/login");
+    assert.equal(await p.getByRole("main").getByRole("link",{name:"Log in",exact:true}).getAttribute("href"),"/login");
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.close();
     p=await c.newPage();await resetForm(p,token);await enter(p,replayPassword,replayPassword);
     await p.getByText(/missing, expired or already used/).waitFor();assert.equal(calls.change.at(-1).password,fixturePassword);
