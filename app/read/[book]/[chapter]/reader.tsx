@@ -4,6 +4,7 @@ import {actionButtonClass} from "@/app/components/action-button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import { displayedVerseAddresses, projectVerseLabel, resolvesEnglishNumbering, verseNumberingName, type VerseNumbering } from "@/lib/verse-numbering";
+import { fragmentVerse } from "@/lib/verse-link";
 import { readerPositionAge, readerPositionAnchor, serializeReaderPosition } from "@/lib/reader-resume";
 import { sameReaderCollection } from "@/lib/library";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -148,13 +149,12 @@ export function Reader({
     if (!highlightedVerseId || rootRef.current?.closest("[data-studio-sheet-active]")) return;
     document.getElementById(highlightedVerseId)?.scrollIntoView({ block: "start" });
   }, [highlightedVerseId]);
-  // A link to a verse on this page (#Ps.1.3) marks and opens that verse. The browser cannot do it itself when the
+  // A link to a verse on this page (#verse-number-3) marks and opens that verse. The browser cannot do it itself when the
   // reader arrives by a link, because the verses are not on the page yet.
   useEffect(() => {
     if (project || highlight || resumeVerse) return;
-    const hash = window.location.hash.slice(1);
-    const target = hash ? initial.verses.find(item => item.osisId === hash || encodeURIComponent(item.osisId) === hash)?.number : undefined;
-    if (target === undefined) return;
+    const target = fragmentVerse(window.location.hash);
+    if (!target || !initial.verses.some(item => item.number === target)) return;
     const frame = requestAnimationFrame(() => setActiveHighlight({ start: target, end: target }));
     return () => cancelAnimationFrame(frame);
     // Only where the page opened; later scrolling must not move the reader back.

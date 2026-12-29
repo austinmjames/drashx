@@ -5,7 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## Not yet released
 
 ### Study notes and related verses on chapter pages
-Branch `claude/chapter-study-links` (#824, #241, #332, AUS-263). No migration. A public chapter ends with one closed row. Thirteen chapters have written notes, questions and a link to start a book; other Bible chapters list related verses, and Hebrew Bible chapters stay within the Hebrew Bible. A verse link such as `#Jer.17.8` now opens at that verse when followed inside the site. `/read` lets search engines follow it but stays out of results. Homepage collection links and the Read navigation link are unchanged. Check: `scripts/verify-chapter-studies-browser.mjs`.
+Branch `claude/chapter-study-links` (#824, #241, #332, AUS-263). No migration. A public chapter ends with one closed row. Thirteen chapters have written notes, questions and a link to start a book; other Bible chapters list related verses, and Hebrew Bible chapters stay within the Hebrew Bible. Links such as `#verse-number-8` open at the verse, including in a new tab with a project open; the browser now makes that move into the project, because the server cannot see the fragment. `/read` lets search engines follow it but stays out of results. Homepage collection links and the Read navigation link are unchanged. Checks: `scripts/verify-chapter-studies-browser.mjs`, `scripts/verify-verse-links.ts`.
 
 ## December 28, 2026
 

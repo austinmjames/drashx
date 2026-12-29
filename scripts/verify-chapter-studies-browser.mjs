@@ -59,8 +59,12 @@ try {
     for (const link of await row.getByRole("link").all()) assert((await link.boundingBox()).height >= 44);
     if (shots) { await row.scrollIntoViewIfNeeded(); await row.screenshot({ path: `${shots}/chapter-study-${width}.png` }); }
     const link = row.getByRole("link", { name: "Jeremiah 17:8", exact: true }); await link.click(); await page.waitForURL(/jeremiah\/17/);
-    const verse = page.locator('[id="Jer.17.8"]'); await verse.waitFor();
-    for (let i = 0; !(await verse.evaluate(element => { const box = element.getBoundingClientRect(); return box.top >= 0 && box.top < innerHeight; })); i++) { assert(i < 30, width + " opens at the related verse"); await sleep(200); }
+    const landed = async how => {
+      const verse = page.locator('[id="Jer.17.8"]'); await verse.waitFor(); await sleep(500);
+      for (let i = 0; !(await verse.evaluate(element => { const box = element.getBoundingClientRect(); return box.height > 0 && box.top > 0 && box.top < innerHeight; })); i++) { assert(i < 30, `${width} ${how} opens at the verse`); await sleep(200); }
+    };
+    await landed("click");
+    for (const how of ["#verse-number-8", "#Jer.17.8", "?v=8"]) { await page.goto("about:blank"); await page.goto(`${root}/read/jeremiah/17${how}`); await landed(how); }
     assert.deepEqual(errors, [], width + " no page errors"); await context.close(); console.log(`${width}px ${colorScheme} PASS`);
   }
 } finally { await browser?.close(); app.kill(); }

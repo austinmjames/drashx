@@ -18,6 +18,7 @@ import { currentUser } from "@/lib/supabase/server";
 import { parseVerseQuery } from "@/lib/reader-types";
 import { loadChapter, publicBooks } from "@/lib/scripture";
 import { chapterStudy } from "@/lib/chapter-study";
+import { OpenInProject } from "./open-in-project";
 import { ChapterStudyNotes } from "./chapter-study-notes";
 import { Reader } from "./reader";
 import {personalMarksAvailable} from "@/lib/personal-reading-marks-server";
@@ -69,7 +70,10 @@ async function Chapter({
   const highlight = parseVerseQuery(verse);
   const openingSavedPosition = typeof query.resume === "string" && /^(0|[1-9]\d{0,3})$/.test(query.resume);
   const workspace = await currentWorkspaceProject();
-  if (!openingSavedPosition && workspace) redirect(projectPassageHref(workspace.slug, seo.book.slug, number, highlight?.start, highlight?.end));
+  if (!openingSavedPosition && workspace) {
+    if (highlight) redirect(projectPassageHref(workspace.slug, seo.book.slug, number, highlight.start, highlight.end));
+    return <main data-dx-public-reader className={`flex flex-1 flex-col ${readerFontClass}`}><OpenInProject project={workspace.slug} book={seo.book.slug} chapter={number} /><ReaderSkeleton /></main>;
+  }
   const [loaded, account, { user, supabase }, projects, resume, requestHeaders] = await Promise.all([loadChapter(book, number),loadAccountShell(),currentUser(),currentReaderProjects(),currentProjectResume(),headers()]);
   if (!loaded) notFound();
   const study = chapterStudy(seo.book.slug, number);

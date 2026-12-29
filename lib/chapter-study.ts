@@ -4,11 +4,11 @@ import { relatedPassages } from "@/lib/related-passages-server";
 import { hasRelatedPassages } from "@/lib/related-passages";
 import { findCatalogBook, publicBooks, publicReferenceVerse } from "@/lib/scripture";
 
-export type RelatedVerse = { slug: string; title: string; chapter: number; verse: number; href: string };
+export type RelatedVerse = { slug: string; title: string; chapter: number; verse: number };
 const MOST = 4;
 const verseLink = (slug: string, chapter: number, verse: number): RelatedVerse[] => {
   const book = findCatalogBook(slug), found = book && publicReferenceVerse(book, chapter, verse);
-  return found ? [{ slug, title: book.title, chapter, verse, href: `/read/${slug}/${chapter}#${encodeURIComponent(found.osisId)}` }] : [];
+  return found ? [{ slug, title: book.title, chapter, verse }] : [];
 };
 
 /** Study notes, if someone has written them, and up to four verses elsewhere that readers connect with this chapter.

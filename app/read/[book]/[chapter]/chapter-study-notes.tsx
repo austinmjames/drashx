@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChevronDown, SquarePen } from "lucide-react";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { PublicVerseLink } from "@/app/components/public-verse-link";
 import type { ChapterStudy } from "@/data/chapter-studies";
 import type { RelatedVerse } from "@/lib/chapter-study";
 import { projectCreationHref } from "@/lib/project-passage";
@@ -22,7 +23,7 @@ export function ChapterStudyNotes({ book, chapter, heading, naming, signedIn, st
       </>}
       {related.length > 0 && <nav aria-label={`Verses related to ${heading}`} className="grid gap-1">
         {study && <h3 className="font-semibold">Related verses</h3>}
-        <div className="flex flex-wrap gap-x-4">{related.map(item => <Link key={item.href} href={item.href} prefetch={false} className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">{readerBookName(naming, item.slug, item.title)} {item.chapter}:{item.verse}</Link>)}</div>
+        <div className="flex flex-wrap gap-x-4">{related.map(item => <PublicVerseLink key={`${item.slug}/${item.chapter}/${item.verse}`} slug={item.slug} chapter={item.chapter} verse={item.verse} className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">{readerBookName(naming, item.slug, item.title)} {item.chapter}:{item.verse}</PublicVerseLink>)}</div>
       </nav>}
       {study && <Link href={signedIn ? create : `/register?next=${encodeURIComponent(create)}`} prefetch={false} className={`${accountSecondaryButtonClass} w-fit`}><SquarePen aria-hidden="true" className="size-4" />Turn your notes into a book</Link>}
     </div>
