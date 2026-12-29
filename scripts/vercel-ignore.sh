@@ -13,7 +13,7 @@ fi
 qa_only_base=186205edc0bb777ed1a299f89035b2307d126cc5
 if [ "${VERCEL_ENV:-}" = production ] && [ "${VERCEL_GIT_COMMIT_REF:-}" = main ] &&
   git cat-file -e "$qa_only_base^{commit}" 2>/dev/null &&
-  git diff --quiet "$qa_only_base" HEAD -- . ':(exclude)scripts/verify-unattended-staging.mjs' ':(exclude)scripts/staging-qa-layout.mjs' ':(exclude)scripts/staging-dec29-qa.mjs' ':(exclude).github/workflows/staging-qa.yml' ':(exclude)scripts/vercel-ignore.sh'; then
+  git diff --quiet "$qa_only_base" HEAD -- . ':(exclude)scripts/verify-unattended-staging.mjs' ':(exclude)scripts/staging-qa-layout.mjs' ':(exclude)scripts/staging-dec29-qa.mjs' ':(exclude)scripts/staging-dec29-rest-qa.mjs' ':(exclude)scripts/staging-dec29-fixture.sql' ':(exclude)scripts/staging-dec29-cleanup.sql' ':(exclude).github/workflows/staging-qa.yml' ':(exclude)scripts/vercel-ignore.sh'; then
   exit 0
 fi
 [ -z "$VERCEL_GIT_PREVIOUS_SHA" ] && exit 1

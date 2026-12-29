@@ -6,7 +6,7 @@ import {readFile} from "node:fs/promises";
 // workflow run, and removes both. No setting is switched on or off. (#818)
 const runName=/^\d{1,20}(-\d{1,3})?$/;
 
-function tools(page,width){
+export function tools(page,width){
  return {
   say:text=>console.log(`${width}: ${text}`),
   /** Waits, and says in fixed words what never came: the workflow log holds nothing else about the page. */
@@ -86,10 +86,53 @@ export async function verifyNotebooks(page,origin,width,title){
  }finally{if(made)await remove().then(()=>say("private note removed after a failure"),()=>console.error(`${width}: private note "${title}" may remain in the synthetic account`));}
 }
 
-/** One commentary note with a verse that does not exist: warned about, corrected, then restored from history. */
-export async function verifyPreflightAndHistory(page,origin,width,title,place){
- const {say,see,fits,touch}=tools(page,width),{slug,book,chapter,verse,osis}=place,home=`${origin}/projects/${slug}`,reader=`${home}/commentary/${book.slug}/${chapter}`,main=page.getByRole("main");
- const wrong=`${book.title} ${chapter}:99`,first=`First ${title}`,second=`Corrected ${title}`,failures=[];let made=false;
+/** What a server action was called with, or null for any other request. */
+const actionInput=request=>{if(request.method()!=="POST"||!request.headers()["next-action"])return null;try{const input=JSON.parse(request.postData()??"");return Array.isArray(input)?input:null;}catch{return null;}};
+/**
+ * The one version at this verse whose earlier wording holds all of `was` and whose current wording holds all of `now`.
+ * Every version is opened and compared, which only reads. `id` is the one its own compare request asked for.
+ */
+export async function ownVersion(list,verse,was,now,what){
+ const rows=list.locator("li").filter({hasText:"Commentary, changed"}).filter({hasText:new RegExp(`(Verse |:)${verse}(?!\\d)`)}),found=[];
+ await rows.first().waitFor().catch(()=>assert.fail(`${what} did not appear`));const count=await rows.count();assert(count<=30,"too many earlier versions to look through");
+ for(let i=0;i<count;i++){
+  const row=rows.nth(i);assert(!await row.locator("details").evaluate(x=>x.open),"a version was already open");
+  // compareRevision(project, version)
+  const [asked]=await Promise.all([list.page().waitForRequest(q=>actionInput(q)?.length===2).catch(()=>assert.fail(`${what} was not asked for`)),row.locator("summary").click()]),id=actionInput(asked)[1];assert(Number.isSafeInteger(id)&&id>0,"a version was compared without its id");
+  await row.getByRole("status",{name:"Loading this version"}).waitFor({state:"detached"});await row.locator("del, ins").or(row.getByText(/^(This matches the current wording|Only the formatting or settings changed)\.$/)).first().waitFor().catch(()=>assert.fail(`a comparison for ${what} did not load`));
+  // Without the added words this is the earlier wording, and without the removed ones the current wording.
+  const without=tag=>row.evaluate((x,tag)=>{const copy=x.cloneNode(true);for(const part of copy.querySelectorAll(tag+", .sr-only"))part.remove();return copy.textContent.replace(/\s+/g," ");},tag),earlier=await without("ins"),current=await without("del");
+  if(was.every(mark=>earlier.includes(mark))&&now.every(mark=>current.includes(mark)))found.push({i,id});
+ }
+ assert.equal(found.length,1,`${found.length} versions match ${what}, so nothing was restored`);
+ // Closes the others, so that only this one offers a restore.
+ for(let i=0;i<count;i++)if(i!==found[0].i)await rows.nth(i).locator("summary").click();
+ return {row:rows.nth(found[0].i),id:found[0].id};
+}
+/** Restores that version. A request for any other id is stopped before it leaves the browser. */
+export async function restoreOwn(page,{row,id},see){
+ let done=false;const sent=[],guard=async route=>{
+  const input=done?null:actionInput(route.request());
+  // restoreRevision(project, slug, version, what was shown)
+  if(input?.length===4&&typeof input[1]==="string"){sent.push(input[2]);if(input[2]!==id)return route.abort();}
+  return route.fallback();
+ };
+ await page.route("**/*",guard);
+ try{
+  await row.getByRole("button",{name:"Restore version"}).click();const ask=page.getByRole("dialog",{name:"Restore this version?"}).or(page.getByRole("alertdialog",{name:"Restore this version?"}));await see(ask,"the restore question");
+  await Promise.all([page.waitForRequest(q=>actionInput(q)?.length===4).catch(()=>assert.fail("no restore was asked for")),ask.getByRole("button",{name:"Restore version"}).click()]);
+  await ask.waitFor({state:"hidden"});assert.deepEqual(sent,[id],"the restore was for another version than the one compared, so it was stopped");
+  await see(page.getByText("Version restored.").or(row.getByText("Nothing was replaced.",{exact:false})),"the answer to the restore");
+ }finally{done=true;/* Not unrouted: that would answer requests still on their way a second time. */}
+}
+/** The new wording is on screen before it is stored, so this waits for the answer to the save itself. */
+export async function saved(page,act){
+ const [answer]=await Promise.all([page.waitForResponse(r=>r.request().method()==="POST"&&!!r.request().headers()["next-action"]).catch(()=>null),act()]);
+ assert(answer?.ok(),"the commentary was not saved");await answer.finished();
+}
+/** The synthetic note named `title` at one verse, and the export preview of its chapter. */
+export function noteDesk(page,origin,width,title,place){
+ const {see,fits}=tools(page,width),{slug,book,chapter,verse,osis}=place,home=`${origin}/projects/${slug}`,reader=`${home}/commentary/${book.slug}/${chapter}`,main=page.getByRole("main");
  const open=async()=>{
   await page.goto(reader);const article=page.locator(`article[id='${osis}.${chapter}.${verse}']`);await see(article,"the project chapter");
   const pane=width<768?page.getByRole("dialog",{name:"Commentary",exact:true}):page.getByRole("complementary",{name:"Commentary panel"});
@@ -106,7 +149,7 @@ export async function verifyPreflightAndHistory(page,origin,width,title,place){
  // A recognized verse becomes a link inside the saved text, so only the words before it are looked for.
  const write=async(pane,text,more="")=>{
   const editor=pane.locator("[data-dx-authoring-editor]");await see(editor,"the commentary editor");
-  await editor.getByRole("textbox",{name:"Commentary",exact:true}).fill(text+more);await editor.getByRole("button",{name:"Save commentary",exact:true}).click();
+  await editor.getByRole("textbox",{name:"Commentary",exact:true}).fill(text+more);await saved(page,()=>editor.getByRole("button",{name:"Save commentary",exact:true}).click());
   await see(note(pane).filter({hasText:text}),"the saved commentary");
  };
  const remove=async()=>{const pane=await open();await act(pane,"Delete commentary");await page.getByRole("dialog",{name:"Delete commentary?"}).getByRole("button",{name:"Delete commentary",exact:true}).click();await note(pane).waitFor({state:"detached"});};
@@ -119,6 +162,13 @@ export async function verifyPreflightAndHistory(page,origin,width,title,place){
   await main.getByRole("button",{name:"Build preview",exact:true}).click();await see(main.getByRole("status").filter({hasText:/PDF preview ready/}),"the PDF preview",60000);
   await see(main.getByRole("link",{name:/Download (standard|KDP hardcover) PDF/}),"the PDF download");await fits("the export page");
  };
+ return {home,reader,main,open,note,act,write,remove,pick,preview};
+}
+
+/** One commentary note with a verse that does not exist: warned about, corrected, then restored from history. */
+export async function verifyPreflightAndHistory(page,origin,width,title,place){
+ const {say,see,fits,touch}=tools(page,width),{slug,book,chapter,verse,osis}=place,{home,reader,main,open,note,act,write,remove,preview}=noteDesk(page,origin,width,title,place);
+ const wrong=`${book.title} ${chapter}:99`,first=`First ${title}`,second=`Corrected ${title}`,failures=[];let made=false;
  const warned=main.getByRole("listitem").getByRole("link",{name:new RegExp(wrong+"\\b")});
  const part=async(name,check)=>{try{await check();}catch(error){failures.push([name,error]);}};
  try{
@@ -141,10 +191,11 @@ export async function verifyPreflightAndHistory(page,origin,width,title,place){
    }
    // The chapter above loads after the page does and moves everything once.
    await page.waitForTimeout(1500);await touch(link,"Version history");await link.first().click();await page.waitForURL(url=>url.pathname.endsWith("/tools/history")&&url.searchParams.get("chapter")===String(chapter)).catch(()=>assert.fail("version history did not open for this chapter"));
-   const list=page.getByRole("region",{name:"Earlier versions"});await see(list,"earlier versions");const version=list.locator("li").filter({hasText:"Commentary, changed"}).first();await see(version,"the earlier commentary");
-   await version.locator("summary").click();await see(version.locator("del, ins"),"the comparison");await see(version.getByText(/:99/),"the earlier wording");await fits("version history");
-   await version.getByRole("button",{name:"Restore version"}).click();const ask=page.getByRole("dialog",{name:"Restore this version?"}).or(page.getByRole("alertdialog",{name:"Restore this version?"}));await see(ask,"the restore question");
-   await ask.getByRole("button",{name:"Restore version"}).click();await see(page.getByText("Version restored."),"the restore message");
+   const list=page.getByRole("region",{name:"Earlier versions"});await see(list,"earlier versions");
+   // Restoring writes, so the version must be this run's own note, never someone else's newer change.
+   const version=await ownVersion(list,verse,[first,wrong],[second],"this run’s earlier commentary");await see(version.row.locator("del, ins"),"the comparison");
+   await fits("version history");
+   await restoreOwn(page,version,see);await see(page.getByText("Version restored."),"the restore message");
    await see(note(await open()).filter({hasText:first}),"the restored wording in the chapter");say("chapter history compared and restored PASS");
   });
  }finally{if(made)await remove().then(()=>say("synthetic commentary removed"),()=>console.error(`${width}: synthetic commentary "${title}" may remain in ${slug}`));}

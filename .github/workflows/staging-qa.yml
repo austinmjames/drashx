@@ -50,6 +50,11 @@ on:
         required: false
         default: false
         type: boolean
+      verify_dec29_rest:
+        description: "Also check the rest of release #818 in disposable projects, on its own and with no other option (run staging-dec29-fixture.sql first and staging-dec29-cleanup.sql after)"
+        required: false
+        default: false
+        type: boolean
       verify_notifications:
         description: Also check notifications and resolved replies in the seeded QA 700 inbox project (run its fixture first)
         required: false
@@ -105,6 +110,7 @@ jobs:
           DRASHX_QA_START_FROM: ${{ inputs.verify_start_from }}
           DRASHX_QA_RELEASE: ${{ inputs.verify_release }}
           DRASHX_QA_DEC29: ${{ inputs.verify_dec29 }}
+          DRASHX_QA_DEC29_REST: ${{ inputs.verify_dec29_rest }}
           DRASHX_QA_NOTIFICATIONS: ${{ inputs.verify_notifications }}
           DRASHX_QA_STATUS: ${{ inputs.verify_status }}
           DRASHX_QA_PUBLIC_HEADER: ${{ inputs.verify_public_header }}
