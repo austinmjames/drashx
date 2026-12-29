@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## Not yet released
+
+### Bibliography of cited sources
+Branch `claude/bibliography` (#157). Export, Contents and indexes, Bibliography gains "Sources to list": all saved sources, as before, or only those cited in the text, articles or footnotes being exported. It finds citations by the wording Cite a source writes, so a source whose author, year or title changed later must be cited again. The preview says how many saved sources were left out. PDF, Word and EPUB. No migration. Verified with `verify-project-tools.ts` and `verify-bibliography-browser.mjs` (390, 768 and 1280 px). Sources stay behind the project tools switch, which is off on the live site.
+
 ## December 28, 2026
 
 ### PDF preview warnings

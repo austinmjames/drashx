@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { normalizeCitations } from "../lib/citation-records";
-import { withBookApparatus } from "../lib/book-apparatus";
+import { bibliographyNotice, citedSources, withBookApparatus } from "../lib/book-apparatus";
 import { defaultsForExport, parseExportOptions } from "../lib/project-export-options";
 import { applyLayout, layoutSettings, normalizeDocument, parseDocument, readingLanguage, textDirection, type DocumentKind } from "../lib/project-tools";
 import { bibliographySection, formatSources } from "../lib/source-formatting";
@@ -59,6 +59,45 @@ const books = [{ id: 1, title: "Genesis", osis: "Gen", chapterCount: 50, sort: 1
 const parsed = parseExportOptions({ ...options, bibliography: "numeric" }, books);
 assert(typeof parsed !== "string" && parsed.bibliography === "numeric");
 assert.equal(typeof parseExportOptions({ ...options, bibliography: "mla" }, books), "string");
+
+// Only cited sources (#157): the text that prints decides, wherever it prints.
+const shelf = normalizeCitations([
+  { kind: "book", title: "Ich und Du", authors: ["Buber, Martin"], year: 1923, publisher: "Insel" },
+  { kind: "book", title: "Later work", authors: ["Buber, Martin"], year: 1932 },
+  { kind: "article", title: "עיונים", authors: ["כהן, דוד"], containerTitle: "תרביץ", year: 1950 },
+  { kind: "book", title: "Λόγος", authors: ["Ἰωάννης"], year: 1900 },
+  { kind: "book", title: "Untitled hand", authors: [] },
+  { kind: "book", title: "Pair", authors: ["Reed, Ada", "Lee, Sam"], year: 2010 },
+]).records;
+const inText = (title: string) => formatSources(shelf, "author-date").find(row => row.source.title === title)!;
+const page = (html: string, notes: string[] = []) => [{ ...chapter, blocks: [...chapter.blocks, { html, notes }] }];
+const cited = (sections: Parameters<typeof citedSources>[0]) => citedSources(sections, shelf).map(row => row.title);
+for (const row of formatSources(shelf, "author-date")) {
+  const safe = (text: string) => text.replace(/&/gu, "&amp;");
+  assert.deepEqual(cited(page(`<p>A thought ${safe(row.inText)}.</p>`)), [row.source.title], `${row.source.title} in the text`);
+  assert.deepEqual(cited(page("<p>A thought.</p>", [`<p>${safe(row.reference)}</p>`])), [row.source.title], `${row.source.title} in a footnote`);
+}
+assert.deepEqual(cited(page("<p>As he wrote (see Buber, 1923, p. 5; Reed &amp; Lee 2010).</p>")), ["Ich und Du", "Pair"], "pages, commas and several works in one note");
+for (const text of ["Buber wrote in 1923.", "Buberman 1923", "Buber 19234", "Ich und Du", ""]) assert.deepEqual(cited(page(`<p>${text}</p>`)), [], text);
+assert.deepEqual(cited(page(`<div class="verse">Buber 1923</div>`)), [], "Scripture is not a citation");
+assert.deepEqual(cited(page(`<div class="verse">In the beginning</div>`, ["<p>(Buber 1923)</p>"])), ["Ich und Du"], "a translation footnote is");
+const block = (html: string) => ({ html, notes: [] as string[] });
+assert.deepEqual(cited([{ ...chapter, facing: { rows: [{ left: block("<p>(Buber 1923)</p>") }, { right: block("<p>(Buber 1932)</p>") }] } }]), ["Ich und Du", "Later work"], "facing pages");
+assert.deepEqual(cited([{ ...chapter, studyFacing: { opener: { left: block("<p>(Ἰωάννης 1900)</p>") }, rows: [{ left: block("<p></p>"), right: block("<p></p>"), commentary: [block("<p>(Buber 1923)</p>")] }] } }]), ["Ich und Du", "Λόγος"], "study pages");
+assert.deepEqual(citedSources(page("<p>(Buber 1923)</p>"), normalizeCitations([{ kind: "book", title: "One", authors: ["Buber, Martin"], year: 1923 }, { kind: "book", title: "Two", authors: ["Buber, Martin"], year: 1923 }]).records).length, 2, "works that read the same are both kept");
+const only = { ...options, bibliography: "author-date" as const, citedSourcesOnly: true }, citing = page(`<p>${inText("Ich und Du").inText}</p>`);
+const listed = withBookApparatus(citing, only, shelf).at(-1)!;
+assert.equal(listed.title, "Bibliography"); assert.equal(listed.blocks.length, 2); assert(listed.blocks[1].html.includes("Ich und Du"));
+assert.equal(withBookApparatus(citing, { ...only, citedSourcesOnly: undefined }, shelf).at(-1)!.blocks.length, 7, "every source unless asked");
+assert.deepEqual(withBookApparatus([chapter], only, shelf).map(part => part.title), ["Genesis"], "no empty bibliography");
+assert.equal(bibliographyNotice(citing, only, shelf), "The bibliography leaves out 5 saved sources that aren’t cited in this export.");
+assert.equal(bibliographyNotice(citing, only, shelf.slice(0, 2)), "The bibliography leaves out 1 saved source that isn’t cited in this export.");
+assert.equal(bibliographyNotice([chapter], only, shelf), "No saved source is cited in this export, so there is no bibliography.");
+assert.equal(bibliographyNotice(citing, only, []), "This project has no saved sources, so there is no bibliography.");
+assert.equal(bibliographyNotice(citing, { bibliography: "numeric" }, shelf), null); assert.equal(bibliographyNotice(citing, { citedSourcesOnly: true }, shelf), null);
+const choice = parseExportOptions(only, books), stray = parseExportOptions({ ...options, citedSourcesOnly: true }, books);
+assert(typeof choice !== "string" && choice.citedSourcesOnly === true); assert(typeof stray !== "string" && !("citedSourcesOnly" in stray), "nothing without a bibliography");
+assert.equal(typeof parseExportOptions({ ...only, citedSourcesOnly: "yes" }, books), "string");
 
 // Terms: pointing and prefixes do not hide a match; endings, alternatives and exact case are respected.
 const verse = (ref: string, translation: string, original = "כִּי לְעוֹלָם חַסְדּוֹ", lemmas = ["חֶסֶד"]) => ({ ref, translation, original, lemmas, language: "he" });
