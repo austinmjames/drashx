@@ -142,7 +142,10 @@ export async function verifyPreflightAndHistory(page,origin,width,title,place){
    // The chapter above loads after the page does and moves everything once.
    await page.waitForTimeout(1500);await touch(link,"Version history");await link.first().click();await page.waitForURL(url=>url.pathname.endsWith("/tools/history")&&url.searchParams.get("chapter")===String(chapter)).catch(()=>assert.fail("version history did not open for this chapter"));
    const list=page.getByRole("region",{name:"Earlier versions"});await see(list,"earlier versions");const version=list.locator("li").filter({hasText:"Commentary, changed"}).first();await see(version,"the earlier commentary");
-   await version.locator("summary").click();await see(version.locator("del, ins"),"the comparison");await see(version.getByText(/:99/),"the earlier wording");await fits("version history");
+   await version.locator("summary").click();await see(version.locator("del, ins"),"the comparison");await see(version.getByText(/:99/),"the earlier wording");
+   // Restoring writes, so the version must be this run's own note, never someone else's newer change.
+   const earlier=await version.evaluate(row=>{const copy=row.cloneNode(true);for(const added of copy.querySelectorAll("ins, .sr-only"))added.remove();return copy.textContent.replace(/\s+/g," ");});assert(earlier.includes(first)&&earlier.includes(wrong),"the newest commentary version is not this run’s note, so nothing was restored");
+   await fits("version history");
    await version.getByRole("button",{name:"Restore version"}).click();const ask=page.getByRole("dialog",{name:"Restore this version?"}).or(page.getByRole("alertdialog",{name:"Restore this version?"}));await see(ask,"the restore question");
    await ask.getByRole("button",{name:"Restore version"}).click();await see(page.getByText("Version restored."),"the restore message");
    await see(note(await open()).filter({hasText:first}),"the restored wording in the chapter");say("chapter history compared and restored PASS");
