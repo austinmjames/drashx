@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## Not yet released
+
+### Writing guides and fuller audience pages
+Branch `claude/writing-guides` (#825, #241, #332, AUS-264). No migration. `/guides` links five guides: verse-by-verse commentary, printing study notes, and one each for Catholic, Latter-day Saint and Jewish readers. The pages for authors, translators and readers gain a worked example, sample book pages and questions. All are in the sitemap and reachable from the footer. Check: `scripts/verify-guides-browser.mjs`.
+
 ## December 28, 2026
 
 ### PDF preview warnings

@@ -1,0 +1,72 @@
+// Writing guides and audience pages: complete in the first response, one address each, structured data that matches
+// what people see, traditions kept apart, and no overflow on phone, tablet or desktop (#825). Needs a finished build.
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { setTimeout as sleep } from "node:timers/promises";
+import bundled from "@sparticuz/chromium";
+import { chromium } from "playwright-core";
+import { audiencePages } from "../lib/audience-pages.ts";
+import { guidePath, guides } from "../lib/guides.ts";
+import { absoluteUrl } from "../lib/public-seo.ts";
+
+const port = process.env.DRASHX_TEST_PORT ?? "4581", root = "http://127.0.0.1:" + port, shots = process.env.DRASHX_SHOT_DIR;
+const audiences = Object.keys(audiencePages).map(name => "/for/" + name), paths = ["/guides", ...guides.map(guide => guidePath(guide.slug)), ...audiences];
+const text = value => value.replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ");
+const app = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", port], { env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1", DRASHX_PUBLIC_METRICS_ENABLED: "0" }, stdio: ["ignore", "ignore", "pipe"] });
+let browser, log = ""; app.stderr.on("data", chunk => { log += chunk; });
+try {
+  for (let i = 0; ; i++) { try { if ((await fetch(root + "/guides")).ok) break; } catch {} assert(i < 60, "server starts\n" + log); await sleep(250); }
+  const seen = new Set(), sitemap = await (await fetch(root + "/sitemap-pages.xml")).text();
+  for (const path of paths) {
+    const html = await (await fetch(root + path)).text(), main = html.slice(html.indexOf("<main"), html.indexOf("</main>")), words = text(main);
+    const one = (pattern, name) => { const found = [...html.matchAll(pattern)].map(match => text(match[1])); assert.equal(found.length, 1, `${path} has one ${name}`); return found[0]; };
+    assert.equal(one(/<link rel="canonical" href="([^"]*)"/g, "canonical"), absoluteUrl(path));
+    for (const value of [one(/<title>([^<]*)<\/title>/g, "title"), one(/<meta name="description" content="([^"]*)"/g, "description")]) { assert(!seen.has(value), `${path} repeats: ${value}`); seen.add(value); }
+    assert(!/noindex/.test(html), path); assert(sitemap.includes(`<loc>${absoluteUrl(path)}</loc>`), path + " in sitemap");
+    const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(match => JSON.parse(match[1])), kind = name => data.find(item => item["@type"] === name);
+    const guide = guides.find(item => guidePath(item.slug) === path);
+    if (guide) {
+      const crumbs = kind("BreadcrumbList").itemListElement;
+      assert.equal(crumbs.at(-1).item, absoluteUrl(path)); assert.equal(kind("Article").headline, guide.title);
+      for (const value of [...guide.opening, ...guide.sections.flatMap(section => [section.title, ...section.body, ...(section.steps ?? [])]), guide.example.note, ...guide.questions.flatMap(item => [item.question, item.answer]), ...crumbs.map(item => item.name)]) assert(words.includes(value), `${path} shows without JavaScript: ${value}`);
+      assert(words.split(" ").length > 500, path + " has real length");
+    } else if (path === "/guides") for (const item of guides) assert(main.includes(`href="${guidePath(item.slug)}"`), item.slug);
+    else {
+      assert.equal(kind("WebApplication").url, absoluteUrl(path)); assert.equal(kind("WebApplication").offers.price, "0");
+      for (const item of audiencePages[path.slice(5)].questions) assert(words.includes(item.question) && words.includes(item.answer), item.question);
+      assert(words.split(" ").length > 350, path + " has real length");
+    }
+  }
+  const only = (slug, pattern) => { const guide = guides.find(item => item.slug.includes(slug)); assert(guide); assert(!pattern.test(JSON.stringify(guide)), slug + " keeps to its own texts"); };
+  only("sefer", /New Testament|Greek|Gospel|Christ|Old Testament|Jesus|ArtScroll|Quran/i); only("lectio", /Book of Mormon|Quran|parash|Latter-day/i); only("come-follow", /Quran|parash|Mass\b|Catholic/i);
+  assert(!/ArtScroll/i.test(JSON.stringify([guides, audiencePages])));
+  assert.equal((await fetch(root + "/guides/not-a-guide")).status === 200 && !/noindex/.test(await (await fetch(root + "/guides/not-a-guide")).text()), false, "an unknown guide is not indexable");
+  console.log(paths.length + " pages: content, metadata, structured data and sitemap PASS");
+
+  const executablePath = process.env.DRASHX_CHROMIUM_PATH ?? await bundled.executablePath();
+  browser = await chromium.launch({ executablePath, headless: true, args: [...bundled.args, "--no-sandbox"] });
+  for (const [width, colorScheme] of [[390, "light"], [768, "dark"], [1280, "light"]]) {
+    const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme, deviceScaleFactor: 2 }), page = await context.newPage(), errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    for (const path of paths) {
+      await page.goto(root + path); await page.locator("h1").waitFor();
+      assert.equal(await page.locator("h1").count(), 1, path);
+      assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${path} fits ${width}`);
+      assert(await page.locator(`footer a[href="/guides"]`).count(), path + " footer links the guides");
+      const guide = guides.find(item => guidePath(item.slug) === path);
+      if (guide) {
+        const start = page.getByRole("link", { name: guide.start.label, exact: true }); await start.waitFor();
+        const next = new URL(await start.getAttribute("href"), root).searchParams.get("next");
+        assert.match(next, new RegExp(`^/projects/new\\?.*book=${guide.start.book}.*chapter=${guide.start.chapter}`));
+      }
+      if (path !== "/guides") {
+        const summary = page.locator("details summary").first(); await summary.focus(); await page.keyboard.press("Enter");
+        assert(await page.locator("details p").first().isVisible(), path + " opens with the keyboard");
+        assert((await summary.boundingBox()).height >= 44);
+      }
+      if (shots && ["/guides", "/for/authors", guidePath(guides[4].slug)].includes(path)) { await page.evaluate(() => { for (const image of document.images) image.loading = "eager"; }); await page.waitForLoadState("networkidle"); await page.screenshot({ path: `${shots}/${path.slice(1).replaceAll("/", "-")}-${width}.png`, fullPage: true }); }
+    }
+    assert.deepEqual(errors, [], width + " no page errors"); await context.close();
+    console.log(`${width}px ${colorScheme} PASS`);
+  }
+} finally { await browser?.close(); app.kill(); }
