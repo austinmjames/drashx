@@ -338,7 +338,12 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           {(tools||values.bibliography)&&<div className={field}><span>Bibliography</span>
             <SelectMenu fullWidth label="Bibliography" value={values.bibliography??"none"} descriptionId={`${numberingId}-bibliography`}
               options={[{value:"none",label:"None"},...BIBLIOGRAPHY_STYLES] as const} onChange={value=>set("bibliography",value==="none"?undefined:value)}/>
-            <span id={`${numberingId}-bibliography`} className="text-xs font-normal text-fg-secondary">Prints every source saved in Project tools.</span>
+            <span id={`${numberingId}-bibliography`} className="text-xs font-normal text-fg-secondary">Uses the sources saved in Project tools.</span>
+          </div>}
+          {values.bibliography&&<div className={field}><span>Sources to list</span>
+            <SelectMenu fullWidth label="Sources to list" value={values.citedSourcesOnly?"cited":"all"} descriptionId={values.citedSourcesOnly?`${numberingId}-cited`:undefined}
+              options={[{value:"all",label:"All saved sources"},{value:"cited",label:"Only sources cited in this export"}] as const} onChange={value=>set("citedSourcesOnly",value==="cited"||undefined)}/>
+            {values.citedSourcesOnly&&<span id={`${numberingId}-cited`} className="text-xs font-normal text-fg-secondary">Finds citations added with Cite a source. If you change a source’s author, year or title, cite it again.</span>}
           </div>}
           {([["subjectTerms","Subject index","Sabbath; Shabbat; שבת"],["authorTerms","Author index","Buber, Martin; Buber"]] as const).map(([key,label,example])=>
             <label key={key} className={field}>{label}

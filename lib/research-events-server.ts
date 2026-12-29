@@ -11,6 +11,7 @@ import eventDetails from "@/data/research/event-details.json";
 import christianEvents from "@/data/research/christian-events.json";
 import islamicEvents from "@/data/research/islamic-events.json";
 import latterDaySaintEvents from "@/data/research/latter-day-saint-events.json";
+import worldHistoryEvents from "@/data/research/world-history-events.json";
 import churchHistoryEvents from "@/data/research/church-history-events.json";
 import type {EventDetails,EventInventory} from "./event-inventory";
 import {emptyEvent,timelineCatalog,type CatalogEntry,type TimelineEvent as ProjectEvent} from "./project-timelines";
@@ -18,7 +19,7 @@ import {inventoryEvents} from "./timeline-search";
 
 /** The researched events shown on the timeline. Each batch is added here once the owner has approved it (#695). */
 const details=eventDetails as EventDetails;
-const shown=([eventInventory,jewishEvents,moreJewishEvents,laterJewishEvents,bibleEvents,laterKings,historicalKings,kingsAndProphets,christianEvents,islamicEvents,latterDaySaintEvents,churchHistoryEvents] as EventInventory[])
+const shown=([eventInventory,jewishEvents,moreJewishEvents,laterJewishEvents,bibleEvents,laterKings,historicalKings,kingsAndProphets,christianEvents,islamicEvents,latterDaySaintEvents,churchHistoryEvents,worldHistoryEvents] as EventInventory[])
  .map(({sources,events})=>({sources,events:events.map(e=>details[e.id]?{...e,detail:e.detail??details[e.id].text,refs:[...new Set([...e.refs,...details[e.id].refs])],evidence:[...e.evidence,...(details[e.id].evidence??[])]}:e)}));
 export const shownInventories=():EventInventory[]=>shown;
 
@@ -28,7 +29,7 @@ function events(){
  return known??=new Map([...timelineCatalog.map(e=>({...e,hebrewYear:null,label:"",beforeCreation:false})),...shownInventories().flatMap(inventoryEvents).map(e=>({
   id:e.id,title:e.title,startYear:e.startYear,endYear:e.endYear,approximate:e.approximate,description:e.description,refs:e.refs,
   citation:e.sources.map(s=>s.label).join(" · ")||"Scripture",url:e.sources[0]?.url??null,sourceVersion:"DrashX event research",license:e.sources.length?[...new Set(e.sources.flatMap(s=>s.license??[]))].join(" · ")||"See source attribution":"Original description with Scripture references",rightsEvidence:"Source-specific attribution; original DrashX descriptions",
-  hebrewYear:e.hebrewYear||null,beforeCreation:!!e.beforeCreation,label:e.theology?`${e.tradition} theology`:`${e.tradition}${e.traditional?" · traditional date":""}`,
+  hebrewYear:e.hebrewYear||null,beforeCreation:!!e.beforeCreation,label:e.tradition===null?"World history":e.theology?`${e.tradition} theology`:`${e.tradition}${e.traditional?" · traditional date":""}`,
  }))].map(e=>[e.id,e]));
 }
 /** Any event a project timeline can point to. */

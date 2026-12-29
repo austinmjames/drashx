@@ -20,7 +20,7 @@ import { notFound } from "next/navigation";
 import { BookOpen, ChevronRight, Layers } from "lucide-react";
 import { PublicBreadcrumbs } from "@/app/components/public-breadcrumbs";
 import { JsonLd } from "@/app/components/json-ld";
-import { bookData, bookSeo, traditionBookSeo, relatedBooks, browseCrumbs, breadcrumbsData, chapterSeo, publicMetadata } from "@/lib/public-seo";
+import { browseStaticPaths, bookData, bookSeo, traditionBookSeo, relatedBooks, browseCrumbs, breadcrumbsData, chapterSeo, publicMetadata } from "@/lib/public-seo";
 import { browsePath, categoryBySlug, categoryHasText, childCategories, readPath, resolveBrowsePath } from "@/lib/library";
 import { SECTION_INDEX,listSectionTraditionWorks,sectionReaderHref } from "@/lib/section-reader";
 import { findCatalogBook } from "@/lib/scripture";
@@ -30,6 +30,15 @@ const group = "divide-y divide-border-strong rounded-2xl bg-md-surface-container
 const rowLink = "flex min-h-11 min-w-0 items-center gap-2 rounded-xl px-2 py-1.5 text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 type Params = { params: Promise<{ path?: string[] }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 type Target = Exclude<ReturnType<typeof resolveBrowsePath>, { kind: "missing" }>;
+
+// Every page is built by name. Without this, all of them share one loading shell, and a crawler
+// can be given the title and canonical address of a different page (#822).
+export function generateStaticParams() {
+  return browseStaticPaths().map(path => ({ path }));
+}
+
+// Known pages are ready-made, so there is no loading screen. An unknown address is looked up before anything is sent.
+export const instant = false;
 
 function titleFor(target: Target): string {
   if (target.kind === "index") return "Books";

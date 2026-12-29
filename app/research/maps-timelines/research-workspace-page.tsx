@@ -4,6 +4,7 @@ import {Skeleton} from "@/app/components/skeleton";
 import {researchCatalog} from "@/lib/research-entity-catalog";
 import {entityIdFromSlug} from "@/lib/research-entities";
 import {mapPlaces,type MapRegion} from "@/lib/research-maps";
+import {archaeologicalMapPlaces} from "@/lib/archaeological-map-sites";
 import {historicalEvents} from "@/lib/research-timelines";
 import {findCatalogBook} from "@/lib/scripture";
 import {loadAccountShell} from "@/lib/account-shell";
@@ -17,7 +18,7 @@ import {MapsTimelines} from "./workspace";
 type Props={searchParams:Promise<{place?:string|string[];view?:string|string[]}>;resource?:"map"|"timeline"};
 async function Content({searchParams,resource}:Props){
  const [query,account]=await Promise.all([searchParams,loadAccountShell()]);
- const {entities}=researchCatalog();const places=mapPlaces(entities);
+ const {entities}=researchCatalog();const places=[...mapPlaces(entities),...(resource==="timeline"?[]:archaeologicalMapPlaces())];
  const place=typeof query.place==="string"?entityIdFromSlug(query.place):null;
  const refs=(ids:readonly string[])=>ids.flatMap(id=>{const [code,ch,verse]=id.split("."),book=findCatalogBook(code);return !book?[]:[{id,href:`/read/${book.slug}/${ch}?v=${verse}&resume=0`,label:`${readerBookName(account.readerNaming,book.slug,book.title)} ${ch}:${verse}`}];});
  const events=linkDates(inDateOrder<TimelineEvent&{refs:readonly string[];place:string|null}>([...historicalEvents.map(e=>({id:e.id,title:e.title,startYear:e.startYear,endYear:e.endYear,approximate:"approximate" in e&&e.approximate,traditional:false,tradition:null,period:e.period,description:e.description,placeName:null,place:e.place,sources:[{label:`${e.citation.attribution}, ${e.citation.title}`,url:e.citation.url,license:e.citation.license}],refs:e.refs as readonly string[]})),

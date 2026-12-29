@@ -22,7 +22,7 @@ createRoot(document.getElementById("root")!).render(<main className="mx-auto gri
   <Block name="Sources"><DocumentList project={1} kind="sources" initial={sources} /></Block>
   <Block name="Glossary"><DocumentList project={1} kind="glossary" initial={glossary} /></Block>
   <Block name="Style guide"><DocumentList project={1} kind="style_guide" initial={style} /></Block>
-  <Block name="Outline"><OutlineTool project={1} initial={outline} /></Block>
+  <Block name="Outline"><OutlineTool project={1} slug="synthetic" books={[{ slug: "genesis", title: "Genesis", chapters: 50 }]} initial={outline} /></Block>
   <Block name="Word alignment"><PassagePicker books={[{ slug: "genesis", title: "Genesis", chapters: 50 }]} book="genesis" chapter={1} verse="1" verses={["1", "2"]} /><AlignmentTool project={1} verse={verse} language="he" initial={{ canEdit: true, revision: 1, body: [{ source: verse.original.split(/\s+/u), target: verse.translation.split(/\s+/u), links: [{ id: "w-0", source: [{ start: 0, end: 0 }], target: [{ start: 0, end: 2 }] }] }] }} /></Block>
   <Block name="Translation checks"><ChecksReport title="Genesis 1" editorHref="#" input={{ language: "he", rules: 2, terms: [{ term: "חֶסֶד", language: "he", renderings: ["steadfast love", "kindness"], refs: ["2", "5"] }], consistency: [{ term: "אוֹר", renderings: [{ form: "light", refs: ["Gen 1:3"] }, { form: "brightness", refs: ["Gen 1:4"] }] }],
     verses: [{ label: "1", original: true, base: "In the beginning God created the heaven and the earth.", translation: verse.translation, edited: true }, { label: "2", original: true, base: "", translation: "", edited: false }, { label: "3", original: true, base: "Light", translation: "Light", edited: false }] }} /></Block>
