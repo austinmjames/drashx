@@ -11,6 +11,7 @@ import {verifyStagedNotifications} from "./staging-notifications-qa.mjs";
 import {verifyStagedStatus} from "./staging-status-qa.mjs";
 import {verifyStagedRelease} from "./staging-release-qa.mjs";
 import {verifyStagedDec29,verifyStagedJobPreview} from "./staging-dec29-qa.mjs";
+import {verifyStagedDec29Rest} from "./staging-dec29-rest-qa.mjs";
 import {verifySettledPhoneCommentary} from "./staging-qa-layout.mjs";
 // Local or GitHub-hosted execution. No static bypass URL, no secrets printed.
 // Vercel Trusted Sources validates short-lived OIDC tokens issued to this exact workflow.
@@ -132,6 +133,7 @@ try{
    if(process.env.DRASHX_QA_START_FROM==="true")await verifyStagedStartFrom(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`,part=>{step=`${width} Start from a translation, ${part}`;});
    if(process.env.DRASHX_QA_RELEASE==="true")await verifyStagedRelease(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`,part=>{step=`${width} Release #768, ${part}`;});
    if(dec29){step=`${width} Release #818`;for(const [name,error] of await verifyStagedDec29(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`))miss(width,name,error);}
+   if(process.env.DRASHX_QA_DEC29_REST==="true"){step=`${width} Rest of release #818`;for(const [name,error] of await verifyStagedDec29Rest(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`))miss(width,name,error);}
    if(process.env.DRASHX_QA_STATUS==="true")await verifyStagedStatus(page,origin,width,part=>{step=`${width} Followed status, ${part}`;});
    if(process.env.DRASHX_QA_NOTIFICATIONS==="true")await verifyStagedNotifications(page,origin,width,part=>{step=`${width} Notifications, ${part}`;});
    // Neither needs the avatar maker, so neither depends on the icon check.

@@ -6,7 +6,7 @@ import {readFile} from "node:fs/promises";
 // workflow run, and removes both. No setting is switched on or off. (#818)
 const runName=/^\d{1,20}(-\d{1,3})?$/;
 
-function tools(page,width){
+export function tools(page,width){
  return {
   say:text=>console.log(`${width}: ${text}`),
   /** Waits, and says in fixed words what never came: the workflow log holds nothing else about the page. */
@@ -86,10 +86,9 @@ export async function verifyNotebooks(page,origin,width,title){
  }finally{if(made)await remove().then(()=>say("private note removed after a failure"),()=>console.error(`${width}: private note "${title}" may remain in the synthetic account`));}
 }
 
-/** One commentary note with a verse that does not exist: warned about, corrected, then restored from history. */
-export async function verifyPreflightAndHistory(page,origin,width,title,place){
- const {say,see,fits,touch}=tools(page,width),{slug,book,chapter,verse,osis}=place,home=`${origin}/projects/${slug}`,reader=`${home}/commentary/${book.slug}/${chapter}`,main=page.getByRole("main");
- const wrong=`${book.title} ${chapter}:99`,first=`First ${title}`,second=`Corrected ${title}`,failures=[];let made=false;
+/** The synthetic note named `title` at one verse, and the export preview of its chapter. */
+export function noteDesk(page,origin,width,title,place){
+ const {see,fits}=tools(page,width),{slug,book,chapter,verse,osis}=place,home=`${origin}/projects/${slug}`,reader=`${home}/commentary/${book.slug}/${chapter}`,main=page.getByRole("main");
  const open=async()=>{
   await page.goto(reader);const article=page.locator(`article[id='${osis}.${chapter}.${verse}']`);await see(article,"the project chapter");
   const pane=width<768?page.getByRole("dialog",{name:"Commentary",exact:true}):page.getByRole("complementary",{name:"Commentary panel"});
@@ -119,6 +118,13 @@ export async function verifyPreflightAndHistory(page,origin,width,title,place){
   await main.getByRole("button",{name:"Build preview",exact:true}).click();await see(main.getByRole("status").filter({hasText:/PDF preview ready/}),"the PDF preview",60000);
   await see(main.getByRole("link",{name:/Download (standard|KDP hardcover) PDF/}),"the PDF download");await fits("the export page");
  };
+ return {home,reader,main,open,note,act,write,remove,pick,preview};
+}
+
+/** One commentary note with a verse that does not exist: warned about, corrected, then restored from history. */
+export async function verifyPreflightAndHistory(page,origin,width,title,place){
+ const {say,see,fits,touch}=tools(page,width),{slug,book,chapter,verse,osis}=place,{home,reader,main,open,note,act,write,remove,preview}=noteDesk(page,origin,width,title,place);
+ const wrong=`${book.title} ${chapter}:99`,first=`First ${title}`,second=`Corrected ${title}`,failures=[];let made=false;
  const warned=main.getByRole("listitem").getByRole("link",{name:new RegExp(wrong+"\\b")});
  const part=async(name,check)=>{try{await check();}catch(error){failures.push([name,error]);}};
  try{
