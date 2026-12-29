@@ -86,6 +86,22 @@ export async function verifyNotebooks(page,origin,width,title){
  }finally{if(made)await remove().then(()=>say("private note removed after a failure"),()=>console.error(`${width}: private note "${title}" may remain in the synthetic account`));}
 }
 
+/** The one earlier version whose wording holds all of `marks`, opened and compared. Found by its text, never by its place in the list. */
+export async function ownVersion(list,verse,marks,what){
+ const rows=list.locator("li").filter({hasText:"Commentary, changed"}).filter({hasText:new RegExp(`(Verse |:)${verse}(?!\\d)`)}),found=[];
+ await rows.first().waitFor().catch(()=>assert.fail(`${what} did not appear`));const count=await rows.count();assert(count<=30,"too many earlier versions to look through");
+ for(let i=0;i<count;i++){
+  const row=rows.nth(i);if(!await row.locator("details").evaluate(x=>x.open))await row.locator("summary").click();
+  await row.getByRole("status",{name:"Loading this version"}).waitFor({state:"detached"});await row.locator("del, ins").or(row.getByText(/^(This matches the current wording|Only the formatting or settings changed)\.$/)).first().waitFor().catch(()=>assert.fail(`a comparison for ${what} did not load`));
+  // Without the added words, this is the earlier wording.
+  const earlier=await row.evaluate(x=>{const copy=x.cloneNode(true);for(const added of copy.querySelectorAll("ins, .sr-only"))added.remove();return copy.textContent.replace(/\s+/g," ");});
+  if(marks.every(mark=>earlier.includes(mark)))found.push(i);
+ }
+ assert.equal(found.length,1,`${found.length} versions match ${what}, so nothing was restored`);
+ // Closes the others, so that only this one offers a restore.
+ for(let i=0;i<count;i++)if(i!==found[0])await rows.nth(i).locator("summary").click();
+ return rows.nth(found[0]);
+}
 /** The new wording is on screen before it is stored, so this waits for the answer to the save itself. */
 export async function saved(page,act){
  const [answer]=await Promise.all([page.waitForResponse(r=>r.request().method()==="POST"&&!!r.request().headers()["next-action"]).catch(()=>null),act()]);
@@ -152,10 +168,9 @@ export async function verifyPreflightAndHistory(page,origin,width,title,place){
    }
    // The chapter above loads after the page does and moves everything once.
    await page.waitForTimeout(1500);await touch(link,"Version history");await link.first().click();await page.waitForURL(url=>url.pathname.endsWith("/tools/history")&&url.searchParams.get("chapter")===String(chapter)).catch(()=>assert.fail("version history did not open for this chapter"));
-   const list=page.getByRole("region",{name:"Earlier versions"});await see(list,"earlier versions");const version=list.locator("li").filter({hasText:"Commentary, changed"}).first();await see(version,"the earlier commentary");
-   await version.locator("summary").click();await see(version.locator("del, ins"),"the comparison");await see(version.getByText(/:99/),"the earlier wording");
+   const list=page.getByRole("region",{name:"Earlier versions"});await see(list,"earlier versions");
    // Restoring writes, so the version must be this run's own note, never someone else's newer change.
-   const earlier=await version.evaluate(row=>{const copy=row.cloneNode(true);for(const added of copy.querySelectorAll("ins, .sr-only"))added.remove();return copy.textContent.replace(/\s+/g," ");});assert(earlier.includes(first)&&earlier.includes(wrong),"the newest commentary version is not this run’s note, so nothing was restored");
+   const version=await ownVersion(list,verse,[first,wrong],"this run’s earlier commentary");await see(version.locator("del, ins"),"the comparison");
    await fits("version history");
    await version.getByRole("button",{name:"Restore version"}).click();const ask=page.getByRole("dialog",{name:"Restore this version?"}).or(page.getByRole("alertdialog",{name:"Restore this version?"}));await see(ask,"the restore question");
    await ask.getByRole("button",{name:"Restore version"}).click();await see(page.getByText("Version restored."),"the restore message");

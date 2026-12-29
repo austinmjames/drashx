@@ -32,7 +32,9 @@ if(verifyNavAvatar&&process.env.DRASHX_QA_PROJECT_ICON!=="true")throw Error("Nav
 let step="OIDC authentication",browser;
 // Checks that may fail without hiding the ones after them. The run still fails at the end.
 const missed=[],miss=(width,name,error)=>{missed.push(name);console.error(`${width}: ${name} FAILED. Reason: ${safeReason(error)}`);};
-const dec29=process.env.DRASHX_QA_DEC29==="true";
+const dec29=process.env.DRASHX_QA_DEC29==="true",dec29Rest=process.env.DRASHX_QA_DEC29_REST==="true";
+// One needs project tools off, the other on, in its own disposable projects.
+if(dec29&&dec29Rest)throw Error("Tick verify_dec29 or verify_dec29_rest, never both");
 try{
  const issuer=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL??"https://invalid.invalid");
  if(issuer.protocol!=="https:"||!(issuer.hostname==="token.actions.githubusercontent.com"||issuer.hostname.endsWith(".actions.githubusercontent.com"))||issuer.username||issuer.password||!process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN)throw Error("Missing trusted GitHub OIDC environment");
@@ -133,7 +135,7 @@ try{
    if(process.env.DRASHX_QA_START_FROM==="true")await verifyStagedStartFrom(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`,part=>{step=`${width} Start from a translation, ${part}`;});
    if(process.env.DRASHX_QA_RELEASE==="true")await verifyStagedRelease(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`,part=>{step=`${width} Release #768, ${part}`;});
    if(dec29){step=`${width} Release #818`;for(const [name,error] of await verifyStagedDec29(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`))miss(width,name,error);}
-   if(process.env.DRASHX_QA_DEC29_REST==="true"){step=`${width} Rest of release #818`;for(const [name,error] of await verifyStagedDec29Rest(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`))miss(width,name,error);}
+   if(dec29Rest){step=`${width} Rest of release #818`;for(const [name,error] of await verifyStagedDec29Rest(page,origin,width,`${process.env.GITHUB_RUN_ID}-${process.env.GITHUB_RUN_ATTEMPT}`))miss(width,name,error);}
    if(process.env.DRASHX_QA_STATUS==="true")await verifyStagedStatus(page,origin,width,part=>{step=`${width} Followed status, ${part}`;});
    if(process.env.DRASHX_QA_NOTIFICATIONS==="true")await verifyStagedNotifications(page,origin,width,part=>{step=`${width} Notifications, ${part}`;});
    // Neither needs the avatar maker, so neither depends on the icon check.

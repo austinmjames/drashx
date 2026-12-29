@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
-import {noteDesk,saved,tools,verifyPreflightAndHistory} from "./staging-dec29-qa.mjs";
+import {noteDesk,ownVersion,saved,tools,verifyPreflightAndHistory} from "./staging-dec29-qa.mjs";
 
 // Runs only inside the existing trusted, exact-deployment staging QA workflow with its synthetic writer, and only when
 // verify_dec29_rest is ticked. Needs staging-dec29-fixture.sql first and staging-dec29-cleanup.sql after: everything written
@@ -55,15 +55,15 @@ export async function verifyChapterJump(page,origin,width,slug){
 }
 
 /** A new project that starts at one chapter. The cleanup deletes it: the app itself cannot. */
-export async function verifyStarter(page,origin,width){
- const {say,see,fits}=tools(page,width),title=`QA 818 starter ${width}`;
+export async function verifyStarter(page,origin,width,run){
+ const {say,see,fits}=tools(page,width),title=`QA 818 starter ${run.replace("-"," ")} ${width}`;
  await page.goto(origin+"/projects/new");const name=page.getByLabel("Project name",{exact:true});await see(name,"the new project form");await name.fill(title);
  await page.getByRole("button",{name:"Choose a chapter",exact:true}).click();const dialog=page.getByRole("dialog",{name:"Choose a starting chapter",exact:true}),search=dialog.getByRole("searchbox",{name:"Find a book or chapter"});
  await see(search,"the chapter picker");await search.fill("Genesis 51");await see(dialog.getByText(/No matching chapter/),"the empty result for a chapter that does not exist");
  await search.fill("Genesis 2");const choice=dialog.getByRole("button",{name:"Genesis 2",exact:true});await see(choice,"Genesis 2");await fits("the chapter picker");await choice.click();
  await see(page.getByRole("button",{name:"Genesis 2",exact:true}),"the chosen chapter");assert.equal(await name.inputValue(),title,"choosing a chapter lost the project name");
  await page.getByRole("button",{name:"Create project",exact:true}).click();
- await page.waitForURL(url=>/^\/projects\/qa-818-starter-\d+(-\d+)?\/commentary\/genesis\/2$/.test(url.pathname),{timeout:30000}).catch(()=>assert.fail("the new project did not open at Genesis 2"));
+ await page.waitForURL(url=>url.pathname===`/projects/qa-818-starter-${run}-${width}/commentary/genesis/2`,{timeout:30000}).catch(()=>assert.fail("the new project did not open at Genesis 2"));
  await see(page.getByRole("button",{name:/^Open commentary for .*2:1$/}),"Genesis 2:1 in the new project");
  const slug=new URL(page.url()).pathname.split("/")[2];assert.equal(await page.getByRole("link",{name:"Invite collaborators",exact:true}).first().getAttribute("href").catch(()=>null),`/projects/${slug}?tab=people&openInvite=1#project-invites`,"the invitation link of a new project");await fits("the new project");
  await page.goto(`${origin}/projects/${slug}`);await see(page.getByRole("heading",{level:1}),"the new project’s page");await page.waitForTimeout(quiet);assert.equal(await reminder(page).count(),0,"a project made a moment ago already got the reminder");
@@ -73,21 +73,21 @@ export async function verifyStarter(page,origin,width){
 /** Restoring is refused when the note changed after the version was opened, and offered to nobody who may only read. */
 export async function verifyHistoryLimits(page,origin,width,title,slug,viewer){
  const {say,see,fits}=tools(page,width),desk=noteDesk(page,origin,width,title,place(slug)),history=on=>`${origin}/projects/${on}/tools/history?book=genesis&chapter=1`;
- const newest=on=>on.getByRole("region",{name:"Earlier versions"}).locator("li").filter({hasText:"Commentary, changed"}).first();
+ const versions=on=>on.getByRole("region",{name:"Earlier versions"});
  const first=`Oldest ${title}`,second=`Middle ${title}`,third=`Newest ${title}`;
  const pane=await desk.open();await pane.getByRole("button",{name:"Add commentary",exact:true}).first().click();const heading=pane.getByLabel("Title",{exact:true});await see(heading,"the title of a new note");await heading.fill(title);await desk.write(pane,first);
  await desk.act(await desk.open(),"Edit commentary");await desk.write(await paneOf(page,width),second);
  const other=await page.context().newPage();other.setDefaultTimeout(16000);
  try{
-  await other.goto(history(slug));const row=newest(other);await see(row,"the earlier version in a second tab");await row.locator("summary").click();await see(row.locator("del, ins"),"the comparison in a second tab");const words=(await row.innerText()).replace(/\s+/g," ");assert(words.includes("Oldest")&&words.includes(title),"the newest version is not this run’s note");
+  await other.goto(history(slug));const row=await ownVersion(versions(other),1,[first],"this run’s earlier version in a second tab");
   await desk.act(await desk.open(),"Edit commentary");await desk.write(await paneOf(page,width),third);
   await row.getByRole("button",{name:"Restore version"}).click();const ask=other.getByRole("dialog",{name:"Restore this version?"}).or(other.getByRole("alertdialog",{name:"Restore this version?"}));await see(ask,"the restore question");await ask.getByRole("button",{name:"Restore version"}).click();
   await see(row.getByText("This entry changed after you opened this version. Nothing was replaced."),"the refusal of an outdated restore");
   await see(desk.note(await desk.open()).filter({hasText:third}),"the newer wording, still there after the refusal");
  }finally{await other.close();}
- await page.goto(history(viewer));const row=newest(page);
- if(await row.waitFor({timeout:12000}).then(()=>true,()=>false)){
-  await row.locator("summary").click();await see(row.getByText("Only its author or a project admin can restore this."),"why a reader cannot restore");assert.equal(await row.getByRole("button",{name:"Restore version"}).count(),0,"a reader is offered Restore version");await fits("version history for a reader");
+ await page.goto(history(viewer));
+ if(await versions(page).waitFor({timeout:12000}).then(()=>true,()=>false)){
+  const row=await ownVersion(versions(page),3,["Before, synthetic note 3"],"the fixture’s earlier version");await see(row.getByText("Only its author or a project admin can restore this."),"why a reader cannot restore");assert.equal(await row.getByRole("button",{name:"Restore version"}).count(),0,"a reader is offered Restore version");await fits("version history for a reader");
   say("outdated restore refused, and a reader can look but not restore PASS");
  }else{
   await see(page.getByRole("heading",{name:"Page not found",exact:true}),"version history or its missing page for a reader");
@@ -124,11 +124,11 @@ export async function verifyFullPdf(page,origin,width,title,slug){
 
 /** Signed in. Every part runs even if an earlier one failed; returns [part, error] for each failure. */
 export async function verifyStagedDec29Rest(page,origin,width,run){
- assert.match(String(run??""),/^\d{1,20}(-\d{1,3})?$/,"a workflow run is needed to name what this writes");
+ assert.match(String(run??""),/^\d{1,20}-\d{1,3}$/,"a workflow run is needed to name what this writes");
  const slug=`qa-818-${width}`,viewer="qa-818-viewer",title=part=>`QA818${part} ${run} ${width}`,failures=[],{see}=tools(page,width);
  await page.goto(`${origin}/projects/${slug}?tab=people`);await see(page.getByRole("heading",{level:1,name:`QA 818 ${width}`}),"the disposable project (run staging-dec29-fixture.sql first)");
  for(const [name,check] of [
-  ["menu avatar",()=>verifyNavAvatar(page,origin,width,slug)],["project next steps",()=>verifyMilestone(page,origin,width,slug,viewer)],["chapter jump",()=>verifyChapterJump(page,origin,width,slug)],["starting chapter",()=>verifyStarter(page,origin,width)],
+  ["menu avatar",()=>verifyNavAvatar(page,origin,width,slug)],["project next steps",()=>verifyMilestone(page,origin,width,slug,viewer)],["chapter jump",()=>verifyChapterJump(page,origin,width,slug)],["starting chapter",()=>verifyStarter(page,origin,width,run)],
   ["history restore",()=>verifyPreflightAndHistory(page,origin,width,title("a"),place(slug))],["history limits",()=>verifyHistoryLimits(page,origin,width,title("b"),slug,viewer)],["full PDF",()=>verifyFullPdf(page,origin,width,title("c"),slug)],
  ])await Promise.resolve().then(check).then(more=>failures.push(...(more??[])),error=>failures.push([name,error]));
  return failures;
