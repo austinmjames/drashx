@@ -1,3 +1,5 @@
+import {EntryClaims} from "../entry-claims";
+import {encyclopediaEntry,encyclopediaIdFromSlug,encyclopediaHref} from "@/lib/encyclopedia";
 import { PageHeader } from "@/app/components/page-header";
 import { DisclosureSummary } from "@/app/components/disclosure-summary";
 import { pageFrame } from "@/app/components/page-frame";
@@ -20,7 +22,10 @@ const size=24,nav=actionButtonClass("tonal");
 
 type Props={params:Promise<{entityId:string}>;searchParams:Promise<{page?:string|string[]}>};
 export async function generateMetadata({params}:Props){
- const entity=readResearchEntity(entityIdFromSlug((await params).entityId));
+ const slug=(await params).entityId;
+ const standalone=encyclopediaEntry(encyclopediaIdFromSlug(slug));
+ if(standalone)return noindexPublicMetadata(standalone.name+" · DrashX", "Explore a sourced encyclopedia entry.",encyclopediaHref(standalone.id));
+ const entity=readResearchEntity(entityIdFromSlug(slug));
  if(!entity)return unavailablePublicMetadata("Biblical entity unavailable · DrashX");
  const name=researchNameLabel(entity.name);
  return noindexPublicMetadata(name+" · DrashX", "Explore public biblical references for "+name+".",entityHref(entity.id));
@@ -28,14 +33,21 @@ export async function generateMetadata({params}:Props){
 async function Content({params,searchParams}:Props){
  await connection();
  const [{entityId},query,account]=await Promise.all([params,searchParams,loadAccountShell()]);
+ const standalone=encyclopediaEntry(encyclopediaIdFromSlug(entityId));
+ if(standalone){
+  if(query.page!==undefined)notFound();
+  return <main className={pageFrame()}><PageHeader title={standalone.name} back={{href:"/research/people-places",label:"Back to Encyclopedia"}}/><EntryClaims entry={standalone}/></main>;
+ }
  const entity=readResearchEntity(entityIdFromSlug(entityId));if(!entity)notFound();
+ const enrichment=encyclopediaEntry(entity.id);
  const page=query.page===undefined?1:typeof query.page==="string"&&/^[1-9][0-9]{0,3}$/.test(query.page)?Number(query.page):0;
  if(page<1||page>Math.max(1,Math.ceil(entity.references.length/size)))notFound();
  const {sources}=researchCatalog();
  const path=entityHref(entity.id),geo=entity.geography,extra=additionalJerusalemPoint(entity);
  const refs=entity.references.slice((page-1)*size,page*size);
  return <main className={pageFrame()}>
-  <PageHeader title={researchNameLabel(entity.name)} back={{href:"/research/people-places",label:"Back to People and places"}}><p className="text-sm text-fg-secondary">{entity.description||entity.region||entity.sourceType||(entity.kind==="place"?"Biblical place":"Biblical person/group")}</p></PageHeader>
+  <PageHeader title={researchNameLabel(entity.name)} back={{href:"/research/people-places",label:"Back to Encyclopedia"}}><p className="text-sm text-fg-secondary">{entity.description||entity.region||entity.sourceType||(entity.kind==="place"?"Biblical place":"Biblical person/group")}</p></PageHeader>
+  {enrichment&&<EntryClaims entry={enrichment}/>}
   <section className="grid gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4" aria-label="Source names">
    {entity.aliases.length>0&&<div><h2 className="text-sm font-medium">Recorded names and variants</h2><p className="mt-1 text-sm [overflow-wrap:anywhere]">{entity.aliases.filter(alias=>alias!=="[ ]").map((alias,index)=><span key={alias+index}>{index>0?" · ":""}<bdi>{researchNameLabel(alias)}</bdi></span>)}</p></div>}
    {entity.forms.length>0&&<div><h2 className="text-sm font-medium">Original-language forms</h2><ul className="mt-1 flex flex-wrap gap-2">{entity.forms.map(form=><li key={form.lang+form.text} lang={form.lang} dir={form.lang==="he"?"rtl":"ltr"} className={"rounded-lg bg-surface px-2 py-1 text-lg [overflow-wrap:anywhere] "+(form.lang==="he"?"font-hebrew":"font-greek")}>{form.text}</li>)}</ul></div>}
