@@ -50,8 +50,11 @@ async function LoginForm({
           are accepted after you agree to the current Terms and Privacy Policy.
         </p>
       ) : null}
+      {notice === "confirmed" ? (
+        <p role="status" className="text-sm leading-6 text-fg-secondary">Email confirmed. Please log in to continue.</p>
+      ) : null}
       {error === "confirm-failed" ? (
-        <LegalFormError>That confirmation link did not work. Log in if you already confirmed, or request a new confirmation email.</LegalFormError>
+        <LegalFormError>We couldn’t sign you in automatically. If you confirmed your email, log in below. Otherwise, request a new confirmation email.</LegalFormError>
       ) : null}
       <SocialAuthOptions providers={providers} source="login" next={next} error={params.social}/>
       <LoginFields next={next} initialError={error === "credentials" ? "credentials" : null} recoveryAvailable={!!currentRecoveryConfiguration()} />

@@ -12,6 +12,10 @@ import { absoluteUrl } from "../lib/public-seo.ts";
 const port = process.env.DRASHX_TEST_PORT ?? "4581", root = "http://127.0.0.1:" + port, shots = process.env.DRASHX_SHOT_DIR;
 const audiences = Object.keys(audiencePages).map(name => "/for/" + name), paths = ["/guides", ...guides.map(guide => guidePath(guide.slug)), ...audiences];
 const text = value => value.replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, " ");
+/** What a reader sees for a block of guide text: no bold, italic or link marks. */
+const plain = value => value.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*+/g, "").replace(/\s+/g, " ");
+const joined = value => value.replace(/\s/g, "");
+const shown = block => (typeof block === "string" ? [block] : block.list ?? block.quote ?? [...block.table.head, ...block.table.rows.flat()]).map(plain);
 const app = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", port], { env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1", DRASHX_PUBLIC_METRICS_ENABLED: "0" }, stdio: ["ignore", "ignore", "pipe"] });
 let browser, log = ""; app.stderr.on("data", chunk => { log += chunk; });
 try {
@@ -28,8 +32,10 @@ try {
     if (guide) {
       const crumbs = kind("BreadcrumbList").itemListElement;
       assert.equal(crumbs.at(-1).item, absoluteUrl(path)); assert.equal(kind("Article").headline, guide.title);
-      for (const value of [...guide.opening, ...guide.sections.flatMap(section => [section.title, ...section.body, ...(section.steps ?? [])]), guide.example.note, ...guide.questions.flatMap(item => [item.question, item.answer]), ...crumbs.map(item => item.name)]) assert(words.includes(value), `${path} shows without JavaScript: ${value}`);
+      for (const value of [guide.title, "By DrashX", ...(guide.deck ? [guide.deck] : []), ...guide.opening, ...guide.sections.flatMap(section => [section.title, ...section.body.flatMap(shown), ...(section.steps ?? [])]), ...(guide.example ? [guide.example.note] : []), ...guide.questions.flatMap(item => [item.question, item.answer]), ...crumbs.map(item => item.name)]) assert(joined(words).includes(joined(value)), `${path} shows without JavaScript: ${value}`);
       assert(words.split(" ").length > 500, path + " has real length");
+      assert(!/\*\*|\]\(|Publishing details|Target search|Word count/.test(words), path + " shows no raw marks or publishing details");
+      for (const [, href] of JSON.stringify(guide).matchAll(/\]\((\/[^)]*)\)/g)) { assert(main.includes(`href="${href}"`), href); assert((await fetch(root + href)).ok, href + " opens"); }
     } else if (path === "/guides") for (const item of guides) assert(main.includes(`href="${guidePath(item.slug)}"`), item.slug);
     else {
       assert.equal(kind("WebApplication").url, absoluteUrl(path)); assert.equal(kind("WebApplication").offers.price, "0");
@@ -39,6 +45,7 @@ try {
   }
   const only = (slug, pattern) => { const guide = guides.find(item => item.slug.includes(slug)); assert(guide); assert(!pattern.test(JSON.stringify(guide)), slug + " keeps to its own texts"); };
   only("sefer", /New Testament|Greek|Gospel|Christ|Old Testament|Jesus|ArtScroll|Quran/i); only("lectio", /Book of Mormon|Quran|parash|Latter-day/i); only("come-follow", /Quran|parash|Mass\b|Catholic/i);
+  for (const slug of ["sermon", "word-study", "grandchildren"]) only(slug, /Book of Mormon|Quran|parash|Latter-day|Catholic|\bMass\b/i);
   assert(!/ArtScroll/i.test(JSON.stringify([guides, audiencePages])));
   assert.equal((await fetch(root + "/guides/not-a-guide")).status === 200 && !/noindex/.test(await (await fetch(root + "/guides/not-a-guide")).text()), false, "an unknown guide is not indexable");
   console.log(paths.length + " pages: content, metadata, structured data and sitemap PASS");
@@ -59,12 +66,13 @@ try {
         const next = new URL(await start.getAttribute("href"), root).searchParams.get("next");
         assert.match(next, new RegExp(`^/projects/new\\?.*book=${guide.start.book}.*chapter=${guide.start.chapter}`));
       }
+      for (const table of await page.locator("main table").all()) assert.equal((await table.locator("thead").boundingBox()).height > 20, width >= 640, `${path} column headings at ${width}`);
       if (path !== "/guides") {
         const summary = page.locator("details summary").first(); await summary.focus(); await page.keyboard.press("Enter");
         assert(await page.locator("details p").first().isVisible(), path + " opens with the keyboard");
         assert((await summary.boundingBox()).height >= 44);
       }
-      if (shots && ["/guides", "/for/authors", guidePath(guides[4].slug)].includes(path)) { await page.evaluate(() => { for (const image of document.images) image.loading = "eager"; }); await page.waitForLoadState("networkidle"); await page.screenshot({ path: `${shots}/${path.slice(1).replaceAll("/", "-")}-${width}.png`, fullPage: true }); }
+      if (shots && ["/guides", "/for/authors", ...guides.slice(4).map(item => guidePath(item.slug))].includes(path)) { await page.evaluate(() => { for (const image of document.images) image.loading = "eager"; }); await page.waitForLoadState("networkidle"); await page.screenshot({ path: `${shots}/${path.slice(1).replaceAll("/", "-")}-${width}.png`, fullPage: true }); }
     }
     assert.deepEqual(errors, [], width + " no page errors"); await context.close();
     console.log(`${width}px ${colorScheme} PASS`);

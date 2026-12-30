@@ -2,7 +2,35 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
-## Not yet released (1.0.14 candidate)
+## Not yet released
+
+### Three new writing guides
+AUS-282: guides for turning sermon notes into a book, doing a Bible word study and writing a family Scripture book for grandchildren, using the approved articles, metadata and questions. Every guide now carries a "By DrashX" line. Tables stack into rows on a phone. Sitemap entries come from the guide list.
+
+### Shared help examples
+AUS-283: the user guide, import guide and commentary template use Hebrew Bible examples only. Supported collections and book codes are unchanged.
+
+### Research pages in search results
+AUS-253 (#826): search engines may list Resources, Topics, Maps, Timeline and 21 topic, person and place pages, each with its own title, description and canonical address in a separate sitemap. Searches and filters on those pages stay out of the index. 595 books and chapters link to the pages that cite them.
+
+### Compare translations
+AUS-290 (#170): a new Resources page lines up two to four versions of a chapter by verse, including the Hebrew or Greek and the Arabic, German, Spanish and French Bibles. Columns on larger screens, stacked verses on phones. The address keeps the passage and the versions. Verse pages link to it.
+
+### Site-wide UX audit: project maps and timelines
+AUS-266 (#332): 71 pages checked signed out (light) and signed in (dark) at 390 and 1280px, plus the menus on 25 main pages and the create, edit and save flows. Project maps and Project timelines now put the add button in the page title row like the other project pages, with one plain empty message in place of an empty side panel, and both go back to the project. After creating, saving or canceling, keyboard focus moves to the next useful control where it used to be lost. A map with no points or routes no longer shows empty headings. No database change. Verified with the maps and timeline browser checks at 320, 390, 768 and 1280px, 233 package checks and a production build.
+
+### Word and EPUB checks, and editable layout templates
+AUS-238 (#200, #199, #332): Word and EPUB downloads already looked for references to verses that do not exist, links to deleted or excluded articles, footnote markers with no footnote, and books with nothing to print, but never showed the result. They now list them with links to each place, as the PDF preview does. A saved layout template can be renamed, and after changing its settings one button updates it, with Undo. Templates stay behind the project tools switch. No database change. Verified with `scripts/verify-export-checks-browser.mjs` (owner and viewer, 390, 768 and 1280px), 233 package checks and a production build.
+
+### Reliable signup confirmation and simpler resend
+AUS-293 (#864): support direct signup token-hash links, preserve exact passage returns, and offer an inline resend after explicit unconfirmed-password feedback. Local build, 233 checks and synthetic mobile and desktop browser QA passed. Real delayed email, protected staging, and the separately scoped signup-template activation remain to verify.
+
+## 1.0.14 — December 30, 2026 (live)
+
+Released in #860 after protected staging and cleanup, then production checks. [GitHub Release v1.0.14](https://github.com/austinmjames/drashx/releases/tag/v1.0.14) matches the verified production commit. Individual work and link sharing are enabled; no work was automatically published. No new migration, billing or tracking change.
+
+### Full-library scripture search
+AUS-288: responsive full-text search, paginated results and exact verse links passed protected and live checks. Guest project-access denial was verified.
 
 ### Private notes beside the text
 AUS-296 (AUS-235): signed-in readers have a Notes tab next to Commentary and Research. It lists their own notebook notes that name the selected verse, then the rest of the chapter, whichever spelling of the book the note uses. A note can be written, changed or deleted there; one without a title takes its first line. A note in progress is kept through tab, verse, panel and chapter changes, a dot on the tab marks it, and closing or reloading the page warns first. The notebook page uses the same editor. In a narrow panel the unselected tabs are icons. Open: third pane (AUS-297), map and timeline in the main pane (AUS-298), and QA and release. Guest notes are AUS-292.
@@ -11,10 +39,10 @@ AUS-296 (AUS-235): signed-in readers have a Notes tab next to Commentary and Res
 AUS-295 (AUS-235): the reader's side panel and phone sheet have a Research tab next to Commentary. For the selected verse it lists people and places, timeline events with whose dating they follow, and related passages, each opening in place without leaving the verse. The panel can be resized by dragging or with the arrow keys; its width and the last tab are kept on the device. An unsaved note stays while the reader looks something up, and leaving from the Research tab still asks first. Beside the text, the tabs stay visible while writing; on phones the editor still covers them. Open: third pane (AUS-297), map and timeline in the main pane (AUS-298), and QA and release.
 
 ### Faster first full-library English scripture search
-AUS-267 (#858): build a compact server-side normalized index from the bundled public corpus so a cold unfiltered English search can avoid loading every source book. Original text, verse order, pagination and exact fallback behavior stay unchanged. Scoped and original-language searches use the existing matcher; no user queries are retained. Local parity, cold-start measurements, build-file tracing and required CI passed; protected QA pending. No field latency or cost-savings claim.
+AUS-267 (#858): build a compact server-side normalized index from the bundled public corpus so a cold unfiltered English search can avoid loading every source book. Original text, verse order, pagination and exact fallback behavior stay unchanged. Scoped and original-language searches use the existing matcher; no user queries are retained. Local parity, cold-start measurements, build-file tracing, protected QA and live checks passed. No field latency or cost-savings claim.
 
 ### Static approved share card and clean link
-AUS-273 (#859): one action copies the approved PNG and clean URL, including a rich representation for compatible editors; download and copy-link alternatives remain available. The card is fetched fresh and unavailable or withdrawn copies fail closed. Local clipboard read-back, real download, four responsive widths and visibility tests passed. The social publication controls remain disabled; protected positive checks and separate activation are still required. Substack paste behavior and physical iOS have not been verified.
+AUS-273 (#859): one action copies the approved PNG and clean URL, including a rich representation for compatible editors; download and copy-link alternatives remain available. The card is fetched fresh and unavailable or withdrawn copies fail closed. Local clipboard read-back, real download, four responsive widths and visibility tests passed. Protected positive checks and cleanup passed; approved work and link sharing are now enabled. Substack paste behavior and physical iOS have not been verified.
 
 ## 1.0.13 — December 30, 2026 (live)
 
