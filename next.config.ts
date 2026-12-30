@@ -94,6 +94,13 @@ const nextConfig: NextConfig = {
     "/read/[book]/[chapter]/[verse]": ["./data/texts/**/*"],
     "/share/[book]/[chapter]/[verse]/card.png": ["./data/texts/**/*"],
   },
+  // The card renderer's broad file tracing must not carry the search-only generated corpus.
+  outputFileTracingExcludes: {
+    "/people/\\[handle\\]/card.png": ["./server-data/scripture-search-en-v1.json.gz"],
+    "/published-projects/\\[publicId\\]/card.png": ["./server-data/scripture-search-en-v1.json.gz"],
+    "/published-works/\\[publicId\\]/card.png": ["./server-data/scripture-search-en-v1.json.gz"],
+    "/shared-works/\\[publicId\\]/card.png": ["./server-data/scripture-search-en-v1.json.gz"],
+  },
   turbopack: {
     rules: {
       "*.css": {

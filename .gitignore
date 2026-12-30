@@ -36,6 +36,8 @@ yarn-error.log*
 
 # downloaded source texts (normalized JSON under data/texts is committed)
 /data/cache/
+/server-data/scripture-search-en-v1.json.gz
+/server-data/scripture-search-en-v1.json.gz.tmp
 
 # vercel
 .vercel
