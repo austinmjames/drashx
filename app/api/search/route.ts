@@ -4,7 +4,8 @@ import {searchPublicSections} from "@/lib/section-reader";
 import { isJsonRequest, readSmallJson, RequestBodyTooLarge } from "@/lib/request-json";
 import { createClient, currentUser } from "@/lib/supabase/server";
 import { chapterDestination } from "@/lib/reader-navigation";
-import { findCatalogBook, publicReferenceVerse, searchPublicVerseText, searchPublicVersePage } from "@/lib/scripture";
+import { findCatalogBook, publicReferenceVerse, searchPublicVerseText } from "@/lib/scripture";
+import {searchPublicVersePageWithIndex} from "@/lib/public-scripture-search-index";
 import { typedProjectReference } from "@/lib/project-numbered-reference";
 import { readProjectVerseNumbering } from "@/lib/project-verse-numbering";
 import { projectPassageHref } from "@/lib/project-passage";
@@ -52,7 +53,7 @@ export async function POST(request: Request) {
   }
   if (full) {
     if (requestedProject && !project) return reply([],403);
-    const page = searchPublicVersePage(q,full);
+    const page = searchPublicVersePageWithIndex(q,full);
     return Response.json({...page,results:page.results.map(verse=>{
       const book=findCatalogBook(verse.book);
       return {...verse,kind:"verse",displayReference:book ? projectVerseLabel(numbering,book.osis,{chapter:verse.chapter,verse:verse.verse}) : undefined,href:chapterDestination(project,verse.book,verse.chapter,verse.verse)};

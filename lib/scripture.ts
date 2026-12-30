@@ -54,6 +54,11 @@ export function publicReferenceVerse(book: CatalogBook, chapter: number, verse: 
     : null;
 }
 
+/** Stable ordinal of the committed public source; used only by the build-qualified search index. */
+export function publicSearchVerseAtOrdinal(book: CatalogBook, ordinal: number) {
+  return Number.isSafeInteger(ordinal) && ordinal >= 0 ? readBookFile(book).verses[ordinal] ?? null : null;
+}
+
 type VerseMatch = {book:string;chapter:number;verse:number;title:string;detail:string};
 const verseSearchCache = new Map<string,{normalized:string;text:string;chapter:number;verse:number}[]>();
 function* matchingPublicVerses(query: string, filter?: {corpus: ScriptureCorpus;book:string}): Generator<VerseMatch> {
