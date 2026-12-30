@@ -2907,14 +2907,20 @@ try{
    const options=await openSettings(page,width);
    await options.getByRole("button",{name:"Light",exact:true}).click();
    await page.waitForFunction(()=>!document.documentElement.classList.contains("dark"));
+   const palette=options.locator('[data-coverage-palette="commentary"]');
+   const translationPalette=options.locator('[data-coverage-palette="translation"]');
+   assert.equal(await palette.getByRole("button",{name:/^Commentary color: /}).count(),13);
+   const selectedSwatch=palette.locator('button[aria-pressed="true"] [data-coverage-color]');
+   assert.equal(await selectedSwatch.getAttribute("data-coverage-color"),await c1.getAttribute("data-coverage-color"));
+   await page.waitForFunction(()=>{const el=document.querySelector('[data-coverage-palette="commentary"] button[aria-pressed="true"]');if(!el)return false;const a=el.getBoundingClientRect(),b=el.parentElement.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1;});
+   await palette.getByRole("button",{name:"Commentary color: Blue",exact:true}).click();
+   await translationPalette.getByRole("button",{name:"Translation color: Slate gray",exact:true}).click();
+   assert.equal(await palette.getByRole("button",{name:"Commentary color: Blue",exact:true}).getAttribute("aria-pressed"),"true");
+   const defaultBlue=await c1.evaluate(e=>getComputedStyle(e).backgroundColor);
    if(process.env.DRASHX_COVERAGE_SHOT_DIR){
-    const paletteBlock=options.locator("fieldset").filter({has:options.getByRole("switch",{name:"Commentary coverage"})});
+    const paletteBlock=options.locator("fieldset").filter({has:page.getByRole("switch",{name:"Commentary coverage"})});
     await paletteBlock.screenshot({path:process.env.DRASHX_COVERAGE_SHOT_DIR+"/coverage-"+width+".png"});
    }
-   const defaultBlue=await c1.evaluate(e=>getComputedStyle(e).backgroundColor);
-   const palette=options.locator('[data-coverage-palette="commentary"]');
-   assert.equal(await palette.getByRole("button",{name:/^Commentary color: /}).count(),13);
-   assert.equal(await palette.getByRole("button",{name:"Commentary color: Blue",exact:true}).getAttribute("aria-pressed"),"true");
    assert.equal(await palette.getByRole("button",{name:"Commentary color: Default",exact:true}).count(),0);
    assert.equal(await palette.getByText(/Commentary color ·/).count(),0);
    const next=palette.getByRole("button",{name:"Next commentary color choices",exact:true});
@@ -2925,7 +2931,6 @@ try{
    await palette.getByRole("button",{name:"Commentary color: Magenta",exact:true}).click();
    assert.equal(await c1.getAttribute("data-coverage-color"),"magenta");
    assert.equal(await palette.getByRole("button",{name:"Commentary color: Magenta",exact:true}).getAttribute("aria-pressed"),"true");
-   const translationPalette=options.locator('[data-coverage-palette="translation"]');
    assert.equal(await translationPalette.getByRole("button",{name:/^Translation color: /}).count(),13);
    assert.equal(await translationPalette.getByRole("button",{name:"Translation color: Slate gray",exact:true}).getAttribute("aria-pressed"),"true");
    await translationPalette.getByRole("button",{name:"Translation color: Magenta",exact:true}).click();

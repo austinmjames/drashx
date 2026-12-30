@@ -299,13 +299,18 @@ function CoverageSwatches({lane,prefs}:{lane:CoverageLane;prefs:ReaderCoveragePr
   const selected=resolveCoverageColor(lane,lane==="commentary"?prefs.commentaryColor:prefs.translationColor);
   const selectedRef=useRef<HTMLButtonElement>(null);
   useEffect(()=>{
-    const frame=requestAnimationFrame(()=>{
+    let frame=0,remaining=6;
+    // The carousel's overflow arrows can change the track width on mount.
+    // Recheck briefly while the layout settles, then leave manual scrolling alone.
+    const reveal=()=>{
       const swatch=selectedRef.current,track=swatch?.parentElement;
       if(!swatch||!track)return;
       const item=swatch.getBoundingClientRect(),bounds=track.getBoundingClientRect();
       if(item.left<bounds.left)track.scrollBy({left:item.left-bounds.left,behavior:"auto"});
       else if(item.right>bounds.right)track.scrollBy({left:item.right-bounds.right,behavior:"auto"});
-    });
+      if(--remaining>0)frame=requestAnimationFrame(reveal);
+    };
+    frame=requestAnimationFrame(reveal);
     return()=>cancelAnimationFrame(frame);
   },[selected]);
   return <div role="group" aria-label={heading} data-coverage-palette={lane} className="mb-2 min-w-0">
