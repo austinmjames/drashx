@@ -1,5 +1,5 @@
 /** Named theme roles map to CSS variables centrally, never arbitrary user CSS. */
-export const COVERAGE_COLORS=["blue","slate","teal","violet","gold"] as const;
+export const COVERAGE_COLORS=["blue","slate","crimson","orange","emerald","cyan","cobalt","purple","magenta","lime","teal","violet","gold"] as const;
 export type CoverageColor=(typeof COVERAGE_COLORS)[number];
 export type CoverageChoice=CoverageColor|"default";
 export type CoverageLane="commentary"|"translation";
@@ -7,7 +7,7 @@ export type ReaderCoveragePrefs={
  showCommentary:boolean;showTranslation:boolean;commentaryColor:CoverageChoice;translationColor:CoverageChoice;
 };
 export const DEFAULT_COVERAGE:ReaderCoveragePrefs={showCommentary:true,showTranslation:true,commentaryColor:"default",translationColor:"default"};
-export const COVERAGE_LABELS:Record<CoverageChoice,string>={default:"Default",blue:"Blue",slate:"Slate gray",teal:"Teal",violet:"Violet",gold:"Gold"};
+export const COVERAGE_LABELS:Record<CoverageChoice,string>={default:"Default",blue:"Blue",slate:"Slate gray",teal:"Teal",violet:"Violet",gold:"Gold",crimson:"Crimson",orange:"Orange",emerald:"Emerald",cyan:"Cyan",cobalt:"Cobalt",purple:"Purple",magenta:"Magenta",lime:"Lime"};
 export function isCoverageColor(value:unknown):value is CoverageColor{return typeof value==="string"&&(COVERAGE_COLORS as readonly string[]).includes(value);}
 export function resolveCoverageColor(lane:CoverageLane,choice:CoverageChoice):CoverageColor {
  return choice==="default"?(lane==="commentary"?"blue":"slate"):choice;

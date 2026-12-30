@@ -18,6 +18,7 @@ import { chapterDisplayOptions,useSectionDisplayOptions, type ChapterDisplayOpti
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import {setInterlinear,useInterlinear} from "@/app/components/use-interlinear";
 import { Switch } from "@/app/components/switch";
+import { Carousel } from "@/app/components/carousel";
 import {ReaderProjectBaseSelector} from "./reader-project-base";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
 import { COVERAGE_COLORS,COVERAGE_LABELS,chooseCoverageColor,resolveCoverageColor,type CoverageLane,type ReaderCoveragePrefs } from "@/lib/reader-coverage";
@@ -294,21 +295,33 @@ function SectionReaderOptionsFields({section}:{section:SectionDisplayOptions}) {
 
 function CoverageSwatches({lane,prefs}:{lane:CoverageLane;prefs:ReaderCoveragePrefs}){
   const heading=lane==="commentary"?"Commentary color":"Translation color";
-  const selected=lane==="commentary"?prefs.commentaryColor:prefs.translationColor;
-  return <div role="group" aria-label={heading} className="mb-3">
-    <div className="flex items-center justify-between gap-2">
-      <p className="text-xs text-fg-secondary">{heading} · {selected==="default"?COVERAGE_LABELS[resolveCoverageColor(lane,selected)]:COVERAGE_LABELS[selected]}</p>
-      <button type="button" aria-label={heading+": Default"} aria-pressed={selected==="default"}
-        onClick={()=>updateReaderPrefs({coverage:chooseCoverageColor(prefs,lane,"default")})}
-        className={`min-h-11 rounded-full px-3 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring ${selected==="default"?"bg-md-secondary-container text-md-on-secondary-container":"text-fg-secondary hover:bg-md-surface-high"}`}>Default</button>
-    </div>
-    <div className="flex min-w-0 flex-wrap items-center gap-1">
-      {COVERAGE_COLORS.map(color=><button key={color} type="button" aria-label={heading+": "+COVERAGE_LABELS[color]} aria-pressed={selected===color}
-        title={COVERAGE_LABELS[color]} onClick={()=>updateReaderPrefs({coverage:chooseCoverageColor(prefs,lane,color)})}
-        className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">
-        <span data-coverage-color={color} className={`dx-coverage-swatch grid size-6 place-items-center rounded-full ${selected===color?"ring-2 ring-focus-ring ring-offset-2 ring-offset-md-dialog":""}`} aria-hidden="true"/>
+  // "default" remains a readable legacy preference, represented by its actual color.
+  const selected=resolveCoverageColor(lane,lane==="commentary"?prefs.commentaryColor:prefs.translationColor);
+  const selectedRef=useRef<HTMLButtonElement>(null);
+  useEffect(()=>{
+    let frame=0,remaining=6;
+    // The carousel's overflow arrows can change the track width on mount.
+    // Recheck briefly while the layout settles, then leave manual scrolling alone.
+    const reveal=()=>{
+      const swatch=selectedRef.current,track=swatch?.parentElement;
+      if(!swatch||!track)return;
+      const item=swatch.getBoundingClientRect(),bounds=track.getBoundingClientRect();
+      if(item.left<bounds.left)track.scrollBy({left:item.left-bounds.left,behavior:"auto"});
+      else if(item.right>bounds.right)track.scrollBy({left:item.right-bounds.right,behavior:"auto"});
+      if(--remaining>0)frame=requestAnimationFrame(reveal);
+    };
+    frame=requestAnimationFrame(reveal);
+    return()=>cancelAnimationFrame(frame);
+  },[selected]);
+  return <div role="group" aria-label={heading} data-coverage-palette={lane} className="mb-2 min-w-0">
+    <Carousel label={heading.toLowerCase()+" choices"} className="gap-1">
+      {COVERAGE_COLORS.map(color=><button key={color} ref={selected===color?selectedRef:undefined} type="button"
+        aria-label={heading+": "+COVERAGE_LABELS[color]} aria-pressed={selected===color} title={COVERAGE_LABELS[color]}
+        onClick={()=>{if(selected!==color)updateReaderPrefs({coverage:chooseCoverageColor(prefs,lane,color)});}}
+        className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring">
+        <span data-coverage-color={color} className={`dx-coverage-swatch size-6 rounded-full ${selected===color?"ring-2 ring-focus-ring ring-offset-2 ring-offset-md-dialog":""}`} aria-hidden="true"/>
       </button>)}
-    </div>
+    </Carousel>
   </div>;
 }
 

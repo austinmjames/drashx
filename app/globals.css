@@ -8,6 +8,14 @@
   --coverage-teal: #608980;
   --coverage-violet: #816e99;
   --coverage-gold: #927b47;
+  --coverage-cobalt: #1d4ed8;
+  --coverage-cyan: #007f9d;
+  --coverage-emerald: #087a36;
+  --coverage-lime: #618400;
+  --coverage-orange: #c05200;
+  --coverage-crimson: #c81d39;
+  --coverage-magenta: #bd167d;
+  --coverage-purple: #6d28d9;
   --bg-canvas: #f7f9fc;
   --bg-rail: #f1f3f4;
   --bg-surface: #ffffff;
@@ -55,6 +63,14 @@
   --coverage-teal: #6ca495;
   --coverage-violet: #a38bb8;
   --coverage-gold: #b49b61;
+  --coverage-cobalt: #5a8bff;
+  --coverage-cyan: #22c9e5;
+  --coverage-emerald: #2bd56d;
+  --coverage-lime: #a8db39;
+  --coverage-orange: #ff9b38;
+  --coverage-crimson: #ff6277;
+  --coverage-magenta: #f36bc7;
+  --coverage-purple: #af83ff;
   --bg-canvas: #151617;
   --bg-rail: #1f2022;
   --bg-surface: #1c1d1f;
@@ -99,6 +115,14 @@
   --coverage-teal: #608980;
   --coverage-violet: #816e99;
   --coverage-gold: #927b47;
+  --coverage-cobalt: #1d4ed8;
+  --coverage-cyan: #007f9d;
+  --coverage-emerald: #087a36;
+  --coverage-lime: #618400;
+  --coverage-orange: #c05200;
+  --coverage-crimson: #c81d39;
+  --coverage-magenta: #bd167d;
+  --coverage-purple: #6d28d9;
   --bg-canvas: #f4efe6;
   --bg-rail: #eee5d7;
   --bg-surface: #fbf7f0;
@@ -674,6 +698,14 @@ body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none
 [data-coverage-color="teal"] { --coverage-ink: var(--coverage-teal); }
 [data-coverage-color="violet"] { --coverage-ink: var(--coverage-violet); }
 [data-coverage-color="gold"] { --coverage-ink: var(--coverage-gold); }
+[data-coverage-color="cobalt"] { --coverage-ink: var(--coverage-cobalt); }
+[data-coverage-color="cyan"] { --coverage-ink: var(--coverage-cyan); }
+[data-coverage-color="emerald"] { --coverage-ink: var(--coverage-emerald); }
+[data-coverage-color="lime"] { --coverage-ink: var(--coverage-lime); }
+[data-coverage-color="orange"] { --coverage-ink: var(--coverage-orange); }
+[data-coverage-color="crimson"] { --coverage-ink: var(--coverage-crimson); }
+[data-coverage-color="magenta"] { --coverage-ink: var(--coverage-magenta); }
+[data-coverage-color="purple"] { --coverage-ink: var(--coverage-purple); }
 .dx-verse-coverage-rail { position: absolute; inset-block: 0; inline-size: 2px; background: var(--coverage-ink); pointer-events: none; }
 .dx-verse-coverage-commentary { inset-inline-start: -10px; }
 .dx-verse-coverage-translation { inset-inline-start: -5px; }
