@@ -23,6 +23,7 @@ import { IntroPanel, type IntroPanelTab } from "./introductions/intro-panel";
 import { readProjectVersePanel } from "./chapter-batch";
 import {resolveCoverageColor,readerAttentionState,type ReaderCoveragePrefs,type VerseAttention} from "@/lib/reader-coverage";
 import { VerseResearchTab } from "./verse-research-tab";
+import { NotebookTab, useNoteDraft } from "./notebook-tab";
 import { PanelTabs, usePanelTab, type PanelTab } from "./panel-tabs";
 import { PaneDivider } from "@/app/components/pane-divider";
 import { ReaderReceipts,useConfirmedCommentaryReads } from "./reader-receipts-client";
@@ -50,8 +51,9 @@ const IntroNavigation = createContext<{
 const FreshCommentary = createContext<Readonly<Record<string,{count?:number;attention?:VerseAttention}>>>({});
 const Selection = createContext<{ selected: ReaderSelection | null; select: (passage: ReaderSelection) => void }>({ selected: null, select: () => {} });
 
-export function StudioShell({ initial = null, reader, panels, panelRevisions, project, projectIdentity, projectDirectory=[], resumeSlug=null, resumeHref=null, introductions, initialKey, focusCommentary, focusReply, reviewReturn, publicContext, autoOpenCommentary=false,receiptAccount }: {
+export function StudioShell({ initial = null, reader, panels, panelRevisions, project, projectIdentity, projectDirectory=[], resumeSlug=null, resumeHref=null, introductions, initialKey, focusCommentary, focusReply, reviewReturn, publicContext, autoOpenCommentary=false,receiptAccount, notebook }: {
   receiptAccount?:string;
+  /** The signed-in account, which has private notes. */ notebook?:string;
   initial?: ReaderSelection | null; reader: ReactNode; panels?: Record<string, ReactNode>; panelRevisions?:Record<string,string>; project?: string;projectIdentity?:ReaderProject;projectDirectory?:readonly ReaderProject[];resumeSlug?:string|null;resumeHref?:string|null;
   focusCommentary?: string;focusReply?:number;reviewReturn?:string; publicContext?:ContextProps; autoOpenCommentary?:boolean;
   introductions?:IntroductionPanelData; initialKey?:string;
@@ -106,7 +108,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
   }
   const [open, setOpen] = useState(false);
   // A link that asks for commentary shows it, whichever tab was used last.
-  const [asked, setAsked] = useState<PanelTab | null>(focusCommentary || autoOpenCommentary ? "commentary" : null), [lastTab, keepTab] = usePanelTab(), tab = asked ?? lastTab, tabsId = useId();
+  const [asked, setAsked] = useState<PanelTab | null>(focusCommentary || autoOpenCommentary ? "commentary" : null), [lastTab, keepTab] = usePanelTab(), tab = asked ?? (lastTab === "notes" && !notebook ? "commentary" : lastTab), noteDraft = useNoteDraft(notebook), tabsId = useId();
   const [desktopOpen, setDesktopOpen] = useState(true);
   const mobile = useSyncExternalStore(subscribe, screen, desktop);
   // Beside the text, the selection paints first and a new verse’s panel mounts right after.
@@ -293,12 +295,14 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
   }, []);
 
   const research = !intro && tab === "research";
-  const heading = intro ? "Articles" : research ? "Research" : "Commentary";
-  const desktopPaneName = intro ? "articles" : research ? "research" : "commentary";
+  const notes = !intro && tab === "notes", beside = research || notes;
+  const heading = intro ? "Articles" : research ? "Research" : notes ? "Notes" : "Commentary";
+  const desktopPaneName = heading.toLowerCase();
   const titleContent = <><MessageSquare aria-hidden="true" className="size-4" /> {heading}</>;
-  const panelTabs = <PanelTabs id={tabsId} tab={tab} onChange={next=>{setAsked(null);keepTab(next);}} />;
-  const contents = <><div hidden={Boolean(intro)||research} data-dx-kept-editors={research?"":undefined} {...(intro?{}:{id:`${tabsId}-commentary`,role:"tabpanel","aria-labelledby":`${tabsId}-commentary-tab`})}>{panel}</div>
+  const panelTabs = <PanelTabs id={tabsId} tab={tab} notes={Boolean(notebook)} draft={noteDraft} onChange={next=>{setAsked(null);keepTab(next);}} />;
+  const contents = <><div hidden={Boolean(intro)||beside} data-dx-kept-editors={beside?"":undefined} {...(intro?{}:{id:`${tabsId}-commentary`,role:"tabpanel","aria-labelledby":`${tabsId}-commentary-tab`})}>{panel}</div>
     {!intro && <div data-writing-beside="" hidden={!research} id={`${tabsId}-research`} role="tabpanel" aria-labelledby={`${tabsId}-research-tab`}>{research && <VerseResearchTab passage={selected} onLeave={mobile ? () => sheet.current?.close() : undefined}/>}</div>}
+    {!intro && notebook && <div data-writing-beside="" hidden={!notes} id={`${tabsId}-notes`} role="tabpanel" aria-labelledby={`${tabsId}-notes-tab`}>{notes && <NotebookTab key={notebook} actor={notebook} passage={selected} onLeave={mobile ? () => sheet.current?.close() : undefined}/>}</div>}
     {intro && activeIntro && <IntroPanel tabs={activeIntro.tabs} current={intro.tab} onSelect={tab=>setIntro({chapter:intro.chapter,tab})} onNavigate={mobile ? () => sheet.current?.close() : undefined} canEdit={activeIntro.canEdit} move={activeIntro.move} remove={activeIntro.remove}/>}
   </>;
   async function closeSheet(){const dialog=sheet.current;if(dialog?.open&&await confirmWorkspaceNavigation(dialog)&&dialog.open)dialog.close();}
@@ -316,7 +320,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
           <aside aria-label={`${heading} panel`} className={`studio-commentary-surface hidden min-w-0 self-start md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:me-4 md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain ${desktopOpen ? "rounded-3xl bg-md-surface-container" : ""}`}>
             <div className={desktopOpen ? "grid gap-2 p-3 lg:p-4" : ""}>
               <div data-writing-beside={intro?undefined:""} className={`flex items-center justify-between gap-2 ${desktopOpen ? "border-b border-border-subtle pb-2" : ""}`}>
-                <div className="flex min-w-0 items-center gap-1">{desktopOpen&&reviewReturn&&<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft className="size-5 rtl:rotate-180" aria-hidden="true"/></GuardedWorkspaceLink>}<h2 className={desktopOpen && intro ? "flex items-center gap-2 text-sm font-semibold" : "sr-only"}>{titleContent}</h2>{desktopOpen && !intro && panelTabs}</div>
+                <div className="flex min-w-0 flex-1 items-center gap-1">{desktopOpen&&reviewReturn&&<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft className="size-5 rtl:rotate-180" aria-hidden="true"/></GuardedWorkspaceLink>}<h2 className={desktopOpen && intro ? "flex items-center gap-2 text-sm font-semibold" : "sr-only"}>{titleContent}</h2>{desktopOpen && !intro && panelTabs}</div>
                 <ExpandCollapse name={desktopPaneName} side="end" placement="inline" controls={`${title}-desktop-pane`} expanded={desktopOpen} onToggle={()=>setDesktopOpen(previous=>!previous)}/>
               </div>
               <div id={`${title}-desktop-pane`} hidden={!desktopOpen}>{contents}</div>

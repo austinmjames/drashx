@@ -19,7 +19,7 @@ async function main(){
  for(const [book,chapter,verse] of [["nowhere",1,1],["genesis",51,1],["genesis",1,0],["genesis",1,1.5],["genesis",1,301],["__proto__",1,1]] as const)assert.equal(verseResearch(book,chapter,verse),null);
  // An unsaved note behind the Research tab still asks before the reader leaves.
  const guard=readFileSync("app/components/guarded-workspace-link.tsx","utf8"),shell=readFileSync("app/projects/[slug]/commentary/[book]/[chapter]/studio-shell.tsx","utf8");
- assert.match(guard,/hasAttribute\("data-dx-kept-editors"\)/);assert.match(shell,/data-dx-kept-editors=\{research/);
+ assert.match(guard,/hasAttribute\("data-dx-kept-editors"\)/);assert.match(shell,/data-dx-kept-editors=\{beside/);
  console.log("Verse research: entities, events with their basis, passages, limits PASS");
 }
 void main();

@@ -94,6 +94,30 @@ try{
    await page.getByRole("button",{name:"Cancel",exact:true}).click();await page.getByRole("button",{name:"Discard changes",exact:true}).click();
    await page.getByRole("button",{name:new RegExp(title)}).click();assert.equal(await page.getByLabel("Research note",{exact:true}).inputValue(),"Latest other tab");
   }
+  // The same notebook beside the text (AUS-296).
+  {
+   const phone=width<768,reader=await c.newPage();reader.setDefaultTimeout(20000);const faults=[];reader.on("pageerror",e=>faults.push(e.message));
+   const verse=n=>reader.locator(`[id="Job.1.${n}-commentary-trigger"]`),tab=name=>reader.getByRole("tab",{name,exact:true}),panel=reader.getByRole("tabpanel",{name:"Notes"}),leave=async()=>{if(phone)await reader.getByRole("button",{name:"Back to reader"}).click();};
+   await reader.goto(base+"/read/job/1");await verse(1).click();await tab("Notes").click();
+   const mine=panel.getByRole("region",{name:"This verse"}).getByRole("button",{name:new RegExp(title)});await mine.waitFor();
+   if(process.env.DRASHX_SHOTS)await reader.screenshot({path:`${process.env.DRASHX_SHOTS}/notes-list-${width}.png`});
+   await leave();await verse(2).click();await panel.getByText("No notes on this verse.").waitFor();await panel.getByRole("region",{name:"This chapter"}).getByRole("button",{name:new RegExp(title)}).waitFor();
+   await panel.getByRole("button",{name:"New note"}).click();const words=panel.getByLabel("Research note",{exact:true});assert(await words.evaluate(el=>el===document.activeElement));await words.fill("Draft beside the text\nMore");
+   if(process.env.DRASHX_SHOTS)await reader.screenshot({path:`${process.env.DRASHX_SHOTS}/notes-draft-${width}.png`});
+   assert(await reader.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert((await reader.getByRole("tab").evaluateAll(all=>all.map(el=>{const box=el.getBoundingClientRect();return Math.min(box.width,box.height);}))).every(size=>size>=44));
+   // Tab, verse, panel and chapter changes keep it.
+   await tab("Research").click();await tab("Commentary").click();await tab("Notes").click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");
+   await leave();await verse(3).click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");await panel.getByRole("heading",{name:"Job 1:2"}).waitFor();
+   if(!phone){await reader.getByRole("button",{name:/(Collapse|Hide|Close).*notes/i}).click();await panel.waitFor({state:"hidden"});await reader.getByRole("button",{name:/(Expand|Show|Open).*notes/i}).click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");}
+   await leave();await reader.evaluate(()=>{const link=document.querySelector('a[rel=next][href*="/read/job/2"]');link?.click();});
+   if(await reader.waitForURL(/job\/2/,{timeout:8000}).then(()=>true,()=>false)){await reader.locator('[id="Job.2.1-commentary-trigger"]').click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");}else throw Error("no next chapter link");
+   await panel.getByRole("button",{name:"Save note"}).click();await panel.getByRole("button",{name:"New note"}).waitFor();
+   await leave();await reader.goto(base+"/read/job/1");await verse(2).click();const saved=panel.getByRole("region",{name:"This verse"}).getByRole("button",{name:/^Draft beside the text/});await saved.click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");
+   await words.fill("Changed");await panel.getByRole("button",{name:"Cancel"}).click();await reader.getByRole("dialog",{name:"Discard unsaved changes?"}).getByRole("button",{name:"Discard changes"}).click();
+   await saved.click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");await panel.getByRole("button",{name:"Delete note"}).click();await reader.getByRole("dialog",{name:"Delete this private note?"}).getByRole("button",{name:"Delete note"}).click();await saved.waitFor({state:"detached"});
+   assert.deepEqual(faults,[]);await reader.close();
+   const guest=await (await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"})).newPage();await guest.goto(base+"/read/job/1");await guest.locator('[id="Job.1.1-commentary-trigger"]').click();await guest.getByRole("tab",{name:"Research",exact:true}).waitFor();assert.equal(await guest.getByRole("tab",{name:"Notes"}).count(),0);await guest.context().close();
+  }
   // A different authenticated site admin cannot access this account's note.
   const c2=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
   await c2.addCookies([{name:"sb-127-auth-token",value:session(admin),url:base}]);
