@@ -222,7 +222,7 @@ export type ChapterQuery = { created?:string; error?:string; edit?:string; verse
 type ChapterContent = {
   projectId:number;
   chapter:ReaderChapter;numbering:VerseNumbering;highlight:VerseHighlight|null;selection:ReaderSelection|null;
-  panels:Record<string,ReactNode>;coverage:ChapterCoverage;english:Record<string,ReactNode>;verseStart:Record<string,ReactNode>;
+  panels:Record<string,ReactNode>;panelRevisions:Record<string,string>;coverage:ChapterCoverage;english:Record<string,ReactNode>;verseStart:Record<string,ReactNode>;
   introductionPanel?:IntroductionPanelData;fallbackIntro?:ReactNode;notice:string|null;cookie:string;
 };
 export async function loadProjectChapterContent(route:CommentaryRoute, query:ChapterQuery={}):Promise<ChapterContent> {
@@ -253,7 +253,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const panels = Object.fromEntries(loaded.verses.map(row => [row.osisId,
       <p key={row.osisId} className="text-sm text-fg-secondary">Commentary and translation editing are not available for this chapter yet.</p>,
     ]));
-    return {projectId:project.id,chapter:loaded,numbering,highlight,selection,panels,coverage:{},english:{},verseStart:{},
+    return {projectId:project.id,chapter:loaded,numbering,highlight,selection,panels,panelRevisions:{},coverage:{},english:{},verseStart:{},
       introductionPanel:undefined,fallbackIntro:undefined,notice:error??null,cookie:projectResumeCookie(user.id)};
 
   }
@@ -334,6 +334,20 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const loadedError = verseError || [projectIntro, bookIntro, chapterIntro, comments, translations, translationsNotes, portions].some((result) => result?.error) || (articles.error && !fallback);
   const avatarIds = new Map<string, string>((profiles.data ?? []).map((profile: { user_id: string; initials: string }) => [profile.user_id, profile.initials]));
   const panels: Record<string, ReactNode> = {};
+  const panelRevisions:Record<string,string>={};
+  // A streamed server component can have a fresh React element identity even
+  // when its underlying chapter snapshot is unchanged. Version the actual
+  // inputs instead. Include authority and visibility in the shared revision so
+  // a permission, member, or share change invalidates any earlier panel.
+  const unordered=(values:readonly unknown[])=>values.map(value=>JSON.stringify(value)).sort();
+  const panelContextRevision=createHash("sha256").update(JSON.stringify([
+    project.id,route.slug,user.id,chapter.id,number,displayTitle,numbering,
+    access.level,access.permissions,access.isMember,threaded,Boolean(searchArticles),toolsAvailable,
+    unordered(mentionCandidates),unordered([...collaborationNames]),unordered([...styles]),unordered([...avatarIds]),
+    availability===null?null:[...availability].sort(),publicationAvailable.data===true,linkShareAvailable.data===true,
+    unordered(managedPublications),unordered(linkShares),unordered([...shareUrls]),
+    unordered(verseRows?.map(row=>[row.id,row.osis_id,row.number])??[]),Boolean(loadedError),
+  ])).digest("hex");
   const coverage: ChapterCoverage = {};
   const englishNodes: Record<string, ReactNode> = {};
   const verseStart: Record<string, ReactNode> = {};
@@ -368,6 +382,14 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
       unresolved:entries.some(entry=>Boolean(resolution.get(entry.id)?.unresolved.length)),
     }:undefined;
     if (verseId) coverage[verse.osisId] = { verseId, commentaryCount: entries.length, edited: projectEnglish?.is_edited === true && !bulkOnly.has(verseId),attention };
+    panelRevisions[verse.osisId]=createHash("sha256").update(JSON.stringify([
+      panelContextRevision,verse.osisId,verseId,
+      // Commentary entry order is meaningful; nested rows are normalized to
+      // the same deterministic order used by the panel.
+      entries.map(entry=>({...entry,commentary_footnotes:[...entry.commentary_footnotes].sort(ascending),
+        project_commentary_discussions:[...(entry.project_commentary_discussions??[])].sort((a,b)=>a.id-b.id)})),
+      attention,
+    ])).digest("hex");
     const endChoices = alternate ? loaded.verses.filter(row => row.number >= verse.number).map(row => ({value: row.number, label: verseLabel(row.number)})) : undefined;
     const targetReference = `${displayTitle} ${verseLabel(verse.number)}`;
     const canReorder = canReorderProjectCommentary(access, entries.map(entry => entry.author_id), user.id);
@@ -491,6 +513,6 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
       <Intro intro={chapterIntro?.data??null} action={notesForm} kind="chapter" label="Chapter introduction" canEdit={canEdit} project={route.slug} />
     </div>
   </details>:undefined;
-  return {projectId:project.id,chapter:loaded,numbering,highlight:parsed,selection,panels,coverage,english:englishNodes,verseStart,
+  return {projectId:project.id,chapter:loaded,numbering,highlight:parsed,selection,panels,panelRevisions,coverage,english:englishNodes,verseStart,
     introductionPanel,fallbackIntro,notice:error||(loadedError?"Some project content could not be loaded.":null),cookie:projectResumeCookie(user.id)};
 }

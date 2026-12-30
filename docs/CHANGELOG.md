@@ -2,7 +2,20 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
-## Not yet released (1.0.12 candidate)
+## Not yet released (1.0.13 candidate)
+
+### Optional Pro early-access waitlist
+AUS-285: signed-in authors can voluntarily join with their existing confirmed account email and choose an optional predefined feature interest. No payment, subscription, guest-address storage, new visitor tracking or outbound emails. They can leave at any time. Admin totals and feature interests exclude explicitly marked internal/test accounts; remaining accounts are not independently verified as external. Default-off until the privacy/consent wording and protected QA are approved. No changes to Free access.
+
+### Grouped reader coverage colors
+AUS-291 (#855): five vibrant, five pastel and three gray choices, with compact horizontal scrolling for both coverage lanes. Prior selections remain valid through stable keys or nearest-hue aliases; collisions preserve the separately chosen lane. Theme-adjusted thin coverage rails meet 3:1 contrast. Local palette checks passed at 320/390/768/1280; protected QA pending.
+
+### More reliable commentary refresh
+AUS-287 (#857): keep the latest saved commentary and coverage indicators visible when the reader receives another server-rendered snapshot of unchanged content. Content and permission changes still invalidate stale panels, and later mutations cannot revive an earlier panel. Local database-backed insert/delete and reply tests passed at mobile and desktop widths. Protected QA pending; the separate pre-existing delayed-prepend scroll-anchor issue remains queued.
+
+## 1.0.12 — December 30, 2026 (live)
+
+Released in #853 after protected staging run qa112-20261230-1511 and mobile/desktop production checks. Both additive migrations applied once. [GitHub Release v1.0.12](https://github.com/austinmjames/drashx/releases/tag/v1.0.12) matches the verified production commit. Public work sharing and Pro waitlist remain disabled.
 
 ### Start writing from the passage you found
 AUS-274: an exact passage link can take a guest through account creation and back to its commentary panel. Safe internal return targets preserve verse, query and fragment through email and social sign-in, legal acceptance and profile details. No project is created automatically. Quiet writing links on public verses, approved commentary and word results are guest-only. Free ownership and editable Word export copy remains explicit. An optional additional “Typeset with DrashX” website link can appear on an existing PDF title or copyright page without adding a page; editable formats and planned Free/Pro credit policy are unchanged. No new attribution tracking, billing, shared-notebook or public-reply feature is enabled.
@@ -11,10 +24,10 @@ AUS-274: an exact passage link can take a guest through account creation and bac
 AUS-280 (#849): Water names and Mountains work independently outside Israel, with 551 source-linked physical names and generalized modern shaded relief across the Mediterranean, Middle East and surrounding region. Existing detailed Israel/Jordan layers remain intact. No paid map API or historical-boundary claims.
 
 ### Internal-account reporting
-AUS-277 (#847): Admins can explicitly mark known test/internal accounts and switch between aggregate all-account and external-account totals. No automatic account classification, new visitor tracking or collection. Additive SQL and protected QA required.
+AUS-277 (#847): Admins can explicitly mark known test/internal accounts and switch between aggregate all-account and external-account totals. No automatic account classification, new visitor tracking or collection. Additive SQL and protected QA passed; no accounts automatically marked.
 
 ### Less unnecessary reader and asset traffic
-AUS-267 (#848, #850, #851, #852): avoid unnecessary proxy handling of exact public static files and speculative chapter requests from dense grids. Use an indexed read-only book-edition availability lookup with a compatibility fallback, and load verse word tokens in one request while preserving published catalog rights and existing error handling. The availability RPC requires additive SQL approval and protected validation; no field cost or timing promise.
+AUS-267 (#848, #850, #851, #852): avoid unnecessary proxy handling of exact public static files and speculative chapter requests from dense grids. Use an indexed read-only book-edition availability lookup with a compatibility fallback, and load verse word tokens in one request while preserving published catalog rights and existing error handling. The availability RPC passed additive SQL and protected validation; no field cost or timing promise.
 
 ## 1.0.11 — December 30, 2026 (live)
 

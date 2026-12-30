@@ -21,7 +21,7 @@ import { Switch } from "@/app/components/switch";
 import { Carousel } from "@/app/components/carousel";
 import {ReaderProjectBaseSelector} from "./reader-project-base";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
-import { COVERAGE_COLORS,COVERAGE_LABELS,chooseCoverageColor,resolveCoverageColor,type CoverageLane,type ReaderCoveragePrefs } from "@/lib/reader-coverage";
+import { COVERAGE_GROUPS,COVERAGE_LABELS,chooseCoverageColor,resolveCoverageColor,type CoverageLane,type ReaderCoveragePrefs } from "@/lib/reader-coverage";
 import {readerTranslationBadge} from "@/lib/reader-translation-label";
 import { FONT_STEP_LABELS, updateReaderPrefs, type FontStep, type ThemePreference } from "@/lib/reader-prefs";
 
@@ -315,12 +315,12 @@ function CoverageSwatches({lane,prefs}:{lane:CoverageLane;prefs:ReaderCoveragePr
   },[selected]);
   return <div role="group" aria-label={heading} data-coverage-palette={lane} className="mb-2 min-w-0">
     <Carousel label={heading.toLowerCase()+" choices"} className="gap-1">
-      {COVERAGE_COLORS.map(color=><button key={color} ref={selected===color?selectedRef:undefined} type="button"
-        aria-label={heading+": "+COVERAGE_LABELS[color]} aria-pressed={selected===color} title={COVERAGE_LABELS[color]}
+      {COVERAGE_GROUPS.flatMap((group,groupIndex)=>group.colors.map((color,colorIndex)=><button key={color} ref={selected===color?selectedRef:undefined} type="button"
+        aria-label={heading+": "+COVERAGE_LABELS[color]} aria-pressed={selected===color} title={group.label+": "+COVERAGE_LABELS[color]} data-coverage-group={group.id}
         onClick={()=>{if(selected!==color)updateReaderPrefs({coverage:chooseCoverageColor(prefs,lane,color)});}}
-        className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring">
+        className={`relative grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-focus-ring ${groupIndex>0&&colorIndex===0?"ms-2 before:pointer-events-none before:absolute before:-start-1 before:h-6 before:w-px before:bg-border-strong":""}`}>
         <span data-coverage-color={color} className={`dx-coverage-swatch size-6 rounded-full ${selected===color?"ring-2 ring-focus-ring ring-offset-2 ring-offset-md-dialog":""}`} aria-hidden="true"/>
-      </button>)}
+      </button>))}
     </Carousel>
   </div>;
 }
