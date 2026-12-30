@@ -2,12 +2,14 @@ import {Suspense} from "react";
 import {PublicWritingCTA} from "@/app/components/public-writing-cta";
 import { pageFrame } from "@/app/components/page-frame";
 import type { Metadata } from "next";
-import { BookOpen } from "lucide-react";
+import { BookOpen, Columns3 } from "lucide-react";
+import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { JsonLd } from "@/app/components/json-ld";
 import { PublicVerseLink } from "@/app/components/public-verse-link";
 import { PublicBreadcrumbs } from "@/app/components/public-breadcrumbs";
+import { comparisonHref } from "@/lib/translation-comparison";
 import { breadcrumbsData, publicMetadata, verseSeo } from "@/lib/public-seo";
 
 type Params = { params: Promise<{ book: string; chapter: string; verse: string }> };
@@ -44,9 +46,14 @@ export default async function ReadVerse({params}: Params) {
             : <p className="text-sm text-fg-secondary">No translation is available in this edition.</p>}
         </figure>
       </div>
+      <div className="flex min-w-0 flex-wrap gap-2">
       <PublicVerseLink slug={info.book.slug} chapter={info.chapter} verse={info.number} className={`${accountSecondaryButtonClass} w-fit`}>
         <BookOpen aria-hidden="true" className="size-4"/> Read the full chapter
       </PublicVerseLink>
+      {(info.book.work === "tanakh" || info.book.work === "nt") && <Link href={comparisonHref(`${info.book.slug.replaceAll("-", " ")} ${info.chapter}:${info.number}`)} prefetch={false} className={`${accountSecondaryButtonClass} w-fit`}>
+        <Columns3 aria-hidden="true" className="size-4"/> Compare translations
+      </Link>}
+      </div>
       <Suspense fallback={null}><PublicWritingCTA book={info.book.slug} chapter={info.chapter} verse={info.number}/></Suspense>
     </main>
   );

@@ -4,7 +4,7 @@ import {ActiveProjectResearchLinks} from "@/app/components/project-research-link
 import type {Metadata} from "next";
 import {Suspense} from "react";
 import Link from "next/link";
-import {Bookmark,CalendarRange,ChevronRight,Columns2,Download,GitCompareArrows,Hash,Lock,Map,MapPin,Tags,WholeWord} from "lucide-react";
+import {Bookmark,CalendarRange,ChevronRight,Columns2,Columns3,Download,GitCompareArrows,Hash,Lock,Map,MapPin,Tags,WholeWord} from "lucide-react";
 import {PageHeader} from "@/app/components/page-header";
 import {semanticIcons} from "@/app/components/semantic-icons";
 import {GuardedWorkspaceLink} from "@/app/components/guarded-workspace-link";
@@ -16,6 +16,7 @@ const groups=[
  {title:"Study tools",items:[
   {href:"/browse",label:"Books",detail:"Scripture and other texts",Icon:semanticIcons.books},
   {href:"/research/panels",label:"Two passages",detail:"Read them side by side",Icon:Columns2},
+  {href:"/research/translations",label:"Compare translations",detail:"Up to four, verse by verse",Icon:Columns3},
   {href:"/research/passages",label:"Related passages",detail:"Cross-references and parallels",Icon:GitCompareArrows},
   {href:"/research/topics",label:"Topics",detail:"Verses by subject",Icon:Tags},
   {href:"/research/people-places",label:"Encyclopedia",detail:"People, places, objects and events",Icon:MapPin},

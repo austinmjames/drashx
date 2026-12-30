@@ -2,7 +2,12 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
-## Not yet released (1.0.13 candidate)
+## Not yet released
+
+### Compare translations
+AUS-290 (#170): a new Resources page lines up two to four versions of a chapter by verse, including the Hebrew or Greek and the Arabic, German, Spanish and French Bibles. Columns on larger screens, stacked verses on phones. The address keeps the passage and the versions. Verse pages link to it.
+
+## 1.0.13 (#856)
 
 ### Optional Pro early-access waitlist
 AUS-285: signed-in authors can voluntarily join with their existing confirmed account email and choose an optional predefined feature interest. No payment, subscription, guest-address storage, new visitor tracking or outbound emails. They can leave at any time. Admin totals and feature interests exclude explicitly marked internal/test accounts; remaining accounts are not independently verified as external. Default-off until the privacy/consent wording and protected QA are approved. No changes to Free access.
