@@ -10,6 +10,9 @@ AUS-285: signed-in authors can voluntarily join with their existing confirmed ac
 ### Grouped reader coverage colors
 AUS-291 (#855): five vibrant, five pastel and three gray choices, with compact horizontal scrolling for both coverage lanes. Prior selections remain valid through stable keys or nearest-hue aliases; collisions preserve the separately chosen lane. Theme-adjusted thin coverage rails meet 3:1 contrast. Local palette checks passed at 320/390/768/1280; protected QA pending.
 
+### More reliable commentary refresh
+AUS-287 (#857): keep the latest saved commentary and coverage indicators visible when the reader receives another server-rendered snapshot of unchanged content. Content and permission changes still invalidate stale panels, and later mutations cannot revive an earlier panel. Local database-backed insert/delete and reply tests passed at mobile and desktop widths. Protected QA pending; the separate pre-existing delayed-prepend scroll-anchor issue remains queued.
+
 ## 1.0.12 — December 30, 2026 (live)
 
 Released in #853 after protected staging run qa112-20261230-1511 and mobile/desktop production checks. Both additive migrations applied once. [GitHub Release v1.0.12](https://github.com/austinmjames/drashx/releases/tag/v1.0.12) matches the verified production commit. Public work sharing and Pro waitlist remain disabled.

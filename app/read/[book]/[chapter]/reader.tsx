@@ -249,7 +249,7 @@ export function Reader({
         if (rootRef.current?.closest("[data-studio-sheet-active]") || !sameReaderCollection(edge.slug, chapter.slug)) return;
         const key=`${chapter.slug}:${chapter.chapter}`;
         register=()=>{
-          registerChapter(key,{panels:data.panels,introductionPanel:data.introductionPanel});
+          registerChapter(key,{panels:data.panels,panelRevisions:data.panelRevisions,introductionPanel:data.introductionPanel});
           setAdjacent(before=>({...before,[key]:data}));
         };
       }else{

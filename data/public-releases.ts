@@ -2,6 +2,23 @@
 // Keep published version IDs stable; they are the public links and feed IDs.
 export const publicReleases = [
   {
+    version: "v1.0.12",
+    date: "2026-12-30",
+    displayDate: "December 30, 2026",
+    publishedAt: "2026-12-30T18:00:15Z",
+    title: "DrashX v1.0.12: From research to a finished manuscript",
+    summary: "The first updates after launch make it easier to find Scripture, explore its historical context, keep your writing organized and turn your commentary into a book.",
+    highlights: [
+      "Read new DXT editions of the Tanakh, New Testament and Quran, plus the reviewed Didache and Articles of Faith editions with notes and attribution. Quran chapter navigation and reader translation labels are clearer.",
+      "Explore a simpler Resources hub with separate Maps and Timeline, topics by subject and collection-aware related passages. Timeline cards include fuller descriptions, source references and traditional or historical dating where available.",
+      "Explore nearby regions with improved terrain and independently switchable water and mountain labels, and add research to your own project maps and timelines.",
+      "Open a passage and return to the right project after navigation or signing up. Compact coverage color choices, clearer unresolved replies and improved mobile writing controls keep your attention on the text.",
+      "See how a finished commentary book can look in the Job sample, and choose either full Scripture text or only passages with commentary in your own PDF export. Editable Word export stays free.",
+      "Keep private bookmarks and highlights, and download or restore a draft backup into a new private project without replacing the original.",
+      "Read new source-backed chapter study notes and practical writing guides. Faster reader lookups and fewer unnecessary chapter requests improve the experience without changing Scripture content."
+    ]
+  },
+  {
     version: "v1.0.0",
     date: "2026-12-27",
     displayDate: "December 27, 2026",
