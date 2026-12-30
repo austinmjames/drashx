@@ -360,6 +360,11 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           <label className={field}>{keys.rights}
             <textarea className={inputClass} rows={3} value={values.fields.rights} maxLength={2000} onChange={e=>set("fields",{...values.fields,rights:e.target.value})}/>
           </label>
+          <label className="flex min-h-11 items-center gap-2 text-sm font-medium">
+            <input className="size-5 shrink-0" type="checkbox" checked={!!values.drashxColophon} onChange={e=>set("drashxColophon",e.target.checked||undefined)} aria-describedby="drashx-colophon-help"/>
+            Add a “Typeset with DrashX” link
+          </label>
+          <p id="drashx-colophon-help" className="text-xs text-fg-secondary">Optional website credit on an existing PDF title or copyright page. Does not change source credits or editable exports.</p>
         </ExportSection>
         <ExportSection label="Credits" icon={UsersRound} detail={credits.length?`${credits.length} added`:undefined} open={active==="credits"} onToggle={show("credits")}>
           <ExportCreditsFields credits={credits} onChange={rows=>set("credits",rows)} catalog={creditCatalog} canManage={canManageCredits}

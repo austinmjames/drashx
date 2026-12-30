@@ -1487,12 +1487,22 @@ try{
    await annotated.click();assert.equal(await annotated.getAttribute("aria-pressed"),"true");assert.equal(await facing.count(),0);
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    if(process.env.DRASHX_SHOTS)await p.screenshot({path:process.env.DRASHX_SHOTS+"/inline-layout-"+width+".png",fullPage:true});
+   await p.getByRole("button",{name:/Title and copyright/}).click();
+   const colophon=p.getByRole("checkbox",{name:/Add a “Typeset with DrashX” link/});
+   assert.equal(await colophon.isChecked(),false);await colophon.check();
    const proof=p.waitForResponse(r=>r.url().endsWith("/export/pdf")&&r.request().method()==="POST",{timeout:90000});await p.getByRole("button",{name:"Build preview",exact:true}).click();const response=await proof;
-   assert.equal(response.status(),200);const options=response.request().postDataJSON().options;assert.equal(options.annotatedOnly,true);assert.equal(options.verseLayout,"study-facing");
-   const pdf=spawnSync("pdftotext",["-layout","-","-"],{input:await response.body(),encoding:"utf8"});assert.equal(pdf.status,0);assert(pdf.stdout.includes("INLINECOMMENTARYMARKER"),pdf.stdout);assert(!pdf.stdout.includes("UNANNOTATEDMARKER"));
-   await full.click();assert(await facing.isChecked());
+   assert.equal(response.status(),200);const options=response.request().postDataJSON().options;assert.equal(options.annotatedOnly,true);assert.equal(options.verseLayout,"study-facing");assert.equal(options.drashxColophon,true);
+   const pdf=spawnSync("pdftotext",["-layout","-","-"],{input:await response.body(),encoding:"utf8"});assert.equal(pdf.status,0);assert(pdf.stdout.includes("INLINECOMMENTARYMARKER"),pdf.stdout);assert(!pdf.stdout.includes("UNANNOTATEDMARKER"));assert.match(pdf.stdout,/Typeset with DrashX.*drashx.com/);
+   if(width===1280){
+    for(const intent of ["docx","epub"]){
+     const editable=await p.request.post(base+"/projects/review-fixture/export/pdf",{headers:{origin:base},data:{intent,options}});
+     assert.equal(editable.status(),200,intent);
+     const inspect=spawnSync("python",["-c","import sys,zipfile,io; z=zipfile.ZipFile(io.BytesIO(sys.stdin.buffer.read())); assert not any(b'Typeset with DrashX' in z.read(p) for p in z.namelist() if p.endswith(('.xml','.xhtml','.rels'))); print('editable colophon excluded')"],{input:await editable.body(),encoding:"utf8"});assert.equal(inspect.status,0,intent+inspect.stderr);
+    }
+   }
+   await colophon.uncheck();await p.getByRole("button",{name:/Book Layout/}).click();await full.click();assert(await facing.isChecked());
    const allProof=p.waitForResponse(r=>r.url().endsWith("/export/pdf")&&r.request().method()==="POST",{timeout:90000});await p.getByRole("button",{name:"Build preview",exact:true}).click();const all=await allProof;assert.equal(all.status(),200);
-   const allPdf=spawnSync("pdftotext",["-layout","-","-"],{input:await all.body(),encoding:"utf8"});assert.equal(allPdf.status,0);assert(allPdf.stdout.includes("UNANNOTATEDMARKER"));
+   const allPdf=spawnSync("pdftotext",["-layout","-","-"],{input:await all.body(),encoding:"utf8"});assert.equal(allPdf.status,0);assert(allPdf.stdout.includes("UNANNOTATEDMARKER"));assert(!allPdf.stdout.includes("Typeset with DrashX"));
    await c.close();console.log(width,"inline commentary choice, help, no overflow, actual PDF omissions, full-text restoration PASS");
   }
  }else if(researchExportFixture){

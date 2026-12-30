@@ -5,7 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## Not yet released (post-1.0.11 candidate)
 
 ### Start writing from the passage you found
-AUS-274: an exact passage link can take a guest through account creation and back to its commentary panel. Safe internal return targets preserve verse, query and fragment through email and social sign-in, legal acceptance and profile details. No project is created automatically. Quiet writing links on public verses, approved commentary and word results are guest-only. Free ownership and editable Word export copy remains explicit. No new attribution tracking, billing, shared-notebook or public-reply feature is enabled.
+AUS-274: an exact passage link can take a guest through account creation and back to its commentary panel. Safe internal return targets preserve verse, query and fragment through email and social sign-in, legal acceptance and profile details. No project is created automatically. Quiet writing links on public verses, approved commentary and word results are guest-only. Free ownership and editable Word export copy remains explicit. An optional additional “Typeset with DrashX” website link can appear on an existing PDF title or copyright page without adding a page; editable formats and planned Free/Pro credit policy are unchanged. No new attribution tracking, billing, shared-notebook or public-reply feature is enabled.
 
 ## Not yet released (1.0.11 candidate)
 
