@@ -21,7 +21,7 @@ const groups = [
     {title:"Two passages side by side",body:"Compare passages together without losing your place.",href:"/research/panels",link:"Compare passages"},
     {title:"Related passages & parallels",body:"Follow quotations, cross-references and parallel accounts.",href:"/research/passages",link:"Find connections"},
     {title:"Topics",body:"Discover passages grouped by subject.",href:"/research/topics",link:"Explore topics"},
-    {title:"People & places",body:"Look up names, spellings, locations and related Scripture passages.",href:"/research/people-places",link:"Browse the reference library"},
+    {title:"Encyclopedia",body:"Explore people, places, objects, events and cited Scripture references.",href:"/research/people-places",link:"Browse the reference library"},
     {title:"Offline reading",body:"Save available Scripture to your device for reading without a connection.",href:"/offline/index.html",link:"Open offline library"},
   ]},
   {id:"write",title:"Write & translate",intro:"Build a manuscript from your own research, one passage at a time.",Icon:SquarePen,features:[

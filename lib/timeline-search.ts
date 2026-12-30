@@ -11,9 +11,9 @@ const traditions={jewish:"Jewish",christian:"Christian",islamic:"Islamic","latte
 
 /** Reviewed inventory events (#495) in the shape of the timeline. */
 export function inventoryEvents({sources,events}:EventInventory):(TimelineEvent&{refs:string[]})[]{
- return events.map(e=>({id:e.id,title:e.title,startYear:e.startYear,endYear:e.endYear,approximate:e.dating==="approximate",traditional:e.dating==="traditional",tradition:traditions[e.tradition],period:null,description:e.description,detail:e.detail,tags:e.tags,placeName:e.place,
+ return events.map(e=>({id:e.id,title:e.title,startYear:e.startYear,endYear:e.endYear,approximate:e.dating==="approximate",traditional:e.dating==="traditional",tradition:e.tradition===null?null:traditions[e.tradition],period:null,description:e.description,detail:e.detail,tags:e.tags,placeName:e.place,
   hebrewYear:e.hebrewYear,theology:e.theology,beforeCreation:e.beforeCreation,differs:e.differs,
-  sources:[...new Set(e.evidence.flatMap(x=>"source" in x?x.source:[]))].map(id=>({label:`${sources[id].author}, ${sources[id].title}`,url:sources[id].url,license:sources[id].license})),refs:e.refs}));
+  sources:[...new Set(e.evidence.flatMap(x=>"source" in x?x.source:[]))].map(id=>({label:`${sources[id].author}, ${sources[id].title}${e.tradition===null?` · ${e.evidence.flatMap(x=>"source" in x&&x.source===id&&x.locator?[x.locator]:[])[0]??""}`:""}`,url:sources[id].url,license:sources[id].license})),refs:e.refs}));
 }
 /** Years counted without the missing year 0, so distances across it are right. */
 const steady=(year:number)=>year<0?year+1:year;
@@ -40,14 +40,16 @@ export function parseYear(raw:string,calendar:Calendar):YearQuery|null{
  const before:[number,number]=[1-year,1-year],after:[number,number]=[year,year];
  return era.startsWith("b")?{label:common(-year),spans:[before]}:era?{label:common(year),spans:[after]}:{label:String(year),spans:[after,before]};
 }
-/** The dated event closest to a year; the earlier one when two are as close. */
+/** The dated event closest to a year. For an overlapping interval and a specific
+ * event dated within the queried year, jump to the specific event; otherwise
+ * preserve timeline order on equal distances. */
 export function nearestEvent<T extends Pick<TimelineEvent,"startYear"|"endYear"|"hebrewYear">>(events:readonly T[],{spans,hebrew}:YearQuery):T|null{
- let best:T|null=null,gap=Infinity;
+ let best:T|null=null,gap=Infinity,exactPoint=false;
  for(const event of events){
   if(event.startYear===null||event.endYear===null)continue;
   if(hebrew!==undefined&&event.hebrewYear===hebrew)return event;
   const from=steady(event.startYear),to=steady(event.endYear);
-  for(const [low,high] of spans){const away=Math.max(0,from-high,low-to);if(away<gap){best=event;gap=away;}}
+  for(const [low,high] of spans){const away=Math.max(0,from-high,low-to),point=away===0&&from===to;if(away<gap||(away===gap&&point&&!exactPoint)){best=event;gap=away;exactPoint=point;}}
  }
  return best;
 }

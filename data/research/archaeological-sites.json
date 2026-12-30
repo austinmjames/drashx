@@ -1,0 +1,789 @@
+{
+  "schemaVersion": "1.0.0-review",
+  "scope": "Independent additive geographic review only; no application publication.",
+  "coordinatePolicy": "Numeric Wikidata CC0 values; dates separately sourced factual evidence. Historical year numbering excludes 0. Evidence windows do not imply full lifespan, nor site boundaries.",
+  "records": [
+    {
+      "ownerId": "hatra",
+      "name": "Hatra",
+      "qid": "Q466614",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          42.718333333333,
+          35.588055555556
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q466614&oldid=2582817099",
+        "statement": "q466614$8B0665C8-B615-4CD2-8DA0-32160FAF57EB"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -100,
+          "endYear": 241,
+          "dateCertainty": "approximate",
+          "timeMeaning": "occupation-phase",
+          "periodLabel": "Documented urban development and disappearance",
+          "sources": [
+            "https://whc.unesco.org/en/list/277/",
+            "https://whc.unesco.org/document/155998#page=4"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "persepolis",
+      "name": "Persepolis",
+      "qid": "Q129072",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          52.89,
+          29.935
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q129072&oldid=2571596554",
+        "statement": "q129072$DEB283C8-0D36-4FBE-B6E1-63162C0EAFAE"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -518,
+          "endYear": -330,
+          "dateCertainty": "approximate",
+          "timeMeaning": "occupation-phase",
+          "periodLabel": "Achaemenid royal palace phase",
+          "sources": [
+            "https://whc.unesco.org/en/list/114/",
+            "https://www.iranicaonline.org/articles/persepolis/"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "pasargadae",
+      "name": "Pasargadae",
+      "qid": "Q230025",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          53.179444444444,
+          30.2
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q230025&oldid=2571598821",
+        "statement": "q230025$C32B8F71-DE19-480C-8F79-6307DE901710"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -600,
+          "endYear": -501,
+          "dateCertainty": "approximate",
+          "timeMeaning": "founding-evidence",
+          "periodLabel": "Sixth-century BCE founding evidence, not entire settlement lifespan",
+          "sources": [
+            "https://whc.unesco.org/en/list/1106/",
+            "https://whc.unesco.org/document/5301#page=37"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "gordion",
+      "name": "Gordion",
+      "qid": "Q542854",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          31.97857,
+          39.650103
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q542854&oldid=2581572533",
+        "statement": "Q542854$3D8F65D6-6E42-4784-B845-FFDDCB7F6FE7"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -950,
+          "endYear": -330,
+          "dateCertainty": "approximate",
+          "timeMeaning": "occupation-phase",
+          "periodLabel": "Approximate Phrygian period, not full settlement history",
+          "sources": [
+            "https://collections.penn.museum/collections/archives/findingaid/552912",
+            "https://whc.unesco.org/en/list/1669/"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "delphi",
+      "name": "Delphi",
+      "qid": "Q75459",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          22.501666666667,
+          38.482222222222
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q75459&oldid=2582790892",
+        "statement": "Q75459$788FE51E-6C5E-495D-B5C9-FBEE8EF2E6E7"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -600,
+          "endYear": -501,
+          "dateCertainty": "approximate",
+          "timeMeaning": "dated-evidence",
+          "periodLabel": "Sixth-century BCE sanctuary evidence",
+          "sources": [
+            "https://whc.unesco.org/en/list/393/"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "olympia-greece",
+      "name": "Olympia",
+      "qid": "Q38888",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          21.63,
+          37.638333333333335
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q38888&oldid=2589508461",
+        "statement": "q38888$11A857CB-4F3B-4200-9B3E-8ADE73B32A93"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -470,
+          "endYear": -457,
+          "dateCertainty": "approximate",
+          "timeMeaning": "construction-evidence",
+          "periodLabel": "Approximate Temple of Zeus construction window; point marks the sanctuary site",
+          "sources": [
+            "https://whc.unesco.org/en/list/517/"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "pompeii",
+      "name": "Pompeii",
+      "qid": "Q43332",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.489722222222222,
+          40.75055555555556
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q43332&oldid=2578308974",
+        "statement": "q43332$E1DC8343-6EAB-4CC2-8DFE-9F4AF322C53E"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -600,
+          "endYear": 79,
+          "dateCertainty": "approximate",
+          "timeMeaning": "occupation-phase",
+          "periodLabel": "Approximate settlement phase through eruption in CE 79",
+          "sources": [
+            "https://whc.unesco.org/archive/advisory_body_evaluation/829.pdf#page=1",
+            "https://whc.unesco.org/en/list/829/"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "herculaneum",
+      "name": "Herculaneum",
+      "qid": "Q178813",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          14.3475,
+          40.806111
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q178813&oldid=2581082569",
+        "statement": "q178813$DEA0E212-6CE7-4782-9585-D62761A199F3"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -89,
+          "endYear": 79,
+          "dateCertainty": "approximate",
+          "timeMeaning": "occupation-phase",
+          "periodLabel": "Documented Roman phase through eruption in CE 79",
+          "sources": [
+            "https://whc.unesco.org/archive/advisory_body_evaluation/829.pdf#page=1",
+            "https://whc.unesco.org/en/list/829/"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "aphrodisias",
+      "name": "Aphrodisias",
+      "qid": "Q618495",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          28.72361111111111,
+          37.708333333333336
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q618495&oldid=2589260886",
+        "statement": "q618495$58A364F6-DA5B-420F-B530-43E4F6B18759"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -200,
+          "endYear": -101,
+          "dateCertainty": "approximate",
+          "timeMeaning": "founding-evidence",
+          "periodLabel": "Hellenistic founding century, not whole occupation span",
+          "sources": [
+            "https://whc.unesco.org/en/list/1519/",
+            "https://whc.unesco.org/en/decisions/6900/"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "dura-europos",
+      "name": "Dura-Europos",
+      "qid": "Q464266",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          40.73,
+          34.747
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q464266&oldid=2584748110",
+        "statement": "Q464266$FF75F17B-D4B8-419C-AAE5-C01D8A6F7A3A"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -300,
+          "endYear": 256,
+          "dateCertainty": "approximate",
+          "timeMeaning": "occupation-phase",
+          "periodLabel": "Approximate Hellenistic founding to Roman-era abandonment",
+          "sources": [
+            "https://duraeuropos.artgallery.yale.edu/"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "tell-tayinat",
+      "name": "Tell Tayinat",
+      "qid": "Q907974",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          36.376388888889,
+          36.2475
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q907974&oldid=2569230762",
+        "statement": "q907974$BD012471-C16D-4AEC-8FCD-CCD60AAA8DCF"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -738,
+          "endYear": -601,
+          "dateCertainty": "approximate",
+          "timeMeaning": "dated-evidence",
+          "periodLabel": "Late eighth- to seventh-century BCE Neo-Assyrian provincial administration",
+          "sources": [
+            "https://www.nmc.utoronto.ca/research-publications/faculty-publications/neo-assyrian-provincial-administration-tayinat-ancient",
+            "https://tayinat.artsci.utoronto.ca/the-toronto-expedition/the-iron-age-ii/"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "tell-leilan",
+      "name": "Tell Leilan",
+      "qid": "Q588192",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.5053,
+          36.9572
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q588192&oldid=2568981384",
+        "statement": "Q588192$CD37D9F2-D7A3-4146-BB71-76F30F7F5A3D"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -2600,
+          "endYear": -2200,
+          "dateCertainty": "approximate",
+          "timeMeaning": "occupation-phase",
+          "periodLabel": "Documented early urban phase",
+          "sources": [
+            "https://leilan.yale.edu/about-project/excavations/acropolis-northwest-akkadian-palace"
+          ]
+        },
+        {
+          "startYear": -1900,
+          "endYear": -1700,
+          "dateCertainty": "approximate",
+          "timeMeaning": "occupation-phase",
+          "periodLabel": "Documented later resettlement, without filling occupation gap",
+          "sources": [
+            "https://leilan.yale.edu/about-project/excavations/city-wall"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "tell-brack-nagar",
+      "name": "Tell Brak",
+      "qid": "Q978443",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          41.0583,
+          36.6667
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q978443&oldid=2550097598",
+        "statement": "Q978443$F24ECBA1-6192-4DB2-9043-996881DDB670"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -4000,
+          "endYear": -2001,
+          "dateCertainty": "approximate",
+          "timeMeaning": "dated-evidence",
+          "periodLabel": "Fourth- and third-millennium BCE urban evidence, not full occupation span",
+          "sources": [
+            "https://www.tellbrak.mcdonald.cam.ac.uk/",
+            "https://www.cam.ac.uk/news/researchers-rewrite-origins-of-the-urban-sprawl"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "xanthos-lycia",
+      "name": "Xanthos",
+      "qid": "Q464936",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          29.319255,
+          36.357132
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q464936&oldid=2589262561",
+        "statement": "q464936$CB4A94E5-4250-4252-A773-C04A18B3DD67"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -390,
+          "endYear": -380,
+          "dateCertainty": "approximate",
+          "timeMeaning": "dated-evidence",
+          "periodLabel": "Approximate early fourth-century BCE funerary evidence; point marks city site, not monument footprint",
+          "sources": [
+            "https://www.britishmuseum.org/sites/default/files/2019-09/Visit_Greece_Nereid_KS2.pdf#page=4",
+            "https://whc.unesco.org/en/list/484/",
+            "https://whc.unesco.org/en/list/484/maps/"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "bishapur",
+      "name": "Bishapur",
+      "qid": "Q477898",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          51.57083333333333,
+          29.77777777777778
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q477898&oldid=2575847504",
+        "statement": "q477898$C2BBDE56-3537-471D-8737-A3405809E1CE"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": 266,
+          "endYear": 400,
+          "dateCertainty": "approximate",
+          "timeMeaning": "dated-evidence",
+          "periodLabel": "Documented third- to fourth-century CE urban role",
+          "sources": [
+            "https://www.iranicaonline.org/articles/bisapur-town/",
+            "https://whc.unesco.org/en/list/1568/"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "jericho",
+      "name": "Ancient Jericho / Tell es-Sultan",
+      "qid": "Q2402267",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.44456389,
+          31.87171944
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q2402267&oldid=2586739522",
+        "statement": "Q2402267$73C7F039-CEC4-468D-8DA5-89B1861F0963"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -9000,
+          "endYear": -7001,
+          "dateCertainty": "approximate",
+          "timeMeaning": "dated-evidence",
+          "periodLabel": "Neolithic settlement evidence in ninth and eighth millennia BCE",
+          "sources": [
+            "https://whc.unesco.org/en/list/1687/"
+          ]
+        },
+        {
+          "startYear": -1550,
+          "endYear": -1550,
+          "dateCertainty": "approximate",
+          "timeMeaning": "dated-evidence",
+          "periodLabel": "Approximate destruction date of Middle Bronze Age city; not an attribution to a specific biblical event",
+          "sources": [
+            "https://whc.unesco.org/document/205764#page=2",
+            "https://whc.unesco.org/document/199666#page=412"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "petra",
+      "name": "Petra",
+      "qid": "Q5788",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.440277777778,
+          30.328888888889
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q5788&oldid=2585642300",
+        "statement": "q5788$B94260E5-5B28-4BAB-8B51-0C78357DD2DE"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -400,
+          "endYear": 100,
+          "dateCertainty": "approximate",
+          "timeMeaning": "dated-evidence",
+          "periodLabel": "Nabataean remains, fourth century BCE to first century CE",
+          "sources": [
+            "https://whc.unesco.org/en/list/326/"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "gerasa-jerash",
+      "name": "Gerasa (Jerash)",
+      "qid": "Q56072866",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.892081,
+          32.276465
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q56072866&oldid=2550007151",
+        "statement": "Q56072866$1342F0B1-7BE0-430B-91F8-C47CC9FFA568"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -100,
+          "endYear": 300,
+          "dateCertainty": "approximate",
+          "timeMeaning": "dated-evidence",
+          "periodLabel": "Period of documented prosperity, late Hellenistic and Roman",
+          "sources": [
+            "https://whc.unesco.org/uploads/activities/documents/activity-126-2.pdf#page=68",
+            "https://whc.unesco.org/document/443#page=10"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "byblos",
+      "name": "Byblos (Gebal)",
+      "qid": "Q173532",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.646846,
+          34.119501
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q173532&oldid=2588780293",
+        "statement": "Q173532$2D1473F7-D750-44F7-B00A-754C222EB920"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -1800,
+          "endYear": -1700,
+          "dateCertainty": "approximate",
+          "timeMeaning": "dated-evidence",
+          "periodLabel": "Middle Bronze Age votive-object evidence",
+          "sources": [
+            "https://collections.louvre.fr/ark:/53355/cl010139520",
+            "https://whc.unesco.org/en/list/295/"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "ugarit",
+      "name": "Ugarit (Ras Shamra)",
+      "qid": "Q191369",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          35.785556,
+          35.601944
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q191369&oldid=2586672681",
+        "statement": "q191369$701B533B-71B9-40CA-9D2D-C2716134B16B"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -1400,
+          "endYear": -1200,
+          "dateCertainty": "approximate",
+          "timeMeaning": "dated-evidence",
+          "periodLabel": "Late Bronze Age tablet evidence",
+          "sources": [
+            "https://collections.louvre.fr/en/ark:/53355/cl010136727"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "delos",
+      "name": "Delos",
+      "qid": "Q173148",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          25.27111111111111,
+          37.39111111111111
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q173148&oldid=2582799348",
+        "statement": "Q173148$761432b4-4890-0ffd-7aba-20e0f3b3edc7"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -700,
+          "endYear": -69,
+          "dateCertainty": "approximate",
+          "timeMeaning": "dated-evidence",
+          "periodLabel": "Sanctuary prominence through pillage in 69 BCE, not abandonment of the island",
+          "sources": [
+            "https://whc.unesco.org/en/list/530/"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "ostia-antica",
+      "name": "Ostia Antica",
+      "qid": "Q1012797",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          12.2875,
+          41.75416666666667
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q1012797&oldid=2586364418",
+        "statement": "q1012797$8D25826A-5DDC-43A8-8078-09F7958A45FA"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -400,
+          "endYear": -301,
+          "dateCertainty": "approximate",
+          "timeMeaning": "dated-evidence",
+          "periodLabel": "Fourth-century BCE fortified Roman settlement",
+          "sources": [
+            "https://ostiaantica.cultura.gov.it/en/educational-panels-and-maps/the-central-area-and-the-official-complexes/castrum-repubblicano/"
+          ]
+        },
+        {
+          "startYear": 42,
+          "endYear": 110,
+          "dateCertainty": "approximate",
+          "timeMeaning": "dated-evidence",
+          "periodLabel": "Roman port development under Claudius and Trajan",
+          "sources": [
+            "https://ostiaantica.cultura.gov.it/en/educational-panels-and-maps/general-panels/"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    },
+    {
+      "ownerId": "carthage",
+      "name": "Carthage",
+      "qid": "Q6343",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          10.323461,
+          36.852558
+        ]
+      },
+      "coordinateSource": {
+        "license": "CC0-1.0",
+        "url": "https://www.wikidata.org/w/index.php?title=Q6343&oldid=2588334035",
+        "statement": "Q6343$50F8660F-C657-4AC9-96C0-588332E4502A"
+      },
+      "locationCertainty": "representative-archeological-site-approximate",
+      "scriptureRefs": [],
+      "phases": [
+        {
+          "startYear": -900,
+          "endYear": -146,
+          "dateCertainty": "approximate",
+          "timeMeaning": "occupation-phase",
+          "periodLabel": "Phoenician and Punic city before Roman destruction",
+          "sources": [
+            "https://whc.unesco.org/en/list/37/",
+            "https://whc.unesco.org/document/116988#page=47"
+          ]
+        }
+      ],
+      "releaseEligible": false
+    }
+  ]
+}

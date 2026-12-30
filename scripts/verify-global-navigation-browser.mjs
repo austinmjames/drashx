@@ -471,7 +471,7 @@ if(railStreamFixture){
   if(process.env.DRASHX_NAV_SHOTS)await page.screenshot({path:process.env.DRASHX_NAV_SHOTS+"/library-"+width+"-"+signed+".png"});
   await hub.getByRole("link",{name:"Books",exact:true}).click();
   await main.getByRole("heading",{name:"Books",exact:true}).waitFor();
-  assert.equal(await main.getByRole("link",{name:/People & places|Strong’s concordance|Maps|Timeline|Offline reading|Verse of the day/}).count(),0);
+  assert.equal(await main.getByRole("link",{name:/Encyclopedia|Strong’s concordance|Maps|Timeline|Offline reading|Verse of the day/}).count(),0);
   await main.getByRole("link",{name:"Back to Resources",exact:true}).click();
   await main.getByRole("heading",{name:"Resources",exact:true}).waitFor();
   assert.equal(await main.getByRole("list",{name:"Religions"}).count(),0);
@@ -602,7 +602,7 @@ if(railStreamFixture){
   if(width>=1280){const frame=await p.locator(".dx-site-header-frame").boundingBox(),parent=await p.locator(".dx-site-header-frame").evaluate(e=>e.parentElement.getBoundingClientRect().width);assert(frame&&Math.abs(frame.width-parent)<=2);}
   const trigger=p.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true});await trigger.click();const picker=p.getByRole("dialog",{name:"Projects",exact:true});await picker.getByRole("heading",{name:"Current project"}).waitFor();await picker.getByRole("heading",{name:"Switch project"}).waitFor();assert.equal(await picker.locator("[data-current-project=search-fixture] [aria-current=true]").count(),1);assert.equal(await picker.getByRole("link",{name:"Search fixture",exact:true}).count(),0);await picker.getByRole("link",{name:"Project manager",exact:true}).waitFor();await p.keyboard.press("Escape");
   await p.goto(base+"/browse");await p.getByRole("heading",{name:"Christianity",exact:true}).waitFor();assert.equal(await p.getByRole("navigation",{name:"Filter by religion"}).count(),0);
-  for(const name of ["Strong’s concordance","People & places","Maps","Timeline"])assert.equal(await p.getByRole("link",{name,exact:true}).filter({visible:true}).count(),0);
+  for(const name of ["Strong’s concordance","Encyclopedia","Maps","Timeline"])assert.equal(await p.getByRole("link",{name,exact:true}).filter({visible:true}).count(),0);
   assert.equal(await p.getByRole("link",{name:"Verse of the day",exact:true}).count(),0);
   await p.getByRole("link",{name:"Back to religions"}).click();await p.getByRole("list",{name:"Religions"}).waitFor();assert.equal(await p.getByRole("link",{name:"Verse of the day",exact:true}).filter({visible:true}).count(),0);await p.goto(base+"/research/resources");assert.equal(await p.getByRole("link",{name:/Verse of the day/}).count(),0);
   await p.goto(base+"/projects/search-fixture/commentary/genesis/1");await p.locator("[data-reader-sticky-header]").getByRole("button",{name:"Reader options",exact:true}).click();const readerOptions=p.getByRole("dialog",{name:"Reader options"});await readerOptions.waitFor();

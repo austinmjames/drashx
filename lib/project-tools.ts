@@ -26,7 +26,8 @@ export const projectTool = (key: string) => PROJECT_TOOLS.find(tool => tool.key 
 export type DocumentKind = "sources" | "outline" | "glossary" | "style_guide" | "layouts" | "alignment";
 export type ProjectDocument<T = unknown> = { canEdit: boolean; revision: number; body: T[] };
 
-export type OutlineEntry = { id: string; parentId: string | null; sortOrder: number; title: string };
+/** A section may name the chapter it covers. Older sections have no `book` or `chapter`. */
+export type OutlineEntry = { id: string; parentId: string | null; sortOrder: number; title: string; book?: string; chapter?: number };
 export type StoredAlignment = { source: string[]; target: string[]; links: AlignmentLinkInput[] };
 
 // The page design only. Books, articles, title pages and credits belong to one export, not a template.
@@ -112,9 +113,10 @@ export function normalizeDocument(kind: DocumentKind, input: unknown): Normalize
   if (kind === "outline") {
     const nodes = input.map(raw => {
       const n = raw as Partial<OutlineEntry> | null, title = plain(n?.title, 200);
-      return n && typeof n.id === "string" && ID.test(n.id) && title ? { id: n.id, parentId: n.parentId ?? null, sortOrder: n.sortOrder, title } as OutlineEntry : null;
+      return n && typeof n.id === "string" && ID.test(n.id) && title ? { id: n.id, parentId: n.parentId ?? null, sortOrder: n.sortOrder, title, ...(n.book != null || n.chapter != null ? { book: n.book, chapter: n.chapter } : {}) } as OutlineEntry : null;
     });
     if (nodes.some(node => !node)) return fail("Give every heading a title of up to 200 characters.");
+    if (nodes.some(node => node && "book" in node && !(typeof node.book === "string" && ID.test(node.book) && Number.isInteger(node.chapter) && node.chapter! >= 1 && node.chapter! <= 999))) return fail("Choose the chapter again and save.");
     return buildOutline(nodes as OutlineEntry[]).issues.length ? fail("This outline could not be read. Undo the last move and try again.") : { body: nodes, problem: null };
   }
   if (kind === "layouts") {

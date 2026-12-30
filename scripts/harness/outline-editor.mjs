@@ -71,7 +71,7 @@ try {
     // Closing a branch that holds the selection selects the branch.
     await act(page.getByRole("button", { name: "Subsections of Part one" }));
     check(await row("Part one").getAttribute("aria-pressed") === "true", `${at} hidden selection moves to the branch`);
-    await act(tool("Cancel"));
+    await act(tool("Discard changes"));
     check(await state("same") === "true" && await state("order") === original && await state("cancelled") === "1", `${at} cancel restores the exact draft`);
     check(await tool("Undo last move").getAttribute("aria-disabled") === "true", `${at} no history after cancel`);
 
