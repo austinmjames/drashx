@@ -1,3 +1,4 @@
+import {authReturnFromQuery} from "@/lib/auth-return-path";
 import { PageHeader } from "@/app/components/page-header";
 import { pageFrame } from "@/app/components/page-frame";
 import type { Metadata } from "next";
@@ -10,7 +11,7 @@ import {SocialAuthOptions} from "@/app/components/social-auth-options";
 import {availableSocialProviders} from "@/lib/social-auth-server";
 import { LoginFields } from "./login-fields";
 import { NotConfigured } from "@/app/components/not-configured";
-import { safeNextPath } from "@/lib/slug";
+
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentRecoveryConfiguration } from "@/lib/password-recovery-server";
 
@@ -36,7 +37,7 @@ async function LoginForm({
   const params = await searchParams;
   const error = typeof params.error === "string" ? params.error : "";
   const notice = typeof params.notice === "string" ? params.notice : "";
-  const next = safeNextPath(typeof params.next === "string" ? params.next : null);
+  const next = authReturnFromQuery(params);
   const providers=await availableSocialProviders();
 
   return (

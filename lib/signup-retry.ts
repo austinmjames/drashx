@@ -1,3 +1,4 @@
+import {safeInternalReturn} from "./auth-return-path";
 export type SignupResult =
   | { kind: "idle" | "invalid" | "terms" | "policy-changed" | "name" | "long" | "display-name" | "avatar" | "unavailable" | "throttle" | "delivery" }
   | { kind: "cooldown"; seconds: number };
@@ -28,7 +29,5 @@ export function signupResultFromQuery(error: unknown): SignupResult {
 }
 
 export function signupNextPath(value: unknown) {
-  if (typeof value !== "string" || !value.startsWith("/") || value.startsWith("//") ||
-    value.includes("\\") || /[\r\n\t]/.test(value)) return "/projects";
-  return value;
+  return safeInternalReturn(value)??"/projects";
 }

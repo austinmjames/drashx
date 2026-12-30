@@ -89,7 +89,11 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.getByRole("button",{name:"Next",exact:true}).click();await page.getByText("5 verses on this page",{exact:true}).waitFor();
   await page.getByRole("button",{name:"Previous",exact:true}).click();await page.getByText("20 verses on this page · more available",{exact:true}).waitFor();
-  assert.match(await page.getByRole("link",{name:/Genesis 1:1/}).first().getAttribute("href"),/^\/read\/genesis\/1#verse-number-1$/);
+  assert.match(await page.locator('a[href="/read/genesis/1#verse-number-1"]').first().getAttribute("href"),/^\/read\/genesis\/1#verse-number-1$/);
+  const note=page.getByRole("link",{name:"Start a free note on Genesis 1:1",exact:true});await note.waitFor();
+  const signupUrl=new URL(await note.getAttribute("href"),base);
+  assert.equal(signupUrl.pathname,"/register");
+  assert.equal(signupUrl.searchParams.get("returnTo"),"/read/genesis/1?v=1&openCommentary=1#verse-number-1");
   await input.fill("g999996");await input.press("Enter");
   await page.getByRole("heading",{name:"G999996 · Greek New Testament"}).waitFor();
   assert(await page.locator('p[lang="grc"][dir="ltr"]').first().isVisible());
@@ -103,7 +107,7 @@ try{
   assert.equal(await match.getAttribute("href"),"/search/concordance?id=H7225");
   await match.click();await page.getByRole("heading",{name:"H7225 · Hebrew Bible"}).waitFor();
   await page.getByText("1 verse on this page",{exact:true}).waitFor();
-  await page.getByRole("link",{name:/Genesis 1:1/}).waitFor();
+  await page.locator('a[href="/read/genesis/1#verse-number-1"]').waitFor();
   await input.fill("logos");await input.press("Enter");
   await page.getByRole("heading",{name:"Best matches"}).waitFor();
   assert(await page.locator('bdi[lang="grc"][dir="ltr"]').first().isVisible());

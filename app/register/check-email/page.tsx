@@ -1,3 +1,4 @@
+import {authReturnFromQuery} from "@/lib/auth-return-path";
 import { PageHeader } from "@/app/components/page-header";
 import { pageFrame } from "@/app/components/page-frame";
 import type { Metadata } from "next";
@@ -6,7 +7,7 @@ import { Suspense } from "react";
 import { authenticationButtonClass } from "@/app/components/account-fields";
 import { Skeleton } from "@/app/components/skeleton";
 import { ResendConfirmationForm } from "./resend-confirmation-form";
-import { signupNextPath } from "@/lib/signup-retry";
+
 
 export const metadata: Metadata = {
   title: "Confirm your email · DrashX",
@@ -28,8 +29,7 @@ export default function CheckEmailPage(props: Props) {
 }
 
 async function CheckEmailLinks({ searchParams }: Props) {
-  const { next } = await searchParams;
-  const safeNext=signupNextPath(next);
+  const safeNext=authReturnFromQuery(await searchParams);
   const target = encodeURIComponent(safeNext);
   return <div className="flex w-full flex-col items-start gap-2">
     <ResendConfirmationForm next={safeNext}/>

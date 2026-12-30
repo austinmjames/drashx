@@ -26,8 +26,9 @@ const legacy=documentBySlug("privacy");
 const privacy={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
 await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
 if(process.env.DRASHX_PUBLIC_PROJECT_FIXTURE==="1"||process.env.DRASHX_PROJECT_BADGE_FIXTURE==="1")await db.exec("alter table auth.users add column email_confirmed_at timestamptz");
-const socialFixture=process.env.DRASHX_SOCIAL_AUTH_FIXTURE==="1";
-const referralCommunityFixture=process.env.DRASHX_REFERRAL_COMMUNITY_FIXTURE==="1";
+const growthReturnFixture=process.env.DRASHX_GROWTH_RETURN_FIXTURE==="1";
+const socialFixture=process.env.DRASHX_SOCIAL_AUTH_FIXTURE==="1"||growthReturnFixture;
+const referralCommunityFixture=process.env.DRASHX_REFERRAL_COMMUNITY_FIXTURE==="1"||growthReturnFixture;
 const notificationsFixture=process.env.DRASHX_NOTIFICATIONS_FIXTURE==="1";
 const discussionFixture=process.env.DRASHX_PROJECT_DISCUSSION_FIXTURE==="1"||referralCommunityFixture||socialFixture;
 const referralLandingFixture=process.env.DRASHX_REFERRAL_LANDING_FIXTURE==="1";
@@ -484,6 +485,10 @@ const api=createServer(async(req,res)=>{
       return rows("select id,full_name,details_prompted_at,religion,reader_prefs,collaboration_name,collaboration_revision from public.profiles where id=$1",[id??null]);
     }
     if(name==="projects"){
+      if(growthReturnFixture&&req.method==="POST"){
+        assert(id&&info.owner_id===id&&/^growth-note-\d+$/.test(info.slug));
+        await q("insert into public.projects(slug,title,description,owner_id) values($1,$2,$3,$4)",[info.slug,info.title,info.description,id]);return [];
+      }
       if(req.method==="PATCH"&&projectDetailsFixture){
         const field=Object.hasOwn(info,"title")?"title":Object.hasOwn(info,"description")?"description":null;
         assert(field&&Object.keys(info).length===1);
@@ -616,7 +621,54 @@ try{
  let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(3000)})).ok;}catch{await sleep(200);}}assert(ready);
  browser=await chromium.launch(process.env.DRASHX_CHROMIUM_PATH||translationFamilyFixture&&process.env.DRASHX_FAMILY_CHROMIUM||projectTimelineFixture&&process.env.DRASHX_TIMELINE_CHROMIUM?{executablePath:process.env.DRASHX_CHROMIUM_PATH||process.env.DRASHX_FAMILY_CHROMIUM||process.env.DRASHX_TIMELINE_CHROMIUM,args:["--no-sandbox","--disable-gpu","--disable-dev-shm-usage"]}:{executablePath:await bundled.executablePath(),args:process.env.DRASHX_TEST_DISABLE_GPU==="1"?["--no-sandbox","--disable-dev-shm-usage","--disable-gpu"]:bundled.args});
  const make=async(id,width)=>{const ctx=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768});await ctx.route("**/*",r=>{const target=new URL(r.request().url());if(target.origin===base||socialFixture&&target.origin==="http://127.0.0.1:"+apiPort&&target.pathname==="/auth/v1/authorize")return r.continue();return r.abort();});if(id)await ctx.addCookies([{name:"sb-127-auth-token",value:session(id),url:base}]);return ctx;};
- if(socialFixture){
+ if(growthReturnFixture){
+  const target="/read/genesis/1?v=1&openCommentary=1#verse-number-1";
+  const passage="/read/genesis/1/1";
+  for(const width of [320,390,768,1280]){
+   const mode=width===320||width===768?"email":"oauth",ctx=await make(null,width),p=await ctx.newPage();p.setDefaultTimeout(30000);
+   await p.goto(base+passage);
+   const cta=p.getByRole("link",{name:"Start a note for free",exact:true});await cta.waitFor();await cta.click();
+   await p.waitForURL(u=>u.pathname==="/register");
+   assert.equal(new URL(p.url()).searchParams.get("returnTo"),target);
+   assert.equal(await p.locator('input[name="next"]').first().inputValue(),target);
+   let account;
+   if(mode==="email"){
+    const mail="growth-email-"+width+"@example.test";await p.getByLabel("Name",{exact:true}).fill("Growth reader");await p.getByLabel("Email",{exact:true}).fill(mail);await p.getByLabel("Password",{exact:true}).fill("fixture-password");await p.getByRole("checkbox",{name:/I agree/}).check();
+    await p.getByRole("button",{name:"Create account",exact:true}).click();await p.waitForURL(u=>u.pathname==="/register/check-email");assert.equal(new URL(p.url()).searchParams.get("next"),target);
+    account=[...users.values()].find(u=>u.email===mail).id;const confirmation=referralConfirmationTokens.get(account);assert.equal(new URL(confirmation.redirect).searchParams.get("next"),target);
+    await p.goto(base+"/auth/confirm?"+new URLSearchParams({token_hash:account,type:"email",next:target}));
+   }else{socialScenario="new";await p.getByRole("button",{name:"Continue with Google",exact:true}).click();}
+   await p.waitForURL(u=>u.pathname==="/legal/accept");if(mode==="oauth")account=latestSocialUser;
+   assert.equal(new URL(p.url()).searchParams.get("next"),target);
+   await p.getByRole("checkbox",{name:/I agree/}).check();await p.getByRole("button",{name:"Accept terms",exact:true}).click();
+   await p.waitForURL(u=>u.pathname==="/account/details"||u.pathname==="/read/genesis/1");
+   if(new URL(p.url()).pathname==="/account/details"){assert.equal(new URL(p.url()).searchParams.get("next"),target);await p.getByRole("button",{name:/Skip/}).click();}
+   await p.waitForURL(u=>u.pathname==="/read/genesis/1"&&u.searchParams.get("openCommentary")==="1");
+   assert.equal(new URL(p.url()).hash,"#verse-number-1");
+   const panel=width<768?p.getByRole("dialog",{name:"Commentary",exact:true}):p.getByRole("complementary",{name:"Commentary panel"});
+   await panel.getByRole("heading",{name:/Genesis 1:1|Bereshit 1:1|Bereishit 1:1/}).waitFor();
+   assert.equal((await serial(()=>first("select count(*)::int n from public.projects where owner_id=$1",[account]))).n,0);
+   assert(await panel.getByRole("link",{name:"Create project",exact:true}).isVisible());
+   if(width===390){
+    await panel.getByRole("link",{name:"Create project",exact:true}).click();await p.getByText(/Starting passage: Genesis 1:1/).waitFor();
+    assert.equal(await p.locator('input[name="openCommentary"]').inputValue(),"1");
+    await p.getByLabel("Project name",{exact:true}).fill("Growth note 390");await p.getByRole("button",{name:"Create project",exact:true}).click();
+    await p.waitForURL(u=>u.pathname==="/projects/growth-note-390/commentary/genesis/1"&&u.searchParams.get("openCommentary")==="1");
+    await p.getByRole("dialog",{name:"Commentary",exact:true}).getByRole("button",{name:"Add commentary",exact:true}).waitFor();
+    assert.equal((await serial(()=>first("select count(*)::int n from public.projects where owner_id=$1",[account]))).n,1);
+    assert.equal((await serial(()=>first("select count(*)::int n from public.commentaries where author_id=$1",[account]))).n,0);
+   }
+   await p.goto(base+passage);await p.getByRole("heading",{name:"Genesis 1:1",exact:true}).waitFor();assert.equal(await p.getByRole("link",{name:"Start a note for free",exact:true}).count(),0);
+   await ctx.close();console.log(width,mode,"guest exact return, confirmation/legal/profile, verse panel, no automatic project/note, signed-in CTA hidden PASS");
+  }
+  const ownerContext=await make(null,1280),p=await ownerContext.newPage();p.setDefaultTimeout(30000);
+  await p.goto(base+"/login?returnTo="+encodeURIComponent(target));
+  const form=p.locator("form").filter({has:p.getByRole("button",{name:"Log in",exact:true})});await form.getByLabel("Email",{exact:true}).fill(users.get(owner).email);await form.getByLabel("Password",{exact:true}).fill("fixture-password");await form.getByRole("button",{name:"Log in",exact:true}).click();
+  await p.waitForURL(u=>u.pathname.startsWith("/projects/")&&u.pathname.endsWith("/commentary/genesis/1")&&u.searchParams.get("openCommentary")==="1");
+  await p.getByRole("complementary",{name:"Commentary panel"}).getByRole("button",{name:"Add commentary",exact:true}).first().waitFor();
+  assert.equal(new URL(p.url()).searchParams.get("v"),"1");assert.equal(new URL(p.url()).hash,"#verse-number-1");await ownerContext.close();
+  console.log("Existing password account returns to authorized project, verse and open commentary PASS");
+ }else if(socialFixture){
   const publicPath=base+"/published-projects/"+discussionPublicId;
   const post=await serial(async()=>{assert.equal((await actor(owner,()=>first("select public.set_project_announcement($1,null,0,'publish','OAuth compatibility','Public update') data",[project.id]))).data,true);return first("select id from private.project_announcements where project_id=$1 and title='OAuth compatibility'",[project.id]);});
   const parent=crypto.randomUUID();await serial(async()=>assert.equal((await actor(owner,()=>first("select public.set_project_announcement_comment_reply($1,$2,$3,0,'create','Parent comment',true,null) data",[discussionPublicId,post.id,parent]))).data,true));

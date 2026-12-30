@@ -116,7 +116,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
       <h2 className="font-display text-xl font-semibold">{selected.title} {selected.chapter}:{selected.verse}</h2>
       {publicProject ? <><p className="text-sm text-fg-secondary">Open this verse in <bdi>{publicProject.title}</bdi> to view or write commentary.</p>
       <Link href={projectCommentaryHref(publicProject.slug,selected.book,selected.chapter,selected.verse)} onClick={()=>sheet.current?.close()} className={`${accountButtonClass} w-fit`}>Open in project</Link></> : <><p className="text-sm text-fg-secondary">{selected.translationEditing === "editable" ? "Start a project to write commentary and edit the translation." : selected.translationEditing === "read-only" ? "Start a project to write commentary. The reference translation is read-only." : "Start a project to write commentary. Translation editing is not yet available for this text."}</p>
-      <Link href={projectCreationHref(selected)} onClick={() => sheet.current?.close()} className={`${accountButtonClass} w-fit`}>
+      <Link href={projectCreationHref({...selected,openCommentary:autoOpenCommentary})} onClick={() => sheet.current?.close()} className={`${accountButtonClass} w-fit`}>
         <FolderPlus aria-hidden="true" className="size-4" /> Create project
       </Link></>}
     </div>

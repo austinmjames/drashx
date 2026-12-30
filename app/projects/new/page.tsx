@@ -50,9 +50,10 @@ async function NewProject({
   }
   const { supabase, user } = await currentUser();
   const from = projectCreationPassage(params.book, params.chapter, params.v);
+  const openCommentary=params.openCommentary==="1"&&Boolean(from?.verse);
   const sectionRequested=params.sectionWork!==undefined||params.sectionPath!==undefined||params.error==="invalidSection";
   const section=parseSectionTarget(params.sectionWork,params.sectionPath);
-  if (!user) redirect(`/login?next=${encodeURIComponent(section?sectionProjectCreationHref(section.work,section.segments):projectCreationHref(from))}`);
+  if (!user) redirect(`/login?next=${encodeURIComponent(section?sectionProjectCreationHref(section.work,section.segments):projectCreationHref({...from,openCommentary}))}`);
   const loaded=section?await readSection(section.work,section.segments,1):null;
   const eligible=loaded?.kind==="ok"&&loaded.node&&await sectionTranslationAvailable(loaded.node.id)?loaded:null;
 
@@ -77,7 +78,7 @@ async function NewProject({
           {!sectionRequested&&from && <>
             <input type="hidden" name="book" value={from.book} />
             <input type="hidden" name="chapter" value={from.chapter} />
-            {from.verse && <input type="hidden" name="v" value={from.verse} />}
+            {from.verse && <input type="hidden" name="v" value={from.verse} />}{openCommentary&&<input type="hidden" name="openCommentary" value="1"/>}
           </>}
           <FormLock><label className="grid gap-1 text-sm font-medium">
             Project name

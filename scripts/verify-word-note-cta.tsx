@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import {renderToStaticMarkup} from "react-dom/server";
+import {WordSearchResults} from "../app/research/words/results";
+import type {WordQuery,WordResults} from "../lib/word-search";
+const query:WordQuery={word:"אור",language:"he",match:"lemma",filters:{},book:"genesis",after:0};
+const results:WordResults={summary:null,next:null,verses:[{id:1,slug:"genesis",title:"Genesis",chapter:1,verse:"3",original:"אור",words:["אור"]},{id:2,slug:"genesis",title:"Genesis",chapter:1,verse:"4a",original:"אור",words:["אור"]}]};
+const guest=renderToStaticMarkup(<WordSearchResults query={query} results={results} names={{genesis:"Genesis"}} signedIn={false}/>);
+assert(guest.includes("Start a free note on Genesis 1:3"));
+assert(guest.includes(encodeURIComponent("/read/genesis/1?v=3&openCommentary=1#verse-number-3")));
+assert(!guest.includes("Start a free note on Genesis 1:4a"));
+const signed=renderToStaticMarkup(<WordSearchResults query={query} results={results} names={{genesis:"Genesis"}} signedIn={true}/>);
+assert(!signed.includes("Start a free note"));
+console.log("Word-result guest CTAs use exact integer verse and signed-in clutter is absent.");

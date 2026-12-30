@@ -1,3 +1,4 @@
+import {safeInternalReturn} from "./auth-return-path";
 import { PUBLIC_SUPPORT_EMAIL as contact, PUBLIC_SUPPORT_MAILTO } from "./public-support";
 /**
  * DRAFT legal copy for a lawyer to review before paid tiers launch.
@@ -384,8 +385,9 @@ export function pathAfterAcceptance(next: string | null | undefined) {
   let path = safeLegalNext(next);
   for (let depth = 0; depth < 3; depth += 1) {
     if (!path.startsWith("/legal/accept")) return path;
-    const query = path.split("?")[1] ?? "";
-    const inner = new URLSearchParams(query).get("next");
+    const params = new URL(path,"https://drashx.invalid").searchParams;
+    const values = params.getAll("next");
+    const inner = values.length===1?values[0]:null;
     if (!inner) return "/projects";
     path = safeLegalNext(inner);
   }
@@ -393,8 +395,7 @@ export function pathAfterAcceptance(next: string | null | undefined) {
 }
 
 function safeLegalNext(value: string | null | undefined) {
-  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/projects";
-  return value;
+  return safeInternalReturn(value)??"/projects";
 }
 
 export type LegalToken = { kind: "text"; text: string } | { kind: "link"; href: string; text: string };
