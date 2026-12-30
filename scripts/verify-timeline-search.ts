@@ -88,7 +88,7 @@ for(const mutate of detailMutations){
 }
 
 // Opposing dates are linked explicitly, not inferred from a conversion or a religion label.
-const current=linkDates<TimelineEvent>(inDateOrder<TimelineEvent>([...events,...["jewish-events","jewish-events-2","jewish-events-3","jewish-events-4","jewish-events-5","historical-kings","kings-and-prophets","christian-events","islamic-events","latter-day-saint-events","church-history-events"].flatMap(name=>inventoryEvents(JSON.parse(readFileSync(`data/research/${name}.json`,"utf8")) as EventInventory))]));
+const current=linkDates<TimelineEvent>(inDateOrder<TimelineEvent>([...events,...["jewish-events","jewish-events-2","jewish-events-3","jewish-events-4","jewish-events-5","jewish-events-6","historical-kings","kings-and-prophets","christian-events","islamic-events","latter-day-saint-events","church-history-events"].flatMap(name=>inventoryEvents(JSON.parse(readFileSync(`data/research/${name}.json`,"utf8")) as EventInventory))]));
 const bases=timelineDateBases(current),byId=new Map(current.map(e=>[e.id,e]));
 assert.equal(bases.get("event:birth-of-david"),"jewish");assert.equal(bases.get("event:birth-of-david-historical"),"historical");
 assert.equal(bases.get("event:first-temple-destroyed"),"jewish");assert.equal(bases.get("timeline:jerusalem-first-temple"),"historical");
