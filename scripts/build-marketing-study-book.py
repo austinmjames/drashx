@@ -21,6 +21,11 @@ for existing in (base/"pages").glob("*.webp"):
         existing.unlink()
 image=Image.open(a.hero).convert("RGB")
 image.thumbnail((1440,960));image.save(base/"hero.webp",quality=87)
+# Derive responsive assets from the exact published hero master, not a different crop.
+with Image.open(base/"hero.webp") as master:
+    for width in (480, 768, 1080):
+        height = round(master.height * width / master.width)
+        master.resize((width, height), Image.Resampling.LANCZOS).save(base/f"hero-{width}.webp", quality=85, method=6)
 desktop=Image.open(a.desktop).convert("RGB")
 if desktop.size!=(1280,3395):
     raise ValueError("Expected exact previously verified 1280px homepage proof")

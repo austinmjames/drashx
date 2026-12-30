@@ -4,6 +4,7 @@ import {once} from "node:events";
 import {spawn} from "node:child_process";
 import {chromium} from "playwright-core";
 import bundled from "@sparticuz/chromium";
+import sharp from "sharp";
 import {documentBySlug,documentBody} from "../lib/legal.ts";
 import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
 const legacy=documentBySlug("privacy"),current={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(s=>s.heading==="Cookies and analytics"?{...s,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:s)};
@@ -17,7 +18,7 @@ const session=(who=owner)=>{const exp=Math.floor(Date.now()/1000)+3600;return "b
 const port=Number(process.env.DRASHX_TEST_PORT||4398),base="http://127.0.0.1:"+port;
 const note={id,kind:"commentary",title:"Selected commentary",body:"Only the selected private-project note.",reference:"Genesis 1:1",footnotes:[{number:1,body:"Approved footnote"}],byline:null,book_slug:"genesis",chapter_number:1,shared_at:"2026-12-22T17:00:00Z",project_tag:"SampleProject",religion_tag:"Judaism"};
 const article={...note,id:articleId,kind:"article",title:"Selected article",body:"Only the selected article.",reference:"Project article",footnotes:[],book_slug:null,chapter_number:null};
-let visible=true,state="none",revision=0,browser,next,sourceAuthor=owner,enabled=true,retainSnapshot=false,rejectWithdraw=false,withdrawCalls=0;
+let indexedVisible=true,visible=true,state="none",revision=0,browser,next,sourceAuthor=owner,enabled=true,retainSnapshot=false,rejectWithdraw=false,withdrawCalls=0;
 const fixture=createServer(async(req,res)=>{
  const url=new URL(req.url,"http://localhost"),name=url.pathname.split("/").at(-1);
  let raw="";for await(const part of req)raw+=part;let input={};if(raw)try{input=JSON.parse(raw);}catch{}
@@ -26,7 +27,7 @@ const fixture=createServer(async(req,res)=>{
  const signed=[owner,author,viewer].includes(who);
  switch(name){
  case "read_link_share": return send(visible?(input.p_id===id?note:input.p_id===articleId?article:null):null);
- case "read_published_work":return send(input.p_public_id===indexedId?{...article,id:indexedId,title:"Indexed published article",project_public_id:articleId,published_at:"2026-12-22T17:00:00Z"}:null);
+ case "read_published_work":return send(indexedVisible&&input.p_public_id===indexedId?{...article,id:indexedId,title:"Indexed published article",project_public_id:articleId,published_at:"2026-12-22T17:00:00Z"}:null);
  case "public_work_sitemap_count":return send(1);
  case "public_work_sitemap":return send([{id:indexedId,published_at:"2026-12-22T17:00:00Z"}]);
  case "user":return signed?send({...user,id:who}):send({message:"No user"},401);
@@ -50,6 +51,29 @@ try{
  const path="/shared-works/"+id,r=await fetch(base+path,{headers:{"user-agent":"Discordbot/2.0"}}),html=await r.text();
  assert.equal(r.status,200);assert.match(r.headers.get("cache-control"),/no-store/);assert.match(html,/name="robots" content="noindex, nofollow"/);assert.match(r.headers.get("x-robots-tag"),/noindex/);assert.equal(r.headers.get("referrer-policy"),"no-referrer");assert(html.includes("Selected commentary"));assert(html.includes("card.png"));assert(!html.includes("Hidden project"));
  const image=await fetch(base+path+"/card.png");assert.equal(image.status,200);assert.equal(image.headers.get("content-type"),"image/png");assert.match(image.headers.get("cache-control"),/no-store/);
+ // Exercise the real card routes for both visibility classes, then warm and
+ // withdraw each exact ID. A link-only ID must not resolve as an indexed card,
+ // and an indexed ID must not resolve via the independent link-share RPC.
+ const card=async(route,publicId,status=200)=>{
+  const response=await fetch(base+route+publicId+"/card.png",{headers:{"user-agent":"Discordbot/2.0"}});
+  assert.equal(response.status,status);assert.match(response.headers.get("cache-control"),/no-store/);
+  assert.match(response.headers.get("x-robots-tag"),/noindex/);assert.equal(response.headers.get("referrer-policy"),"no-referrer");
+  const data=Buffer.from(await response.arrayBuffer());
+  if(status===200){assert.equal(response.headers.get("content-type"),"image/png");const m=await sharp(data).metadata();assert.equal(m.width,1200);assert.equal(m.height,630);}
+  else assert.equal(data.length,0,"unavailable cards disclose no snapshot");
+  return data;
+ };
+ const published="/published-works/",shared="/shared-works/";
+ const sharedCard=await card(shared,id),sharedArticleCard=await card(shared,articleId),publicCard=await card(published,indexedId);
+ assert.notDeepEqual(sharedCard,sharedArticleCard);assert.notDeepEqual(publicCard,sharedArticleCard);
+ await card(published,id,404);await card(shared,indexedId,404);
+ await card(shared,"not-a-public-id",404);await card(published,"not-a-public-id",404);
+ visible=false;indexedVisible=false;
+ await card(shared,id,404);await card(shared,articleId,404);await card(published,indexedId,404);
+ const gone=await fetch(base+published+indexedId,{headers:{"user-agent":"Discordbot/2.0"}});
+ const goneHtml=await gone.text();assert(!goneHtml.includes("Indexed published article")&&!goneHtml.includes(article.body));assert.match(gone.headers.get("cache-control"),/no-store/);
+ visible=true;indexedVisible=true;
+ console.log("Both actual OG routes: approved commentary/article PNGs, cross-lane/unknown denial, withdrawal, no-store and no indexed metadata leak PASS");
  const robots=await (await fetch(base+"/robots.txt")).text();assert(!robots.split("\n").some(line=>line.startsWith("Disallow:")&&line.includes("/shared-works")));
  const sitemap=await (await fetch(base+"/sitemap-published-works.xml?page=1")).text();assert(sitemap.includes(indexedId));assert(!sitemap.includes(id)&&!sitemap.includes(articleId));assert(!sitemap.includes("/shared-works/"));
  // Warm the exact page/image and verify that withdrawal cannot serve either copy.

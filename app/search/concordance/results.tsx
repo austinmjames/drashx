@@ -1,4 +1,5 @@
 "use client";
+import { PublicVerseLink } from "@/app/components/public-verse-link";
 import { EmptyState } from "@/app/components/empty-state";
 import { PageHeader } from "@/app/components/page-header";
 import { pageFrame } from "@/app/components/page-frame";
@@ -106,12 +107,12 @@ export function ConcordanceSearch({initialId,naming}:{initialId:string|null;nami
     <h2 className="font-medium">Occurrences</h2>
     <p role="status" className={result.matches.length?"text-sm text-fg-secondary":"sr-only"}>{result.matches.length} {result.matches.length===1?"verse":"verses"} on this page{result.next!==null?" · more available":""}</p>
     {!result.matches.length&&<EmptyState>No indexed verses for {result.id}.</EmptyState>}
-    {result.matches.length>0&&<ol className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">{result.matches.map(match=><li key={match.osisId}><Link href={`/read/${match.book}/${match.chapter}?v=${match.verse}&resume=0`} prefetch={false} className="grid min-w-0 gap-2 rounded-xl p-3 focus-visible:outline-2 focus-visible:outline-focus-ring hover:bg-md-surface-high">
+    {result.matches.length>0&&<ol className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">{result.matches.map(match=><li key={match.osisId}><PublicVerseLink slug={match.book} chapter={match.chapter} verse={match.verse} className="grid min-w-0 gap-2 rounded-xl p-3 focus-visible:outline-2 focus-visible:outline-focus-ring hover:bg-md-surface-high">
      <span className="flex min-w-0 items-center justify-between gap-2 font-medium text-fg-primary"><span>{readerBookName(naming,match.book,match.title)} {match.chapter}:{match.verse}</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></span>
      <p lang={match.lang} dir={match.lang==="he"?"rtl":"ltr"} className={match.lang==="he"?"scripture-he text-right":"scripture-grc"}>{match.original||"Original text unavailable."}</p>
      <p lang="en" className="text-sm leading-6">{match.translation||"Translation unavailable."}</p>
      <span className="text-xs text-fg-secondary">{match.translationTitle} · Public reader</span>
-    </Link></li>)}</ol>}
+    </PublicVerseLink></li>)}</ol>}
     {(trail.length>1||result.next!==null)&&<nav className="flex flex-wrap items-center justify-between gap-2" aria-label="Concordance pages">
      <button className={button} disabled={trail.length===1} onClick={()=>setTrail(t=>t.slice(0,-1))}><ChevronLeft aria-hidden="true" className="size-4 rtl:rotate-180"/>Previous</button>
      <span className="text-sm text-fg-secondary">Page {trail.length}</span>

@@ -28,11 +28,8 @@ export function spanLabel(at: Span, bookName: string): string {
   return `${bookName} ${at.chapter}:${at.verse}${end}`;
 }
 
-/** The reader highlights one chapter's verses, so a longer run opens at its first verse. */
-export function spanHref(at: Span, slug: string): string {
-  const end = at.endChapter === at.chapter && at.endVerse !== at.verse ? `-${at.endVerse}` : "";
-  return `/read/${slug}/${at.chapter}?v=${at.verse}${end}&resume=0`;
-}
+/** The reader marks verses in one chapter, so a longer run opens at its first verse. */
+export const spanEnd = (at: Span) => at.endChapter === at.chapter ? at.endVerse : undefined;
 
 export const relatedPassagesHref = (reference: string) => `/research/passages?q=${encodeURIComponent(reference)}`;
 const covered = new Set([...TANAKH_BOOKS, ...NT_BOOKS].map(book => book.osis));

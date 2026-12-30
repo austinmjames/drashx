@@ -10,6 +10,17 @@ const swapped=chooseCoverageColor(DEFAULT_COVERAGE,"commentary","slate");
 assert.deepEqual(chooseCoverageColor(swapped,"commentary","default"),DEFAULT_COVERAGE);
 const legacyColors={...DEFAULT_COVERAGE,commentaryColor:"teal",translationColor:"slate"};
 assert.deepEqual(parseCoverage(legacyColors),legacyColors);
+assert.equal(COVERAGE_COLORS.length,13);
+const vibrant=["crimson","orange","emerald","cyan","cobalt","purple","magenta","lime"] as const;
+for(const color of vibrant){
+ const prefs=chooseCoverageColor(DEFAULT_COVERAGE,"commentary",color);
+ assert.equal(prefs.commentaryColor,color);
+ assert.deepEqual(parseCoverage(prefs),prefs);
+ const swapped=chooseCoverageColor(prefs,"translation",color);
+ assert.equal(resolveCoverageColor("commentary",swapped.commentaryColor),"slate");
+ assert.equal(resolveCoverageColor("translation",swapped.translationColor),color);
+ assert.deepEqual(parseCoverage(swapped),swapped);
+}
 
 assert.deepEqual(chooseCoverageColor(DEFAULT_COVERAGE,"commentary","slate"),{...DEFAULT_COVERAGE,commentaryColor:"slate",translationColor:"blue"});
 assert.deepEqual(chooseCoverageColor(DEFAULT_COVERAGE,"translation","teal"),{...DEFAULT_COVERAGE,translationColor:"teal"});
@@ -29,11 +40,11 @@ const css=readFileSync(new URL("../app/globals.css",import.meta.url),"utf8");
 const themes=[css.split(".dark {")[0],css.split(".dark {")[1].split("}")[0],css.split(':root[data-theme="sepia"] {')[1].split("}")[0]];
 const color=(theme:string,name:string)=>{const match=theme.match(new RegExp("--"+name+": (#[0-9a-f]{6});","i"));assert(match,name);return match[1];};
 const luminance=(hex:string)=>{const rgb=hex.slice(1).match(/../g)!.map(part=>parseInt(part,16)/255).map(c=>c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4);return rgb[0]*0.2126+rgb[1]*0.7152+rgb[2]*0.0722;};
-for(const theme of themes)for(const choice of COVERAGE_COLORS)for(const surface of ["bg-canvas","highlight-selection"]){
+for(const theme of themes)for(const choice of COVERAGE_COLORS)for(const surface of ["bg-canvas","highlight-selection","md-sys-color-dialog-surface"]){
  const fg=luminance(color(theme,"coverage-"+choice)),bg=luminance(color(theme,surface));
  assert((Math.max(fg,bg)+0.05)/(Math.min(fg,bg)+0.05)>=3,choice+" on "+surface);
 }
-console.log("All muted coverage colors retain 3:1 contrast on normal and selected light/dark/sepia surfaces.");
+console.log("All 13 coverage colors retain 3:1 contrast on normal and selected light/dark/sepia surfaces.");
 
 // #227 shape, priority and exact per-entry confirmation (never whole-verse).
 assert.equal(decodeReaderReceiptIds([1,1]),null);

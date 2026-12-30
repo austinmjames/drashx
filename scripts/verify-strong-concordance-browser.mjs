@@ -89,7 +89,7 @@ try{
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   await page.getByRole("button",{name:"Next",exact:true}).click();await page.getByText("5 verses on this page",{exact:true}).waitFor();
   await page.getByRole("button",{name:"Previous",exact:true}).click();await page.getByText("20 verses on this page · more available",{exact:true}).waitFor();
-  assert.match(await page.getByRole("link",{name:/Genesis 1:1/}).first().getAttribute("href"),/resume=0/);
+  assert.match(await page.getByRole("link",{name:/Genesis 1:1/}).first().getAttribute("href"),/^\/read\/genesis\/1#verse-number-1$/);
   await input.fill("g999996");await input.press("Enter");
   await page.getByRole("heading",{name:"G999996 · Greek New Testament"}).waitFor();
   assert(await page.locator('p[lang="grc"][dir="ltr"]').first().isVisible());
@@ -134,7 +134,15 @@ try{
  await page.getByRole("link",{name:/H7225/}).first().waitFor();assert.equal(lexicalCalls,2,"one explicit retry");
 
  await page.goto(base+"/read/genesis/1?v=1&resume=0");
- await page.locator('[id="Gen.1.1"] button[data-word-study]').first().click();
+ const firstWord=page.locator('[id="Gen.1.1"] button[data-word-study]').first();
+ await firstWord.waitFor();
+ // Verify the real fixture token and let the streamed reader hydrate before interacting.
+ // A server-rendered word button can be visible before its React event handler is ready.
+ const tokenResponse=await fetch(base+"/api/read/tokens/Gen.1.1");
+ assert.equal(tokenResponse.status,200);
+ assert.equal((await tokenResponse.json()).tokens.find(token=>token.position===0)?.lexiconId,"H999997");
+ await page.waitForLoadState("networkidle");
+ await firstWord.click();
  const wordLink=page.getByRole("link",{name:"H999997",exact:true});await wordLink.waitFor();
  assert.equal(await wordLink.getAttribute("href"),"/search/concordance?id=H999997");
  await wordLink.click();await page.getByRole("heading",{name:"H999997 · Hebrew Bible"}).waitFor();
