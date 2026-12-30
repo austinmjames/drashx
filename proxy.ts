@@ -100,8 +100,8 @@ export const config = {
   matcher: [
     // The offline shell and font files are account-independent public assets.
     // Match exact paths only; never skip a route just because it has an extension.
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$|(?:offline-sw\\.js|manifest\\.webmanifest|fonts/NotoNaskhArabic-Regular\\.ttf|offline/(?:index\\.html|theme\\.js|tokens\\.css|reader\\.css|public-data\\.js|reader\\.js|fonts/(?:hebrew\\.woff2|greek\\.woff2|greek-ext\\.woff2|LICENSE-hebrew\\.txt|LICENSE-greek\\.txt)))$).*)",
+    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$|(?:offline-sw\\.js|manifest\\.webmanifest|maps/terrain/(?:v1|regional-v1)/terrain\\.json|fonts/NotoNaskhArabic-Regular\\.ttf|offline/(?:index\\.html|theme\\.js|tokens\\.css|reader\\.css|public-data\\.js|reader\\.js|fonts/(?:hebrew\\.woff2|greek\\.woff2|greek-ext\\.woff2|LICENSE-hebrew\\.txt|LICENSE-greek\\.txt)))$).*)",
     // Preserve proxy checks for attempted server-action requests on these paths.
-    { source: "/((?:offline-sw\\.js|manifest\\.webmanifest|fonts/NotoNaskhArabic-Regular\\.ttf|offline/(?:index\\.html|theme\\.js|tokens\\.css|reader\\.css|public-data\\.js|reader\\.js|fonts/(?:hebrew\\.woff2|greek\\.woff2|greek-ext\\.woff2|LICENSE-hebrew\\.txt|LICENSE-greek\\.txt))))", has: [{ type: "header", key: "next-action" }] },
+    { source: "/((?:offline-sw\\.js|manifest\\.webmanifest|maps/terrain/(?:v1|regional-v1)/terrain\\.json|fonts/NotoNaskhArabic-Regular\\.ttf|offline/(?:index\\.html|theme\\.js|tokens\\.css|reader\\.css|public-data\\.js|reader\\.js|fonts/(?:hebrew\\.woff2|greek\\.woff2|greek-ext\\.woff2|LICENSE-hebrew\\.txt|LICENSE-greek\\.txt))))", has: [{ type: "header", key: "next-action" }] },
   ],
 };

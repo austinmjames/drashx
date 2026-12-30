@@ -46,3 +46,5 @@ Selected historical anchors cite the Metropolitan Museum of Art's Heilbrunn Time
 ### Public offline reading (#62)
 
 Optional device-local downloads include only the existing CC BY 4.0 OSHB/SBLGNT source text and public-domain JPS 1917/WEB editions listed above, with edition credit and source links stored with each public book. Bundled Hebrew and Greek font licenses are available in the offline shell. No new text editions, private project content, notification subscription, or writing/sync capability are included in this slice.
+
+Regional generalized hillshade and physical names: [Natural Earth shaded relief](https://www.naturalearthdata.com/downloads/10m-raster-data/10m-shaded-relief/) and [physical labels](https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-physical-labels/), public domain; exact archive/vector hashes and source IDs in data/research/NOTICE.md and data/research/map-physical-names.json. Modern geography, not ancient terrain.
