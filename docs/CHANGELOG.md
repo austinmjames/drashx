@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Family tree
+AUS-271 (#332): a new page at `/research/family-tree` opens on Adam and shows one person at a time with parents, partners, children and siblings, and a folded path back to Adam. 2,123 people and 1,905 parent links come from the STEPBible file we already credit, plus Quran and Book of Mormon families read from the bundled texts. Every link has its verse; 100 links without one are held back. Differing accounts, such as Terah and Azar, stand side by side. Search tells namesakes apart, and a filter by text counts who it hides. People in the Encyclopedia link to it. No migration or flag. Still open on the ticket: the timeline view, "unlinked in this era", and adding people to a project.
+
 ### Three new writing guides
 AUS-282: guides for turning sermon notes into a book, doing a Bible word study and writing a family Scripture book for grandchildren, using the approved articles, metadata and questions. Every guide now carries a "By DrashX" line. Tables stack into rows on a phone. Sitemap entries come from the guide list.
 
