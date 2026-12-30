@@ -4,7 +4,6 @@ import { LogOut } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { actionButtonClass } from "@/app/components/action-button";
-import { showActionToast } from "@/app/components/action-toast";
 import { ButtonProgress } from "@/app/components/button-progress";
 import { ModalDialog } from "@/app/components/modal-dialog";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -17,7 +16,7 @@ export function LeaveProject({ title, leave }: { title: string; leave: () => Pro
     start(async () => {
       const result = await leave().catch(() => ({ ok: false as const, error: "You’re still in this project. Check your connection and try again." }));
       if (!result.ok) return setError(result.error);
-      showActionToast("You left the project."); router.replace("/projects");
+      router.replace("/projects?left=1");
     });
   }
   return <>
