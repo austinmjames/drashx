@@ -22,6 +22,7 @@ import { chapterStudy } from "@/lib/chapter-study";
 import { OpenInProject } from "./open-in-project";
 import { ChapterStudyNotes } from "./chapter-study-notes";
 import { Reader } from "./reader";
+import { ScreenTip } from "@/app/components/screen-tip";
 import {personalMarksAvailable} from "@/lib/personal-reading-marks-server";
 
 export async function generateMetadata({
@@ -95,7 +96,8 @@ async function Chapter({
         isPartOf: bookData(seo.book.title, seo.crumbs.at(-2)?.path ?? "/browse", seo.book.languageCode),
       }} />
       <div className="w-full min-w-0 px-4 pt-1 md:px-6"><PublicBreadcrumbs trail={seo.crumbs} /></div>
-      <StudioShell key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}-${openCommentary}`} initial={selection} autoOpenCommentary={Boolean(selection)} publicContext={user ? {projects,activeSlug:workspace?.slug??null,resumeSlug:resume?.project.slug??null,resumeHref:resume?.href??null,storageKey:projectResumeCookie(user.id)+":rail",initialPath:requestHeaders.get("x-drashx-navigation-path")??"/read/"+loaded.slug+"/"+loaded.chapter} : undefined} reader={<Reader
+      <ScreenTip screen="reader"/>
+      <StudioShell key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}-${openCommentary}`} initial={selection} autoOpenCommentary={Boolean(selection)} notebook={user&&!user.is_anonymous?user.id:undefined} publicContext={user ? {projects,activeSlug:workspace?.slug??null,resumeSlug:resume?.project.slug??null,resumeHref:resume?.href??null,storageKey:projectResumeCookie(user.id)+":rail",initialPath:requestHeaders.get("x-drashx-navigation-path")??"/read/"+loaded.slug+"/"+loaded.chapter} : undefined} reader={<Reader
         key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`}
         naming={account.readerNaming}
         initial={loaded}

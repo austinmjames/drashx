@@ -1,0 +1,51 @@
+"use client";
+
+import { ExternalLink } from "lucide-react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { actionButtonClass } from "@/app/components/action-button";
+import { showActionToast } from "@/app/components/action-toast";
+import { DisclosureSummary } from "@/app/components/disclosure-summary";
+import { Skeleton } from "@/app/components/skeleton";
+import { StatusNotice } from "@/app/components/status-notice";
+import { keptFetch, useKeptFetch } from "@/lib/kept-fetch";
+import { eventsAroundHref, type EventsAround } from "@/lib/verse-research";
+import { StudyVerses, type StudyPart } from "./study-view";
+
+/** What happened before and after one event (AUS-298). */
+export function StudyTimeline(props: StudyPart) {
+  const { found, failed, retry } = useKeptFetch<EventsAround>(eventsAroundHref(props.id));
+  if (!found) return failed ? <StatusNotice tone="error" retry={retry}>The timeline could not be loaded.</StatusNotice> : <Skeleton className="h-full w-full" />;
+  return <Events {...props} first={found} />;
+}
+function Events({ id, passage, shown, show, first }: StudyPart & { first: EventsAround }) {
+  const [line, setLine] = useState(first), [busy, setBusy] = useState(false), box = useRef<HTMLDivElement>(null), here = useRef<HTMLLIElement>(null), added = useRef(0);
+  const start = passage.id.slice(0, passage.id.lastIndexOf(".") + 1);
+  useLayoutEffect(() => { if (box.current && here.current) box.current.scrollTop = here.current.offsetTop - box.current.clientHeight / 4; }, []);
+  // Earlier events arrive above; what was being read stays put.
+  useLayoutEffect(() => { if (box.current && added.current) { box.current.scrollTop += box.current.scrollHeight - added.current; added.current = 0; } }, [line]);
+  async function more(side: "before" | "after") {
+    setBusy(true);
+    try {
+      const next = await keptFetch<EventsAround>(eventsAroundHref(line.events.at(side === "before" ? 0 : -1)!.id, side));
+      if (side === "before") added.current = box.current?.scrollHeight ?? 0;
+      setLine(side === "before" ? { events: [...next.events, ...line.events], earlier: next.earlier, later: line.later } : { events: [...line.events, ...next.events], earlier: line.earlier, later: next.later });
+    } catch { showActionToast("The timeline could not be loaded. Try again.", "error"); } finally { setBusy(false); }
+  }
+  const button = (side: "before" | "after", label: string) => <button type="button" aria-disabled={busy} onClick={() => { if (!busy) void more(side); }} className={`${actionButtonClass("quiet")} justify-self-start`}>{label}</button>;
+  return <div ref={box} tabIndex={0} aria-label="Events by date" role="group" className="dx-scroll relative grid h-full min-w-0 content-start gap-1 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring">
+    {line.earlier && button("before", "Show earlier events")}
+    <ol className="grid min-w-0 divide-y divide-border-subtle">{line.events.map(event => {
+      const verses = [...new Set(event.refs.flatMap(ref => ref.startsWith(start) ? [Number(ref.slice(start.length))] : []))].sort((a, b) => a - b), current = event.id === id;
+      return <li key={event.id} ref={current ? here : undefined} aria-current={current || undefined} className={`min-w-0 px-2 ${current ? "rounded-2xl bg-md-surface-container" : ""}`}>
+        <details open={current || undefined} className="min-w-0" onToggle={toggled => { if (toggled.currentTarget.open && verses.length && !verses.includes(shown)) show(verses[0]); }}>
+          <DisclosureSummary><span className="grid min-w-0 py-1"><span className="text-xs font-normal text-fg-secondary wrap-anywhere">{[event.date, event.basis, verses.length && !current ? "This chapter" : ""].filter(Boolean).join(" · ")}</span><span className="font-medium wrap-anywhere">{event.title}</span></span></DisclosureSummary>
+          <div className="grid min-w-0 gap-1 pb-2 text-sm leading-6 wrap-anywhere"><p>{event.text}</p>
+            <StudyVerses chapter={passage.chapter} verses={verses} shown={shown} show={show} />
+            {event.sources.length > 0 && <ul aria-label="Sources" className="text-xs text-fg-secondary">{event.sources.map(source => <li key={source.url + source.label}><a href={source.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">{source.label}<ExternalLink aria-hidden="true" className="size-3 shrink-0" /></a></li>)}</ul>}
+          </div>
+        </details>
+      </li>;
+    })}</ol>
+    {line.later && button("after", "Show later events")}
+  </div>;
+}

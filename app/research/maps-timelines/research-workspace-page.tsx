@@ -14,6 +14,8 @@ import mapWorld from "@/data/research/map-world.json";
 import {shownInventories} from "@/lib/research-events-server";
 import {loadOpeningTradition} from "@/lib/timeline-religion-server";
 import {inDateOrder,inventoryEvents,linkDates,type TimelineEvent} from "@/lib/timeline-search";
+import facetData from "@/data/research/timeline-facets.json";
+import {timelineFacets} from "@/lib/timeline-facets";
 import {MapsTimelines} from "./workspace";
 type Props={searchParams:Promise<{place?:string|string[];view?:string|string[]}>;resource?:"map"|"timeline"};
 async function Content({searchParams,resource}:Props){
@@ -25,6 +27,6 @@ async function Content({searchParams,resource}:Props){
   ...shownInventories().flatMap(inventoryEvents).map(e=>({...e,place:null}))]));
  const tradition=await loadOpeningTradition([...new Set(events.flatMap(e=>e.tradition??[]))]);
  const view=resource??(query.view==="timeline"?"timeline":"map");
- return <MapsTimelines resource={resource} initialTradition={tradition} canAddEvents={process.env.DRASHX_PROJECT_TIMELINES_ENABLED==="1"} canSave={process.env.DRASHX_PROJECT_MAPS_ENABLED==="1"} key={JSON.stringify([view,place,tradition])} world={mapWorld.world as MapRegion} regions={mapLand.regions as MapRegion[]} places={places} initialPlace={place&&places.some(p=>p.id===place)?place:null} initialView={view} events={events.map(e=>({...e,refs:refs(e.refs)}))}/>;
+ return <MapsTimelines resource={resource} initialTradition={tradition} canAddEvents={process.env.DRASHX_PROJECT_TIMELINES_ENABLED==="1"} canSave={process.env.DRASHX_PROJECT_MAPS_ENABLED==="1"} key={JSON.stringify([view,place,tradition])} world={mapWorld.world as MapRegion} regions={mapLand.regions as MapRegion[]} places={places} initialPlace={place&&places.some(p=>p.id===place)?place:null} initialView={view} events={events.map(e=>({...e,...timelineFacets(e,facetData),refs:refs(e.refs)}))}/>;
 }
 export function ResearchWorkspacePage(props:Props){return <Suspense fallback={<main className={pageFrame("workspace")} aria-busy="true"><Skeleton className="h-11 w-56"/><Skeleton className="aspect-[5/4] w-full sm:aspect-[8/5] lg:aspect-auto lg:h-[calc(100dvh-13rem)] lg:min-h-[30rem]"/></main>}><Content {...props}/></Suspense>;}

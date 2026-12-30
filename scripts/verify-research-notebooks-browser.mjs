@@ -26,7 +26,7 @@ function session(id){
  return "base64-"+encode({access_token:[encode({alg:"HS256"}),encode({sub:id,exp:expires_at}),"fixture"].join("."),expires_at,refresh_token:"fixture",user});
 }
 function who(req){try{const id=JSON.parse(Buffer.from((req.headers.authorization||"").split(".")[1],"base64url")).sub;return users.has(id)?id:null;}catch{return null;}}
-let chain=Promise.resolve();
+let chain=Promise.resolve(),authReads=0;
 function asActor(id,sql,params=[]){
  const work=async()=>{await db.exec("begin;set local role authenticated");try{await db.query("select set_config('request.jwt.claim.sub',$1,true)",[id??""]);const r=await db.query(sql,params);await db.exec("commit");return r.rows[0]?.data??null;}catch(e){await db.exec("rollback");throw e;}};
  const result=chain.then(work);chain=result.catch(()=>{});return result;
@@ -38,7 +38,7 @@ const api=createServer(async(req,res)=>{
  const send=(value,status=200)=>{if(req.headers.accept?.includes("object")&&Array.isArray(value))value=value[0]??null;res.writeHead(status,{"Content-Type":"application/json"}).end(JSON.stringify(value));};
  const body=async()=>{const parts=[];for await(const chunk of req)parts.push(chunk);return parts.length?JSON.parse(Buffer.concat(parts)):{};};
  try{
-  if(name==="user")return id?send(users.get(id)):send({message:"Sign in required"},401);
+  if(name==="user"){authReads++;return id?send(users.get(id)):send({message:"Sign in required"},401);}
   if(name==="profiles")return send(id?[{id,full_name:"Synthetic admin fixture",details_prompted_at:"2026-01-01"}]:[]);
   if(name==="legal_documents")return send(legalFixture);
   if(name==="legal_acceptances")return send(id?["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?notice.version:"2026-12-14.2"})):[]);
@@ -55,6 +55,10 @@ const app=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H"
 let browser;
 try{
  let ready=false;for(let i=0;i<80&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(3000)})).ok;}catch{await sleep(200);}}assert(ready);
+ // Public research cache responses cannot refresh a signed-in cookie, even if
+ // a browser includes one. Check against the actual app with the fixture auth API.
+ const started=authReads, response=await fetch(base+"/api/research/verse?book=genesis&chapter=1&verse=1",{headers:{cookie:"sb-127-auth-token="+session(member)}});
+ assert.equal(response.status,200);assert.equal(authReads,started);assert.match(response.headers.get("cache-control")??"",/^public,/);assert.equal(response.headers.get("set-cookie"),null);
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
  for(const width of [320,390,768,1280].filter(w=>!process.env.DRASHX_TEST_WIDTH||Number(process.env.DRASHX_TEST_WIDTH)===w)){
   const c=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,colorScheme:width===390?"dark":"light",serviceWorkers:"block",acceptDownloads:true});
@@ -94,10 +98,51 @@ try{
    await page.getByRole("button",{name:"Cancel",exact:true}).click();await page.getByRole("button",{name:"Discard changes",exact:true}).click();
    await page.getByRole("button",{name:new RegExp(title)}).click();assert.equal(await page.getByLabel("Research note",{exact:true}).inputValue(),"Latest other tab");
   }
+  // The same notebook beside the text (AUS-296).
+  {
+   const phone=width<768,reader=await c.newPage();reader.setDefaultTimeout(20000);const faults=[];reader.on("pageerror",e=>faults.push(e.message));
+   const verse=n=>reader.locator(`[id="Job.1.${n}-commentary-trigger"]`),tab=name=>reader.getByRole("tab",{name,exact:true}),panel=reader.getByRole("tabpanel",{name:"Notes"}),leave=async()=>{if(phone)await reader.getByRole("button",{name:"Back to reader"}).click();};
+   await reader.goto(base+"/read/job/1");await verse(1).click();await tab("Notes").click();
+   const mine=panel.getByRole("region",{name:"This verse"}).getByRole("button",{name:new RegExp(title)});await mine.waitFor();
+   if(process.env.DRASHX_SHOTS)await reader.screenshot({path:`${process.env.DRASHX_SHOTS}/notes-list-${width}.png`});
+   await leave();await verse(2).click();await panel.getByText("No notes on this verse.").waitFor();await panel.getByRole("region",{name:"This chapter"}).getByRole("button",{name:new RegExp(title)}).waitFor();
+   await panel.getByRole("button",{name:"New note"}).click();const words=panel.getByLabel("Research note",{exact:true});assert(await words.evaluate(el=>el===document.activeElement));await words.fill("Draft beside the text\nMore");
+   if(process.env.DRASHX_SHOTS)await reader.screenshot({path:`${process.env.DRASHX_SHOTS}/notes-draft-${width}.png`});
+   assert(await reader.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert((await reader.getByRole("tab").evaluateAll(all=>all.map(el=>{const box=el.getBoundingClientRect();return Math.min(box.width,box.height);}))).every(size=>size>=44));
+   // The timeline over the text leaves the note open beside it (AUS-298). Job 1 has no event of its own, so one is lent to it.
+   await reader.route("**/api/research/verse?*",route=>route.fulfill({json:{entities:[],passages:[],events:[{id:"timeline:samaria",title:"Fall of Samaria",date:"c. 722–721 BCE",basis:"",text:"Lent",here:true,dated:true,sources:[]}]}}));
+   // Tab, verse, panel and chapter changes keep it.
+   await tab("Research").click();await tab("Commentary").click();await tab("Notes").click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");
+   await tab("Research").click();await reader.locator("summary",{hasText:"Fall of Samaria"}).click();await reader.getByRole("button",{name:"Show Fall of Samaria on the timeline"}).click();const timeline=reader.getByRole("region",{name:"Timeline view"});await timeline.locator("li[aria-current=true]").waitFor();await tab("Notes").click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");
+   if(phone)assert.equal(await timeline.count(),0);else{assert(await timeline.isVisible());const dock=await timeline.getByRole("region",{name:"Verse",exact:true}).boundingBox();assert(dock.y+dock.height<=900,"the verse below the timeline is in view");await words.press("End");if(process.env.DRASHX_SHOTS)await reader.screenshot({path:`${process.env.DRASHX_SHOTS}/notes-timeline-${width}.png`});await reader.getByRole("button",{name:"Back to the text"}).click();await timeline.waitFor({state:"detached"});assert.equal(await words.inputValue(),"Draft beside the text\nMore");}
+   await leave();await verse(3).click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");await panel.getByRole("heading",{name:"Job 1:2"}).waitFor();
+   if(!phone){await reader.getByRole("button",{name:/(Collapse|Hide|Close).*notes/i}).click();await panel.waitFor({state:"hidden"});await reader.getByRole("button",{name:/(Expand|Show|Open).*notes/i}).click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");}
+   await leave();await reader.evaluate(()=>{const link=document.querySelector('a[rel=next][href*="/read/job/2"]');link?.click();});
+   if(await reader.waitForURL(/job\/2/,{timeout:8000}).then(()=>true,()=>false)){await reader.locator('[id="Job.2.1-commentary-trigger"]').click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");}else throw Error("no next chapter link");
+   await panel.getByRole("button",{name:"Save note"}).click();await panel.getByRole("button",{name:"New note"}).waitFor();
+   await leave();await reader.goto(base+"/read/job/1");await verse(2).click();const saved=panel.getByRole("region",{name:"This verse"}).getByRole("button",{name:/^Draft beside the text/});await saved.click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");
+   await words.fill("Changed");await panel.getByRole("button",{name:"Cancel"}).click();await reader.getByRole("dialog",{name:"Discard unsaved changes?"}).getByRole("button",{name:"Discard changes"}).click();
+   await saved.click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");await panel.getByRole("button",{name:"Delete note"}).click();await reader.getByRole("dialog",{name:"Delete this private note?"}).getByRole("button",{name:"Delete note"}).click();await saved.waitFor({state:"detached"});
+   if(width===1280){
+    // Same-SPA account switch while a private note is open: neither account
+    // may inherit the other's in-memory visit draft or stale async reply.
+    await panel.getByRole("button",{name:"New note"}).click();await words.fill("Previous account private draft");
+    await c.addCookies([{name:"sb-127-auth-token",value:session(admin),url:base}]);
+    await reader.evaluate(()=>document.querySelector('a[rel=next][href*="/read/job/2"]')?.click());
+    await reader.waitForURL(/job\/2/);await reader.locator('[id="Job.2.1-commentary-trigger"]').click();await tab("Notes").click();
+    await panel.getByRole("button",{name:"New note"}).waitFor();assert.equal(await words.count(),0);assert.equal(await panel.getByText("Previous account private draft").count(),0);
+    await c.addCookies([{name:"sb-127-auth-token",value:session(member),url:base}]);
+    await reader.evaluate(()=>document.querySelector('a[rel=prev][href*="/read/job/1"]')?.click());
+    await reader.waitForURL(/job\/1/);await verse(1).click();await tab("Notes").click();await panel.getByRole("button",{name:"New note"}).waitFor();assert.equal(await words.count(),0);
+   }
+   assert.deepEqual(faults,[]);await reader.close();
+   const guest=await (await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"})).newPage();await guest.goto(base+"/read/job/1");await guest.locator('[id="Job.1.1-commentary-trigger"]').click();await guest.getByRole("tab",{name:"Research",exact:true}).waitFor();assert.equal(await guest.getByRole("tab",{name:"Notes"}).count(),0);await guest.context().close();
+  }
   // A different authenticated site admin cannot access this account's note.
   const c2=await browser.newContext({viewport:{width,height:900},serviceWorkers:"block"});
   await c2.addCookies([{name:"sb-127-auth-token",value:session(admin),url:base}]);
-  const p2=await c2.newPage();await p2.goto(base+"/account/notebooks");await p2.getByText(/No notes yet/).waitFor();assert.equal(await p2.getByText(title,{exact:true}).count(),0);await c2.close();
+  assert((await c2.cookies(base)).some(cookie=>cookie.name==="sb-127-auth-token"),"admin fixture cookie installed");
+  const p2=await c2.newPage();await p2.goto(base+"/account/notebooks");await p2.getByText(/No notes yet/).waitFor().catch(async e=>{console.error("Admin fixture page",p2.url(),await p2.locator("main:visible").allInnerTexts());throw e;});assert.equal(await p2.getByText(title,{exact:true}).count(),0);await c2.close();
   await page.getByRole("button",{name:"Delete note",exact:true}).click();await page.getByRole("dialog",{name:"Delete this private note?"}).waitFor();await page.getByRole("dialog").getByRole("button",{name:"Cancel",exact:true}).click();
   await page.getByRole("button",{name:"Delete note",exact:true}).click();await page.getByRole("dialog").getByRole("button",{name:"Delete note",exact:true}).click();
   await page.getByText(/No matching notes|No notes yet/).waitFor();

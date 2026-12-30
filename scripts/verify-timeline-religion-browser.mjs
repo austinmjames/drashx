@@ -45,7 +45,7 @@ try{
   await context.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());const page=await context.newPage();page.setDefaultTimeout(15000);await page.goto(base+"/research/maps-timelines?view=timeline");
   const filter=page.getByRole("button",{name:/^Filter timeline/});await filter.waitFor().catch(async e=>{console.log(page.url(),(await page.locator("body").innerText()).slice(0,600));throw e;});return {context,page,filter};};
  const chosen=async(expected,signedIn=true)=>{const {context,page,filter}=await open(signedIn);assert.equal(await filter.getAttribute("aria-label"),expected==="All religions"?"Filter timeline":"Filter timeline, 1 on",expected);
-  await filter.click();await page.getByRole("dialog",{name:"Filter"}).getByText(expected,{exact:true}).first().waitFor();return {context,page};};
+  await filter.click();await page.getByRole("dialog",{name:"Filter"}).getByRole("group",{name:"Religion"}).locator("[aria-pressed=true]",{hasText:expected}).waitFor();return {context,page};};
  for(const [label,set,expected] of [
   ["the project's religion comes first",()=>{hasProject=true;projectTradition="judaism";religion="Christianity";},"Jewish"],
   ["without one, the reader's own",()=>{projectTradition=null;},"Christian"],
@@ -54,5 +54,5 @@ try{
   ["nothing chosen shows all",()=>{religion="";},"All religions"]]){set();const {context}=await chosen(expected);await context.close();console.log(label+" PASS");}
  religion="Islam";{const {context}=await chosen("All religions",false);await context.close();console.log("visitors see all PASS");}
  // It is only a starting point: all religions stay one choice away.
- {const {context,page}=await chosen("Islamic");await page.getByRole("button",{name:"Clear filters"}).click();await page.keyboard.press("Escape");await page.getByRole("heading",{name:"Fall of Samaria"}).waitFor();await context.close();console.log("the default can be cleared PASS");}
+ {const {context,page}=await chosen("Islamic");await page.getByRole("button",{name:"Clear filters"}).click();await page.keyboard.press("Escape");await page.getByRole("heading",{name:"Fall of Samaria"}).first().waitFor();await context.close();console.log("the default can be cleared PASS");}
 }finally{await browser?.close();if(server?.exitCode===null){server.kill();await once(server,"exit").catch(()=>{});}fixture.close();}
