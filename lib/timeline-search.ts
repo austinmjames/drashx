@@ -1,11 +1,12 @@
 // Finding events on the research timeline by words or by year, in either calendar (#695).
 import {normalizeEntityQuery} from "./research-entities";
-import {TIMELINE_TAGS,reviewedTimelineTag,type EventInventory,type TimelineTag} from "./event-inventory";
+import {timelineEventTypes,timelineRegions,type TimelineEventType,type TimelineRegion} from "./timeline-facets";
+import {type EventInventory,type TimelineTag} from "./event-inventory";
 
 export type Calendar="common"|"hebrew";
 export type TimelineSource={label:string;url:string;license?:string};
 /** Years follow the usual signs: -1 is 1 BCE, 1 is 1 CE, and there is no 0. Null means no year is claimed. */
-export type TimelineEvent={id:string;title:string;startYear:number|null;endYear:number|null;approximate:boolean;/** A tradition's own dating, not settled history. */traditional:boolean;tradition:string|null;period:string|null;description:string;detail?:string;tags?:readonly TimelineTag[];placeName:string|null;sources:TimelineSource[];
+export type TimelineEvent={id:string;title:string;startYear:number|null;endYear:number|null;approximate:boolean;/** A tradition's own dating, not settled history. */traditional:boolean;tradition:string|null;period:string|null;description:string;detail?:string;tags?:readonly TimelineTag[];regions?:readonly TimelineRegion[];types?:readonly TimelineEventType[];placeName:string|null;sources:TimelineSource[];
  /** Years from creation, where the tradition counts them itself. */hebrewYear?:number;/** Known only as a matter of belief. */theology?:boolean;/** Shown apart, with no date and no order. */beforeCreation?:boolean;/** Ids of the same event as others date it. */differs?:readonly string[]};
 const traditions={jewish:"Jewish",christian:"Christian",islamic:"Islamic","latter-day-saint":"Latter-day Saint"} as const;
 
@@ -80,21 +81,25 @@ export function timelineDateBases(events:readonly TimelineEvent[]):ReadonlyMap<s
  }
  return paired;
 }
-/** What the timeline shows. `time` is a key of `timelineTimes`; `beliefs` keeps events known only as a matter of belief. */
-export type TimelineFilters={tradition:string;time:string;beliefs:boolean;tag?:TimelineTag|"";dates?:DateChoice};
-export const timelineAvailableTags=(events:readonly TimelineEvent[])=>TIMELINE_TAGS.filter(tag=>events.some(e=>e.tags?.includes(tag)));
+/** Events that belong to no one religion. */
+export const worldHistory="World history";
+/** What the timeline shows. Any of the picked religions, regions and types, all three together; an empty list means all. `time` is a key of `timelineTimes`; `beliefs` keeps events known only as a matter of belief. */
+export type TimelineFilters={traditions:readonly string[];time:string;beliefs:boolean;regions:readonly TimelineRegion[];types:readonly TimelineEventType[];dates?:DateChoice};
+export const timelineAvailableTraditions=(events:readonly TimelineEvent[])=>[...new Set(events.flatMap(e=>e.tradition??[])),...(events.some(e=>e.tradition===null)?[worldHistory]:[])];
+export const timelineAvailableRegions=(events:readonly TimelineEvent[])=>timelineRegions.flatMap(({id})=>events.some(e=>e.regions?.includes(id))?[id]:[]);
+export const timelineAvailableTypes=(events:readonly TimelineEvent[])=>timelineEventTypes.flatMap(({id})=>events.some(e=>e.types?.includes(id))?[id]:[]);
 /** Only source-reviewed extra text is projected; do not repeat the short line. */
 export function timelineLongDetail(e:Pick<TimelineEvent,"description"|"detail">){
  const detail=typeof e.detail==="string"?e.detail.trim():"";
  return detail&&detail!==e.description.trim()?detail:null;
 }
-export const everyEvent:TimelineFilters={tradition:"",time:"",beliefs:true,tag:"",dates:"both"};
+export const everyEvent:TimelineFilters={traditions:[],time:"",beliefs:true,regions:[],types:[],dates:"both"};
 export const timelineTimes:readonly {value:string;label:string;span:readonly [number,number]}[]=[
  {value:"bce",label:"Before 1 CE",span:[-Infinity,-1]},{value:"early",label:"1–500 CE",span:[1,500]},{value:"middle",label:"501–1500 CE",span:[501,1500]},{value:"modern",label:"After 1500 CE",span:[1501,Infinity]}];
-export const filtersOn=({tradition,time,beliefs,tag,dates="both"}:TimelineFilters)=>[tradition,time,!beliefs,tag,dates!=="both"].filter(Boolean).length;
+export const filtersOn=({traditions,time,beliefs,regions,types,dates="both"}:TimelineFilters)=>[traditions.length,time,!beliefs,regions.length,types.length,dates!=="both"].filter(Boolean).length;
 /** Every word must appear in the title, description, period, place or tradition. A time leaves out events with no known year. */
-export function findEvents<T extends TimelineEvent>(events:readonly T[],raw:string,{tradition,time,beliefs,tag,dates="both"}:TimelineFilters=everyEvent):T[]{
+export function findEvents<T extends TimelineEvent>(events:readonly T[],raw:string,{traditions,time,beliefs,regions,types,dates="both"}:TimelineFilters=everyEvent):T[]{
  const span=timelineTimes.find(t=>t.value===time)?.span,bases=timelineDateBases(events);
  const words=normalizeEntityQuery(raw).split(/\s+/).filter(Boolean);if(raw.trim()&&!words.length)return [];
- return events.filter(e=>{const basis=bases.get(e.id);if(dates!=="both"&&basis&&basis!==dates)return false;const matchesTradition=e.tradition===tradition||tradition==="Jewish"&&basis==="historical";if(tradition&&!matchesTradition||tag&&(!reviewedTimelineTag(tag)||!e.tags?.includes(tag))||!beliefs&&e.theology||span&&(e.startYear===null||e.endYear===null||e.endYear<span[0]||e.startYear>span[1]))return false;const text=normalizeEntityQuery([e.title,e.description,e.detail,...(e.tags??[]),e.period,e.placeName,e.tradition,e.beforeCreation?"before creation":null,e.theology?"theology":null].filter(Boolean).join(" "));return words.every(word=>text.includes(word));});
+ return events.filter(e=>{const basis=bases.get(e.id);if(dates!=="both"&&basis&&basis!==dates)return false;const matchesTradition=traditions.includes(e.tradition??worldHistory)||traditions.includes("Jewish")&&basis==="historical";if(traditions.length&&!matchesTradition||regions.length&&!regions.some(region=>e.regions?.includes(region))||types.length&&!types.some(type=>e.types?.includes(type))||!beliefs&&e.theology||span&&(e.startYear===null||e.endYear===null||e.endYear<span[0]||e.startYear>span[1]))return false;const text=normalizeEntityQuery([e.title,e.description,e.detail,...(e.tags??[]),e.period,e.placeName,e.tradition,e.beforeCreation?"before creation":null,e.theology?"theology":null].filter(Boolean).join(" "));return words.every(word=>text.includes(word));});
 }

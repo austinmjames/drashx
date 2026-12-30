@@ -6,11 +6,6 @@ export const EVENT_DATINGS = ["recorded", "traditional", "approximate", "undated
  * still come from their own reviewed fields, never a guessed category. */
 export const TIMELINE_TAGS = ["traditional date","law","theology","political","birth","death","military & conflict","economic & trade","science & tech","religious","disasters & crisis","cultural & social"] as const;
 export type TimelineTag = (typeof TIMELINE_TAGS)[number];
-export const timelineTagLabels:Record<TimelineTag,string> = {
-  "traditional date":"Traditional date",law:"Law",theology:"Theology",political:"Political",birth:"Birth",death:"Death",
-  "military & conflict":"Military & conflict","economic & trade":"Economic & trade","science & tech":"Science & tech",
-  religious:"Religious","disasters & crisis":"Disasters & crisis","cultural & social":"Cultural & social",
-};
 export function reviewedTimelineTag(value:unknown):value is TimelineTag {return typeof value==="string"&&(TIMELINE_TAGS as readonly string[]).includes(value);}
 export type InventoryEvent = { id: string; tradition: (typeof EVENT_TRADITIONS)[number] | null; title: string; startYear: number | null; endYear: number | null; dating: (typeof EVENT_DATINGS)[number]; place: string | null; description: string; /** Two or three sentences for an opened card. */ detail?: string; tags?: TimelineTag[]; refs: string[]; evidence: ({ source: string; text: string; kind?: "factual-summary"; locator?: string } | { verse: string; text: string })[];
   /** Years from creation in the tradition's own count; the common years are worked out from it. */ hebrewYear?: number;

@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import {useEffect,useMemo,useState,useSyncExternalStore} from "react";
-import {FolderPlus,Trash2,X} from "lucide-react";
+import {FolderPlus,Scan,Trash2,X} from "lucide-react";
 import {actionButtonClass} from "@/app/components/action-button";
 import {useActionConfirmation} from "@/app/components/action-confirmation";
 import {DisclosureSummary} from "@/app/components/disclosure-summary";
@@ -27,7 +27,7 @@ export function useMapDraft(places:MapPlace[]){
 }
 export type MapDraft=ReturnType<typeof useMapDraft>;
 
-export function AddedPlaces({draft,onChoose}:{draft:MapDraft;onChoose:(place:MapPlace)=>void}){
+export function AddedPlaces({draft,onChoose,onFit}:{draft:MapDraft;onChoose:(place:MapPlace)=>void;/** Moves the map until every added place is in view. */onFit:()=>void}){
  const {items}=draft,[saving,setSaving]=useState(false),[before,setBefore]=useState<DraftPlace[]|null>(null),[saved,setSaved]=useState<{slug:string;title:string}|null>(null);
  const {confirm,confirmationDialog}=useActionConfirmation();
  const plain=items.map(({id,catalogId,modernId})=>({id,catalogId,modernId}));
@@ -38,7 +38,7 @@ export function AddedPlaces({draft,onChoose}:{draft:MapDraft;onChoose:(place:Map
   <div className="flex min-w-0 items-start gap-1 rounded-2xl bg-md-surface-container ps-3 pe-1">
    <details className="min-w-0 flex-1"><DisclosureSummary>Added places ({items.length})</DisclosureSummary>
     <ul className="divide-y divide-border-subtle pb-1">{items.map(item=><li key={item.id} className="flex min-w-0 items-center gap-1 text-sm"><button type="button" className="min-h-11 min-w-0 flex-1 rounded-lg text-start wrap-anywhere focus-visible:outline-2 focus-visible:outline-focus-ring" onClick={()=>onChoose(item.place)}>{item.label}</button><button type="button" aria-label={`Remove ${item.label}`} title="Remove" className={actionButtonClass("quiet",true)} onClick={()=>{setSaved(null);setBefore(plain);draft.remove(item.id);}}><X className="size-4" aria-hidden="true"/></button></li>)}</ul>
-    {items.length>1&&<button type="button" className={`${actionButtonClass("quiet")} mb-1`} onClick={async()=>{if(await confirm({title:"Remove all added places?",description:"They leave this list only.",action:"Remove all",destructive:true})){setBefore(plain);draft.replace([]);}}}><Trash2 className="size-4" aria-hidden="true"/>Remove all</button>}
+    {items.length>1&&<div className="mb-1 flex flex-wrap"><button type="button" className={actionButtonClass("quiet")} onClick={onFit}><Scan className="size-4" aria-hidden="true"/>Show all</button><button type="button" className={actionButtonClass("quiet")} onClick={async()=>{if(await confirm({title:"Remove all added places?",description:"They leave this list only.",action:"Remove all",destructive:true})){setBefore(plain);draft.replace([]);}}}><Trash2 className="size-4" aria-hidden="true"/>Remove all</button></div>}
    </details>
    <button type="button" aria-label="Save to project" title="Save to project" className={actionButtonClass("quiet",true)} onClick={()=>{setSaved(null);setSaving(true);}}><FolderPlus className="size-5" aria-hidden="true"/></button>
   </div>

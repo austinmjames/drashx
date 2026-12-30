@@ -235,6 +235,38 @@ if(railStreamFixture){
   if(signed)assert(streamedRailDelays>delaysBefore,"fixture did not delay the signed-in rail");
   assert.deepEqual(errors,[]);await c.close();
  }
+}else if(process.env.DRASHX_PIN_FIXTURE==="1"){
+ // Pinned Resources in the desktop sidebar (AUS-294), for guests and signed-in readers.
+ for(const [signed,theme,dir] of [[false,"light","ltr"],[true,"dark","ltr"],[true,"light","rtl"]]){
+  const c=await browser.newContext({viewport:{width:1280,height:850},colorScheme:theme,reducedMotion:"reduce",serviceWorkers:"block"});
+  await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  if(signed)await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+  const p=await c.newPage();p.setDefaultTimeout(20000);const errors=[];p.on("pageerror",e=>errors.push(p.url()+" "+e.message));
+  if(dir==="rtl")await p.addInitScript(()=>{document.addEventListener("DOMContentLoaded",()=>{document.documentElement.dir="rtl";});});
+  const nav=p.getByRole("navigation",{name:"Workspace navigation",exact:true}).filter({visible:true}),customize=nav.getByRole("button",{name:"Customize",exact:true}),list=p.getByRole("group",{name:"Pin to sidebar"}),pin=name=>list.getByRole("checkbox",{name,exact:true}),here=()=>nav.locator("[aria-current=page]").allInnerTexts();
+  await p.goto(base+"/research/resources");await customize.waitFor();const main=await nav.getByRole("link").count();
+  // Keyboard: open, reach the first choice, pin it, close, and be back on the button.
+  await customize.focus();await p.keyboard.press("Enter");await list.waitFor();await p.keyboard.press("Tab");
+  assert(await pin("Two passages").evaluate(el=>el===document.activeElement));await p.keyboard.press("Space");assert.equal(await nav.getByRole("link",{name:"Two passages",exact:true}).count(),1);
+  for(const name of ["Timeline","Maps","Encyclopedia","Topics"])await pin(name).click();
+  await list.getByText("5 of 5",{exact:true}).waitFor();assert(await pin("Related passages").isDisabled(),"a sixth cannot be pinned");assert.equal(await nav.getByRole("link").count(),main+5);
+  const box=await list.boundingBox(),button=await customize.boundingBox();assert(box.x>=button.x+button.width||box.x+box.width<=button.x,"the sidebar stays in view");assert(box.x>=0&&box.y>=0&&box.x+box.width<=1280&&box.y+box.height<=850,JSON.stringify(box));
+  assert((await list.locator("label").evaluateAll(all=>all.map(el=>el.getBoundingClientRect().height))).every(height=>height>=44));
+  if(process.env.DRASHX_SHOTS)await p.screenshot({path:`${process.env.DRASHX_SHOTS}/pins-${signed?"member":"guest"}-${theme}-${dir}.png`});
+  await pin("Two passages").click();await list.getByText("4 of 5",{exact:true}).waitFor();assert(!await pin("Related passages").isDisabled());
+  await p.keyboard.press("Escape");await list.waitFor({state:"hidden"});assert(await customize.evaluate(el=>el===document.activeElement),"focus returns to the button");
+  // A pin opens its page and is the one place marked as current; the pins survive a reload.
+  await nav.getByRole("link",{name:"Timeline",exact:true}).click();await p.getByRole("heading",{name:"Timeline",exact:true}).waitFor();
+  await p.waitForFunction(()=>[...document.querySelectorAll('nav[aria-label="Workspace navigation"] [aria-current=page]')].some(el=>el.getClientRects().length&&el.textContent.trim()==="Timeline"));
+  assert.deepEqual((await here()).map(text=>text.trim()),["Timeline"]);
+  await p.reload();await nav.getByRole("link",{name:"Encyclopedia",exact:true}).waitFor();assert.equal(await nav.getByRole("link").count(),main+4);
+  // Escape in the list leaves an open sidebar open.
+  await p.getByRole("button",{name:"Expand sidebar",exact:true}).click();await customize.click();await list.waitFor();await p.keyboard.press("Escape");await list.waitFor({state:"hidden"});await p.getByRole("button",{name:"Collapse sidebar",exact:true}).waitFor();
+  if(process.env.DRASHX_SHOTS)await p.screenshot({path:`${process.env.DRASHX_SHOTS}/pins-open-${signed?"member":"guest"}-${theme}-${dir}.png`});
+  // Phones and tablets keep their own navigation.
+  for(const width of [390,768]){await p.setViewportSize({width,height:850});assert.equal(await p.getByRole("button",{name:"Customize",exact:true}).filter({visible:true}).count(),0);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
+  assert.deepEqual(errors,[]);await c.close();console.log(signed?"signed in":"guest",theme,dir,"pin, limit, keyboard, current page, reload PASS");
+ }
 }else if(activeResearchFixture){
  for(const width of [390,1280]){
   createdFixtureProjects=[];

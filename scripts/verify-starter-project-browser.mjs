@@ -87,6 +87,19 @@ try{
    await page.getByRole("button",{name:"Add commentary",exact:true}).first().click();
    await page.getByRole("region",{name:"Add commentary editor",exact:true}).waitFor();
    assert.equal(inviteWrites,0);
+   // A new project has its own welcome; the first-visit tip waits for the next one (AUS-299).
+   assert.equal(await page.locator("[data-tip]").count(),0);
+   {const later=await c.newPage();later.setDefaultTimeout(15000);await later.goto(base+`/projects/starter-${width}/commentary/job/2`);await later.getByRole("button",{name:"Open commentary for Job 2:1",exact:true}).waitFor();await later.bringToFront();await later.locator('[data-tip="project"]').getByText("Select a verse number to write commentary.").waitFor();await later.waitForTimeout(300);if(process.env.DRASHX_SHOTS)await later.screenshot({path:`${process.env.DRASHX_SHOTS}/tip-project-${width}.png`});await later.close();}
+   if(width>=768){// Looking something up keeps the unsaved note, and leaving from there still asks first (AUS-295).
+    const composer=page.getByRole("region",{name:"Add commentary editor",exact:true}),note=composer.getByRole("textbox",{name:"Commentary",exact:true}),draft="Kept while I look something up.";
+    await note.fill(draft);await page.getByRole("tab",{name:"Research",exact:true}).click();await composer.waitFor({state:"hidden"});
+    const panel=page.getByRole("tabpanel",{name:"Research"}),row=panel.getByRole("region",{name:"Related passages"}).locator("details").first(),here=page.url();
+    await row.locator("summary").click();await row.getByRole("link",{name:"Open passage"}).click();
+    const ask=page.getByRole("dialog",{name:"Leave this editor?"});await ask.waitFor();await page.keyboard.press("Escape");await ask.waitFor({state:"hidden"});assert.equal(page.url(),here);
+    await page.getByRole("tab",{name:"Commentary",exact:true}).click();await composer.waitFor();assert.equal((await note.textContent()).trim(),draft);
+    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   }
+   if(process.env.DRASHX_SHOTS&&width>=768){await page.screenshot({path:process.env.DRASHX_SHOTS+`/writing-${width}.png`});}
    if(width===1280){
     await page.goto(base+"/projects/new");
     await page.getByLabel("Project name",{exact:true}).fill("Do not create");
