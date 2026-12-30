@@ -1,5 +1,9 @@
 import assert from "node:assert/strict";
-import {decodeNote,decodeNoteList,validNote,noteLimits} from "../lib/research-notebook";
+import {decodeNote,decodeNoteList,validNote,noteLimits,newNote,noteChanged,finishedNote,noteNearness} from "../lib/research-notebook";
+import {notePlaces} from "../lib/note-places";
+import {readerBookName} from "../lib/reader-names";
+import {quranSurahsByOsis} from "../lib/quran-reference";
+import {ALL_BOOKS} from "./catalog";
 import {analyticsPage} from "../lib/analytics-tag";
 import {nonIndexableRoutes} from "../lib/indexing-routes";
 const value={notebook:"Job",title:"Background",reference:"Job 1:1",body:"בְּרֵאשִׁית Ἐν ἀρχῇ"};
@@ -9,4 +13,15 @@ assert.equal(decodeNote(row)?.body,value.body);assert.equal(decodeNote({...row,r
 const summary=decodeNoteList([row]);assert(summary&&!("body" in summary[0])&&!("user_id" in summary[0]));
 assert.equal(decodeNoteList(Array(32).fill(row)),null);assert.equal(decodeNoteList([null]),null);
 assert.equal(analyticsPage("/account/notebooks"),null);assert(nonIndexableRoutes.includes("/account"));
+const surah=(osis:string)=>quranSurahsByOsis.get(osis)?.number??1;
+// Notes find their verse by the passage written on them, in the names the reader shows (AUS-296).
+for(const book of ALL_BOOKS)for(const naming of ["neutral","jewish","christian"] as const){
+ const chapter=surah(book.osis),label=`${readerBookName(naming,book.slug,book.title)} ${chapter}:1`;
+ assert.deepEqual(notePlaces(label).map(at=>[at.book,at.chapter,at.verse]),[[book.slug,chapter,1]],label+" "+book.osis);
+}
+const job={book:"job",chapter:1,verse:4};
+assert.equal(noteNearness(notePlaces("Job 1:4"),job),2);assert.equal(noteNearness(notePlaces("Gen 2:3; Job 1:3-5"),job),2);assert.equal(noteNearness(notePlaces("Job 1:40"),job),1);assert.equal(noteNearness(notePlaces("Job 1"),job),1);assert.equal(noteNearness(notePlaces("Job 2:4"),job),0);
+assert.deepEqual(notePlaces("Graetz, volume 6"),[]);assert.deepEqual(notePlaces(""),[]);
+const draft=newNote({reference:"Job 1:4"});assert(!noteChanged(draft));assert(noteChanged({...draft,values:{...draft.values,body:"x"}}));
+assert.equal(finishedNote({...draft.values,body:"\n  First line\nSecond"}).title,"First line");assert.equal(finishedNote({...draft.values,title:"Mine",body:"x"}).title,"Mine");assert.equal([...finishedNote({...draft.values,body:"א".repeat(200)}).title].length,80);assert(!validNote(finishedNote(draft.values)));
 console.log("Private notebook validation, allowlisted summary and analytics/index exclusion pass.");

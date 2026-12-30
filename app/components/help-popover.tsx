@@ -3,8 +3,9 @@
 import { CircleHelp } from "lucide-react";
 import { useEffect, useId, useRef, type ReactNode, type RefObject } from "react";
 
-/** Keeps a native popover beside its button and inside the screen. Start the popover with `visibility: hidden`. */
-export function useAnchoredPopover(trigger:RefObject<HTMLButtonElement|null>,popup:RefObject<HTMLElement|null>) {
+/** Keeps a native popover beside its button and inside the screen. Start the popover with `visibility: hidden`.
+ * `beside` opens it at the button's end edge rather than under it, so a sidebar stays in view. */
+export function useAnchoredPopover(trigger:RefObject<HTMLButtonElement|null>,popup:RefObject<HTMLElement|null>,beside=false) {
   useEffect(() => {
     const panel=popup.current;
     const button=trigger.current;
@@ -24,6 +25,13 @@ export function useAnchoredPopover(trigger:RefObject<HTMLButtonElement|null>,pop
       panel.style.maxWidth=`${Math.max(1,xMax-xMin)}px`;
       panel.style.maxHeight=`${Math.max(1,yMax-yMin)}px`;
       const bounds=panel.getBoundingClientRect();
+      if (beside) {
+        const start=document.dir==="rtl"?anchor.left-gap-bounds.width:anchor.right+gap;
+        panel.style.left=`${Math.max(xMin,Math.min(xMax-bounds.width,start))}px`;
+        panel.style.top=`${Math.max(yMin,Math.min(yMax-bounds.height,anchor.top))}px`;
+        panel.style.visibility="visible";
+        return;
+      }
       const below=yMax-anchor.bottom-gap;
       const above=anchor.top-gap-yMin;
       const useTop=below<bounds.height&&above>below;
@@ -53,7 +61,7 @@ export function useAnchoredPopover(trigger:RefObject<HTMLButtonElement|null>,pop
       window.visualViewport?.removeEventListener("resize",reposition);
       window.visualViewport?.removeEventListener("scroll",reposition);
     };
-  },[trigger,popup]);
+  },[trigger,popup,beside]);
 }
 
 /** Contextual help stays in the browser's top layer, not the surrounding card. */
