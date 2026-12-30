@@ -19,3 +19,23 @@ export function decodeNoteList(value:unknown):NoteSummary[]|null{
  if(!Array.isArray(value)||value.length>NOTE_PAGE_SIZE+1)return null;
  const rows=value.map(decodeNoteSummary);return rows.every((row):row is NoteSummary=>row!==null)?rows:null;
 }
+
+/** A note open for writing, with the words last saved. */
+export type NoteDraft={id:string;revision:number;original:NoteValues;values:NoteValues};
+export function newNote(given:Partial<NoteValues>={}):NoteDraft{const values={notebook:"General",title:"",reference:"",body:"",...given};return {id:crypto.randomUUID(),revision:0,original:values,values};}
+export function openedNote({id,revision,notebook,title,reference,body}:Note):NoteDraft{const values={notebook,title,reference,body};return {id,revision,original:values,values};}
+export const noteChanged=({original,values}:NoteDraft)=>(Object.keys(values) as (keyof NoteValues)[]).some(key=>values[key]!==original[key]);
+/** A note written without a title takes its first line, so it can be told apart in a list. */
+export function finishedNote(values:NoteValues):NoteValues{
+ if(values.title.trim())return values;
+ const line=[...values.body.split("\n").find(text=>text.trim())?.trim()??""];
+ return {...values,title:line.length>80?line.slice(0,79).join("")+"…":line.join("")};
+}
+/** The passages a note names, in any spelling the reader's search knows. */
+export type NotePlace={book:string;chapter:number;verse:number|null;end:number|null};
+export type LinkedNote=NoteSummary&{places:NotePlace[]};
+/** 2: names this verse. 1: names its chapter. 0: neither. */
+export function noteNearness(places:readonly NotePlace[],at:{book:string;chapter:number;verse:number}):0|1|2{
+ const here=places.filter(place=>place.book===at.book&&place.chapter===at.chapter);
+ return !here.length?0:here.some(place=>place.verse!==null&&place.verse<=at.verse&&at.verse<=(place.end??place.verse))?2:1;
+}

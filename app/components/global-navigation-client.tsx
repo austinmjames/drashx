@@ -4,6 +4,8 @@ import {semanticIcons} from "@/app/components/semantic-icons";
 import { usePathname } from "next/navigation";
 import { LogIn } from "lucide-react";
 import { useState, useSyncExternalStore } from "react";
+import { CustomizeSidebar, pinnedResourceIcons, usePinnedResources } from "./pinned-resources";
+import { atResource } from "@/lib/pinned-resources";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { ExpandCollapse } from "./expand-collapse";
 import { isResourcesPath, RESOURCES_HREF, isMarketingPath } from "@/lib/project-navigation";
@@ -45,11 +47,12 @@ export function GlobalNavigationClient({ account, projectSlugs, initialPath }: {
   const hydrated = useSyncExternalStore(subscribeHydration, clientHydrated, serverHydrated);
   const pathname = hydrated ? routerPath ?? initialPath : initialPath;
   const [compact, setCompact] = useState(true);
+  const pins = usePinnedResources().map(({ id, label, href }) => ({ label, href, icon: pinnedResourceIcons[id], current: atResource(href, pathname) }));
   if (!showGlobalNavigation(pathname, projectSlugs)) return <GuestMobileWorkspaceNavigation pathname={pathname}/>;
 
   const destinations = [
     { label: "Read", href: account.signedIn ? "/" : "/read", icon: semanticIcons.books, current: pathname.startsWith("/read") },
-    { label: "Resources", href: RESOURCES_HREF, icon: semanticIcons.resources, current: isResourcesPath(pathname) },
+    { label: "Resources", href: RESOURCES_HREF, icon: semanticIcons.resources, current: isResourcesPath(pathname) && !pins.some(pin => pin.current) },
     ...(account.signedIn ? [{ label: "Projects", href: "/projects", icon: semanticIcons.project, current: pathname.startsWith("/projects") }] : []),
     ...(account.signedIn ? [{label:"Profile",href:"/profile/view",icon:semanticIcons.profile,current:pathname.startsWith("/profile")||pathname===account.ownerPublicHref}] : []),
   ];
@@ -68,6 +71,8 @@ export function GlobalNavigationClient({ account, projectSlugs, initialPath }: {
         <nav id="workspace-rail" aria-label="Workspace navigation" className="flex min-h-0 flex-1 flex-col border-t border-border-subtle p-1.5">
           <ul className={`dx-scroll grid min-h-0 min-w-0 flex-1 content-start gap-1 overflow-y-auto ${compact?"[scrollbar-gutter:auto]! [scrollbar-width:none]!":""}`}>
             {destinations.map(item=><li key={item.label} className="min-w-0">{link(item)}</li>)}
+            {pins.map(item=><li key={item.label} className="min-w-0">{link(item)}</li>)}
+            <li className="min-w-0"><CustomizeSidebar compact={compact} className={tile} labelClassName={compact?"sr-only":"dx-nav-label"}/></li>
             {!account.signedIn&&<li className="min-w-0">{link({label:"Log in",href:"/login",icon:LogIn,current:pathname==="/login"})}</li>}
           </ul>
           <div className="mt-auto shrink-0 border-t border-border-subtle pt-1">{link(settings)}</div>

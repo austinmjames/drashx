@@ -7,6 +7,37 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### A shorter profile editor
 AUS-239 (#574): the profile editor has fewer sections. Language, religion and interests are together under "About you". Everything that decides what others see is now one list in Privacy, "Show on my profile", including religion, bookstore and project titles, which used to be in other sections. Project names to choose from open only when project titles are on. Nothing about saved choices changes. No migration. Open: QA and release.
 
+### First-visit tips
+AUS-299: on the first visit, the reader, map, timeline and project editor each show two to four short steps in a small card that points at the control it describes, with "1 of 4" and Next. Guests see them too. Nothing is dimmed, blocked or moved, and using the control itself also moves on. The card can be closed, and "Hide all tips" turns off the rest. A step whose control is not on the page is left out. "Reset screen tips" is in Settings, under Help. A project that was just created keeps its own welcome instead. Kept on the device; no request or database change. Open: QA and release.
+
+### Pin Resources to the desktop sidebar
+AUS-294: "Customize" in the desktop sidebar opens a short list where up to five Resources, such as Maps, Timeline and Encyclopedia, can be pinned as shortcuts. Guests and signed-in readers both have it. The main destinations are not in the list, so they cannot be hidden, and phones and tablets are unchanged. Pins stay in the browser; nothing is sent or stored on the server.
+
+### Map or timeline over the text
+AUS-298 (AUS-235): the map and timeline buttons in the Research tab now open over the text instead of leaving the page. The map shows the places the chapter names; the timeline opens at the chosen event with what came before and after, and each event keeps its dating basis and sources. The verse stays under them, in the edition and translation the reader was showing, and choosing another place or event shows the verse that names it. Commentary, notes and unsaved drafts stay beside it on tablets and desktops. Closing gives back the same verse, scroll position, tab and focus. On phones it opens inside the panel. New public endpoints: `/api/research/places` and `/api/research/events`, published data only. Open: QA and release.
+
+### Research in its own column on wide screens
+AUS-297 (AUS-235): from 1440px a button moves Research out of the tabs into a third column beside commentary or notes; another puts it back. Two panes stay the default. Both side columns can be resized by pointer or arrow keys, and the choice and widths are kept on the device and applied before the page is painted. Below 1440px the reader always shows two panes. Opening, closing and resizing any pane now keeps the selected verse where it was on the screen. Open: QA and release.
+
+### Private notes beside the text
+AUS-296 (AUS-235): signed-in readers have a Notes tab next to Commentary and Research. It lists their own notebook notes that name the selected verse, then the rest of the chapter, whichever spelling of the book the note uses. A note can be written, changed or deleted there; one without a title takes its first line. A note in progress is kept through tab, verse, panel and chapter changes, a dot on the tab marks it, and closing or reloading the page warns first. The notebook page uses the same editor. In a narrow panel the unselected tabs are icons. Open: QA and release. Guest notes are AUS-292.
+
+### Research beside the text
+AUS-295 (AUS-235): the reader's side panel and phone sheet have a Research tab next to Commentary. For the selected verse it lists people and places, timeline events with whose dating they follow, and related passages, each opening in place without leaving the verse. The panel can be resized by dragging or with the arrow keys; its width and the last tab are kept on the device. An unsaved note stays while the reader looks something up, and leaving from the Research tab still asks first. Beside the text, the tabs stay visible while writing; on phones the editor still covers them. Open: QA and release.
+
+### Several religions at once on the timeline
+AUS-236 (#724): the timeline's religion and event category filters now take any number of choices, with "World history" for events that belong to no one religion. Picks within a filter add up; different filters narrow each other. Every filter and the calendar are kept in the page address, so a reload, Back or a shared link shows the same events, and the signed-in reader's or project's religion is still only the starting point. On the map, "Show all" brings every added place into view. No database change.
+
+### Regions and event types on the timeline
+AUS-279: the timeline filters now include regions, grouped so that one box takes a whole area or its arrow opens the places inside, and seven event types in place of the older categories. Every event has at least one type, and every event with a stated place has its regions, except Book of Mormon places, Ararat, Sodom, the sea crossing and the Moon, where no region is claimed. What is on shows as removable pills above the events, and the filter shows how many events remain. Open: archaeology appears once events of that type are added, and QA and release.
+
+### Second Temple events
+AUS-237 (#695): 26 events from about 420 BCE to 73 CE, such as Mattathias at Modin, Herod taking Jerusalem, the census of Quirinius, Pilate's recall and the temple in Egypt, each with two or three sentences and categories. Dates come from Graetz and Schaff and accounts from Josephus; every quotation was found in the books. Dates on which sources differ are marked approximate, and one story of Alexander has no date. Needs `20261230230000_timeline_second_temple.sql`, which only adds these events to the registry. Gemini's Phase 2 list is reviewed in `docs/research/timeline-phase2-review.md`.
+
+## 1.0.15 — December 30, 2026 (live)
+
+Released in #869 after exact protected staging QA and cleanup, then production checks. [GitHub Release v1.0.15](https://github.com/austinmjames/drashx/releases/tag/v1.0.15) matches the verified live commit. Code-only release: no production SQL, flags, email template, billing or tracking change. The saved-layout templates and new email template remain held.
+
 ### Three new writing guides
 AUS-282: guides for turning sermon notes into a book, doing a Bible word study and writing a family Scripture book for grandchildren, using the approved articles, metadata and questions. Every guide now carries a "By DrashX" line. Tables stack into rows on a phone. Sitemap entries come from the guide list.
 
@@ -23,10 +54,10 @@ AUS-290 (#170): a new Resources page lines up two to four versions of a chapter 
 AUS-266 (#332): 71 pages checked signed out (light) and signed in (dark) at 390 and 1280px, plus the menus on 25 main pages and the create, edit and save flows. Project maps and Project timelines now put the add button in the page title row like the other project pages, with one plain empty message in place of an empty side panel, and both go back to the project. After creating, saving or canceling, keyboard focus moves to the next useful control where it used to be lost. A map with no points or routes no longer shows empty headings. No database change. Verified with the maps and timeline browser checks at 320, 390, 768 and 1280px, 233 package checks and a production build.
 
 ### Word and EPUB checks, and editable layout templates
-AUS-238 (#200, #199, #332): Word and EPUB downloads already looked for references to verses that do not exist, links to deleted or excluded articles, footnote markers with no footnote, and books with nothing to print, but never showed the result. They now list them with links to each place, as the PDF preview does. A saved layout template can be renamed, and after changing its settings one button updates it, with Undo. Templates stay behind the project tools switch. No database change. Verified with `scripts/verify-export-checks-browser.mjs` (owner and viewer, 390, 768 and 1280px), 233 package checks and a production build.
+AUS-238 (#200, #199, #332): Word and EPUB downloads already looked for references to verses that do not exist, links to deleted or excluded articles, footnote markers with no footnote, and books with nothing to print, but never showed the result. They now list them with links to each place, as the PDF preview does. A saved layout template can be renamed, and after changing its settings one button updates it, with Undo. Word/EPUB notices are live; saved templates remain disabled behind the project tools switch. No database change. Verified with `scripts/verify-export-checks-browser.mjs` (owner and viewer, 390, 768 and 1280px), 233 package checks and a production build.
 
 ### Reliable signup confirmation and simpler resend
-AUS-293 (#864): support direct signup token-hash links, preserve exact passage returns, and offer an inline resend after explicit unconfirmed-password feedback. Local build, 233 checks and synthetic mobile and desktop browser QA passed. Real delayed email, protected staging, and the separately scoped signup-template activation remain to verify.
+AUS-293 (#864): support direct signup token-hash links, preserve exact passage returns, and offer an inline resend after explicit unconfirmed-password feedback. The code-only signup and resend improvements shipped after protected QA, including a real delayed token-hash confirmation from a controlled provider-issued token and replay denial. The new provider email template did not persist in staging and was not activated in production; rendered-template verification remains open.
 
 ## 1.0.14 — December 30, 2026 (live)
 
