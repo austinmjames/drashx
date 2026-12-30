@@ -28,7 +28,11 @@ assert.deepEqual(browserView(christianity.level,chapters).options.map(item=>item
 const lds = library.options.find(item=>item.label==="Latter Day Saints");
 assert(lds);
 const ldsView=browserView(lds.level,chapters);
-assert.deepEqual(ldsView.options.map(item=>item.label),["Book of Mormon"]);
+assert.deepEqual(ldsView.options.map(item=>item.label),["Book of Mormon","Pearl of Great Price"]);
+const pgpView=browserView(ldsView.options[1].level,chapters);
+assert.deepEqual(pgpView.options.map(item=>item.label),["Articles of Faith"]);
+assert.deepEqual(browserView(bookPickerStart("articles-of-faith",chapters),chapters).parent,lds.level);
+assert.equal(readerLocation("/read/articles-of-faith/1")?.book.slug,"articles-of-faith");
 const bookOfMormon=ldsView.options[0];
 const bomView=browserView(bookOfMormon.level,chapters);
 assert.equal(bomView.options.length,15);
