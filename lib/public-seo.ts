@@ -3,7 +3,7 @@ import { siteSocials } from "./site-socials";
 import { bookRefs, browsePath, categoryChain, categoryBySlug, readPath, type BrowseTarget } from "@/lib/library";
 import { findCatalogBook, publicBooks, publicOpeningVerse, publicReferenceVerse } from "@/lib/scripture";
 import { siteUrl } from "@/lib/site-url";
-import { traditionPathForBook, type TraditionView } from "@/lib/tradition-browse";
+import { traditionPathForBook, traditions, traditionView, type TraditionView } from "@/lib/tradition-browse";
 import { readerBookName } from "@/lib/reader-names";
 import { scriptureOriginalLabel, scriptureTranslationLabel } from "@/data/scripture-collections";
 
@@ -167,6 +167,22 @@ export function publicSitemapPaths(): string[] {
     for (const chapter of book.chapters) paths.add(readPath(book.slug, chapter));
   }
   return [...paths];
+}
+
+/** Path segments of every browse page: the index, each collection and book, and each religion's own tree. */
+export function browseStaticPaths(): string[][] {
+  const paths = new Map<string, string[]>([["", []]]);
+  for (const path of publicSitemapPaths()) {
+    if (path.startsWith("/browse/")) paths.set(path.slice(8), path.slice(8).split("/"));
+  }
+  const queue: string[][] = traditions.map(tradition => [tradition.id]);
+  for (const path of queue) {
+    const view = traditionView(path);
+    if (!view || (view.book && !findCatalogBook(view.book.slug)?.chapters.length)) continue;
+    paths.set(path.join("/"), path);
+    queue.push(...view.options.map(option => option.path));
+  }
+  return [...paths.values()];
 }
 
 /** Canonical guest verse excerpts come only from the committed public corpus. */

@@ -64,6 +64,8 @@ export type ExportOptions = {
   authorTerms?: string;
   // Prints the project's saved sources after the last page of text.
   bibliography?: CitationStyle;
+  /** Only the saved sources this export cites. Absent means every saved source. */
+  citedSourcesOnly?: boolean;
   fields: ExportFields;
   // Absent means older settings. An explicit empty list clears inherited credits.
   credits?: ExportCredit[];
@@ -133,6 +135,7 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
   if (["contentsPage","referenceIndex"].some(key => input[key] !== undefined && typeof input[key] !== "boolean")) return "Choose valid contents and index options.";
   if (["subjectTerms","authorTerms"].some(key => input[key] !== undefined && (typeof input[key] !== "string" || (input[key] as string).length > MAX_INDEX_TEXT))) return "Shorten the index terms.";
   if (input.bibliography !== undefined && input.bibliography !== "author-date" && input.bibliography !== "numeric") return "Choose a bibliography style.";
+  if (input.citedSourcesOnly !== undefined && typeof input.citedSourcesOnly !== "boolean") return "Choose which sources to list.";
   const paragraphStyles = input.paragraphStyles === undefined ? undefined : parseParagraphStyles(input.paragraphStyles);
   if (paragraphStyles === null) return "Choose valid paragraph styles.";
   const credits = input.credits === undefined ? undefined : parseExportCredits(input.credits);
@@ -164,6 +167,7 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
     ...(typeof input.subjectTerms === "string" && input.subjectTerms.trim() ? {subjectTerms:input.subjectTerms.trim()} : {}),
     ...(typeof input.authorTerms === "string" && input.authorTerms.trim() ? {authorTerms:input.authorTerms.trim()} : {}),
     ...(input.bibliography !== undefined ? {bibliography:input.bibliography} : {}),
+    ...(input.bibliography !== undefined && input.citedSourcesOnly === true ? {citedSourcesOnly:true} : {}),
     ...(paragraphStyles?.length ? {paragraphStyles} : {}),
     ...(credits && { credits }),
     ...(creditExclusions && {creditExclusions}),

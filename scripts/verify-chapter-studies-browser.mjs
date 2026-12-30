@@ -11,7 +11,7 @@ import { chapterSeo } from "../lib/public-seo.ts";
 
 const plain = value => value.replace(/[‘’']/g, "'").replace(/[^\p{L}\p{N}' ]+/gu, " ").replace(/\s+/g, " ").trim().toLowerCase();
 // Quoted from another passage, or a name or paraphrase rather than a quotation from the chapter.
-const elsewhere = { "genesis/3": ["sin"], "matthew/1": ["i am with you always"], "matthew/16": ["church"], "psalms/91": ["thee"], "isaiah/53": ["my servant", "we"], "proverbs/3": ["not", "do not", "come back tomorrow"], "zephaniah/3": ["the lord thy god is in the midst of thee"] };
+const elsewhere = { "genesis/1": ["the lord"], "genesis/3": ["sin"], "matthew/1": ["i am with you always"], "matthew/16": ["church"], "psalms/91": ["thee"], "isaiah/53": ["my servant", "we"], "proverbs/3": ["not", "do not", "come back tomorrow"], "zephaniah/3": ["the lord thy god is in the midst of thee"] };
 const words = new Set();
 for (const [key, study] of Object.entries(chapterStudies)) {
   const [slug, number] = key.split("/"), book = findCatalogBook(slug), chapter = Number(number); assert(book?.chapters.includes(chapter), key);
@@ -21,6 +21,7 @@ for (const [key, study] of Object.entries(chapterStudies)) {
   const length = [...study.context, ...study.questions].join(" ").split(/\s+/).length; assert(length >= 150 && length <= 300, `${key} has ${length} words`);
   assert(study.questions.length >= 2 && study.questions.length <= 3, key);
   for (const line of study.context) { assert(!words.has(line), key); words.add(line); }
+  for (const at of study.sources ?? []) assert(at.label && (!at.href || /^(https:\/\/|\/read\/)/.test(at.href)), at.label);
   for (const at of study.related ?? []) assert(publicReferenceVerse(findCatalogBook(at.book), at.chapter, at.verse), JSON.stringify(at));
 }
 console.log(Object.keys(chapterStudies).length + " study notes: quotations, length and references PASS");
@@ -40,10 +41,10 @@ try {
     assert(html.includes(`href="${seo.crumbs.at(-2).path}"`), path + " links its book");
     for (const [rel, item] of [["prev", all[at - 1]], ["next", all[at + 1]]]) if (item && item.book.work === all[at].book.work) assert(new RegExp(`<a [^>]*rel="${rel}"[^>]*href="/read/${item.book.slug}/${item.chapter}"|<a [^>]*href="/read/${item.book.slug}/${item.chapter}"[^>]*rel="${rel}"`).test(html), `${path} links ${rel}`);
     const start = html.search(/<details[^>]*data-chapter-study/), block = start < 0 ? "" : html.slice(start, html.indexOf("</details>", start)), links = [...block.matchAll(/href="\/read\/([^/]+)\/\d+#[^"]+"/g)];
-    if (links.length) related++;
+    if (links.length) related++; if (links.length && !study?.related) assert(block.includes("openbible.info"), path + " credits its related verses");
     if (["tanakh", "nt"].includes(seo.book.work)) assert(links.length, path + " links related verses");
     if (seo.book.work === "tanakh") for (const [, other] of links) assert.equal(findCatalogBook(other).work, "tanakh", `${path} stays in the Hebrew Bible`);
-    if (study) { const shown = block.replace(/&#x27;/g, "'").replace(/&quot;/g, '"'); for (const line of [...study.context, ...study.questions]) assert(shown.includes(line), path + ": " + line); assert(block.includes("/register?next=%2Fprojects%2Fnew%3Fbook%3D" + slug), path + " starts a book"); }
+    if (study) { const shown = block.replace(/&#x27;/g, "'").replace(/&quot;/g, '"'); for (const line of [...study.context, ...study.questions, ...(study.sources ?? []).map(item => item.label)]) assert(shown.includes(line), path + ": " + line); assert(block.includes("/register?next=%2Fprojects%2Fnew%3Fbook%3D" + slug), path + " starts a book"); }
     assert(!/href="[^"]*\?v=/.test(block), path);
   } }));
   console.log(`${paths.size} chapters served with neighbours and their book; ${related} with related verses PASS`);
