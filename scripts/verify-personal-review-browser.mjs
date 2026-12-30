@@ -2976,7 +2976,7 @@ try{
     const panel=page.getByRole("complementary",{name:"Commentary panel"});
     await uncovered.getByRole("button",{name:/Open commentary for .*1:5/}).click();
     await panel.getByRole("button",{name:"Add commentary",exact:true}).click();
-    await panel.locator('[contenteditable="true"]').fill("A new coverage fixture commentary.");
+    await panel.getByRole("textbox",{name:"Commentary",exact:true}).fill("A new coverage fixture commentary.");
     assert.equal(await newLine.count(),0,"a draft note does not add coverage");
     await panel.getByRole("button",{name:"Save commentary",exact:true}).click();
     await newLine.waitFor();
