@@ -76,6 +76,7 @@ function ExportSection({label, icon: Icon, detail, open, onToggle, children}:{
   </section>;
 }
 export type ExportTools = { project:number; layouts:ProjectDocument<LayoutTemplate>|null; editions:RecordedEdition[]|null; canRecord:boolean };
+type FileReport = { format: FileFormat; warnings: PreflightNotice[]; settings: string };
 type Preview = { url?: string; filename?: string; count: number; warning?: string; notices: string[]; warnings: PreflightNotice[]; settings: string };
 
 const fileFormats = { docx: "Word", epub: "EPUB", usfm: "USFM", usx: "USX" } as const;
@@ -105,6 +106,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   const [message,setMessage] = useState("");
   // Where to fix a blocked export, and maps or timelines deleted since this page opened.
   const [problem,setProblem] = useState<PreflightNotice>();
+  const [report,setReport] = useState<FileReport>();
   const [gone,setGone] = useState<string[]>([]);
   const researchPicker = savedResearch.filter(item=>!gone.includes(item.key));
   const missingResearch = !!values.researchArtifacts?.some(key=>!researchPicker.some(item=>item.key===key));
@@ -142,11 +144,12 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
     if (!validContent || !validRange || printsCredits(format) && !printCreditsReady || requestRef.current) return;
     const controller = new AbortController();
     requestRef.current = controller;
-    setPending(format); setMessage(""); setProblem(undefined);
+    setPending(format); setMessage(""); setProblem(undefined); setReport(undefined);
     try {
       countEvent("export_started");
       const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({intent:format,options:outputSettings}),signal:controller.signal});
       if (!response.ok) { refuse(await response.json(),"The file could not be built."); return; }
+      const checks: unknown = JSON.parse(decodeURIComponent(response.headers.get("X-DrashX-Export-Warnings") ?? "[]"));
       const url = URL.createObjectURL(await response.blob());
       const link = document.createElement("a");
       link.href = url;
@@ -154,6 +157,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       link.click();
       setTimeout(()=>URL.revokeObjectURL(url),60_000);
       showActionToast(`${fileFormats[format]} file ready.`);
+      if (Array.isArray(checks) && checks.length && checks.every(isPreflightNotice)) setReport({format,warnings:checks,settings:JSON.stringify(outputSettings)});
     } catch (error) {
       if (!(error instanceof Error && error.name === "AbortError")) setMessage("The file did not finish. Try again.");
     } finally {
@@ -163,7 +167,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   }
   async function request(intent: "save"|"preview") {
     if (!validContent || !validRange || !validCredits || creditCatalog?.unavailable || intent==="preview"&&!printCreditsReady || requestRef.current) return;
-    setPending(intent); setMessage(""); setProblem(undefined);
+    setPending(intent); setMessage(""); setProblem(undefined); setReport(undefined);
     const settings = JSON.stringify(outputSettings);
     const controller = new AbortController();
     requestRef.current = controller;
@@ -393,6 +397,9 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       {previewReady && <button type="button" className={`${button} w-fit`} onClick={goToPreview}><ArrowDown size={16} aria-hidden/>Go to PDF preview</button>}
       {message && <StatusNotice tone="error">{message}</StatusNotice>}
       {problem && <ExportNotice tone="error" notice={problem}>{missingResearch && <button type="button" className={`${button} mt-2`} onClick={removeMissingResearch}>Remove unavailable selections</button>}</ExportNotice>}
+      {report?.settings===JSON.stringify(outputSettings) && <div role="group" aria-label={`Check in the ${fileFormats[report.format]} file`} className="grid gap-2">
+        {report.warnings.map(notice=><ExportNotice key={notice.text} tone="warning" notice={notice}/>)}
+      </div>}
     </section>
     <section aria-labelledby="export-preview" className="min-w-0 self-start rounded-2xl border border-border-subtle bg-surface p-4 xl:sticky xl:top-[calc(var(--site-header-height,5rem)+1rem)]" aria-busy={pending==="preview"}>
       <h2 ref={previewHeading} id="export-preview" tabIndex={-1} className="mb-4 scroll-mt-[calc(var(--site-header-height,5rem)+1rem)] text-xl font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring">PDF preview</h2>

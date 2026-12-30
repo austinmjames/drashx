@@ -92,7 +92,7 @@ export async function register(formData: FormData) {
   redirect(`/register?${params}`);
 }
 
-export type LoginError = "credentials" | "unavailable" | null;
+export type LoginError = ReturnType<typeof loginFailure> | null;
 
 export async function login(_previous: LoginError, formData: FormData): Promise<LoginError> {
   const supabase = await createClient();

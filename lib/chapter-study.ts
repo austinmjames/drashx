@@ -2,6 +2,7 @@ import "server-only";
 import { chapterStudies } from "@/data/chapter-studies";
 import { relatedPassages } from "@/lib/related-passages-server";
 import { hasRelatedPassages } from "@/lib/related-passages";
+import { researchLinksFor } from "@/lib/indexable-research";
 import { findCatalogBook, publicBooks, publicReferenceVerse } from "@/lib/scripture";
 
 export type RelatedVerse = { slug: string; title: string; chapter: number; verse: number };
@@ -28,5 +29,6 @@ export function chapterStudy(slug: string, chapter: number) {
       return verseLink(other.slug, at.chapter, at.verse);
     }).slice(0, MOST);
   }
-  return study || related.length ? { study, related, curated } : null;
+  const research = researchLinksFor(`${slug}/${chapter}`);
+  return study || related.length || research.length ? { study, related, curated, research } : null;
 }
