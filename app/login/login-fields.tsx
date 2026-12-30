@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 import { login, type LoginError } from "@/app/actions/auth";
 import { authenticationButtonClass, accountControlClass } from "@/app/components/account-fields";
+import { ResendConfirmationForm } from "../register/check-email/resend-confirmation-form";
 import { LegalFormError } from "@/app/components/legal-form-error";
 
 export function LoginFields({ next, initialError, recoveryAvailable = false }: { next: string; initialError: LoginError; recoveryAvailable?: boolean }) {
@@ -14,6 +15,13 @@ export function LoginFields({ next, initialError, recoveryAvailable = false }: {
   const [email, setEmail] = useState("");
 
   return (
+    <>
+    {!pending && error === "unconfirmed" && (
+      <div className="grid w-full gap-2">
+        <p role="status" className="text-sm leading-6">Please confirm your email first. Open the link from DrashX, then log in.</p>
+        <ResendConfirmationForm next={next} initialEmail={email} />
+      </div>
+    )}
     <form action={submit} className="flex flex-col gap-4"
       onSubmit={event => {
         if (pending) { event.preventDefault(); return; }
@@ -21,7 +29,7 @@ export function LoginFields({ next, initialError, recoveryAvailable = false }: {
         // Capture autofill too; React resets uncontrolled inputs after the action.
         setEmail(String(new FormData(event.currentTarget).get("email") ?? ""));
       }}>
-      {!pending && error && (
+      {!pending && error && error !== "unconfirmed" && (
         <LegalFormError>{error === "credentials"
           ? "That email and password did not match."
           : "Logging in is unavailable right now. Try again later."}</LegalFormError>
@@ -43,5 +51,6 @@ export function LoginFields({ next, initialError, recoveryAvailable = false }: {
       </button>
       <span role="status" className="sr-only">{pending ? "Logging in. Please wait." : ""}</span>
     </form>
+    </>
   );
 }

@@ -9,7 +9,7 @@ Save as UTF-8 CSV (comma-separated; a UTF-8 BOM is accepted). Keep every column,
 
 | Field | Required | Meaning |
 | --- | --- | --- |
-| `book_osis` | Yes | Exact case-sensitive canonical OSIS book code (e.g. `Gen`, `Matt`, `1Sam`). Only books available in the target project. |
+| `book_osis` | Yes | Exact case-sensitive canonical OSIS book code (e.g. `Gen`, `Exod`, `1Sam`). Only books available in the target project. |
 | `chapter`, `verse` | Yes | Positive whole numbers in the numbering scheme explicitly chosen for this file. Hebrew and standard English Bible numbering can differ. The server maps these to real canonical IDs; missing or ambiguous addresses are errors. |
 | `end_verse` | No | A later verse in the same source and canonical chapter. Every intermediate verse must map to one contiguous canonical passage (maximum 1,001 verses in a range). Commentary only. |
 | `title` | For callouts | Up to 200 characters; may be blank for other note styles. |

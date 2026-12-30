@@ -58,7 +58,11 @@ try{
   await page.getByRole("button",{name:"Create account",exact:true}).click();
   await page.getByRole("heading",{name:"Confirm your email",exact:true}).waitFor();
   assert.equal(new URL(redirectTo).searchParams.get("next"),target);
-  await page.goto(base+"/auth/confirm?token_hash=synthetic-only&type=signup&next="+encodeURIComponent(target));
+  const confirmation = new URL("/auth/confirm?token_hash=synthetic-only", base);
+  confirmation.searchParams.set("type", width === 390 ? "signup" : "email");
+  if (width === 390) confirmation.searchParams.set("next", target);
+  else confirmation.searchParams.set("redirect_to", redirectTo);
+  await page.goto(confirmation.href);
   await page.waitForURL(url=>url.pathname==="/legal/accept"&&url.searchParams.get("next")===target);
   assert.equal(accepted.length,0);
   assert(await page.getByRole("button",{name:"Accept terms"}).isDisabled());
