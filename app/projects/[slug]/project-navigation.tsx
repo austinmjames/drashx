@@ -15,6 +15,8 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ExpandCollapse } from "@/app/components/expand-collapse";
 import { MobileWorkspaceNavigation } from "@/app/components/mobile-workspace-navigation";
+import { CustomizeSidebar, pinnedResourceIcons, usePinnedResources } from "@/app/components/pinned-resources";
+import { atResource } from "@/lib/pinned-resources";
 import { GuardedWorkspaceLink,useWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
 import {useActionConfirmation} from "@/app/components/action-confirmation";
 import {useRouteFeedback} from "@/app/components/route-feedback";
@@ -84,6 +86,7 @@ export function ProjectNavigation({ projects, emptyConfirmed=false, resumeSlug, 
   }, []);
   const [primary] = projectNavigationGroups({slug,pathname,articlesOpen:query.has("intro"),verse:query.get("v"),resumeHref:activeResumeHref,reviewAttention,communityAttention,messageAttention});
 
+  const pins=usePinnedResources(),pinnedHere=pins.some(pin=>atResource(pin.href,pathname));
   function renderDesktopLinks() {
     const iconsOnly = wideCompact;
     const text = iconsOnly ? "sr-only" : "dx-nav-label min-w-0 truncate";
@@ -116,7 +119,7 @@ export function ProjectNavigation({ projects, emptyConfirmed=false, resumeSlug, 
           </>;
           return <li key={destination.id} className="min-w-0" {...tooltipEvents(invite?`${destination.label}: Create a project`:!destination.href ? `${destination.label} unavailable` : destination.label)}>
             {destination.href ? <GuardedWorkspaceLink href={destination.href} prefetch={false}
-              aria-current={destination.current?"page":undefined} aria-label={destination.attentionLabel??(destination.badge?`${destination.label}, ${destination.badge} items need review`:undefined)} className={tile+active}
+              aria-current={destination.current&&!(destination.id==="research"&&pinnedHere)?"page":undefined} aria-label={destination.attentionLabel??(destination.badge?`${destination.label}, ${destination.badge} items need review`:undefined)} className={tile+active}
               onNavigate={()=>setTooltip(null)}>{content}</GuardedWorkspaceLink>
               : <button type="button" disabled={!invite&&!iconsOnly} aria-disabled={invite?undefined:true} aria-haspopup={invite?"dialog":undefined} aria-label={invite?`${destination.label}, requires a project`:`${destination.label} unavailable`} title={iconsOnly ? undefined : invite?`${destination.label}: Create a project`:`${destination.label} unavailable`}
                   onClick={invite?e=>void startProject(e.currentTarget):undefined} className={tile+(invite?active+" text-fg-secondary":" cursor-not-allowed text-fg-secondary opacity-65")}>
@@ -124,6 +127,10 @@ export function ProjectNavigation({ projects, emptyConfirmed=false, resumeSlug, 
                 </button>}
           </li>;
         })}
+        {pins.map(({id,label,href})=>{const Icon=pinnedResourceIcons[id];return <li key={id} className="min-w-0" {...tooltipEvents(label)}>
+          <GuardedWorkspaceLink href={href} prefetch={false} aria-current={atResource(href,pathname)?"page":undefined} className={tile+active} onNavigate={()=>setTooltip(null)}><Icon className="size-5 shrink-0" aria-hidden="true"/><span className={text}>{label}</span></GuardedWorkspaceLink>
+        </li>;})}
+        <li className="min-w-0"><CustomizeSidebar compact={iconsOnly} className={tile+active} labelClassName={text} buttonProps={tooltipEvents("Customize")}/></li>
       </ul>
       <ul className="mt-auto grid shrink-0 gap-1 border-t border-border-subtle pt-1">
         <li className="min-w-0" {...tooltipEvents("Profile")}>

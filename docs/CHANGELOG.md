@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released (1.0.14 candidate)
 
+### Pin Resources to the desktop sidebar
+AUS-294: "Customize" in the desktop sidebar opens a short list where up to five Resources, such as Maps, Timeline and Encyclopedia, can be pinned as shortcuts. Guests and signed-in readers both have it. The main destinations are not in the list, so they cannot be hidden, and phones and tablets are unchanged. Pins stay in the browser; nothing is sent or stored on the server.
+
 ### Faster first full-library English scripture search
 AUS-267 (#858): build a compact server-side normalized index from the bundled public corpus so a cold unfiltered English search can avoid loading every source book. Original text, verse order, pagination and exact fallback behavior stay unchanged. Scoped and original-language searches use the existing matcher; no user queries are retained. Local parity, cold-start measurements, build-file tracing and required CI passed; protected QA pending. No field latency or cost-savings claim.
 
