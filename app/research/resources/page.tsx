@@ -1,5 +1,5 @@
 import { pageFrame } from "@/app/components/page-frame";
-import { noindexPublicMetadata } from "@/lib/public-page-metadata";
+import { publicMetadata } from "@/lib/public-page-metadata";
 import {ActiveProjectResearchLinks} from "@/app/components/project-research-links";
 import type {Metadata} from "next";
 import {Suspense} from "react";
@@ -11,7 +11,7 @@ import {GuardedWorkspaceLink} from "@/app/components/guarded-workspace-link";
 import {currentUser} from "@/lib/supabase/server";
 import {personalMarksEnabled,personalMarksAvailable} from "@/lib/personal-reading-marks-server";
 
-export const metadata: Metadata = noindexPublicMetadata("Resources · DrashX", "Browse sacred books, word study, maps, timelines and other Scripture research tools.", "/research/resources");
+export const metadata: Metadata = publicMetadata("Scripture research tools · DrashX", "Browse sacred books, word study, maps, timelines and other Scripture research tools.", "/research/resources");
 const groups=[
  {title:"Study tools",items:[
   {href:"/browse",label:"Books",detail:"Scripture and other texts",Icon:semanticIcons.books},
