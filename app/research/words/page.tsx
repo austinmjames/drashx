@@ -28,18 +28,18 @@ export default function Page(props: Props) {
   </main>;
 }
 async function Search({ searchParams }: Props) {
-  const query = parseWordQuery(await searchParams), state = wordQueryState(query), naming = (await loadAccountShell()).readerNaming;
+  const query = parseWordQuery(await searchParams), state = wordQueryState(query), account = await loadAccountShell(), naming = account.readerNaming;
   const books = publicBooks().filter(book => book.work === (query.language === "he" ? "tanakh" : "nt"));
   const name = (slug: string, title: string) => { const book = findCatalogBook(slug); return book ? readerBookName(naming, book.slug, book.title) : title; };
   const { after, ...identity } = query, key = JSON.stringify(identity);
   return <>
     <WordSearchForm key={key} query={query} open={state === "empty" && Boolean(query.word)} books={books.map(book => ({ value: book.slug, label: name(book.slug, book.title) }))} />
     {state === "unreadable" ? <p role="status" className="text-sm">Enter the word in Hebrew or Greek letters. For a Strong’s number, use the <Link className="underline underline-offset-4" href="/search/concordance">concordance</Link>.</p> :
-      state === "ready" && <Suspense key={`${key}:${after}`} fallback={wait}><Results query={query} names={Object.fromEntries(books.map(book => [book.slug, name(book.slug, book.title)]))} /></Suspense>}
+      state === "ready" && <Suspense key={`${key}:${after}`} fallback={wait}><Results query={query} signedIn={account.signedIn} names={Object.fromEntries(books.map(book => [book.slug, name(book.slug, book.title)]))} /></Suspense>}
     <p className="text-xs text-fg-secondary">Word data comes from the OpenScriptures Hebrew Bible and MorphGNT. <Link className="inline-flex min-h-11 items-center gap-1 underline underline-offset-4" href="/legal/attributions">See sources<ChevronRight aria-hidden="true" className="size-3 rtl:-scale-x-100" /></Link></p>
   </>;
 }
-async function Results({ query, names }: { query: WordQuery; names: Record<string, string> }) {
+async function Results({ query, names, signedIn }: { query: WordQuery; names: Record<string, string>;signedIn:boolean }) {
   const { url, key, configured } = supabaseEnv();
   let results: WordResults | null = null;
   if (configured) {
@@ -47,5 +47,5 @@ async function Results({ query, names }: { query: WordQuery; names: Record<strin
     const { data, error } = await db.rpc("search_words", { p_language: query.language === "he" ? "hbo" : "grc", p_match: query.match, p_word: query.word, p_filters: query.filters, p_book: query.book, p_after: query.after }).abortSignal(AbortSignal.timeout(5000));
     results = error ? null : parseWordResults(data);
   }
-  return <WordSearchResults query={query} results={results} names={names} />;
+  return <WordSearchResults query={query} results={results} names={names} signedIn={signedIn}/>;
 }

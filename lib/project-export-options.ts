@@ -70,6 +70,8 @@ export type ExportOptions = {
   // Absent means older settings. An explicit empty list clears inherited credits.
   credits?: ExportCredit[];
   creditExclusions?: string[];
+  /** Optional extra website credit for formatted PDF, independent of future plan branding. */
+  drashxColophon?: boolean;
 };
 
 export function inlineAnnotatedScripture(options: Pick<ExportOptions,"original"|"translation"> & Partial<Pick<ExportOptions,"commentary"|"annotatedOnly">>): boolean {
@@ -132,6 +134,7 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
   const researchArtifacts=Array.isArray(research)?[...new Set(research as string[])]:undefined;
   if (input.researchMapSize !== undefined && !RESEARCH_MAP_SIZES.some(size => size === input.researchMapSize)) return "Choose a map size.";
   if (input.researchTimelineDetail !== undefined && input.researchTimelineDetail !== "titles" && input.researchTimelineDetail !== "full") return "Choose how much of a timeline to print.";
+  if (input.drashxColophon!==undefined&&typeof input.drashxColophon!=="boolean") return "Choose a valid PDF colophon option.";
   if (["contentsPage","referenceIndex"].some(key => input[key] !== undefined && typeof input[key] !== "boolean")) return "Choose valid contents and index options.";
   if (["subjectTerms","authorTerms"].some(key => input[key] !== undefined && (typeof input[key] !== "string" || (input[key] as string).length > MAX_INDEX_TEXT))) return "Shorten the index terms.";
   if (input.bibliography !== undefined && input.bibliography !== "author-date" && input.bibliography !== "numeric") return "Choose a bibliography style.";
@@ -162,6 +165,7 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
     ...(researchArtifacts?.length?{researchArtifacts}:{}),
     ...(input.researchMapSize==="page"||input.researchMapSize==="sideways"?{researchMapSize:input.researchMapSize}:{}),
     ...(input.researchTimelineDetail==="full"?{researchTimelineDetail:"full" as const}:{}),
+    ...(input.drashxColophon === true ? {drashxColophon:true} : {}),
     ...(input.contentsPage === true ? {contentsPage:true} : {}),
     ...(input.referenceIndex === true ? {referenceIndex:true} : {}),
     ...(typeof input.subjectTerms === "string" && input.subjectTerms.trim() ? {subjectTerms:input.subjectTerms.trim()} : {}),

@@ -1,3 +1,4 @@
+import {authReturnFromQuery} from "@/lib/auth-return-path";
 import { PageHeader } from "@/app/components/page-header";
 import { pageFrame } from "@/app/components/page-frame";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -10,7 +11,7 @@ import { currentAgreementDocuments } from "@/lib/privacy-publication";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { referralCode } from "@/lib/account-referrals";
-import { signupNextPath, signupResultFromQuery } from "@/lib/signup-retry";
+import { signupResultFromQuery } from "@/lib/signup-retry";
 import {SocialAuthOptions} from "@/app/components/social-auth-options";
 import {availableSocialProviders} from "@/lib/social-auth-server";
 import { RegistrationForm } from "./registration-form";
@@ -23,7 +24,7 @@ export default async function RegisterPage({
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
-  const next = signupNextPath(params.next);
+  const next = authReturnFromQuery(params);
   const configured = supabaseEnv().configured;
   const supabase=await createClient();
   const [documents,identity,referrals,signupAvatar,providers]=await Promise.all([currentAgreementDocuments(supabase),supabase?.rpc("collaboration_identity_available"),supabase?.rpc("account_referrals_available"),supabase?.rpc("registration_look_available"),availableSocialProviders()]);

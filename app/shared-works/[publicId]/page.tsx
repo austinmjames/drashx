@@ -1,3 +1,4 @@
+import {PublicWritingCTA} from "@/app/components/public-writing-cta";
 import { pageFrame } from "@/app/components/page-frame";
 import { unavailablePublicMetadata } from "@/lib/public-page-metadata";
 import type {Metadata} from "next";
@@ -27,7 +28,7 @@ async function Content({params}:Props){
  <h2 className="text-sm font-semibold text-fg-secondary">{work.reference} · Scripture</h2>
  {passage.verses.map(verse=><div key={verse.osisId} className="grid gap-1 min-w-0"><span className="text-xs text-fg-secondary">{verse.number}</span>{verse.original&&<p lang={passage.book.languageCode} dir={passage.book.direction} className="break-words leading-relaxed text-lg">{verse.original}</p>}{verse.translation&&<p className="break-words leading-relaxed">{verse.translation}</p>}</div>)}
  <p className="text-xs text-fg-secondary">Public source translation: {passage.book.translationTitle}.{passage.truncated?" First 12 referenced verses shown.":""}</p></section>}
- <WorkReading work={work}/><p className="text-sm text-fg-secondary">Read-only shared copy · Anyone with this link can read it.</p>
+ <WorkReading work={work}/>{passage&&<Suspense fallback={null}><PublicWritingCTA book={passage.book.slug} chapter={passage.chapter} verse={passage.start} end={passage.end}/></Suspense>}<p className="text-sm text-fg-secondary">Read-only shared copy · Anyone with this link can read it.</p>
  {share&&<div><PublishedWorkShareButton url={share.url} shareData={share}/></div>}</main>;
 }
 export default function Page(props:Props){return <Suspense fallback={<main aria-busy="true" className={pageFrame()}><Skeleton className="h-48 w-full"/></main>}><Content {...props}/></Suspense>;}

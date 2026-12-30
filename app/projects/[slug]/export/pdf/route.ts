@@ -123,7 +123,7 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
     const file = slug.replace(/[^a-z0-9-]/giu,"").slice(0,120) || "drashx";
     if (body.intent === "docx" || body.intent === "epub") {
       // Reflowable files have no facing pages, so each verse keeps its languages together.
-      const flowing = {...options, verseLayout:undefined, verseColumns:1 as const};
+      const flowing = {...options, verseLayout:undefined, verseColumns:1 as const,drashxColophon:false};
       const sections = withBookApparatus(sectionsForPrint(project,flowing),options,sources);
       const book = body.intent === "docx" ? await composeProjectWord(sections,options,project.title) : composeProjectEpub(sections,options,project.title);
       if(project.researchAppendices?.length&&!await researchAppendicesUnchanged(access.supabase,access.project.id,project.researchAppendices))return reply({error:"A selected research artifact changed during export. Try again."},409);

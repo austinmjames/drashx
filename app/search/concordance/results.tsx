@@ -1,4 +1,5 @@
 "use client";
+import {publicWritingSignup} from "@/lib/public-writing-return";
 import { PublicVerseLink } from "@/app/components/public-verse-link";
 import { EmptyState } from "@/app/components/empty-state";
 import { PageHeader } from "@/app/components/page-header";
@@ -18,7 +19,7 @@ import type {StrongConcordancePage,StrongLexicalSearchResult} from "@/lib/strong
 import {normalizeStrongTextQuery} from "@/lib/strongs-search-normalization";
 
 const button=actionButtonClass("tonal");
-export function ConcordanceSearch({initialId,naming}:{initialId:string|null;naming:ReaderNaming}){
+export function ConcordanceSearch({initialId,naming,signedIn=true}:{initialId:string|null;naming:ReaderNaming;signedIn?:boolean}){
  const router=useRouter();const [navigating,startNavigation]=useTransition();
  const [query,setQuery]=useState(initialId??"");
  const [error,setError]=useState(false);
@@ -112,7 +113,7 @@ export function ConcordanceSearch({initialId,naming}:{initialId:string|null;nami
      <p lang={match.lang} dir={match.lang==="he"?"rtl":"ltr"} className={match.lang==="he"?"scripture-he text-right":"scripture-grc"}>{match.original||"Original text unavailable."}</p>
      <p lang="en" className="text-sm leading-6">{match.translation||"Translation unavailable."}</p>
      <span className="text-xs text-fg-secondary">{match.translationTitle} · Public reader</span>
-    </PublicVerseLink></li>)}</ol>}
+    </PublicVerseLink>{!signedIn&&<Link href={publicWritingSignup(match.book,match.chapter,match.verse)} prefetch={false} className="ms-3 inline-flex min-h-11 w-fit items-center text-xs font-medium text-fg-secondary underline underline-offset-4 focus-visible:outline-2" aria-label={`Start a free note on ${readerBookName(naming,match.book,match.title)} ${match.chapter}:${match.verse}`}>Start a free note</Link>}</li>)}</ol>}
     {(trail.length>1||result.next!==null)&&<nav className="flex flex-wrap items-center justify-between gap-2" aria-label="Concordance pages">
      <button className={button} disabled={trail.length===1} onClick={()=>setTrail(t=>t.slice(0,-1))}><ChevronLeft aria-hidden="true" className="size-4 rtl:rotate-180"/>Previous</button>
      <span className="text-sm text-fg-secondary">Page {trail.length}</span>

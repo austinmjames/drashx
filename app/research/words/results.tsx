@@ -1,3 +1,4 @@
+import {publicWritingSignup} from "@/lib/public-writing-return";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { actionButtonClass } from "@/app/components/action-button";
@@ -6,7 +7,7 @@ import { markWords, wordSearchHref, type WordQuery, type WordResults } from "@/l
 
 const card = "min-w-0 rounded-2xl bg-md-surface-container";
 const count = (n: number, one: string) => `${n.toLocaleString("en")} ${one}${n === 1 ? "" : "s"}`;
-export function WordSearchResults({ query, results, names }: { query: WordQuery; results: WordResults | null; names: Record<string, string> }) {
+export function WordSearchResults({ query, results, names, signedIn=true }: { query: WordQuery; results: WordResults | null; names: Record<string, string>;signedIn?:boolean }) {
   if (!results) return <StatusNotice tone="error">Word search could not finish. Try again, or narrow it to one book.</StatusNotice>;
   const { summary, verses, next } = results, lang = query.language, dir = lang === "he" ? "rtl" : "ltr", script = lang === "he" ? "scripture-he" : "scripture-grc";
   if (!verses.length) return <p role="status" className={`${card} p-4 text-sm`}>{query.after ? "No more verses." : "No matching words. Try the root or exact spelling, or remove a filter."}</p>;
@@ -29,6 +30,7 @@ export function WordSearchResults({ query, results, names }: { query: WordQuery;
     <ul className={`${card} divide-y divide-border-subtle`}>{verses.map(verse => <li key={verse.id} className="grid min-w-0 gap-1 px-4 py-3">
       <Link href={`/read/${verse.slug}/${verse.chapter}/${encodeURIComponent(verse.verse)}`} prefetch={false} className="inline-flex min-h-11 w-fit items-center font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">{names[verse.slug] ?? verse.title} {verse.chapter}:{verse.verse}</Link>
       <p lang={lang} dir={dir} className={`${script} min-w-0`}>{markWords(verse.original, verse.words).map((part, i) => part.found ? <mark key={i} className="rounded bg-highlight-selection font-semibold text-fg-primary underline underline-offset-4">{part.text}</mark> : part.text)}</p>
+      {!signedIn&&/^[1-9]\d{0,2}$/.test(String(verse.verse))&&<Link href={publicWritingSignup(verse.slug,verse.chapter,Number(verse.verse))} prefetch={false} className="inline-flex min-h-11 w-fit items-center text-xs font-medium text-fg-secondary underline underline-offset-4 focus-visible:outline-2" aria-label={`Start a free note on ${names[verse.slug]??verse.title} ${verse.chapter}:${verse.verse}`}>Start a free note</Link>}
     </li>)}</ul>
     {(next || query.after > 0) && <nav aria-label="Result pages" className="flex flex-wrap gap-2">{query.after > 0 && <Link className={actionButtonClass("quiet")} href={wordSearchHref({ ...query, after: 0 })}>First page</Link>}{next && <Link className={actionButtonClass("tonal")} href={wordSearchHref({ ...query, after: next })}>Next verses</Link>}</nav>}
   </section>;

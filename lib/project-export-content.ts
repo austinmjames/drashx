@@ -146,18 +146,23 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
     html: `<p style="text-align:center;overflow-wrap:anywhere">${isolatedText(text)}</p>`, notes:[],
   });
   const rights = [[f.year,f.copyrightHolder].filter(Boolean).join(" "),f.isbn && `ISBN ${f.isbn}`,f.rights].filter(Boolean);
+  // Optional, additional marketing credit. Never creates a separate sparse
+  // page and never replaces any legal or source attributions.
+  const colophon:PrintBlock[] = options.drashxColophon ? [{html:'<p style="font-size:0.85em">Typeset with DrashX · <a href="https://drashx.com/" style="color:inherit;text-decoration:underline">drashx.com</a></p>',notes:[]}] : [];
+  const titleColophon = !copyright&&!rights.length&&!sourceCredits.length?colophon:[];
+  const copyrightColophon=titleColophon.length?[]:colophon;
   const sections: PrintSection[] = [
     title ? {...matter(title), folio:"none", startOnRecto:true, blocks:[...matter(title).blocks,
-      ...(contributed ?? []).map(credit => ({html:`<p>${isolatedText(credit)}</p>`,notes:[]}))]} : {
+      ...(contributed ?? []).map(credit => ({html:`<p>${isolatedText(credit)}</p>`,notes:[]})),...titleColophon]} : {
       title:titleText, folio:"none", startOnRecto:true,
       blocks: contributed
-        ? [titleMain([f.subtitle]), ...[...contributed,f.edition,f.year].filter(Boolean).map(titleLine)]
-        : [titleMain([f.subtitle,f.author,f.translator && `Translated by ${f.translator}`,f.edition,f.publisher,f.year])],
+        ? [titleMain([f.subtitle]), ...[...contributed,f.edition,f.year].filter(Boolean).map(titleLine),...titleColophon]
+        : [titleMain([f.subtitle,f.author,f.translator && `Translated by ${f.translator}`,f.edition,f.publisher,f.year]),...titleColophon],
     },
     // A heading with nothing under it is not a page worth printing.
-    ...(copyright ? [{...matter(copyright), folio:"none" as const, startOnRecto:false, blocks:[...matter(copyright).blocks,...sourceCredits]}] : rights.length || sourceCredits.length ? [{
+    ...(copyright ? [{...matter(copyright), folio:"none" as const, startOnRecto:false, blocks:[...matter(copyright).blocks,...sourceCredits,...copyrightColophon]}] : rights.length || sourceCredits.length ? [{
       title:"Copyright", folio:"none" as const, startOnRecto:false,
-      blocks:[{html:`<h1>Copyright</h1>${rights.map(t=>`<p>${isolatedText(t)}</p>`).join("")}`,notes:[]},...sourceCredits],
+      blocks:[{html:`<h1>Copyright</h1>${rights.map(t=>`<p>${isolatedText(t)}</p>`).join("")}`,notes:[]},...sourceCredits,...copyrightColophon],
     }] : []),
     ...front.filter(p=>p !== title && p !== copyright).map(matter),
   ];

@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## Not yet released (post-1.0.11 candidate)
+
+### Start writing from the passage you found
+AUS-274: an exact passage link can take a guest through account creation and back to its commentary panel. Safe internal return targets preserve verse, query and fragment through email and social sign-in, legal acceptance and profile details. No project is created automatically. Quiet writing links on public verses, approved commentary and word results are guest-only. Free ownership and editable Word export copy remains explicit. An optional additional “Typeset with DrashX” website link can appear on an existing PDF title or copyright page without adding a page; editable formats and planned Free/Pro credit policy are unchanged. No new attribution tracking, billing, shared-notebook or public-reply feature is enabled.
+
 ## Not yet released (1.0.11 candidate)
 
 ### Google reads the right address for every page

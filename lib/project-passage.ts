@@ -21,12 +21,12 @@ export function publicPassageHref(book: string, chapter: number, verse?: number,
   return `/read/${encodeURIComponent(book)}/${canonicalChapterForBook(book,chapter)}${range ? `?v=${range}` : ""}`;
 }
 
-export function projectCreationHref({ book, chapter, verse, error, flash }: { book?: string; chapter?: number; verse?: number; error?: string; flash?: boolean } = {}) {
+export function projectCreationHref({ book, chapter, verse, error, flash, openCommentary }: { book?: string; chapter?: number; verse?: number; error?: string; flash?: boolean; openCommentary?:boolean } = {}) {
   const params = new URLSearchParams();
   if (book && chapter) {
     params.set("book", book);
     params.set("chapter", String(canonicalChapterForBook(book,chapter)));
-    if (verse) params.set("v", String(verse));
+    if (verse) { params.set("v", String(verse)); if(openCommentary)params.set("openCommentary","1"); }
   }
   if (error) params.set("error", error);
   if (flash) params.set("saveFailed", "1");

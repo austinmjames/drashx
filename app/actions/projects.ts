@@ -35,6 +35,7 @@ export async function createProject(formData: FormData) {
   const title = String(formData.get("title") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim();
   const from = projectCreationPassage(formData.get("book"), formData.get("chapter"), formData.get("v"));
+  const openCommentary=Boolean(from?.verse)&&formData.get("openCommentary")==="1";
   const sectionRequested=formData.has("sectionWork")||formData.has("sectionPath");
   const section=parseSectionTarget(formData.get("sectionWork"),formData.get("sectionPath"));
   let sourceId:number|null=null;
@@ -45,11 +46,11 @@ export async function createProject(formData: FormData) {
     sourceId=loaded.node.id;
   }
   if(!sectionRequested&&(formData.has("book")||formData.has("chapter")||formData.has("v"))&&!from)redirect(projectCreationHref({error:"invalidPassage"}));
-  if (!title) redirect(section?sectionProjectCreationHref(section.work,section.segments,"invalid"):projectCreationHref({ ...from, error: "invalid" }));
+  if (!title) redirect(section?sectionProjectCreationHref(section.work,section.segments,"invalid"):projectCreationHref({ ...from, openCommentary, error: "invalid" }));
 
   // An unclear choice is never treated as "Original text".
   const startFrom = section ? "" : String(formData.get("startFrom") ?? ""), start = parseStartValue(startFrom);
-  if (startFrom && !start) redirect(projectCreationHref({ ...from, error: "changed" }));
+  if (startFrom && !start) redirect(projectCreationHref({ ...from, openCommentary, error: "changed" }));
 
   const base = slugify(title);
   for (let attempt = 0; attempt < 6; attempt += 1) {
@@ -57,7 +58,7 @@ export async function createProject(formData: FormData) {
     // Keep owner-membership creation in the existing insert trigger.
     const result=section&&sourceId?await supabase.rpc("create_section_translation_project",{p_slug:slug,p_title:title,p_description:description,p_section:sourceId}):start?await supabase.rpc("create_project_from_translation",{p_slug:slug,p_title:title,p_description:description,p_edition:start.edition,p_revision:start.revision,p_digest:start.digest}):await supabase.from("projects").insert({ slug, title, description, owner_id: userId });
     const {error}=result;
-    if (start && !error && result.data !== slug) redirect(projectCreationHref({ ...from, error: "changed" }));
+    if (start && !error && result.data !== slug) redirect(projectCreationHref({ ...from, openCommentary, error: "changed" }));
     if (!error&&(!section||result.data===slug)) {
       // A newly created project is the current workspace immediately, even before a verse is visited.
       (await cookies()).set(workspaceProjectCookieName(projectResumeCookie(userId)),slug,{path:"/",maxAge:15552000,sameSite:"lax",secure:process.env.NODE_ENV==="production"});
@@ -66,13 +67,13 @@ export async function createProject(formData: FormData) {
       if(section)redirect(sectionProjectHref(slug,section.work,section.segments));
       if (from) {
         const [path, anchor] = projectPassageHref(slug, from.book, from.chapter, from.verse).split("#");
-        redirect(`${path}${path.includes("?") ? "&" : "?"}created=1${anchor ? `#${anchor}` : ""}`);
+        redirect(`${path}${path.includes("?") ? "&" : "?"}created=1${openCommentary?"&openCommentary=1":""}${anchor ? `#${anchor}` : ""}`);
       }
       redirect(`/projects/${slug}?created=1`);
     }
     if (error?.code !== "23505") break;
   }
-  redirect(section?sectionProjectCreationHref(section.work,section.segments,"save"):projectCreationHref({ ...from, error: "save", flash: true }));
+  redirect(section?sectionProjectCreationHref(section.work,section.segments,"save"):projectCreationHref({ ...from, openCommentary, error: "save", flash: true }));
 }
 
 async function requireAccessOwner(formData: FormData) {
