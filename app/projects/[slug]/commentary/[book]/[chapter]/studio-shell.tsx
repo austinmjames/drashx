@@ -23,6 +23,8 @@ import { IntroPanel, type IntroPanelTab } from "./introductions/intro-panel";
 import { readProjectVersePanel } from "./chapter-batch";
 import {resolveCoverageColor,readerAttentionState,type ReaderCoveragePrefs,type VerseAttention} from "@/lib/reader-coverage";
 import { VerseResearchTab } from "./verse-research-tab";
+import { GuestDraftsWaiting, GuestImport } from "./guest-import";
+import { GuestWriting, useGuestUnsaved } from "./guest-writing";
 import { NotebookTab, useNoteDraft } from "./notebook-tab";
 import { holdVerse } from "@/lib/hold-verse";
 import { StudyView, type Study } from "./study-view";
@@ -53,9 +55,10 @@ const IntroNavigation = createContext<{
 const FreshCommentary = createContext<Readonly<Record<string,{count?:number;attention?:VerseAttention}>>>({});
 const Selection = createContext<{ selected: ReaderSelection | null; select: (passage: ReaderSelection) => void }>({ selected: null, select: () => {} });
 
-export function StudioShell({ initial = null, reader, panels, panelRevisions, project, projectIdentity, projectDirectory=[], resumeSlug=null, resumeHref=null, introductions, initialKey, focusCommentary, focusReply, reviewReturn, publicContext, autoOpenCommentary=false,receiptAccount, notebook }: {
+export function StudioShell({ initial = null, reader, panels, panelRevisions, project, projectIdentity, projectDirectory=[], resumeSlug=null, resumeHref=null, introductions, initialKey, focusCommentary, focusReply, reviewReturn, publicContext, autoOpenCommentary=false,receiptAccount, notebook, guestDrafts=false, importProject }: {
   receiptAccount?:string;
   /** The signed-in account, which has private notes. */ notebook?:string;
+  /** Writing kept in this browser: a guest writes it, an account can bring it in. */ guestDrafts?:boolean; /** The reader’s own project. */ importProject?:number;
   initial?: ReaderSelection | null; reader: ReactNode; panels?: Record<string, ReactNode>; panelRevisions?:Record<string,string>; project?: string;projectIdentity?:ReaderProject;projectDirectory?:readonly ReaderProject[];resumeSlug?:string|null;resumeHref?:string|null;
   focusCommentary?: string;focusReply?:number;reviewReturn?:string; publicContext?:ContextProps; autoOpenCommentary?:boolean;
   introductions?:IntroductionPanelData; initialKey?:string;
@@ -108,9 +111,9 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
       panelRequests.current[passage.id]===generation&&latestRevisions.current[passage.id]===baseline
       ?{...before,[passage.id]:{baseline,revision:result.revision,panel:result.panel,count:result.commentaryCount,attention:result.attention}}:before));
   }
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false), guest = guestDrafts && !project && !publicContext, keepsNotes = Boolean(notebook) || guest;
   // A link that asks for commentary shows it, whichever tab was used last.
-  const [asked, setAsked] = useState<PanelTab | null>(focusCommentary || autoOpenCommentary ? "commentary" : null), [lastTab, keepTab] = usePanelTab(), { room, apart, setApart } = useResearchColumn(), wanted = asked ?? lastTab, tab = wanted === "notes" && !notebook || wanted === "research" && apart ? "commentary" : wanted, noteDraft = useNoteDraft(notebook), tabsId = useId();
+  const [asked, setAsked] = useState<PanelTab | null>(focusCommentary || autoOpenCommentary ? "commentary" : null), [lastTab, keepTab] = usePanelTab(), { room, apart, setApart } = useResearchColumn(), wanted = asked ?? lastTab, tab = wanted === "notes" && !notebook && !guest || wanted === "research" && apart ? "commentary" : wanted, accountDraft = useNoteDraft(notebook), guestDraft = useGuestUnsaved(), noteDraft = accountDraft || guest && guestDraft, tabsId = useId();
   const [desktopOpen, setDesktopOpen] = useState(true);
   const mobile = useSyncExternalStore(subscribe, screen, desktop);
   // Beside the text, the selection paints first and a new verse’s panel mounts right after.
@@ -130,7 +133,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
   }, []);
   const title = useId();
   useOverlayScroll(sheet, open);
-  const panel = !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : allPanels ? Object.entries(allPanels).filter(([id]) => mounted.has(id)).map(([id, content]) => (
+  const panel = guest ? <GuestWriting kind="commentary" passage={selected}/> : !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : allPanels ? Object.entries(allPanels).filter(([id]) => mounted.has(id)).map(([id, content]) => (
     <div key={id} hidden={id !== selected?.id}>
       <CommentaryRefresh.Provider value={project && selected?.id === id ? pageRefreshed => reloadPanel(selected, pageRefreshed) : null}>
         <div className="grid min-w-0 gap-2">{(activeOverrides[id] && applies(id,activeOverrides[id])) ? activeOverrides[id].panel : content}</div>
@@ -143,7 +146,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
       <Link href={projectCommentaryHref(publicProject.slug,selected.book,selected.chapter,selected.verse)} onClick={()=>sheet.current?.close()} className={`${accountButtonClass} w-fit`}>Open in project</Link></> : <><p className="text-sm text-fg-secondary">{selected.translationEditing === "editable" ? "Start a project to write commentary and edit the translation." : selected.translationEditing === "read-only" ? "Start a project to write commentary. The reference translation is read-only." : "Start a project to write commentary. Translation editing is not yet available for this text."}</p>
       <Link href={projectCreationHref({...selected,openCommentary:autoOpenCommentary})} onClick={() => sheet.current?.close()} className={`${accountButtonClass} w-fit`}>
         <FolderPlus aria-hidden="true" className="size-4" /> Create project
-      </Link></>}
+      </Link>{guestDrafts && <GuestDraftsWaiting/>}</>}
     </div>
   );
 
@@ -330,13 +333,14 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
   const heading = intro ? "Articles" : research ? "Research" : notes ? "Notes" : "Commentary";
   const desktopPaneName = heading.toLowerCase();
   const titleContent = <><MessageSquare aria-hidden="true" className="size-4" /> {heading}</>;
-  const panelTabs = <PanelTabs id={tabsId} tab={tab} notes={Boolean(notebook)} draft={noteDraft} apart={apart} onChange={next=>{if(mobile)setOpened(null);setAsked(null);keepTab(next);}} />;
-  const contents = <><div hidden={Boolean(intro)||beside} data-dx-kept-editors={beside?"":undefined} {...(intro||apart&&!notebook?{}:{id:`${tabsId}-commentary`,role:"tabpanel","aria-labelledby":`${tabsId}-commentary-tab`})}>{panel}</div>
+  const panelTabs = <PanelTabs id={tabsId} tab={tab} notes={keepsNotes} draft={noteDraft} apart={apart} onChange={next=>{if(mobile)setOpened(null);setAsked(null);keepTab(next);}} />;
+  const contents = <>{guestDrafts && importProject !== undefined && notebook && projectIdentity && !intro && !research && <GuestImport accountId={notebook} projectId={importProject} title={projectIdentity.title}/>}<div hidden={Boolean(intro)||beside} data-dx-kept-editors={beside?"":undefined} {...(intro||apart&&!keepsNotes?{}:{id:`${tabsId}-commentary`,role:"tabpanel","aria-labelledby":`${tabsId}-commentary-tab`})}>{panel}</div>
     {!intro && <div data-writing-beside="" hidden={!research} id={`${tabsId}-research`} role="tabpanel" aria-labelledby={`${tabsId}-research-tab`}>{research && <VerseResearchTab passage={selected} onStudy={openStudy} onLeave={mobile ? () => sheet.current?.close() : undefined}/>}</div>}
-    {!intro && notebook && <div data-writing-beside="" hidden={!notes} id={`${tabsId}-notes`} role="tabpanel" aria-labelledby={`${tabsId}-notes-tab`}>{notes && <NotebookTab key={notebook} actor={notebook} passage={selected} onLeave={mobile ? () => sheet.current?.close() : undefined}/>}</div>}
+    {!intro && notebook && <div data-writing-beside="" hidden={!notes} id={`${tabsId}-notes`} role="tabpanel" aria-labelledby={`${tabsId}-notes-tab`}>{notes && <NotebookTab key={notebook} actor={notebook} passage={selected} importProject={guestDrafts?importProject:undefined} onLeave={mobile ? () => sheet.current?.close() : undefined}/>}</div>}
+    {!intro && guest && <div data-writing-beside="" hidden={!notes} id={`${tabsId}-notes`} role="tabpanel" aria-labelledby={`${tabsId}-notes-tab`}>{notes && <GuestWriting kind="note" passage={selected}/>}</div>}
     {intro && activeIntro && <IntroPanel tabs={activeIntro.tabs} current={intro.tab} onSelect={tab=>setIntro({chapter:intro.chapter,tab})} onNavigate={mobile ? () => sheet.current?.close() : undefined} canEdit={activeIntro.canEdit} move={activeIntro.move} remove={activeIntro.remove}/>}
   </>;
-  const showTabs=!intro&&(!apart||Boolean(notebook));
+  const showTabs=!intro&&(!apart||keepsNotes);
   // Research moves between the tabs and its own column; the same key press can undo it.
   function splitResearch(next:boolean){
     holdVerse(readerShell.current,()=>{if(next&&tab==="research")keepTab("commentary");setApart(next);});

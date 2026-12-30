@@ -8,6 +8,7 @@ import { AddAction } from "@/app/components/action-button";
 import { GuardedWorkspaceLink } from "@/app/components/guarded-workspace-link";
 import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
+import { GuestImportEntry, notesChangedEvent } from "./guest-import";
 import { newNote, noteChanged, noteNearness, openedNote, type LinkedNote, type NoteDraft } from "@/lib/research-notebook";
 
 type Verse = { book: string; chapter: number; verse: number; title: string };
@@ -32,7 +33,7 @@ export function useNoteDraft(actor: string | undefined): boolean {
 const small = "text-xs text-fg-secondary";
 
 /** The reader's own notebook beside the text: notes that name the selected verse or its chapter (AUS-296). */
-export function NotebookTab({ actor, passage, onLeave }: { actor: string; passage: Verse | null; onLeave?: () => void }) {
+export function NotebookTab({ actor, passage, importProject, onLeave }: { actor: string; passage: Verse | null; importProject?: number; onLeave?: () => void }) {
   const now = useDesk(), { draft, found } = now?.actor === actor ? now : { draft: null, found: null };
   const [failed, setFailed] = useState(false), [attempt, setAttempt] = useState(0), [opening, setOpening] = useState<string | null>(null), [error, setError] = useState("");
   const top = useRef<HTMLDivElement>(null);
@@ -41,6 +42,7 @@ export function NotebookTab({ actor, passage, onLeave }: { actor: string; passag
     linkedPersonalNotes(actor).then(result => { if (left) return; setFailed(!result); if (result) put(actor, { found: result }); }, () => { if (!left) setFailed(true); });
     return () => { left = true; };
   }, [actor, attempt]);
+  useEffect(() => { const heard = () => setAttempt(count => count + 1); window.addEventListener(notesChangedEvent, heard); return () => window.removeEventListener(notesChangedEvent, heard); }, []);
   const focus = () => requestAnimationFrame(() => top.current?.focus({ preventScroll: true }));
   const refresh = () => setAttempt(count => count + 1);
   async function open(id: string) {
@@ -74,6 +76,7 @@ export function NotebookTab({ actor, passage, onLeave }: { actor: string; passag
       <Notes title="This chapter" notes={chapter} opening={opening} onOpen={open} />
     </>}
     <p className={`flex flex-wrap items-center gap-x-1.5 ${small}`}><Lock aria-hidden="true" className="size-3.5 shrink-0" />Only you can see these. <GuardedWorkspaceLink prefetch={false} href="/account/notebooks" onNavigate={onLeave} className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">{found?.more ? "Older notes" : "All notes"}</GuardedWorkspaceLink></p>
+    {importProject !== undefined && <GuestImportEntry projectId={importProject} />}
   </div>;
 }
 function Notes({ title, notes, opening, onOpen }: { title: string; notes: LinkedNote[]; opening: string | null; onOpen: (id: string) => void }) {

@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Guests can write beside a verse
+AUS-292: a visitor without an account can write commentary and notes beside a verse. The words stay in that browser; nothing is sent and no account is made. The first save says so once and offers a free account; later saves only show a small count that can be hidden. Drafts can be edited, copied and deleted, and a change in another tab arrives by itself. After signing up, the owner of a private project is asked once whether to import them, with a review first: commentary goes to the project, notes go to the private notebook. Skip is remembered, with a way back in the Notes tab. A draft leaves the browser only after its import is confirmed, and trying again never adds it twice. Off until `DRASHX_GUEST_READER_DRAFTS_ENABLED=1` and `private.guest_reader_import_controls.enabled`. Migration `20261230230500_guest_reader_import.sql`. Open: migration, QA, both switches and release.
+
 ### Map or timeline over the text
 AUS-298 (AUS-235): the map and timeline buttons in the Research tab now open over the text instead of leaving the page. The map shows the places the chapter names; the timeline opens at the chosen event with what came before and after, and each event keeps its dating basis and sources. The verse stays under them, in the edition and translation the reader was showing, and choosing another place or event shows the verse that names it. Commentary, notes and unsaved drafts stay beside it on tablets and desktops. Closing gives back the same verse, scroll position, tab and focus. On phones it opens inside the panel. New public endpoints: `/api/research/places` and `/api/research/events`, published data only. Open: QA and release.
 
