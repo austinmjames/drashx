@@ -44,9 +44,9 @@ try{
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.evaluate(()=>document.documentElement.dir="ltr");
   const filter=line.getByRole("button",{name:/^Filter timeline/});await filter.click();
   const filterDialog=page.getByRole("dialog",{name:"Filter"});await filterDialog.waitFor();
-  const category=filterDialog.getByRole("combobox",{name:"Event category",exact:true});
-  if(detailFixture){await category.waitFor();await selectMenuValue(category,"birth");}
-  else assert.equal(await category.count(),0,"no empty category filter before reviewed tags exist");
+  const category=filterDialog.getByRole("group",{name:"Event category",exact:true});
+  if(detailFixture){await category.waitFor();await category.getByRole("button",{name:"Birth",exact:true}).click();}
+  else assert(await category.getByRole("button").count()>2,"only categories that have events");
   const belief=filterDialog.getByRole("switch",{name:"Matters of belief"});
   const gap=await belief.evaluate(input=>{const label=input.closest("label"),text=label.firstElementChild.getBoundingClientRect(),track=label.lastElementChild.getBoundingClientRect();return track.x-text.right;});
   assert(gap>=0&&gap<=16,`label/switch gap ${gap}px`);await page.keyboard.press("Escape");await filterDialog.waitFor({state:"detached"});

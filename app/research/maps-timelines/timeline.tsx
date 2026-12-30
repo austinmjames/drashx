@@ -7,14 +7,16 @@ import {actionButtonClass} from "@/app/components/action-button";
 import {ModalDialog} from "@/app/components/modal-dialog";
 import {semanticIcons} from "@/app/components/semantic-icons";
 import {Switch} from "@/app/components/switch";
+import {ChoiceChips} from "@/app/components/choice-chips";
 import {SelectMenu} from "@/app/components/select-menu";
 import {StatusLine} from "@/app/components/status-line";
 import {entityHref} from "@/lib/research-entities";
 import type {MapPlace} from "@/lib/research-maps";
 import {timelineTagLabels,type TimelineTag} from "@/lib/event-inventory";
 import {timelineEventKind,timelineEventKindLabels,type TimelineEventKind} from "@/lib/timeline-event-kind";
-import {eventDate,everyEvent,filtersOn,findEvents,nearestEvent,parseYear,timelineTimes,timelineAvailableTags,timelineLongDetail,timelineDateBases,dateBasisLabels,timelineDateChoices,type DateChoice,type Calendar,type TimelineEvent,type TimelineFilters} from "@/lib/timeline-search";
+import {eventDate,everyEvent,filtersOn,findEvents,nearestEvent,parseYear,timelineTimes,timelineAvailableTags,timelineAvailableTraditions,timelineLongDetail,timelineDateBases,dateBasisLabels,timelineDateChoices,type DateChoice,type Calendar,type TimelineEvent} from "@/lib/timeline-search";
 
+import type {TimelineChoices} from "@/lib/timeline-filter-address";
 import {AddToTimeline,type AddedTo} from "./add-to-timeline";
 
 type ScriptureRef={id:string;href:string;label:string};
@@ -25,13 +27,13 @@ const markers:Record<TimelineEventKind,typeof Dot>={birth:Baby,death:Skull,revol
 function References({refs}:{refs:ScriptureRef[]}){return refs.length>0&&<div className="flex flex-wrap gap-x-3">{refs.map(r=><Link prefetch={false} key={r.id} href={r.href} className={link}>{r.label}</Link>)}</div>;}
 
 /** What to show and how years read. Kept by the page, so a look at the map does not undo it. */
-export type TimelineView=TimelineFilters&{calendar:Calendar};
+export type TimelineView=TimelineChoices;
 const {filter:FilterIcon,cite:SourcesIcon}=semanticIcons;
 function FilterSheet({view,traditions,tags,change,onClose}:{view:TimelineView;traditions:string[];tags:readonly TimelineTag[];change:(next:Partial<TimelineView>)=>void;onClose:()=>void}){
  const pick=(label:string,value:string,options:{value:string;label:string}[],set:(value:string)=>void)=><div className="grid gap-1"><span aria-hidden="true" className="text-sm font-medium">{label}</span><SelectMenu label={label} fullWidth value={value} options={options} onChange={set}/></div>;
  return <ModalDialog title="Filter" sheet closeLabel="Close" onClose={onClose}><div className="grid gap-3 pb-2">
-  {pick("Religion",view.tradition,[{value:"",label:"All religions"},...traditions.map(value=>({value,label:value}))],tradition=>change({tradition}))}
-  {tags.length>0&&pick("Event category",view.tag??"",[{value:"",label:"All categories"},...tags.map(value=>({value,label:timelineTagLabels[value]}))],tag=>change({tag:tag as TimelineTag|""}))}
+  <ChoiceChips label="Religion" all="All religions" value={view.traditions} options={traditions.map(value=>({value,label:value}))} onChange={traditions=>change({traditions})}/>
+  {tags.length>0&&<ChoiceChips label="Event category" all="All categories" value={view.tags} options={tags.map(value=>({value,label:timelineTagLabels[value]}))} onChange={tags=>change({tags})}/>}
   {pick("Time",view.time,[{value:"",label:"Any time"},...timelineTimes.map(({value,label})=>({value,label}))],time=>change({time}))}
   {pick("Dates",view.dates??"both",[...timelineDateChoices],dates=>change({dates:dates as DateChoice}))}
   <p className="text-xs text-fg-secondary">Choose between linked alternative dates. Events with only one dating remain visible.</p>
@@ -44,8 +46,8 @@ function FilterSheet({view,traditions,tags,change,onClose}:{view:TimelineView;tr
 
 export function Timeline({canAdd=false,events,places,openMap,view,setView}:{/** Project timelines are switched on, so events can be added to one. */canAdd?:boolean;view:TimelineView;setView:(view:TimelineView)=>void;events:ResearchEvent[];places:MapPlace[];openMap:(p:string)=>void}){
  const [draft,setDraft]=useState(""),[query,setQuery]=useState(""),[open,setOpen]=useState(false),[expanded,setExpanded]=useState<ReadonlySet<string>>(new Set()),[sourcesOf,setSourcesOf]=useState<ResearchEvent|null>(null),[adding,setAdding]=useState<ResearchEvent|null>(null),[added,setAdded]=useState<(AddedTo&{event:string})|null>(null),[jump,setJump]=useState({id:"",count:0}),[target,setTarget]=useState(""),card=useRef<HTMLLIElement>(null),top=useRef<HTMLElement>(null);
- const {calendar,tradition}=view,used=filtersOn(view),filterLabel=used?`Filter timeline, ${used} on`:"Filter timeline",toStart=()=>{if(top.current&&top.current.getBoundingClientRect().top<0)top.current.scrollIntoView({block:"start"});},change=(next:Partial<TimelineView>)=>{setView({...view,...next});toStart();};
- const dateBases=timelineDateBases(events),traditions=[...new Set(events.flatMap(e=>e.tradition??[]))],tags=timelineAvailableTags(events),year=parseYear(query,calendar),shown=findEvents(events,year?"":query,view),dated=shown.filter(e=>!e.beforeCreation&&e.startYear!==null&&e.endYear!==null),before=shown.filter(e=>e.beforeCreation),undated=shown.filter(e=>!e.beforeCreation&&(e.startYear===null||e.endYear===null)),picked=year?nearestEvent(dated,year):target?shown.find(e=>e.id===target)??null:null;
+ const {calendar,traditions:chosen}=view,used=filtersOn(view),filterLabel=used?`Filter timeline, ${used} on`:"Filter timeline",toStart=()=>{if(top.current&&top.current.getBoundingClientRect().top<0)top.current.scrollIntoView({block:"start"});},change=(next:Partial<TimelineView>)=>{setView({...view,...next});toStart();};
+ const dateBases=timelineDateBases(events),traditions=timelineAvailableTraditions(events),tags=timelineAvailableTags(events),year=parseYear(query,calendar),shown=findEvents(events,year?"":query,view),dated=shown.filter(e=>!e.beforeCreation&&e.startYear!==null&&e.endYear!==null),before=shown.filter(e=>e.beforeCreation),undated=shown.filter(e=>!e.beforeCreation&&(e.startYear===null||e.endYear===null)),picked=year?nearestEvent(dated,year):target?shown.find(e=>e.id===target)??null:null;
  useEffect(()=>{if(!jump.count||!card.current)return;card.current.focus({preventScroll:true});card.current.scrollIntoView({block:"center"});},[jump]);
  // A year moves to its closest event and keeps the whole line in view; words narrow it.
  function search(){const next=draft.trim();setQuery(next);setTarget("");if(parseYear(next,calendar))setJump(old=>({id:next,count:old.count+1}));else toStart();}
@@ -53,7 +55,7 @@ export function Timeline({canAdd=false,events,places,openMap,view,setView}:{/** 
  function goTo(id:string){setExpanded(old=>new Set(old).add(id));setDraft("");setQuery("");if(!findEvents(events,"",view).some(e=>e.id===id)){if(findEvents(events,"",{...view,dates:"both"}).some(e=>e.id===id))change({dates:"both"});else change(everyEvent);}setTarget(id);setJump(old=>({id,count:old.count+1}));}
  const eventCard=(e:ResearchEvent)=>{
   const here=e===picked,shut=!expanded.has(e.id),key=e.id.replace(":","-"),Title=e.beforeCreation||e.startYear===null?"h3":"h2",kind=timelineEventKind(e.title,e.tags),Marker=markers[kind],detail=timelineLongDetail(e);
-  const date=e.beforeCreation?"Undated":eventDate(e,calendar),basis=dateBases.get(e.id),hasLabels=!!basis||e.traditional||e.tradition&&(e.theology||!tradition);
+  const date=e.beforeCreation?"Undated":eventDate(e,calendar),basis=dateBases.get(e.id),hasLabels=!!basis||e.traditional||e.tradition&&(e.theology||chosen.length!==1);
   return <li key={e.id} id={key} ref={here?card:undefined} tabIndex={here?-1:undefined} aria-current={here||undefined} data-timeline-event data-date-basis={basis} data-start-year={e.startYear??undefined} className="relative z-0 grid min-w-0 grid-cols-[4rem_1.75rem_minmax(0,1fr)] items-start scroll-mt-28 focus-visible:outline-2 focus-visible:outline-focus-ring sm:grid-cols-[8rem_1.75rem_minmax(0,1fr)]">
    <span data-timeline-date title={calendar==="hebrew"&&e.startYear!==null&&e.hebrewYear===undefined?"Converted from BCE / CE":undefined} className="min-w-0 wrap-anywhere pe-1 pt-3 text-end text-xs leading-4 text-fg-secondary sm:pe-2 sm:text-sm sm:leading-5">{date}</span>
    <span className="flex justify-center pt-2.5"><span data-event-kind={kind} role="img" aria-label={timelineEventKindLabels[kind]} title={timelineEventKindLabels[kind]} className={`relative grid size-6 shrink-0 place-items-center rounded-full border border-md-primary bg-canvas text-fg-secondary ${here?"!bg-md-primary !text-md-on-primary":""}`}><Marker className="size-3.5" aria-hidden="true"/></span></span>
@@ -61,7 +63,7 @@ export function Timeline({canAdd=false,events,places,openMap,view,setView}:{/** 
     {/* One target across the card header; the summary is a visual single line
         while the full source-backed description stays available on expansion. */}
     <div className="relative"><Title><button type="button" aria-label={e.title} aria-describedby={`${key}-description${hasLabels?` ${key}-labels`:""}`} aria-expanded={!shut} aria-controls={shut?undefined:`${key}-detail`} onClick={()=>toggle(e.id)} className={`grid min-h-11 w-full min-w-0 items-start rounded-2xl ps-2 text-start focus-visible:outline-2 focus-visible:outline-focus-ring sm:ps-3 ${canAdd?"grid-cols-[minmax(0,1fr)_2.75rem_2.75rem]":"grid-cols-[minmax(0,1fr)_2.75rem]"}`}>
-      <span className="contents sm:flex sm:min-w-0 sm:flex-wrap sm:items-center sm:gap-x-2 sm:gap-y-1 sm:py-2.5"><span className="min-w-0 font-medium text-fg-primary wrap-anywhere max-sm:order-1 max-sm:py-2.5">{e.title}</span>{hasLabels&&<span id={`${key}-labels`} data-timeline-qualifications className="min-w-0 wrap-anywhere text-xs font-normal leading-4 text-fg-secondary max-sm:order-4 max-sm:col-span-full max-sm:pe-2 max-sm:pb-1">{basis?<span>{dateBasisLabels[basis]}</span>:<>{e.traditional&&<span>Traditional date</span>}{e.traditional&&e.tradition&&(e.theology||!tradition)&&<span> · </span>}{e.tradition&&(e.theology||!tradition)&&<span>{e.theology?`${e.tradition} theology`:e.tradition}</span>}</>}</span>}</span>
+      <span className="contents sm:flex sm:min-w-0 sm:flex-wrap sm:items-center sm:gap-x-2 sm:gap-y-1 sm:py-2.5"><span className="min-w-0 font-medium text-fg-primary wrap-anywhere max-sm:order-1 max-sm:py-2.5">{e.title}</span>{hasLabels&&<span id={`${key}-labels`} data-timeline-qualifications className="min-w-0 wrap-anywhere text-xs font-normal leading-4 text-fg-secondary max-sm:order-4 max-sm:col-span-full max-sm:pe-2 max-sm:pb-1">{basis?<span>{dateBasisLabels[basis]}</span>:<>{e.traditional&&<span>Traditional date</span>}{e.traditional&&e.tradition&&(e.theology||chosen.length!==1)&&<span> · </span>}{e.tradition&&(e.theology||chosen.length!==1)&&<span>{e.theology?`${e.tradition} theology`:e.tradition}</span>}</>}</span>}</span>
       {canAdd&&<span className="w-11 shrink-0 max-sm:order-2"/>}<span className="grid size-11 shrink-0 place-items-center max-sm:order-3"><ChevronDown className={`size-5 text-fg-secondary transition-transform motion-reduce:transition-none ${shut?"":"rotate-180"}`} aria-hidden="true"/></span>
       {shut&&<span id={`${key}-description`} data-timeline-summary className="col-span-full -mt-1 block min-w-0 truncate pe-3 pb-2.5 text-xs font-normal leading-5 text-fg-secondary max-sm:order-5 sm:text-sm">{e.description}</span>}</button></Title>
      {canAdd&&<button type="button" aria-haspopup="dialog" aria-label={`Add ${e.title} to project`} title="Add to project" onClick={()=>{setAdded(null);setAdding(e);}} className={`${actionButtonClass("quiet",true)} !absolute end-11 top-0`}><Plus className="size-5" aria-hidden="true"/></button>}</div>
@@ -79,7 +81,7 @@ export function Timeline({canAdd=false,events,places,openMap,view,setView}:{/** 
   {open&&<FilterSheet view={view} traditions={traditions} tags={tags} change={change} onClose={()=>setOpen(false)}/>}
   {adding&&<AddToTimeline event={adding} onClose={()=>setAdding(null)} onAdded={project=>{setAdded({...project,event:adding.id});setAdding(null);}}/>}
   {sourcesOf&&<ModalDialog title="Sources" description={sourcesOf.title} sheet closeLabel="Close" onClose={()=>setSourcesOf(null)}>{calendar==="hebrew"&&sourcesOf.startYear!==null&&sourcesOf.hebrewYear===undefined&&<p className="pb-2 text-xs text-fg-secondary">Hebrew date converted from {eventDate(sourcesOf,"common")}.</p>}{sourcesOf.sources.length>0&&<ul className="pb-2">{sourcesOf.sources.map(source=><li key={source.url}><a className={link} href={source.url} target="_blank" rel="noreferrer">{source.label} <ExternalLink className="size-3 shrink-0" aria-hidden="true"/></a>{source.license&&<p className="pb-1 text-xs text-fg-secondary wrap-anywhere">{source.license}</p>}</li>)}</ul>}{sourcesOf.refs.length>0&&<div className="pb-2"><h3 className="text-sm font-medium">Scripture</h3><References refs={sourcesOf.refs}/></div>}</ModalDialog>}
-  <p role="status" className="text-sm text-fg-secondary">{year?picked?`Closest to ${year.label}: ${picked.title}, ${eventDate(picked,calendar)}`:"No dated events here.":`${tradition?`${tradition} · `:""}${shown.length} ${shown.length===1?"event":"events"}`}</p>
+  <p role="status" className="text-sm text-fg-secondary">{year?picked?`Closest to ${year.label}: ${picked.title}, ${eventDate(picked,calendar)}`:"No dated events here.":`${chosen.length?`${chosen.join(", ")} · `:""}${shown.length} ${shown.length===1?"event":"events"}`}</p>
   {!shown.length?<p className="rounded-2xl bg-md-surface-container p-4 text-sm">{used?"No events match these filters.":"No events match. Try a person, a place or a year."}</p>:<>
    {before.length>0&&<section className="grid min-w-0 gap-2" aria-labelledby="before-creation"><h2 id="before-creation" className="font-medium">Before creation</h2><ul data-timeline-track className={track}>{before.map(eventCard)}</ul></section>}
    {dated.length>0&&<ol data-timeline-track aria-label="Events by date" className={track}>{dated.map(eventCard)}</ol>}

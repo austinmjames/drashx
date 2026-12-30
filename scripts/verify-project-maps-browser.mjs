@@ -154,9 +154,12 @@ try {
   await find('Jericho');await p.getByRole('region',{name:'Selected place'}).getByRole('button',{name:/^Add .* to your map$/}).first().click();
   const added=p.getByRole('region',{name:'Added places'});await added.getByText('Added places (2)').click();
   assert.equal(await p.locator('svg[data-zoom] [data-added]').count(),2,'both stay on the map');
+  // One press brings every added place into view (#724).
+  {const map=p.getByRole('application',{name:/Map of possible modern locations/}),inView=()=>map.evaluate(svg=>{const box=svg.getBoundingClientRect(),dots=[...svg.querySelectorAll('g[data-added]')].map(el=>el.lastElementChild.getBoundingClientRect());return dots.filter(d=>d.left>=box.left&&d.right<=box.right&&d.top>=box.top&&d.bottom<=box.bottom).length;});
+   await added.getByRole('button',{name:'Show all',exact:true}).click();for(let i=0;i<20&&await inView()!==2;i++)await sleep(100);assert.equal(await inView(),2);}
   await added.getByRole('button',{name:'Remove Capernaum: Tell Hum'}).click();await added.getByText('Added places (1)').waitFor();await added.getByRole('button',{name:'Undo'}).click();await added.getByText('Added places (2)').waitFor();
   // Signed out: nothing is lost by signing in.
-  await added.getByRole('button',{name:'Save to project'}).click();const dialog=p.getByRole('dialog',{name:'Save to project'});assert.match(await dialog.getByRole('link',{name:'Sign in'}).getAttribute('href'),/next=\/research\/maps-timelines/);await p.keyboard.press('Escape');await dialog.waitFor({state:'detached'});
+  await added.getByRole('button',{name:'Save to project'}).click();const dialog=p.getByRole('dialog',{name:'Save to project'});assert.match(await dialog.getByRole('link',{name:'Sign in'}).getAttribute('href'),/next=\/research\/maps$/);await p.keyboard.press('Escape');await dialog.waitFor({state:'detached'});
   await c.addCookies([{name:'sb-127-auth-token',value:session(jewish),url:base}]);await p.reload();await added.getByText('Added places (2)').waitFor();
   await added.getByRole('button',{name:'Save to project'}).click();await dialog.getByRole('combobox',{name:'Project'}).waitFor();
   assert.equal(await dialog.getByRole('button',{name:'Save map'}).isDisabled(),true);await dialog.getByLabel('Map name').fill('Galilee');

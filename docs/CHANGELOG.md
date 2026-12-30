@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released (1.0.14 candidate)
 
+### Several religions at once on the timeline
+AUS-236 (#724): the timeline's religion and event category filters now take any number of choices, with "World history" for events that belong to no one religion. Picks within a filter add up; different filters narrow each other. Every filter and the calendar are kept in the page address, so a reload, Back or a shared link shows the same events, and the signed-in reader's or project's religion is still only the starting point. On the map, "Show all" brings every added place into view. No database change.
+
 ### Faster first full-library English scripture search
 AUS-267 (#858): build a compact server-side normalized index from the bundled public corpus so a cold unfiltered English search can avoid loading every source book. Original text, verse order, pagination and exact fallback behavior stay unchanged. Scoped and original-language searches use the existing matcher; no user queries are retained. Local parity, cold-start measurements, build-file tracing and required CI passed; protected QA pending. No field latency or cost-savings claim.
 
