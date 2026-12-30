@@ -134,7 +134,15 @@ try{
  await page.getByRole("link",{name:/H7225/}).first().waitFor();assert.equal(lexicalCalls,2,"one explicit retry");
 
  await page.goto(base+"/read/genesis/1?v=1&resume=0");
- await page.locator('[id="Gen.1.1"] button[data-word-study]').first().click();
+ const firstWord=page.locator('[id="Gen.1.1"] button[data-word-study]').first();
+ await firstWord.waitFor();
+ // Verify the real fixture token and let the streamed reader hydrate before interacting.
+ // A server-rendered word button can be visible before its React event handler is ready.
+ const tokenResponse=await fetch(base+"/api/read/tokens/Gen.1.1");
+ assert.equal(tokenResponse.status,200);
+ assert.equal((await tokenResponse.json()).tokens.find(token=>token.position===0)?.lexiconId,"H999997");
+ await page.waitForLoadState("networkidle");
+ await firstWord.click();
  const wordLink=page.getByRole("link",{name:"H999997",exact:true});await wordLink.waitFor();
  assert.equal(await wordLink.getAttribute("href"),"/search/concordance?id=H999997");
  await wordLink.click();await page.getByRole("heading",{name:"H999997 · Hebrew Bible"}).waitFor();
