@@ -5,6 +5,10 @@ import { once } from "node:events";
 import { readFileSync } from "node:fs";
 import chromiumBundle from "@sparticuz/chromium";
 import { chromium } from "playwright-core";
+import {documentBySlug,documentBody,requiredDocuments} from "../lib/legal.ts";
+import {reviewedAnalyticsPublication as notice,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
+const legacy=documentBySlug("privacy"),current={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(x=>x.heading==="Cookies and analytics"?{...x,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:x)};
+const legal=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(current),requires_acceptance:true}];
 
 const genesis = JSON.parse(readFileSync("data/texts/tanakh/genesis.json", "utf8")).verses;
 const john = JSON.parse(readFileSync("data/texts/nt/john.json", "utf8")).verses;
@@ -28,7 +32,8 @@ const fixture = createServer(async (req, res) => {
     res.writeHead(status, { "Content-Type": "application/json" }).end(JSON.stringify(data));
   }
   if (entity === "user") return send(user);
-  if (entity === "legal_acceptances") return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? "2026-12-15.1" : "2026-12-14.2" })));
+  if (entity === "legal_documents") return send(legal);
+  if (entity === "legal_acceptances") return send(requiredDocuments().map(d=>({slug:d.slug,version:d.slug==="privacy"?notice.version:d.version})));
   if (entity === "profiles") return send([{ id: userId, full_name: "Fixture", details_prompted_at: "2026-01-01", reader_prefs:{theme:"system",layout:"side",show:"both",fontStep:1,originalFontStep:null,vowels:true,cantillation:true} }]);
   if (entity === "projects") return send([project]);
   if (entity === "project_members") return send([{ role: "owner", user_id: userId, project_id: project.id }]);
@@ -44,13 +49,16 @@ const fixture = createServer(async (req, res) => {
       compoundQuery ? indexed.filter(row => row.osis_id === "Gen.1.3") :
       greekQuery ? indexed.filter(row => row.id >= 500) : []).filter(row=>row.id>after).slice(0,21));
   }
-  if (entity === "verses" && eq("osis_id")) return send(indexed.filter(item => item.osis_id === eq("osis_id")));
-  if (entity === "verse_tokens") {
-    const id = Number(eq("verse_id"));
-    const isReportedVerse = indexed.some(row=>row.id===id && row.osis_id==="Gen.1.3");
-    return send(id >= 500 ? [{ position: 5, surface: "λόγος", lemma: "λόγος", gloss: "word" }]
-      : [{ position: 2, surface: "אֱלֹהִים", lexicon_id: "H430", lemma: "אֱלֹהִים", gloss: "God" },
-        ...(isReportedVerse ? [{position:4,surface:"וַיְהִי־אוֹר",lexicon_id:"H1961 · H216"}] : [])]);
+  if (entity === "verses" && eq("osis_id")) {
+    const matched=indexed.find(item=>item.osis_id===eq("osis_id"));
+    if(query.get("select")?.startsWith("verse_tokens(")){
+      assert.equal(query.get("verse_tokens.order"),"position.asc");
+      if(!matched)return send(null);
+      return send([{verse_tokens:matched.id>=500?[{position:5,surface:"λόγος",lemma:"λόγος",gloss:"word"}]:
+        [{position:2,surface:"אֱלֹהִים",lexicon_id:"H430",lemma:"אֱלֹהִים",gloss:"God"},
+         ...(matched.osis_id==="Gen.1.3"?[{position:4,surface:"וַיְהִי־אוֹר",lexicon_id:"H1961 · H216"}]:[])]}]);
+    }
+    return send(matched?[matched]:[]);
   }
   return send([]);
 });
@@ -107,7 +115,7 @@ try {
     const card = page.getByRole("dialog", { name: /Lexicon entry/ });
     const info = card.getByRole("tab", { name: "Info", exact: true });
     const references = card.getByRole("tab", { name: "References", exact: true });
-    await word.waitFor();
+    try{await word.waitFor();}catch(error){console.error({width,url:page.url(),main:(await page.locator("body").innerText()).slice(0,500),failures});throw error;}
     if (mobile) await word.tap(); else { await word.focus(); await word.press("ArrowDown"); }
     try { await info.waitFor(); }
     catch (error) { console.error({ width, failures, url: page.url(), focused: await page.evaluate(() => document.activeElement?.outerHTML.slice(0, 250)), open: await word.getAttribute("aria-expanded") }); throw error; }

@@ -16,20 +16,18 @@ export async function loadVerseTokens(osisId: string): Promise<LexiconToken[]> {
   const supabase = createClient(url, key, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
-  const verse = await supabase.from("verses").select("id").eq("osis_id", osisId).maybeSingle();
+  // Anchor on the unique OSIS index; PostgREST embeds the existing public
+  // token relation in position order. This avoids a second network round trip
+  // without loading a chapter's unrelated tokens or changing access/cache rules.
+  const verse = await supabase
+    .from("verses")
+    .select("verse_tokens(position, surface, lemma, root, prefixes, suffixes, part_of_speech, gender, number, person, tense_or_stem, gloss, lexicon_id, morph_code)")
+    .eq("osis_id", osisId)
+    .order("position", { referencedTable: "verse_tokens" })
+    .maybeSingle();
   if (verse.error) throw new Error(verse.error.message);
-  if (!verse.data) return [];
 
-  const tokens = await supabase
-    .from("verse_tokens")
-    .select(
-      "position, surface, lemma, root, prefixes, suffixes, part_of_speech, gender, number, person, tense_or_stem, gloss, lexicon_id, morph_code",
-    )
-    .eq("verse_id", verse.data.id)
-    .order("position");
-  if (tokens.error) throw new Error(tokens.error.message);
-
-  return (tokens.data ?? []).map((row) => ({
+  return (verse.data?.verse_tokens ?? []).map((row) => ({
     position: Number(row.position),
     surface: String(row.surface ?? ""),
     lemma: textOrNull(row.lemma),
