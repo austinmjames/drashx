@@ -9,7 +9,15 @@ import { showActionToast } from "./action-toast";
 type WorkspaceState = "clean" | "dirty" | "pending";
 
 function workspaceState(scope: ParentNode = document): WorkspaceState {
-  const active=Array.from(scope.querySelectorAll<HTMLElement>("[data-dx-authoring-editor]")).filter(form=>form.getClientRects().length&&!form.closest("[hidden]"));
+  const active=Array.from(scope.querySelectorAll<HTMLElement>("[data-dx-authoring-editor]")).filter(form=>{
+    // Behind another tab, or the map, of a panel that is still open: its draft is as unsaved as before.
+    let shown:HTMLElement|null=form;
+    for(let hidden=form.closest<HTMLElement>("[hidden]");hidden;hidden=shown?.closest<HTMLElement>("[hidden]")??null){
+      if(!hidden.hasAttribute("data-dx-kept-editors"))return false;
+      shown=hidden.parentElement;
+    }
+    return !!shown?.getClientRects().length;
+  });
   if(active.some(form=>form.getAttribute("aria-busy")==="true")) return "pending";
   // Older editor forms remain conservative unless they track their baseline.
   return active.some(form=>form.dataset.dxAuthoringDirty!=="false") ? "dirty" : "clean";

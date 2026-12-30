@@ -313,6 +313,16 @@ svg.lucide * { vector-effect: non-scaling-stroke; }
   }
 }
 
+/* Research in a column of its own on wide screens (AUS-297). The choice is on the page before it is painted. */
+@media (width >= 1440px) {
+  [data-reader-columns="3"] [data-studio-columns="open"] {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, var(--studio-pane-split, 27%)) minmax(18rem, var(--studio-research, 26%));
+  }
+  [data-reader-columns="3"] [data-studio-columns="collapsed"] {
+    grid-template-columns: minmax(0, 1fr) 3.75rem minmax(18rem, var(--studio-research, 26%));
+  }
+}
+
 .scripture-he {
   font-family: var(--font-noto-hebrew), serif;
   font-size: calc(22px * var(--reader-original-scale, 1));
@@ -599,6 +609,14 @@ body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none
   overscroll-behavior: contain;
   background: var(--md-sys-color-dialog-surface);
   isolation: isolate;
+}
+
+/* Beside the text, the panel's tabs stay above the editor, so a note in progress and research are one tap apart. */
+@media (width >= 768px) {
+  aside.studio-commentary-surface:has(> div > [data-writing-beside]) [data-studio-expanded-editor]:not([hidden], [hidden] *) { top: 4.125rem; }
+}
+@media (width >= 1024px) {
+  aside.studio-commentary-surface:has(> div > [data-writing-beside]) [data-studio-expanded-editor]:not([hidden], [hidden] *) { top: 4.375rem; }
 }
 
 

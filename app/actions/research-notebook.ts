@@ -1,6 +1,7 @@
 "use server";
 import {currentUser} from "@/lib/supabase/server";
-import {decodeNote,decodeNoteList,decodeNoteSummary,noteId,validNote,validRevision,type NoteValues} from "@/lib/research-notebook";
+import {notePlaces} from "@/lib/note-places";
+import {NOTE_PAGE_SIZE,decodeNote,decodeNoteList,decodeNoteSummary,noteId,validNote,validRevision,type LinkedNote,type NoteValues} from "@/lib/research-notebook";
 
 async function authorized(expectedActor:string){
  const {supabase,user}=await currentUser();
@@ -11,6 +12,18 @@ export async function listPersonalNotes(actor:string,query:string,offset:number)
  const supabase=await authorized(actor);if(!supabase)return null;
  const {data,error}=await supabase.rpc("my_research_notebook_notes",{p_query:query,p_offset:offset});
  return error?null:decodeNoteList(data);
+}
+/** The most recent notes that name a passage, for the reader's Notes tab. `more` when older ones were not read. */
+export async function linkedPersonalNotes(actor:string):Promise<{notes:LinkedNote[];more:boolean}|null>{
+ const supabase=await authorized(actor);if(!supabase)return null;
+ const notes=new Map<string,LinkedNote>();
+ for(let page=0;page<5;page++){
+  const {data,error}=await supabase.rpc("my_research_notebook_notes",{p_query:"",p_offset:page*NOTE_PAGE_SIZE});
+  const rows=error?null:decodeNoteList(data);if(!rows)return null;
+  for(const row of rows.slice(0,NOTE_PAGE_SIZE)){const places=notePlaces(row.reference);if(places.length)notes.set(row.id,{...row,places});}
+  if(rows.length<=NOTE_PAGE_SIZE)return {notes:[...notes.values()],more:false};
+ }
+ return {notes:[...notes.values()],more:true};
 }
 export async function readPersonalNote(actor:string,id:string){
  if(!noteId(id))return null;
