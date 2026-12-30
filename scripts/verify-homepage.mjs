@@ -138,13 +138,39 @@ try {
     }
     assert.equal(await main.getByRole("heading",{name:"See commentary in action"}).count(),0);
     assert.equal(await main.getByRole("heading",{name:"See what a book can look like"}).count(),0);
-    assert(mediaRequests.some(url=>url.includes("hero.webp")),"hero image requested");
+    const hero = main.getByRole("img", {name:"A reader studying a printed book and writing at a laptop in a sunlit home study"});
+    await hero.evaluate(image=>image.decode());
+    const heroSource = await hero.evaluate(image=>({src:image.currentSrc,priority:image.fetchPriority,srcset:image.srcset,complete:image.complete}));
+    assert(heroSource.complete && heroSource.priority==="high" && heroSource.srcset.includes("480w"));
+    assert.match(heroSource.src, /\/marketing\/dxt-genesis\/hero-(480|768|1080)\.webp/);
+    assert(mediaRequests.some(url=>/\/marketing\/dxt-genesis\/hero-(480|768|1080)\.webp/.test(url)),"responsive hero image requested");
+    assert(!mediaRequests.some(url=>/\/marketing\/dxt-genesis\/hero\.webp(?:\?|$)/.test(url)),"full-size fallback is not downloaded at tested viewport and DPR");
+    assert(!mediaRequests.some(url=>url.includes("/_next/image")),"pre-sized static images require no image optimizer");
     assert(mediaRequests.every(url=>!url.includes("genesis-study-edition.pdf")),"no sample PDF requests");
     assert.deepEqual(failures,[]);
     await ctas.first().blur();
     if(process.env.DRASHX_HOME_SHOTS)await page.screenshot({path:process.env.DRASHX_HOME_SHOTS+"/homepage-"+width+".png",fullPage:true});
     await context.close();
     console.log(width+"px "+theme+": marketing preview, FAQ, accessibility, and guest path verified.");
+  }
+  // Fresh contexts prove that the responsive preload and actual image select
+  // the same asset (including a full-size high-density desktop fallback).
+  for (const [width,dpr,expected] of [[320,1,"hero-480.webp"],[390,2,"hero-768.webp"],[390,3,"hero-1080.webp"],[768,1,"hero-768.webp"],[1280,1,"hero-768.webp"],[1280,2,"hero.webp"]]) {
+    const context=await browser.newContext({viewport:{width,height:900},deviceScaleFactor:dpr,reducedMotion:"reduce"});
+    const page=await context.newPage();
+    const images=[];
+    page.on("response",res=>{if(/\/marketing\/dxt-genesis\/hero(?:-\d+)?\.webp(?:\?|$)/.test(res.url()))images.push(res);});
+    await page.goto(base);
+    const hero=page.getByRole("img",{name:"A reader studying a printed book and writing at a laptop in a sunlit home study"});
+    await hero.evaluate(image=>image.decode());
+    assert.equal(new URL(await hero.evaluate(image=>image.currentSrc)).pathname.split("/").at(-1),expected);
+    assert.equal(images.length,1,"responsive preload must not duplicate the hero download");
+    assert.equal(images[0].status(),200);
+    const bytes=(await images[0].body()).length;
+    assert(bytes<=({"hero-480.webp":18188,"hero-768.webp":39268,"hero-1080.webp":67450,"hero.webp":128774})[expected]);
+    assert(await page.locator('link[rel="preload"][as="image"][fetchpriority="high"][imagesrcset]').count(),"responsive high-priority preload emitted");
+    await context.close();
+    console.log(`${width}px DPR ${dpr}: one ${expected} request (${bytes} bytes).`);
   }
   const guest=await browser.newPage();
   await guest.goto(base);
