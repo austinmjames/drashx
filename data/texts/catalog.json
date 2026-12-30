@@ -5082,6 +5082,27 @@
         16
       ],
       "verses": 100
+    },
+    {
+      "osis": "AofF",
+      "slug": "articles-of-faith",
+      "title": "Articles of Faith",
+      "abbreviation": "AofF",
+      "sortOrder": 1,
+      "work": "articles-of-faith",
+      "direction": "ltr",
+      "languageCode": "en",
+      "translationTitle": "DrashX Translation (DXT 2026)",
+      "license": "public-domain",
+      "attribution": "Joseph Smith, The Pearl of Great Price, Salt Lake City, Deseret News, 1913, printed pp. 102–103. Scan transcribed with printed line-wrap hyphens joined; author signature in source, italics in article 13 (“all men”).",
+      "editable": false,
+      "translationLicense": "public-domain",
+      "translationAttribution": "DrashX Translation (DXT 2026). Owner-released public-domain English rendering; original witness credited separately.",
+      "translationEditable": true,
+      "chapters": [
+        1
+      ],
+      "verses": 13
     }
   ],
   "works": [
@@ -5121,6 +5142,21 @@
         "license": "cc-by-sa-4.0",
         "attribution": "James Tauber and Seumas Macdonald, Open Apostolic Fathers v1.0 (2019), corrected Lake Greek edition, CC BY-SA 4.0. Source revision a07f9207902d2a7a88aa3e7c8fb3671d7ef6f0ff.",
         "sourceUrl": "https://doi.org/10.5281/zenodo.2555673",
+        "editable": false
+      },
+      "translation": {
+        "license": "public-domain",
+        "attribution": "DrashX Translation (DXT 2026). Owner-released public-domain English rendering; original witness credited separately.",
+        "sourceUrl": "https://www.drashx.com/legal/attributions",
+        "editable": true
+      }
+    },
+    {
+      "slug": "articles-of-faith",
+      "original": {
+        "license": "public-domain",
+        "attribution": "Joseph Smith, The Pearl of Great Price, Salt Lake City, Deseret News, 1913, printed pp. 102–103. Scan transcribed with printed line-wrap hyphens joined; author signature in source, italics in article 13 (“all men”).",
+        "sourceUrl": "https://archive.org/details/pearlofgreatpric00smit/page/n113/mode/2up",
         "editable": false
       },
       "translation": {

@@ -689,6 +689,30 @@
           "file": "didache/didache.json"
         }
       ]
+    },
+    {
+      "slug": "articles-of-faith",
+      "title": "Articles of Faith",
+      "languageCode": "en",
+      "direction": "ltr",
+      "license": "public-domain",
+      "attribution": "Joseph Smith, The Pearl of Great Price, Salt Lake City, Deseret News, 1913, printed pp. 102–103. Scan transcribed with printed line-wrap hyphens joined; author signature in source, italics in article 13 (“all men”).",
+      "sourceUrl": "https://archive.org/details/pearlofgreatpric00smit/page/n113/mode/2up",
+      "editable": false,
+      "baseTranslation": {
+        "slug": "dxt-2026-articles-of-faith",
+        "title": "DrashX Translation (DXT 2026)",
+        "languageCode": "en",
+        "license": "public-domain",
+        "attribution": "DrashX Translation (DXT 2026). Owner-released public-domain English rendering; original witness credited separately.",
+        "sourceUrl": "https://www.drashx.com/legal/attributions",
+        "editable": true
+      },
+      "books": [
+        {
+          "file": "articles-of-faith/articles-of-faith.json"
+        }
+      ]
     }
   ]
 }
