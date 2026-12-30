@@ -15,7 +15,7 @@ import { useRouter } from "next/navigation";
 import { type ContextProps, useWorkspaceProject } from "@/app/components/workspace-project-context";
 import { GuardedWorkspaceLink, useWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
 import { Link2 } from "lucide-react";
-import { createContext, startTransition, useCallback, useContext, useDeferredValue, useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, startTransition, useCallback, useContext, useDeferredValue, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { accountButtonClass } from "@/app/components/account-fields";
 import { bindMobileStudioModal } from "@/app/components/mobile-studio-modal";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
@@ -24,6 +24,7 @@ import { readProjectVersePanel } from "./chapter-batch";
 import {resolveCoverageColor,readerAttentionState,type ReaderCoveragePrefs,type VerseAttention} from "@/lib/reader-coverage";
 import { ReaderReceipts,useConfirmedCommentaryReads } from "./reader-receipts-client";
 import { CommentaryRefresh } from "./commentary-refresh";
+import {panelOverrideApplies,panelRefreshDisposition,prunePanelOverrides,clearPanelOverride} from "@/lib/commentary-panel-snapshot";
 import { PROJECT_READER_SELECTION, projectCreationHref, projectPassageHref, projectCommentaryHref } from "@/lib/project-passage";
 
 export type ReaderSelection = { id: string; book: string; chapter: number; verse: number; title: string; translationEditing?: ProjectTranslationEditingStatus };
@@ -36,7 +37,7 @@ function subscribe(cb: () => void) {
 }
 const screen = () => window.matchMedia(query).matches;
 export type IntroductionPanelData = { /** Version history for this chapter, for editors while project tools are on. */ history?:string; tabs:IntroPanelTab[]; initial?:string; canEdit:boolean; move:(id:number,delta:-1|1|null,target:number|null)=>Promise<{error?:string}>; remove:(id:number)=>Promise<{error?:string}> };
-type ChapterRegistration = { panels:Record<string,ReactNode>; introductionPanel?:IntroductionPanelData };
+type ChapterRegistration = { panels:Record<string,ReactNode>; panelRevisions:Record<string,string>; introductionPanel?:IntroductionPanelData };
 const RegisterChapter = createContext<(key:string,value:ChapterRegistration)=>void>(()=>{});
 export const useChapterRegistration = () => useContext(RegisterChapter);
 const IntroNavigation = createContext<{
@@ -46,9 +47,9 @@ const IntroNavigation = createContext<{
 const FreshCommentary = createContext<Readonly<Record<string,{count?:number;attention?:VerseAttention}>>>({});
 const Selection = createContext<{ selected: ReaderSelection | null; select: (passage: ReaderSelection) => void }>({ selected: null, select: () => {} });
 
-export function StudioShell({ initial = null, reader, panels, project, projectIdentity, projectDirectory=[], resumeSlug=null, resumeHref=null, introductions, initialKey, focusCommentary, focusReply, reviewReturn, publicContext, autoOpenCommentary=false,receiptAccount }: {
+export function StudioShell({ initial = null, reader, panels, panelRevisions, project, projectIdentity, projectDirectory=[], resumeSlug=null, resumeHref=null, introductions, initialKey, focusCommentary, focusReply, reviewReturn, publicContext, autoOpenCommentary=false,receiptAccount }: {
   receiptAccount?:string;
-  initial?: ReaderSelection | null; reader: ReactNode; panels?: Record<string, ReactNode>; project?: string;projectIdentity?:ReaderProject;projectDirectory?:readonly ReaderProject[];resumeSlug?:string|null;resumeHref?:string|null;
+  initial?: ReaderSelection | null; reader: ReactNode; panels?: Record<string, ReactNode>; panelRevisions?:Record<string,string>; project?: string;projectIdentity?:ReaderProject;projectDirectory?:readonly ReaderProject[];resumeSlug?:string|null;resumeHref?:string|null;
   focusCommentary?: string;focusReply?:number;reviewReturn?:string; publicContext?:ContextProps; autoOpenCommentary?:boolean;
   introductions?:IntroductionPanelData; initialKey?:string;
 
@@ -65,25 +66,40 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   const registerChapter=useCallback((key:string,value:ChapterRegistration)=>setAdjacent(before=>({...before,[key]:value})),[]);
   const activeIntro=intro?(intro.chapter===initialKey?introductions:adjacent[intro.chapter]?.introductionPanel):undefined;
   const allPanels:Record<string,ReactNode>|undefined=panels?{...Object.assign({},...Object.values(adjacent).map(c=>c.panels)),...panels}:undefined;
-  const [updatedPanels,setUpdatedPanels]=useState<Record<string,{baseline:ReactNode;panel:ReactNode;count?:number;attention?:VerseAttention}>>({});
-  const freshCommentary = Object.fromEntries(Object.entries(updatedPanels)
-    .filter(([id, entry]) => entry.count !== undefined && entry.baseline === allPanels?.[id])
-    .map(([id, entry]) => [id, {count:entry.count,attention:entry.attention}]));
-  const panelRequests = useRef<Record<string,number>>({});
-  const latestPanels = useRef(allPanels);
-  useEffect(() => { latestPanels.current = allPanels; });
+  const allRevisions=useMemo(()=>({...Object.assign({},...Object.values(adjacent).map(c=>c.panelRevisions)),...panelRevisions}),[adjacent,panelRevisions]);
+  type PanelUpdate={baseline:string;revision:string;panel:ReactNode;count?:number;attention?:VerseAttention};
+  const [updatedPanels,setUpdatedPanels]=useState<Record<string,PanelUpdate>>({});
+  // Discard superseded overrides before rendering children. This guarded
+  // state adjustment converges in one render and prevents an older revision
+  // that later reappears from reviving a previous save.
+  const activeOverrides=prunePanelOverrides(updatedPanels,allRevisions);
+  if(activeOverrides!==updatedPanels)setUpdatedPanels(activeOverrides);
+  const applies=(id:string,entry:PanelUpdate)=>panelOverrideApplies(entry,allRevisions[id]);
+  const freshCommentary=Object.fromEntries(Object.entries(activeOverrides)
+    .filter(([id,entry])=>entry.count!==undefined&&applies(id,entry))
+    .map(([id,entry])=>[id,{count:entry.count,attention:entry.attention}]));
+  const panelRequests=useRef<Record<string,number>>({});
+  const latestRevisions=useRef(allRevisions);
+  useLayoutEffect(()=>{latestRevisions.current=allRevisions;},[allRevisions]);
   async function reloadPanel(passage: ReaderSelection, pageRefreshed = false) {
     if (!project || (pageRefreshed && panels && Object.hasOwn(panels, passage.id))) return;
-    const generation = (panelRequests.current[passage.id] ?? 0) + 1;
-    panelRequests.current[passage.id] = generation;
-    const result = await readProjectVersePanel({slug:project,book:passage.book,chapter:String(passage.chapter)},passage.id);
-    // Never leave the earlier panel up as if it were current: the caller says the save worked and offers Reload.
-    if (!result) throw new Error("Commentary panel unavailable");
-    if (panelRequests.current[passage.id] === generation) {
-      const baseline = latestPanels.current?.[passage.id];
-      // Keep what is on screen until the new panel is ready, instead of blinking to the loading page.
-      startTransition(() => setUpdatedPanels(before => ({...before,[passage.id]:{baseline,panel:result.panel,count:result.commentaryCount,attention:result.attention}})));
+    const baseline=latestRevisions.current[passage.id];
+    const generation=(panelRequests.current[passage.id]??0)+1;
+    panelRequests.current[passage.id]=generation;
+    const result=await readProjectVersePanel({slug:project,book:passage.book,chapter:String(passage.chapter)},passage.id);
+    if(!result||!baseline||!result.revision)throw new Error("Commentary panel unavailable");
+    if(panelRequests.current[passage.id]!==generation)return;
+    const disposition=panelRefreshDisposition(baseline,latestRevisions.current[passage.id],result.revision);
+    if(disposition==="authoritative"){
+      setUpdatedPanels(before=>panelRequests.current[passage.id]===generation?clearPanelOverride(before,passage.id):before);
+      return;
     }
+    if(disposition==="stale")throw new Error("Commentary changed while refreshing");
+    // A streamed RSC refresh can recreate the old React element, but only a
+    // genuinely changed content/permission revision supersedes our fresh data.
+    startTransition(()=>setUpdatedPanels(before=>
+      panelRequests.current[passage.id]===generation&&latestRevisions.current[passage.id]===baseline
+      ?{...before,[passage.id]:{baseline,revision:result.revision,panel:result.panel,count:result.commentaryCount,attention:result.attention}}:before));
   }
   const [open, setOpen] = useState(false);
   const [desktopOpen, setDesktopOpen] = useState(true);
@@ -108,7 +124,7 @@ export function StudioShell({ initial = null, reader, panels, project, projectId
   const panel = !selected ? <p className="text-sm text-fg-secondary">Select a verse to open commentary.</p> : allPanels ? Object.entries(allPanels).filter(([id]) => mounted.has(id)).map(([id, content]) => (
     <div key={id} hidden={id !== selected?.id}>
       <CommentaryRefresh.Provider value={project && selected?.id === id ? pageRefreshed => reloadPanel(selected, pageRefreshed) : null}>
-        <div className="grid min-w-0 gap-2">{(updatedPanels[id] && updatedPanels[id].baseline === content) ? updatedPanels[id].panel : content}</div>
+        <div className="grid min-w-0 gap-2">{(activeOverrides[id] && applies(id,activeOverrides[id])) ? activeOverrides[id].panel : content}</div>
       </CommentaryRefresh.Provider>
     </div>
   )) : (
