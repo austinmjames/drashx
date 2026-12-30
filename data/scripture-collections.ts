@@ -318,7 +318,7 @@ export const EXPANSION_COLLECTIONS: readonly ScriptureCollection[] = [
   ...DXT_EXACT_REVIEWED_BOOKS,
 ];
 
-export const EXPANSION_BOOKS: readonly CollectionBook[] = EXPANSION_COLLECTIONS.flatMap((collection) => [...collection.books]);
+export const EXPANSION_BOOKS: readonly CollectionBook[] = [...new Map(EXPANSION_COLLECTIONS.flatMap(collection => collection.books.map(book => [book.slug, book] as const))).values()];
 
 export function isScriptureLicense(value: unknown): value is ScriptureLicense {
   return typeof value === "string" && (SCRIPTURE_LICENSES as readonly string[]).includes(value);
@@ -329,7 +329,7 @@ export function scriptureCollection(id: string): ScriptureCollection | null {
 }
 
 export function collectionForBookSlug(slug: string): ScriptureCollection | null {
-  return EXPANSION_COLLECTIONS.find((collection) => collection.books.some((book) => book.slug === slug)) ?? null;
+  return [...EXPANSION_COLLECTIONS].reverse().find(collection => collection.books.some(book => book.slug === slug)) ?? null;
 }
 
 export function scriptureWorkTitle(work: string): string {

@@ -18,7 +18,7 @@ export const chapterStudies: Readonly<Record<string, ChapterStudy>> = {
       "The sun and moon are never named. They are only “the greater light” and “the lesser light”, made on the fourth day, after light itself. Some interpreters read that as a quiet answer to neighbouring peoples who worshipped them. The chapter calls God only Elohim, a general word for God. In chapter 2 it is joined by the four-letter name, shown in this translation as “the LORD”.",
     ],
     questions: ["Why might the second day pass without the words “it was good”?", "What does it mean that people are made “in the image of God” before they have done anything?", "Which part of the pattern would you miss if it were left out?"],
-    sources: [{ label: "Nahum M. Sarna, The JPS Torah Commentary: Genesis, on 1:14–18" }],
+    sources: [{ label: "Nahum M. Sarna, The JPS Torah Commentary: Genesis, on 1:14–18 (publisher preview)", href: "https://biblia.com/reference/Ge1.31?resourceName=jpstorahge" }],
   },
   "genesis/2": {
     context: [
@@ -44,7 +44,7 @@ export const chapterStudies: Readonly<Record<string, ChapterStudy>> = {
       "Two pictures follow, and they are not equal. The tree gets a full verse, with water, fruit, season and leaf. The wicked get one line: chaff, which is dry, light and gone. The tree is also planted, not wild. Someone chose the place. The first word of the psalm, “happy”, returns in the last line of Psalm 2, and one rabbinic tradition counts the two as a single psalm.",
     ],
     questions: ["What has moved you from walking past something to sitting down in it, for better or worse?", "The tree gives fruit “in its season”. What does that say about the times when nothing seems to grow?", "Why open a book of prayers with a choice?"],
-    sources: [{ label: "Psalms 2:12", href: "/read/psalms/2#verse-number-12" }, { label: "Babylonian Talmud, Berakhot 9b–10a" }],
+    sources: [{ label: "Psalms 2:12", href: "/read/psalms/2#verse-number-12" }, { label: "Babylonian Talmud, Berakhot 10a:1", href: "https://www.sefaria.org/Berakhot.10a.1" }],
   },
   "psalms/91": {
     context: [
@@ -53,16 +53,16 @@ export const chapterStudies: Readonly<Record<string, ChapterStudy>> = {
       "The Talmud calls this a song against harm, and it became part of the Jewish bedtime prayer. The psalm itself has no heading in Hebrew and names no author.",
     ],
     questions: ["Who do you imagine speaking in the middle section?", "How do you read “There shall no evil befall thee” next to “I will be with him in trouble”?", "Which of the four opening names would you reach for first?"],
-    sources: [{ label: "Babylonian Talmud, Shevuot 15b", href: "https://www.myjewishlearning.com/article/shevuot-15/" }, { label: "Encyclopaedia Judaica, “Night Prayer”", href: "https://www.jewishvirtuallibrary.org/night-prayer" }],
+    sources: [{ label: "Babylonian Talmud, Shevuot 15b:8", href: "https://www.sefaria.org/Shevuot.15b.8" }, { label: "Encyclopaedia Judaica, “Night Prayer”", href: "https://www.jewishvirtuallibrary.org/night-prayer" }],
   },
   "proverbs/3": {
     context: [
       "A parent is talking to a child, and the first twelve verses fall into pairs. An instruction comes first, then what may follow from it: remember, and find peace; trust, and find a straight path; give, and find enough. The last pair is the hardest one. Correction, it says, can be a form of love.",
-      "The middle of the chapter turns into a poem in praise of wisdom. It opens and closes with the word “happy”, and between them wisdom is more precious than rubies and holds long life in her hand. Verse 18 calls her “a tree of life to them that lay hold upon her”. In many synagogues those words, with the verse before them, are sung as the Torah scroll is returned to the ark.",
+      "The middle of the chapter turns into a poem in praise of wisdom. It opens and closes with the word “happy”, and between them wisdom is more precious than rubies and holds long life in her hand. Verse 18 calls her “a tree of life to them that lay hold upon her”. In Ashkenazic and other Jewish traditions those words, with the verse before them, are recited or sung as the Torah scroll is returned to the ark.",
       "Then the chapter comes down to the street. In Hebrew, five verses in a row begin with “do not”: do not hold back what you owe, do not say “come back tomorrow” when you have it today, do not plan harm against someone who trusts you, do not pick a fight, do not envy the violent. Read this way, the trust in God of verse 5 ends in fairness to a neighbour.",
     ],
     questions: ["What is the difference between using your understanding and leaning on it?", "Who is waiting for something you could give today?", "Are the promises in the first ten verses guarantees, or a description of how life tends to go?"],
-    sources: [{ label: "The Torah service in the Jewish prayer book, at the return of the scroll" }],
+    sources: [{ label: "Siddur Ashkenaz, Shabbat, Shacharit, Returning Sefer to Aron 6", href: "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Shacharit,_Returning_Sefer_to_Aron.6" }],
   },
   "isaiah/53": {
     context: [
@@ -71,11 +71,11 @@ export const chapterStudies: Readonly<Record<string, ChapterStudy>> = {
       "Who is the servant? The chapter does not say, and readers have answered differently. Elsewhere in Isaiah the servant is named as Israel (41:8, 49:3), and Rashi reads the whole nation here. One passage in the Talmud applies verse 4 to the Messiah. Christian tradition reads the chapter as speaking of Jesus, as Philip does in Acts 8. It helps to say which answer you are starting from before you read closely.",
     ],
     questions: ["What made the “we” of the poem change their minds?", "Have you ever explained someone’s suffering and later found you were wrong?", "How does reading from 52:13 change the chapter?"],
-    sources: [{ label: "Rashi on Isaiah 53:3", href: "https://www.sefaria.org/Rashi_on_Isaiah" }, { label: "Babylonian Talmud, Sanhedrin 98b" }, { label: "Acts 8:30–35" }],
+    sources: [{ label: "Rashi on Isaiah 53:3", href: "https://www.sefaria.org/Rashi_on_Isaiah.53.3" }, { label: "Babylonian Talmud, Sanhedrin 98b:14", href: "https://www.sefaria.org/Sanhedrin.98b.14" }, { label: "Acts 8:30–35" }],
   },
   "matthew/1": {
     context: [
-      "Matthew starts with a list of names, and it is tempting to skip it. For his first readers it was the point. By naming David and Abraham in the opening line, he says which story this is part of. Verse 17 counts the list as three groups of fourteen: up to David, down to the exile, and on to Jesus.",
+      "Matthew starts with a list of names, and it is tempting to skip it. By naming David and Abraham in the opening line, Matthew situates Jesus in Israel’s history. Verse 17 counts the list as three groups of fourteen: up to David, down to the exile, and on to Jesus.",
       "Four women appear in the list before Mary: Tamar, Rahab, Ruth and “her who had been Uriah’s wife”. Matthew does not say why. Many readers notice that each of their stories has something irregular or risky in it, and think they prepare the way for Mary’s.",
       "The second half belongs to Joseph. He is called righteous, and his first plan shows what Matthew means: he looks for the way that will harm Mary least. After the dream he does what he is told. In the whole Gospel, he never speaks a word. The chapter quotes Isaiah for the name Immanuel, “God with us”. The last line of Matthew returns to it, when Jesus says, “I am with you always.”",
     ],
@@ -84,11 +84,11 @@ export const chapterStudies: Readonly<Record<string, ChapterStudy>> = {
   "matthew/16": {
     context: [
       "The chapter begins with people asking for a sign and ends with Jesus describing a cross. In between, everything turns on one question. In the region of Caesarea Philippi, Jesus first asks what others are saying about him, and then, “But who do you say that I am?”",
-      "Peter answers, and Jesus calls him blessed. The Greek has a play on words: Peter is Petros, and rock is petra. The word translated “assembly” in this edition is ekklesia, often translated “church”. Among the four Gospels it appears only in Matthew, here and in chapter 18. Christians differ over whether the rock is Peter himself, his confession of faith, or Christ. Augustine gave more than one answer and left the choice to the reader. Catholic teaching connects the verse with Peter’s office, continued in the bishops and the pope.",
+      "Peter answers, and Jesus calls him blessed. The Greek has a play on words: Peter is Petros, and rock is petra. The word rendered “assembly” in the reference translation is ekklesia, often translated “church”. Among the four Gospels it appears only in Matthew, here and in chapter 18. Christians differ over whether the rock is Peter himself, his confession of faith, or Christ. Augustine gave more than one answer and left the choice to the reader. Catholic teaching connects the verse with Peter’s office, continued in the bishops and the pope.",
       "Only a few lines later the same Peter objects to the idea of suffering, and hears “Get behind me, Satan!” He has the right title for Jesus and the wrong picture of what it means. The invitation that follows, to take up a cross and follow, corrects the picture for everyone who is listening.",
     ],
     questions: ["What is the difference between the first question and the second?", "How can Peter be so right and so wrong within a few verses?", "What do you think it means to lose your life and find it?"],
-    sources: [{ label: "Augustine, Retractations 1.21" }, { label: "Catechism of the Catholic Church, 881", href: "https://usccb.org/sites/default/files/flipbooks/catechism/235" }],
+    sources: [{ label: "Augustine, Retractations 1.21.1 (Latin text)", href: "https://www.augustinus.it/latino/ritrattazioni/ritrattazioni_1_libro.htm" }, { label: "Catechism of the Catholic Church, 881", href: "https://www.vatican.va/archive/ENG0015/__P2A.HTM" }],
   },
   "zephaniah/3": {
     context: [
@@ -121,10 +121,10 @@ export const chapterStudies: Readonly<Record<string, ChapterStudy>> = {
     context: [
       "The third surah takes its name from the family of Imran, who appear in verse 33. It opens by placing the Quran beside the Torah and the Gospel, and by describing its own verses. Some are definitive, “the foundation of the Book”, and others are open to more than one meaning. Verse 7 warns against chasing the unclear ones to cause trouble.",
       "The story of the family follows. The wife of Imran vows her unborn child to God, and the child is Mary. Zechariah cares for her, finds that she is provided for, and is moved to pray for a child of his own. The angels then bring Mary news of Jesus. One prayer leads to the next.",
-      "The second half speaks to a community after a hard day. Verse 123 names the victory at Badr, and most Muslim commentators connect the verses around it with the later battle of Uhud, where the believers suffered losses. The surah answers grief with patience, consultation and trust. It closes with people who reflect on the heavens and the earth while “standing, and sitting, and on their sides”, and with a call to be patient together.",
+      "The second half speaks to a community after a hard day. Verse 123 names the victory at Badr, and Ibn Kathir, citing the majority view among the commentators he discusses, connects the surrounding verses with the later battle of Uhud, where the believers suffered losses. The surah answers grief with patience, consultation and trust. It closes with people who reflect on the heavens and the earth while “standing, and sitting, and on their sides”, and with a call to be patient together.",
     ],
     questions: ["How do the prayers of Imran’s wife and Zechariah answer each other?", "What does verse 7 suggest about how to read a difficult passage?", "What helps a community after a loss, according to the second half?"],
-    sources: [{ label: "Ibn Kathir on Quran 3:121", href: "https://quran.com/3:121/tafsirs/en-tafisr-ibn-kathir" }],
+    sources: [{ label: "Ibn Kathir (abridged), Quran 3:121–123", href: "https://quran.com/3:121/tafsirs/en-tafisr-ibn-kathir" }],
     related: [{ book: "maryam", chapter: 19, verse: 16 }, { book: "al-baqarah", chapter: 2, verse: 285 }, { book: "al-anfal", chapter: 8, verse: 9 }],
   },
 };

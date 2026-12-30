@@ -1,3 +1,4 @@
+import { guidePath, guides } from "@/lib/guides";
 import { LEGAL_DOCUMENTS } from "@/lib/legal";
 import { absoluteUrl, publicSitemapPaths } from "@/lib/public-seo";
 import { publicBooks } from "@/lib/scripture";
@@ -17,9 +18,10 @@ const pageDates = {
   "/": "2026-12-27",
   "/features": "2026-12-27",
   "/pricing": "2026-12-15",
-  "/for/authors": "2026-12-24",
-  "/for/translators": "2026-12-24",
-  "/for/readers": "2026-12-24",
+  "/for/authors": "2026-12-30",
+  "/for/translators": "2026-12-30",
+  "/for/readers": "2026-12-30",
+  "/guides": "2026-12-30",
   "/changelog": "2026-12-15",
   "/help/user-guide": "2026-12-15",
   "/help/keyboard-shortcuts": "2026-12-15",
@@ -34,7 +36,8 @@ export function sitemapEntries(file: SitemapFile): Entry[] {
     const legal = LEGAL_DOCUMENTS.map(doc => ({ path: `/legal/${doc.slug}`, lastmod: doc.publishedAt }));
     const browse = publicSitemapPaths().filter(path => path === "/browse" || path.startsWith("/browse/"))
       .map(path => ({ path, lastmod: browseLastmod }));
-    return [...staticPages, ...legal, ...browse];
+    const writing = guides.map(guide => ({ path: guidePath(guide.slug), lastmod: guide.published }));
+    return [...staticPages, ...writing, ...legal, ...browse];
   }
   if (file === "/sitemap-additional-texts.xml") {
     const core=new Set(["tanakh","nt","quran","book-of-mormon"]);
