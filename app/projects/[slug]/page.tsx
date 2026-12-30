@@ -6,6 +6,8 @@ import { SaveSelect } from "@/app/components/save-select";
 import { segmentClass, segmentStackedClass, segmentTrackClass } from "@/app/components/segment-class";
 import { pageTitleClass } from "@/app/components/page-header";
 import {RemoveMember} from "./remove-member";
+import {LeaveProject} from "./leave-project";
+import {leaveProject} from "./leave-project-actions";
 import {previewMemberCleanup,removeMemberWithChoice} from "./remove-member-actions";
 import {infoPillClass} from "@/app/components/neutral-pill";
 import { actionButtonClass } from "@/app/components/action-button";
@@ -402,6 +404,7 @@ async function ProjectDetail({
           })}
         </ul>
       </section>
+      {role!=="owner"&&project.owner_id!==user.id&&<LeaveProject title={project.title} leave={leaveProject.bind(null,project.slug)}/>}
 
       {isOwner ? <>
         <details id="project-invites" open={openInvites || undefined} className="group scroll-mt-24 rounded-2xl bg-md-surface-container">

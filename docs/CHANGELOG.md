@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Leave a shared project
+AUS-240, #278: a collaborator can leave a project under People. A confirmation says that access ends and that their work stays with their name. Owners do not see it, and the database refuses them until ownership can be handed over (#236). Removing one's own work while leaving waits for the policy wording (#281). Migration `20261231000000_leave_project.sql`. Open: migration, QA and release.
+
 ### Three new writing guides
 AUS-282: guides for turning sermon notes into a book, doing a Bible word study and writing a family Scripture book for grandchildren, using the approved articles, metadata and questions. Every guide now carries a "By DrashX" line. Tables stack into rows on a phone. Sitemap entries come from the guide list.
 
