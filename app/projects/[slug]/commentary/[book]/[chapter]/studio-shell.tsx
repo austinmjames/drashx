@@ -9,7 +9,7 @@ import { StudioProjectTitle, StudioProjectSwitcher } from "@/app/components/stud
 import { ExpandCollapse } from "@/app/components/expand-collapse";
 import { PageBackChevron, pageBackControlClass } from "@/app/components/page-back-link";
 
-import { ChevronLeft, History, MessageSquare, FolderPlus } from "lucide-react";
+import { ChevronLeft, Compass, History, MessageSquare, FolderPlus, PanelRightClose, PanelRightOpen } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type ContextProps, useWorkspaceProject } from "@/app/components/workspace-project-context";
@@ -24,7 +24,8 @@ import { readProjectVersePanel } from "./chapter-batch";
 import {resolveCoverageColor,readerAttentionState,type ReaderCoveragePrefs,type VerseAttention} from "@/lib/reader-coverage";
 import { VerseResearchTab } from "./verse-research-tab";
 import { NotebookTab, useNoteDraft } from "./notebook-tab";
-import { PanelTabs, usePanelTab, type PanelTab } from "./panel-tabs";
+import { holdVerse } from "@/lib/hold-verse";
+import { PanelTabs, usePanelTab, useResearchColumn, type PanelTab } from "./panel-tabs";
 import { PaneDivider } from "@/app/components/pane-divider";
 import { ReaderReceipts,useConfirmedCommentaryReads } from "./reader-receipts-client";
 import { CommentaryRefresh } from "./commentary-refresh";
@@ -63,7 +64,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
   const router=useRouter();
   const publicWorkspace=useWorkspaceProject(publicContext??{projects:[],resumeSlug:null,resumeHref:null,storageKey:"",initialPath:"/"});
   const publicProject=publicContext&&publicWorkspace.selected;
-  const autoOpened=useRef(false);
+  const autoOpened=useRef(false),columnButton=useRef<HTMLButtonElement>(null);
   const [selected, setSelected] = useState(initial);
   const [visited, setVisited] = useState(() => new Set(initial ? [initial.id] : []));
   const [intro,setIntro]=useState<{chapter:string;tab:string}|null>(introductions?.initial?{chapter:initialKey??"",tab:introductions.initial}:null);
@@ -108,7 +109,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
   }
   const [open, setOpen] = useState(false);
   // A link that asks for commentary shows it, whichever tab was used last.
-  const [asked, setAsked] = useState<PanelTab | null>(focusCommentary || autoOpenCommentary ? "commentary" : null), [lastTab, keepTab] = usePanelTab(), tab = asked ?? (lastTab === "notes" && !notebook ? "commentary" : lastTab), noteDraft = useNoteDraft(notebook), tabsId = useId();
+  const [asked, setAsked] = useState<PanelTab | null>(focusCommentary || autoOpenCommentary ? "commentary" : null), [lastTab, keepTab] = usePanelTab(), { room, apart, setApart } = useResearchColumn(), wanted = asked ?? lastTab, tab = wanted === "notes" && !notebook || wanted === "research" && apart ? "commentary" : wanted, noteDraft = useNoteDraft(notebook), tabsId = useId();
   const [desktopOpen, setDesktopOpen] = useState(true);
   const mobile = useSyncExternalStore(subscribe, screen, desktop);
   // Beside the text, the selection paints first and a new verse’s panel mounts right after.
@@ -206,9 +207,9 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
     if(!project&&publicProject){
       router.push(projectCommentaryHref(publicProject.slug,passage.book,passage.chapter,passage.verse));return;
     }
-    setDesktopOpen(true);
-    setIntro(null);
-    setSelected(passage);
+    const show=()=>{setDesktopOpen(true);setIntro(null);setSelected(passage);};
+    // Beside the text, the first choice opens the panel and narrows the text; the verse stays under the pointer.
+    if(screen())show();else holdVerse(readerShell.current,show,passage.id);
     window.dispatchEvent(new CustomEvent(PROJECT_READER_SELECTION, { detail: { ...passage, pathname: window.location.pathname, requested: new URLSearchParams(window.location.search).get("v") } }));
     setVisited(previous => previous.has(passage.id) ? previous : new Set([...previous, passage.id]));
     openPanel();
@@ -299,12 +300,18 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
   const heading = intro ? "Articles" : research ? "Research" : notes ? "Notes" : "Commentary";
   const desktopPaneName = heading.toLowerCase();
   const titleContent = <><MessageSquare aria-hidden="true" className="size-4" /> {heading}</>;
-  const panelTabs = <PanelTabs id={tabsId} tab={tab} notes={Boolean(notebook)} draft={noteDraft} onChange={next=>{setAsked(null);keepTab(next);}} />;
-  const contents = <><div hidden={Boolean(intro)||beside} data-dx-kept-editors={beside?"":undefined} {...(intro?{}:{id:`${tabsId}-commentary`,role:"tabpanel","aria-labelledby":`${tabsId}-commentary-tab`})}>{panel}</div>
+  const panelTabs = <PanelTabs id={tabsId} tab={tab} notes={Boolean(notebook)} draft={noteDraft} apart={apart} onChange={next=>{setAsked(null);keepTab(next);}} />;
+  const contents = <><div hidden={Boolean(intro)||beside} data-dx-kept-editors={beside?"":undefined} {...(intro||apart&&!notebook?{}:{id:`${tabsId}-commentary`,role:"tabpanel","aria-labelledby":`${tabsId}-commentary-tab`})}>{panel}</div>
     {!intro && <div data-writing-beside="" hidden={!research} id={`${tabsId}-research`} role="tabpanel" aria-labelledby={`${tabsId}-research-tab`}>{research && <VerseResearchTab passage={selected} onLeave={mobile ? () => sheet.current?.close() : undefined}/>}</div>}
     {!intro && notebook && <div data-writing-beside="" hidden={!notes} id={`${tabsId}-notes`} role="tabpanel" aria-labelledby={`${tabsId}-notes-tab`}>{notes && <NotebookTab key={notebook} actor={notebook} passage={selected} onLeave={mobile ? () => sheet.current?.close() : undefined}/>}</div>}
     {intro && activeIntro && <IntroPanel tabs={activeIntro.tabs} current={intro.tab} onSelect={tab=>setIntro({chapter:intro.chapter,tab})} onNavigate={mobile ? () => sheet.current?.close() : undefined} canEdit={activeIntro.canEdit} move={activeIntro.move} remove={activeIntro.remove}/>}
   </>;
+  const showTabs=!intro&&(!apart||Boolean(notebook));
+  // Research moves between the tabs and its own column; the same key press can undo it.
+  function splitResearch(next:boolean){
+    holdVerse(readerShell.current,()=>{if(next&&tab==="research")keepTab("commentary");setApart(next);});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>columnButton.current?.focus({preventScroll:true})));
+  }
   async function closeSheet(){const dialog=sheet.current;if(dialog?.open&&await confirmWorkspaceNavigation(dialog)&&dialog.open)dialog.close();}
   function chapterActions(chapter: string) {
     const data = chapter === initialKey ? introductions : adjacent[chapter]?.introductionPanel;
@@ -313,17 +320,30 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
 
   return (
     <StudioProjectTitle.Provider value={projectIdentity?{selected:projectIdentity,projects:projectDirectory,resumeSlug,resumeHref}:undefined}><RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={{ open: openIntro, chapterActions }}><Selection.Provider value={{ selected, select }}><ReaderReceipts key={(project??"guest")+":"+(receiptAccount??"guest")}>
-      <div ref={readerShell} data-reader-workspace data-opened-path={project && initialKey ? projectPassageHref(project, initialKey.split(":")[0], Number(initialKey.split(":")[1])) : undefined} data-project-panel-open={project && desktopOpen ? "true" : undefined} className={`grid w-full min-w-0 grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? (desktopOpen ? "relative md:grid-cols-[minmax(0,1fr)_minmax(18rem,var(--studio-pane,38%))]" : "md:grid-cols-[minmax(0,1fr)_3.75rem]") : ""}`}>
+      <div ref={readerShell} data-reader-workspace data-opened-path={project && initialKey ? projectPassageHref(project, initialKey.split(":")[0], Number(initialKey.split(":")[1])) : undefined} data-studio-columns={project || selected ? desktopOpen ? "open" : "collapsed" : undefined} data-project-panel-open={project && desktopOpen ? "true" : undefined} className={`relative grid w-full min-w-0 grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? (desktopOpen ? "md:grid-cols-[minmax(0,1fr)_minmax(18rem,var(--studio-pane,38%))]" : "md:grid-cols-[minmax(0,1fr)_3.75rem]") : ""}`}>
         <section aria-label="Scripture reader" className="min-w-0"><FreshCommentary.Provider value={freshCommentary}>{reader}</FreshCommentary.Provider></section>
-        {!mobile && desktopOpen && (project || selected) && <PaneDivider controls={`${title}-desktop-pane`} label="Resize panel" />}
+        {!mobile && desktopOpen && (project || selected) && <PaneDivider key={apart?"split":"panel"} pane={apart?"split":"panel"} controls={`${title}-desktop-pane`} label="Resize panel" />}
+        {!mobile && apart && (project || selected) && <PaneDivider pane="research" controls={`${title}-research-pane`} label="Resize research" />}
         {!mobile && (project || selected) && (
-          <aside aria-label={`${heading} panel`} className={`studio-commentary-surface hidden min-w-0 self-start md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:me-4 md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain ${desktopOpen ? "rounded-3xl bg-md-surface-container" : ""}`}>
+          <aside aria-label={`${heading} panel`} className={`studio-commentary-surface hidden min-w-0 self-start md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] ${apart ? "" : "md:me-4"} md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain ${desktopOpen ? "rounded-3xl bg-md-surface-container" : ""}`}>
             <div className={desktopOpen ? "grid gap-2 p-3 lg:p-4" : ""}>
               <div data-writing-beside={intro?undefined:""} className={`flex items-center justify-between gap-2 ${desktopOpen ? "border-b border-border-subtle pb-2" : ""}`}>
-                <div className="flex min-w-0 flex-1 items-center gap-1">{desktopOpen&&reviewReturn&&<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft className="size-5 rtl:rotate-180" aria-hidden="true"/></GuardedWorkspaceLink>}<h2 className={desktopOpen && intro ? "flex items-center gap-2 text-sm font-semibold" : "sr-only"}>{titleContent}</h2>{desktopOpen && !intro && panelTabs}</div>
-                <ExpandCollapse name={desktopPaneName} side="end" placement="inline" controls={`${title}-desktop-pane`} expanded={desktopOpen} onToggle={()=>setDesktopOpen(previous=>!previous)}/>
+                <div className="flex min-w-0 flex-1 items-center gap-1">{desktopOpen&&reviewReturn&&<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft className="size-5 rtl:rotate-180" aria-hidden="true"/></GuardedWorkspaceLink>}<h2 className={desktopOpen && !showTabs ? "flex min-h-11 items-center gap-2 text-sm font-semibold" : "sr-only"}>{titleContent}</h2>{desktopOpen && showTabs && panelTabs}</div>
+                {desktopOpen && room && !intro && !apart && <button ref={columnButton} type="button" aria-label="Show research in its own column" title="Show research in its own column" onClick={()=>splitResearch(true)} className={actionButtonClass("quiet",true)}><PanelRightOpen aria-hidden="true" strokeWidth={1.5} className="size-5"/></button>}
+                <ExpandCollapse name={desktopPaneName} side="end" placement="inline" controls={`${title}-desktop-pane`} expanded={desktopOpen} onToggle={()=>holdVerse(readerShell.current,()=>setDesktopOpen(previous=>!previous))}/>
               </div>
               <div id={`${title}-desktop-pane`} hidden={!desktopOpen}>{contents}</div>
+            </div>
+          </aside>
+        )}
+        {!mobile && apart && (project || selected) && (
+          <aside aria-label="Research column" className="hidden min-w-0 self-start rounded-3xl bg-md-surface-container md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:me-4 md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain">
+            <div className="grid gap-2 p-4">
+              <div className="flex items-center justify-between gap-2 border-b border-border-subtle pb-2">
+                <h2 className="flex min-h-11 items-center gap-2 text-sm font-semibold"><Compass aria-hidden="true" strokeWidth={1.5} className="size-5"/>Research</h2>
+                <button ref={columnButton} type="button" aria-label="Move research back to a tab" title="Move research back to a tab" onClick={()=>splitResearch(false)} className={actionButtonClass("quiet",true)}><PanelRightClose aria-hidden="true" strokeWidth={1.5} className="size-5"/></button>
+              </div>
+              <div id={`${title}-research-pane`}><VerseResearchTab passage={selected}/></div>
             </div>
           </aside>
         )}

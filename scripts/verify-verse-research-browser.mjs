@@ -51,4 +51,30 @@ try{
   await page.reload();await verse(6).click();await research.waitFor();if(!phone){assert(Math.abs(await research.evaluate(el=>el.getBoundingClientRect().width)-width0)<=1);await divider.dblclick();assert.equal(await divider.getAttribute("aria-valuenow"),"38");}
   assert.deepEqual(faults,[]);await context.close();console.log(width,colorScheme,"tabs, verse change, retry, width, reload PASS");
  }));
+ // Research in a column of its own, only where there is room (AUS-297).
+ {
+  const context=await browser.newContext({viewport:{width:1440,height:850},colorScheme:"light",reducedMotion:"reduce",serviceWorkers:"block"});await context.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  const page=await context.newPage();page.setDefaultTimeout(15000);const faults=[];page.on("pageerror",e=>faults.push(e.message));
+  const verse=n=>page.locator(`[id="2Kgs.17.${n}-commentary-trigger"]`),column=page.getByRole("complementary",{name:"Research column"}),panel=page.getByRole("complementary",{name:/panel$/}),show=page.getByRole("button",{name:"Show research in its own column"}),hide=page.getByRole("button",{name:"Move research back to a tab"}),tab=name=>page.getByRole("tab",{name,exact:true}),fits=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),size=el=>el.evaluate(node=>node.getBoundingClientRect().width);
+  await page.goto(base+"/read/2-kings/17");await verse(6).click();await tab("Research").click();assert.equal(await column.count(),0,"two panes unless asked");
+  const spot=()=>verse(6).evaluate(el=>el.getBoundingClientRect().top),still=async(what,at=start6)=>{await sleep(80);assert(Math.abs(await spot()-at)<=2,`${what} keeps the verse in place: ${at} ${await spot()}`);};const start6=await spot();
+  await show.focus();await page.keyboard.press("Enter");await column.getByRole("heading",{name:/17:6$/}).waitFor();await hide.and(page.locator(":focus")).waitFor();assert.equal(await tab("Research").count(),0);await panel.getByRole("heading",{name:"Commentary",exact:true}).waitFor();assert(await fits());await still("open");
+  if(shots)await page.screenshot({path:`${shots}/columns-1440.png`});
+  await page.getByRole("button",{name:"Collapse commentary"}).click();await still("collapse");await page.getByRole("button",{name:"Expand commentary"}).click();await still("expand");
+  await verse(5).click();await column.getByRole("heading",{name:/17:5$/}).waitFor();await verse(6).click();
+  const text=page.getByRole("region",{name:"Scripture reader"});assert(await size(text)>=420,"the text keeps a readable width");
+  for(const [name,target] of [["Resize panel",panel],["Resize research",column]]){
+   const here=await spot(),divider=page.getByRole("separator",{name,exact:true}),start=await size(target),box=await divider.boundingBox();
+   await page.mouse.move(box.x+box.width/2,400);await page.mouse.down();await page.mouse.move(box.x+box.width/2-50,400,{steps:4});await page.mouse.up();const grown=await size(target)-start;assert(grown>30&&grown<70,`${name} follows the pointer: ${grown}`);
+   await divider.press("End");assert.equal(await divider.getAttribute("aria-valuenow"),"34");await still(name,here);
+  }
+  assert(await size(text)>=300);assert(await fits());const widths=[await size(panel),await size(column)];
+  await page.reload();await verse(6).click();await column.waitFor();assert((await Promise.all([size(panel),size(column)])).every((now,index)=>Math.abs(now-widths[index])<=1));
+  await page.getByRole("button",{name:"Collapse commentary"}).click();assert(await column.isVisible());assert(await fits());await page.getByRole("button",{name:"Expand commentary"}).click();
+  // Less room: two panes and the tab again. More room: the choice is remembered.
+  await page.setViewportSize({width:1439,height:850});await column.waitFor({state:"detached"});await tab("Research").waitFor();assert.equal(await show.count(),0);assert(await fits());
+  await page.setViewportSize({width:1920,height:900});await column.waitFor();assert(await fits());if(shots)await page.screenshot({path:`${shots}/columns-1920.png`});
+  await hide.click();await column.waitFor({state:"detached"});await show.and(page.locator(":focus")).waitFor();await tab("Research").waitFor();await page.goto(base+"/read/2-kings/17");await verse(6).click();await tab("Research").waitFor();assert.equal(await column.count(),0);
+  assert.deepEqual(faults,[]);await context.close();console.log("1440 research column: open, resize both, reload, collapse, narrow, close PASS");
+ }
 }finally{await browser?.close();if(server.exitCode===null){server.kill();await once(server,"exit").catch(()=>{});}}

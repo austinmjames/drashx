@@ -313,6 +313,16 @@ svg.lucide * { vector-effect: non-scaling-stroke; }
   }
 }
 
+/* Research in a column of its own on wide screens (AUS-297). The choice is on the page before it is painted. */
+@media (width >= 1440px) {
+  [data-reader-columns="3"] [data-studio-columns="open"] {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, var(--studio-pane-split, 27%)) minmax(18rem, var(--studio-research, 26%));
+  }
+  [data-reader-columns="3"] [data-studio-columns="collapsed"] {
+    grid-template-columns: minmax(0, 1fr) 3.75rem minmax(18rem, var(--studio-research, 26%));
+  }
+}
+
 .scripture-he {
   font-family: var(--font-noto-hebrew), serif;
   font-size: calc(22px * var(--reader-original-scale, 1));
