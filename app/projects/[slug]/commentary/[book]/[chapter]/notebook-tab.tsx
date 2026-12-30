@@ -28,6 +28,11 @@ const useDesk = () => useSyncExternalStore(listen, () => desk, () => null);
 /** Whether this account has unsaved words. */
 export function useNoteDraft(actor: string | undefined): boolean {
   const now = useDesk();
+  useEffect(() => {
+    // A sign-out or account switch must also drop the in-memory visit cache,
+    // not just hide its contents from the next actor.
+    if (desk.actor && desk.actor !== actor) put(actor ?? "", {});
+  }, [actor]);
   return Boolean(actor && now?.actor === actor && now.draft && noteChanged(now.draft));
 }
 const small = "text-xs text-fg-secondary";
@@ -49,10 +54,12 @@ export function NotebookTab({ actor, passage, importProject, onLeave }: { actor:
     setOpening(id); setError("");
     const note = await readPersonalNote(actor, id).catch(() => null);
     setOpening(null);
+    if (desk.actor !== actor || desk.draft) return;
     if (!note) { setError("This note could not be opened. Try again."); return; }
     put(actor, { draft: openedNote(note) }); focus();
   }
   function settle(sent?: NoteDraft) {
+    if (desk.actor !== actor) return;
     // Words typed while the save was on its way are still a draft.
     if (!sent || desk.draft?.values === sent.values) put(actor, { draft: null });
     refresh(); focus();
@@ -60,7 +67,7 @@ export function NotebookTab({ actor, passage, importProject, onLeave }: { actor:
   const label = passage && `${passage.title} ${passage.chapter}:${passage.verse}`;
   if (draft) return <div ref={top} tabIndex={-1} className="grid min-w-0 gap-3 outline-none">
     <NoteEditor key={draft.id} beside actor={actor} draft={draft} heading={<h3 className="min-w-0 font-display text-base font-semibold wrap-anywhere"><bdi>{draft.original.reference || "Private note"}</bdi></h3>}
-      onEdit={values => { if (desk.draft) put(actor, { draft: { ...desk.draft, values } }); }} onClose={() => { put(actor, { draft: null }); focus(); }} onSaved={(_, sent) => settle(sent)} onDeleted={() => settle()} />
+      onEdit={values => { if (desk.actor === actor && desk.draft?.id === draft.id) put(actor, { draft: { ...desk.draft, values } }); }} onClose={() => { if (desk.actor === actor && desk.draft?.id === draft.id) { put(actor, { draft: null }); focus(); } }} onSaved={(_, sent) => settle(sent)} onDeleted={() => settle()} />
   </div>;
   if (!passage || !label) return <p className="text-sm text-fg-secondary">Select a verse to see your notes.</p>;
   const near = (closeness: 1 | 2) => found?.notes.filter(note => noteNearness(note.places, passage) === closeness) ?? [];

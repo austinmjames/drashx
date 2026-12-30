@@ -1,5 +1,5 @@
 import "server-only";
-import { findCatalogBook } from "./scripture";
+import { findCatalogBook, publicReferenceVerse } from "./scripture";
 import { historicalEvents } from "./research-timelines";
 import { shownInventories } from "./research-events-server";
 import { researchCatalog } from "./research-entity-catalog";
@@ -56,7 +56,7 @@ export function eventsAround(id: string, side: "both" | "before" | "after"): Eve
 /** Null when there is no such chapter or the verse is not a verse number. */
 export function verseResearch(bookParam: string, chapter: number, verse: number): VerseResearch | null {
   const book = findCatalogBook(bookParam);
-  if (!book || !book.chapters.includes(chapter) || !Number.isInteger(verse) || verse < 1 || verse > 300) return null;
+  if (!book || !book.chapters.includes(chapter) || !Number.isInteger(verse) || verse < 1 || verse > 300 || !publicReferenceVerse(book, chapter, verse)) return null;
   const osis = `${book.osis}.${chapter}.${verse}`, inChapter = eventIndex().get(`${book.osis}.${chapter}`) ?? [];
   const own = { osis: book.osis, chapter, verse, endChapter: chapter, endVerse: verse }, { parallels, quotations, references } = relatedPassages(own);
   const passages = ([["parallel", parallels], ["quotation", quotations], ["reference", references]] as const).flatMap(([kind, spans]) => spans.flatMap(at => {

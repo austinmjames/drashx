@@ -13,6 +13,8 @@ const server=spawn(process.execPath,["node_modules/next/dist/bin/next","start","
 try{
  let ready=false;for(let i=0;i<100&&!ready;i++){try{ready=(await fetch(base+"/read/2-kings/17")).ok;}catch{}if(!ready)await sleep(100);}assert(ready);
  assert.equal((await fetch(base+"/api/research/verse?book=genesis&chapter=99&verse=1")).status,404);
+ assert.equal((await fetch(base+"/api/research/verse?book=genesis&chapter=1&verse=32")).status,404);
+ assert.equal((await fetch(base+"/api/research/verse?book=genesis&chapter=1&verse=300")).status,404);
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
  await Promise.all([[320,"dark"],[390,"light"],[768,"dark"],[1280,"light"]].map(async([width,colorScheme])=>{
   const phone=width<768,context=await browser.newContext({viewport:{width,height:850},hasTouch:width<1024,isMobile:phone,colorScheme,reducedMotion:"reduce",serviceWorkers:"block"});

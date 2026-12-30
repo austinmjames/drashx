@@ -87,6 +87,9 @@ try{
    await page.getByRole("button",{name:"Add commentary",exact:true}).first().click();
    await page.getByRole("region",{name:"Add commentary editor",exact:true}).waitFor();
    assert.equal(inviteWrites,0);
+   // A new project has its own welcome; the first-visit tip waits for the next one (AUS-299).
+   assert.equal(await page.locator("[data-tip]").count(),0);
+   {const later=await c.newPage();later.setDefaultTimeout(15000);await later.goto(base+`/projects/starter-${width}/commentary/job/2`);await later.getByRole("button",{name:"Open commentary for Job 2:1",exact:true}).waitFor();await later.bringToFront();await later.locator('[data-tip="project"]').getByText("Select a verse number to write commentary.").waitFor();await later.waitForTimeout(300);if(process.env.DRASHX_SHOTS)await later.screenshot({path:`${process.env.DRASHX_SHOTS}/tip-project-${width}.png`});await later.close();}
    if(width>=768){// Looking something up keeps the unsaved note, and leaving from there still asks first (AUS-295).
     const composer=page.getByRole("region",{name:"Add commentary editor",exact:true}),note=composer.getByRole("textbox",{name:"Commentary",exact:true}),draft="Kept while I look something up.";
     await note.fill(draft);await page.getByRole("tab",{name:"Research",exact:true}).click();await composer.waitFor({state:"hidden"});

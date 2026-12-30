@@ -6,6 +6,9 @@ import Module from "node:module";
 const loader=Module as unknown as {_load:(...args:unknown[])=>unknown},load=loader._load;loader._load=function(this:unknown,...args:unknown[]){return args[0]==="server-only"?{}:load.apply(this,args);};
 async function main(){
  const {verseResearch,chapterPlaces,eventsAround}=await import("../lib/verse-research-server");
+ const {isPublicResearchRead}=await import("../lib/verse-research");
+ for(const path of ["/api/research/verse","/api/research/places","/api/research/events"]){assert(isPublicResearchRead(path,"GET",false));assert(isPublicResearchRead(path,"HEAD",false));assert(!isPublicResearchRead(path,"GET",true));assert(!isPublicResearchRead(path,"POST",false));assert(!isPublicResearchRead(path+"/private","GET",false));}
+ assert(!isPublicResearchRead("/api/project-backup","GET",false));
  const samaria=verseResearch("2-kings",17,6)!;assert(samaria.entities.some(e=>e.name==="Halah"&&e.kind==="place"&&e.located));
  assert(samaria.events.some(e=>e.id==="timeline:samaria"&&e.here&&e.basis===""&&e.sources.length));
  // Events citing the verse come first; the rest of the chapter follows and is marked.
@@ -16,7 +19,7 @@ async function main(){
  assert(baptism.passages.every(p=>p.text&&!(p.slug==="mark"&&p.chapter===1&&p.verse<=9&&p.endVerse>=9)));assert(baptism.passages.some(p=>p.kind==="reference"));
  assert(verseResearch("isaiah",40,3)!.passages.some(p=>p.kind==="quotation"&&p.slug==="matthew"));
  assert(verseResearch("1-nephi",2,4)!.events.some(e=>e.here),"works without place data still show their events");
- for(const [book,chapter,verse] of [["nowhere",1,1],["genesis",51,1],["genesis",1,0],["genesis",1,1.5],["genesis",1,301],["__proto__",1,1]] as const)assert.equal(verseResearch(book,chapter,verse),null);
+ for(const [book,chapter,verse] of [["nowhere",1,1],["genesis",51,1],["genesis",1,0],["genesis",1,1.5],["genesis",1,32],["genesis",1,300],["genesis",1,301],["__proto__",1,1]] as const)assert.equal(verseResearch(book,chapter,verse),null);
  // The map over the text: this chapter's places with their verses and points (AUS-298).
  const kings=chapterPlaces("2-kings",17)!.places,halah=kings.find(p=>p.name==="Halah")!;assert(halah.verses.includes(6)&&halah.points.length);assert(kings.every(p=>p.verses.length&&p.points.length&&p.verses.every((v,i)=>!i||v>p.verses[i-1])));
  assert.deepEqual(kings.map(p=>p.verses[0]),kings.map(p=>p.verses[0]).sort((a,b)=>a-b));assert.equal(chapterPlaces("genesis",51),null);assert.equal(chapterPlaces("nowhere",1),null);assert.deepEqual(chapterPlaces("1-nephi",2)!.places,[]);
@@ -28,6 +31,18 @@ async function main(){
  // An unsaved note behind the Research tab still asks before the reader leaves.
  const guard=readFileSync("app/components/guarded-workspace-link.tsx","utf8"),shell=readFileSync("app/projects/[slug]/commentary/[book]/[chapter]/studio-shell.tsx","utf8");
  assert.match(guard,/hasAttribute\("data-dx-kept-editors"\)/);assert.match(shell,/data-dx-kept-editors=\{beside/);
- console.log("Verse research: entities, events with their basis, passages, limits PASS");
+ // Long reader sessions retain a bounded recent cache, dedupe pending lookups,
+ // and recover failed requests without caching error responses.
+ const {keptFetch}=await import("../lib/kept-fetch");
+ const actualFetch=globalThis.fetch;let calls=0,fail=false;
+ try{
+  globalThis.fetch=async(input)=>{calls++;await Promise.resolve();return fail?new Response(null,{status:503}):Response.json({href:String(input)});};
+  await Promise.all([keptFetch("/local-fixture/0"),keptFetch("/local-fixture/0")]);assert.equal(calls,1);
+  for(let n=1;n<=96;n++)await keptFetch(`/local-fixture/${n}`);
+  await keptFetch("/local-fixture/96");assert.equal(calls,97);
+  await keptFetch("/local-fixture/0");assert.equal(calls,98,"oldest public lookup was evicted");
+  fail=true;await assert.rejects(keptFetch("/local-fixture/retry"));fail=false;await keptFetch("/local-fixture/retry");assert.equal(calls,100);
+ }finally{globalThis.fetch=actualFetch;}
+ console.log("Verse research: entities, events with their basis, passages, exact limits and bounded cache PASS");
 }
 void main();

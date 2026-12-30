@@ -7,6 +7,7 @@ import { loadOwnProfile } from "./lib/profile-db";
 import { releaseFeedPath } from "./lib/release-rss";
 import { supabaseEnv } from "./lib/supabase/env";
 import { recoveryConfiguration } from "./lib/password-recovery-settings";
+import { isPublicResearchRead } from "./lib/verse-research";
 
 function legalExempt(pathname: string) {
   return (
@@ -40,6 +41,9 @@ function forwardNavigationPath(request: NextRequest) {
 }
 
 export async function proxy(request: NextRequest) {
+  // Public cacheable research reads are independent of authentication. Avoid
+  // refreshing a session or forwarding Set-Cookie on a shared-cache response.
+  if (isPublicResearchRead(request.nextUrl.pathname, request.method, request.headers.has("next-action"))) return NextResponse.next();
   // Recovery is independent of the browser’s existing session. Disabled routes
   // must be an HTTP 404, not a streamed soft-not-found page.
   if (request.nextUrl.pathname === "/auth/recovery" || request.nextUrl.pathname.startsWith("/auth/recovery/")) {
