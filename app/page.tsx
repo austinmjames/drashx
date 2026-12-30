@@ -51,8 +51,8 @@ const heroDescriptionClass = "mt-5 max-w-[34rem] text-pretty wrap-anywhere text-
 function MarketingHomeSkeleton() {
   return <main id="main" aria-busy="true" aria-label="Loading DrashX" data-home-skeleton className="dx-home flex w-full flex-1 flex-col bg-canvas">
     <section className="py-7 sm:py-12 lg:py-14" aria-hidden="true">
-      <div className={`${shell} grid items-center gap-8 lg:grid-cols-[1fr_1.15fr]`}>
-        <div className="max-w-2xl">
+      <div className={`${shell} grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]`}>
+        <div className="min-w-0 max-w-2xl">
           <div className={`relative ${heroHeadingClass}`}><span className="invisible">{heroTitle}</span><div className="absolute inset-0 flex flex-col justify-evenly gap-2"><Skeleton className="mx-auto h-[0.8em] w-[90%]" /><Skeleton className="mx-auto h-[0.8em] w-[64%]" /></div></div>
           <div className={`relative ${heroDescriptionClass}`}><span className="invisible">{heroDescription}</span><div className="absolute inset-0 flex flex-col justify-evenly gap-2"><Skeleton className="h-4 w-full" /><Skeleton className="mx-auto h-4 w-4/5" /></div></div>
           <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-3"><ProjectActionPlaceholder /><Skeleton className="h-12 w-[9.5rem] max-w-full rounded-full" /></div>
@@ -100,8 +100,8 @@ function MarketingHome() {
       <JsonLd value={organizationData()} />
       <JsonLd value={faqData} />
       <section aria-labelledby="drashx-hero" className="py-7 sm:py-12 lg:py-14">
-        <div className={`${shell} grid items-center gap-8 lg:grid-cols-[1fr_1.15fr] lg:gap-12`}>
-          <div className="max-w-2xl">
+        <div className={`${shell} grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-12`}>
+          <div className="min-w-0 max-w-2xl">
             <h1 id="drashx-hero" className={heroHeadingClass}>
               {heroTitle}
             </h1>
@@ -111,7 +111,7 @@ function MarketingHome() {
             <div className="mt-6 flex flex-wrap items-center gap-2 sm:gap-3">
               <Suspense fallback={<><ProjectActionPlaceholder /><Skeleton className="h-11 w-28 max-w-full rounded-full" /></>}><ProjectAction showGuestLogin /></Suspense>
             </div>
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm leading-6 text-fg-secondary-elevated"><a href="#book-preview" className={accountSecondaryButtonClass}>Explore sample book <ArrowRight aria-hidden="true" className="size-4 shrink-0" /></a><Link href="/browse" className="inline-flex min-h-11 items-center rounded-lg px-2 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">Read without an account</Link></div>
+            <div className="mt-3 flex flex-wrap items-center gap-2 text-sm leading-6 text-fg-secondary-elevated"><a href="#book-preview" className={`${accountSecondaryButtonClass} max-w-full`}><span className="min-w-0 wrap-anywhere">Explore sample book</span> <ArrowRight aria-hidden="true" className="size-4 shrink-0" /></a><Link href="/browse" className="inline-flex min-h-11 max-w-full min-w-0 items-center wrap-anywhere rounded-lg px-2 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">Read without an account</Link></div>
             <p className="mt-2 text-xs text-fg-secondary">Your writing is yours. Editable Word export stays free.</p>
           </div>
           <MarketingHeroPhoto/>
