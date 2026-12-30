@@ -1,5 +1,6 @@
 import { publicMetadata } from "@/lib/public-page-metadata";
 import {Suspense} from "react";
+import {ProWaitlistEntry} from "./pro-waitlist-entry";
 import {LandingReferralReminder} from "@/app/components/landing-referral-reminder";
 import { annualDiscountMonths, annualEquivalentUsd, annualSavingsUsd, proPlanFeatures, proPricing } from "@/lib/plan-preview";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -86,6 +87,7 @@ export default function PricingPage() {
                 </li>
               ))}
             </ul>
+            {plan.id === "pro" && <Suspense fallback={null}><ProWaitlistEntry/></Suspense>}
           </section>
         ))}
       </div>

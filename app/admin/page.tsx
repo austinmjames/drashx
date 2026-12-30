@@ -17,6 +17,8 @@ import { ReportStateButton } from "./report-actions";
 import { adminRange,adminCohort,decodeCohortOverview } from "@/lib/admin-overview";
 import { AdminOverviewPanel } from "./overview";
 import { decodeInternalAccounts } from "@/lib/admin-internal-accounts";
+import {decodeWaitlistReport} from "@/lib/pro-waitlist";
+import {ProWaitlistSummary} from "./pro-waitlist-summary";
 import { readFeatureAnalytics } from "@/lib/admin-analytics-server";
 
 export const metadata: Metadata = { title: "Admin · DrashX", robots: { index: false, follow: false } };
@@ -45,12 +47,12 @@ async function Content({ searchParams }: Props) {
   if(!reportsTab){
     const range=adminRange(query);
     const excludeInternal=adminCohort(query);
-    const [result,internal]=await Promise.all([supabase.rpc("admin_site_overview_cohort",{p_from:range.from,p_to:range.to,p_exclude_internal:excludeInternal}),supabase.rpc("admin_internal_account_handles")]);
+    const [result,internal,waitlist]=await Promise.all([supabase.rpc("admin_site_overview_cohort",{p_from:range.from,p_to:range.to,p_exclude_internal:excludeInternal}),supabase.rpc("admin_internal_account_handles"),supabase.rpc("admin_pro_waitlist_summary")]);
     const overview=result.error?null:decodeCohortOverview(result.data,range.from,range.to,excludeInternal);
     const accounts=internal.error?null:decodeInternalAccounts(internal.data);
     // The provider cannot reliably exclude the privately flagged cohort. Never label its data external-only.
     const analytics=overview&&!excludeInternal?await readFeatureAnalytics(range.from,range.to):{status:"unconfigured" as const};
-    return <main className={pageFrame("wide")}><PageHeader title="Admin" back={{href:"/settings",label:"Back to Settings"}}/>{tabs}<AdminOverviewPanel range={range} data={overview} analytics={analytics} excludeInternal={excludeInternal} accounts={accounts}/></main>;
+    return <main className={pageFrame("wide")}><PageHeader title="Admin" back={{href:"/settings",label:"Back to Settings"}}/>{tabs}<ProWaitlistSummary report={waitlist.error?null:decodeWaitlistReport(waitlist.data)}/><AdminOverviewPanel range={range} data={overview} analytics={analytics} excludeInternal={excludeInternal} accounts={accounts}/></main>;
   }
   const {show,before:rawBefore}=query;
   const closed = show === "closed", before = typeof rawBefore === "string" && /^[1-9]\d{0,14}$/.test(rawBefore) ? Number(rawBefore) : null;

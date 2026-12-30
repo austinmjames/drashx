@@ -1,24 +1,45 @@
 /** Named theme roles map to CSS variables centrally, never arbitrary user CSS. */
-export const COVERAGE_COLORS=["blue","slate","crimson","orange","emerald","cyan","cobalt","purple","magenta","lime","teal","violet","gold"] as const;
-export type CoverageColor=(typeof COVERAGE_COLORS)[number];
+export const COVERAGE_GROUPS=[
+ {id:"bright",label:"Bright",colors:["crimson","orange","emerald","cobalt","magenta"]},
+ {id:"pastel",label:"Pastel",colors:["blue","teal","violet","gold","rose"]},
+ {id:"gray",label:"Gray",colors:["light-gray","slate","dark-gray"]},
+] as const;
+export type CoverageColor=(typeof COVERAGE_GROUPS)[number]["colors"][number];
+export const COVERAGE_COLORS:readonly CoverageColor[]=COVERAGE_GROUPS.flatMap(group=>[...group.colors]);
 export type CoverageChoice=CoverageColor|"default";
 export type CoverageLane="commentary"|"translation";
 export type ReaderCoveragePrefs={
  showCommentary:boolean;showTranslation:boolean;commentaryColor:CoverageChoice;translationColor:CoverageChoice;
 };
 export const DEFAULT_COVERAGE:ReaderCoveragePrefs={showCommentary:true,showTranslation:true,commentaryColor:"default",translationColor:"default"};
-export const COVERAGE_LABELS:Record<CoverageChoice,string>={default:"Default",blue:"Blue",slate:"Slate gray",teal:"Teal",violet:"Violet",gold:"Gold",crimson:"Crimson",orange:"Orange",emerald:"Emerald",cyan:"Cyan",cobalt:"Cobalt",purple:"Purple",magenta:"Magenta",lime:"Lime"};
+export const COVERAGE_LABELS:Record<CoverageChoice,string>={default:"Default",crimson:"Crimson",orange:"Orange",emerald:"Emerald",cobalt:"Cobalt",magenta:"Magenta",blue:"Pastel blue",teal:"Pastel mint",violet:"Pastel lavender",gold:"Pastel gold",rose:"Pastel rose","light-gray":"Light gray",slate:"Medium gray","dark-gray":"Dark gray"};
+// Older clients and existing account/local preferences may still send these three
+// retired keys. Keep the closest hue wherever possible; if it collides with an
+// explicitly chosen canonical color, move only the legacy selection.
+const LEGACY_COVERAGE_COLORS={cyan:["teal","blue"],lime:["emerald","gold"],purple:["violet","magenta"]} as const satisfies Record<string,readonly [CoverageColor,CoverageColor]>;
+type LegacyCoverageColor=keyof typeof LEGACY_COVERAGE_COLORS;
+type StoredCoverageChoice=CoverageChoice|LegacyCoverageColor;
 export function isCoverageColor(value:unknown):value is CoverageColor{return typeof value==="string"&&(COVERAGE_COLORS as readonly string[]).includes(value);}
-export function resolveCoverageColor(lane:CoverageLane,choice:CoverageChoice):CoverageColor {
- return choice==="default"?(lane==="commentary"?"blue":"slate"):choice;
+const isLegacyColor=(value:unknown):value is LegacyCoverageColor=>typeof value==="string"&&Object.hasOwn(LEGACY_COVERAGE_COLORS,value);
+const isCoverageChoice=(value:unknown):value is StoredCoverageChoice=>value==="default"||isCoverageColor(value)||isLegacyColor(value);
+export function resolveCoverageColor(lane:CoverageLane,choice:StoredCoverageChoice):CoverageColor {
+ return choice==="default"?(lane==="commentary"?"blue":"slate"):isLegacyColor(choice)?LEGACY_COVERAGE_COLORS[choice][0]:choice;
 }
-const isCoverageChoice=(value:unknown):value is CoverageChoice=>value==="default"||isCoverageColor(value);
+const canonicalChoice=(choice:StoredCoverageChoice):CoverageChoice=>isLegacyColor(choice)?LEGACY_COVERAGE_COLORS[choice][0]:choice;
+function normalizeChoices(originalCommentary:StoredCoverageChoice,originalTranslation:StoredCoverageChoice):[CoverageChoice,CoverageChoice] {
+ let commentaryColor=canonicalChoice(originalCommentary),translationColor=canonicalChoice(originalTranslation);
+ if(resolveCoverageColor("commentary",commentaryColor)===resolveCoverageColor("translation",translationColor)){
+  if(isLegacyColor(originalCommentary)&&!isLegacyColor(originalTranslation))commentaryColor=LEGACY_COVERAGE_COLORS[originalCommentary][1];
+  else if(isLegacyColor(originalTranslation)&&originalTranslation!==originalCommentary)translationColor=LEGACY_COVERAGE_COLORS[originalTranslation][1];
+  else translationColor=COVERAGE_COLORS.find(color=>color!==resolveCoverageColor("commentary",commentaryColor))!;
+ }
+ return [commentaryColor,translationColor];
+}
 export function readCoverage(value:unknown):ReaderCoveragePrefs {
  const r=value&&typeof value==="object"&&!Array.isArray(value)?value as Record<string,unknown>:{};
- const commentaryColor=isCoverageChoice(r.commentaryColor)?r.commentaryColor:DEFAULT_COVERAGE.commentaryColor;
- const initialTranslation=isCoverageChoice(r.translationColor)?r.translationColor:DEFAULT_COVERAGE.translationColor;
- const commentary=resolveCoverageColor("commentary",commentaryColor);
- const translationColor=resolveCoverageColor("translation",initialTranslation)!==commentary?initialTranslation:COVERAGE_COLORS.find(c=>c!==commentary)!;
+ const [commentaryColor,translationColor]=normalizeChoices(
+  isCoverageChoice(r.commentaryColor)?r.commentaryColor:DEFAULT_COVERAGE.commentaryColor,
+  isCoverageChoice(r.translationColor)?r.translationColor:DEFAULT_COVERAGE.translationColor);
  return {showCommentary:typeof r.showCommentary==="boolean"?r.showCommentary:DEFAULT_COVERAGE.showCommentary,
   showTranslation:typeof r.showTranslation==="boolean"?r.showTranslation:DEFAULT_COVERAGE.showTranslation,
   commentaryColor,translationColor};
@@ -26,7 +47,11 @@ export function readCoverage(value:unknown):ReaderCoveragePrefs {
 export function parseCoverage(value:unknown):ReaderCoveragePrefs|null{
  if(!value||typeof value!=="object"||Array.isArray(value))return null;
  const r=value as Record<string,unknown>,keys=Object.keys(DEFAULT_COVERAGE);
- if(Object.keys(r).length!==keys.length||!keys.every(k=>Object.hasOwn(r,k))||typeof r.showCommentary!=="boolean"||typeof r.showTranslation!=="boolean"||!isCoverageChoice(r.commentaryColor)||!isCoverageChoice(r.translationColor)||resolveCoverageColor("commentary",r.commentaryColor)===resolveCoverageColor("translation",r.translationColor))return null;
+ if(Object.keys(r).length!==keys.length||!keys.every(k=>Object.hasOwn(r,k))||typeof r.showCommentary!=="boolean"||typeof r.showTranslation!=="boolean"||!isCoverageChoice(r.commentaryColor)||!isCoverageChoice(r.translationColor))return null;
+ const sameColor=resolveCoverageColor("commentary",r.commentaryColor)===resolveCoverageColor("translation",r.translationColor);
+ // Reject duplicate native choices; a distinct pair of valid legacy choices
+ // may now converge on one hue and is migrated to two distinct visible choices.
+ if(sameColor&&(r.commentaryColor===r.translationColor||(!isLegacyColor(r.commentaryColor)&&!isLegacyColor(r.translationColor))))return null;
  return readCoverage(r);
 }
 /** A single click swaps lanes when the resolved color was already assigned. */
