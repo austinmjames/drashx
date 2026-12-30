@@ -33,9 +33,9 @@ export function StudyView({ study, passage, sheet = false, onClose }: { study: S
   useEffect(() => { heading.current?.focus({ preventScroll: true }); }, []);
   useEffect(() => {
     if (sheet) return;
-    // Near the end of a chapter the text ends above the bottom of the window, and would pull this under the header.
+    // At the top of the page this starts lower and would end below the window; near the end of a chapter the text would pull it under the header.
     const box = frame.current?.getBoundingClientRect(), top = frame.current ? parseFloat(getComputedStyle(frame.current).top) : 0;
-    if (box && box.top < top - 1) window.scrollBy({ top: box.top - top, behavior: "instant" });
+    if (box && Math.abs(box.top - top) > 1) window.scrollBy({ top: box.top - top, behavior: "instant" });
     // An open menu or dialog closes first.
     const key = (event: KeyboardEvent) => { if (event.key === "Escape" && !event.defaultPrevented && !document.querySelector(":popover-open,dialog[open]")) leave(); };
     document.addEventListener("keydown", key);
