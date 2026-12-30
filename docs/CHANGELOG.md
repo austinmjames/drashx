@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### A shorter profile editor
+AUS-239 (#574): the profile editor has fewer sections. Language, religion and interests are together under "About you". Everything that decides what others see is now one list in Privacy, "Show on my profile", including religion, bookstore and project titles, which used to be in other sections. Project names to choose from open only when project titles are on. Nothing about saved choices changes. No migration. Open: QA and release.
+
 ### Three new writing guides
 AUS-282: guides for turning sermon notes into a book, doing a Bible word study and writing a family Scripture book for grandchildren, using the approved articles, metadata and questions. Every guide now carries a "By DrashX" line. Tables stack into rows on a phone. Sitemap entries come from the guide list.
 

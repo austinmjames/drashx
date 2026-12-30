@@ -1071,7 +1071,7 @@ try{
    await g.reload();await g.getByRole("region",{name:"Contributions",exact:true}).getByText("1",{exact:true}).waitFor();assert.equal(await g.getByRole("region",{name:"Projects",exact:true}).count(),0);
    // One count hidden and another shown in the same save. An older tab changes nothing. A profile refused later keeps the count hidden and never shows the new one.
    const shownCounts=()=>serial(()=>first("select show_commentary_count commentary,show_article_count articles,show_project_count projects from private.profile_portfolios where user_id=$1",[owner]));
-   const saveProfile=p.getByRole("button",{name:"Save changes",exact:true}),bio=p.getByLabel("Bio",{exact:true}),username=p.getByRole("textbox",{name:"Username",exact:true});
+   const saveProfile=p.getByRole("button",{name:"Save changes",exact:true}),bio=p.getByRole("textbox",{name:"Bio",exact:true}),username=p.getByRole("textbox",{name:"Username",exact:true});
    const swap=async(hide,show)=>{await p.goto(base+"/profile");await p.locator("summary").filter({hasText:"Privacy"}).click();await counts.getByRole("switch",{name:hide,exact:true}).uncheck();await counts.getByRole("switch",{name:show,exact:true}).check();await bio.fill("Mixed edit "+width+hide);};
    await swap("Commentary","Articles");await serial(()=>q("update public.public_profile_drafts set status='Elsewhere '||clock_timestamp() where user_id=$1",[owner]));await saveProfile.click();await p.getByRole("alert").filter({hasText:"Your profile changed elsewhere"}).waitFor();
    assert.deepEqual(await shownCounts(),{commentary:true,articles:false,projects:false},"an older tab changed the counts");assert.equal(await bio.inputValue(),"Mixed edit "+width+"Commentary");assert(await counts.getByRole("switch",{name:"Articles",exact:true}).isChecked());
@@ -1802,31 +1802,31 @@ try{
    const c=await make(recipient,width),p=await c.newPage();p.setDefaultTimeout(20000);
    const guest=await make(null,width),g=await guest.newPage();g.setDefaultTimeout(20000);
    const status="Synthetic status "+width,bio="Private bio "+width,site="https://private-"+width+".example";
-   await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await p.getByRole("textbox",{name:"Name",exact:true}).fill("Visibility fixture");await p.getByLabel("Bio",{exact:true}).fill(bio);
-   await p.getByText("More profile details",{exact:true}).click();await p.getByRole("textbox",{name:"Status update",exact:true}).fill(status);
+   await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await p.getByRole("textbox",{name:"Name",exact:true}).fill("Visibility fixture");await p.getByRole("textbox",{name:"Bio",exact:true}).fill(bio);
+   await p.getByText("About you",{exact:true}).click();await p.getByRole("textbox",{name:"Status update",exact:true}).fill(status);
    await p.getByText("Websites",{exact:true}).click();await p.getByRole("textbox",{name:"Author website",exact:true}).fill(site);
-   const bookstore="https://bookstore-"+width+".example/";const bookSwitch=p.getByRole("switch",{name:"Show bookstore on my public profile",exact:true});await p.getByRole("textbox",{name:"Bookstore",exact:true}).fill(bookstore);assert(!await bookSwitch.isChecked());
+   const bookstore="https://bookstore-"+width+".example/";const bookSwitch=p.getByRole("switch",{name:"Bookstore",exact:true});await p.getByRole("textbox",{name:"Bookstore",exact:true}).fill(bookstore);
    await p.getByText("Privacy",{exact:true}).click();
-   const section=p.getByRole("group",{name:"Public profile details",exact:true});
-   const switchStatus=section.getByRole("switch",{name:"Status update",exact:true}),switchBio=section.getByRole("switch",{name:"Show bio on my public profile",exact:true}),switchFollowers=section.getByRole("switch",{name:"Follower count",exact:true}),switchFollowing=section.getByRole("switch",{name:"Following count",exact:true});
+   const section=p.getByRole("group",{name:"Show on my profile",exact:true});
+   const switchStatus=section.getByRole("switch",{name:"Status update",exact:true}),switchBio=section.getByRole("switch",{name:"Bio",exact:true}),switchFollowers=section.getByRole("switch",{name:"Follower count",exact:true}),switchFollowing=section.getByRole("switch",{name:"Following count",exact:true});
    // What others would see is asked only once there are others (#654).
    const choose=mode=>p.getByRole("radio",{name:mode,exact:true}).check({force:true});
    assert.equal(await section.count(),0,"public details shown for a private profile");assert.equal(await p.getByRole("group",{name:"Public counts",exact:true}).count(),0);
    await choose("Public");await section.waitFor();await choose("Private");await section.waitFor({state:"hidden"});await choose("Unlisted");
-   assert(!await switchStatus.isChecked());assert(!await switchBio.isChecked());assert(!await switchFollowers.isChecked());assert(!await switchFollowing.isChecked());
+   assert(!await bookSwitch.isChecked());assert(!await switchStatus.isChecked());assert(!await switchBio.isChecked());assert(!await switchFollowers.isChecked());assert(!await switchFollowing.isChecked());
    await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
    const hidden=(await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data;
    assert.equal(hidden.bio,"");assert.equal(hidden.status,"");assert.equal(hidden.author_url,"");assert.equal(hidden.bookstore_url,"");assert.equal(hidden.followers_count,null);assert.equal(hidden.following_count,null);
    await serial(()=>actor(owner,()=>q("select public.set_profile_follow($1,true)",[handle])));
    await serial(()=>actor(recipient,()=>q("select public.set_profile_follow($1,true)",[ownerHandle])));
-   await p.goto(base+"/profile");await p.getByText("Websites",{exact:true}).click();await bookSwitch.check();await p.locator("#profile-preview").getByRole("link",{name:"Bookstore",exact:true}).waitFor();await p.getByText("Privacy",{exact:true}).click();await switchStatus.check();await switchFollowers.check();
+   await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await bookSwitch.check();await p.locator("#profile-preview").getByRole("link",{name:"Bookstore",exact:true}).waitFor();await switchStatus.check();await switchFollowers.check();
    await p.locator("#profile-preview").getByText(status,{exact:true}).waitFor();
    await p.locator("#profile-preview").getByText("Follower",{exact:true}).waitFor();assert.equal(await p.locator("#profile-preview").getByText("Following",{exact:true}).count(),0);
    await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
    const selected=(await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data;
    assert.equal(selected.status,status);assert.equal(selected.bio,"");assert.equal(selected.author_url,"");assert.equal(selected.bookstore_url,bookstore);assert.equal(selected.followers_count,1);assert.equal(selected.following_count,null);
    await g.goto(base+"/people/"+handle);await g.getByRole("heading",{name:"Visibility fixture",exact:true}).waitFor();await g.getByText(status,{exact:true}).waitFor();assert.equal(await g.getByRole("link",{name:"Bookstore",exact:true}).getAttribute("href"),bookstore);assert(!(await g.content()).includes(bio));assert(!(await g.content()).includes(site));
-   await p.goto(base+"/profile");await p.getByText("Websites",{exact:true}).click();await bookSwitch.uncheck();await p.getByText("Privacy",{exact:true}).click();await switchStatus.uncheck();await switchFollowers.uncheck();await switchFollowing.check();
+   await p.goto(base+"/profile");await p.getByText("Privacy",{exact:true}).click();await bookSwitch.uncheck();await switchStatus.uncheck();await switchFollowers.uncheck();await switchFollowing.check();
    await p.getByRole("button",{name:"Save changes",exact:true}).click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
    const refreshed=(await serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle])))).data;
    assert.equal(refreshed.status,"");assert.equal(refreshed.bookstore_url,"");assert.equal(refreshed.followers_count,null);assert.equal(refreshed.following_count,1);
@@ -1856,9 +1856,9 @@ try{
     const reader=await make(owner,width),r=await reader.newPage();r.setDefaultTimeout(20000);
     const spectator=await make(viewer,width),v=await spectator.newPage();v.setDefaultTimeout(20000);
     const guest=await make(null,width),g=await guest.newPage();g.setDefaultTimeout(20000);
-    await p.goto(base+"/profile");await p.getByRole("textbox",{name:"Name",exact:true}).fill("Synthetic Collaborator");await p.getByLabel("Bio",{exact:true}).fill(sample);
+    await p.goto(base+"/profile");await p.getByRole("textbox",{name:"Name",exact:true}).fill("Synthetic Collaborator");await p.getByRole("textbox",{name:"Bio",exact:true}).fill(sample);
     await p.getByText("Privacy",{exact:true}).click();
-    const projectBox=p.getByRole("switch",{name:"Show my bio to project collaborators",exact:true}),publicBox=p.getByRole("switch",{name:"Show bio on my public profile",exact:true});
+    const projectBox=p.getByRole("switch",{name:"Show my bio to project collaborators",exact:true}),publicBox=p.getByRole("switch",{name:"Bio",exact:true});
     assert(!await projectBox.isChecked());assert.equal(await publicBox.count(),0);await projectBox.check();
     await p.getByRole("region",{name:"Project collaborator bio preview",exact:true}).getByText(sample,{exact:true}).waitFor();
     assert.equal(await p.locator("#profile-preview").getByText(sample,{exact:true}).count(),1);
@@ -2431,7 +2431,7 @@ try{
    now=await identity();assert.equal(now.public_name,chosen);assert.equal(now.collaboration_name,"Someone");
    // Names that already differ stay so through other edits, until their owner asks for one.
    await p.goto(base+"/profile");const one=p.getByRole("switch",{name:"Collaborators see “Someone”. Use this name instead",exact:true});assert.equal(await field.inputValue(),chosen);assert(!await one.isChecked());
-   await p.getByLabel("Bio",{exact:true}).fill("Unrelated edit "+width);await saveProfile.click();await p.waitForURL(u=>u.pathname==="/profile/view");now=await identity();assert.equal(now.public_name,chosen);assert.equal(now.collaboration_name,"Someone");
+   await p.getByRole("textbox",{name:"Bio",exact:true}).fill("Unrelated edit "+width);await saveProfile.click();await p.waitForURL(u=>u.pathname==="/profile/view");now=await identity();assert.equal(now.public_name,chosen);assert.equal(now.collaboration_name,"Someone");
    await p.goto(base+"/profile");await one.check();if(process.env.DRASHX_IDENTITY_SHOTS){await saveProfile.waitFor();await p.screenshot({path:process.env.DRASHX_IDENTITY_SHOTS+`/differ-${width}.png`});}await saveProfile.click();await p.waitForURL(u=>u.pathname==="/profile/view");now=await identity();assert.equal(now.public_name,chosen);assert.equal(now.collaboration_name,chosen);
    await p.goto(base+"/profile");await field.waitFor();assert.equal(await one.count(),0);assert.equal(await p.getByRole("switch",{name:/collaborators/i}).filter({hasText:"name"}).count(),0);
    if(process.env.DRASHX_IDENTITY_SHOTS)await p.screenshot({path:process.env.DRASHX_IDENTITY_SHOTS+`/name-${width}.png`});
