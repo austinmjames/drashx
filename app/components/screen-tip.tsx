@@ -1,45 +1,85 @@
 "use client";
 
-import { Lightbulb, X } from "lucide-react";
-import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { actionButtonClass } from "@/app/components/action-button";
-import { closeTip, hideAllTips, markTipSeen, type TipScreen } from "@/lib/screen-tips";
+import { hideAllTips, markTipsSeen, tipsWanted, tipSteps, type TipScreen } from "@/lib/screen-tips";
 
-const tips: Record<TipScreen, { text: string; guide?: string }> = {
-  reader: { text: "Select a verse to open commentary.", guide: "/help/user-guide" },
-  map: { text: "Drag to move the map and scroll or pinch to zoom. Select a place for its verses." },
-  timeline: { text: "Search for an event, a person or a year. Open an event for its details and sources." },
-  project: { text: "Select a verse to write commentary.", guide: "/guides/write-a-verse-by-verse-commentary" },
-};
-const leaving = new Map<TipScreen, ReturnType<typeof setTimeout>>();
-const quiet = "inline-flex min-h-11 items-center text-sm text-fg-secondary underline underline-offset-4 hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring";
+const usable = (node: Element) => node.getClientRects().length > 0 && !node.closest("[inert]");
+/** The page's top bar and, on a phone, its bottom bar are not free space. */
+function frame() {
+  const top = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+  return { top: Math.max(0, top) + 4, bottom: innerHeight - (innerWidth < 768 ? 88 : 12) };
+}
+function targetOf(selector: string) {
+  const all = [...document.querySelectorAll(selector)].filter(usable), view = frame();
+  return all.find(node => { const box = node.getBoundingClientRect(); return box.top >= view.top && box.bottom <= view.bottom; }) ?? all[0] ?? null;
+}
 
-/** One hint in the page itself, so it never covers a control. Hidden by the stylesheet unless this device still has to see it. */
-export function ScreenTip({ screen, className = "" }: { screen: TipScreen; className?: string }) {
-  const card = useRef<HTMLElement>(null), { text, guide } = tips[screen];
+/** Short steps on the first visit, each pointing at its control. The page stays usable: nothing is dimmed, blocked or moved. */
+export function ScreenTip({ screen }: { screen: TipScreen }) {
+  const card = useRef<HTMLElement>(null), arrow = useRef<HTMLSpanElement>(null), [run, setRun] = useState<{ steps: number[]; at: number } | null>(null);
+  const steps = tipSteps[screen], step = run && steps[run.steps[run.at]];
   useEffect(() => {
-    const node = card.current;
-    if (!node) return;
-    clearTimeout(leaving.get(screen));
-    let seen = false;
-    // A link into the middle of a page can open below the tip. It counts once it was on screen.
-    const watch = new IntersectionObserver(entries => { if (entries.some(entry => entry.isIntersecting)) { seen = true; markTipSeen(screen); watch.disconnect(); } });
-    watch.observe(node);
-    return () => { watch.disconnect(); if (seen) leaving.set(screen, setTimeout(() => closeTip(screen), 0)); };
-  }, [screen]);
-  // The focus goes on to what comes after the tip.
-  function close(change: () => void) {
-    const next = [...document.querySelectorAll<HTMLElement>("main a[href],main button,main input,main [tabindex='0']")].find(item => card.current && !card.current.contains(item) && (card.current.compareDocumentPosition(item) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0 && item.getClientRects().length > 0 && !item.closest("[inert]"));
-    change(); next?.focus({ preventScroll: true });
-  }
-  return <aside ref={card} data-tip={screen} data-nosnippet="" aria-label="Tip" className={className}>
-    <div className="flex min-w-0 items-start gap-2 rounded-2xl bg-md-surface-container ps-3">
-      <Lightbulb aria-hidden="true" strokeWidth={1.5} className="mt-3 size-5 shrink-0 text-fg-secondary" />
-      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-4"><p className="pt-2.5 text-sm sm:pb-2.5 leading-6 text-fg-primary">{text}</p>
-        {guide && <Link prefetch={false} href={guide} className={quiet}>Guide</Link>}
-        <button type="button" onClick={() => close(hideAllTips)} className={quiet}>Hide all tips</button></div>
-      <button type="button" aria-label="Dismiss tip" title="Dismiss tip" onClick={() => close(() => closeTip(screen))} className={actionButtonClass("quiet", true)}><X aria-hidden="true" strokeWidth={1.5} className="size-5" /></button>
-    </div>
+    // After the page has settled, so no tip shows over a loading screen.
+    const timer = setTimeout(() => {
+      const found = tipsWanted(screen) ? steps.flatMap((item, index) => targetOf(item.target) ? [index] : []) : [];
+      setRun(found.length ? { steps: found, at: 0 } : null);
+    }, 700);
+    return () => clearTimeout(timer);
+  }, [screen, steps]);
+
+  const end = useCallback((target?: Element | null) => {
+    if (target instanceof HTMLElement && card.current?.contains(document.activeElement)) (target.matches("a,button,input") ? target : target.querySelector<HTMLElement>("input,button"))?.focus({ preventScroll: true });
+    setRun(null);
+  }, []);
+  const next = useCallback(() => {
+    if (!run) return;
+    if (run.at + 1 === run.steps.length) return end(targetOf(steps[run.steps[run.at]].target));
+    const target = targetOf(steps[run.steps[run.at + 1]].target), view = frame(), box = target?.getBoundingClientRect();
+    if (box && (box.top < view.top || box.bottom > view.bottom)) target?.scrollIntoView({ block: "center" });
+    setRun({ ...run, at: run.at + 1 });
+  }, [end, run, steps]);
+
+  useEffect(() => {
+    const panel = card.current;
+    if (!panel || !step) return;
+    let target = targetOf(step.target), waiting = 0;
+    function place() {
+      waiting = 0;
+      if (!panel || !step) return;
+      if (!target?.isConnected || !usable(target)) target = targetOf(step.target);
+      const box = target?.getBoundingClientRect(), view = frame();
+      if (!box || !box.width || box.bottom < view.top || box.top > view.bottom) { panel.style.visibility = "hidden"; return; }
+      const { width, height } = panel.getBoundingClientRect(), page = document.documentElement.clientWidth, gap = 12;
+      const above = box.bottom + gap + height > view.bottom && box.top - gap - height >= view.top;
+      const middle = box.left + Math.min(box.width, 320) / 2, left = Math.max(12, Math.min(page - width - 12, middle - 40));
+      panel.style.left = `${left}px`;
+      panel.style.top = `${above ? box.top - gap - height : box.bottom + gap}px`;
+      panel.dataset.side = above ? "above" : "below";
+      if (arrow.current) arrow.current.style.left = `${Math.max(16, Math.min(width - 28, middle - left - 6))}px`;
+      panel.style.visibility = "visible";
+      markTipsSeen(screen);
+    }
+    const later = () => { waiting ||= requestAnimationFrame(place); };
+    // Using the control itself also moves on.
+    const used = (event: MouseEvent) => { if (event.target instanceof Node && target?.contains(event.target)) next(); };
+    const size = new ResizeObserver(later);
+    size.observe(panel); size.observe(document.body);
+    later();
+    addEventListener("scroll", later, true); addEventListener("resize", later); document.addEventListener("click", used);
+    return () => { cancelAnimationFrame(waiting); size.disconnect(); removeEventListener("scroll", later, true); removeEventListener("resize", later); document.removeEventListener("click", used); };
+  }, [next, screen, step]);
+
+  if (!run || !step) return null;
+  const last = run.at + 1 === run.steps.length, close = () => end(targetOf(step.target));
+  return <aside ref={card} data-tip={screen} data-nosnippet="" aria-label="Tip" style={{ visibility: "hidden" }} onKeyDown={event => { if (event.key === "Escape") { event.stopPropagation(); close(); } }}
+    className="group/tip fixed z-25 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-border-control bg-md-dialog p-2 ps-4 text-fg-primary shadow-lg print:hidden">
+    <span ref={arrow} aria-hidden="true" className="absolute size-3 rotate-45 border-border-control bg-md-dialog group-data-[side=above]/tip:-bottom-[7px] group-data-[side=above]/tip:border-r group-data-[side=above]/tip:border-b group-data-[side=below]/tip:-top-[7px] group-data-[side=below]/tip:border-t group-data-[side=below]/tip:border-l" />
+    <div className="flex items-center justify-between"><p className="text-xs text-fg-secondary tabular-nums">{run.at + 1} of {run.steps.length}</p>
+      <button type="button" aria-label="Dismiss tips" title="Dismiss tips" onClick={close} className={actionButtonClass("quiet", true)}><X aria-hidden="true" strokeWidth={1.5} className="size-4" /></button></div>
+    <p role="status" className="pe-2 text-sm leading-6">{step.text}</p>
+    <div className="mt-1 flex items-center justify-between"><button type="button" onClick={() => { hideAllTips(); close(); }} className="min-h-11 text-sm text-fg-secondary hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">Hide all tips</button>
+      <button type="button" onClick={next} className={actionButtonClass("tonal")}>{last ? "Done" : "Next"}</button></div>
   </aside>;
 }

@@ -1,11 +1,11 @@
-// First-visit tips: what is kept, and that the script before the first paint agrees with it (AUS-299).
+// First-visit tips: what is kept on the device, and the steps (AUS-299).
 import assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
-import {runInNewContext} from "node:vm";
-import {parseSeenTips,screenTipsInitScript,screenTipsKey,tipScreens,tipsLeft} from "../lib/screen-tips";
-const early=(raw:string|null|undefined)=>{const dataset:Record<string,string>={};runInNewContext(screenTipsInitScript(),{document:{documentElement:{dataset}},localStorage:{getItem(key:string){assert.equal(key,screenTipsKey);if(raw===undefined)throw Error("blocked");return raw;}}});return dataset.tips;};
-for(const raw of [null,"","{","null","[]",'{"seenGuides":"reader"}','{"seenGuides":["reader"]}','{"seenGuides":["map","nothing","timeline"],"hideAllGuides":false}','{"seenGuides":[],"hideAllGuides":true}','{"seenGuides":["reader","map","timeline","project"]}'])assert.equal(early(raw),tipsLeft(parseSeenTips(raw)),String(raw));
-assert.equal(early(undefined),tipScreens.join(" "),"blocked storage still shows them");assert.equal(tipsLeft(parseSeenTips('{"seenGuides":["reader"]}')),"map timeline project","one tip never closes another");
-const css=readFileSync("app/globals.css","utf8");for(const screen of tipScreens)assert(css.includes(`[data-tips~="${screen}"] [data-tip="${screen}"]`));
-assert(readFileSync("app/layout.tsx","utf8").includes("screenTipsInitScript()"));
+import {hideAllTips,markTipsSeen,parseSeenTips,resetTips,tipScreens,tipsWanted,tipSteps} from "../lib/screen-tips";
+const none={seenGuides:[],hideAllGuides:false};
+for(const raw of [null,"","{","null","[]",'{"seenGuides":"reader"}','{"seenGuides":["nothing"],"hideAllGuides":"yes"}'])assert.deepEqual(parseSeenTips(raw),none,String(raw));
+let kept:string|null=null;Object.assign(globalThis,{localStorage:{getItem:()=>kept,setItem:(_:string,value:string)=>{kept=value;}}});
+markTipsSeen("map");markTipsSeen("map");assert.deepEqual(parseSeenTips(kept).seenGuides,["map"]);assert.deepEqual(tipScreens.filter(tipsWanted),["reader","timeline","project"],"one screen never closes another");
+hideAllTips();assert.deepEqual(tipScreens.filter(tipsWanted),[]);assert.deepEqual(parseSeenTips(kept).seenGuides,["map"]);resetTips();assert.deepEqual(tipScreens.filter(tipsWanted),[...tipScreens]);
+Object.assign(globalThis,{localStorage:{getItem(){throw Error("blocked");},setItem(){throw Error("blocked");}}});markTipsSeen("reader");assert(!tipsWanted("reader"),"blocked storage lasts for the page");
+for(const steps of Object.values(tipSteps)){assert(steps.length>1&&steps.length<=4);for(const step of steps)assert(step.text.length<=60&&step.text.endsWith(".")&&step.target.startsWith("main "));}
 console.log("Screen tips PASS");

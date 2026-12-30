@@ -89,7 +89,7 @@ try{
    assert.equal(inviteWrites,0);
    // A new project has its own welcome; the first-visit tip waits for the next one (AUS-299).
    assert.equal(await page.locator("[data-tip]").count(),0);
-   {const later=await c.newPage();later.setDefaultTimeout(15000);await later.goto(base+`/projects/starter-${width}/commentary/job/2`);await later.locator('[data-tip="project"]').getByText("Select a verse to write commentary.").waitFor();await later.getByRole("button",{name:"Open commentary for Job 2:1",exact:true}).waitFor();await later.bringToFront();await later.waitForTimeout(600);if(process.env.DRASHX_SHOTS)await later.screenshot({path:`${process.env.DRASHX_SHOTS}/tip-project-${width}.png`});await later.close();}
+   {const later=await c.newPage();later.setDefaultTimeout(15000);await later.goto(base+`/projects/starter-${width}/commentary/job/2`);await later.getByRole("button",{name:"Open commentary for Job 2:1",exact:true}).waitFor();await later.bringToFront();await later.locator('[data-tip="project"]').getByText("Select a verse number to write commentary.").waitFor();await later.waitForTimeout(300);if(process.env.DRASHX_SHOTS)await later.screenshot({path:`${process.env.DRASHX_SHOTS}/tip-project-${width}.png`});await later.close();}
    if(width===1280){
     await page.goto(base+"/projects/new");
     await page.getByLabel("Project name",{exact:true}).fill("Do not create");
