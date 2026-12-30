@@ -3,7 +3,7 @@ import {encyclopediaEntry,encyclopediaIdFromSlug,encyclopediaHref} from "@/lib/e
 import { PageHeader } from "@/app/components/page-header";
 import { DisclosureSummary } from "@/app/components/disclosure-summary";
 import { pageFrame } from "@/app/components/page-frame";
-import { noindexPublicMetadata, unavailablePublicMetadata } from "@/lib/public-page-metadata";
+import { noindexPublicMetadata, publicMetadata, unavailablePublicMetadata } from "@/lib/public-page-metadata";
 import {actionButtonClass} from "@/app/components/action-button";
 import {Suspense} from "react";
 import {researchNameLabel,researchReferenceLabel} from "@/lib/research-display";
@@ -15,6 +15,7 @@ import {Skeleton} from "@/app/components/skeleton";
 import {readResearchEntity,researchCatalog} from "@/lib/research-entity-catalog";
 import {additionalJerusalemPoint,jerusalemCoordinateSource} from "@/lib/research-maps";
 import {entityHref,entityIdFromSlug} from "@/lib/research-entities";
+import {isIndexableResearch} from "@/lib/indexable-research";
 import {findCatalogBook} from "@/lib/scripture";
 import {readerBookName} from "@/lib/reader-names";
 import {loadAccountShell} from "@/lib/account-shell";
@@ -28,6 +29,8 @@ export async function generateMetadata({params}:Props){
  const entity=readResearchEntity(entityIdFromSlug(slug));
  if(!entity)return unavailablePublicMetadata("Biblical entity unavailable · DrashX");
  const name=researchNameLabel(entity.name);
+ const about=encyclopediaEntry(entity.id)?.claims[0]?.text;
+ if(about&&isIndexableResearch(entityHref(entity.id)))return publicMetadata(name+" in the Bible · DrashX",about,entityHref(entity.id));
  return noindexPublicMetadata(name+" · DrashX", "Explore public biblical references for "+name+".",entityHref(entity.id));
 }
 async function Content({params,searchParams}:Props){
