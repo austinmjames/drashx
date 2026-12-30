@@ -56,7 +56,7 @@ export function MarketingWorkflow(){
     <ol className="mb-10 grid grid-cols-2 gap-2 sm:mb-14 sm:gap-4 lg:grid-cols-4">
       {steps.map(({Icon,title,description},i)=><li key={title} className="min-w-0 border-t border-border-subtle p-4 sm:p-5">
         <div className="flex items-center justify-between"><Icon className="size-5 text-fg-primary" aria-hidden="true"/><span className="text-xs font-semibold text-fg-secondary">0{i+1}</span></div>
-        <h3 className="mt-4 text-lg font-semibold">{title}</h3><p className="mt-1 text-sm leading-6 text-fg-secondary">{description}</p>
+        <h3 className="mt-4 text-lg font-semibold wrap-anywhere">{title}</h3><p className="mt-1 text-sm leading-6 wrap-anywhere text-fg-secondary">{description}</p>
       </li>)}
     </ol>
     <div className="grid items-center gap-7 border-t border-border-subtle px-2 py-9 sm:px-6 sm:py-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
@@ -86,14 +86,14 @@ export function MarketingBookSample(){
    <h2 id="book-preview-title" className="font-display text-balance text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">See what your notes can become.</h2>
    <p className="mt-3 text-base leading-7 text-fg-secondary">Explore this sample study edition of Job. Turn the pages to see Scripture, commentary, footnotes, maps and timelines in a finished book layout.</p>
   </div>
-  <div className="grid min-w-0 gap-3 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:items-center lg:gap-5">
-   <div className="min-w-0 lg:self-center"><details className="lg:hidden rounded-2xl border border-border-subtle px-3"><DisclosureSummary>See the original sample note</DisclosureSummary><SampleNote/></details><div className="hidden lg:block rounded-2xl border border-border-subtle p-4"><SampleNote/></div></div>
+  <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] lg:items-center lg:gap-5">
+   <div className="min-w-0 lg:self-center"><details className="lg:hidden min-w-0 rounded-2xl border border-border-subtle px-3"><DisclosureSummary>See the original sample note</DisclosureSummary><SampleNote/></details><div className="hidden lg:block rounded-2xl border border-border-subtle p-4"><SampleNote/></div></div>
    <MarketingStudyBook/>
   </div>
  </section>;
 }
 
-function SampleNote(){return <div className="grid gap-2 py-2 text-sm leading-relaxed">
+function SampleNote(){return <div className="grid min-w-0 gap-2 py-2 text-sm leading-relaxed wrap-anywhere">
  <p className="font-medium text-fg-secondary">From a verse-linked note · Job 25:1</p>
  <p className="font-semibold">Collapse of Cycle 3</p>
  <p>Bildad&apos;s third speech shrinks to just six short verses&mdash;and Zophar never speaks at all! The crumbling poetic structure mirrors the intellectual exhaustion of the friends&apos; formula.</p>

@@ -1,4 +1,4 @@
-import { BookOpen, SquarePen, FileText, Languages, Layers, Mail, Scale, ScrollText, Shield, Tag } from "lucide-react";
+import { BookOpen, NotebookPen, SquarePen, FileText, Languages, Layers, Mail, Scale, ScrollText, Shield, Tag } from "lucide-react";
 import Link from "next/link";
 import { AnalyticsPreferences } from "./analytics-preferences";
 import { PUBLIC_SUPPORT_MAILTO } from "@/lib/public-support";
@@ -16,6 +16,7 @@ const links = [
   { href: "/for/authors", label: "For authors", icon: SquarePen },
   { href: "/for/translators", label: "For translators", icon: Languages },
   { href: "/for/readers", label: "For readers", icon: BookOpen },
+  { href: "/guides", label: "Writing guides", icon: NotebookPen },
   { href: "/pricing", label: "Pricing", icon: Tag },
   { href: "/changelog", label: "Changelog", icon: ScrollText },
   { href: "/legal/terms", label: "Terms of Service", icon: Scale },
