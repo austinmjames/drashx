@@ -24,3 +24,21 @@ export function authReturnFromUrl(params:URLSearchParams):string{
  const selected=values.length?values:params.getAll("returnTo");
  return selected.length===1?safeInternalReturn(selected[0])??"/projects":"/projects";
 }
+
+// The email template sends the token only to the configured site. RedirectTo
+// carries the original callback URL as data, never as a navigation target.
+export function confirmationReturn(url: URL): string {
+  const params = url.searchParams;
+  if (!params.has("redirect_to")) return authReturnFromUrl(params);
+  const values = params.getAll("redirect_to");
+  if (values.length !== 1 || params.has("next") || params.has("returnTo")) return "/projects";
+  try {
+    const callback = new URL(values[0]);
+    if (callback.origin === url.origin && callback.pathname === "/auth/confirm") {
+      return authReturnFromUrl(callback.searchParams);
+    }
+  } catch {
+    // Malformed destinations cannot change where the user signs in.
+  }
+  return "/projects";
+}

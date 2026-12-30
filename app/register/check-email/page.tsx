@@ -20,7 +20,7 @@ export default function CheckEmailPage(props: Props) {
   return <main className={pageFrame("narrow")}>
     <PageHeader title="Confirm your email" />
     <p className="leading-6 text-fg-secondary">
-      Open the link in the email from DrashX. Check spam if you don’t see it.
+      Before you log in, open the confirmation link in the email from DrashX. Check spam if you don’t see it.
     </p>
     <Suspense fallback={<div className="grid w-full gap-3" aria-busy="true"><Skeleton className="h-12 w-48" /><Skeleton className="h-11 w-44" /></div>}>
       <CheckEmailLinks {...props} />

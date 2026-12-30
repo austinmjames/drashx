@@ -1,5 +1,5 @@
 import { pageFrame } from "@/app/components/page-frame";
-import { noindexPublicMetadata } from "@/lib/public-page-metadata";
+import { publicMetadata } from "@/lib/public-page-metadata";
 import { SearchField } from "@/app/components/search-field";
 import type { Metadata } from "next";
 import Form from "next/form";
@@ -17,7 +17,7 @@ import { CollectionFilter } from "../collection-filter";
 import { loadOpeningTradition } from "@/lib/timeline-religion-server";
 import { collectionForTradition, hasRelatedCollectionData, parseRelatedCollection, relatedCollectionLabel, relatedTraditions, type RelatedCollection } from "@/lib/related-passage-collection";
 
-export const metadata: Metadata = noindexPublicMetadata("Topics · DrashX", "Explore Scripture topics and associated passages.", "/research/topics");
+export const metadata: Metadata = publicMetadata("Bible verses by topic · DrashX", "Browse Scripture passages by subject, from faith and prayer to justice, grief and wisdom.", "/research/topics");
 type Props = { searchParams: Promise<{ q?: string | string[]; group?: string | string[]; collection?: string | string[] }> };
 
 export default function Page({ searchParams }: Props) {

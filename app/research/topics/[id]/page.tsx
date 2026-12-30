@@ -1,5 +1,5 @@
 import { pageFrame } from "@/app/components/page-frame";
-import { noindexPublicMetadata, unavailablePublicMetadata } from "@/lib/public-page-metadata";
+import { noindexPublicMetadata, publicMetadata, unavailablePublicMetadata } from "@/lib/public-page-metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -10,7 +10,9 @@ import { PageHeader } from "@/app/components/page-header";
 import { Skeleton } from "@/app/components/skeleton";
 import { loadAccountShell } from "@/lib/account-shell";
 import { filterTopicPassages, topicDirectoryBack, topicDirectoryIds } from "@/lib/topic-directory";
-import { parseSpan } from "@/lib/related-passages";
+import { parseSpan, spanLabel } from "@/lib/related-passages";
+import { isIndexableResearch } from "@/lib/indexable-research";
+import { findCatalogBook } from "@/lib/scripture";
 import { findTopic } from "@/lib/related-passages-server";
 import { CollectionFilter } from "../../collection-filter";
 import { loadOpeningTradition } from "@/lib/timeline-religion-server";
@@ -21,7 +23,12 @@ type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ q?: stri
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const topic=findTopic((await params).id);
  if(!topic)return unavailablePublicMetadata("Topic unavailable · DrashX");
- return noindexPublicMetadata(topic.label+" · DrashX","Explore Scripture passages about "+topic.label+".","/research/topics/"+encodeURIComponent(topic.id));
+ const path="/research/topics/"+encodeURIComponent(topic.id);
+ if(isIndexableResearch(path)){
+  const [first,second]=topic.passages.flatMap(text=>{const at=parseSpan(text),book=at&&findCatalogBook(at.osis);return at&&book?[spanLabel(at,book.title)]:[];});
+  return publicMetadata("Bible verses about "+topic.label.toLowerCase()+" · DrashX",`Read ${topic.passages.length} Bible passages about ${topic.label.toLowerCase()}, including ${first} and ${second}.`,path);
+ }
+ return noindexPublicMetadata(topic.label+" · DrashX","Explore Scripture passages about "+topic.label+".",path);
 }
 
 export default function Page({ params, searchParams }: Props) {

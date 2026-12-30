@@ -4,4 +4,7 @@ for(const status of [0,429,500,502,503,504])assert.equal(loginFailure({status}),
 assert.equal(loginFailure({name:"AuthRetryableFetchError"}),"unavailable");
 assert.equal(loginFailure(null),"unavailable");
 for(const status of [400,401,403,404,422])assert.equal(loginFailure({status}),"credentials");
+assert.equal(loginFailure({status:400,code:"email_not_confirmed"}),"unconfirmed");
+assert.equal(loginFailure({status:400,code:"invalid_credentials"}),"credentials");
+assert.equal(loginFailure({status:429,code:"email_not_confirmed"}),"unavailable");
 console.log("Login feedback keeps account-specific failures generic and distinguishes provider interruptions.");

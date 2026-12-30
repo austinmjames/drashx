@@ -6,7 +6,7 @@ import { Download } from "lucide-react";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 export const metadata: Metadata = publicMetadata("Import guide · DrashX", "Download the exact DrashX commentary and custom translation CSV templates and learn how to prepare verse-linked writing.", "/help/import-guide");
 const fields=[
- ["book_osis, chapter, verse","Required. Exact case-sensitive canonical book code (Gen, Matt, 1Sam), and positive numbers in the source file’s selected numbering."],
+ ["book_osis, chapter, verse","Required. Exact case-sensitive canonical book code (Gen, Exod, 1Sam), and positive numbers in the source file’s selected numbering."],
  ["end_verse","Commentary only; optional later verse in the same chapter. Every intermediate verse must resolve unambiguously."],
  ["title","Optional for notes; required for callouts. Up to 200 characters."],
  ["commentary / translation","Required plain text, up to 20,000 characters. Hebrew, Greek, and other Unicode text is preserved."],

@@ -1,4 +1,5 @@
 import { guidePath, guides } from "@/lib/guides";
+import { indexableResearchPaths } from "@/lib/indexable-research";
 import { LEGAL_DOCUMENTS } from "@/lib/legal";
 import { absoluteUrl, publicSitemapPaths } from "@/lib/public-seo";
 import { publicBooks } from "@/lib/scripture";
@@ -8,7 +9,7 @@ const urlLimit = 1_000;
 type Entry = { path: string; lastmod: string };
 
 export const sitemapFiles = [
-  "/sitemap-pages.xml", "/sitemap-tanakh.xml", "/sitemap-new-testament.xml", "/sitemap-book-of-mormon.xml", "/sitemap-quran.xml", "/sitemap-additional-texts.xml",
+  "/sitemap-pages.xml", "/sitemap-tanakh.xml", "/sitemap-new-testament.xml", "/sitemap-book-of-mormon.xml", "/sitemap-quran.xml", "/sitemap-additional-texts.xml", "/sitemap-research.xml",
 ] as const;
 type SitemapFile = (typeof sitemapFiles)[number];
 
@@ -29,6 +30,7 @@ const pageDates = {
 } as const;
 const browseLastmod = "2026-12-15";
 const chapterLastmod = "2026-12-15";
+const researchLastmod = "2026-12-30";
 
 export function sitemapEntries(file: SitemapFile): Entry[] {
   if (file === "/sitemap-pages.xml") {
@@ -39,6 +41,7 @@ export function sitemapEntries(file: SitemapFile): Entry[] {
     const writing = guides.map(guide => ({ path: guidePath(guide.slug), lastmod: guide.published }));
     return [...staticPages, ...writing, ...legal, ...browse];
   }
+  if (file === "/sitemap-research.xml") return indexableResearchPaths.map(path => ({ path, lastmod: researchLastmod }));
   if (file === "/sitemap-additional-texts.xml") {
     const core=new Set(["tanakh","nt","quran","book-of-mormon"]);
     return publicBooks().filter(book=>!core.has(book.work)).flatMap(book=>book.chapters.map(chapter=>({path:`/read/${book.slug}/${chapter}`,lastmod:"2026-12-28"})));
