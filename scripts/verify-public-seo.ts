@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import robots from "../app/robots";
 import { sitemapEntries, sitemapFiles, sitemapIndexResponse, sitemapResponse } from "../lib/sitemap";
+import { guidePath, guides } from "../lib/guides";
 import { LEGAL_DOCUMENTS } from "../lib/legal";
 import { resolveBrowsePath } from "../lib/library";
 import { chapterSeo, homeTitle, homeDescription, homeShareImage, homeShareAlt, publicMetadata, organizationData, websiteData } from "../lib/public-seo";
@@ -13,7 +14,7 @@ for (const entries of groups) {
   assert(entries.every(({ lastmod }) => !Number.isNaN(Date.parse(lastmod))));
 }
 const paths = groups.flat().map(({ path }) => path);
-for (const path of ["/features", "/for/authors", "/for/translators", "/for/readers", "/pricing", "/help/user-guide", "/help/keyboard-shortcuts", "/read/sections", ...LEGAL_DOCUMENTS.map(doc => `/legal/${doc.slug}`)]) {
+for (const path of ["/features", "/for/authors", "/for/translators", "/for/readers", "/guides", ...guides.map(guide => guidePath(guide.slug)), "/pricing", "/help/user-guide", "/help/keyboard-shortcuts", "/read/sections", ...LEGAL_DOCUMENTS.map(doc => `/legal/${doc.slug}`)]) {
   assert(paths.includes(path), "missing public route " + path);
 }
 assert.equal(sitemapIndexResponse().headers.get("Content-Type"), "application/xml; charset=utf-8");

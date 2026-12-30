@@ -91,3 +91,5 @@ async function lookups() {
   console.log(`Related passages: ${links} links, ${quotations.length} quotations, ${parallels.length} parallels, ${topics.length} topics.`);
 }
 void lookups();
+
+import "./verify-verse-links";

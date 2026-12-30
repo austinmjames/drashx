@@ -138,12 +138,14 @@ export function pickerDivisions(librarySlugs?: readonly string[]): PickerDivisio
       };
     }),
   }));
+  const seenExpansionSlugs = new Set<string>();
   const expansion = EXPANSION_COLLECTIONS.map((collection) => ({
     id: collection.id,
     title: collection.pickerTitle,
     books: collection.books.flatMap((book) => {
       const row = byOsis.get(book.osis);
-      if (!row || row.chapters.length === 0) return [];
+      if (!row || row.chapters.length === 0 || seenExpansionSlugs.has(book.slug)) return [];
+      seenExpansionSlugs.add(book.slug);
       return [{ osis: book.osis, slug: book.slug, title: book.title, chapters: row.chapters.length }];
     }),
   })).filter((group) => group.books.length > 0);

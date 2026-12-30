@@ -9,6 +9,15 @@ Branch `claude/google-canonical-head` (#823, AUS-262). No migration or flag. Cha
 
 ## Not yet released (next consolidated candidate)
 
+### Writing guides, audience pages and honest free-plan language
+PR #832 (AUS-264). Public guidance pages and examples for authors, readers and translators, with explicit current free access and planned Free/Pro print limits. Editable Word and access to saved work remain free. Responsive local browser checks, including 200% text enlargement; copy approval and exact protected QA pending. No billing or entitlement change.
+
+### Source-backed chapter study notes
+PR #835 (AUS-263). Thirteen short chapter studies with exact passage links, clear source attribution, related scripture, and an open-in-project action that preserves the selected chapter. Independent source checks and local browser coverage of all 276 published chapter pages; copy approval and exact protected QA pending. No user commentary or source-text import.
+
+### Avoid redundant QA-only production builds
+Draft PR #838 (AUS-250). The Vercel ignore guard skips narrowly defined QA/docs-only pushes on main when the documented previous successful deployment commit is a valid ancestor. Runtime, data, configuration, security, ambiguous or unknown paths still build; protected previews remain unchanged. Twenty-two disposable local guard cases passed. No hosted setting or release change.
+
 ### Book and collection pages have their own titles for search engines
 PR #831 (#822, AUS-261). No migration. Every browse page is built by name, providing its own initial title, description, canonical address, introduction and chapter links. Local validation checks all 208 built and served pages and mobile/desktop canonical stability; exact protected host QA still required.
 

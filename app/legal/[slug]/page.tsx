@@ -64,7 +64,7 @@ function LegalPage({ document: doc }: { document: NonNullable<ReturnType<typeof 
         ))}
       </nav>
       <LegalDocumentSections document={doc} />
-      {doc.slug==="attributions"&&<section className="grid gap-2 rounded-2xl bg-md-surface-container p-4 text-sm leading-6" aria-label="More text and research credits">
+      {doc.slug==="attributions"&&<section className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-2 rounded-2xl bg-md-surface-container p-4 text-sm leading-6 [overflow-wrap:anywhere]" aria-label="More text and research credits">
         <h2 className="text-base font-semibold">Quran</h2>
         <p>Arabic: <a className="text-md-primary underline" href="https://github.com/telota/corpus-coranicum-tei" target="_blank" rel="noreferrer">Corpus Coranicum Project</a>, Cairo 1924 edition (Ḥafṣ ʿan ʿĀṣim), ed. Michael Marx, © Berlin-Brandenburg Academy of Sciences and Humanities 2024, <a className="text-md-primary underline" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>. The words are unchanged, with spaces added between them. The Arabic text stays under that license.</p>
         <p>English and surah titles: translation by Talal Itani, <a className="text-md-primary underline" href="https://clearquran.com/download/" target="_blank" rel="noreferrer">ClearQuran.com</a>, Allah Edition, October 9, 2026, <a className="text-md-primary underline" href="https://creativecommons.org/licenses/by-nd/4.0/" target="_blank" rel="noreferrer">CC BY-ND 4.0</a>. Shown unchanged.</p>

@@ -44,7 +44,7 @@ export function MarketingStudyBook() {
   const item=PREVIEW[position];
   const spread=item.kind==="spread";
   const go=(index:number)=>{setPosition(Math.max(0,Math.min(PREVIEW.length-1,index)));setSide("english");};
-  return <figure className="mx-auto w-full max-w-[56rem]" aria-label="Interactive Job Study Edition sample">
+  return <figure className="mx-auto w-full min-w-0 max-w-[56rem]" aria-label="Interactive Job Study Edition sample">
     <div className="relative px-3 pb-7 pt-5 sm:px-8 sm:pb-9 sm:pt-7">
       <div className={`relative mx-auto flex w-full items-stretch overflow-hidden rounded-[0.35rem] border-[3px] border-[#3c3c40] bg-white shadow-[0_14px_24px_-9px_rgba(0,0,0,.32),0_3px_0_1px_#c4c4c4,0_6px_0_1px_#a7a7a7,0_9px_0_1px_#777] ${spread?"max-w-[21rem] sm:max-w-[48rem]":"max-w-[21rem]"}`}
         onKeyDown={event=>{if(event.key==="ArrowLeft"||event.key==="ArrowRight"){event.preventDefault();go(position+(event.key==="ArrowLeft"?-1:1));}}}
@@ -54,7 +54,7 @@ export function MarketingStudyBook() {
           <span className={`pointer-events-none absolute inset-y-0 hidden w-[6%] sm:block ${index===0?"right-0 bg-gradient-to-l from-black/20 to-transparent":"left-0 bg-gradient-to-r from-black/15 to-transparent"}`} aria-hidden="true"/>
         </div>) : <Cover back={item.kind==="back"}/>}
       </div>
-      {spread&&<div className="mt-6 flex justify-center gap-2 sm:hidden" aria-label="Choose side of spread">
+      {spread&&<div className="mt-6 flex flex-wrap justify-center gap-2 sm:hidden" aria-label="Choose side of spread">
         {(["english","hebrew"] as const).map((lang,index)=><button key={lang} type="button" aria-pressed={side===lang} onClick={()=>setSide(lang)} className={`min-h-10 rounded-full border border-border-subtle px-4 text-xs font-semibold capitalize ${side===lang?"bg-md-surface-container text-fg-primary":"text-fg-secondary"}`}>{item.sides[index]}</button>)}
       </div>}
       <div className="mt-7 flex flex-wrap items-center justify-center gap-3 text-fg-primary">
@@ -64,12 +64,12 @@ export function MarketingStudyBook() {
         <button type="button" onClick={()=>go(position+1)} disabled={position===PREVIEW.length-1} aria-label="Next book preview"
           className="grid size-11 shrink-0 place-items-center rounded-full border border-border-subtle bg-surface text-fg-primary shadow-sm hover:bg-md-surface-container disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronRight size={20}/></button>
       </div>
-      <div className="mt-2 flex justify-center" aria-label="Choose preview position">
+      <div className="mt-2 flex flex-wrap justify-center" aria-label="Choose preview position">
         {PREVIEW.map((stop,index)=><button key={stop.label} type="button" onClick={()=>go(index)} aria-label={stop.label} aria-pressed={position===index}
-          className="grid size-11 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-focus-ring"><span aria-hidden="true" className={`size-2.5 rounded-full border border-fg-secondary ${position===index?"bg-fg-primary":"bg-transparent"}`}/></button>)}
+          className="grid size-11 shrink-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-focus-ring"><span aria-hidden="true" className={`size-2.5 rounded-full border border-fg-secondary ${position===index?"bg-fg-primary":"bg-transparent"}`}/></button>)}
       </div>
     </div>
-    <figcaption className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-xs leading-5 text-fg-secondary">
+    <figcaption className="mt-2 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-center text-xs leading-5 wrap-anywhere text-fg-secondary">
       <span className="basis-full">DXT 2026 · Hebrew text: <a className="underline" href="https://github.com/openscriptures/morphhb">Open Scriptures Hebrew Bible</a> (<a className="underline" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), adapted for continuous reading. Sample commentary is illustrative editorial material. {position===3&&<>Map: <a className="underline" href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a> (public domain); location identifications may be disputed.</>}</span>
     </figcaption>
   </figure>;
