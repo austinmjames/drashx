@@ -82,6 +82,7 @@ export const publicBookIntros: Readonly<Record<string, string>> = {
   mormon: "Mormon abridges the Nephite record during the final wars and writes to future readers after his people’s destruction.",
   ether: "Ether recounts the Jaredite journey, their kingdoms and wars, and Moroni’s abridgment of Ether’s record.",
   moroni: "Moroni preserves ordinances, a sermon on faith, hope, and charity, and a closing exhortation to future readers.",
+  "articles-of-faith": "The Articles of Faith present thirteen statements of Latter-day Saint belief, including scripture, ordinances, religious freedom, and conduct.",
   didache: "The Didache, or Teaching of the Twelve Apostles, begins with the Two Ways and continues with instructions on baptism, prayer, hospitality, and community leadership.",
   ...Object.fromEntries((scriptureCollection("quran")?.books ?? []).map(book => [book.slug, `${book.title} is Surah ${book.sortOrder} of the Quran. Read the Cairo 1924 Arabic edition alongside the unmodified, independently licensed ClearQuran English translation.`])),
 };
