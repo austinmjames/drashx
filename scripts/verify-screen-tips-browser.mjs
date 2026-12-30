@@ -25,7 +25,7 @@ try{
    const {c,a}=now;assert.equal(now.shown,"visible");assert(now.fits&&c.l>=0&&c.r<=now.w&&c.t>=0&&c.b<=now.h,JSON.stringify(now));assert.equal(now.small,0);
    const mid=(a.l+a.r)/2;assert(now.targets.some(t=>(c.t>=t.b||c.b<=t.t)&&mid>=t.l-2&&mid<=t.r+2&&Math.min(Math.abs(c.t-t.b),Math.abs(t.t-c.b))<=13),selector+" "+JSON.stringify({c,a,t:now.targets.slice(0,3)}));};
   const step=(at,of)=>tip.getByText(`${at} of ${of}`,{exact:true}).waitFor(),next=()=>tip.getByRole("button",{name:"Next",exact:true}).click();
-  await open("/read/genesis/1");await step(1,4);await points('[aria-label^="Choose book and chapter"]');const before=await page.evaluate(()=>window.shift);assert(before<.1,`layout shift ${before}`);await shot("reader");
+  await open("/read/genesis/1");await step(1,4);assert(await tip.evaluate(card=>getComputedStyle(card).pointerEvents==="none"&&[...card.querySelectorAll("button")].every(button=>getComputedStyle(button).pointerEvents==="auto")),"guide text does not intercept nearby reader controls");await points('[aria-label^="Choose book and chapter"]');const before=await page.evaluate(()=>window.shift);assert(before<.1,`layout shift ${before}`);await shot("reader");
   await next();await step(2,4);await points('main [aria-label="Reader options"]');await next();await step(3,4);await points(".verse-commentary-trigger");await shot("verse");
   // The control itself can be used at any time, and counts as the next step.
   await page.locator('[id="Gen.1.1-commentary-trigger"]').click();await page.getByRole(width<768?"dialog":"complementary",{name:width<768?"Commentary":"Commentary panel",exact:true}).waitFor();if(width<768)await page.getByRole("button",{name:"Back to reader"}).click();

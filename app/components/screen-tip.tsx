@@ -78,12 +78,12 @@ export function ScreenTip({ screen }: { screen: TipScreen }) {
   if (!run || !step) return null;
   const last = run.at + 1 === run.steps.length, close = () => end(targetOf(step.target));
   return <aside ref={card} data-tip={screen} data-nosnippet="" aria-label="Tip" style={{ visibility: "hidden" }} onKeyDown={event => { if (event.key === "Escape") { event.stopPropagation(); close(); } }}
-    className="group/tip fixed z-25 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-border-control bg-md-dialog p-2 ps-4 text-fg-primary shadow-lg print:hidden">
+    className="group/tip pointer-events-none fixed z-25 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-border-control bg-md-dialog p-2 ps-4 text-fg-primary shadow-lg print:hidden">
     <span ref={arrow} aria-hidden="true" className="absolute size-3 rotate-45 border-border-control bg-md-dialog group-data-[side=above]/tip:-bottom-[7px] group-data-[side=above]/tip:border-r group-data-[side=above]/tip:border-b group-data-[side=below]/tip:-top-[7px] group-data-[side=below]/tip:border-t group-data-[side=below]/tip:border-l" />
     <div className="flex items-center justify-between"><p className="text-xs text-fg-secondary tabular-nums">{run.at + 1} of {run.steps.length}</p>
-      <button type="button" aria-label="Dismiss tips" title="Dismiss tips" onClick={close} className={actionButtonClass("quiet", true)}><X aria-hidden="true" strokeWidth={1.5} className="size-4" /></button></div>
+      <button type="button" aria-label="Dismiss tips" title="Dismiss tips" onClick={close} className={actionButtonClass("quiet", true)+" pointer-events-auto"}><X aria-hidden="true" strokeWidth={1.5} className="size-4" /></button></div>
     <p role="status" className="pe-2 text-sm leading-6">{step.text}</p>
-    <div className="mt-1 flex items-center justify-between"><button type="button" onClick={() => { hideAllTips(); close(); }} className="min-h-11 text-sm text-fg-secondary hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">Hide all tips</button>
-      <button type="button" onClick={next} className={actionButtonClass("tonal")}>{last ? "Done" : "Next"}</button></div>
+    <div className="mt-1 flex items-center justify-between"><button type="button" onClick={() => { hideAllTips(); close(); }} className="pointer-events-auto min-h-11 text-sm text-fg-secondary hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">Hide all tips</button>
+      <button type="button" onClick={next} className={actionButtonClass("tonal")+" pointer-events-auto"}>{last ? "Done" : "Next"}</button></div>
   </aside>;
 }
