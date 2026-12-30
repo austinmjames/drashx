@@ -8,10 +8,10 @@ import { additionalJerusalemPoint } from "./research-maps";
 import { spansOverlap } from "./related-passages";
 import { passageText, relatedPassages } from "./related-passages-server";
 import { eventDate, inDateOrder, inventoryEvents, type TimelineEvent } from "./timeline-search";
-import type { VerseResearch } from "./verse-research";
+import type { ChapterPlaces, EventsAround, VerseResearch } from "./verse-research";
 
 type Cited = TimelineEvent & { refs: readonly string[] };
-let entities: Map<string, ResearchEntity[]> | undefined, events: Map<string, Cited[]> | undefined;
+let entities: Map<string, ResearchEntity[]> | undefined, events: Map<string, Cited[]> | undefined, line: Cited[] | undefined;
 const add = <T,>(map: Map<string, T[]>, key: string, item: T) => { const list = map.get(key); if (!list) map.set(key, [item]); else if (list.at(-1) !== item) list.push(item); };
 /** People and places by verse. */
 function entityIndex() {
@@ -20,15 +20,38 @@ function entityIndex() {
   for (const entity of researchCatalog().entities) for (const [, osis] of entity.references) add(map, osis, entity);
   return entities = map;
 }
+const allEvents = () => line ??= inDateOrder<Cited>([...historicalEvents.map(e => ({ ...e, approximate: "approximate" in e && e.approximate, traditional: false, tradition: null, placeName: null, sources: [{ label: `${e.citation.attribution}, ${e.citation.title}`, url: e.citation.url }] })), ...shownInventories().flatMap(inventoryEvents)]);
 /** Timeline events by chapter, in date order. */
 function eventIndex() {
   if (events) return events;
   const map = new Map<string, Cited[]>();
-  const all = inDateOrder<Cited>([...historicalEvents.map(e => ({ ...e, approximate: "approximate" in e && e.approximate, traditional: false, tradition: null, placeName: null, sources: [{ label: `${e.citation.attribution}, ${e.citation.title}`, url: e.citation.url }] })), ...shownInventories().flatMap(inventoryEvents)]);
-  for (const event of all) for (const ref of event.refs) add(map, ref.split(".").slice(0, 2).join("."), event);
+  for (const event of allEvents()) for (const ref of event.refs) add(map, ref.split(".").slice(0, 2).join("."), event);
   return events = map;
 }
 const basis = (e: TimelineEvent) => e.traditional ? `Traditional date · ${e.tradition}` : e.theology ? `${e.tradition} belief` : e.tradition ?? "";
+
+const isDated = (e: TimelineEvent) => !e.beforeCreation && e.startYear !== null;
+/** The places a chapter names that have a point on the map, with the verses naming them (AUS-298). Null when there is no such chapter. */
+export function chapterPlaces(bookParam: string, chapter: number): ChapterPlaces | null {
+  const book = findCatalogBook(bookParam);
+  if (!book || !book.chapters.includes(chapter)) return null;
+  const start = `${book.osis}.${chapter}.`, found = new Map<string, ChapterPlaces["places"][number]>();
+  for (const entity of researchCatalog().entities) {
+    if (entity.kind !== "place") continue;
+    const verses = [...new Set(entity.references.flatMap(([, osis]) => osis.startsWith(start) ? [Number(osis.slice(start.length))] : []))].sort((a, b) => a - b);
+    const extra = verses.length ? additionalJerusalemPoint(entity) : null, points = extra ? [extra] : entity.geography?.locations ?? [];
+    if (verses.length && points.length) found.set(entity.id, { id: entity.id, name: entity.name, description: entity.description, verses, points: points.map(({ modernId, name, longitude, latitude }) => ({ modernId, name, longitude, latitude })) });
+  }
+  return { places: [...found.values()].sort((a, b) => a.verses[0] - b.verses[0] || a.name.localeCompare(b.name)) };
+}
+const windowSize = 15;
+/** Dated events on both sides of one event, or the next few before or after it (AUS-298). Null when it is unknown or undated. */
+export function eventsAround(id: string, side: "both" | "before" | "after"): EventsAround | null {
+  const dated = allEvents().filter(isDated), at = dated.findIndex(e => e.id === id);
+  if (at < 0) return null;
+  const from = side === "after" ? at + 1 : Math.max(0, at - windowSize), to = side === "before" ? at : Math.min(dated.length, at + windowSize + 1);
+  return { earlier: from > 0, later: to < dated.length, events: dated.slice(from, to).map(e => ({ id: e.id, title: e.title, date: eventDate(e, "common"), basis: basis(e), text: e.detail ?? e.description, refs: [...e.refs], sources: e.sources.map(({ label, url }) => ({ label, url })) })) };
+}
 
 /** Null when there is no such chapter or the verse is not a verse number. */
 export function verseResearch(bookParam: string, chapter: number, verse: number): VerseResearch | null {
@@ -43,7 +66,7 @@ export function verseResearch(bookParam: string, chapter: number, verse: number)
   const here = (e: Cited) => e.refs.includes(osis);
   return {
     entities: (entityIndex().get(osis) ?? []).map(e => ({ id: e.id, kind: e.kind, name: e.name, description: e.description, located: Boolean(e.geography?.locations.length || additionalJerusalemPoint(e)) })),
-    events: [...inChapter.filter(here), ...inChapter.filter(e => !here(e))].map(e => ({ id: e.id, title: e.title, date: e.beforeCreation ? "Undated" : eventDate(e, "common"), basis: basis(e), text: e.detail ?? e.description, here: here(e), sources: e.sources.map(({ label, url }) => ({ label, url })) })),
+    events: [...inChapter.filter(here), ...inChapter.filter(e => !here(e))].map(e => ({ id: e.id, title: e.title, date: e.beforeCreation ? "Undated" : eventDate(e, "common"), basis: basis(e), text: e.detail ?? e.description, here: here(e), dated: isDated(e), sources: e.sources.map(({ label, url }) => ({ label, url })) })),
     passages,
   };
 }

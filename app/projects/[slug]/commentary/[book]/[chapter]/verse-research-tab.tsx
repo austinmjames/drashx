@@ -1,47 +1,30 @@
 "use client";
 
-import { ExternalLink, MapPin } from "lucide-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { CalendarRange, ExternalLink, MapPin } from "lucide-react";
+import type { ReactNode } from "react";
 import { actionButtonClass } from "@/app/components/action-button";
 import { DisclosureSummary } from "@/app/components/disclosure-summary";
 import { GuardedWorkspaceLink } from "@/app/components/guarded-workspace-link";
 import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
+import { useKeptFetch } from "@/lib/kept-fetch";
 import { spanLabel } from "@/lib/related-passages";
 import { entityHref } from "@/lib/research-entities";
 import { verseReaderHref } from "@/lib/verse-link";
 import { passageKinds, verseResearchHref, type VerseResearch } from "@/lib/verse-research";
+import type { Study } from "./study-view";
 
 type Verse = { book: string; chapter: number; verse: number; title: string };
-const kept = new Map<string, VerseResearch>(), requests = new Map<string, Promise<VerseResearch>>();
-/** Verses already looked up show again at once. */
-function load(href: string): Promise<VerseResearch> {
-  const open = requests.get(href) ?? fetch(href).then(async response => {
-    if (!response.ok) throw new Error("unavailable");
-    const found = await response.json() as VerseResearch;
-    kept.set(href, found);
-    return found;
-  }).finally(() => requests.delete(href));
-  requests.set(href, open);
-  return open;
-}
 const link = "underline underline-offset-4 wrap-anywhere focus-visible:outline-2 focus-visible:outline-focus-ring", note = "text-xs text-fg-secondary";
 
 /** Published research about the selected verse, beside the text (AUS-295). Rows open in place, so the reader keeps their verse. */
-export function VerseResearchTab({ passage, onLeave }: { passage: Verse | null; onLeave?: () => void }) {
+export function VerseResearchTab({ passage, onLeave, onStudy }: { passage: Verse | null; onLeave?: () => void; /** Opens the map or timeline over the text (AUS-298). */ onStudy: (study: Study) => void }) {
   const href = passage && verseResearchHref(passage.book, passage.chapter, passage.verse);
-  const [loaded, setLoaded] = useState<{ href: string; found?: VerseResearch } | null>(null), [attempt, setAttempt] = useState(0);
-  useEffect(() => {
-    if (!href || kept.has(href)) return;
-    let left = false;
-    load(href).then(found => { if (!left) setLoaded({ href, found }); }, () => { if (!left) setLoaded({ href }); });
-    return () => { left = true; };
-  }, [href, attempt]);
+  const { found, failed, retry } = useKeptFetch<VerseResearch>(href);
   if (!passage || !href) return <p className="text-sm text-fg-secondary">Select a verse to see research.</p>;
-  const current = loaded?.href === href ? loaded : null, found = current?.found ?? kept.get(href);
   const heading = <h3 className="font-display text-base font-semibold">{passage.title} {passage.chapter}:{passage.verse}</h3>;
-  if (!found) return <div className="grid min-w-0 gap-3" aria-busy={!current}>{heading}{current
-    ? <StatusNotice tone="error" retry={() => { setLoaded(null); setAttempt(count => count + 1); }}>Research could not be loaded.</StatusNotice>
+  if (!found) return <div className="grid min-w-0 gap-3" aria-busy={!failed}>{heading}{failed
+    ? <StatusNotice tone="error" retry={retry}>Research could not be loaded.</StatusNotice>
     : <><Skeleton className="h-11 w-full" /><Skeleton className="h-11 w-full" /><Skeleton className="h-11 w-full" /></>}</div>;
   const { entities, events, passages } = found;
   return <div key={href} className="grid min-w-0 gap-4">
@@ -50,10 +33,11 @@ export function VerseResearchTab({ passage, onLeave }: { passage: Verse | null; 
     {entities.length > 0 && <Section title="People and places">{entities.map(entity => <Row key={entity.id} title={entity.name} note={entity.kind === "person" ? "Person" : "Place"}>
       {entity.description && <p>{entity.description}</p>}
       <p className="flex flex-wrap items-center gap-x-2"><GuardedWorkspaceLink prefetch={false} href={entityHref(entity.id)} onNavigate={onLeave} className={`${link} inline-flex min-h-11 items-center`}>All verses and sources</GuardedWorkspaceLink>
-        {entity.located && <GuardedWorkspaceLink prefetch={false} href={`/research/maps?place=${entity.id.replace(":", "-")}`} onNavigate={onLeave} aria-label={`Show ${entity.name} on the map`} title="Show on the map" className={actionButtonClass("quiet", true)}><MapPin aria-hidden="true" strokeWidth={1.5} className="size-5" /></GuardedWorkspaceLink>}</p>
+        {entity.located && <button type="button" onClick={() => onStudy({ kind: "map", id: entity.id })} aria-label={`Show ${entity.name} on the map`} title="Show on the map" className={actionButtonClass("quiet", true)}><MapPin aria-hidden="true" strokeWidth={1.5} className="size-5" /></button>}</p>
     </Row>)}</Section>}
     {events.length > 0 && <Section title="Timeline">{events.map(event => <Row key={event.id} title={event.title} note={[event.date, event.basis, event.here ? "" : "This chapter"].filter(Boolean).join(" · ")}>
       <p>{event.text}</p>
+      {event.dated && <button type="button" onClick={() => onStudy({ kind: "timeline", id: event.id })} aria-label={`Show ${event.title} on the timeline`} title="Show on the timeline" className={`${actionButtonClass("quiet", true)} -ms-3 justify-self-start`}><CalendarRange aria-hidden="true" strokeWidth={1.5} className="size-5" /></button>}
       {event.sources.length > 0 && <ul aria-label="Sources" className={note}>{event.sources.map(source => <li key={source.url + source.label}><a href={source.url} target="_blank" rel="noreferrer" className={`${link} inline-flex min-h-11 items-center gap-1`}>{source.label}<ExternalLink aria-hidden="true" className="size-3 shrink-0" /></a></li>)}</ul>}
     </Row>)}</Section>}
     {passages.length > 0 && <Section title="Related passages">{passages.map((at, index) => <Row key={index} title={spanLabel({ ...at, osis: at.slug }, at.title)} note={passageKinds[at.kind]}>

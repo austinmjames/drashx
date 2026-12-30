@@ -28,6 +28,24 @@ try{
   assert((await research.locator("summary,[role=tab]").evaluateAll(all=>all.map(el=>el.getBoundingClientRect().height))).every(height=>height>=44));
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert(await research.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
   if(shots)await page.screenshot({path:`${shots}/research-${width}-${colorScheme}.png`});
+  // The map and the timeline open over the text and give back exactly what was there (AUS-298).
+  {
+   const spot=()=>page.evaluate(()=>[scrollY,Math.round(document.getElementById("2Kgs.17.6").getBoundingClientRect().top)]),reader=page.getByRole("region",{name:"Scripture reader"}),back=page.getByRole("button",{name:phone?"Back to research":"Back to the text"}),dock=page.getByRole("region",{name:"Verse",exact:true}),clean=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
+   const halah=research.locator("details",{hasText:"Halah"}).first();await halah.locator("summary").click();const open=halah.getByRole("button",{name:"Show Halah on the map"});await open.scrollIntoViewIfNeeded();const start=await spot();
+   await open.click();const map=page.getByRole("region",{name:"Map view"});await map.getByRole("button",{name:"Halah",pressed:true}).waitFor();await map.locator("svg[role=application] [data-marker]").first().waitFor({state:"attached"});await dock.getByText(/carried Israel away/).waitFor();
+   assert(await page.getByRole("heading",{name:"Map",exact:true}).evaluate(el=>el===document.activeElement));assert(await clean());if(!phone){assert(await research.isVisible(),"notes and research stay beside the map");assert.equal(await reader.locator("[inert]").count(),1);}
+   assert((await map.locator("button,a[title]").evaluateAll(all=>all.map(el=>el.getBoundingClientRect().height))).every(height=>height>=44));
+   if(shots)await page.screenshot({path:`${shots}/map-${width}-${colorScheme}.png`});
+   if(width===768)assert((await dock.boundingBox()).y+(await dock.boundingBox()).height<=(await page.getByRole("navigation",{name:"Workspace navigation"}).boundingBox()).y+1,"the bar below covers nothing");
+   // Another place of the chapter shows its own verse, without choosing it in the text.
+   await map.getByRole("button",{name:"Sepharvaim"}).click();await dock.getByRole("heading",{name:/17:24$/}).waitFor();await dock.getByText(/Sepharvaim/).waitFor();await dock.getByRole("button",{name:"Back to 17:6"}).click();await dock.getByRole("heading",{name:/17:6$/}).waitFor();
+   if(!phone){await page.mouse.move(width-60,500);await page.mouse.wheel(0,900);await sleep(150);}
+   await back.click();await map.waitFor({state:"detached"});await sleep(100);assert.deepEqual(await spot(),start,"same verse, same place");assert(await open.evaluate(el=>el===document.activeElement));assert.equal(address(),"/read/2-kings/17");
+   const line=research.getByRole("button",{name:"Show Fall of Samaria on the timeline"}).first();await line.click();const timeline=page.getByRole("region",{name:"Timeline view"});await timeline.locator("li[aria-current=true]").waitFor();const first=await timeline.locator("ol>li").count();
+   if(shots)await page.screenshot({path:`${shots}/timeline-${width}-${colorScheme}.png`});
+   const current=()=>timeline.locator("li[aria-current=true]").evaluate(el=>Math.round(el.getBoundingClientRect().top)),earlier=timeline.getByRole("button",{name:"Show earlier events"});await earlier.focus();const was=await current();await page.keyboard.press("Enter");await page.waitForFunction(count=>document.querySelectorAll("[aria-label='Events by date'] ol>li").length>count,first);assert(Math.abs(await current()-was)<=60,"earlier events do not push the list away");assert(await clean());
+   await page.keyboard.press("Escape");await timeline.waitFor({state:"detached"});await sleep(100);assert.deepEqual(await spot(),start);assert(await line.evaluate(el=>el===document.activeElement));assert(await research.isVisible());
+  }
   // Keys move between the tabs.
   await tab("Research").focus();await page.keyboard.press("ArrowLeft");assert.equal(await tab("Commentary").getAttribute("aria-selected"),"true");assert(await tab("Commentary").evaluate(el=>el===document.activeElement));await page.keyboard.press("End");await research.waitFor();
   // Another verse, without a new page; the tab stays.

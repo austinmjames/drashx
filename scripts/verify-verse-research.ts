@@ -5,7 +5,7 @@ import Module from "node:module";
 // `server-only` has no plain Node build.
 const loader=Module as unknown as {_load:(...args:unknown[])=>unknown},load=loader._load;loader._load=function(this:unknown,...args:unknown[]){return args[0]==="server-only"?{}:load.apply(this,args);};
 async function main(){
- const {verseResearch}=await import("../lib/verse-research-server");
+ const {verseResearch,chapterPlaces,eventsAround}=await import("../lib/verse-research-server");
  const samaria=verseResearch("2-kings",17,6)!;assert(samaria.entities.some(e=>e.name==="Halah"&&e.kind==="place"&&e.located));
  assert(samaria.events.some(e=>e.id==="timeline:samaria"&&e.here&&e.basis===""&&e.sources.length));
  // Events citing the verse come first; the rest of the chapter follows and is marked.
@@ -17,6 +17,14 @@ async function main(){
  assert(verseResearch("isaiah",40,3)!.passages.some(p=>p.kind==="quotation"&&p.slug==="matthew"));
  assert(verseResearch("1-nephi",2,4)!.events.some(e=>e.here),"works without place data still show their events");
  for(const [book,chapter,verse] of [["nowhere",1,1],["genesis",51,1],["genesis",1,0],["genesis",1,1.5],["genesis",1,301],["__proto__",1,1]] as const)assert.equal(verseResearch(book,chapter,verse),null);
+ // The map over the text: this chapter's places with their verses and points (AUS-298).
+ const kings=chapterPlaces("2-kings",17)!.places,halah=kings.find(p=>p.name==="Halah")!;assert(halah.verses.includes(6)&&halah.points.length);assert(kings.every(p=>p.verses.length&&p.points.length&&p.verses.every((v,i)=>!i||v>p.verses[i-1])));
+ assert.deepEqual(kings.map(p=>p.verses[0]),kings.map(p=>p.verses[0]).sort((a,b)=>a-b));assert.equal(chapterPlaces("genesis",51),null);assert.equal(chapterPlaces("nowhere",1),null);assert.deepEqual(chapterPlaces("1-nephi",2)!.places,[]);
+ // The timeline over the text: neighbors in order, no gap and no repeat between parts.
+ const around=eventsAround("timeline:samaria","both")!,ids=around.events.map(e=>e.id);assert(ids.includes("timeline:samaria")&&around.earlier&&around.later&&ids.length<=31);
+ const before=eventsAround(ids[0],"before")!,after=eventsAround(ids.at(-1)!,"after")!;assert(before.events.length&&after.events.length);assert.equal(new Set([...before.events,...around.events,...after.events].map(e=>e.id)).size,before.events.length+ids.length+after.events.length);
+ assert.equal(eventsAround(before.events.at(-1)!.id,"after")!.events[0].id,ids[0]);assert(around.events.some(e=>e.basis.startsWith("Traditional date")),"whose dating it is stays visible");
+ assert.equal(eventsAround("nothing","both"),null);assert(verseResearch("2-kings",17,6)!.events.filter(e=>e.dated).every(e=>eventsAround(e.id,"both")));
  // An unsaved note behind the Research tab still asks before the reader leaves.
  const guard=readFileSync("app/components/guarded-workspace-link.tsx","utf8"),shell=readFileSync("app/projects/[slug]/commentary/[book]/[chapter]/studio-shell.tsx","utf8");
  assert.match(guard,/hasAttribute\("data-dx-kept-editors"\)/);assert.match(shell,/data-dx-kept-editors=\{beside/);

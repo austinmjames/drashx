@@ -25,6 +25,7 @@ import {resolveCoverageColor,readerAttentionState,type ReaderCoveragePrefs,type 
 import { VerseResearchTab } from "./verse-research-tab";
 import { NotebookTab, useNoteDraft } from "./notebook-tab";
 import { holdVerse } from "@/lib/hold-verse";
+import { StudyView, type Study } from "./study-view";
 import { PanelTabs, usePanelTab, useResearchColumn, type PanelTab } from "./panel-tabs";
 import { PaneDivider } from "@/app/components/pane-divider";
 import { ReaderReceipts,useConfirmedCommentaryReads } from "./reader-receipts-client";
@@ -183,6 +184,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
     const anchor = sheetReturn.current;
     const shell = readerShell.current;
     sheetReturn.current = null;
+    studyReturn.current = null; setOpened(null);
     requestAnimationFrame(() => {
       if (!shell?.isConnected || sheet.current?.open) return;
       // A page left behind must not move the one now showing.
@@ -295,14 +297,42 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
     };
   }, []);
 
+  // The map or timeline covers the text; the text stays mounted under it, unmoved. It belongs to the verse and the layout it was opened in.
+  const [opened, setOpened] = useState<{ study: Study; verse: string; mobile: boolean } | null>(null), study = opened && opened.verse === selected?.id && opened.mobile === mobile ? opened.study : null;
+  const studyReturn = useRef<{ focus: Element | null; verse: string; top?: number; y: number; sheetY: number } | null>(null);
+  function openStudy(next: Study) {
+    const card = selected && document.getElementById(selected.id);
+    studyReturn.current ??= { focus: document.activeElement, verse: selected?.id ?? "", top: card?.getBoundingClientRect().top, y: window.scrollY, sheetY: sheet.current?.scrollTop ?? 0 };
+    if (selected) setOpened({ study: next, verse: selected.id, mobile });
+  }
+  const covering = Boolean(study) && !mobile;
+  useLayoutEffect(() => {
+    if (!covering) return;
+    // Nothing behind may scroll, move the address or load another chapter meanwhile.
+    const shell = readerShell.current, root = document.documentElement, before = root.style.overflow;
+    shell?.setAttribute("data-studio-sheet-active", ""); root.style.overflow = "hidden";
+    return () => { root.style.overflow = before; requestAnimationFrame(() => requestAnimationFrame(() => shell?.removeAttribute("data-studio-sheet-active"))); };
+  }, [covering]);
+  // However it closed, the verse, the scroll position and the focus return to where they were.
+  useLayoutEffect(() => {
+    const back = studyReturn.current;
+    if (study || !back) return;
+    studyReturn.current = null;
+    if (mobile) { if (sheet.current) sheet.current.scrollTop = back.sheetY; }
+    else {
+      const card = document.getElementById(back.verse);
+      window.scrollTo({ top: card && back.top !== undefined ? window.scrollY + card.getBoundingClientRect().top - back.top : back.y, behavior: "instant" });
+    }
+    if (back.focus instanceof HTMLElement && back.focus.isConnected) back.focus.focus({ preventScroll: true });
+  }, [study, mobile]);
   const research = !intro && tab === "research";
   const notes = !intro && tab === "notes", beside = research || notes;
   const heading = intro ? "Articles" : research ? "Research" : notes ? "Notes" : "Commentary";
   const desktopPaneName = heading.toLowerCase();
   const titleContent = <><MessageSquare aria-hidden="true" className="size-4" /> {heading}</>;
-  const panelTabs = <PanelTabs id={tabsId} tab={tab} notes={Boolean(notebook)} draft={noteDraft} apart={apart} onChange={next=>{setAsked(null);keepTab(next);}} />;
+  const panelTabs = <PanelTabs id={tabsId} tab={tab} notes={Boolean(notebook)} draft={noteDraft} apart={apart} onChange={next=>{if(mobile)setOpened(null);setAsked(null);keepTab(next);}} />;
   const contents = <><div hidden={Boolean(intro)||beside} data-dx-kept-editors={beside?"":undefined} {...(intro||apart&&!notebook?{}:{id:`${tabsId}-commentary`,role:"tabpanel","aria-labelledby":`${tabsId}-commentary-tab`})}>{panel}</div>
-    {!intro && <div data-writing-beside="" hidden={!research} id={`${tabsId}-research`} role="tabpanel" aria-labelledby={`${tabsId}-research-tab`}>{research && <VerseResearchTab passage={selected} onLeave={mobile ? () => sheet.current?.close() : undefined}/>}</div>}
+    {!intro && <div data-writing-beside="" hidden={!research} id={`${tabsId}-research`} role="tabpanel" aria-labelledby={`${tabsId}-research-tab`}>{research && <VerseResearchTab passage={selected} onStudy={openStudy} onLeave={mobile ? () => sheet.current?.close() : undefined}/>}</div>}
     {!intro && notebook && <div data-writing-beside="" hidden={!notes} id={`${tabsId}-notes`} role="tabpanel" aria-labelledby={`${tabsId}-notes-tab`}>{notes && <NotebookTab key={notebook} actor={notebook} passage={selected} onLeave={mobile ? () => sheet.current?.close() : undefined}/>}</div>}
     {intro && activeIntro && <IntroPanel tabs={activeIntro.tabs} current={intro.tab} onSelect={tab=>setIntro({chapter:intro.chapter,tab})} onNavigate={mobile ? () => sheet.current?.close() : undefined} canEdit={activeIntro.canEdit} move={activeIntro.move} remove={activeIntro.remove}/>}
   </>;
@@ -321,7 +351,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
   return (
     <StudioProjectTitle.Provider value={projectIdentity?{selected:projectIdentity,projects:projectDirectory,resumeSlug,resumeHref}:undefined}><RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={{ open: openIntro, chapterActions }}><Selection.Provider value={{ selected, select }}><ReaderReceipts key={(project??"guest")+":"+(receiptAccount??"guest")}>
       <div ref={readerShell} data-reader-workspace data-opened-path={project && initialKey ? projectPassageHref(project, initialKey.split(":")[0], Number(initialKey.split(":")[1])) : undefined} data-studio-columns={project || selected ? desktopOpen ? "open" : "collapsed" : undefined} data-project-panel-open={project && desktopOpen ? "true" : undefined} className={`relative grid w-full min-w-0 grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? (desktopOpen ? "md:grid-cols-[minmax(0,1fr)_minmax(18rem,var(--studio-pane,38%))]" : "md:grid-cols-[minmax(0,1fr)_3.75rem]") : ""}`}>
-        <section aria-label="Scripture reader" className="min-w-0"><FreshCommentary.Provider value={freshCommentary}>{reader}</FreshCommentary.Provider></section>
+        <section aria-label="Scripture reader" className="relative min-w-0"><div inert={covering} className={covering?"invisible":undefined}><FreshCommentary.Provider value={freshCommentary}>{reader}</FreshCommentary.Provider></div>{covering&&study&&selected&&<StudyView key={study.kind+study.id} study={study} passage={selected} onClose={()=>setOpened(null)}/>}</section>
         {!mobile && desktopOpen && (project || selected) && <PaneDivider key={apart?"split":"panel"} pane={apart?"split":"panel"} controls={`${title}-desktop-pane`} label="Resize panel" />}
         {!mobile && apart && (project || selected) && <PaneDivider pane="research" controls={`${title}-research-pane`} label="Resize research" />}
         {!mobile && (project || selected) && (
@@ -343,22 +373,22 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
                 <h2 className="flex min-h-11 items-center gap-2 text-sm font-semibold"><Compass aria-hidden="true" strokeWidth={1.5} className="size-5"/>Research</h2>
                 <button ref={columnButton} type="button" aria-label="Move research back to a tab" title="Move research back to a tab" onClick={()=>splitResearch(false)} className={actionButtonClass("quiet",true)}><PanelRightClose aria-hidden="true" strokeWidth={1.5} className="size-5"/></button>
               </div>
-              <div id={`${title}-research-pane`}><VerseResearchTab passage={selected}/></div>
+              <div id={`${title}-research-pane`}><VerseResearchTab passage={selected} onStudy={openStudy}/></div>
             </div>
           </aside>
         )}
-        <dialog ref={sheet} aria-labelledby={title} onClose={event=>{if(event.target===event.currentTarget)onSheetClose();}} onCancel={event=>{if(event.target!==event.currentTarget)return;/* a menu inside the sheet closes only itself */event.preventDefault();void closeSheet();}}
+        <dialog ref={sheet} aria-labelledby={title} onClose={event=>{if(event.target===event.currentTarget)onSheetClose();}} onCancel={event=>{if(event.target!==event.currentTarget)return;/* a menu inside the sheet closes only itself */event.preventDefault();if(study)setOpened(null);else void closeSheet();}}
           onClick={event=>{if(event.target===event.currentTarget)void closeSheet();}}
           className="studio-commentary-surface studio-commentary-sheet fixed right-0 left-auto m-0 max-h-none w-[min(100%,30rem)] max-w-full overflow-y-auto overscroll-contain rounded-s-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden">
           {mobile && <div className="grid min-h-full grid-cols-1 content-start gap-2">
             <div className="sticky top-0 z-10 grid grid-cols-1 bg-md-dialog px-3 py-2">{/* At very large text sizes the project moves to its own line instead of widening the panel. */}<div className="flex flex-wrap items-center gap-2">
               <h2 id={title} data-studio-sheet-heading tabIndex={-1} autoFocus className={intro ? "order-2 min-w-0 flex-auto inline-flex items-center gap-2 font-semibold outline-none" : "sr-only"}>{titleContent}</h2>
               {!intro&&<div className="order-2 min-w-0 flex-auto">{panelTabs}</div>}
-              {reviewReturn?<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" onNavigate={()=>sheet.current?.close()} className={`order-1 ${pageBackControlClass}`}><PageBackChevron/></GuardedWorkspaceLink>:<button type="button" aria-label="Back to reader" title="Back to reader" onClick={()=>void closeSheet()} className={`order-1 ${pageBackControlClass}`}><PageBackChevron /></button>}
+              {reviewReturn?<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" onNavigate={()=>sheet.current?.close()} className={`order-1 ${pageBackControlClass}`}><PageBackChevron/></GuardedWorkspaceLink>:<button type="button" aria-label={study?"Back to research":"Back to reader"} title={study?"Back to research":"Back to reader"} onClick={()=>{if(study)setOpened(null);else void closeSheet();}} className={`order-1 ${pageBackControlClass}`}><PageBackChevron /></button>}
               {projectIdentity&&<div data-studio-project-context className="order-3 ms-auto shrink-0"><StudioProjectSwitcher compact/></div>}
               </div>
             </div>
-            <div className="grid grid-cols-1 gap-2 px-3 pb-[max(1rem,env(safe-area-inset-bottom))]">{contents}</div>
+            <div className="grid grid-cols-1 gap-2 px-3 pb-[max(1rem,env(safe-area-inset-bottom))]">{study&&selected&&<StudyView key={study.kind+study.id} study={study} passage={selected} sheet onClose={()=>setOpened(null)}/>}<div hidden={Boolean(study)} data-dx-kept-editors={study?"":undefined} className="grid grid-cols-1 gap-2">{contents}</div></div>
           </div>}
         </dialog>
       </div>
