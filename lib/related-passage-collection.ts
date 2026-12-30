@@ -1,4 +1,5 @@
 import { EXPANSION_COLLECTIONS, type ScriptureWork } from "@/data/scripture-collections";
+import { DXT_EXACT_REVIEWED_BOOKS } from "@/data/dxt-exact-reviewed-books";
 import { NT_BOOKS, TANAKH_BOOKS } from "@/scripts/catalog";
 import { openingTradition } from "./timeline-religion";
 
@@ -38,12 +39,14 @@ const workByOsis = new Map<string, ScriptureWork>([
   ...NT_BOOKS.map(book => [book.osis, "nt"] as const),
   ...EXPANSION_COLLECTIONS.flatMap(collection => collection.books.map(book => [book.osis, collection.id] as const)),
 ]);
-const lds: readonly ScriptureWork[] = ["tanakh", "nt", "book-of-mormon", "doctrine-and-covenants", "pearl-of-great-price"];
+const exactWorkCategories = new Map<string, string>(DXT_EXACT_REVIEWED_BOOKS.map(work => [work.id, work.category]));
+const lds: readonly string[] = ["tanakh", "nt", "book-of-mormon", "doctrine-and-covenants", "pearl-of-great-price"];
 
 export function matchesRelatedCollection(osis: string, collection: RelatedCollection): boolean {
   if (collection === "all") return true;
-  const work = workByOsis.get(osis);
-  if (!work) return false;
+  const identity = workByOsis.get(osis);
+  if (!identity) return false;
+  const work = exactWorkCategories.get(identity) ?? identity;
   if (collection === "bible") return work === "tanakh" || work === "nt";
   if (collection === "latter-day-saint") return lds.includes(work);
   return work === collection;

@@ -5,6 +5,7 @@ import {
   EXPANSION_COLLECTIONS,
   EXPANSION_BOOKS,
   canonicalChapterForBook,
+  collectionForBookSlug,
   scriptureCollection,
 } from "../data/scripture-collections";
 import { parseCatalogWorkRights, editableCatalogRights, editableCatalogBookTranslation, projectTranslationEditingStatus } from "../lib/catalog-rights";
@@ -17,6 +18,7 @@ import {
   scriptureSearchLanguage,
 } from "../lib/scripture-search";
 import { scriptureDirection, scriptureHtmlLang, scriptureScriptClass, wordStudyLang } from "../lib/scripture-display";
+import { matchesRelatedCollection } from "../lib/related-passage-collection";
 import { categoryBySlug } from "../lib/library";
 import type { BookFile, VerseRecord } from "./text-types";
 
@@ -68,14 +70,23 @@ assert.equal(projectTranslationEditingStatus({work:"future-work"},{...bomRights,
 assert.equal(projectTranslationEditingStatus({work:"nt",translationLicense:"cc-by-nd-4.0"},undefined),"read-only");
 assert.equal(publicBooks().filter(book=>book.work==="quran").reduce((n,book)=>n+book.verses,0),6236);
 assert.equal(publicBooks().filter(book=>book.work==="quran").every(book=>book.editable===false && book.translationEditable===false),true);
-assert.equal(EXPANSION_BOOKS.length, 15 + 1 + 5 + 114 + DXT_EXACT_REVIEWED_BOOKS.reduce((n,w)=>n+w.books.length,0));
+assert.equal(EXPANSION_BOOKS.length, 15 + 1 + 5 + 114 + DXT_EXACT_REVIEWED_BOOKS.reduce((n,w)=>n+w.books.length,0)-1);
+assert.equal(new Set(EXPANSION_BOOKS.map(b=>b.slug)).size,EXPANSION_BOOKS.length);
+assert.equal(collectionForBookSlug("articles-of-faith")?.originalLabel,"Historical English (1913)");
+assert.equal(matchesRelatedCollection("AofF","pearl-of-great-price"),true);
+assert.equal(matchesRelatedCollection("AofF","latter-day-saint"),true);
+assert.equal(matchesRelatedCollection("AofF","bible"),false);
 
 assert.equal(categoryBySlug("pearl-of-great-price")?.name, "Pearl of Great Price");
 assert.equal(categoryBySlug("quran")?.books.length, 114);
 
 const picker = pickerDivisions();
 assert.equal(picker.some((group) => group.id === "book-of-mormon" && group.books.length === 15), true);
-assert.equal(picker.some((group) => group.id === "doctrine-and-covenants" || group.id === "pearl-of-great-price"), false);
+assert.equal(picker.some(group => group.id === "doctrine-and-covenants"),false);
+assert.deepEqual(picker.find(group=>group.id==="pearl-of-great-price")?.books.map(b=>b.slug),["articles-of-faith"]);
+assert.equal(picker.flatMap(g=>g.books).filter(b=>b.slug==="articles-of-faith").length,1);
+assert.equal(publicBooks().filter(b=>b.work==="articles-of-faith").length,1);
+assert.equal(projectTranslationEditingStatus({work:"articles-of-faith"},{slug:"articles-of-faith",original:scriptureCollection("articles-of-faith")!.original,translation:scriptureCollection("articles-of-faith")!.translation}),"unavailable");
 assert.equal(publicBooks().filter((book) => book.work === "book-of-mormon").length, 15);
 assert.equal(publicBooks().some((book) => book.work === "doctrine-and-covenants" || book.work === "pearl-of-great-price"), false);
 assert.equal(findCatalogBook("1-nephi")?.work, "book-of-mormon");
