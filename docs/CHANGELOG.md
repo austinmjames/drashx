@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## Not yet released
+
+### Site-wide UX audit: project maps and timelines
+AUS-266 (#332): 71 pages checked signed out (light) and signed in (dark) at 390 and 1280px, plus the menus on 25 main pages and the create, edit and save flows. Project maps and Project timelines now put the add button in the page title row like the other project pages, with one plain empty message in place of an empty side panel, and both go back to the project. After creating, saving or canceling, keyboard focus moves to the next useful control where it used to be lost. A map with no points or routes no longer shows empty headings. No database change. Verified with the maps and timeline browser checks at 320, 390, 768 and 1280px, 233 package checks and a production build.
+
 ## Not yet released (1.0.14 candidate)
 
 ### Faster first full-library English scripture search
