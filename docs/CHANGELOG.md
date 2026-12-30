@@ -2,16 +2,26 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
-## Not yet released (1.0.13 candidate)
+## Not yet released (1.0.14 candidate)
+
+### Faster first full-library English scripture search
+AUS-267 (#858): build a compact server-side normalized index from the bundled public corpus so a cold unfiltered English search can avoid loading every source book. Original text, verse order, pagination and exact fallback behavior stay unchanged. Scoped and original-language searches use the existing matcher; no user queries are retained. Local parity, cold-start measurements, build-file tracing and required CI passed; protected QA pending. No field latency or cost-savings claim.
+
+### Static approved share card and clean link
+AUS-273 (#859): one action copies the approved PNG and clean URL, including a rich representation for compatible editors; download and copy-link alternatives remain available. The card is fetched fresh and unavailable or withdrawn copies fail closed. Local clipboard read-back, real download, four responsive widths and visibility tests passed. The social publication controls remain disabled; protected positive checks and separate activation are still required. Substack paste behavior and physical iOS have not been verified.
+
+## 1.0.13 — December 30, 2026 (live)
+
+Released in #856 after protected staging, exact cleanup and mobile/desktop production verification. [GitHub Release v1.0.13](https://github.com/austinmjames/drashx/releases/tag/v1.0.13) matches the verified production commit. The signed-in, opt-in waitlist is active; guest capture, paid Pro billing and individual public work sharing are not enabled. One additive waitlist migration was applied once.
 
 ### Optional Pro early-access waitlist
-AUS-285: signed-in authors can voluntarily join with their existing confirmed account email and choose an optional predefined feature interest. No payment, subscription, guest-address storage, new visitor tracking or outbound emails. They can leave at any time. Admin totals and feature interests exclude explicitly marked internal/test accounts; remaining accounts are not independently verified as external. Default-off until the privacy/consent wording and protected QA are approved. No changes to Free access.
+AUS-285: signed-in authors can voluntarily join with their existing confirmed account email and choose an optional predefined feature interest. No payment, subscription, guest-address storage, new visitor tracking or outbound emails. They can leave at any time. Admin totals and feature interests exclude explicitly marked internal/test accounts; remaining accounts are not independently verified as external. Privacy/consent wording and protected QA passed; the waitlist was activated after production approval. No changes to Free access.
 
 ### Grouped reader coverage colors
-AUS-291 (#855): five vibrant, five pastel and three gray choices, with compact horizontal scrolling for both coverage lanes. Prior selections remain valid through stable keys or nearest-hue aliases; collisions preserve the separately chosen lane. Theme-adjusted thin coverage rails meet 3:1 contrast. Local palette checks passed at 320/390/768/1280; protected QA pending.
+AUS-291 (#855): five vibrant, five pastel and three gray choices, with compact horizontal scrolling for both coverage lanes. Prior selections remain valid through stable keys or nearest-hue aliases; collisions preserve the separately chosen lane. Theme-adjusted thin coverage rails meet 3:1 contrast. Local palette checks passed at 320/390/768/1280; protected and live checks passed.
 
 ### More reliable commentary refresh
-AUS-287 (#857): keep the latest saved commentary and coverage indicators visible when the reader receives another server-rendered snapshot of unchanged content. Content and permission changes still invalidate stale panels, and later mutations cannot revive an earlier panel. Local database-backed insert/delete and reply tests passed at mobile and desktop widths. Protected QA pending; the separate pre-existing delayed-prepend scroll-anchor issue remains queued.
+AUS-287 (#857): keep the latest saved commentary and coverage indicators visible when the reader receives another server-rendered snapshot of unchanged content. Content and permission changes still invalidate stale panels, and later mutations cannot revive an earlier panel. Local database-backed insert/delete and reply tests passed at mobile and desktop widths. Protected QA and live checks passed; the separate pre-existing delayed-prepend scroll-anchor issue remains queued.
 
 ## 1.0.12 — December 30, 2026 (live)
 

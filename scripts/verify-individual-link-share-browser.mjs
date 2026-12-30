@@ -81,7 +81,13 @@ try{
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
  for(const width of (process.env.DRASHX_LINK_SHARE_AUTH_ONLY==="1"?[]:[320,390,768,1280])){
  const c=await browser.newContext({viewport:{width,height:844}}),page=await c.newPage();
- await c.addInitScript(width=>{Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async v=>{if(window.fixtureClipboardBlocked)throw new DOMException("Denied","NotAllowedError");window.fixtureClipboard=v;}}});Object.defineProperty(navigator,"share",{configurable:true,value:width<768?undefined:async v=>{window.fixtureShare=v;if(width===768)throw new DOMException("Not supported","NotAllowedError");if(width===1280&&!window.fixtureShareCancelled){window.fixtureShareCancelled=true;throw new DOMException("Cancelled","AbortError");}}});},width);
+ await c.addInitScript(width=>{Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async v=>{if(window.fixtureClipboardBlocked)throw new DOMException("Denied","NotAllowedError");window.fixtureClipboard=v;},write:width===320?undefined:async items=>{
+    if(window.fixtureCardBlocked)throw new DOMException("Denied","NotAllowedError");
+    const [item]=items;const types=[...item.types];const png=await item.getType("image/png"),plain=await item.getType("text/plain");
+    const html=types.includes("text/html")?await (await item.getType("text/html")).text():null;
+    const bytes=Array.from(new Uint8Array(await png.arrayBuffer()));
+    window.fixtureCard={types,bytes,plain:await plain.text(),html};window.fixtureCardWrites=(window.fixtureCardWrites||0)+1;
+   }}});Object.defineProperty(navigator,"share",{configurable:true,value:width<768?undefined:async v=>{window.fixtureShare=v;if(width===768)throw new DOMException("Not supported","NotAllowedError");if(width===1280&&!window.fixtureShareCancelled){window.fixtureShareCancelled=true;throw new DOMException("Cancelled","AbortError");}}});},width);
  page.on("pageerror",e=>console.log("Browser error:",e.message));
  await page.goto(base+path);await page.getByRole("heading",{name:note.title}).waitFor();assert(await page.getByRole("region",{name:"Referenced public Scripture"}).isVisible());assert(await page.getByText(note.body,{exact:true}).isVisible());assert(!await page.getByText(article.body,{exact:true}).count());
  const noteCta=page.getByRole("link",{name:"Start a note for free",exact:true});await noteCta.waitFor();const noteSignup=new URL(await noteCta.getAttribute("href"),base);assert.equal(noteSignup.pathname,"/register");assert.equal(noteSignup.searchParams.get("returnTo"),"/read/genesis/1?v=1&openCommentary=1#verse-number-1");
@@ -94,11 +100,74 @@ try{
  if(width===320){await page.evaluate(()=>window.fixtureClipboardBlocked=true);await copy.click();await popup.getByText("Copy the selected text, then copy the link separately.",{exact:true}).waitFor();assert(await popup.locator("textarea").evaluate(el=>el.selectionStart===0&&el.selectionEnd===el.value.length));await page.evaluate(()=>window.fixtureClipboardBlocked=false);}
  await copy.click();await popup.getByText("Share text copied.",{exact:true}).waitFor();assert.match(await page.evaluate(()=>window.fixtureClipboard),/#Judaism #drashx #SampleProject/);assert((await page.evaluate(()=>window.fixtureClipboard)).endsWith(base+path));
  await popup.getByRole("button",{name:"Copy link",exact:true}).click();assert.equal(await page.evaluate(()=>window.fixtureClipboard),base+path);
+ const cardCopy=popup.getByRole("button",{name:"Copy image + link",exact:true}),downloadCard=popup.getByRole("button",{name:"Download card",exact:true});
+ assert(await cardCopy.isVisible()&&await downloadCard.isVisible());
+ assert(await cardCopy.evaluate(el=>el.getBoundingClientRect().height>=44));
+ assert(await downloadCard.evaluate(el=>el.getBoundingClientRect().height>=44));
+ assert(await popup.evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+ if(process.env.DRASHX_SHARE_SHOTS)await page.screenshot({path:process.env.DRASHX_SHARE_SHOTS+"/share-"+width+".png"});
+ const beforeCopy=await page.evaluate(()=>window.fixtureCardWrites||0);
+ if(width===320){
+  await cardCopy.click();await popup.getByText("Image copying is not supported here. Use Download card and Copy link instead.",{exact:true}).waitFor();
+  assert.equal(await page.evaluate(()=>window.fixtureCardWrites||0),beforeCopy);
+ }else{
+  await popup.locator("textarea").fill("Private edited post should never enter the approved card");
+  await cardCopy.click();await popup.getByText(/Image and clean link copied/).waitFor();
+  const copied=await page.evaluate(()=>window.fixtureCard);assert.equal(copied.plain,base+path);
+  assert(copied.types.includes("image/png")&&copied.types.includes("text/plain"));
+  const meta=await sharp(Buffer.from(copied.bytes)).metadata();assert.equal(meta.width,1200);assert.equal(meta.height,630);
+  assert.deepEqual(Buffer.from(copied.bytes),sharedCard);
+  if(copied.html){assert(copied.html.includes('href="'+base+path+'"')&&copied.html.includes("data:image/png;base64,")&&!copied.html.includes("Private edited post")&&!copied.html.includes("<iframe"));}
+  assert.equal(await page.evaluate(()=>window.fixtureCardWrites),beforeCopy+1);
+ }
+ if(width===390){
+  await page.evaluate(()=>window.fixtureCardBlocked=true);
+  await cardCopy.click();await popup.getByText("Image copying is unavailable. Use Download card and Copy link instead.",{exact:true}).waitFor();
+  assert.equal(await page.evaluate(()=>window.fixtureCardWrites),beforeCopy+1);
+  await page.evaluate(()=>window.fixtureCardBlocked=false);
+  const [dl]=await Promise.all([page.waitForEvent("download"),downloadCard.click()]);assert.equal(dl.suggestedFilename(),"drashx-share-card.png");
+  const file=await dl.path();assert.deepEqual(await (await import("node:fs/promises")).readFile(file),sharedCard);
+  visible=false;await downloadCard.click();await popup.getByText("This shared copy is no longer available.",{exact:true}).waitFor();assert.equal(await downloadCard.count(),0);visible=true;
+ }
+ if(width===768){
+  await page.route(base+path+"/card.png",route=>route.fulfill({status:200,contentType:"text/html",body:"unexpected page"}));
+  await cardCopy.click();await popup.getByText("The approved image could not be loaded. Try again.",{exact:true}).waitFor();
+  assert.equal(await page.evaluate(()=>window.fixtureCardWrites),beforeCopy+1);await page.unroute(base+path+"/card.png");
+ }
+ if(width===1280){
+  const copiedCount=await page.evaluate(()=>window.fixtureCardWrites);
+  visible=false;await cardCopy.click();await popup.getByText("This shared copy is no longer available.",{exact:true}).waitFor();
+  assert.equal(await page.evaluate(()=>window.fixtureCardWrites),copiedCount);assert.equal(await cardCopy.count(),0);assert.equal(await downloadCard.count(),0);visible=true;
+ }
+
  await page.getByRole("button",{name:"Close share options"}).click();await popup.waitFor({state:"hidden"});await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Share commentary");
  if(width===1280){visible=false;await page.getByRole("button",{name:"Share commentary",exact:true}).click();await popup.getByText("This shared copy is no longer available.",{exact:true}).waitFor();assert.equal(await native.count(),0);assert.equal(await copy.count(),0);await page.getByRole("button",{name:"Close share options"}).click();visible=true;}
  await page.goto(base+"/shared-works/"+articleId);await page.getByRole("heading",{name:article.title}).waitFor();assert.equal(await page.getByRole("region",{name:"Referenced public Scripture"}).count(),0);assert.equal(await page.getByRole("link",{name:"Start a note for free",exact:true}).count(),0);assert(!await page.getByText(note.body,{exact:true}).count());assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
- if(width===1280){await page.goto(base+"/published-works/"+indexedId);await page.getByRole("heading",{name:"Indexed published article"}).waitFor();await page.getByRole("button",{name:"Share article",exact:true}).click();const publicDialog=page.getByRole("dialog",{name:"Share public article",exact:true});await publicDialog.getByLabel("Public link",{exact:true}).waitFor();assert.equal(await publicDialog.getByLabel("Public link",{exact:true}).inputValue(),base+"/published-works/"+indexedId);await publicDialog.getByRole("button",{name:"Copy link",exact:true}).click();await publicDialog.getByText("Public link copied.",{exact:true}).waitFor();await publicDialog.getByRole("button",{name:"Close share options"}).click();}
+ if(width===1280){await page.goto(base+"/published-works/"+indexedId);await page.getByRole("heading",{name:"Indexed published article"}).waitFor();await page.getByRole("button",{name:"Share article",exact:true}).click();const publicDialog=page.getByRole("dialog",{name:"Share public article",exact:true});await publicDialog.getByLabel("Public link",{exact:true}).waitFor();assert.equal(await publicDialog.getByLabel("Public link",{exact:true}).inputValue(),base+"/published-works/"+indexedId);await publicDialog.getByRole("button",{name:"Copy link",exact:true}).click();await publicDialog.getByText("Public link copied.",{exact:true}).waitFor();
+ const indexedCopy=publicDialog.getByRole("button",{name:"Copy image + link",exact:true});
+ await indexedCopy.click();await publicDialog.getByText(/Image and clean link copied/).waitFor();
+ const card=await page.evaluate(()=>window.fixtureCard);assert.equal(card.plain,base+"/published-works/"+indexedId);assert.deepEqual(Buffer.from(card.bytes),publicCard);
+ const writes=await page.evaluate(()=>window.fixtureCardWrites);indexedVisible=false;await indexedCopy.click();await publicDialog.getByText("This public copy is no longer available.",{exact:true}).waitFor();assert.equal(await page.evaluate(()=>window.fixtureCardWrites),writes);assert.equal(await indexedCopy.count(),0);indexedVisible=true;
+ await publicDialog.getByRole("button",{name:"Close share options"}).click();}
  await c.close();console.log("PASS viewport",width);
+ }
+ if(process.env.DRASHX_NATIVE_CARD_CLIPBOARD==="1"){
+  const c=await browser.newContext({viewport:{width:1280,height:844}});
+  await c.grantPermissions(["clipboard-read","clipboard-write"],{origin:base});
+  const page=await c.newPage();await page.goto(base+path);
+  await page.getByRole("heading",{name:note.title}).waitFor();
+  await page.getByRole("button",{name:"Share commentary",exact:true}).click();
+  const dialog=page.getByRole("dialog",{name:"Share commentary by link",exact:true});
+  await dialog.getByRole("button",{name:"Copy image + link",exact:true}).click();
+  await dialog.getByText(/Image and clean link copied/).waitFor({timeout:15000});
+  const native=await page.evaluate(async()=>{
+    const [item]=await navigator.clipboard.read();
+    return {types:item.types,plain:await (await item.getType("text/plain")).text(),png:Array.from(new Uint8Array(await (await item.getType("image/png")).arrayBuffer())),html:item.types.includes("text/html")?await (await item.getType("text/html")).text():null};
+  });
+  assert.equal(native.plain,base+path);
+  const meta=await sharp(Buffer.from(native.png)).metadata();assert.equal(meta.width,1200);assert.equal(meta.height,630);
+  assert(native.html&&native.html.includes(base+path)&&native.html.includes("DrashX")&&native.html.includes("data:image/png;base64,"));
+  await c.close();console.log("Actual Chromium clipboard: approved PNG, clean link, rich format where exposed PASS");
  }
  if(process.argv.includes("--state-actions")){
  for(const width of [320,390,768,1280]){
