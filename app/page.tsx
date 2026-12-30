@@ -112,7 +112,7 @@ function MarketingHome() {
               <Suspense fallback={<><ProjectActionPlaceholder /><Skeleton className="h-11 w-28 max-w-full rounded-full" /></>}><ProjectAction showGuestLogin /></Suspense>
             </div>
             <div className="mt-3 flex flex-wrap items-center gap-2 text-sm leading-6 text-fg-secondary-elevated"><a href="#book-preview" className={`${accountSecondaryButtonClass} max-w-full`}><span className="min-w-0 wrap-anywhere">Explore sample book</span> <ArrowRight aria-hidden="true" className="size-4 shrink-0" /></a><Link href="/browse" className="inline-flex min-h-11 max-w-full min-w-0 items-center wrap-anywhere rounded-lg px-2 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">Read without an account</Link></div>
-            <p className="mt-2 text-xs text-fg-secondary">Your writing is yours. Editable Word export stays free.</p>
+            <p className="mt-2 text-xs text-fg-secondary">Free to start. Your work stays yours. Editable Word export stays free.</p>
           </div>
           <MarketingHeroPhoto/>
         </div>

@@ -1,3 +1,4 @@
+import {safeInternalReturn} from "./auth-return-path";
 // These sit beside /projects/[slug], so a project with this address could never be opened.
 const reservedProjectSlugs = new Set(["new", "import"]);
 
@@ -13,6 +14,5 @@ export function slugify(title: string) {
 }
 
 export function safeNextPath(value: string | null | undefined) {
-  if (!value || !value.startsWith("/") || value.startsWith("//")) return "/projects";
-  return value;
+  return safeInternalReturn(value)??"/projects";
 }

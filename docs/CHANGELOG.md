@@ -2,7 +2,23 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
-## Not yet released (1.0.11 candidate)
+## Not yet released (1.0.12 candidate)
+
+### Start writing from the passage you found
+AUS-274: an exact passage link can take a guest through account creation and back to its commentary panel. Safe internal return targets preserve verse, query and fragment through email and social sign-in, legal acceptance and profile details. No project is created automatically. Quiet writing links on public verses, approved commentary and word results are guest-only. Free ownership and editable Word export copy remains explicit. An optional additional “Typeset with DrashX” website link can appear on an existing PDF title or copyright page without adding a page; editable formats and planned Free/Pro credit policy are unchanged. No new attribution tracking, billing, shared-notebook or public-reply feature is enabled.
+
+### More useful regional maps
+AUS-280 (#849): Water names and Mountains work independently outside Israel, with 551 source-linked physical names and generalized modern shaded relief across the Mediterranean, Middle East and surrounding region. Existing detailed Israel/Jordan layers remain intact. No paid map API or historical-boundary claims.
+
+### Internal-account reporting
+AUS-277 (#847): Admins can explicitly mark known test/internal accounts and switch between aggregate all-account and external-account totals. No automatic account classification, new visitor tracking or collection. Additive SQL and protected QA required.
+
+### Less unnecessary reader and asset traffic
+AUS-267 (#848, #850, #851, #852): avoid unnecessary proxy handling of exact public static files and speculative chapter requests from dense grids. Use an indexed read-only book-edition availability lookup with a compatibility fallback, and load verse word tokens in one request while preserving published catalog rights and existing error handling. The availability RPC requires additive SQL approval and protected validation; no field cost or timing promise.
+
+## 1.0.11 — December 30, 2026 (live)
+
+Released in #844 after protected staging and production checks. Sharing remains disabled pending separate positive protected QA and activation.
 
 ### Google reads the right address for every page
 Branch `claude/google-canonical-head` (#823, AUS-262). No migration or flag. Chapter and verse pages sent Google their canonical address in the page body, where Google does not accept it; Bing already got it in the head. `next.config.ts` now adds Googlebot to the crawlers that receive titles, descriptions and canonical addresses in the head. Readers' pages do not change. `npx tsx scripts/verify-crawler-head.mjs` checks 16 public pages for both crawlers. After release, use "Validate fix" in Search Console for "Duplicate without user-selected canonical".

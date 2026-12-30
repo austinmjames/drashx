@@ -71,3 +71,18 @@ async function providerProtocol(){
  console.log("Mocked Google readonly signed OAuth protocol, fixed endpoints, safe dimensions and unavailable state PASS");
 }
 void providerProtocol().catch(error=>{console.error(error);process.exitCode=1;});
+
+import {adminCohort,decodeCohortOverview} from "../lib/admin-overview";
+import {decodeInternalAccounts} from "../lib/admin-internal-accounts";
+assert.equal(adminCohort({cohort:"external"}),true);
+assert.equal(adminCohort({cohort:["external"]}),false);
+const all={...payload,excludeInternal:false,internalCount:2};
+assert.equal(decodeCohortOverview(all,payload.from,payload.to,false)?.internalCount,2);
+assert.equal(decodeCohortOverview(all,payload.from,payload.to,true),null);
+const external={...payload,excludeInternal:true,internalCount:2,activity:Object.fromEntries(activityKeys.map(key=>[key,{total:3,range:2,undated:1,unattributed:1}]))};
+assert.equal(decodeCohortOverview(external,payload.from,payload.to,true)?.unattributed.maps,1);
+assert.equal(decodeCohortOverview({...external,internalCount:-1},payload.from,payload.to,true),null);
+assert.equal(decodeCohortOverview({...external,activity:payload.activity},payload.from,payload.to,true),null);
+assert.deepEqual(decodeInternalAccounts({handles:["synthetic-one"],withoutHandle:1}),{handles:["synthetic-one"],withoutHandle:1});
+for(const invalid of [{handles:["private@example.invalid"],withoutHandle:0},{handles:["same","same"],withoutHandle:0},{handles:[],withoutHandle:-1},null])assert.equal(decodeInternalAccounts(invalid),null);
+console.log("Admin internal/test cohort and handle-only decoder PASS");

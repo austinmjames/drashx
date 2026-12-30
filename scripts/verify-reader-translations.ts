@@ -17,10 +17,13 @@ async function main() {
     [text(1, " "), text(2, "")],
   ];
 
+  let rollout = false;
+  const requests: string[] = [];
   globalThis.fetch = async (input, options) => {
     const url = new URL(input instanceof Request ? input.url : input);
     assert.equal(url.hostname, "reader-test.example");
     const table = url.pathname.split("/").at(-1);
+    requests.push(table!);
     switch (table) {
       case "books":
         return Response.json({ id: 1, work_id: 1 });
@@ -28,7 +31,14 @@ async function main() {
         return Response.json({ id: 1 });
       case "work_base_translations":
         return Response.json({ translation_id: 1 });
+      case "public_book_translation_availability":
+        assert.equal(url.searchParams.get("p_book_id"), "1");
+        assert.equal(url.searchParams.get("order"), "title.asc");
+        assert.equal(options?.method, "GET");
+        if (rollout) return Response.json({code:"PGRST202",message:"Missing function in schema cache"}, {status:404});
+        return Response.json([{id:2,slug:"alternate",title:"Alternate"},{id:1,slug:"default",title:"Default"}]);
       case "translations":
+        assert(rollout, "Only missing RPC may fall back");
         assert.equal(url.searchParams.get("license"), "eq.public-domain");
         assert.equal(url.searchParams.get("language_code"), "eq.en");
         return Response.json([{ id: 1, slug: "default", title: "Default" }, { id: 2, slug: "alternate", title: "Alternate" }]);
@@ -63,6 +73,13 @@ async function main() {
       "Fallback for absent default",
       "",
     ]);
+    assert.equal(requests.filter(t=>t==="public_book_translation_availability").length,1);
+    assert.equal(requests.filter(t=>t==="translations").length,0);
+    rollout=true; requests.length=0;
+    const fallback=await loadChapter("genesis",1,undefined,false,"database");
+    assert.deepEqual(fallback, chapter);
+    assert.equal(requests.filter(t=>t==="public_book_translation_availability").length,1);
+    assert.equal(requests.filter(t=>t==="translations").length,1);
   } finally {
     globalThis.fetch = originalFetch;
   }

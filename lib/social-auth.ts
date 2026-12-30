@@ -1,3 +1,4 @@
+import {safeInternalReturn} from "./auth-return-path";
 /** Provider allowlist, strict internal return and short-lived callback intent. */
 export const socialProviders=["google","facebook"] as const;
 export type SocialProvider=typeof socialProviders[number];
@@ -18,12 +19,9 @@ export function socialAuthCode(raw:string|null){
  return raw!==null&&/^[A-Za-z0-9_-]{1,512}$/.test(raw)?raw:null;
 }
 export function socialNextPath(raw:unknown):string{
- if(typeof raw!=="string"||raw.length>1800||!raw.startsWith("/")||raw.startsWith("//")||/[\\\u0000-\u001f\u007f]/u.test(raw))return "/projects";
- try{
-  const u=new URL(raw,"https://drashx.invalid"),decoded=decodeURIComponent(u.pathname);
-  if(u.origin!=="https://drashx.invalid"||decoded.startsWith("//")||/[\\\u0000-\u001f\u007f]/u.test(decoded)||/^\/(?:auth|api|login|register|legal\/accept)(?:\/|$)/i.test(decoded))return "/projects";
-  return u.pathname+u.search+u.hash;
- }catch{return "/projects";}
+ const safe=safeInternalReturn(raw,1800);if(!safe)return "/projects";
+ const path=decodeURIComponent(new URL(safe,"https://drashx.invalid").pathname);
+ return /^\/(?:auth|api|login|register|legal\/accept)(?:\/|$)/i.test(path)?"/projects":safe;
 }
 export function socialOrigin(raw:unknown):string|null{
  if(typeof raw!=="string"||raw.length>300)return null;

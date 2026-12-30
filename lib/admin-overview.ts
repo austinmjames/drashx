@@ -40,3 +40,22 @@ export function decodeAdminOverview(raw:unknown,from:string,to:string):AdminOver
  }
  return {from,to,registeredTotal,confirmedTotal,registeredInRange,confirmedInRange,series,activity:counts};
 }
+
+/** The original overview decoder remains compatible with its old RPC. */
+export type CohortOverview=AdminOverview&{
+ excludeInternal:boolean;
+ internalCount:number;
+ unattributed:Record<ActivityKey,number>;
+};
+export function decodeCohortOverview(raw:unknown,from:string,to:string,excludeInternal:boolean):CohortOverview|null{
+ const base=decodeAdminOverview(raw,from,to),value=object(raw),activity=object(value?.activity);
+ if(!base||!value||!activity||value.excludeInternal!==excludeInternal||!n(value.internalCount))return null;
+ const unattributed={} as Record<ActivityKey,number>;
+ for(const key of activityKeys){
+  const row=object(activity[key]),unknown=row?.unattributed;
+  if(excludeInternal&&!n(unknown))return null;
+  unattributed[key]=excludeInternal&&n(unknown)?unknown:0;
+ }
+ return {...base,excludeInternal,internalCount:value.internalCount,unattributed};
+}
+export function adminCohort(query:{cohort?:unknown}):boolean{return query.cohort==="external";}

@@ -8,7 +8,7 @@ assert.equal(context(intended),intended);
 assert.equal(context("/legal/accept?next="+encodeURIComponent(intended)),intended);
 for(const value of ["//evil.test","/\\evil.test","https://evil.test","/\tevil.test","/legal/accept?next="+encodeURIComponent("/\\evil.test")])assert.equal(context(value),"/projects");
 const source=readFileSync("app/auth/confirm/route.ts","utf8");
-assert.match(source,/signupNextPath\(pathAfterAcceptance\(url.searchParams.get\("next"\)\)\)/);
+assert.match(source,/signupNextPath\(pathAfterAcceptance\(authReturnFromUrl\(url.searchParams\)\)\)/);
 assert.equal((source.match(/return failure\(/g)??[]).length,3);
 assert.match(source,/target.searchParams.set\("next", next\)/);
 assert.doesNotMatch(source,/target.searchParams.set\("(?:token_hash|code|email)"/);

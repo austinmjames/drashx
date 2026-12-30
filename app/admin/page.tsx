@@ -14,12 +14,13 @@ import { readAdminAccess } from "@/lib/site-admin-server";
 import { currentUser } from "@/lib/supabase/server";
 import { VipAccounts } from "./vip-accounts";
 import { ReportStateButton } from "./report-actions";
-import { adminRange,decodeAdminOverview } from "@/lib/admin-overview";
+import { adminRange,adminCohort,decodeCohortOverview } from "@/lib/admin-overview";
 import { AdminOverviewPanel } from "./overview";
+import { decodeInternalAccounts } from "@/lib/admin-internal-accounts";
 import { readFeatureAnalytics } from "@/lib/admin-analytics-server";
 
 export const metadata: Metadata = { title: "Admin · DrashX", robots: { index: false, follow: false } };
-type Props = { searchParams: Promise<{ tab?:string; show?: string; before?: string; from?:string; to?:string; period?:string }> };
+type Props = { searchParams: Promise<{ tab?:string; show?: string; before?: string; from?:string; to?:string; period?:string; cohort?:string }> };
 const link = `${segmentClass} px-3 sm:px-5`;
 
 function Person({ person }: { person: MessagePerson }) {
@@ -43,10 +44,13 @@ async function Content({ searchParams }: Props) {
   }
   if(!reportsTab){
     const range=adminRange(query);
-    const result=await supabase.rpc("admin_site_overview",{p_from:range.from,p_to:range.to});
-    const overview=result.error?null:decodeAdminOverview(result.data,range.from,range.to);
-    const analytics=overview?await readFeatureAnalytics(range.from,range.to):{status:"unconfigured" as const};
-    return <main className={pageFrame("wide")}><PageHeader title="Admin" back={{href:"/settings",label:"Back to Settings"}}/>{tabs}<AdminOverviewPanel range={range} data={overview} analytics={analytics}/></main>;
+    const excludeInternal=adminCohort(query);
+    const [result,internal]=await Promise.all([supabase.rpc("admin_site_overview_cohort",{p_from:range.from,p_to:range.to,p_exclude_internal:excludeInternal}),supabase.rpc("admin_internal_account_handles")]);
+    const overview=result.error?null:decodeCohortOverview(result.data,range.from,range.to,excludeInternal);
+    const accounts=internal.error?null:decodeInternalAccounts(internal.data);
+    // The provider cannot reliably exclude the privately flagged cohort. Never label its data external-only.
+    const analytics=overview&&!excludeInternal?await readFeatureAnalytics(range.from,range.to):{status:"unconfigured" as const};
+    return <main className={pageFrame("wide")}><PageHeader title="Admin" back={{href:"/settings",label:"Back to Settings"}}/>{tabs}<AdminOverviewPanel range={range} data={overview} analytics={analytics} excludeInternal={excludeInternal} accounts={accounts}/></main>;
   }
   const {show,before:rawBefore}=query;
   const closed = show === "closed", before = typeof rawBefore === "string" && /^[1-9]\d{0,14}$/.test(rawBefore) ? Number(rawBefore) : null;

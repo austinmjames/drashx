@@ -10,7 +10,7 @@ export const metadata = noindexPublicMetadata("Strong’s concordance · DrashX"
 async function Content({searchParams}:{searchParams:Promise<{id?:string|string[]}>}){
  const [params,account]=await Promise.all([searchParams,loadAccountShell()]);
  const id=normalizeStrongId(params.id);
- return <ConcordanceSearch key={id??"empty"} initialId={id} naming={account.readerNaming}/>;
+ return <ConcordanceSearch key={id??"empty"} initialId={id} naming={account.readerNaming} signedIn={account.signedIn}/>;
 }
 export default function Page({searchParams}:{searchParams:Promise<{id?:string|string[]}>}){
  return <Suspense fallback={<main aria-busy="true" className={pageFrame()}><Skeleton className="h-10 w-56"/><Skeleton className="h-44 w-full"/></main>}><Content searchParams={searchParams}/></Suspense>;

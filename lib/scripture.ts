@@ -223,6 +223,20 @@ function translationBody(value: TranslationJoin | null, translationId: number | 
   return preferred || rows.find((row) => row.body?.trim())?.body?.trim() || "";
 }
 
+// Keep the same book-wide eligibility and shared deadline. During rolling
+// deployments, only absence from the PostgREST schema cache permits the
+// previous lookup; permission, network, and database failures do not retry.
+async function bookTranslationAvailability(supabase: SupabaseClient, bookId: number, signal: AbortSignal) {
+  const result = await supabase.rpc("public_book_translation_availability", { p_book_id: bookId }, { get: true })
+    .order("title").abortSignal(signal).retry(false);
+  if (result.error?.code !== "PGRST202" || signal.aborted) return result;
+  return supabase.from("translations")
+    .select("id,slug,title,verse_translations!inner(verses!inner(chapters!inner()))")
+    .eq("license", "public-domain").eq("language_code", "en")
+    .eq("verse_translations.verses.chapters.book_id", bookId)
+    .limit(1, { referencedTable: "verse_translations" }).order("title").abortSignal(signal).retry(false);
+}
+
 async function chapterFromDatabase(
   book: CatalogBook,
   chapter: number,
@@ -255,11 +269,7 @@ async function chapterFromDatabase(
     supabase.from("verses")
       .select("osis_id, number, original_text, omitted_in_base, verse_translations(body, translation_id)")
       .eq("chapter_id", chapterRow.id).order("number").abortSignal(signal).retry(false),
-    supabase.from("translations")
-      .select("id,slug,title,verse_translations!inner(verses!inner(chapters!inner()))")
-      .eq("license", "public-domain").eq("language_code", "en")
-      .eq("verse_translations.verses.chapters.book_id", bookRow.id)
-      .limit(1, { referencedTable: "verse_translations" }).order("title").abortSignal(signal).retry(false),
+    bookTranslationAvailability(supabase, bookRow.id, signal),
     projectStandard ? supabase.from("translations").select("id,title").eq("slug", standardTranslationSlug(book.work)).abortSignal(signal).retry(false).maybeSingle() : null,
   ]);
   if (error || baseError || editionsError || pinned?.error) return { status: "unavailable" };
