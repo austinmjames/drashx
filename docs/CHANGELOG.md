@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## Not yet released
+
+### Word and EPUB checks, and editable layout templates
+AUS-238 (#200, #199, #332): Word and EPUB downloads already looked for references to verses that do not exist, links to deleted or excluded articles, footnote markers with no footnote, and books with nothing to print, but never showed the result. They now list them with links to each place, as the PDF preview does. A saved layout template can be renamed, and after changing its settings one button updates it, with Undo. Templates stay behind the project tools switch. No database change. Verified with `scripts/verify-export-checks-browser.mjs` (owner and viewer, 390, 768 and 1280px), 233 package checks and a production build.
+
 ## Not yet released (1.0.14 candidate)
 
 ### Faster first full-library English scripture search
