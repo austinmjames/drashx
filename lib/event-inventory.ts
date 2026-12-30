@@ -12,7 +12,7 @@ export const timelineTagLabels:Record<TimelineTag,string> = {
   religious:"Religious","disasters & crisis":"Disasters & crisis","cultural & social":"Cultural & social",
 };
 export function reviewedTimelineTag(value:unknown):value is TimelineTag {return typeof value==="string"&&(TIMELINE_TAGS as readonly string[]).includes(value);}
-export type InventoryEvent = { id: string; tradition: (typeof EVENT_TRADITIONS)[number]; title: string; startYear: number | null; endYear: number | null; dating: (typeof EVENT_DATINGS)[number]; place: string | null; description: string; /** Two or three sentences for an opened card. */ detail?: string; tags?: TimelineTag[]; refs: string[]; evidence: ({ source: string; text: string } | { verse: string; text: string })[];
+export type InventoryEvent = { id: string; tradition: (typeof EVENT_TRADITIONS)[number] | null; title: string; startYear: number | null; endYear: number | null; dating: (typeof EVENT_DATINGS)[number]; place: string | null; description: string; /** Two or three sentences for an opened card. */ detail?: string; tags?: TimelineTag[]; refs: string[]; evidence: ({ source: string; text: string; kind?: "factual-summary"; locator?: string } | { verse: string; text: string })[];
   /** Years from creation in the tradition's own count; the common years are worked out from it. */ hebrewYear?: number;
   /** How the count reaches this event: so many years after another. */ reckoning?: { from: string; years: number };
   /** Known only as a matter of belief. */ theology?: true; /** Has no date and no order. */ beforeCreation?: true;
@@ -42,7 +42,9 @@ export function eventInventoryIssues({ sources, events }: EventInventory, verse:
     const say = (text: string) => issues.push(`${event.id}: ${text}`);
     if (!/^event:[a-z0-9]+(?:-[a-z0-9]+)*$/.test(event.id) || seen.has(event.id)) say("bad or repeated id");
     seen.add(event.id);
-    if (!EVENT_TRADITIONS.includes(event.tradition) || !EVENT_DATINGS.includes(event.dating)) say("unknown tradition or dating");
+    if ((event.tradition !== null && !EVENT_TRADITIONS.includes(event.tradition)) || !EVENT_DATINGS.includes(event.dating)) say("unknown tradition or dating");
+    if (event.tradition === null && (!event.id.startsWith("event:world-") || event.dating === "traditional" || event.theology || event.beforeCreation || event.hebrewYear !== undefined || event.reckoning || event.refs.length || !event.evidence.every(item => "source" in item && item.kind === "factual-summary" && filled(item.locator)))) say("world history requires neutral, source-located factual evidence");
+    if (event.tradition !== null && event.evidence.some(item => "source" in item && item.kind === "factual-summary")) say("faith inventory requires original quoted evidence");
     if (!filled(event.title) || !filled(event.description) || (event.place !== null && !filled(event.place))) say("missing text");
     if (event.detail !== undefined && !fuller(event.detail)) say("needs two or three sentences");
     if (event.tags !== undefined) {
@@ -53,7 +55,7 @@ export function eventInventoryIssues({ sources, events }: EventInventory, verse:
       }
     }
     if (event.dating === "undated" ? event.startYear !== null || event.endYear !== null : !year(event.startYear) || !year(event.endYear) || event.endYear! < event.startYear!) say("years do not fit the dating");
-    if (event.dating !== "approximate" && event.hebrewYear === undefined && event.startYear !== event.endYear) say("a range must be marked approximate");
+    if (event.tradition !== null && event.dating !== "approximate" && event.hebrewYear === undefined && event.startYear !== event.endYear) say("a range must be marked approximate");
     if (!event.evidence.length || event.evidence.some(item => !filled(item.text) || ("verse" in item ? !verse(item.verse)?.includes(item.text) : !Object.hasOwn(sources, item.source)))) say("no evidence");
     for (const ref of event.refs) if (verse(ref) === undefined) say(`unknown verse ${ref}`);
     if (event.beforeCreation && (event.dating !== "undated" || !event.theology)) say("before creation there are no dates, only belief");

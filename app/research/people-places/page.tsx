@@ -4,7 +4,7 @@ import {Suspense} from "react";
 import {Skeleton} from "@/app/components/skeleton";
 import {PeoplePlacesSearch} from "./results";
 import {researchCatalog} from "@/lib/research-entity-catalog";
-export const metadata = noindexPublicMetadata("Biblical people and places · DrashX", "Explore biblical people, places and references in the public research catalog.", "/research/people-places");
+export const metadata = noindexPublicMetadata("Encyclopedia · DrashX", "Explore people, places, objects, events and sourced reference entries.", "/research/people-places");
 async function Content(){
  const {sources}=researchCatalog();
  return <PeoplePlacesSearch sourceUrl={sources.step.url}/>;

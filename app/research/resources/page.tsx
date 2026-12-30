@@ -18,7 +18,7 @@ const groups=[
   {href:"/research/panels",label:"Two passages",detail:"Read them side by side",Icon:Columns2},
   {href:"/research/passages",label:"Related passages",detail:"Cross-references and parallels",Icon:GitCompareArrows},
   {href:"/research/topics",label:"Topics",detail:"Verses by subject",Icon:Tags},
-  {href:"/research/people-places",label:"People & places",detail:"Names, spellings and verses",Icon:MapPin},
+  {href:"/research/people-places",label:"Encyclopedia",detail:"People, places, objects and events",Icon:MapPin},
   {href:"/research/maps",label:"Maps",detail:"Explore historical places",Icon:Map},
   {href:"/research/timeline",label:"Timeline",detail:"Explore historical events",Icon:CalendarRange},
   {href:"/search/concordance",label:"Strong’s concordance",detail:"Hebrew and Greek by number",Icon:Hash},

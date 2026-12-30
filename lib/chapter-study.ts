@@ -16,6 +16,7 @@ const verseLink = (slug: string, chapter: number, verse: number): RelatedVerse[]
 export function chapterStudy(slug: string, chapter: number) {
   const study = chapterStudies[`${slug}/${chapter}`], book = findCatalogBook(slug);
   if (!book) return null;
+  const curated = !!study?.related?.length;
   let related = (study?.related ?? []).flatMap(at => verseLink(at.book, at.chapter, at.verse));
   if (!related.length && hasRelatedPassages(book.osis)) {
     const found = relatedPassages({ osis: book.osis, chapter, verse: 1, endChapter: chapter, endVerse: 176 }, book.work === "tanakh" ? "tanakh" : "all");
@@ -27,5 +28,5 @@ export function chapterStudy(slug: string, chapter: number) {
       return verseLink(other.slug, at.chapter, at.verse);
     }).slice(0, MOST);
   }
-  return study || related.length ? { study, related } : null;
+  return study || related.length ? { study, related, curated } : null;
 }

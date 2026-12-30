@@ -65,7 +65,12 @@ try{
   await flip("Terrain");assert.equal(await svg.locator("[data-terrain]").count(),0);assert(await svg.locator("[data-terrain-name]").count()>0,"names stay without terrain");
   for(const name of ["Regions","Mountains","Water names"])await flip(name);assert.equal(await svg.locator("[data-terrain-name]").count(),0);assert.equal(await svg.locator("g[data-marker]").count(),pins);
   // Choices and the place on the map are still there after a reload.
-  await page.keyboard.press("Escape");await page.waitForTimeout(400);const left=await svg.getAttribute("viewBox");await page.reload();await page.waitForFunction(()=>Number(document.querySelector("svg[data-zoom]")?.getAttribute("data-zoom"))>20);
+  await page.keyboard.press("Escape");
+  // The position is debounced; wait for the persisted value rather than sleeping.
+  await page.waitForFunction(()=>{const saved=JSON.parse(localStorage.getItem("drashx:map-view")||"null");return saved?.at?.zoom>20;},undefined,{polling:100});
+  const left=await svg.getAttribute("viewBox");await page.reload();
+  // Timer polling also works when headless Chromium throttles animation frames.
+  await page.waitForFunction(()=>Number(document.querySelector("svg[data-zoom]")?.getAttribute("data-zoom"))>20,undefined,{polling:100});
   const near=(a,b)=>a.split(" ").every((n,i)=>Math.abs(n-b.split(" ")[i])<.05);assert(near(left,await svg.getAttribute("viewBox")),"the same view");assert.equal(await svg.locator("[data-terrain],[data-terrain-name],[data-place-name]").count(),0);
   await layers.focus();await layers.press("Enter");for(const name of ["Terrain","Place names","Regions","Mountains","Water names"])await flip(name);await page.keyboard.press("Escape");await svg.locator("[data-terrain]").waitFor();
   // Full screen: the map takes the window, the page behind cannot be reached, and Escape goes back to the same button.
@@ -84,6 +89,45 @@ try{
   await input.fill("Bethlehem");await input.press("Enter");await placeList.getByRole("button",{name:/^Bethlehem /}).first().waitFor();assert.equal(await placeList.getByRole("button",{name:/^Bethlehem /}).count(),2);
   await placeList.getByRole("button",{name:/^Bethlehem .*No mapped point/}).click();await selected.getByText(/No eligible mapped coordinate/).waitFor();
   await fit();assert.equal(await svg.getAttribute("viewBox"),originalView);
+  // Supplemental archaeological sites: search, dedicated list, source and date evidence, no synthetic links or export.
+  const archaeology=placeList.getByRole("checkbox",{name:"Archaeological sites only"});await archaeology.check();
+  await page.waitForFunction(()=>document.querySelector('[aria-label="Map place list"] [role="status"]')?.textContent==="23 places");
+  const firstArchaeologyIds=await svg.locator("g[data-marker^='archaeology:']").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("data-marker")));
+  assert.equal(firstArchaeologyIds.length,16);
+  await placeList.getByRole("navigation",{name:"Map result pages"}).getByRole("button",{name:"Next"}).click();
+  await placeList.getByText("Page 2 of 2",{exact:true}).waitFor();
+  const secondArchaeologyIds=await svg.locator("g[data-marker^='archaeology:']").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("data-marker")));
+  assert.equal(secondArchaeologyIds.length,7);
+  assert.equal(new Set([...firstArchaeologyIds,...secondArchaeologyIds]).size,23);
+  await input.fill("Tell Leilan");await input.press("Enter");
+  const leilan=placeList.getByRole("button",{name:/^Tell Leilan /});await leilan.waitFor();await leilan.click();
+  await selected.getByRole("heading",{name:"Tell Leilan",exact:true}).waitFor();
+  const evidence=selected.getByRole("region",{name:"Dated archaeological evidence"});
+  await evidence.getByText("c. 2600 BCE–2200 BCE",{exact:true}).waitFor();
+  await evidence.getByText("c. 1900 BCE–1700 BCE",{exact:true}).waitFor();
+  assert.equal(await selected.getByRole("link",{name:/verse references/}).count(),0);
+  assert.equal(await selected.getByRole("button",{name:/Add .* to your map/}).count(),0);
+  assert.match(await selected.getByRole("link",{name:"Coordinate source"}).getAttribute("href"),/oldid=2568981384/);
+  await evidence.getByText(/Project-map export is not yet available/).waitFor();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  await input.fill("Ancient Jericho");await input.press("Enter");
+  await placeList.getByRole("button",{name:/^Ancient Jericho/}).click();
+  await selected.getByRole("heading",{name:"Ancient Jericho / Tell es-Sultan",exact:true}).waitFor();
+  await selected.getByText("c. 9000 BCE–7001 BCE",{exact:true}).waitFor();
+  await selected.getByText("c. 1550 BCE",{exact:true}).waitFor();
+  assert.match(await selected.getByRole("link",{name:"Coordinate source"}).getAttribute("href"),/oldid=2586739522/);
+  await selected.getByText(/not an attribution to a specific biblical event/).waitFor();
+  assert.equal(await svg.locator("g[data-marker='archaeology:Q2402267']").count(),1);
+  await input.fill("Ostia Antica");await input.press("Enter");
+  await placeList.getByRole("button",{name:/^Ostia Antica/}).click();
+  await selected.getByText("c. 400 BCE–301 BCE",{exact:true}).waitFor();
+  await selected.getByText("c. 42 CE–110 CE",{exact:true}).waitFor();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  await archaeology.uncheck();await input.fill("Bishapur");await input.press("Enter");
+  await placeList.getByRole("button",{name:/^Bishapur /}).click();
+  await selected.getByText("c. 266 CE–400 CE",{exact:true}).waitFor();
+  assert.equal(await svg.locator("g[data-marker='archaeology:Q477898']").count(),1);
+  await fit();
   await page.getByRole("button",{name:"Timelines",exact:true}).click();await page.getByRole("heading",{name:"Fall of Samaria"}).first().waitFor();await page.getByText("c. 587–586 BCE",{exact:true}).waitFor();
   // Search and jump (#695): words narrow the line, a year moves to the closest event and keeps the rest.
   const when=page.getByRole("searchbox",{name:"Find an event or year"}),line=page.getByRole("region",{name:"Biblical timeline"}),ask=async text=>{await when.fill(text);await when.press("Enter");};
@@ -114,7 +158,7 @@ try{
   {await when.fill("");assert.equal(await line.getByRole("combobox").count(),0,"filters live in the sheet");const hit=await opener.boundingBox();assert(hit.width>=44&&hit.height>=44);assert.equal(await opener.getAttribute("aria-label"),"Filter timeline");
    await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight/2));await page.waitForTimeout(150);const stuck=await page.evaluate(()=>({bar:document.querySelector("[data-timeline-bar]").getBoundingClientRect().top,header:document.querySelector("header.sticky,[data-site-header-placeholder]").getBoundingClientRect().bottom,y:scrollY}));assert(stuck.y>1000&&Math.abs(stuck.bar-stuck.header)<2,JSON.stringify(stuck));
    if(process.env.DRASHX_MAP_SHOTS)await page.screenshot({path:`${process.env.DRASHX_MAP_SHOTS}/sticky-${width}.png`});
-   await opened();assert.deepEqual(await filters.getByRole("combobox").evaluateAll(all=>all.map(el=>el.getAttribute("aria-label"))),["Religion","Time","Dates","Calendar"]);await filters.getByRole("combobox",{name:"Time"}).click();await page.getByRole("option",{name:"After 1500 CE",exact:true}).click();await filters.getByRole("switch",{name:"Matters of belief"}).focus();await page.keyboard.press("Space");
+   await opened();assert.deepEqual(await filters.getByRole("combobox").evaluateAll(all=>all.map(el=>el.getAttribute("aria-label"))),["Religion","Event category","Time","Dates","Calendar"]);await filters.getByRole("combobox",{name:"Time"}).click();await page.getByRole("option",{name:"After 1500 CE",exact:true}).click();await filters.getByRole("switch",{name:"Matters of belief"}).focus();await page.keyboard.press("Space");
    if(process.env.DRASHX_MAP_SHOTS)await page.screenshot({path:`${process.env.DRASHX_MAP_SHOTS}/filter-${width}.png`});await closed();assert.equal(await opener.getAttribute("aria-label"),"Filter timeline, 2 on");assert.equal(await opener.evaluate(el=>el===document.activeElement),true);assert.equal(await line.getByText(/theology$/).count(),0);assert(await page.evaluate(()=>document.querySelector("[aria-label='Biblical timeline']").getBoundingClientRect().top>=0),"back at the start of the list");
    // The choice is kept while looking at the map.
    await page.getByRole("button",{name:"Maps",exact:true}).click();await page.getByRole("button",{name:"Timelines",exact:true}).click();await page.getByRole("button",{name:"Filter timeline, 2 on"}).waitFor();

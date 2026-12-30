@@ -22,14 +22,14 @@ function details(source: CitationRecord): string {
   return [sentence([source.siteName]), source.url, source.accessed && `Accessed ${source.accessed}.`].filter(Boolean).join(" ");
 }
 
-export type FormattedSource = { source: CitationRecord; inText: string; reference: string };
+export type FormattedSource = { source: CitationRecord; inText: string; reference: string; /** The reference without publisher, link or other details. */ work: string };
 /** Sorted for print. A numbered style numbers sources in that same order. */
 export function formatSources(sources: readonly CitationRecord[], style: CitationStyle): FormattedSource[] {
   const byId = new Map(sources.map(source => [source.id, source]));
   return collectBibliography(sources).entries.map((entry, index) => {
     const source = byId.get(entry.id)!;
     const made = formatCitation({ authors: source.authors.map(name), year: source.year, title: source.title }, style, { number: index + 1 });
-    return { source, inText: made.inText, reference: [made.reference, details(source)].filter(Boolean).join(" ") };
+    return { source, inText: made.inText, work: made.reference, reference: [made.reference, details(source)].filter(Boolean).join(" ") };
   });
 }
 

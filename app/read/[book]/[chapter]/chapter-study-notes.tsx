@@ -8,7 +8,8 @@ import { projectCreationHref } from "@/lib/project-passage";
 import { readerBookName, type ReaderNaming } from "@/lib/reader-names";
 
 /** One quiet row at the end of the chapter that was opened. Everything inside is in the page before it is opened. */
-export function ChapterStudyNotes({ book, chapter, heading, naming, signedIn, study, related }: { book: string; chapter: number; heading: string; naming: ReaderNaming; signedIn: boolean; study?: ChapterStudy; related: RelatedVerse[] }) {
+export function ChapterStudyNotes({ book, chapter, heading, naming, signedIn, study, related, curated }: { book: string; chapter: number; heading: string; naming: ReaderNaming; signedIn: boolean; study?: ChapterStudy; related: RelatedVerse[]; curated: boolean }) {
+  const source = "underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring";
   const create = projectCreationHref({ book, chapter });
   return <details data-chapter-study className="group mt-6 rounded-2xl bg-md-surface-container">
     <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-4 py-2 font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden">
@@ -24,7 +25,11 @@ export function ChapterStudyNotes({ book, chapter, heading, naming, signedIn, st
       {related.length > 0 && <nav aria-label={`Verses related to ${heading}`} className="grid gap-1">
         {study && <h3 className="font-semibold">Related verses</h3>}
         <div className="flex flex-wrap gap-x-4">{related.map(item => <PublicVerseLink key={`${item.slug}/${item.chapter}/${item.verse}`} slug={item.slug} chapter={item.chapter} verse={item.verse} className="inline-flex min-h-11 items-center underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">{readerBookName(naming, item.slug, item.title)} {item.chapter}:{item.verse}</PublicVerseLink>)}</div>
+        {!curated && <p className="text-xs text-fg-secondary">Readers’ cross-references from <a href="https://www.openbible.info/labs/cross-references/" target="_blank" rel="noreferrer" className={source}>OpenBible.info</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer" className={source}>CC BY</a>)</p>}
       </nav>}
+      {study?.sources && <section className="grid gap-1"><h3 className="text-sm font-semibold">Sources</h3>
+        <ul className="grid text-sm text-fg-secondary">{study.sources.map(item => <li key={item.label} className="wrap-anywhere">{!item.href ? <span className="inline-flex min-h-11 items-center">{item.label}</span>
+          : <a href={item.href} {...(item.href.startsWith("/") ? {} : { target: "_blank", rel: "noreferrer" })} className={`${source} inline-flex min-h-11 items-center`}>{item.label}</a>}</li>)}</ul></section>}
       {study && <Link href={signedIn ? create : `/register?next=${encodeURIComponent(create)}`} prefetch={false} className={`${accountSecondaryButtonClass} w-fit`}><SquarePen aria-hidden="true" className="size-4" />Turn your notes into a book</Link>}
     </div>
   </details>;
