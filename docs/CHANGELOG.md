@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Research beside the text
+AUS-295 (AUS-235): the reader's side panel and phone sheet have a Research tab next to Commentary. For the selected verse it lists people and places, timeline events with whose dating they follow, and related passages, each opening in place without leaving the verse. The panel can be resized by dragging or with the arrow keys; its width and the last tab are kept on the device. An unsaved note stays while the reader looks something up, and leaving from the Research tab still asks first. Beside the text, the tabs stay visible while writing; on phones the editor still covers them. Open: notebook tab (AUS-296), third pane (AUS-297), map and timeline in the main pane (AUS-298), and QA and release.
+
 ### Three new writing guides
 AUS-282: guides for turning sermon notes into a book, doing a Bible word study and writing a family Scripture book for grandchildren, using the approved articles, metadata and questions. Every guide now carries a "By DrashX" line. Tables stack into rows on a phone. Sitemap entries come from the guide list.
 
@@ -31,9 +34,6 @@ Released in #860 after protected staging and cleanup, then production checks. [G
 
 ### Full-library scripture search
 AUS-288: responsive full-text search, paginated results and exact verse links passed protected and live checks. Guest project-access denial was verified.
-
-### Research beside the text
-AUS-295 (AUS-235): the reader's side panel and phone sheet have a Research tab next to Commentary. For the selected verse it lists people and places, timeline events with whose dating they follow, and related passages, each opening in place without leaving the verse. The panel can be resized by dragging or with the arrow keys; its width and the last tab are kept on the device. An unsaved note stays while the reader looks something up, and leaving from the Research tab still asks first. Beside the text, the tabs stay visible while writing; on phones the editor still covers them. Open: notebook tab (AUS-296), third pane (AUS-297), map and timeline in the main pane (AUS-298), and QA and release.
 
 ### Faster first full-library English scripture search
 AUS-267 (#858): build a compact server-side normalized index from the bundled public corpus so a cold unfiltered English search can avoid loading every source book. Original text, verse order, pagination and exact fallback behavior stay unchanged. Scoped and original-language searches use the existing matcher; no user queries are retained. Local parity, cold-start measurements, build-file tracing, protected QA and live checks passed. No field latency or cost-savings claim.
