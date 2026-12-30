@@ -1,0 +1,864 @@
+{
+ "sources": {
+  "graetz-1891": {
+   "title": "History of the Jews, Volume 1",
+   "author": "Heinrich Graetz",
+   "year": 1891,
+   "url": "https://www.gutenberg.org/ebooks/43056",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish academic history told as a narrative"
+  },
+  "graetz-1893": {
+   "title": "History of the Jews, Volume 2",
+   "author": "Heinrich Graetz",
+   "year": 1893,
+   "url": "https://www.gutenberg.org/ebooks/43057",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish academic history told as a narrative"
+  },
+  "graetz-1898": {
+   "title": "History of the Jews, Volume 6",
+   "author": "Heinrich Graetz",
+   "year": 1898,
+   "url": "https://www.gutenberg.org/ebooks/46752",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish academic history, summed up in a dated table"
+  },
+  "josephus-antiquities": {
+   "title": "Antiquities of the Jews (Books 11–20)",
+   "author": "Flavius Josephus, translated by William Whiston",
+   "year": 1737,
+   "url": "https://www.gutenberg.org/ebooks/2848",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish historian of the first century, writing in Rome"
+  },
+  "josephus-wars": {
+   "title": "The Wars of the Jews (Books 2, 4, 5 and 7)",
+   "author": "Flavius Josephus, translated by William Whiston",
+   "year": 1737,
+   "url": "https://www.gutenberg.org/ebooks/2850",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish historian of the first century, writing in Rome"
+  },
+  "schaff-1": {
+   "title": "History of the Christian Church, Volume I",
+   "author": "Philip Schaff",
+   "year": 1882,
+   "url": "https://www.ccel.org/ccel/schaff/hcc1",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  }
+ },
+ "events": [
+  {
+   "id": "event:samaritan-temple-on-gerizim",
+   "tradition": "jewish",
+   "title": "The Samaritan temple on Mount Gerizim",
+   "startYear": -420,
+   "endYear": -420,
+   "dating": "approximate",
+   "place": "Mount Gerizim",
+   "description": "The Samaritans build a temple of their own near Shechem.",
+   "detail": "Sanballat, who led the Samaritans, built it for priests who had been driven out of Jerusalem. Graetz places it about 420 BCE. Josephus tells the story almost a century later, in the time of Alexander.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1891",
+     "text": "Sanballat built his Temple, probably after the death of Artaxerxes (about 420)."
+    },
+    {
+     "source": "graetz-1891",
+     "text": "The Aaronides who had been expelled from Jerusalem"
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "renounced Darius, and taking with him seven thousand of his own subjects, he came to Alexander"
+    }
+   ]
+  },
+  {
+   "id": "event:alexander-greets-the-high-priest",
+   "tradition": "jewish",
+   "title": "Alexander greets the high priest",
+   "startYear": null,
+   "endYear": null,
+   "dating": "undated",
+   "place": "Jerusalem",
+   "description": "A story of Alexander bowing to the name of God.",
+   "detail": "Josephus tells that Alexander met a procession of priests in white and honored the name of God on the high priest’s golden plate. He said that he had seen this man in a dream. Many historians treat it as legend, and Graetz thinks the real meeting was simpler.",
+   "tags": [
+    "political",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "josephus-antiquities",
+     "text": "he approached by himself, and adored that name, and first saluted the high priest."
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "for I saw this very person in a dream, in this very habit"
+    },
+    {
+     "source": "graetz-1891",
+     "text": "According to one legend, it was the High Priest Jaddua, according to another, his grandson Simon"
+    },
+    {
+     "source": "graetz-1891",
+     "text": "no doubt passed simply and naturally enough"
+    }
+   ]
+  },
+  {
+   "id": "event:mattathias-refuses-at-modin",
+   "tradition": "jewish",
+   "title": "Mattathias refuses at Modin",
+   "startYear": -168,
+   "endYear": -167,
+   "dating": "approximate",
+   "place": "Modin",
+   "description": "An old priest begins the revolt of the Maccabees.",
+   "detail": "An officer orders the people of Modin to sacrifice to Jupiter, and Mattathias refuses. He kills a man who steps up to obey, and flees to the hills with his five sons. Before he dies, he names Judah to lead the fight.",
+   "tags": [
+    "military & conflict",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "_Mattathias the Hasmonæan resists the Syrian overseer._"
+    },
+    {
+     "source": "graetz-1898",
+     "text": "168, Tammuz 17. A STATUE OF JUPITER PLACED IN THE TEMPLE by the Syrians. The Chassidim suffer martyrdom."
+    },
+    {
+     "source": "graetz-1891",
+     "text": "When one of the Judæans approached the altar to sacrifice to Jupiter, Mattathias could no longer restrain his wrath, but rushed upon the apostate, killing him at the altar."
+    },
+    {
+     "source": "graetz-1891",
+     "text": "When the death of the aged Mattathias drew nigh (167)"
+    }
+   ]
+  },
+  {
+   "id": "event:judah-maccabee-turns-to-rome",
+   "tradition": "jewish",
+   "title": "Judah Maccabee makes a treaty with Rome",
+   "startYear": -160,
+   "endYear": -160,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "Two envoys win a promise of help from the Senate.",
+   "detail": "Judah sends Eupolemus and Jason to Rome. Josephus copies out the treaty and calls it the first between the Romans and the Jews. Judah is killed in battle soon afterwards.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "160. Judas Maccabæus victorious over Nicanor at Caphar-Salama and Adarsa. _He makes overtures to the Romans._"
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "This decree was written by Eupolemus the son of John, and by Jason the son of Eleazar"
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "And this was the first league that the Romans made with the Jews"
+    }
+   ]
+  },
+  {
+   "id": "event:temple-of-onias-built",
+   "tradition": "jewish",
+   "title": "A Jewish temple in Egypt",
+   "startYear": -162,
+   "endYear": -152,
+   "dating": "approximate",
+   "place": "Leontopolis",
+   "description": "Onias builds a temple at Leontopolis.",
+   "detail": "Onias, from the family of high priests, had fled to Egypt. The king gave him land and the ruins of a heathen temple, and he pointed to Isaiah’s words about an altar in Egypt. Graetz himself gives two dates for it, 162 and 154–152 BCE.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [
+    "Isa.19.19"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "162(about). The _Onias Temple_ built at Leontopolis in Egypt by Onias IV"
+    },
+    {
+     "source": "graetz-1891",
+     "text": "In the small town of Leontopolis, on the ruins of a heathen temple, where animals had formerly been worshipped, Onias built the Judæan sanctuary (154-152)."
+    },
+    {
+     "source": "graetz-1891",
+     "text": "Onias referred to a prophecy of Isaiah xix. 19"
+    }
+   ]
+  },
+  {
+   "id": "event:aristobulus-takes-the-crown",
+   "tradition": "jewish",
+   "title": "Aristobulus takes the crown",
+   "startYear": -106,
+   "endYear": -105,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "The first Hasmonean ruler to call himself king.",
+   "detail": "His father John Hyrcanus had ruled as high priest. Aristobulus puts on a crown and imprisons his mother and brothers. He dies after about one year.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "106. Accession of Aristobulus I."
+    },
+    {
+     "source": "graetz-1893",
+     "text": "after a reign of one year (106-105)"
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "intending to change the government into a kingdom, for so he resolved to do, first of all put a diadem on his head"
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "but the others he held in bonds. He also cast his mother into prison"
+    }
+   ]
+  },
+  {
+   "id": "event:alexander-jannaeus-and-the-pharisees",
+   "tradition": "jewish",
+   "title": "Alexander Jannaeus fights the Pharisees",
+   "startYear": -94,
+   "endYear": -89,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Six years of war between the king and his people.",
+   "detail": "King Alexander Jannaeus sides with the Sadducees, and the Pharisees rise against him. When he wins, he has 800 of them put to death.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "94-89. Contentions between the Pharisees and the Sadducees; Alexander Jannæus opposed to the Pharisees. 800 Pharisees executed."
+    },
+    {
+     "source": "graetz-1893",
+     "text": "six years of bloody uprisings against him were the consequence (94-89)"
+    }
+   ]
+  },
+  {
+   "id": "event:hyrcanus-and-aristobulus-at-war",
+   "tradition": "jewish",
+   "title": "Two brothers fight for the throne",
+   "startYear": -69,
+   "endYear": -63,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Hyrcanus and Aristobulus bring in Rome.",
+   "detail": "After Queen Alexandra dies, her sons Hyrcanus and Aristobulus fight over who will rule. Hyrcanus brings an Arab king to besiege Jerusalem, and Rome’s envoy forces him to leave. The quarrel ends when Pompey takes the city.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "69. Aristobulus II co-regent; quarrels between the brothers."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "66. Aretas, king of the Nabathæans, ally of Hyrcanus II against Aristobulus II, takes Jerusalem. Scaurus, the Roman legate, at the instance of Aristobulus II, forces Aretas to raise the siege of Jerusalem."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "63. _Pompey captures Jerusalem_; Hyrcanus II made Ethnarch; Aristobulus II a prisoner."
+    }
+   ]
+  },
+  {
+   "id": "event:antigonus-becomes-king",
+   "tradition": "jewish",
+   "title": "Antigonus becomes king",
+   "startYear": -40,
+   "endYear": -40,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "The Parthians put the last Hasmonean king on the throne.",
+   "detail": "A Parthian army enters Jerusalem and many Jews join it. Hyrcanus is mutilated so that he can no longer be high priest, and Herod escapes by night. Antigonus rules for about three years.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "40. Barzaphernes, Parthian general, takes Jerusalem, proclaims Antigonus king, and incapacitates Hyrcanus II for the high-priestly office by mutilating his ears."
+    },
+    {
+     "source": "graetz-1893",
+     "text": "At every step they were met and joined by Judæan troops"
+    },
+    {
+     "source": "graetz-1893",
+     "text": "he contrived to escape from his palace at night"
+    },
+    {
+     "source": "graetz-1893",
+     "text": "During his reign, which lasted three years and a half (40-37)"
+    }
+   ]
+  },
+  {
+   "id": "event:herod-takes-jerusalem",
+   "tradition": "jewish",
+   "title": "Herod takes Jerusalem",
+   "startYear": -37,
+   "endYear": -37,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "A Roman army puts Herod on the throne.",
+   "detail": "Herod and the Roman general Sosius besiege the city, and the north wall falls after forty days. The soldiers kill people in the streets and in the Temple. Antigonus is executed, and the rule of the Hasmoneans ends.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "Jerusalem besieged and taken by Herod and Sosius, Mark Antony’s general; Antigonus executed."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "37. _Herod marries Mariamne_"
+    },
+    {
+     "source": "graetz-1893",
+     "text": "the fall of the northern wall, which took place at the end of forty days"
+    },
+    {
+     "source": "graetz-1893",
+     "text": "There, without distinction of age or sex, they slaughtered all who came in their way, even the priest beside his sacrifice."
+    }
+   ]
+  },
+  {
+   "id": "event:herod-meets-octavian",
+   "tradition": "jewish",
+   "title": "Herod keeps his crown",
+   "startYear": -30,
+   "endYear": -30,
+   "dating": "recorded",
+   "place": "Rhodes",
+   "description": "Herod changes sides after Antony’s defeat.",
+   "detail": "Herod had backed Antony, who lost to Octavian, later the emperor Augustus. He goes to Rhodes, takes off his crown, and says openly that he was Antony’s friend. Octavian lets him stay king.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "josephus-antiquities",
+     "text": "he made haste to Rhodes, to meet Cæsar; and when he had sailed to that city, he took off his diadem"
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "That he had the greatest friendship for Antony"
+    },
+    {
+     "source": "graetz-1893",
+     "text": "bade him array himself as before in royal robes, and sent him back to his own country laden with honors (30)."
+    }
+   ]
+  },
+  {
+   "id": "event:mariamne-executed",
+   "tradition": "jewish",
+   "title": "Herod has Mariamne killed",
+   "startYear": -29,
+   "endYear": -29,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "The Hasmonean queen is put to death.",
+   "detail": "Mariamne was Herod’s wife and a Hasmonean princess. His sister Salome pressed him to have her killed. More than twenty years later he also had her two sons put to death.",
+   "tags": [
+    "death",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "29. _Mariamne executed._"
+    },
+    {
+     "source": "graetz-1898",
+     "text": "6. Execution of Mariamne’s sons, Alexander and Aristobulus."
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "Salome and her party labored hard to have the woman put to death"
+    }
+   ]
+  },
+  {
+   "id": "event:herod-buys-grain-in-a-famine",
+   "tradition": "jewish",
+   "title": "Herod buys grain in a famine",
+   "startYear": -24,
+   "endYear": -24,
+   "dating": "approximate",
+   "place": "Judea",
+   "description": "The king gives up the silver and gold of his palace.",
+   "detail": "Drought ruins the harvest and disease follows. Josephus says that Herod stripped the silver and gold from his palace and used it to bring grain from Egypt.",
+   "tags": [
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "upon the occasion of a great famine (24)"
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "there were perpetual droughts, and for that reason the ground was barren"
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "so he cut off the rich furniture that was in his palace, both of silver and gold"
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "he gave leave to them in the first place to export corn"
+    }
+   ]
+  },
+  {
+   "id": "event:golden-eagle-pulled-down",
+   "tradition": "jewish",
+   "title": "Herod’s golden eagle is pulled down",
+   "startYear": -4,
+   "endYear": -4,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "Students remove an image from the Temple gate.",
+   "detail": "Herod had put a golden eagle, a sign of Rome, over the great gate of the Temple. Two teachers, Judas and Matthias, urge their students to take it down because the law forbids images. Herod, who is dying, has them burned alive.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "josephus-antiquities",
+     "text": "for the king had erected over the great gate of the temple a large golden eagle, of great value"
+    },
+    {
+     "source": "graetz-1893",
+     "text": "scaled it by means of a rope-ladder, and cut down the eagle."
+    },
+    {
+     "source": "graetz-1893",
+     "text": "They were all burnt alive"
+    },
+    {
+     "source": "graetz-1898",
+     "text": "4. Death of Herod."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-herod",
+   "tradition": "jewish",
+   "title": "Death of Herod",
+   "startYear": -4,
+   "endYear": -4,
+   "dating": "recorded",
+   "place": "Jericho",
+   "description": "His kingdom is divided among three sons.",
+   "detail": "Archelaus receives Judea and Samaria. Antipas receives Galilee, and Philip the lands to its east. Unrest breaks out soon after, and the Roman governor of Syria puts it down.",
+   "tags": [
+    "death",
+    "political"
+   ],
+   "refs": [
+    "Matt.2.19"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "4. Death of Herod. _Archelaus_ possessor of Judæa and Samaria; _Herod Antipas_ Tetrarch of Galilee and Peræa; (Herod) Philip II Tetrarch of Gaulanitis, Batanæa, Trachonitis, and Panias."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "3. Revolt against Archelaus; the “War Period of Varus,” governor of Syria."
+    }
+   ]
+  },
+  {
+   "id": "event:census-of-quirinius",
+   "tradition": "jewish",
+   "title": "The census of Quirinius",
+   "startYear": 6,
+   "endYear": 6,
+   "dating": "recorded",
+   "place": "Judea",
+   "description": "Rome counts people and property for taxes.",
+   "detail": "Judas of Galilee and a Pharisee named Sadduc call the tax a step into slavery and urge people to resist. Josephus traces the later war with Rome back to them.",
+   "tags": [
+    "political",
+    "economic & trade"
+   ],
+   "refs": [
+    "Acts.5.37"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "6. Archelaus deposed; Judæa a Roman province; Coponius _the first procurator_; Quirinius, governor of Syria, takes a census for purposes of taxation."
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "who both said that this taxation was no better than an introduction to slavery"
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "laid the foundations of our future miseries, by this system of philosophy"
+    }
+   ]
+  },
+  {
+   "id": "event:pilate-brings-roman-standards",
+   "tradition": "jewish",
+   "title": "Pilate brings Caesar’s image into Jerusalem",
+   "startYear": 26,
+   "endYear": 26,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "The new governor breaks a long custom.",
+   "detail": "Earlier governors had left images of the emperor outside the city. Pilate’s soldiers bring them in by night. Crowds go to Caesarea to protest, and he has the images taken away.",
+   "tags": [
+    "political",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "26. _Pontius Pilate_ procurator."
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "Pilate was the first who brought those images to Jerusalem, and set them up there; which was done without the knowledge of the people, because it was done in the night time"
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "commanded the images to be carried back from Jerusalem to Cæsarea."
+    }
+   ]
+  },
+  {
+   "id": "event:pilate-builds-an-aqueduct",
+   "tradition": "jewish",
+   "title": "Pilate takes Temple money for an aqueduct",
+   "startYear": 26,
+   "endYear": 36,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "A protest ends in bloodshed.",
+   "detail": "Pilate pays for a water channel to Jerusalem with sacred money. When crowds protest, he sends soldiers among them in ordinary clothes. They beat people far harder than he had ordered.",
+   "tags": [
+    "political",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "Pontius Pilate, whose tenure of office (26-36)"
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "But Pilate undertook to bring a current of water to Jerusalem, and did it with the sacred money"
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "who laid upon them much greater blows than Pilate had commanded them"
+    }
+   ]
+  },
+  {
+   "id": "event:pilate-sent-to-rome",
+   "tradition": "jewish",
+   "title": "Pilate is sent back to Rome",
+   "startYear": 36,
+   "endYear": 36,
+   "dating": "recorded",
+   "place": "Mount Gerizim",
+   "description": "He loses his post after killing Samaritans.",
+   "detail": "A man promises to show the Samaritans sacred vessels that Moses had hidden on Mount Gerizim. Pilate’s soldiers block the road and kill many of them. The governor of Syria then orders Pilate to answer to the emperor.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-1",
+     "text": "Pilate sent to Rome by the Prefect of Syria. 36"
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "he would show them those sacred vessels which were laid under that place, because Moses put them there"
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "and ordered Pilate to go to Rome, to answer before the emperor to the accusations of the Jews."
+    }
+   ]
+  },
+  {
+   "id": "event:caligula-orders-a-statue",
+   "tradition": "jewish",
+   "title": "Caligula orders his statue into the Temple",
+   "startYear": 40,
+   "endYear": 40,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Thousands plead with the Roman general.",
+   "detail": "Caligula wants to be worshipped as a god and sends Petronius with an army. Great crowds tell him that they would rather die than see the Temple profaned. Petronius delays, and Caligula is killed before the statue can be put up.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "40. PHILO JUDÆUS, ambassador to Caligula."
+    },
+    {
+     "source": "josephus-wars",
+     "text": "he sent Petronius with an army to Jerusalem, to place his statues in the temple"
+    },
+    {
+     "source": "graetz-1893",
+     "text": "declaring that they would rather suffer the penalty of death than allow their Temple to be desecrated"
+    },
+    {
+     "source": "graetz-1893",
+     "text": "But before this order, terrible to the Judæans and full of danger to Petronius himself, had arrived in Jerusalem, it was announced that the insane Caligula had met with his death"
+    }
+   ]
+  },
+  {
+   "id": "event:helena-feeds-jerusalem",
+   "tradition": "jewish",
+   "title": "Queen Helena feeds Jerusalem",
+   "startYear": 44,
+   "endYear": 48,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "A convert to Judaism sends food in a famine.",
+   "detail": "Helena was queen of Adiabene, in northern Mesopotamia, and she and her son Izates had both become Jews. She sent for grain from Egypt and dried figs from Cyprus, and gave them to the hungry.",
+   "tags": [
+    "disasters & crisis"
+   ],
+   "refs": [
+    "Acts.11.28"
+   ],
+   "evidence": [
+    {
+     "source": "schaff-1",
+     "text": "during the famine under Claudius, in the year 44"
+    },
+    {
+     "source": "graetz-1893",
+     "text": "which she distributed among the starving people (48 C. E.)"
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "queen Helena sent some of her servants to Alexandria with money to buy a great quantity of corn, and others of them to Cyprus, to bring a cargo of dried figs."
+    }
+   ]
+  },
+  {
+   "id": "event:sicarii-in-jerusalem",
+   "tradition": "jewish",
+   "title": "The Sicarii kill in the crowds",
+   "startYear": 52,
+   "endYear": 60,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Rebels carry hidden daggers at festivals.",
+   "detail": "They are named after the short dagger they hide in their clothes. Josephus says that the first man they killed was the high priest Jonathan. The governor Felix had wanted him dead.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "52. Felix, 60. Festus"
+    },
+    {
+     "source": "josephus-wars",
+     "text": "this they did chiefly at the festivals, when they mingled themselves among the multitude, and concealed daggers under their garments"
+    },
+    {
+     "source": "josephus-wars",
+     "text": "The first man who was slain by them was Jonathan the high priest"
+    },
+    {
+     "source": "graetz-1893",
+     "text": "the governor caused him to be assassinated, employing the Sicarii"
+    }
+   ]
+  },
+  {
+   "id": "event:herods-temple-finished",
+   "tradition": "jewish",
+   "title": "Herod’s Temple is finished",
+   "startYear": 62,
+   "endYear": 64,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "More than eighty years after the work began.",
+   "detail": "Over eighteen thousand workers are left without work. Josephus says that the people wanted to keep paying them from the Temple’s money rather than leave it for the Romans to take.",
+   "tags": [
+    "religious",
+    "economic & trade"
+   ],
+   "refs": [
+    "John.2.20"
+   ],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "62. Albinus, 64-66. Gessius Florus"
+    },
+    {
+     "source": "josephus-antiquities",
+     "text": "And now it was that the temple was finished. So when the people saw that the workmen were unemployed, who were above eighteen thousand"
+    }
+   ]
+  },
+  {
+   "id": "event:florus-robs-the-temple",
+   "tradition": "jewish",
+   "title": "Florus takes money from the Temple",
+   "startYear": 66,
+   "endYear": 66,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "The act that sets off the revolt.",
+   "detail": "The governor Florus takes seventeen talents from the Temple and says that the emperor needs them. The people run to the Temple in protest. Within months the city is in revolt.",
+   "tags": [
+    "political",
+    "economic & trade"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "josephus-wars",
+     "text": "sent some to take seventeen talents out of the sacred treasure, and pretended that Caesar wanted them"
+    },
+    {
+     "source": "graetz-1898",
+     "text": "REBELLION AGAINST GESSIUS FLORUS in Jerusalem"
+    },
+    {
+     "source": "graetz-1898",
+     "text": "66. The census taken by Cestus Gallus, governor of Syria, at Jerusalem"
+    }
+   ]
+  },
+  {
+   "id": "event:civil-war-in-jerusalem",
+   "tradition": "jewish",
+   "title": "Civil war inside Jerusalem",
+   "startYear": 67,
+   "endYear": 69,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Rebels fight one another before the siege.",
+   "detail": "The Zealots seize power with help from the Idumeans. Simon bar Giora then enters the city and fights them. By the time Titus arrives, Jerusalem is split into three camps.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "The Idumæans enter Jerusalem as the allies of the Zealots; civil war in Jerusalem; reign of terror under the Zealots"
+    },
+    {
+     "source": "graetz-1898",
+     "text": "67. Gabara taken by Vespasian."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "_Simon bar Giora_ enters Jerusalem, and renews the civil war. 69. Vespasian proclaimed emperor; he leaves Judæa."
+    },
+    {
+     "source": "josephus-wars",
+     "text": "the sedition at Jerusalem was revived, and parted into three factions"
+    }
+   ]
+  },
+  {
+   "id": "event:temple-of-onias-closed",
+   "tradition": "jewish",
+   "title": "The Jewish temple in Egypt is closed",
+   "startYear": 72,
+   "endYear": 73,
+   "dating": "approximate",
+   "place": "Leontopolis",
+   "description": "Rome fears another revolt.",
+   "detail": "Rebels who escaped from Judea tried to start a revolt among the Jews of Egypt. Vespasian then had the temple of Onias shut and its gifts taken away.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "72. Rebellion of the fugitive Zealots in Egypt and Cyrene. The Onias Temple closed."
+    },
+    {
+     "source": "graetz-1893",
+     "text": "End of the Temple of Onias--The Last of the Zealots--Death of Berenice and Agrippa--Flavius Josephus and his Writings. 70-73 C. E."
+    },
+    {
+     "source": "josephus-wars",
+     "text": "came to the temple, and carried out of it some of the donations dedicated thereto, and shut up the temple itself."
+    }
+   ]
+  }
+ ]
+}

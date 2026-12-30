@@ -7,6 +7,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Several religions at once on the timeline
 AUS-236 (#724): the timeline's religion and event category filters now take any number of choices, with "World history" for events that belong to no one religion. Picks within a filter add up; different filters narrow each other. Every filter and the calendar are kept in the page address, so a reload, Back or a shared link shows the same events, and the signed-in reader's or project's religion is still only the starting point. On the map, "Show all" brings every added place into view. No database change.
 
+### Second Temple events
+AUS-237 (#695): 26 events from about 420 BCE to 73 CE, such as Mattathias at Modin, Herod taking Jerusalem, the census of Quirinius, Pilate's recall and the temple in Egypt, each with two or three sentences and categories. Dates come from Graetz and Schaff and accounts from Josephus; every quotation was found in the books. Dates on which sources differ are marked approximate, and one story of Alexander has no date. Needs `20261230230000_timeline_second_temple.sql`, which only adds these events to the registry. Gemini's Phase 2 list is reviewed in `docs/research/timeline-phase2-review.md`.
+
 ### Faster first full-library English scripture search
 AUS-267 (#858): build a compact server-side normalized index from the bundled public corpus so a cold unfiltered English search can avoid loading every source book. Original text, verse order, pagination and exact fallback behavior stay unchanged. Scoped and original-language searches use the existing matcher; no user queries are retained. Local parity, cold-start measurements, build-file tracing and required CI passed; protected QA pending. No field latency or cost-savings claim.
 
