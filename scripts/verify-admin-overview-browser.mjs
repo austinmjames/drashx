@@ -19,6 +19,7 @@ const admin="81010000-0000-4000-8000-000000000001",member="81010000-0000-4000-80
 const users=new Map([admin,member,pending].map((id,i)=>[id,{id,email:`demo-${i}@example.invalid`,aud:"authenticated",role:"authenticated",app_metadata:{},user_metadata:{}}]));
 await db.query("insert into auth.users(id,email,created_at,email_confirmed_at) values($1,'admin@example.invalid',now()-interval '3 days',now()-interval '2 days'),($2,'viewer@example.invalid',now()-interval '1 day',now()-interval '1 day'),($3,'unconfirmed@example.invalid',now(),null)",[admin,member,pending]);
 await db.query("insert into private.site_admins(user_id) values($1)",[admin]);
+const adminHandle=(await db.query("select handle from private.usernames where user_id=$1",[admin])).rows[0].handle;
 const project=(await db.query("insert into public.projects(slug,title,owner_id) values('admin-overview-fixture','PRIVATE-MANUSCRIPT-TITLE',$1) returning id",[admin])).rows[0].id;
 await db.query("insert into public.projects(slug,title,owner_id,created_at) values('admin-overview-old-fixture','PRIVATE-OLDER-PROJECT',$1,now()-interval '60 days')",[admin]);
 await db.query("insert into private.project_announcements(id,project_id,title,body) values('81010000-0000-4000-8000-000000000101',$1,'Private fixture','PRIVATE-POST-CONTENT')",[project]);
@@ -49,7 +50,9 @@ const api=createServer(async(req,res)=>{
   if(name==="legal_documents")return send(legalFixture);
   if(name==="legal_acceptances")return send(id?["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?notice.version:"2026-12-14.2"})):[]);
   if(name==="my_admin_access")return send(await asActor(id,"select public.my_admin_access() data"));
-  if(name==="admin_site_overview"){statsCalls++;const p=await body();if(failStats)return send({message:"Fixture unavailable",code:"XX000"},500);return send(await asActor(id,"select public.admin_site_overview($1::date,$2::date) data",[p.p_from,p.p_to]));}
+  if(name==="admin_site_overview_cohort"){statsCalls++;const p=await body();if(failStats)return send({message:"Fixture unavailable",code:"XX000"},500);return send(await asActor(id,"select public.admin_site_overview_cohort($1::date,$2::date,$3::boolean) data",[p.p_from,p.p_to,p.p_exclude_internal]));}
+  if(name==="admin_internal_account_handles")return send(await asActor(id,"select public.admin_internal_account_handles() data"));
+  if(name==="admin_set_internal_account"){const p=await body();return send(await asActor(id,"select public.admin_set_internal_account($1,$2) data",[p.p_handle,p.p_internal],true));}
   if(name==="admin_message_reports"){const p=await body();return send(await asActor(id,"select public.admin_message_reports($1::boolean,$2::bigint) data",[p.p_closed,p.p_before]));}
   if(name==="admin_set_report_closed"){reportCalls++;const p=await body();await sleep(900);if(failReport)return send({code:"XX000",message:"Injected fixture failure"},500);return send(await asActor(id,"select public.admin_set_report_closed($1,$2) data",[p.p_report,p.p_closed],true));}
   return send([]);
@@ -74,6 +77,39 @@ try{
   assert.equal(await stat("Total projects").innerText(),"2");await stat("Total projects").locator("..").getByText("1 created in range",{exact:true}).waitFor();
   await page.getByRole("img",{name:/Registrations and email confirmations/}).waitFor();
   await page.getByRole("heading",{name:"Most-used features"}).waitFor();
+  await page.getByText("Manage internal/test accounts",{exact:true}).click();
+  await page.getByLabel("Exact username",{exact:true}).fill("no-such-fixture-account");
+  await page.getByRole("button",{name:"Mark internal",exact:true}).click();
+  await page.getByRole("alert").filter({hasText:"Nobody has that exact username."}).waitFor();
+  assert.equal((await db.query("select count(*)::int n from private.admin_internal_accounts")).rows[0].n,0);
+  await page.getByLabel("Exact username",{exact:true}).fill(adminHandle);
+  await page.getByRole("button",{name:"Mark internal",exact:true}).click();
+  await page.getByRole("button",{name:`Include @${adminHandle} in reports`}).waitFor();
+  await page.getByRole("link",{name:"Exclude internal/test",exact:true}).click();
+  await page.waitForURL(u=>u.searchParams.get("cohort")==="external");
+  await page.getByText(/Excludes 1 marked internal\/test account/).waitFor();
+  assert.equal(await stat("Registered users").innerText(),"2");
+  assert.equal(await stat("Email confirmed").innerText(),"1");
+  assert.equal(await stat("Total projects").innerText(),"0");
+  assert.equal(await stat("Likes").innerText(),"1");
+  await page.getByText(/Visitor reports cannot reliably exclude internal accounts/).waitFor();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+  if(process.env.DRASHX_ADMIN_SHOTS)await page.screenshot({path:`${process.env.DRASHX_ADMIN_SHOTS}/external-${width}.png`,fullPage:true});
+  assert.equal(await page.getByText(/Saved maps and timelines lack creator attribution/).count(),1);
+  await page.getByRole("link",{name:"7 days",exact:true}).click();
+  await page.waitForURL(u=>u.searchParams.get("period")==="7"&&u.searchParams.get("cohort")==="external");
+  await page.getByText("Custom date range",{exact:true}).click();
+  await page.getByLabel("From",{exact:true}).fill(yesterday);await page.getByLabel("To",{exact:true}).fill(yesterday);
+  await page.getByRole("button",{name:"Apply",exact:true}).click();
+  await page.waitForURL(u=>u.searchParams.get("from")===yesterday&&u.searchParams.get("cohort")==="external");
+  const management=page.getByText("Manage internal/test accounts",{exact:true});
+  if(!await page.getByRole("button",{name:`Include @${adminHandle} in reports`}).isVisible())await management.click();
+  await page.getByRole("button",{name:`Include @${adminHandle} in reports`}).click();
+  await page.getByText(/Excludes 0 marked internal\/test account/).waitFor();
+  assert.equal((await db.query("select count(*)::int n from private.admin_internal_accounts")).rows[0].n,0);
+  await page.goto(base+"/admin");
+  await stat("Registered users").waitFor();
+  assert.equal(await stat("Registered users").innerText(),"3");
   assert.equal(await stat("Likes").innerText(),"1");
   assert.equal(await page.getByText(/PRIVATE-MANUSCRIPT-TITLE|PRIVATE-OLDER-PROJECT|PRIVATE-POST-CONTENT/).count(),0);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
@@ -139,6 +175,6 @@ try{
   await page.goto(base+"/admin?tab=reports");await page.getByRole("heading",{name:"Page not found",exact:true}).waitFor();
   assert.equal(await page.getByRole("button",{name:"Close report",exact:true}).count(),0);
   await c.clearCookies();await page.goto(base+"/admin");await page.waitForURL(u=>u.pathname==="/login"&&u.searchParams.get("next")==="/admin");assert.equal(statsCalls,before);
-  await c.close();console.log(width,"admin aggregates/chart, date filtering, report close/reopen busy + retry, stable size, single mutation, guest and non-admin denial PASS");
+  await c.close();console.log(width,"admin cohorts/flags, aggregates/chart, date filtering, report close/reopen busy + retry, stable size, single mutation, guest and non-admin denial PASS");
  }
 }finally{await browser?.close();app.kill("SIGTERM");await new Promise(r=>api.close(r));await db.close();}

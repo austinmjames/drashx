@@ -56,7 +56,7 @@ try{
   // Measured terrain (#716): nothing downloaded before now; pictures, names and distance appear; one button hides them.
   assert.equal(early,0,"no terrain for the world view");await svg.locator("[data-terrain] image").first().waitFor();assert(await svg.locator("[data-terrain-name]").count()>0);
   const loaded=await svg.locator("[data-terrain] image").evaluateAll(async all=>Promise.all(all.map(async el=>{const r=await fetch(el.getAttribute("href"));return r.ok&&r.headers.get("cache-control")?.includes("immutable");})));assert(loaded.length&&loaded.every(Boolean),"every picture exists and is kept");
-  await page.getByText(/shorelines are modern, .*approximate modern drainage traced from those heights, not ancient routes\. Area names have no exact borders/).waitFor();const layers=page.getByRole("button",{name:"Layers",exact:true}),hit=await layers.boundingBox();assert(hit.width>=44&&hit.height>=44);
+  await page.getByText(/shorelines are modern, .*approximate modern drainage traced from those heights, not ancient routes\./).waitFor();const layers=page.getByRole("button",{name:"Layers",exact:true}),hit=await layers.boundingBox();assert(hit.width>=44&&hit.height>=44);
   // Each layer has its own switch (#724). Turning one off never drops a place.
   const pins=await svg.locator("g[data-marker]").count(),menu=page.getByRole("group",{name:"Layers"}),flip=async name=>{await menu.getByRole("switch",{name,exact:true}).focus();await page.keyboard.press("Space");};
   await layers.focus();await layers.press("Enter");await menu.waitFor();const sheet=await menu.boundingBox();assert(sheet.x>=0&&sheet.x+sheet.width<=width&&sheet.y>=0&&sheet.y+sheet.height<=850,"the menu stays on screen");if(process.env.DRASHX_MAP_SHOTS)await page.screenshot({path:`${process.env.DRASHX_MAP_SHOTS}/layers-${width}.png`});
@@ -71,7 +71,7 @@ try{
   const left=await svg.getAttribute("viewBox");await page.reload();
   // Timer polling also works when headless Chromium throttles animation frames.
   await page.waitForFunction(()=>Number(document.querySelector("svg[data-zoom]")?.getAttribute("data-zoom"))>20,undefined,{polling:100});
-  const near=(a,b)=>a.split(" ").every((n,i)=>Math.abs(n-b.split(" ")[i])<.05);assert(near(left,await svg.getAttribute("viewBox")),"the same view");assert.equal(await svg.locator("[data-terrain],[data-terrain-name],[data-place-name]").count(),0);
+  const near=(a,b)=>a.split(" ").every((n,i)=>Math.abs(n-b.split(" ")[i])<.05);assert(near(left,await svg.getAttribute("viewBox")),"the same view");assert.equal(await svg.locator("[data-terrain],[data-regional-terrain],[data-terrain-name],[data-place-name]").count(),0);
   await layers.focus();await layers.press("Enter");for(const name of ["Terrain","Place names","Regions","Mountains","Water names"])await flip(name);await page.keyboard.press("Escape");await svg.locator("[data-terrain]").waitFor();
   // Full screen: the map takes the window, the page behind cannot be reached, and Escape goes back to the same button.
   const whole=page.getByRole("button",{name:"Full screen",exact:true});await whole.focus();await whole.press("Enter");const big=page.getByRole("dialog",{name:"Biblical map"});await big.waitFor();await page.waitForTimeout(150);

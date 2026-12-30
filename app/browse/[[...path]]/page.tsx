@@ -132,7 +132,7 @@ export default async function BrowsePage({ params, searchParams }: Params) {
       {target.kind === "book" && (book?.chapters.length ? (
         <ol aria-label="Chapters" className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2 rounded-2xl bg-md-surface-container p-2">
           {book.chapters.map((number) => <li key={number}>
-            <Link href={readPath(book.slug, number)}
+            <Link href={readPath(book.slug, number)} prefetch={false}
               className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-border-control bg-surface text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
               <span className="sr-only">{book.title} </span>{number}
             </Link>
@@ -201,7 +201,7 @@ function TraditionPage({view}: {view: TraditionView}) {
     {seo && <p className="text-sm text-fg-secondary">{seo.original==="English"?"English":seo.original+" and English"} · {seo.translation}</p>}
     {book ? <ol aria-label="Chapters" className="grid grid-cols-[repeat(auto-fill,minmax(2.75rem,1fr))] gap-2 rounded-2xl bg-md-surface-container p-2">
       {book.chapters.map(number => <li key={number}>
-        <Link href={readPath(book.slug, number)}
+        <Link href={readPath(book.slug, number)} prefetch={false}
           className="inline-flex min-h-11 w-full items-center justify-center rounded-xl border border-border-control bg-surface text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring">
           <span className="sr-only">{view.title} chapter </span>{number}
         </Link>

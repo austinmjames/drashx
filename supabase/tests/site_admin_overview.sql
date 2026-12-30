@@ -11,6 +11,8 @@ insert into auth.users(id,email,created_at,email_confirmed_at) values
  (pg_temp.au(2),'member@example.invalid','2001-01-02 23:30+00','2001-01-03 01:00+00'),
  (pg_temp.au(3),'unconfirmed@example.invalid','2001-01-02 08:00+00',null);
 insert into private.site_admins(user_id) values(pg_temp.au(1));
+select set_config('test.admin_handle',(select handle from private.usernames where user_id=pg_temp.au(1)),true);
+select set_config('test.member_handle',(select handle from private.usernames where user_id=pg_temp.au(2)),true);
 insert into public.projects(slug,title,owner_id,created_at) values('qa-admin-overview','Private synthetic manuscript',pg_temp.au(1),'2001-01-01 12:00+00');
 select set_config('test.admin_project',(select id::text from public.projects where slug='qa-admin-overview'),true);
 -- Compatible with both standalone PGlite and the full schema test runner.
@@ -46,6 +48,10 @@ insert into private.project_timelines(project_id,title,events,updated_at)
 set local role authenticated;
 select pg_temp.act(2);
 select pg_temp.fails('select public.admin_site_overview(''2001-01-01'',''2001-01-02'')','42501');
+select pg_temp.fails('select public.admin_site_overview_cohort(''2001-01-01'',''2001-01-02'',true)','42501');
+select pg_temp.fails('select public.admin_internal_account_handles()','42501');
+select pg_temp.fails('select public.admin_set_internal_account(''not-a-user'',true)','42501');
+select pg_temp.fails('select * from private.admin_internal_accounts','42501');
 select pg_temp.act(1);
 do $$declare r jsonb:=public.admin_site_overview('2001-01-01','2001-01-02');begin
  if (r->>'registeredInRange')::int<>3 or (r->>'confirmedInRange')::int<>1 or jsonb_array_length(r->'series')<>2 then raise exception 'growth data mismatch %',r;end if;
@@ -56,6 +62,29 @@ do $$declare r jsonb:=public.admin_site_overview('2001-01-01','2001-01-02');begi
  if (public.admin_site_overview('2001-01-03','2001-01-03')->>'confirmedInRange')::int<>1 then raise exception 'confirmation date not independently filtered';end if;
  if (public.admin_site_overview('2001-01-04','2001-01-04')->>'registeredInRange')::int<>0 then raise exception 'empty date not zero';end if;
 end$$;
+-- No account is classified by a name, email, or role heuristic.
+do $$declare original jsonb:=public.admin_site_overview('2001-01-01','2001-01-02'); all_before jsonb:=public.admin_site_overview_cohort('2001-01-01','2001-01-02',false); r jsonb; h text:=current_setting('test.admin_handle');begin
+ if all_before-array['excludeInternal','internalCount']<>original or (all_before->>'internalCount')::int<>0 then raise exception 'all-account baseline changed';end if;
+ if public.admin_set_internal_account('no-such-test-account',true) then raise exception 'unknown account flagged';end if;
+ if not public.admin_set_internal_account(h,true) or not public.admin_set_internal_account(h,true) then raise exception 'mark fails or is not idempotent';end if;
+ if public.admin_internal_account_handles()<>jsonb_build_object('handles',jsonb_build_array(h),'withoutHandle',0) then raise exception 'marked handle mismatch';end if;
+ r:=public.admin_site_overview_cohort('2001-01-01','2001-01-02',true);
+ if (r->>'internalCount')::int<>1 or not (r->>'excludeInternal')::boolean or (r->>'registeredInRange')::int<>2 or (r->>'confirmedInRange')::int<>0 then raise exception 'cohort growth mismatch %',r;end if;
+ if (r#>>'{activity,commentary,range}')::int<>0 or (r#>>'{activity,replies,range}')::int<>3 or (r#>>'{activity,likes,range}')::int<>1 or (r#>>'{activity,translations,range}')::int<>0 or (r#>>'{activity,projects,range}')::int<>0 then raise exception 'cohort actor mismatch %',r;end if;
+ if (r#>>'{activity,posts,range}')::int<>0 or (r#>>'{activity,posts,unattributed}')::int<2 or (r#>>'{activity,articles,range}')::int<>0 or (r#>>'{activity,maps,range}')::int<>0 or (r#>>'{activity,maps,unattributed}')::int<1 or (r#>>'{activity,timelines,range}')::int<>0 then raise exception 'unattributed records guessed %',r;end if;
+ if r::text like '%81000000%' or r::text like '%PRIVATE-%' or r::text like '%example.invalid%' or r::text like '%'||h||'%' then raise exception 'cohort detail leaked';end if;
+ if public.admin_site_overview('2001-01-01','2001-01-02')<>original then raise exception 'legacy totals altered';end if;
+ if not public.admin_set_internal_account(h,false) then raise exception 'undo request failed';end if;
+ if public.admin_internal_account_handles()<>jsonb_build_object('handles','[]'::jsonb,'withoutHandle',0) then raise exception 'undo did not restore classification';end if;
+ if public.admin_site_overview_cohort('2001-01-01','2001-01-02',false)<>all_before then raise exception 'undo changed total';end if;
+ if not public.admin_set_internal_account(current_setting('test.member_handle'),true) then raise exception 'second actor classification failed';end if;
+ r:=public.admin_site_overview_cohort('2001-01-01','2001-01-02',true);
+ if (r#>>'{activity,commentary,range}')::int<>1 or (r#>>'{activity,replies,range}')::int<>0 or (r#>>'{activity,likes,range}')::int<>0 or (r#>>'{activity,translations,range}')::int<>1 or (r#>>'{activity,projects,range}')::int<>1 or (r#>>'{activity,posts,range}')::int<>1 then raise exception 'actual actor attribution incorrectly inferred from project owner %',r;end if;
+ if not public.admin_set_internal_account(current_setting('test.member_handle'),false) then raise exception 'second actor undo failed';end if;
+ if public.admin_internal_account_handles()<>jsonb_build_object('handles','[]'::jsonb,'withoutHandle',0) then raise exception 'second actor undo left flags';end if;
+ end$$;
+select pg_temp.fails('select public.admin_set_internal_account(''??'',true)','22023');
+select pg_temp.fails('select public.admin_site_overview_cohort(''2001-01-01'',''2001-01-02'',null)','22023');
 select pg_temp.fails('select public.admin_site_overview(null,null)','22023');
 select pg_temp.fails('select public.admin_site_overview(''2001-01-02'',''2001-01-01'')','22023');
 select pg_temp.fails('select public.admin_site_overview(''2001-01-01'',''2002-01-03'')','22023');
@@ -67,8 +96,17 @@ do $$begin if not exists(select 1 from private.project_announcement_likes where 
 update auth.users set banned_until=now()+interval '1 day' where id=pg_temp.au(1);
 set local role authenticated;select pg_temp.act(1);
 select pg_temp.fails('select public.admin_site_overview(''2001-01-01'',''2001-01-02'')','42501');
+select pg_temp.fails('select public.admin_site_overview_cohort(''2001-01-01'',''2001-01-02'',true)','42501');
+select pg_temp.fails('select public.admin_internal_account_handles()','42501');
+select pg_temp.fails('select public.admin_set_internal_account(''not-a-user'',true)','42501');
 reset role;set local role anon;
 select pg_temp.fails('select public.admin_site_overview(''2001-01-01'',''2001-01-02'')','42501');
+select pg_temp.fails('select public.admin_site_overview_cohort(''2001-01-01'',''2001-01-02'',true)','42501');
+select pg_temp.fails('select public.admin_internal_account_handles()','42501');
+select pg_temp.fails('select public.admin_set_internal_account(''not-a-user'',true)','42501');
 reset role;set local role service_role;
 select pg_temp.fails('select public.admin_site_overview(''2001-01-01'',''2001-01-02'')','42501');
+select pg_temp.fails('select public.admin_site_overview_cohort(''2001-01-01'',''2001-01-02'',true)','42501');
+select pg_temp.fails('select public.admin_internal_account_handles()','42501');
+select pg_temp.fails('select public.admin_set_internal_account(''not-a-user'',true)','42501');
 reset role;rollback;

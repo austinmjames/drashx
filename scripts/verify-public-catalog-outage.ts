@@ -3,7 +3,7 @@ import {loadChapter,publicBooks} from "../lib/scripture";
 
 const originalFetch=globalThis.fetch;
 const env={...process.env};
-let mode:"healthy"|"refused"|"hanging"|"denied"|"missing"|"partial"="healthy";
+let mode:"healthy"|"refused"|"hanging"|"denied"|"missing"|"partial"|"rpc-denied"|"rpc-hang"="healthy";
 let calls:string[]=[];
 let signals:AbortSignal[]=[];
 process.env.NEXT_PUBLIC_SUPABASE_URL="https://outage-fixture.example";
@@ -26,13 +26,20 @@ globalThis.fetch=async(input,init)=>{
  if(table==="books")return Response.json({id:1,work_id:1});
  if(table==="chapters")return Response.json({id:1});
  if(table==="work_base_translations")return Response.json({translation_id:1,translations:{title:"Fixture English",slug:"fixture-base",license:"public-domain",language_code:"en"}});
- if(table==="translations")return Response.json([{id:1,title:"Fixture English",slug:"fixture-base"},{id:2,title:"Alternate",slug:"fixture-alt"}]);
+ if(table==="public_book_translation_availability"){
+  if(mode==="rpc-denied")return Response.json({code:"42501",message:"denied"},{status:403});
+  if(mode==="rpc-hang")return new Promise<Response>((_resolve,reject)=>{
+   if(signal.aborted)reject(signal.reason);else signal.addEventListener("abort",()=>reject(signal.reason),{once:true});
+  });
+  return Response.json([{id:1,title:"Fixture English",slug:"fixture-base"},{id:2,title:"Alternate",slug:"fixture-alt"}]);
+ }
+ if(table==="translations")throw Error("Unexpected fallback");
  if(table==="verses")return Response.json([{osis_id:"Gen.1.1",number:1,original_text:"בְּרֵאשִׁית",verse_translations:[{translation_id:1,body:"Live fixture English"},{translation_id:2,body:"Alternate"}]}]);
  throw Error("Unexpected table: "+table);
 };
 async function main(){
  try{
-  for(const failure of ["refused","hanging","denied","missing","partial"] as const){
+  for(const failure of ["refused","hanging","denied","missing","partial","rpc-denied","rpc-hang"] as const){
    mode=failure;calls=[];signals=[];
    // AbortSignal.timeout uses an unref'ed timer; keep this standalone mock alive.
    const keepAlive=setInterval(()=>{},1000);
@@ -44,8 +51,8 @@ async function main(){
     assert.match(result.notice??"",failure==="missing"?/not in the database yet/:/Online Scripture is unavailable/);
     assert.ok(performance.now()-start<4200,"Public lookup exceeded its shared deadline");
     assert.equal(calls.filter(t=>t==="books").length,1,"Must never retry first query");
-    if(failure!=="partial")assert.deepEqual(calls,["books"],"No redundant existence probe or further calls");
-    else {assert.equal(calls.filter(t=>t==="verses").length,1);assert.equal(new Set(signals).size,1,"All lookups share the same deadline");}
+    if(!["partial","rpc-denied","rpc-hang"].includes(failure))assert.deepEqual(calls,["books"],"No redundant existence probe or further calls");
+    else {assert.equal(calls.filter(t=>t==="verses").length,1);assert.equal(new Set(signals).size,1,"All lookups share the same deadline");assert(!calls.includes("translations"));}
    }finally{clearInterval(keepAlive);}
   }
   // Canonical source is the native default: even a completely failing database

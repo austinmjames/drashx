@@ -3,8 +3,10 @@ import { actionButtonClass } from "@/app/components/action-button";
 import { segmentClass,segmentTrackClass } from "@/app/components/segment-class";
 import { DisclosureSummary } from "@/app/components/disclosure-summary";
 import { StatusNotice } from "@/app/components/status-notice";
-import { adminRange, type AdminOverview, type ActivityKey, type GrowthPoint } from "@/lib/admin-overview";
+import { adminRange, type CohortOverview, type ActivityKey, type GrowthPoint } from "@/lib/admin-overview";
 
+import {InternalAccounts} from "./internal-accounts";
+import type {InternalAccounts as Accounts} from "@/lib/admin-internal-accounts";
 import type { FeatureAnalytics } from "@/lib/admin-analytics-report";
 
 type Range=ReturnType<typeof adminRange>;
@@ -51,18 +53,21 @@ function UsageList({rows}:{rows:{label:string;count:number}[]}){
  const highest=Math.max(1,...rows.map(row=>row.count));
  return <ol className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-4">{rows.map(row=><li key={row.label} className="grid min-w-0 gap-1"><div className="flex items-center justify-between gap-3 text-sm"><span>{row.label}</span><span className="font-medium tabular-nums">{fmt(row.count)}</span></div><div className="h-2 overflow-hidden rounded-full bg-md-surface-high" aria-hidden="true"><div className="h-full rounded-full bg-md-primary" style={{width:`${100*row.count/highest}%`}}/></div></li>)}</ol>;
 }
-export function AdminOverviewPanel({range,data,analytics}:{range:Range;data:AdminOverview|null;analytics:FeatureAnalytics}){
+export function AdminOverviewPanel({range,data,analytics,excludeInternal,accounts}:{range:Range;data:CohortOverview|null;analytics:FeatureAnalytics;excludeInternal:boolean;accounts:Accounts|null}){
  const today=new Date().toISOString().slice(0,10);
- const rankings=data?(Object.keys(labels) as ActivityKey[]).sort((a,b)=>data.activity[b].range-data.activity[a].range||labels[a].localeCompare(labels[b])):[];
+ const cohortSuffix=excludeInternal?"&cohort=external":"";
+ const rangeQuery=range.preset!==null?`period=${range.preset}`:`from=${range.from}&to=${range.to}`;
+ const rankings=data?(Object.keys(labels) as ActivityKey[]).filter(key=>!excludeInternal||!["maps","timelines"].includes(key)).sort((a,b)=>data.activity[b].range-data.activity[a].range||labels[a].localeCompare(labels[b])):[];
 
  return <section aria-label="Admin overview" className="grid min-w-0 gap-5">
   <div className="grid gap-2">
-   <nav className={`${segmentTrackClass} grid grid-cols-4 w-full max-w-md`} aria-label="Date range presets">{[7,30,90,365].map(days=><Link key={days} prefetch={false} href={`/admin?period=${days}`} aria-label={days===365?"1 year":`${days} days`} aria-current={range.preset===days&&!range.invalid?"page":undefined}
+   <nav className={`${segmentTrackClass} grid grid-cols-4 w-full max-w-md`} aria-label="Date range presets">{[7,30,90,365].map(days=><Link key={days} prefetch={false} href={`/admin?period=${days}${cohortSuffix}`} aria-label={days===365?"1 year":`${days} days`} aria-current={range.preset===days&&!range.invalid?"page":undefined}
     className={`${segmentClass} px-1 sm:px-3`}>{days===365?"1y":`${days}d`}</Link>)}</nav>
    <p className="text-xs text-fg-secondary">{range.from} – {range.to} (UTC, inclusive)</p>
    <details open={range.preset===null||range.invalid?true:undefined} className="min-w-0">
     <DisclosureSummary>Custom date range</DisclosureSummary>
     <form action="/admin" method="get" className="mt-2 flex min-w-0 flex-wrap items-end gap-2" aria-label="Custom date range">
+     {excludeInternal&&<input type="hidden" name="cohort" value="external"/>}
      <label className="grid min-w-0 flex-1 basis-32 gap-1 text-xs font-medium text-fg-secondary">From <input required type="date" name="from" defaultValue={range.from} max={today} min="2000-01-01" className="min-h-11 w-full min-w-0 rounded-xl border border-border-control bg-surface px-3 text-sm text-fg-primary"/></label>
      <label className="grid min-w-0 flex-1 basis-32 gap-1 text-xs font-medium text-fg-secondary">To <input required type="date" name="to" defaultValue={range.to} max={today} min="2000-01-01" className="min-h-11 w-full min-w-0 rounded-xl border border-border-control bg-surface px-3 text-sm text-fg-primary"/></label>
      <button type="submit" className={actionButtonClass("primary")}>Apply</button>
@@ -71,6 +76,11 @@ export function AdminOverviewPanel({range,data,analytics}:{range:Range;data:Admi
    </details>
    {range.invalid&&<StatusNotice tone="warning">Choose a valid date range of up to 366 days. The default range is shown.</StatusNotice>}
   </div>
+  <nav aria-label="Reporting cohort" className={`${segmentTrackClass} grid grid-cols-2 max-w-md`}>
+   <Link prefetch={false} href={`/admin?${rangeQuery}`} aria-current={!excludeInternal?"page":undefined} className={`${segmentClass} px-2 text-center`}>All accounts</Link>
+   <Link prefetch={false} href={`/admin?${rangeQuery}&cohort=external`} aria-current={excludeInternal?"page":undefined} className={`${segmentClass} px-2 text-center`}>Exclude internal/test</Link>
+  </nav>
+  <InternalAccounts accounts={accounts}/>
   {!data?<StatusNotice tone="error" retry>Overview could not be loaded.</StatusNotice>:<>
    <section aria-labelledby="admin-user-growth" className="grid min-w-0 gap-3">
     <h2 id="admin-user-growth" className="text-lg font-semibold">Users and projects</h2>
@@ -79,17 +89,17 @@ export function AdminOverviewPanel({range,data,analytics}:{range:Range;data:Admi
       <Stat label="Email confirmed" value={data.confirmedTotal} detail={`${fmt(data.confirmedInRange)} confirmed in range`}/>
       <Stat label="Total projects" value={data.activity.projects.total} detail={`${fmt(data.activity.projects.range)} created in range`} className="col-span-2 sm:col-span-1"/>
     </dl>
-    <p className="text-xs text-fg-secondary">Totals count current accounts and retained projects, including internal accounts and projects. Confirmations use the confirmation date, not the registration date.</p>
+    <p className="text-xs text-fg-secondary">{excludeInternal?`Excludes ${fmt(data.internalCount)} marked internal/test account(s). Other accounts are not independently verified as external; retained projects use their current owner.`:`Totals include all current accounts and retained projects (${fmt(data.internalCount)} accounts marked internal/test).`} Confirmations use the confirmation date, not the registration date.</p>
     <div className="min-w-0 rounded-2xl border border-border-subtle bg-canvas p-3"><GrowthChart series={data.series}/></div>
    </section>
    <section aria-labelledby="admin-activity-heading" className="grid min-w-0 gap-3">
     <h2 id="admin-activity-heading" className="text-lg font-semibold">Activity</h2>
     <dl className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-3">{activityOrder.map(key=><Stat key={key} label={labels[key]} value={data.activity[key].range} detail={`${fmt(data.activity[key].total)} total${data.activity[key].undated?` · ${fmt(data.activity[key].undated)} undated`:""}`}/>)}</dl>
-    <p className="text-xs text-fg-secondary">Counts use currently retained records. Edited verses use their latest save; repeated edits are not counted separately. Older undated likes and posts are included in totals only.</p>
+    <p className="text-xs text-fg-secondary">Counts use currently retained records. Edited verses use their latest save; repeated edits are not counted separately. Older undated likes and posts are included in totals only. {excludeInternal&&"Records without a retained author or actor are omitted, rather than guessed. Classifications use the current account flags."}</p>
    </section>
    <section aria-labelledby="admin-popular-heading" className="grid min-w-0 gap-3">
     <h2 id="admin-popular-heading" className="text-lg font-semibold">Most-used features</h2>
-    {analytics.status==="ready"?<div className="grid gap-3">
+    {excludeInternal?<p className="rounded-2xl bg-md-surface-container px-4 py-3 text-sm text-fg-secondary">Visitor reports cannot reliably exclude internal accounts. Only attributed saved activity is shown for this cohort.</p>:analytics.status==="ready"?<div className="grid gap-3">
      <h3 className="text-sm font-semibold">Consented feature visits</h3>
      <p className="text-xs text-fg-secondary">Google Analytics page-kind counts, not unique visitors. Reporting dates follow {analytics.timeZone??"the Analytics property timezone"}; recent counts can be delayed.{analytics.limited?" Some counts are limited or sampled.":""}</p>
      {analytics.visits.length?<UsageList rows={analytics.visits}/>:<p className="text-sm text-fg-secondary">No consented visits reported for this range.</p>}
@@ -99,7 +109,7 @@ export function AdminOverviewPanel({range,data,analytics}:{range:Range;data:Admi
     <p className="text-sm text-fg-secondary">Ranked by recorded saved actions in the selected range, not clicks or unique visitors.</p>
     {rankings.every(key=>data.activity[key].range===0)?<p className="rounded-2xl bg-md-surface-container p-4 text-sm text-fg-secondary">No recorded activity in this date range.</p>:
     <UsageList rows={rankings.filter(key=>data.activity[key].range>0).map(key=>({label:labels[key],count:data.activity[key].range}))}/>}
-    <p className="text-xs text-fg-secondary">Map and timeline usage uses the latest saved record. Saved activity is not a count of every visit or click. No new analytics tracking is enabled.</p>
+    <p className="text-xs text-fg-secondary">{excludeInternal?"Saved maps and timelines lack creator attribution and are not ranked. Other unattributed historical records are omitted.":"Map and timeline usage uses the latest saved record."} Saved activity is not a count of every visit or click. No new analytics tracking is enabled.</p>
    </section>
   </>}
  </section>;

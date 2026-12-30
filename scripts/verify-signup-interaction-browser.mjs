@@ -43,8 +43,8 @@ try{
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:process.env.DRASHX_TEST_DISABLE_GPU==="1"?[...bundled.args.filter(arg=>!/^--(?:in-process-gpu|use-gl=|use-angle=|enable-unsafe-swiftshader)/.test(arg)),"--disable-gpu","--disable-software-rasterizer"]:bundled.args});
  for(const [width,scheme] of [[320,"dark"],[390,"light"],[430,"dark"],[768,"light"],[1280,"dark"]]){
    const c=await browser.newContext({viewport:{width,height:width===320?568:850},hasTouch:width<768,isMobile:width<768,colorScheme:scheme,reducedMotion:"reduce"}),p=await c.newPage();
-   p.setDefaultTimeout(12000); const target="/help/user-guide";
-   await p.goto(base+"/register?next="+encodeURIComponent(target)+"&referral="+referral);const submit=p.getByRole("button",{name:"Create account",exact:true});await submit.waitFor();await p.waitForTimeout(300);
+   p.setDefaultTimeout(12000); const target=width===320?"/help/user-guide":"/read/genesis/1?v=3&openCommentary=1#verse-number-3";
+   await p.goto(base+"/register?"+(width===320?"next":"returnTo")+"="+encodeURIComponent(target)+"&referral="+referral);const submit=p.getByRole("button",{name:"Create account",exact:true});await submit.waitFor();await p.waitForTimeout(300);
    const display=p.getByLabel("Name",{exact:true}),mail=p.getByLabel("Email",{exact:true}),password=p.getByLabel("Password",{exact:true}),agree=p.locator('input[name="agree"]');
    assert.equal(await mail.getAttribute("autocapitalize"),"none");assert.equal(await mail.getAttribute("autocomplete"),"email");assert.equal(await password.getAttribute("autocomplete"),"new-password");assert.equal(await agree.isChecked(),false);
    await display.fill("Study Fixture אור");await mail.fill(email);await password.fill("SyntheticPass123");

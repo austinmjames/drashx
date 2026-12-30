@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {existsSync,readdirSync,readFileSync,statSync} from "node:fs";
 import geography from "../data/research/map-world.json";
-import {placeMapNames,scaleBar,terrainBounds,terrainBox,terrainInView,terrainNames,terrainTiles,terrainZoomMax,terrainZoomMin,zoomLimitAt,type TerrainData} from "../lib/map-terrain";
+import {regionalTerrainInView,placeMapNames,scaleBar,terrainBounds,terrainBox,terrainInView,terrainNames,terrainTiles,terrainZoomMax,terrainZoomMin,zoomLimitAt,type TerrainData} from "../lib/map-terrain";
 import {fitMapViewport,mapViewportDefault,panMapViewport,worldZoomMax,zoomMapViewport} from "../lib/research-map-viewport";
 import {mapPosition,type MapRegion} from "../lib/research-maps";
 
@@ -60,3 +60,45 @@ for(const zoom of [20,45,120,300,700]){
  assert.deepEqual(placeMapNames(world,v,unit,[at],[{name:"Jerusalem",xy:at},{name:"Again",xy:at}],[]).map(n=>n.name),["Jerusalem"],"a second name never covers the first");
  assert.deepEqual(placeMapNames(world,v,unit,[at],[],[]),[]);assert(placeMapNames(world,v,unit,[at],[],["water"]).every(n=>n.kind==="water"));}
 console.log(`Map terrain checks passed: ${files} pictures, ${Math.round(bytes/1024)} KB.`);
+
+// AUS-280: data-driven physical names and independently lazy regional relief.
+const regionalFolder="public/maps/terrain/regional-v1";
+const regional=JSON.parse(readFileSync(regionalFolder+"/terrain.json","utf8")) as TerrainData;
+const physical=JSON.parse(readFileSync("data/research/map-physical-names.json","utf8"));
+assert.deepEqual(regional.bounds,[-15,5,90,60]);
+assert.equal(Object.keys(physical.sourceHashes).length,5);
+assert(physical.entries.length>500);
+let regionalBytes=0;
+for(const [id,level] of Object.entries(regional.levels)){
+ assert.deepEqual(readdirSync(`${regionalFolder}/${id}`).map(f=>f.replace(/\.webp$/,"")).sort(),[...level.tiles].sort());
+ for(const name of level.tiles){const bytes=statSync(`${regionalFolder}/${id}/${name}.webp`).size;assert(bytes<80_000);regionalBytes+=bytes;}
+}
+assert(regionalBytes<1_500_000);
+const mobile=(lat:number,lon:number,z:number,width=390,height=312)=>{
+ const xy=at(lat,lon),unit=world.width/z/width,frame=height*unit*z;
+ return {v:{zoom:z,x:xy[0]-world.width/z/2,y:xy[1]-frame/z/2,frame},unit};
+};
+for(const [lat,lon,z,expectedWater,expectedRange] of [
+ [35,24,8,"Mediterranean Sea","Apennines"],
+ [40,13,32,"Tyrrhenian Sea","Apennines"],
+ [38,28,15,"Aegean Sea","Taurus Mountains"],
+ [31,35,42,"Dead Sea","Jordan Valley"],
+ [34,44,14,"Tigris","Zagros Mountains"],
+ [25,30,15,"Nile","Hejaz Mountains"]
+] as const){
+ const {v,unit}=mobile(lat,lon,z);
+ const water=placeMapNames(world,v,unit,[],[],["water"]),mountains=placeMapNames(world,v,unit,[],[],["peak"]);
+ assert(water.some(n=>n.name===expectedWater),`${lat},${lon}: ${expectedWater} absent: ${water.map(n=>n.name)}`);
+ assert(mountains.some(n=>n.name===expectedRange),`${lat},${lon}: ${expectedRange} absent: ${mountains.map(n=>n.name)}`);
+ assert(water.every(n=>n.kind==="water")&&mountains.every(n=>n.kind==="peak"||n.kind==="range"));
+ assert.equal(new Set(water.map(n=>n.name)).size,water.length);
+ assert.equal(placeMapNames(world,v,unit,[],[],[]).length,0);
+ const tiles=terrainTiles(world,regional,v,unit,true);
+ assert(tiles.length>0&&tiles.length<12);
+ assert(tiles.every(t=>existsSync(`${regionalFolder}/${t.key}.webp`)));
+}
+assert(!regionalTerrainInView(world,mapViewportDefault));
+assert(regionalTerrainInView(world,mobile(40,13,32).v));
+assert(!regionalTerrainInView(world,mobile(45,-100,32).v));
+assert(!physical.entries.some((n:{name:string})=>["Al Furat","Firat","Dicle"].includes(n.name)));
+console.log(`AUS-280 regional terrain and label regressions: ${physical.entries.length} sourced physical names, ${regionalBytes} bytes.`);

@@ -1,3 +1,4 @@
+import {withOpenCommentary} from "@/lib/public-writing-return";
 import { loadAccountShell } from "@/lib/account-shell";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
@@ -68,15 +69,21 @@ async function Chapter({
   const number = seo.chapter;
   const verse = typeof query.v === "string" ? query.v : undefined;
   const highlight = parseVerseQuery(verse);
+  const openCommentary = query.openCommentary === "1" && Boolean(highlight);
   const openingSavedPosition = typeof query.resume === "string" && /^(0|[1-9]\d{0,3})$/.test(query.resume);
   const workspace = await currentWorkspaceProject();
   if (!openingSavedPosition && workspace) {
-    if (highlight) redirect(projectPassageHref(workspace.slug, seo.book.slug, number, highlight.start, highlight.end));
+    if (highlight) {
+      const target=projectPassageHref(workspace.slug, seo.book.slug, number, highlight.start, highlight.end);
+      redirect(openCommentary?withOpenCommentary(target):target);
+    }
     return <main data-dx-public-reader className={`flex flex-1 flex-col ${readerFontClass}`}><OpenInProject project={workspace.slug} book={seo.book.slug} chapter={number} /><ReaderSkeleton /></main>;
   }
   const [loaded, account, { user, supabase }, projects, resume, requestHeaders] = await Promise.all([loadChapter(book, number),loadAccountShell(),currentUser(),currentReaderProjects(),currentProjectResume(),headers()]);
   if (!loaded) notFound();
   const study = chapterStudy(seo.book.slug, number);
+  const targetVerse=openCommentary&&highlight?loaded.verses.find(item=>item.number===highlight.start):undefined;
+  const selection=targetVerse?{id:targetVerse.osisId,book:loaded.slug,chapter:loaded.chapter,verse:targetVerse.number,title:readerBookName(account.readerNaming,loaded.slug,loaded.title),translationEditing:loaded.translationEditing}:null;
 
   return (
     <main data-dx-public-reader className={`flex flex-1 flex-col ${readerFontClass}`}>
@@ -88,7 +95,7 @@ async function Chapter({
         isPartOf: bookData(seo.book.title, seo.crumbs.at(-2)?.path ?? "/browse", seo.book.languageCode),
       }} />
       <div className="w-full min-w-0 px-4 pt-1 md:px-6"><PublicBreadcrumbs trail={seo.crumbs} /></div>
-      <StudioShell key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`} publicContext={user ? {projects,activeSlug:workspace?.slug??null,resumeSlug:resume?.project.slug??null,resumeHref:resume?.href??null,storageKey:projectResumeCookie(user.id)+":rail",initialPath:requestHeaders.get("x-drashx-navigation-path")??"/read/"+loaded.slug+"/"+loaded.chapter} : undefined} reader={<Reader
+      <StudioShell key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}-${openCommentary}`} initial={selection} autoOpenCommentary={Boolean(selection)} publicContext={user ? {projects,activeSlug:workspace?.slug??null,resumeSlug:resume?.project.slug??null,resumeHref:resume?.href??null,storageKey:projectResumeCookie(user.id)+":rail",initialPath:requestHeaders.get("x-drashx-navigation-path")??"/read/"+loaded.slug+"/"+loaded.chapter} : undefined} reader={<Reader
         key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`}
         naming={account.readerNaming}
         initial={loaded}

@@ -1,3 +1,5 @@
+import {Suspense} from "react";
+import {PublicWritingCTA} from "@/app/components/public-writing-cta";
 import { pageFrame } from "@/app/components/page-frame";
 import type { Metadata } from "next";
 import { BookOpen } from "lucide-react";
@@ -45,6 +47,7 @@ export default async function ReadVerse({params}: Params) {
       <PublicVerseLink slug={info.book.slug} chapter={info.chapter} verse={info.number} className={`${accountSecondaryButtonClass} w-fit`}>
         <BookOpen aria-hidden="true" className="size-4"/> Read the full chapter
       </PublicVerseLink>
+      <Suspense fallback={null}><PublicWritingCTA book={info.book.slug} chapter={info.chapter} verse={info.number}/></Suspense>
     </main>
   );
 }

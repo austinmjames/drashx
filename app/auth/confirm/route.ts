@@ -1,3 +1,4 @@
+import {authReturnFromUrl} from "@/lib/auth-return-path";
 import { type EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse } from "next/server";
 import { destinationAfterSignIn } from "@/lib/legal-gate";
@@ -7,7 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export async function GET(request: Request) {
   const url = new URL(request.url);
-  const next = signupNextPath(pathAfterAcceptance(url.searchParams.get("next")));
+  const next = signupNextPath(pathAfterAcceptance(authReturnFromUrl(url.searchParams)));
   const supabase = await createClient();
   if (!supabase) {
     return failure("not-configured", next, url.origin);
