@@ -5,9 +5,13 @@ import type { ResearchEntity } from "./research-entities";
 export const familySources = [["tanakh", "Hebrew Bible"], ["nt", "New Testament"], ["quran", "Quran"], ["book-of-mormon", "Book of Mormon"]] as const;
 export type FamilySource = typeof familySources[number][0];
 export const familySourceLabel = new Map<FamilySource, string>(familySources);
+/** The periods the source files people under, in order. They are its own words for when someone lived; no years are worked out. */
+export const familyEras = [["flood", "Before the Flood"], ["patriarchs", "Patriarchs"], ["egypt", "Egypt and the wilderness"], ["judges", "Conquest and judges"], ["united", "United monarchy"], ["divided", "Divided monarchy"], ["exile", "Exile and return"], ["testament", "New Testament times"]] as const;
+export type FamilyEra = typeof familyEras[number][0];
+const eraWords: [RegExp, FamilyEra][] = [[/before the Flood/, "flood"], [/time of the Patriarchs/, "patriarchs"], [/time of Egypt and Wilderness/, "egypt"], [/time of Conquest|before Israel's Monarchy/, "judges"], [/time of United Monarchy/, "united"], [/time of Divided Monarchy/, "divided"], [/time of Exile and Return/, "exile"], [/time of the New Testament/, "testament"]];
 /** "" as written, "?" uncertain in the source, "d" a descendant with unnamed generations between, "o" another account. */
 export type LinkNote = "" | "?" | "d" | "o";
-export type FamilyPerson = { id: string; name: string; about: string; female: boolean; group: boolean; sources: FamilySource[]; /** The encyclopedia entry. */ entity: string | null; first: string | null };
+export type FamilyPerson = { id: string; name: string; about: string; female: boolean; group: boolean; sources: FamilySource[]; /** The encyclopedia entry. */ entity: string | null; first: string | null; era: FamilyEra | null; /** Verses that name them. */ verses: number };
 type Link = { from: string; to: string; at: string; note: LinkNote; text?: string };
 type Row = readonly [string, string, string, string];
 export type FamilyLinksFile = { parents: Row[]; partners: Row[]; held: Row[] };
@@ -16,7 +20,7 @@ export type FamilyAdditions = {
   alternatives: { child: string; parent: string; ref: string; text: string }[]; notes: { person: string; text: string; refs: string[] }[];
   called: Record<string, string>; named: Record<string, Row[] | string[][]>;
 };
-export type FamilyTree = { people: Map<string, FamilyPerson>; up: Map<string, Link[]>; down: Map<string, Link[]>; beside: Map<string, Link[]>; notes: FamilyAdditions["notes"]; search: { person: FamilyPerson; names: string[] }[]; root: string };
+export type FamilyTree = { people: Map<string, FamilyPerson>; up: Map<string, Link[]>; down: Map<string, Link[]>; beside: Map<string, Link[]>; notes: FamilyAdditions["notes"]; search: { person: FamilyPerson; names: string[] }[]; root: string; /** Everyone with a written line from the root. */ linked: Set<string> };
 export const familyIdPattern = /^(?:[0-9a-f]{24}|[a-z]+(?:-\d)?)$/;
 
 const push = (map: Map<string, Link[]>, key: string, link: Link) => { const list = map.get(key); if (list) list.push(link); else map.set(key, [link]); };
@@ -28,12 +32,12 @@ export function buildFamilyTree(entities: readonly ResearchEntity[], links: Fami
   const named = new Map<string, FamilySource[]>();
   for (const source of ["quran", "book-of-mormon"] as const) for (const [person] of more.named[source] ?? []) named.set(id(person), [...named.get(id(person)) ?? [], source]);
   const called = new Map(Object.entries(more.called).map(([key, name]) => [id(key), name]));
-  for (const item of more.people) people.set(item.id, { id: item.id, name: item.name, about: item.about, female: item.sex === "Female", group: false, sources: [item.in as FamilySource], entity: null, first: item.ref });
+  for (const item of more.people) people.set(item.id, { id: item.id, name: item.name, about: item.about, female: item.sex === "Female", group: false, sources: [item.in as FamilySource], entity: null, first: item.ref, era: null, verses: 0 });
   const person = (key: string) => {
     const found = people.get(key), entity = byId.get(key);
     if (found || !entity) return found;
     const works = new Set(entity.references.map(([, osis]) => workOf(osis.slice(0, osis.indexOf(".")))));
-    const made: FamilyPerson = { id: key, name: called.get(key) ?? researchNameLabel(entity.name), about: entity.description ?? "", female: entity.sourceType === "Female", group: entity.sourceType === "Group", entity: entity.id, first: entity.references[0]?.[1] ?? null,
+    const made: FamilyPerson = { id: key, name: called.get(key) ?? researchNameLabel(entity.name), about: entity.description ?? "", female: entity.sourceType === "Female", group: entity.sourceType === "Group", entity: entity.id, first: entity.references[0]?.[1] ?? null, era: eraWords.find(([words]) => words.test(entity.description ?? ""))?.[1] ?? null, verses: entity.references.length,
       sources: [...(works.has("tanakh") ? ["tanakh" as const] : []), ...(works.has("nt") ? ["nt" as const] : []), ...(named.get(key) ?? [])] };
     people.set(key, made);
     return made;
@@ -48,8 +52,12 @@ export function buildFamilyTree(entities: readonly ResearchEntity[], links: Fami
   for (const [from, to, at, note] of [...links.parents, ...more.parents]) { const a = id(from), b = id(to), apart = other.get(a + " " + b); connect(a, b, at, apart ? "o" : note as LinkNote, apart?.text); }
   for (const item of more.alternatives) connect(id(item.parent), id(item.child), item.ref, "o", item.text);
   for (const [a, b, at, note] of [...links.partners, ...more.partners]) if (person(id(a)) && person(id(b))) { const link: Link = { from: id(a), to: id(b), at, note: note as LinkNote }; push(beside, id(a), link); push(beside, id(b), link); }
+  // People with no family written still belong to a period and can be looked up. The source's unnamed fillers stay out.
+  for (const [key, entity] of byId) if (!entity.name.startsWith("Unnamed")) person(key);
+  const root = [...people.keys()].find(key => byId.get(key)?.sourceKey.startsWith("Adam@Gen"))!, linked = new Set([root]);
+  for (const from of linked) for (const link of down.get(from) ?? []) if (link.note !== "o") linked.add(link.to);
   const search = [...people.values()].map(item => ({ person: item, names: [item.name, ...(byId.get(item.id)?.aliases ?? []), ...(byId.get(item.id)?.forms.map(form => form.text) ?? []), byId.get(item.id)?.name ?? ""].map(normalizeResearchDisplayQuery).filter(Boolean) }));
-  return { people, up, down, beside, notes: more.notes.map(note => ({ ...note, person: id(note.person) })), search, root: search.find(item => item.person.entity && byId.get(item.person.id)!.sourceKey.startsWith("Adam@Gen"))!.person.id };
+  return { people, up, down, beside, notes: more.notes.map(note => ({ ...note, person: id(note.person) })), search, root, linked };
 }
 
 export type Relative = { person: FamilyPerson; at: string; note: LinkNote; text?: string; /** How many children this person has here. */ children: number };
@@ -100,7 +108,20 @@ export function readFamilySources(value: unknown): FamilySource[] {
   return chosen.length === familySources.length ? [] : chosen;
 }
 export const inSources = (person: FamilyPerson, chosen: readonly FamilySource[]) => !chosen.length || person.sources.some(source => chosen.includes(source));
-export function familyHref(id: string | null, chosen: readonly FamilySource[] = [], root = "") {
-  const query = new URLSearchParams({ ...(id && id !== root ? { person: id } : {}), ...(chosen.length ? { in: chosen.join(",") } : {}) }).toString().replaceAll("%2C", ",");
+export type FamilyView = { view?: "timeline"; era?: FamilyEra; page?: number };
+export function familyHref(id: string | null, chosen: readonly FamilySource[] = [], root = "", { view, era, page }: FamilyView = {}) {
+  const query = new URLSearchParams({ ...(view ? { view } : {}), ...(era ? { era } : {}), ...(page && page > 1 ? { page: String(page) } : {}), ...(id && id !== root ? { person: id } : {}), ...(chosen.length ? { in: chosen.join(",") } : {}) }).toString().replaceAll("%2C", ",");
   return "/research/family-tree" + (query ? "?" + query : "");
 }
+export type EraGroup = { era: FamilyEra; label: string; /** The open person's own line in this period, eldest first. */ line: FamilyPerson[]; linked: FamilyPerson[]; unlinked: FamilyPerson[]; hidden: number };
+/** Everyone by period, those named most often first. People with no line from Adam are kept apart, never attached. */
+export function familyByEra(tree: FamilyTree, id: string, chosen: readonly FamilySource[]): EraGroup[] {
+  const line = lineTo(tree, id).map(step => step.person), own = new Set(line);
+  const rows = new Map<FamilyEra, EraGroup>(familyEras.map(([era, label]) => [era, { era, label, line: line.filter(person => person.era === era), linked: [], unlinked: [], hidden: 0 }]));
+  for (const person of [...tree.people.values()].sort((a, b) => b.verses - a.verses)) {
+    const row = person.era && rows.get(person.era); if (!row || own.has(person)) continue;
+    if (!inSources(person, chosen)) row.hidden++; else row[tree.linked.has(person.id) ? "linked" : "unlinked"].push(person);
+  }
+  return [...rows.values()];
+}
+export const hasFamily = (tree: FamilyTree, id: string) => [tree.up, tree.down, tree.beside].some(map => map.has(id));

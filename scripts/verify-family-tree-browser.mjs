@@ -67,9 +67,18 @@ try {
 
     // Unnamed generations stay unnamed.
     await page.goto(`${base}${route}?person=lehi`); await at("Lehi"); assert.match(await row("Parents").getByRole("link", { name: /^Manasseh/ }).innerText(), /ancestor/); await visible(page.getByText("unnamed generations")).waitFor(); await shot("lehi"); await wide();
+    // The timeline puts people in the source's periods, outlines one line, and keeps the unlinked apart.
+    await page.goto(base + route); await at("Adam"); await go(visible(page.getByRole("navigation", { name: "View" })).getByRole("link", { name: "Timeline", exact: true })); await page.waitForURL(/view=timeline/);
+    const periods = () => visible(page.locator("[data-family-timeline]")), period = name => periods().getByRole("region", { name, exact: true });
+    await period("United monarchy").getByRole("link", { name: /^David/ }).waitFor(); await go(period("United monarchy").getByRole("link", { name: /^David/ })); await periods().getByText(/^The line to David is outlined\./).waitFor();
+    assert.ok(await period("Before the Flood").getByRole("link", { name: /^Noah/ }).isVisible() && await period("Patriarchs").getByRole("link", { name: /^Abraham/ }).isVisible()); await shot("timeline"); await wide();
+    assert.equal(await period("Divided monarchy").getByRole("link", { name: /^Elijah/ }).isVisible(), false); await period("Divided monarchy").getByText(/^Unlinked in this period · \d+$/).click(); await period("Divided monarchy").getByRole("link", { name: /^Elijah/ }).waitFor(); await wide();
+    await go(period("Divided monarchy").getByRole("link", { name: /^All [\d,]+/ })); await visible(page.getByRole("heading", { name: "Divided monarchy", exact: true })).waitFor(); await visible(page.getByText(/^1 of \d+$/)).waitFor(); await wide();
+    await go(visible(page.getByRole("navigation", { name: "Pages" })).getByRole("link", { name: "Next" })); await visible(page.getByText(/^2 of \d+$/)).waitFor(); await go(visible(page.getByRole("link", { name: "All periods" }))); await periods().waitFor();
+    await go(visible(page.getByRole("navigation", { name: "View" })).getByRole("link", { name: "Tree", exact: true })); await at("David");
     // A person with no line, one who is not here, and the way in from the encyclopedia.
     await page.goto(`${base}${route}?person=ffffffffffffffffffffffff`); await visible(page.getByText("This person is not in the family tree.")).waitFor();
-    await page.goto(`${base}${route}?q=zzzz`); await visible(page.getByText("No family is written for that name.")).waitFor();
+    await page.goto(`${base}${route}?q=zzzz`); await visible(page.getByText("No one by that name is here.")).waitFor();
     await page.goto(`${base}/research/people-places/person-42c0816cb677d54705de1670`); await go(visible(page.getByRole("link", { name: "Family tree", exact: true }))); await at("Shem");
     await page.goto(`${base}/research/people-places/place-7734ef73f2aa1bc1e1475aa8`); await page.getByRole("heading", { name: "Capernaum", exact: true }).waitFor(); assert.equal(await page.getByRole("link", { name: "Family tree", exact: true }).count(), 0);
     assert.deepEqual(errors, []); console.log(`${width} ${scheme}: tree, search, line, sources, accounts, filter and entry point PASS`); await context.close();

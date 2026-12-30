@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import additionsFile from "../data/research/family-tree-additions.json";
 import linksFile from "../data/research/family-links.json";
-import { buildFamilyTree, familyHref, familyIdPattern, inSources, kinLabel, lineTo, readFamily, readFamilySources, searchFamily, type FamilyAdditions, type FamilyLinksFile } from "../lib/family-tree";
+import { buildFamilyTree, familyByEra, familyEras, familyHref, familyIdPattern, hasFamily, inSources, kinLabel, lineTo, readFamily, readFamilySources, searchFamily, type FamilyAdditions, type FamilyLinksFile } from "../lib/family-tree";
 import type { ResearchCatalog } from "../lib/research-entities";
 
 const catalog = JSON.parse(gunzipSync(readFileSync("data/research/entities.json.gz")).toString("utf8")) as ResearchCatalog;
@@ -68,5 +68,13 @@ assert.equal(familyHref(adam, [], adam), "/research/family-tree"); assert.equal(
 assert.equal(searchFamily(tree, "david").items[0].id, david); assert.equal(searchFamily(tree, "דוד").items[0].id, david); assert.equal(searchFamily(tree, " ").total, 0);
 const nephis = searchFamily(tree, "Nephi").items.filter(item => item.name === "Nephi"); assert.equal(nephis.length, 4); assert.ok(new Set(nephis.map(item => kinLabel(tree, item))).size === 4);
 assert.equal(kinLabel(tree, tree.people.get(david)!), "son of Jesse"); assert.equal(readFamily(tree, "nobody"), null);
+// The periods are the source's own words. Everyone stands in one period at most, once, and the unlinked are never attached.
+const groups = familyByEra(tree, david, []); assert.deepEqual(groups.map(group => group.era), familyEras.map(([era]) => era));
+const everyone = groups.flatMap(group => [...group.line, ...group.linked, ...group.unlinked]); assert.equal(new Set(everyone).size, everyone.length); assert.equal(everyone.length, [...tree.people.values()].filter(item => item.era).length);
+assert.ok(everyone.length > 3000, String(everyone.length)); assert.deepEqual(groups[0].line.slice(0, 2).map(item => item.name), ["Adam", "Seth"]); assert.ok(groups.find(group => group.era === "united")!.line.some(item => item.id === david));
+for (const group of groups) for (const item of group.unlinked) assert.notEqual(lineTo(tree, item.id)[0].person.id, adam, item.name);
+const elijah = [...tree.people.values()].find(item => item.name === "Elijah" && item.sources.includes("quran"))!; assert.ok(!hasFamily(tree, elijah.id) && groups.find(group => group.era === "divided")!.unlinked.includes(elijah)); assert.ok(hasFamily(tree, david));
+const quranOnly = familyByEra(tree, adam, ["quran"]); assert.ok(quranOnly.every(group => [...group.linked, ...group.unlinked].every(item => item.sources.includes("quran")))); assert.ok(quranOnly.some(group => group.hidden > 0));
+assert.equal(familyHref(david, [], adam, { view: "timeline", era: "united", page: 2 }), `/research/family-tree?view=timeline&era=united&page=2&person=${david}`);
 const fromAdam = [...tree.people.keys()].filter(id => lineTo(tree, id)[0].person.id === adam).length;
 console.log(`Family tree passed: ${tree.people.size} people, ${placed} parent links, ${fromAdam} with a line from Adam.`);

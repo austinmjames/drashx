@@ -7,10 +7,10 @@ import { EmptyState } from "@/app/components/empty-state";
 import { pageFrame } from "@/app/components/page-frame";
 import { PageHeader } from "@/app/components/page-header";
 import { SearchField } from "@/app/components/search-field";
-import { segmentClass } from "@/app/components/segment-class";
+import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
 import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
-import { familyHref, familyIdPattern, familySources, inSources, kinLabel, readFamily, readFamilySources, searchFamily, type Family, type FamilySource, type FamilyTree, type Relative } from "@/lib/family-tree";
+import { familyByEra, familyEras, familyHref, familyIdPattern, familySources, inSources, kinLabel, readFamily, readFamilySources, searchFamily, type Family, type FamilyPerson, type FamilySource, type FamilyTree, type Relative } from "@/lib/family-tree";
 import { familyTree } from "@/lib/family-tree-server";
 import { noindexPublicMetadata } from "@/lib/public-page-metadata";
 import { researchCatalog } from "@/lib/research-entity-catalog";
@@ -21,7 +21,7 @@ import { FamilyLine } from "./family-line";
 import { SourceBadges, SourceMark } from "./source-badges";
 
 export const metadata = noindexPublicMetadata("Family tree · DrashX", "Follow families through Scripture, with the verse behind every link.", "/research/family-tree");
-type Props = { searchParams: Promise<{ person?: string | string[]; in?: string | string[]; q?: string | string[] }> };
+type Props = { searchParams: Promise<{ person?: string | string[]; in?: string | string[]; q?: string | string[]; view?: string | string[]; era?: string | string[]; page?: string | string[] }> };
 const most = 12;
 
 /** "Omni 1:3–8", linked to the reader. */
@@ -86,7 +86,42 @@ function Tree({ tree, family, chosen }: { tree: FamilyTree; family: Family; chos
       <Row label="Brothers and sisters" items={family.siblings} chosen={chosen} root={root} fold />
     </div>
     {!family.fromRoot && family.line.length < 2 && !family.children.length && !family.partners.length && <p className="text-sm text-fg-secondary">No family is written for this person.</p>}
-    {!family.fromRoot && <p className="text-sm text-fg-secondary">No line from Adam is written for {start.name}.</p>}
+    {!family.fromRoot && family.line.length + family.children.length + family.partners.length > 1 && <p className="text-sm text-fg-secondary">No line from Adam is written for {start.name}.</p>}
+  </div>;
+}
+
+const perPage = 96;
+function People({ people, chosen, root, mark = false }: { people: FamilyPerson[]; chosen: readonly FamilySource[]; root: string; mark?: boolean }) {
+  return <ul className="flex min-w-0 flex-wrap gap-x-1">{people.map(person => <li key={person.id} className="min-w-0"><Link href={familyHref(person.id, chosen, root, { view: "timeline" })} prefetch={false} scroll={false}
+    className={`relative isolate inline-flex min-h-11 max-w-full items-center gap-2 px-3 text-sm before:absolute before:inset-x-0 before:inset-y-1.5 before:-z-10 before:rounded-full before:border hover:before:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring ${mark ? "font-semibold before:border-2 before:border-fg-primary" : "before:border-border-subtle before:bg-surface"}`}>
+    <span className="min-w-0 wrap-anywhere">{person.name}</span><SourceBadges sources={person.sources} /></Link></li>)}</ul>;
+}
+/** People by the period the source gives them. Who has no written line from Adam stands apart. */
+function Timeline({ tree, family, chosen, era, page }: { tree: FamilyTree; family: Family; chosen: readonly FamilySource[]; era: string; page: number }) {
+  const root = tree.root, groups = familyByEra(tree, family.person.id, chosen), one = groups.find(group => group.era === era), few = 10;
+  if (one) {
+    const everyone = [...one.linked, ...one.unlinked], pages = Math.max(1, Math.ceil(everyone.length / perPage)), now = Math.min(page, pages), part = everyone.slice((now - 1) * perPage, now * perPage);
+    const at = (next: number) => familyHref(family.person.id, chosen, root, { view: "timeline", era: one.era, page: next });
+    const linked = part.filter(person => tree.linked.has(person.id)), apart = part.filter(person => !tree.linked.has(person.id));
+    return <section aria-labelledby="period" className="grid min-w-0 gap-3"><div className="flex min-w-0 flex-wrap items-center justify-between gap-2"><h2 id="period" className="text-lg font-semibold">{one.label}</h2><Link href={familyHref(family.person.id, chosen, root, { view: "timeline" })} prefetch={false} className={actionButtonClass("quiet")}>All periods</Link></div>
+      {linked.length > 0 && <div className="grid min-w-0 gap-1"><h3 className="text-sm text-fg-secondary">With a line from Adam</h3><People people={linked} chosen={chosen} root={root} /></div>}
+      {apart.length > 0 && <div className="grid min-w-0 gap-1"><h3 className="text-sm text-fg-secondary">Unlinked in this period</h3><People people={apart} chosen={chosen} root={root} /></div>}
+      {!part.length && <EmptyState>No one else in the chosen texts.</EmptyState>}
+      {pages > 1 && <nav aria-label="Pages" className="flex items-center justify-between gap-2 text-sm">{now > 1 ? <Link prefetch={false} href={at(now - 1)} className={actionButtonClass("quiet")}>Previous</Link> : <span />}<span className="text-fg-secondary tabular-nums">{now} of {pages}</span>{now < pages ? <Link prefetch={false} href={at(now + 1)} className={actionButtonClass("quiet")}>Next</Link> : <span />}</nav>}
+    </section>;
+  }
+  return <div data-family-timeline className="grid min-w-0 gap-3">
+    <p className="text-sm text-fg-secondary">{family.line.length > 1 ? `The line to ${family.person.name} is outlined.` : family.person.name === "Adam" ? "Choose a person to outline their line." : `No line from Adam is written for ${family.person.name}.`} Periods, not years: Scripture does not date most lives.</p>
+    <ol className="grid min-w-0 border-s border-border-control ps-4">{groups.map(group => {
+      const rest = group.linked.length + group.unlinked.length - Math.min(few, group.linked.length);
+      return <li key={group.era} className="relative min-w-0 pb-4"><span aria-hidden="true" className="absolute -start-[1.3125rem] top-2 size-2 rounded-full bg-fg-primary" />
+        <section aria-label={group.label} className="grid min-w-0 gap-1"><h2 className="text-base font-semibold">{group.label}</h2>
+          {group.line.length > 0 && <People mark people={group.line} chosen={chosen} root={root} />}
+          <People people={group.linked.slice(0, few)} chosen={chosen} root={root} />
+          {group.unlinked.length > 0 && <details className="min-w-0"><DisclosureSummary className="w-fit text-fg-secondary">Unlinked in this period · {group.unlinked.length}</DisclosureSummary><People people={group.unlinked.slice(0, few)} chosen={chosen} root={root} /></details>}
+          <div className="flex flex-wrap items-center gap-x-4 text-sm">{rest > 0 && <Link prefetch={false} href={familyHref(family.person.id, chosen, root, { view: "timeline", era: group.era })} className="inline-flex min-h-11 items-center text-md-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">All {(group.linked.length + group.unlinked.length).toLocaleString("en-US")}<span className="sr-only"> people, {group.label}</span></Link>}
+            {group.hidden > 0 && <span className="text-xs text-fg-secondary">{group.hidden.toLocaleString("en-US")} hidden by filter</span>}</div></section></li>;
+    })}</ol>
   </div>;
 }
 
@@ -94,21 +129,24 @@ async function Content({ searchParams }: Props) {
   const query = await searchParams, tree = familyTree(), chosen = readFamilySources(query.in), search = typeof query.q === "string" ? query.q.trim().slice(0, 100) : "";
   const asked = typeof query.person === "string" ? query.person : query.person === undefined ? tree.root : "", family = familyIdPattern.test(asked) ? readFamily(tree, asked) : null;
   const found = search ? searchFamily(tree, search) : null, items = found?.items.filter(person => inSources(person, chosen)) ?? [];
+  const timeline = query.view === "timeline", era = timeline && typeof query.era === "string" && familyEras.some(([key]) => key === query.era) ? query.era : "", page = typeof query.page === "string" && /^[1-9]\d?$/.test(query.page) ? Number(query.page) : 1;
   const toggle = (source: FamilySource) => familySources.flatMap(([key]) => (key === source ? !chosen.includes(key) : chosen.includes(key)) ? [key] : []);
-  const address = (sources: readonly FamilySource[]) => { const base = familyHref(family?.person.id ?? null, sources, tree.root); return search ? base + (base.includes("?") ? "&" : "?") + "q=" + encodeURIComponent(search) : base; };
+  const address = (sources: readonly FamilySource[]) => { const base = familyHref(family?.person.id ?? null, sources, tree.root, timeline ? { view: "timeline" } : {}); return search ? base + (base.includes("?") ? "&" : "?") + "q=" + encodeURIComponent(search) : base; };
   const chip = `${segmentClass} before:bg-fg-primary/5`, { sources } = researchCatalog();
   return <main className={pageFrame()}>
     <PageHeader title="Family tree" back={{ href: "/research/resources", label: "Back to Resources" }} />
     <form role="search" aria-label="Family tree" action="/research/family-tree" className="min-w-0">
+      {timeline && <input type="hidden" name="view" value="timeline" />}
       {chosen.length > 0 && <input type="hidden" name="in" value={chosen.join(",")} />}
       <SearchField key={search} name="q" label="Find a person" defaultValue={search} />
     </form>
+    <nav aria-label="View" className={`grid w-full max-w-xs grid-cols-2 ${segmentTrackClass}`}>{([["Tree", undefined], ["Timeline", "timeline"]] as const).map(([name, view]) => <Link key={name} href={familyHref(family?.person.id ?? null, chosen, tree.root, { view })} prefetch={false} scroll={false} aria-current={(view === "timeline") === timeline ? "page" : undefined} className={segmentClass}>{name}</Link>)}</nav>
     <nav aria-label="Named in" className="-ms-0.5 flex min-w-0 flex-wrap"><Link href={address([])} prefetch={false} scroll={false} aria-current={chosen.length ? undefined : "page"} className={chip}>All texts</Link>
       {familySources.map(([key, name]) => <Link key={key} href={address(toggle(key))} prefetch={false} scroll={false} aria-current={chosen.includes(key) ? "page" : undefined} className={chip}><SourceMark source={key} />{name}</Link>)}</nav>
     {found ? <section aria-label="People found" className="grid min-w-0 gap-2"><p role="status" className="text-sm text-fg-secondary">{items.length < found.total ? `${items.length} of ${found.total} people` : `${found.total} ${found.total === 1 ? "person" : "people"}`}</p>
-      {!items.length ? <EmptyState>No family is written for that name{chosen.length ? " in the chosen texts" : ""}.</EmptyState> : <ul className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">{items.map(person => <li key={person.id}><Link href={familyHref(person.id, chosen, tree.root)} prefetch={false} className="flex min-h-11 min-w-0 items-center gap-3 rounded-xl px-3 py-2 hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">
+      {!items.length ? <EmptyState>No one by that name is here{chosen.length ? " in the chosen texts" : ""}.</EmptyState> : <ul className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">{items.map(person => <li key={person.id}><Link href={familyHref(person.id, chosen, tree.root, timeline ? { view: "timeline" } : {})} prefetch={false} className="flex min-h-11 min-w-0 items-center gap-3 rounded-xl px-3 py-2 hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">
         <span className="grid min-w-0 flex-1"><span className="font-medium wrap-anywhere">{person.name}</span><span className="text-sm text-fg-secondary wrap-anywhere">{kinLabel(tree, person)}</span></span><SourceBadges sources={person.sources} /><ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary rtl:rotate-180" /></Link></li>)}</ul>}
-    </section> : family ? <Tree tree={tree} family={family} chosen={chosen} /> : <StatusNotice tone="warning">This person is not in the family tree. <Link href="/research/family-tree" className={actionButtonClass("quiet")}>Start with Adam</Link></StatusNotice>}
+    </section> : family && timeline ? <Timeline tree={tree} family={family} chosen={chosen} era={era} page={page} /> : family ? <Tree tree={tree} family={family} chosen={chosen} /> : <StatusNotice tone="warning">This person is not in the family tree. <Link href="/research/family-tree" className={actionButtonClass("quiet")}>Start with Adam</Link></StatusNotice>}
     <p className="text-xs text-fg-secondary">A link is shown only when a passage names both people. Family links adapted from <a href={sources.step.url} target="_blank" rel="noreferrer" className="text-md-primary underline">STEPBible TIPNR</a>, {sources.step.attribution}, CC BY 4.0. Quran and Book of Mormon families added by DrashX.</p>
   </main>;
 }
