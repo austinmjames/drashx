@@ -15,7 +15,7 @@ export type Guide = {
   start: { book: string; chapter: number; label: string };
 };
 /** Must say the same as the Pricing page: what is true today, what stays free, and what the later plans will change. */
-export const costQuestion: Question = { question: "What does it cost?", answer: "DrashX is free to use today, and there is no billing. Reading, research, writing your own commentary and editable Word export will stay free. When the optional Pro plan launches, the Free plan will include two formatted book PDFs a month in one standard size, with a Created with DrashX credit page. Articles, translation editing, larger teams and PDFs without the credit page are planned for Pro.", link: { href: "/pricing", label: "See pricing" } };
+export const costQuestion: Question = { question: "What does it cost?", answer: "DrashX is free to use today, and there is no billing. Reading, research, writing your own commentary, access to your saved work and editable Word export will stay free. When the optional Pro plan launches, the Free plan will include articles of up to 50,000 characters and two formatted book PDFs a month in one standard size, with a Created with DrashX credit page. Longer articles, translation editing, larger teams and PDFs without the credit page are planned for Pro.", link: { href: "/pricing", label: "See pricing" } };
 
 export const guides: readonly Guide[] = [
   {

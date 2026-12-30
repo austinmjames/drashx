@@ -18,11 +18,18 @@ const christian = JSON.parse(readFileSync("data/research/christian-events.json",
 const islamic = JSON.parse(readFileSync("data/research/islamic-events.json", "utf8")) as EventInventory;
 const saints = JSON.parse(readFileSync("data/research/latter-day-saint-events.json", "utf8")) as EventInventory;
 const church = JSON.parse(readFileSync("data/research/church-history-events.json", "utf8")) as EventInventory;
+const world = JSON.parse(readFileSync("data/research/world-history-events.json", "utf8")) as EventInventory;
 const verses = new Map((JSON.parse(readFileSync("data/texts/catalog.json", "utf8")) as TextCatalog).books.filter(book => book.work === "tanakh" || book.work === "nt" || book.work === "quran" || book.work === "book-of-mormon")
   .flatMap(book => (JSON.parse(readFileSync(`data/texts/${book.work}/${book.slug}.json`, "utf8")) as BookFile).verses.map(verse => [verse.osisId, verse.translation ?? ""] as const)));
 const check = (value: EventInventory) => eventInventoryIssues(value, osis => verses.get(osis), [...historicalEvents, ...(value === second ? jewish.events : value === fourth || value === fifth ? [...jewish.events, ...second.events] : value === prophets ? [...second.events, ...kings.events] : value === kings ? [...jewish.events, ...second.events, ...fourth.events, ...fifth.events] : [])]);
 assert.deepEqual(check(inventory), []); assert.deepEqual(check(jewish), []); assert.deepEqual(check(second), []); assert.deepEqual(check(third), []); assert.deepEqual(check(fourth), []); assert.deepEqual(check(fifth), []); assert.deepEqual(check(kings), []); assert.deepEqual(check(prophets), []); assert.deepEqual(check(christian), []); assert.deepEqual(check(islamic), []); assert.deepEqual(check(saints), []); assert.deepEqual(check(church), []);
 assert.equal(new Set([...inventory.events, ...jewish.events, ...second.events, ...third.events, ...fourth.events, ...fifth.events, ...kings.events, ...prophets.events, ...christian.events, ...islamic.events, ...saints.events, ...church.events].map(event => event.id)).size, inventory.events.length + jewish.events.length + second.events.length + third.events.length + fourth.events.length + fifth.events.length + kings.events.length + prophets.events.length + christian.events.length + islamic.events.length + saints.events.length + church.events.length);
+const faithEvents = [inventory, jewish, second, third, fourth, fifth, kings, prophets, christian, islamic, saints, church].flatMap(i=>i.events);
+assert.ok(faithEvents.length >= 428);
+assert.equal(world.events.length,99);
+assert.deepEqual(check(world), []);
+assert.equal(new Set([...faithEvents,...world.events].map(e=>e.id)).size,faithEvents.length+world.events.length);
+for(const change of [(e: EventInventory["events"][number])=>{e.tradition="jewish";},(e: EventInventory["events"][number])=>{e.startYear=-2500;},(e: EventInventory["events"][number])=>{e.evidence=[{source:"metWriting",text:"2600 BCE"}];},(e: EventInventory["events"][number])=>{e.theology=true;}]){const bad=structuredClone(world);change(bad.events[0]);assert.ok(check(bad).length);}
 assert.deepEqual([3760, 3761, 3762, 3830, 5787].map(commonYears), [[-2, -1], [-1, 1], [1, 2], [69, 70], [2026, 2027]]);
 // Longer texts belong to a known event and rest on real verses, or on the words of a book its inventory cites.
 const ids = new Set([...inventory.events, ...jewish.events, ...second.events, ...christian.events, ...islamic.events, ...saints.events, ...church.events].map(event => event.id)), checkDetails = (value: EventDetails) => eventDetailIssues(value, ids, osis => verses.get(osis));

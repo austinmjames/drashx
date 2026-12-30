@@ -7,6 +7,20 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Writing guides and fuller audience pages
 Branch `claude/writing-guides` (#825, #241, #332, AUS-264). No migration. `/guides` links five guides: verse-by-verse commentary, printing study notes, and one each for Catholic, Latter-day Saint and Jewish readers. The pages for authors, translators and readers gain a worked example, sample book pages and questions. All are in the sitemap and reachable from the footer. Check: `scripts/verify-guides-browser.mjs`.
 
+## Not yet released (next consolidated candidate)
+
+### Book and collection pages have their own titles for search engines
+PR #831 (#822, AUS-261). No migration. Every browse page is built by name, providing its own initial title, description, canonical address, introduction and chapter links. Local validation checks all 208 built and served pages and mobile/desktop canonical stability; exact protected host QA still required.
+
+### Outline sections link to chapters
+PR #829 (#159, AUS-241). No migration. Existing outlines are unchanged; sections can link to a chapter or add nested sections. Remains off with other project tools, pending scoped protected staging QA.
+
+### Bibliography lists all or only cited sources
+PR #833 (#157, AUS-242). No migration. Export bibliography can include all saved sources or only sources cited in the selected printable content, with empty/omitted-source notices. Locally verified PDF, editable Word, and EPUB. The project tools source editor remains off in production; requires scoped protected staging QA before release.
+
+### Project dashboard aggregation and database least privilege
+PR #834 (AUS-267, AUS-268). Two additive migrations pending scoped staging and production approval. Local differential tests preserve the project progress response and authorization; five redundant hosted service-role grants identified for removal while retaining intended authenticated/public access. No hosted changes.
+
 ## December 28, 2026
 
 ### PDF preview warnings

@@ -19,9 +19,9 @@ const MOVES: { action: OutlineAction; label: string; done: string; Icon: typeof 
   { action: "demote", label: "Move in a level", done: "moved in a level", Icon: IndentIncrease, flip: true },
 ];
 
-type Props<T> = { value: T[]; onChange: (next: T[]) => void; onCancel: () => void; /** Extra controls for the selected section, such as rename. */ selectedControls?: (node: T) => ReactNode };
+type Props<T> = { value: T[]; onChange: (next: T[]) => void; onCancel: () => void; /** Extra controls for the selected section, such as rename. */ selectedControls?: (node: T) => ReactNode; /** A short second line under a section title, such as the chapter it covers. */ detail?: (node: T) => ReactNode };
 
-export function OutlineEditor<T extends OutlineEditorNode>({ value, onChange, onCancel, selectedControls }: Props<T>) {
+export function OutlineEditor<T extends OutlineEditorNode>({ value, onChange, onCancel, selectedControls, detail }: Props<T>) {
   // `seen` is the draft this component last knew about. A different `value` is a new baseline.
   const [draft, setDraft] = useState({ seen: value, initial: value, history: [] as T[][] });
   if (draft.seen !== value) setDraft({ seen: value, initial: value, history: [] });
@@ -79,7 +79,8 @@ export function OutlineEditor<T extends OutlineEditorNode>({ value, onChange, on
             {open ? <ChevronDown className="size-4" aria-hidden="true" /> : <ChevronRight className="size-4 rtl:-scale-x-100" aria-hidden="true" />}
           </button> : <span className="w-11 shrink-0" />}
           <button type="button" aria-pressed={selected === node.id} onClick={() => setSelected(node.id)} className="min-h-11 min-w-0 flex-1 rounded-xl px-3 py-2 text-start text-base wrap-anywhere hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring aria-pressed:bg-md-surface-high aria-pressed:font-semibold">
-            <span dir="auto">{node.title}</span>
+            <span dir="auto" className="block">{node.title}</span>
+            {detail?.(node) && <span dir="auto" className="block text-sm font-normal text-fg-secondary">{detail(node)}</span>}
           </button>
         </div>
         {open && children.length > 0 && rows(children)}
@@ -94,7 +95,7 @@ export function OutlineEditor<T extends OutlineEditorNode>({ value, onChange, on
       </button>)}
       <span className="flex-1" />
       <button type="button" className={button} aria-label="Undo last move" title="Undo last move" aria-disabled={!draft.history.length} onClick={undo}><Undo2 className="size-5 rtl:-scale-x-100" aria-hidden="true" /></button>
-      <button type="button" className={button} aria-label="Cancel" title="Cancel" onClick={() => { if (draft.history.length) emit(draft.initial, [], "Changes discarded."); onCancel(); }}><X className="size-5" aria-hidden="true" /></button>
+      <button type="button" className={button} aria-label="Discard changes" title="Discard changes" onClick={() => { if (draft.history.length) emit(draft.initial, [], "Changes discarded."); onCancel(); }}><X className="size-5" aria-hidden="true" /></button>
     </div>
     {current && selectedControls?.(current.node)}
     {broken && <StatusNotice tone="error">This outline has missing parents, loops or repeated sections, so it cannot be reordered. {value.length - tree.flat.length} of {value.length} entries are not shown.</StatusNotice>}

@@ -71,7 +71,7 @@ try {
               if (box.x < -1 || box.x + box.width > width + 1) failures.push(label + ": support link escapes viewport");
             }
             if (path === "/") {
-              const start = page.getByRole("link", { name: "Start a project", exact: true }).last();
+              const start = page.getByRole("link", { name: "Get Started", exact: true }).last();
               const guide = page.getByRole("link", { name: "User Guide", exact: true });
               assert.equal(await start.getAttribute("href"), "/register?next=%2Fprojects%2Fnew");
               assert.equal(await guide.getAttribute("href"), "/help/user-guide");

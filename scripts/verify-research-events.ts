@@ -20,9 +20,17 @@ async function main(){
  assert.deepEqual([...registry].sort(),all.map(e=>e.id).sort(),"approved events and the database registry differ: add a migration for the new ones");
  assert.match(researchEvent("event:bava-ben-buta-and-herod")?.license??"",/CC BY-SA/);
  assert.equal(copyResearchEvent(uuid,"event:invented"),null);assert.equal(researchEvent(null),undefined);
+ const world=copyResearchEvent(uuid,"event:world-colosseum-inauguration-80ce")!;
+ assert(world&&validTimelineEvent(world)&&world.opinion==="World history"&&world.startYear===80&&world.endYear===80);
+ assert.match(researchEvent(world.catalogId)?.citation??"",/The Met.*Italian Peninsula/);
+ const diamond=copyResearchEvent(uuid,"event:world-diamond-sutra-printed-868ce")!;
+ assert(diamond&&validTimelineEvent(diamond)&&diamond.opinion==="World history"&&diamond.startYear===868);
+ assert.match(researchEvent(diamond.catalogId)?.citation??"",/British Library/);
  const copy=copyResearchEvent(uuid,"event:badr")!;assert(copy);
  const db=(events:unknown[])=>({rpc:async()=>({data:{editable:true,items:[{id:uuid,title:"Early years",revision:1,events}]},error:null})}) as never;
  const [appendix]=await loadResearchPrintAppendices(db([copy]),1,["timeline:"+uuid],layout);assert.match(appendix.blocks.join(""),/Battle of Badr/);assert.match(appendix.sources.join(""),/Nicholson/);
+ const [worldAppendix]=await loadResearchPrintAppendices(db([world]),1,["timeline:"+uuid],layout);
+ assert.match(worldAppendix.blocks.join(""),/Colosseum/);assert.match(worldAppendix.sources.join(""),/The Met/);
  const before=all.find(e=>e.beforeCreation)!;assert(before);
  const [early]=await loadResearchPrintAppendices(db([copy,copyResearchEvent(uuid.replace(/1$/u,"2"),before.id)!]),1,["timeline:"+uuid],layout);
  assert.match(early.blocks[0],/Before creation/);assert(early.blocks[0].includes(before.title)&&!early.blocks[1].includes("Before creation"),"events before creation come first");

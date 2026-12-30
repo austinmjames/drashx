@@ -1,0 +1,2752 @@
+{
+  "sources": {
+    "metWriting": {
+      "title": "The Origins of Writing",
+      "author": "Ira Spar, The Met",
+      "year": 2004,
+      "url": "https://www.metmuseum.org/essays/the-origins-of-writing",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Institutional historical research; source located at Introduction and paragraph on systematic phonetic writing"
+    },
+    "metCycladic": {
+      "title": "Early Cycladic Art and Culture",
+      "author": "The Met",
+      "year": 2004,
+      "url": "https://www.metmuseum.org/essays/early-cycladic-art-and-culture",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Institutional historical research; source located at Introductory chronology and discussion of trade"
+    },
+    "metHatshepsut": {
+      "title": "Hatshepsut: From Queen to Pharaoh",
+      "author": "The Met",
+      "year": 2006,
+      "url": "https://www.metmuseum.org/press-releases/hatshepsut-from-queen-to-pharaoh-2006-exhibitions",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Institutional historical research; source located at Opening description of Hatshepsut's reign"
+    },
+    "metAmarna": {
+      "title": "Art, Architecture and the City in the Reign of Amenhotep IV / Akhenaten",
+      "author": "The Met",
+      "year": 2014,
+      "url": "https://www.metmuseum.org/essays/art-architecture-and-the-city-in-the-reign-of-amenhotep-iv-akhenaten-ca-13531336-b-c",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Institutional historical research; source located at Title chronology and discussion of Akhetaten"
+    },
+    "metGreece": {
+      "title": "Ancient Greece, 1000 B.C.–1 A.D.",
+      "author": "The Met",
+      "year": 2000,
+      "url": "https://www.metmuseum.org/toah/ht/04/eusb",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Institutional historical research; source located at Individual dated entries"
+    },
+    "metArchitecture": {
+      "title": "Architecture in Ancient Greece",
+      "author": "Colette Hemingway, The Met",
+      "year": 2003,
+      "url": "https://www.metmuseum.org/essays/architecture-in-ancient-greece",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Institutional historical research; source located at Parthenon discussion"
+    },
+    "bmRosetta": {
+      "title": "Hieroglyphs: Unlocking Ancient Egypt, large print exhibition guide",
+      "author": "British Museum",
+      "year": 2022,
+      "url": "https://www.britishmuseum.org/sites/default/files/2022-10/Hieroglyphs_unlocking_ancient_Egypt_large_print_guide_The_British_Museum_2.pdf#page=43",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Institutional historical research; source located at PDF page 43, Rosetta Stone decree"
+    },
+    "metRoman": {
+      "title": "List of Rulers of the Roman Empire",
+      "author": "The Met",
+      "year": 2004,
+      "url": "https://www.metmuseum.org/toah/hd/roru/hd_roru.htm",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Institutional historical research; source located at Individual emperor reign entries"
+    },
+    "metItaly": {
+      "title": "Italian Peninsula, 1–500 A.D.: Chronology",
+      "author": "The Met",
+      "year": 2000,
+      "url": "https://www.metmuseum.org/toah/ht/05/eust",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Institutional historical research; source located at Individual dated entries"
+    },
+    "unescoVilla": {
+      "title": "Villa Adriana (Tivoli)",
+      "author": "UNESCO World Heritage Centre",
+      "year": 1999,
+      "url": "https://whc.unesco.org/en/list/907",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "UNESCO site inscription in 1999; current Outstanding Universal Value synthesis, reviewed 2026-12-28."
+    },
+    "metAntonine": {
+      "title": "The Antonine Dynasty (138–193)",
+      "author": "The Met",
+      "year": 2000,
+      "url": "https://www.metmuseum.org/essays/the-antonine-dynasty-138-193",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Institutional historical research; source located at Antoninus Pius, Marcus Aurelius and Commodus"
+    },
+    "cnAnc": {
+      "title": "China, 1000 B.C.–1 A.D.",
+      "author": "The Metropolitan Museum of Art",
+      "year": 2000,
+      "url": "https://www.metmuseum.org/toah/ht/04/eac",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Scholarly museum chronology"
+    },
+    "cnHan": {
+      "title": "China, 1–500 A.D.",
+      "author": "The Metropolitan Museum of Art",
+      "year": 2000,
+      "url": "https://www.metmuseum.org/toah/ht/05/eac",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Scholarly museum chronology"
+    },
+    "cnSui": {
+      "title": "China, 500–1000 A.D.",
+      "author": "The Metropolitan Museum of Art",
+      "year": 2001,
+      "url": "https://www.metmuseum.org/toah/ht/06/eac",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Scholarly museum chronology"
+    },
+    "cnMed": {
+      "title": "China, 1000–1400 A.D.",
+      "author": "The Metropolitan Museum of Art",
+      "year": 2001,
+      "url": "https://www.metmuseum.org/toah/ht/07/eac",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Scholarly museum chronology"
+    },
+    "jpAnc": {
+      "title": "Japan, 1–500 A.D.",
+      "author": "The Metropolitan Museum of Art",
+      "year": 2000,
+      "url": "https://www.metmuseum.org/toah/ht/05/eaj",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Scholarly museum chronology"
+    },
+    "jpMed": {
+      "title": "Japan, 500–1000 A.D.",
+      "author": "The Metropolitan Museum of Art",
+      "year": 2001,
+      "url": "https://www.metmuseum.org/toah/ht/06/eaj",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Scholarly museum chronology"
+    },
+    "jpLate": {
+      "title": "Japan, 1000–1400 A.D.",
+      "author": "The Metropolitan Museum of Art",
+      "year": 2001,
+      "url": "https://www.metmuseum.org/toah/ht/07/eaj",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Scholarly museum chronology"
+    },
+    "indiaM": {
+      "title": "Mauryan Empire (ca. 323–185 B.C.)",
+      "author": "Department of Asian Art, The Met",
+      "year": 2000,
+      "url": "https://www.metmuseum.org/essays/mauryan-empire-ca-323-185-b-c",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Scholarly essay, approximate chronological conventions"
+    },
+    "indiaG": {
+      "title": "South Asia, 1–500 A.D.",
+      "author": "The Metropolitan Museum of Art",
+      "year": 2000,
+      "url": "https://www.metmuseum.org/toah/ht/05/ssa",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Scholarly museum chronology"
+    },
+    "mx": {
+      "title": "Mexico, 1–500 A.D.",
+      "author": "The Metropolitan Museum of Art",
+      "year": 2000,
+      "url": "https://www.metmuseum.org/toah/ht/05/cam",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Museum chronology reflecting archaeology and inscriptions"
+    },
+    "afWest": {
+      "title": "Western and Central Sudan, 1000–1400 A.D.",
+      "author": "The Metropolitan Museum of Art",
+      "year": 2001,
+      "url": "https://www.metmuseum.org/toah/ht/07/afu",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Museum chronology; oral tradition expressly distinguished from documented history"
+    },
+    "afWestLate": {
+      "title": "Western and Central Sudan, 1400–1600 A.D.",
+      "author": "The Metropolitan Museum of Art",
+      "year": 2002,
+      "url": "https://www.metmuseum.org/toah/ht/08/afu",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Scholarly museum chronology"
+    },
+    "aksum": {
+      "title": "Eastern and Southern Africa, 500–1000 A.D.",
+      "author": "The Metropolitan Museum of Art",
+      "year": 2001,
+      "url": "https://82nd-and-fifth.metmuseum.org/toah/ht/06/afa.html",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Museum chronology with retrospective discussion of Aksum"
+    },
+    "diamond": {
+      "title": "Printed Diamond Sutra, Or.8210/P.2",
+      "author": "British Library, International Dunhuang Programme",
+      "year": 868,
+      "url": "https://idp.bl.uk/collection/51FDAEAFB4A24E2E9981692A98130BC8/",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Primary artifact catalog; year refers to the dated artifact, not the current catalogue"
+    },
+    "magna": {
+      "title": "Cotton MS Augustus II 106, Magna Carta",
+      "author": "British Library",
+      "year": 1215,
+      "url": "https://searcharchives.bl.uk/catalog/040-001102110",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Primary artifact catalogue; year refers to the charter, not the catalogue"
+    },
+    "newton": {
+      "title": "Newton’s Cambridge papers added to UNESCO register",
+      "author": "Trinity College Cambridge",
+      "year": 2017,
+      "url": "https://www.trin.cam.ac.uk/news/newtons-cambridge-papers-added-to-unesco-register/",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Institutional repository description of Newton's first edition"
+    },
+    "champ": {
+      "title": "British Museum Egypt & Sudan newsletter no. 4",
+      "author": "British Museum",
+      "year": 2017,
+      "url": "https://www.britishmuseum.org/sites/default/files/2020-06/British_Museum_Egypt_Sudan_Newsletter4_2017.pdf#page=12",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Museum curatorial newsletter"
+    },
+    "becq": {
+      "title": "Nobel Lecture, 1903",
+      "author": "Henri Becquerel",
+      "year": 1903,
+      "url": "https://www.nobelprize.org/uploads/2018/06/becquerel-lecture.pdf#page=1",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Primary retrospective lecture by investigator; date is lecture year"
+    },
+    "un": {
+      "title": "Certified true copy of Charter of the United Nations",
+      "author": "United Nations Treaty Collection",
+      "year": 1945,
+      "url": "https://treaties.un.org/doc/Publication/UNTS/No%20Volume/Part/un_charter.pdf#page=1",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Primary charter/treaty record"
+    },
+    "udhr": {
+      "title": "Universal Declaration of Human Rights, resolution 217 A (III)",
+      "author": "United Nations General Assembly",
+      "year": 1948,
+      "url": "https://digitallibrary.un.org/record/57675?ln=en",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Official UN catalogue record of 1948 declaration; later catalogue issuance is not its adoption date"
+    },
+    "apollo": {
+      "title": "Apollo 11 Mission Overview",
+      "author": "Sarah A. Loff, NASA",
+      "year": 2015,
+      "url": "https://www.nasa.gov/missions/apollo/apollo-11-mission-overview/",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Agency historical mission summary"
+    },
+    "artemis": {
+      "title": "Artemis I – Flight Day 26: Orion splashes down",
+      "author": "NASA",
+      "year": 2022,
+      "url": "https://www.nasa.gov/blogs/artemis/2022/12/11/artemis-i-flight-day-26-orion-splashes-down-concluding-historic-artemis-i-mission/",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Contemporaneous agency mission report"
+    },
+    "paris": {
+      "title": "The Paris Agreement",
+      "author": "UNFCCC",
+      "year": 2015,
+      "url": "https://unfccc.int/process-and-meetings/the-paris-agreement",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Treaty secretariat; 2015 is adoption year, not webpage update date"
+    },
+    "greek": {
+      "title": "Ancient Greece, 1000 B.C.–1 A.D.",
+      "author": "The Metropolitan Museum of Art",
+      "year": 2000,
+      "url": "https://www.metmuseum.org/toah/ht/04/eusb",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Scholarly museum chronology"
+    },
+    "roman": {
+      "title": "Italian Peninsula, 1–500 A.D.",
+      "author": "The Metropolitan Museum of Art",
+      "year": 2000,
+      "url": "https://www.metmuseum.org/toah/ht/05/eust",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Scholarly museum chronology"
+    },
+    "sutton": {
+      "title": "The world of Sutton Hoo",
+      "author": "British Museum",
+      "year": 2021,
+      "url": "https://www.britishmuseum.org/sites/default/files/2021-06/sutton_hoo_members_supporters_trail.pdf#page=4",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Museum educational resource, coin dating range"
+    },
+    "cnAn": {
+      "title": "Tang Dynasty Changsha Ceramics",
+      "author": "Liu Yang, Smithsonian exhibition catalogue",
+      "year": 2010,
+      "url": "https://asia.si.edu/wp-content/uploads/2023/06/shipwrecked-10-liu.pdf#page=2",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Scholarly chapter in Shipwrecked: Tang Treasures and Monsoon Winds, catalogue publication year confirmed"
+    },
+    "aksumCoin": {
+      "title": "Aksum, Endubis gold unit, CM.2-2000",
+      "author": "The Fitzwilliam Museum",
+      "year": 2026,
+      "url": "https://data.fitzmuseum.cam.ac.uk/id/object/265723",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Cited catalogue record (2026 citation label); coin dated c.270–290 CE, no image reproduced"
+    },
+    "wh3Caral": {
+      "title": "Sacred City of Caral-Supe, ICOMOS evaluation",
+      "author": "ICOMOS / UNESCO World Heritage Centre",
+      "year": 2009,
+      "url": "https://whc.unesco.org/document/152221#page=1",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Archaeological site evaluation, approved March 2009"
+    },
+    "wh3Liangzhu": {
+      "title": "Archaeological Ruins of Liangzhu City",
+      "author": "UNESCO World Heritage Centre",
+      "year": 2019,
+      "url": "https://whc.unesco.org/en/list/1592",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Site inscription year; archaeological assessment"
+    },
+    "wh3Dholavira": {
+      "title": "Dholavira: a Harappan City",
+      "author": "UNESCO World Heritage Centre",
+      "year": 2021,
+      "url": "https://whc.unesco.org/en/list/1645",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Site inscription year; archaeological assessment"
+    },
+    "wh3Moen": {
+      "title": "Archaeological Ruins at Moenjodaro",
+      "author": "UNESCO World Heritage Centre",
+      "year": 1980,
+      "url": "https://whc.unesco.org/en/list/138/",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Site inscription year; archaeological assessment"
+    },
+    "wh3Newgrange": {
+      "title": "Brú na Bóinne Visitor Centre: Newgrange, Knowth and Dowth",
+      "author": "Heritage Ireland / Office of Public Works",
+      "year": -3200,
+      "url": "https://heritageireland.ie/visit/places-to-visit/bru-na-boinne-visitor-centre-newgrange-knowth-and-dowth/",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Archaeological monument guide; year is approximate monument date, not publication date"
+    },
+    "wh3Stonehenge": {
+      "title": "Building Stonehenge",
+      "author": "English Heritage",
+      "year": -2500,
+      "url": "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/building-stonehenge/",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Monument guide; year refers to approximate central stone phase, not publication date"
+    },
+    "wh3Narmer": {
+      "title": "Early Dynastic Period",
+      "author": "Egyptian Ministry of Tourism and Antiquities",
+      "year": -3100,
+      "url": "https://egymonuments.gov.eg/historical-periods/early-dynastic-period/",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "National antiquities chronology; year refers to approximate unification date"
+    },
+    "wh3EgyptOld": {
+      "title": "Egypt in the Old Kingdom (ca. 2649–2130 BCE)",
+      "author": "Tara Prakash, The Metropolitan Museum of Art",
+      "year": 2019,
+      "url": "https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2150-b-c",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Scholarly museum essay; one approximate reign chronology"
+    },
+    "wh3UrCemetery": {
+      "title": "Queen Puabi’s Headdress from the Royal Cemetery at Ur",
+      "author": "Penn Museum",
+      "year": -2500,
+      "url": "https://collections.penn.museum/collections/highlights/neareast/puabi.php",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Excavating institution’s object catalogue; year denotes approximate artifact era"
+    },
+    "wh3Naram": {
+      "title": "Stèle de Naram-Sin, Sb 4",
+      "author": "Musée du Louvre",
+      "year": -2254,
+      "url": "https://collections.louvre.fr/ark%3A/53355/cl010123450",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Primary artifact catalogue; year is start of estimated reign interval, not publication date"
+    },
+    "wh3NaramIcon": {
+      "title": "Stèle de victoire de Naram-Sin, roi d’Akkad",
+      "author": "Musée du Louvre",
+      "year": 2026,
+      "url": "https://api-www.louvre.fr/sites/default/files/2026-05/Livret%20-%20Classe-L%27oeuvre-LT.pdf#page=24",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Museum interpretive booklet, May 2026"
+    },
+    "wh3UrZiggurat": {
+      "title": "Ur: The Ziggurat",
+      "author": "Department of Ancient Near Eastern Art, The Metropolitan Museum of Art",
+      "year": 2002,
+      "url": "https://www.metmuseum.org/de/essays/ur-the-ziggurat",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Scholarly museum essay; approximate period"
+    },
+    "wh3Gudea": {
+      "title": "Ancient Art in Miniature",
+      "author": "The Metropolitan Museum of Art",
+      "year": 1987,
+      "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Ancient_Art_in_Miniature_Ancient_Near_Eastern_Seals_from_the_Collection_of_Martin_and_Sarah_Cherkask.pdf#page=25",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Scholarly exhibition catalogue, one Mesopotamian chronology"
+    },
+    "wh3Kanesh": {
+      "title": "Cuneiform tablet: caravan account",
+      "author": "The Metropolitan Museum of Art",
+      "year": -1888,
+      "url": "https://www.metmuseum.org/art/collection/search/325851",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Primary artifact catalogue; year denotes beginning of documented merchant activity, not publication"
+    },
+    "wh3Coffin": {
+      "title": "Outer coffin of Hapiankhtifi",
+      "author": "The Metropolitan Museum of Art",
+      "year": -1981,
+      "url": "https://www.metmuseum.org/art/collection/search/545442",
+      "license": "Original DrashX factual summary; linked source not reproduced",
+      "standpoint": "Primary artifact catalogue; year denotes start of assigned period, not publication date"
+    }
+  },
+  "events": [
+    {
+      "id": "event:world-cuneiform-maturation-sumer-3000bce",
+      "tradition": null,
+      "title": "Systematic phonetic cuneiform emerges",
+      "startYear": -2600,
+      "endYear": -2600,
+      "dating": "approximate",
+      "place": "Southern Mesopotamia",
+      "description": "Written signs increasingly represented sounds.",
+      "detail": "The development of writing was gradual. Systematic phonetic representation is attested around and after this threshold, rather than as a single invention.",
+      "tags": [
+        "science & tech"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metWriting",
+          "text": "Around 2600 BCE systematic phonetic writing developed; earlier phonetic examples were sporadic.",
+          "kind": "factual-summary",
+          "locator": "Introduction and paragraph on systematic phonetic writing: Systematic phonetic cuneiform emerges"
+        }
+      ]
+    },
+    {
+      "id": "event:world-cycladic-maritime-culture-2800bce",
+      "tradition": null,
+      "title": "Early Cycladic maritime culture develops",
+      "startYear": -3200,
+      "endYear": -2300,
+      "dating": "approximate",
+      "place": "Aegean",
+      "description": "Island communities traded across the Aegean.",
+      "detail": "Island resources supported exchanges with neighboring shores. The date range describes an archaeological period, not a single voyage.",
+      "tags": [
+        "economic & trade"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metCycladic",
+          "text": "Early Cycladic culture dates approximately 3200–2300 BCE; exchanges involved Crete, mainland Greece and western Anatolia.",
+          "kind": "factual-summary",
+          "locator": "Introductory chronology and discussion of trade: Early Cycladic maritime culture develops"
+        }
+      ]
+    },
+    {
+      "id": "event:world-hatshepsut-reign-punt-1479bce",
+      "tradition": null,
+      "title": "Hatshepsut reigns in Egypt",
+      "startYear": -1479,
+      "endYear": -1458,
+      "dating": "approximate",
+      "place": "Egypt",
+      "description": "The royal woman became a pharaoh in her own right.",
+      "detail": "Initially associated with the young Thutmose III, Hatshepsut adopted royal titles. The dates follow the museum's approximate royal chronology.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metHatshepsut",
+          "text": "The exhibition's approximate chronology places Hatshepsut's reign at 1479–1458 BCE.",
+          "kind": "factual-summary",
+          "locator": "Opening description of Hatshepsut's reign: Hatshepsut reigns in Egypt"
+        }
+      ]
+    },
+    {
+      "id": "event:world-amarna-period-akhenaten-1353bce",
+      "tradition": null,
+      "title": "Akhenaten redirects Egyptian royal religion",
+      "startYear": -1353,
+      "endYear": -1336,
+      "dating": "approximate",
+      "place": "Egypt",
+      "description": "Royal patronage shifted toward the Aten and a new capital.",
+      "detail": "Akhenaten moved the royal center to Akhetaten. The chronological range follows one museum convention for his reign.",
+      "tags": [
+        "religious"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metAmarna",
+          "text": "Amenhotep IV/Akhenaten is dated approximately 1353–1336 BCE; the essay documents Aten worship and the new city.",
+          "kind": "factual-summary",
+          "locator": "Title chronology and discussion of Akhetaten: Akhenaten redirects Egyptian royal religion"
+        }
+      ]
+    },
+    {
+      "id": "event:world-solon-reforms-athens-594bce",
+      "tradition": null,
+      "title": "Solon introduces Athenian reforms",
+      "startYear": -594,
+      "endYear": -593,
+      "dating": "approximate",
+      "place": "Athens",
+      "description": "Solon revised Athenian laws and addressed indebtedness.",
+      "detail": "The reforms changed the civic legal order. They were one stage in the development of Athens's political institutions.",
+      "tags": [
+        "law"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metGreece",
+          "text": "The chronology dates Solon's reforms approximately 594–593 BCE.",
+          "kind": "factual-summary",
+          "locator": "Individual dated entries: Solon introduces Athenian reforms"
+        }
+      ]
+    },
+    {
+      "id": "event:world-cleisthenes-athenian-democracy-508bce",
+      "tradition": null,
+      "title": "Cleisthenes reorganizes Athenian government",
+      "startYear": -508,
+      "endYear": -507,
+      "dating": "recorded",
+      "place": "Athens",
+      "description": "Cleisthenes reshaped the city's political institutions.",
+      "detail": "The constitutional reforms followed earlier changes by Solon. They helped establish the political system associated with classical Athens.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metGreece",
+          "text": "The chronology places Cleisthenes's political reforms in 508–507 BCE.",
+          "kind": "factual-summary",
+          "locator": "Individual dated entries: Cleisthenes reorganizes Athenian government"
+        }
+      ]
+    },
+    {
+      "id": "event:world-parthenon-pericles-athens-447bce",
+      "tradition": null,
+      "title": "The Parthenon is constructed",
+      "startYear": -447,
+      "endYear": -432,
+      "dating": "approximate",
+      "place": "Athens",
+      "description": "A major temple dedicated to Athena rose on the Acropolis.",
+      "detail": "The building is a key example of classical Greek architecture. The dates use the museum's architecture essay rather than the slightly differing timeline convention.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metArchitecture",
+          "text": "The architecture essay gives the Parthenon construction span as 447–432 BCE.",
+          "kind": "factual-summary",
+          "locator": "Parthenon discussion: The Parthenon is constructed"
+        }
+      ]
+    },
+    {
+      "id": "event:world-trial-death-socrates-399bce",
+      "tradition": null,
+      "title": "Trial and death of Socrates",
+      "startYear": -399,
+      "endYear": -399,
+      "dating": "recorded",
+      "place": "Athens",
+      "description": "Athens tried and condemned the philosopher Socrates.",
+      "detail": "The trial belongs to the political and intellectual history of classical Athens. The episode became an important part of the later philosophical tradition.",
+      "tags": [
+        "law"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metGreece",
+          "text": "The chronology dates the trial and death of Socrates to 399 BCE.",
+          "kind": "factual-summary",
+          "locator": "Individual dated entries: Trial and death of Socrates"
+        }
+      ]
+    },
+    {
+      "id": "event:world-plato-founds-academy-387bce",
+      "tradition": null,
+      "title": "Plato establishes the Academy",
+      "startYear": -389,
+      "endYear": -380,
+      "dating": "approximate",
+      "place": "Athens",
+      "description": "Plato established a school of philosophy.",
+      "detail": "The Academy became associated with his philosophical teaching. The source gives the decade, so the timeline does not assert a specific founding year.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metGreece",
+          "text": "The museum chronology places the founding of Plato's Academy in the 380s BCE, represented as 389–380 BCE.",
+          "kind": "factual-summary",
+          "locator": "Individual dated entries: Plato establishes the Academy"
+        }
+      ]
+    },
+    {
+      "id": "event:world-aristotle-lyceum-335bce",
+      "tradition": null,
+      "title": "Aristotle establishes the Lyceum",
+      "startYear": -335,
+      "endYear": -335,
+      "dating": "recorded",
+      "place": "Athens",
+      "description": "Aristotle founded a school in Athens.",
+      "detail": "The Lyceum became a center of philosophical inquiry. This entry records the institution's founding rather than Aristotle's whole career.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metGreece",
+          "text": "The chronology dates Aristotle's establishment of the Lyceum to 335 BCE.",
+          "kind": "factual-summary",
+          "locator": "Individual dated entries: Aristotle establishes the Lyceum"
+        }
+      ]
+    },
+    {
+      "id": "event:world-rosetta-stone-inscribed-196bce",
+      "tradition": null,
+      "title": "Rosetta Stone decree issued",
+      "startYear": -196,
+      "endYear": -196,
+      "dating": "recorded",
+      "place": "Memphis, Egypt",
+      "description": "A priestly decree was written in three scripts.",
+      "detail": "The decree was issued during the reign of Ptolemy V. Its parallel versions later helped scholars interpret ancient Egyptian writing.",
+      "tags": [
+        "law"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "bmRosetta",
+          "text": "The exhibition guide dates the Memphis decree to 196 BCE during Ptolemy V's reign and identifies three scripts.",
+          "kind": "factual-summary",
+          "locator": "PDF page 43, Rosetta Stone decree: Rosetta Stone decree issued"
+        }
+      ]
+    },
+    {
+      "id": "event:world-augustus-roman-empire-27bce",
+      "tradition": null,
+      "title": "Augustus establishes the principate",
+      "startYear": -27,
+      "endYear": 14,
+      "dating": "recorded",
+      "place": "Rome",
+      "description": "Octavian received the title Augustus and began Rome's imperial era.",
+      "detail": "The new political order followed the Roman Republic's civil wars. The span records the reign, not a single event lasting decades.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metRoman",
+          "text": "The ruler list places Augustus's reign from 27 BCE to 14 CE.",
+          "kind": "factual-summary",
+          "locator": "Individual emperor reign entries: Augustus establishes the principate"
+        }
+      ]
+    },
+    {
+      "id": "event:world-death-of-augustus-tiberius-14ce",
+      "tradition": null,
+      "title": "Tiberius succeeds Augustus",
+      "startYear": 14,
+      "endYear": 14,
+      "dating": "recorded",
+      "place": "Rome",
+      "description": "Tiberius became Rome's second emperor.",
+      "detail": "The succession followed the death of Augustus. The new reign continued the imperial system that Augustus had established.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metItaly",
+          "text": "The chronology records the death of Augustus and accession of Tiberius in 14 CE.",
+          "kind": "factual-summary",
+          "locator": "Individual dated entries: Tiberius succeeds Augustus"
+        }
+      ]
+    },
+    {
+      "id": "event:world-caligula-reign-assassination-37ce",
+      "tradition": null,
+      "title": "Caligula reigns in Rome",
+      "startYear": 37,
+      "endYear": 41,
+      "dating": "recorded",
+      "place": "Rome",
+      "description": "Gaius, known as Caligula, ruled Rome.",
+      "detail": "His reign belongs to the early imperial succession. The entry gives the period of rule rather than an estimate of the end of his life.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metRoman",
+          "text": "The ruler chronology dates Gaius/Caligula's reign to 37–41 CE.",
+          "kind": "factual-summary",
+          "locator": "Individual emperor reign entries: Caligula reigns in Rome"
+        }
+      ]
+    },
+    {
+      "id": "event:world-nero-accession-54ce",
+      "tradition": null,
+      "title": "Nero reigns in Rome",
+      "startYear": 54,
+      "endYear": 68,
+      "dating": "recorded",
+      "place": "Rome",
+      "description": "Nero became the last Julio-Claudian emperor.",
+      "detail": "Nero's reign falls in the first century of the Roman imperial system. The entry records his rule separately from later religious-history events.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metRoman",
+          "text": "The emperor list gives Nero's reign as 54–68 CE.",
+          "kind": "factual-summary",
+          "locator": "Individual emperor reign entries: Nero reigns in Rome"
+        }
+      ]
+    },
+    {
+      "id": "event:world-nero-domus-aurea-concrete-64ce",
+      "tradition": null,
+      "title": "Nero's Golden House is built",
+      "startYear": 64,
+      "endYear": 68,
+      "dating": "recorded",
+      "place": "Rome",
+      "description": "Nero commissioned an extensive imperial residence.",
+      "detail": "The Golden House dates to the last years of his reign. Its surviving architectural remains are important evidence for imperial Roman design.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metItaly",
+          "text": "The chronology places the Domus Aurea building program in 64–68 CE.",
+          "kind": "factual-summary",
+          "locator": "Individual dated entries: Nero's Golden House is built"
+        }
+      ]
+    },
+    {
+      "id": "event:world-vespasian-flavian-stabilization-69ce",
+      "tradition": null,
+      "title": "Vespasian establishes the Flavian dynasty",
+      "startYear": 69,
+      "endYear": 79,
+      "dating": "recorded",
+      "place": "Rome",
+      "description": "Vespasian began a new imperial dynasty.",
+      "detail": "His reign followed the collapse of the Julio-Claudian line. His successors Titus and Domitian continued the Flavian dynasty.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metRoman",
+          "text": "The emperor list dates Vespasian from 69–79 CE and groups his successors in the Flavian dynasty.",
+          "kind": "factual-summary",
+          "locator": "Individual emperor reign entries: Vespasian establishes the Flavian dynasty"
+        }
+      ]
+    },
+    {
+      "id": "event:world-titus-accession-79ce",
+      "tradition": null,
+      "title": "Titus reigns in Rome",
+      "startYear": 79,
+      "endYear": 81,
+      "dating": "recorded",
+      "place": "Rome",
+      "description": "Titus succeeded his father Vespasian.",
+      "detail": "The reign was part of the Flavian dynasty. This records the imperial chronology separately from particular events during his rule.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metRoman",
+          "text": "The ruler list dates Titus's reign to 79–81 CE.",
+          "kind": "factual-summary",
+          "locator": "Individual emperor reign entries: Titus reigns in Rome"
+        }
+      ]
+    },
+    {
+      "id": "event:world-vesuvius-eruption-pompeii-79ce",
+      "tradition": null,
+      "title": "Vesuvius erupts",
+      "startYear": 79,
+      "endYear": 79,
+      "dating": "recorded",
+      "place": "Bay of Naples",
+      "description": "The eruption buried cities in the Bay of Naples.",
+      "detail": "Pompeii and Herculaneum retain remarkable evidence of Roman urban life. The volcanic deposits have preserved buildings and objects for archaeology.",
+      "tags": [
+        "disasters & crisis"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metItaly",
+          "text": "The entry for 79 CE records the eruption affecting Pompeii, Herculaneum and Stabiae.",
+          "kind": "factual-summary",
+          "locator": "Individual dated entries: Vesuvius erupts"
+        }
+      ]
+    },
+    {
+      "id": "event:world-colosseum-inauguration-80ce",
+      "tradition": null,
+      "title": "Colosseum is inaugurated",
+      "startYear": 80,
+      "endYear": 80,
+      "dating": "recorded",
+      "place": "Rome",
+      "description": "The Flavian amphitheater was dedicated under Titus.",
+      "detail": "Its inauguration belongs to the building program of the Flavian dynasty. The date marks the dedication and not the whole construction period.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metItaly",
+          "text": "The chronology dates the dedication of the Colosseum by Titus to 80 CE.",
+          "kind": "factual-summary",
+          "locator": "Individual dated entries: Colosseum is inaugurated"
+        }
+      ]
+    },
+    {
+      "id": "event:world-domitian-reign-administration-81ce",
+      "tradition": null,
+      "title": "Domitian reigns in Rome",
+      "startYear": 81,
+      "endYear": 96,
+      "dating": "recorded",
+      "place": "Rome",
+      "description": "Domitian became the last Flavian emperor.",
+      "detail": "He followed Titus in the Imperial succession. The period ended with the transition to Nerva's reign.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metRoman",
+          "text": "The chronology places Domitian's reign at 81–96 CE.",
+          "kind": "factual-summary",
+          "locator": "Individual emperor reign entries: Domitian reigns in Rome"
+        }
+      ]
+    },
+    {
+      "id": "event:world-nerva-five-good-emperors-96ce",
+      "tradition": null,
+      "title": "Nerva reigns in Rome",
+      "startYear": 96,
+      "endYear": 98,
+      "dating": "recorded",
+      "place": "Rome",
+      "description": "Nerva began the sequence conventionally called the Five Good Emperors.",
+      "detail": "The conventional grouping describes an imperial succession rather than a judgment shared by all historians. The reign itself was brief.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metRoman",
+          "text": "The ruler list gives Nerva's reign as 96–98 CE.",
+          "kind": "factual-summary",
+          "locator": "Individual emperor reign entries: Nerva reigns in Rome"
+        }
+      ]
+    },
+    {
+      "id": "event:world-trajan-accession-98ce",
+      "tradition": null,
+      "title": "Trajan reigns in Rome",
+      "startYear": 98,
+      "endYear": 117,
+      "dating": "recorded",
+      "place": "Rome",
+      "description": "Trajan succeeded Nerva as emperor.",
+      "detail": "The reign belongs to the high imperial period. The date range gives the period of rule recorded in the emperor list.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metRoman",
+          "text": "The ruler list dates Trajan's reign to 98–117 CE.",
+          "kind": "factual-summary",
+          "locator": "Individual emperor reign entries: Trajan reigns in Rome"
+        }
+      ]
+    },
+    {
+      "id": "event:world-hadrian-villa-tivoli-120ce",
+      "tradition": null,
+      "title": "Hadrian develops the imperial villa at Tivoli",
+      "startYear": 117,
+      "endYear": 138,
+      "dating": "approximate",
+      "place": "Tivoli, Italy",
+      "description": "Hadrian's villa combined gardens and varied buildings.",
+      "detail": "The complex survives as a major archaeological site. The range is the emperor's reign and does not imply that every component was built throughout that whole period.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "unescoVilla",
+          "text": "UNESCO describes the construction of the villa as a retreat from Rome between 117 and 138 CE.",
+          "kind": "factual-summary",
+          "locator": "Brief synthesis; inscription year 1999: Hadrian develops the imperial villa at Tivoli"
+        }
+      ]
+    },
+    {
+      "id": "event:world-pantheon-rebuilt-hadrian-125ce",
+      "tradition": null,
+      "title": "The Pantheon is rebuilt",
+      "startYear": 118,
+      "endYear": 128,
+      "dating": "approximate",
+      "place": "Rome",
+      "description": "The imperial rebuilding produced the surviving Roman Pantheon.",
+      "detail": "Its large domed interior is a prominent example of Roman architecture. The range follows the museum's Italian chronology.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metItaly",
+          "text": "The chronology places the Pantheon's rebuilding in 118–128 CE.",
+          "kind": "factual-summary",
+          "locator": "Individual dated entries: The Pantheon is rebuilt"
+        }
+      ]
+    },
+    {
+      "id": "event:world-antoninus-pius-reign-138ce",
+      "tradition": null,
+      "title": "Antoninus Pius reigns in Rome",
+      "startYear": 138,
+      "endYear": 161,
+      "dating": "recorded",
+      "place": "Rome",
+      "description": "Antoninus Pius succeeded Hadrian as emperor.",
+      "detail": "The reign forms part of the Antonine period. The chronology records his rule from accession to death.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metRoman",
+          "text": "The emperor list gives Antoninus Pius's reign as 138–161 CE.",
+          "kind": "factual-summary",
+          "locator": "Individual emperor reign entries: Antoninus Pius reigns in Rome"
+        }
+      ]
+    },
+    {
+      "id": "event:world-marcus-aurelius-accession-161ce",
+      "tradition": null,
+      "title": "Marcus Aurelius and Lucius Verus rule jointly",
+      "startYear": 161,
+      "endYear": 169,
+      "dating": "recorded",
+      "place": "Rome",
+      "description": "Two emperors shared rule after Antoninus Pius.",
+      "detail": "The arrangement lasted until the death of Lucius Verus. Marcus Aurelius remained emperor afterward.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metAntonine",
+          "text": "The dynasty essay describes joint rule from 161 to 169 CE.",
+          "kind": "factual-summary",
+          "locator": "Antoninus Pius, Marcus Aurelius and Commodus: Marcus Aurelius and Lucius Verus rule jointly"
+        }
+      ]
+    },
+    {
+      "id": "event:world-commodus-reign-180ce",
+      "tradition": null,
+      "title": "Commodus becomes sole emperor",
+      "startYear": 180,
+      "endYear": 192,
+      "dating": "recorded",
+      "place": "Rome",
+      "description": "Commodus ruled alone after his father's death.",
+      "detail": "He had shared imperial power previously. The dates here specifically cover his sole rule, rather than the co-rule that began earlier.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metAntonine",
+          "text": "The dynasty essay distinguishes Commodus's sole rule following Marcus Aurelius's death in 180 CE through 192 CE.",
+          "kind": "factual-summary",
+          "locator": "Antoninus Pius, Marcus Aurelius and Commodus: Commodus becomes sole emperor"
+        },
+        {
+          "source": "metRoman",
+          "text": "The ruler list gives Commodus 177–192 CE, including joint rule with Marcus Aurelius 177–180 CE; sole rule therefore spans 180–192 CE.",
+          "kind": "factual-summary",
+          "locator": "Antonine Dynasty entries, Commodus and joint rule with Marcus Aurelius"
+        }
+      ]
+    },
+    {
+      "id": "event:world-division-roman-empire-395ce",
+      "tradition": null,
+      "title": "Roman imperial rule divided between Theodosius's sons",
+      "startYear": 395,
+      "endYear": 395,
+      "dating": "recorded",
+      "place": "Roman Empire",
+      "description": "Arcadius and Honorius succeeded in the eastern and western empire.",
+      "detail": "The arrangement followed the death of Theodosius I. It marks a division of imperial government without assuming that contemporaries regarded it as a definitive permanent split.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "metItaly",
+          "text": "The chronology records the division after the death of Theodosius in 395 CE.",
+          "kind": "factual-summary",
+          "locator": "Individual dated entries: Roman imperial rule divided between Theodosius's sons"
+        }
+      ]
+    },
+    {
+      "id": "event:world-first-olympic-games-776bce",
+      "tradition": null,
+      "title": "Earliest conventionally dated Olympic Games",
+      "startYear": -776,
+      "endYear": -776,
+      "dating": "approximate",
+      "place": "Olympia, Greece",
+      "description": "The ancient festival became associated with recurring athletic contests.",
+      "detail": "The date reflects an ancient victor-list chronology preserved in later sources. It is conventionally treated as the first recorded games, not proof of the first ever festival.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "greek",
+          "text": "The chronology dates the games around 776 BCE and identifies the later preserved list of victors.",
+          "kind": "factual-summary",
+          "locator": "Key Events, ca. 776 BCE entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-eastern-zhou-begins-771bce",
+      "tradition": null,
+      "title": "Zhou royal capital moves east",
+      "startYear": -770,
+      "endYear": -770,
+      "dating": "recorded",
+      "place": "Luoyang, China",
+      "description": "The Zhou court relocated to Luoyang.",
+      "detail": "This marks the start of the Eastern Zhou era in the museum's chronology. The preceding Western Zhou period is dated through 771 BCE.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnAnc",
+          "text": "The move to Luoyang is dated 770 BCE; Western Zhou ends in 771 BCE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 770 BCE entry and Timeline"
+        }
+      ]
+    },
+    {
+      "id": "event:world-delian-league-founded-478bce",
+      "tradition": null,
+      "title": "Delian League founded",
+      "startYear": -477,
+      "endYear": -477,
+      "dating": "recorded",
+      "place": "Greece",
+      "description": "Greek city-states formed an alliance after the Persian conflicts.",
+      "detail": "Athens became a leading participant in the alliance. The source dates its formation according to one classical historical chronology.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "greek",
+          "text": "The Met chronology gives the founding of the Delian League as 477 BCE, rather than the owner’s 478.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 477 BCE entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-warring-states-period-china-475bce",
+      "tradition": null,
+      "title": "China's Warring States period",
+      "startYear": -475,
+      "endYear": -221,
+      "dating": "approximate",
+      "place": "China",
+      "description": "Independent states competed for power.",
+      "detail": "The period also brought developments in Chinese arts and craftsmanship. The dating follows a conventional historical period, not a single event.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnAnc",
+          "text": "The chronology assigns the Warring States period 475–221 BCE.",
+          "kind": "factual-summary",
+          "locator": "Timeline and 770 BCE entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-mauryan-empire-chandragupta-322bce",
+      "tradition": null,
+      "title": "Mauryan empire emerges under Chandragupta",
+      "startYear": -323,
+      "endYear": -321,
+      "dating": "approximate",
+      "place": "Northern India",
+      "description": "Chandragupta Maurya established major imperial rule.",
+      "detail": "His influence extended widely across northern South Asia. The source itself uses slightly different approximate founding years.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "indiaM",
+          "text": "The title gives c. 323 BCE while introductory text gives c. 321 BCE for the dynasty's beginning; the range retains the difference.",
+          "kind": "factual-summary",
+          "locator": "Title and introductory text (323 vs 321 BCE)"
+        }
+      ]
+    },
+    {
+      "id": "event:world-ashoka-kalinga-edicts-261bce",
+      "tradition": null,
+      "title": "Ashoka orders monumental edicts carved",
+      "startYear": -254,
+      "endYear": -254,
+      "dating": "approximate",
+      "place": "South Asia",
+      "description": "Ashoka had inscriptions carved across his empire.",
+      "detail": "The rock inscriptions addressed Buddhist teachings and imperial concerns. The date refers to the beginning of this inscription program, not a precisely dated conversion.",
+      "tags": [
+        "religious"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "indiaM",
+          "text": "The essay dates the beginning of Ashoka's rock and cave edicts to 254 BCE.",
+          "kind": "factual-summary",
+          "locator": "Paragraph on Ashoka's edicts"
+        }
+      ]
+    },
+    {
+      "id": "event:world-teotihuacan-early-urban-100bce",
+      "tradition": null,
+      "title": "Teotihuacan grows into a major urban center",
+      "startYear": 1,
+      "endYear": 1,
+      "dating": "approximate",
+      "place": "Basin of Mexico",
+      "description": "The city's population expanded rapidly.",
+      "detail": "Migration from surrounding settlements contributed to urban growth. The details of how people moved are not fully known.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "mx",
+          "text": "The source dates rapid urban growth around 1 CE, not exactly 100 BCE; existence earlier does not establish rapid growth.",
+          "kind": "factual-summary",
+          "locator": "Key Events, ca. 1 AD entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-eastern-han-restored-guangwu-25ce",
+      "tradition": null,
+      "title": "Han imperial rule is restored",
+      "startYear": 25,
+      "endYear": 25,
+      "dating": "approximate",
+      "place": "Luoyang, China",
+      "description": "The Eastern Han established its capital at Luoyang.",
+      "detail": "The restoration followed a short interruption of Han rule. Luoyang became a major commercial and administrative center.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnHan",
+          "text": "Around 25 CE Han rulers reestablished control with Luoyang as capital.",
+          "kind": "factual-summary",
+          "locator": "Key Events, ca. 25 AD entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-teotihuacan-pyramid-sun-begins-50ce",
+      "tradition": null,
+      "title": "Construction begins on the Pyramid of the Sun",
+      "startYear": 50,
+      "endYear": 50,
+      "dating": "approximate",
+      "place": "Teotihuacan, Mexico",
+      "description": "A major sacred monument began to take shape.",
+      "detail": "The development coincided with establishment of the city's street grid. This event marks the approximate start of building and not its completion.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "mx",
+          "text": "The chronology places the start of the pyramid and urban grid around 50 CE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, ca. 50 AD entry on Teotihuacan"
+        }
+      ]
+    },
+    {
+      "id": "event:world-cai-lun-papermaking-105ce",
+      "tradition": null,
+      "title": "Large-scale papermaking develops under the Han",
+      "startYear": 100,
+      "endYear": 100,
+      "dating": "approximate",
+      "place": "China",
+      "description": "Cai Lun helped develop methods for broader paper production.",
+      "detail": "Paper existed before his period. It eventually replaced many older writing materials, facilitating written communication.",
+      "tags": [
+        "science & tech"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnHan",
+          "text": "The source places Cai Lun's contribution to mass production around 100 CE; fragments predate him.",
+          "kind": "factual-summary",
+          "locator": "Key Events, ca. 100 AD paper entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-teotihuacan-feathered-serpent-200ce",
+      "tradition": null,
+      "title": "Feathered Serpent temple architecture develops",
+      "startYear": 200,
+      "endYear": 200,
+      "dating": "approximate",
+      "place": "Teotihuacan, Mexico",
+      "description": "The sacred platform used a characteristic regional architectural form.",
+      "detail": "This approach to temple design spread more widely throughout Mesoamerica. The source dates the form's appearance, rather than an exact completion date.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "mx",
+          "text": "The chronology dates the use of the architectural profile at the temple to around 200 CE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, ca. 200 AD entry on the Ciudadela"
+        }
+      ]
+    },
+    {
+      "id": "event:world-kofun-keyhole-tombs-japan-250ce",
+      "tradition": null,
+      "title": "Large mound tombs develop in Japan",
+      "startYear": 201,
+      "endYear": 300,
+      "dating": "approximate",
+      "place": "Japan",
+      "description": "Elite communities began constructing monumental burial mounds.",
+      "detail": "These archaeological structures are characteristic of the Kofun period. The earliest date is represented by a century rather than a precisely claimed year.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "jpAnc",
+          "text": "The museum describes the emergence of burial mounds around the third century CE, represented as 201–300 CE.",
+          "kind": "factual-summary",
+          "locator": "Overview; Timeline, Kofun period, ca. third century–538 CE"
+        }
+      ]
+    },
+    {
+      "id": "event:world-end-of-han-dynasty-220ce",
+      "tradition": null,
+      "title": "Han dynasty ends",
+      "startYear": 220,
+      "endYear": 220,
+      "dating": "recorded",
+      "place": "China",
+      "description": "The long Han imperial period came to an end.",
+      "detail": "The following era included multiple rival kingdoms. Their political division lasted through several dynastic changes.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnHan",
+          "text": "The chronology dates the Han dynasty's end to 220 CE and the ensuing period of fragmentation.",
+          "kind": "factual-summary",
+          "locator": "Overview; Key Events ca. 220–589 entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-aksum-gold-coinage-endubis-270ce",
+      "tradition": null,
+      "title": "Gold coinage under King Endubis",
+      "startYear": 270,
+      "endYear": 290,
+      "dating": "approximate",
+      "place": "Aksum, Ethiopia",
+      "description": "Surviving gold coins name the ruler of Aksum.",
+      "detail": "Aksum minted gold currency as part of its participation in international commerce. A surviving Fitzwilliam Museum specimen is dated broadly to the late third century.",
+      "tags": [
+        "economic & trade"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "aksum",
+          "text": "The museum dates minting of Aksumite gold coins to 270 CE; it does not identify the founder of minting in this passage.",
+          "kind": "factual-summary",
+          "locator": "Key Events, retrospective 7th-century Aksum discussion"
+        },
+        {
+          "source": "aksumCoin",
+          "text": "The Fitzwilliam Museum catalogue dates the Endubis gold coin CM.2-2000 approximately 270–290 CE.",
+          "kind": "factual-summary",
+          "locator": "Coin CM.2-2000, Production date and catalogue title"
+        }
+      ]
+    },
+    {
+      "id": "event:world-aurelian-walls-rome-271ce",
+      "tradition": null,
+      "title": "Aurelian's wall-building program in Rome",
+      "startYear": 273,
+      "endYear": 273,
+      "dating": "approximate",
+      "place": "Rome",
+      "description": "Rome gained extensive new city walls during Aurelian's reign.",
+      "detail": "Substantial portions survive in the modern city. The year is the museum's chronology for the building program, not necessarily when every part began or ended.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "roman",
+          "text": "The source places the Aurelian wall construction in 273 CE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 273 AD entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-gupta-empire-founded-320ce",
+      "tradition": null,
+      "title": "Chandragupta I consolidates Gupta rule",
+      "startYear": 318,
+      "endYear": 330,
+      "dating": "approximate",
+      "place": "Northern India",
+      "description": "Chandragupta I strengthened authority across northern India.",
+      "detail": "The Gupta era was associated with patronage of arts and literature. The date range follows the museum's convention for his rule rather than a precise founding date.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "indiaG",
+          "text": "The entry dates Chandragupta I's reign to 318–330 CE, with wider Gupta control beginning around 321.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 4th–5th century entry and timeline"
+        }
+      ]
+    },
+    {
+      "id": "event:world-teotihuacan-tikal-entrada-378ce",
+      "tradition": null,
+      "title": "Teotihuacan's influence reaches Tikal",
+      "startYear": 378,
+      "endYear": 379,
+      "dating": "approximate",
+      "place": "Tikal, Guatemala",
+      "description": "A figure associated with Teotihuacan arrived at Tikal.",
+      "detail": "A ruler with ties to Teotihuacan came to power the following year. The connection is supported by archaeological and inscriptional evidence, though its details are debated.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "mx",
+          "text": "The chronology records a visitor associated with Teotihuacan around 378 CE and a successor with Teotihuacan ties in the following year, 379 CE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, ca. 378 AD entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-northern-wei-longmen-yungang-460ce",
+      "tradition": null,
+      "title": "Northern Wei patronage of the Yungang grottoes",
+      "startYear": 460,
+      "endYear": 494,
+      "dating": "approximate",
+      "place": "Datong, China",
+      "description": "Northern Wei rulers sponsored large cave temples.",
+      "detail": "The Yungang complex is an enduring example of Buddhist sculpture from the period. This entry refers specifically to Yungang, not all later Longmen construction.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnHan",
+          "text": "The chronology gives Yungang cave-temple construction approximately 460–494 CE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, ca. 386 AD entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-sui-dynasty-grand-canal-581ce",
+      "tradition": null,
+      "title": "Sui dynasty founded",
+      "startYear": 581,
+      "endYear": 581,
+      "dating": "recorded",
+      "place": "China",
+      "description": "Yang Jian assumed power in northern China.",
+      "detail": "His new government later unified north and south. Large infrastructure projects were undertaken during his reign.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnSui",
+          "text": "The source dates Yang Jian's takeover to 581 CE and subsequent reunification to 589 CE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 581 entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-sui-reunifies-china-589ce",
+      "tradition": null,
+      "title": "Sui dynasty reunifies China",
+      "startYear": 589,
+      "endYear": 589,
+      "dating": "recorded",
+      "place": "China",
+      "description": "Sui power extended across the country.",
+      "detail": "The reunification followed centuries of political division. It preceded the rise of the Tang imperial dynasty.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnSui",
+          "text": "The chronology states that reunification had been achieved by 589 CE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 581 entry, subsequent events"
+        }
+      ]
+    },
+    {
+      "id": "event:world-prince-shotoku-asuka-japan-593ce",
+      "tradition": null,
+      "title": "Prince Shōtoku begins his regency",
+      "startYear": 593,
+      "endYear": 622,
+      "dating": "recorded",
+      "place": "Japan",
+      "description": "The prince became regent during Empress Suiko's rule.",
+      "detail": "Government reforms and patronage of Buddhist institutions are associated with the regency. This range follows the source's stated regency dates.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "jpMed",
+          "text": "The chronology dates Shōtoku's regency 593–622 CE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 593 entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-sutton-hoo-anglo-saxon-burial-625ce",
+      "tradition": null,
+      "title": "Sutton Hoo ship burial",
+      "startYear": 610,
+      "endYear": 635,
+      "dating": "approximate",
+      "place": "Suffolk, England",
+      "description": "A richly furnished Anglo-Saxon burial was placed in a mound.",
+      "detail": "The deposited coins help date the grave. Its occupant is not securely identified, so the date is a range inferred from archaeological material.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "sutton",
+          "text": "The museum places deposition of the coins between 610 and 635 CE, rather than an exact burial year.",
+          "kind": "factual-summary",
+          "locator": "PDF page 4, purse coins discussed"
+        }
+      ]
+    },
+    {
+      "id": "event:world-tang-dynasty-founded-618ce",
+      "tradition": null,
+      "title": "Li Yuan establishes the Tang dynasty",
+      "startYear": 618,
+      "endYear": 618,
+      "dating": "recorded",
+      "place": "China",
+      "description": "The first Tang emperor assumed the throne.",
+      "detail": "His reign followed the Sui dynasty. Tang rule became a major era of Chinese political and cultural history.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnSui",
+          "text": "Li Yuan establishes the Tang in 618 CE and reigns as Gaozu to 626 CE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 618 entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-xuanzang-journey-india-629ce",
+      "tradition": null,
+      "title": "Xuanzang travels to South Asia",
+      "startYear": 629,
+      "endYear": 645,
+      "dating": "recorded",
+      "place": "China and South Asia",
+      "description": "The Buddhist pilgrim traveled widely in Asia.",
+      "detail": "His accounts and textual translations became important records of religious and cultural exchange. This is a documented journey rather than a claim about a precise distance.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnSui",
+          "text": "Xuanzang travels to India and Southeast Asia between 629 and 645 CE; his writings document the journey.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 629–645 entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-taika-reforms-japan-645ce",
+      "tradition": null,
+      "title": "Taika reform edicts issued",
+      "startYear": 646,
+      "endYear": 646,
+      "dating": "recorded",
+      "place": "Japan",
+      "description": "Imperial authorities issued centralizing reforms.",
+      "detail": "The program sought to strengthen governmental administration. It drew on models of government from China.",
+      "tags": [
+        "law"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "jpMed",
+          "text": "The chronology places the issue of the Taika Reform under Emperor Kotoku in 646 CE, following the 645 transition.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 646 entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-wu-zetian-zhou-dynasty-690ce",
+      "tradition": null,
+      "title": "Wu Zetian rules as emperor",
+      "startYear": 690,
+      "endYear": 705,
+      "dating": "recorded",
+      "place": "China",
+      "description": "Wu Zetian ruled in her own name.",
+      "detail": "Her reign was unusual in the history of Chinese imperial government. She also patronized monumental Buddhist art.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnSui",
+          "text": "The entry gives Wu Zetian's imperial reign as 690–705 CE and describes her art patronage.",
+          "kind": "factual-summary",
+          "locator": "Key Events, ca. 672–675 entry, reign dates"
+        }
+      ]
+    },
+    {
+      "id": "event:world-tang-chang-an-million-750ce",
+      "tradition": null,
+      "title": "Chang'an flourishes as a Tang capital",
+      "startYear": 700,
+      "endYear": 700,
+      "dating": "approximate",
+      "place": "Xi'an, China",
+      "description": "Merchants and travelers gathered at the Tang capital.",
+      "detail": "International contact linked the city to multiple Asian regions. Its streets and administrative buildings formed an extensive urban center.",
+      "tags": [
+        "economic & trade"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnSui",
+          "text": "The chronology describes Chang'an's size and broad commercial connections around 700 CE; no population claim adopted.",
+          "kind": "factual-summary",
+          "locator": "Key Events, ca. 700 entry on Chang'an"
+        }
+      ]
+    },
+    {
+      "id": "event:world-nara-period-japan-710ce",
+      "tradition": null,
+      "title": "Japan establishes its capital at Nara",
+      "startYear": 710,
+      "endYear": 710,
+      "dating": "recorded",
+      "place": "Nara, Japan",
+      "description": "The imperial court relocated to a new permanent administrative center.",
+      "detail": "The city's plan was influenced by Tang China. The relocation marks the beginning of the Nara period in this chronology.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "jpMed",
+          "text": "The chronology dates the imperial headquarters' move to Nara to 710 CE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 710 entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-tang-golden-age-xuanzong-712ce",
+      "tradition": null,
+      "title": "Emperor Xuanzong's reign",
+      "startYear": 712,
+      "endYear": 756,
+      "dating": "recorded",
+      "place": "China",
+      "description": "Tang poetry, music and calligraphy flourished.",
+      "detail": "The reign is associated with later assessments of a cultural high point. This entry dates the entire reign, not a single uninterrupted golden age.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnSui",
+          "text": "The source dates Xuanzong's reign 712–756 CE and links it to flourishing arts.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 712–756 entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-an-lushan-rebellion-755ce",
+      "tradition": null,
+      "title": "An Lushan's rebellion",
+      "startYear": 755,
+      "endYear": 763,
+      "dating": "recorded",
+      "place": "China",
+      "description": "An Lushan led a rebellion against Tang authority.",
+      "detail": "The prolonged upheaval weakened the Tang court and prompted population movements within China. Scholarly museum material dates the overall rebellion through 763 even though the leader died earlier.",
+      "tags": [
+        "military & conflict"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnAn",
+          "text": "The scholarly museum chapter dates the uprising led initially by An Lushan from 755 to 763 CE and discusses migration during the rebellion.",
+          "kind": "factual-summary",
+          "locator": "Printed page 145, The Flourishing and Decline of the Changsha Ceramic Industry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-heian-period-kyoto-japan-794ce",
+      "tradition": null,
+      "title": "Japan moves its capital to Kyoto",
+      "startYear": 794,
+      "endYear": 794,
+      "dating": "recorded",
+      "place": "Kyoto, Japan",
+      "description": "The court transferred to Heiankyō, later Kyoto.",
+      "detail": "A new period of court culture and political history followed. The relocation marks the conventional opening of the Heian era.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "jpMed",
+          "text": "The chronology dates the capital's move to Heiankyō to 794 CE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 794 entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-diamond-sutra-printed-868ce",
+      "tradition": null,
+      "title": "A dated printed copy of the Diamond Sutra",
+      "startYear": 868,
+      "endYear": 868,
+      "dating": "recorded",
+      "place": "China",
+      "description": "The surviving scroll records its production date.",
+      "detail": "The manuscript later entered the British Library's collection from Dunhuang. It demonstrates the existence of dated book printing without claiming that it was the first act of printing anywhere.",
+      "tags": [
+        "science & tech"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "diamond",
+          "text": "The primary catalogue identifies a printed copy of the Diamond Sutra dated 868 CE.",
+          "kind": "factual-summary",
+          "locator": "Or.8210/P.2 scope and content"
+        }
+      ]
+    },
+    {
+      "id": "event:world-song-dynasty-founded-960ce",
+      "tradition": null,
+      "title": "Song dynasty established",
+      "startYear": 960,
+      "endYear": 960,
+      "dating": "recorded",
+      "place": "China",
+      "description": "The Song became the dominant dynasty in much of China.",
+      "detail": "Important neighboring states remained outside its direct control. The accession began a new imperial period.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnSui",
+          "text": "The chronology dates the Song dynasty's rise to 960 CE, while identifying areas under other rulers.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 960 entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-song-printing-popular-education-1000ce",
+      "tradition": null,
+      "title": "Printed books become more widely available",
+      "startYear": 1050,
+      "endYear": 1050,
+      "dating": "approximate",
+      "place": "China",
+      "description": "Books circulated widely during the Song era.",
+      "detail": "Increasing access to printed works supported the circulation of written knowledge. The chronology also notes overseas trade in books and paper.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnMed",
+          "text": "The museum dates widespread printed book circulation and exports around 1050 CE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, ca. 1050 entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-kamakura-shogunate-japan-1192ce",
+      "tradition": null,
+      "title": "Minamoto Yoritomo formally appointed shogun",
+      "startYear": 1192,
+      "endYear": 1192,
+      "dating": "recorded",
+      "place": "Kamakura, Japan",
+      "description": "The emperor formally recognized Yoritomo's military authority.",
+      "detail": "Yoritomo had established his regime earlier. This entry records the formal appointment rather than asserting a single uncontested founding date.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "jpLate",
+          "text": "The source distinguishes the 1185 military regime from formal appointment as shogun in 1192 CE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 1192 entry; Overview (1185 antecedent)"
+        }
+      ]
+    },
+    {
+      "id": "event:world-genghis-khan-mongol-empire-1206ce",
+      "tradition": null,
+      "title": "Temujin becomes Genghis Khan",
+      "startYear": 1206,
+      "endYear": 1206,
+      "dating": "recorded",
+      "place": "Mongolian Steppe",
+      "description": "Temujin was proclaimed ruler of the Mongols.",
+      "detail": "His enthronement preceded the growth of the Mongol empire across Asia. The event dates the proclamation rather than later campaigns.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnMed",
+          "text": "The chronology dates Temujin's enthronement as Genghis Khan to 1206 CE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 1206 entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-magna-carta-england-1215ce",
+      "tradition": null,
+      "title": "Magna Carta issued at Runnymede",
+      "startYear": 1215,
+      "endYear": 1215,
+      "dating": "recorded",
+      "place": "Runnymede, England",
+      "description": "King John's charter granted specified liberties.",
+      "detail": "The British Library preserves a contemporary charter copy. Its later importance does not imply equal political or legal rights for everyone in 1215.",
+      "tags": [
+        "law"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "magna",
+          "text": "The British Library catalogue dates the charter to Runnymede, 15 June 1215.",
+          "kind": "factual-summary",
+          "locator": "Cotton MS Augustus II 106, title and dating"
+        }
+      ]
+    },
+    {
+      "id": "event:world-mali-empire-sundiata-1235ce",
+      "tradition": null,
+      "title": "Mali empire emerges under Sundiata",
+      "startYear": 1230,
+      "endYear": 1235,
+      "dating": "approximate",
+      "place": "Upper Niger, West Africa",
+      "description": "Sundiata's victory over Soso is associated with Mali's rise.",
+      "detail": "Mande oral histories preserve accounts of his achievements. The historical chronology is approximate rather than a precise day or year.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "afWest",
+          "text": "The museum places the rise of Mali under Sundiata around 1230–1235 CE and distinguishes its oral tradition.",
+          "kind": "factual-summary",
+          "locator": "Key Events, ca. 1230–1235 entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-yuan-dynasty-kublai-khan-1271ce",
+      "tradition": null,
+      "title": "Kublai Khan adopts the Yuan dynastic name",
+      "startYear": 1271,
+      "endYear": 1271,
+      "dating": "recorded",
+      "place": "China",
+      "description": "The Mongol ruler selected the Yuan name for his dynasty.",
+      "detail": "This marked a formal change in imperial identity. His later conquest of the remaining Song territories was completed separately.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnMed",
+          "text": "Kublai chooses Yuan in 1271 CE, with the conquest of all China dated by 1279 CE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 1260 entry, reference to 1271 and 1279"
+        }
+      ]
+    },
+    {
+      "id": "event:world-ming-dynasty-founded-1368ce",
+      "tradition": null,
+      "title": "Ming dynasty established",
+      "startYear": 1368,
+      "endYear": 1368,
+      "dating": "recorded",
+      "place": "China",
+      "description": "Zhu Yuanzhang founded the Ming dynasty.",
+      "detail": "He ruled as the Hongwu Emperor following Yuan rule. The date marks his accession and a new imperial era.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "cnMed",
+          "text": "The first Ming emperor Zhu Yuanzhang reigns from 1368 CE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 1368 entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-songhai-empire-sonni-ali-1464ce",
+      "tradition": null,
+      "title": "Songhai expands under Sonni Ali",
+      "startYear": 1464,
+      "endYear": 1492,
+      "dating": "recorded",
+      "place": "West Africa",
+      "description": "The Songhai ruler extended control over important trade centers.",
+      "detail": "The kingdom became a major regional empire as Mali's influence declined. The dates describe Sonni Ali's reign.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "afWest",
+          "text": "The chronology gives Sonni Ali's reign as 1464–1492 CE and links it to Songhai expansion.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 14th–15th century entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-morocco-songhai-tondibi-1591ce",
+      "tradition": null,
+      "title": "Moroccan invasion ends Songhai imperial dominance",
+      "startYear": 1591,
+      "endYear": 1591,
+      "dating": "recorded",
+      "place": "Niger River region, West Africa",
+      "description": "The Moroccan invasion ended Songhai's regional predominance.",
+      "detail": "Political authority and control over regional commerce changed afterward. The date marks this change rather than implying all Songhai communities vanished.",
+      "tags": [
+        "political"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "afWestLate",
+          "text": "The museum dates the end of Songhai dominance following Moroccan invasion to 1591 CE.",
+          "kind": "factual-summary",
+          "locator": "Key Events, 1591 entry"
+        }
+      ]
+    },
+    {
+      "id": "event:world-newton-principia-1687",
+      "tradition": null,
+      "title": "Newton's Principia published",
+      "startYear": 1687,
+      "endYear": 1687,
+      "dating": "recorded",
+      "place": "England",
+      "description": "Newton's work on mathematical natural philosophy appeared in print.",
+      "detail": "His own annotated first edition survives in Cambridge. Newton subsequently revised the text for later editions.",
+      "tags": [
+        "science & tech"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "newton",
+          "text": "Trinity College identifies the annotated first edition of Principia as 1687.",
+          "kind": "factual-summary",
+          "locator": "Paragraph describing Newton's Cambridge collection and first edition"
+        }
+      ]
+    },
+    {
+      "id": "event:world-rosetta-stone-deciphered-1822",
+      "tradition": null,
+      "title": "Champollion makes a hieroglyphic decipherment breakthrough",
+      "startYear": 1822,
+      "endYear": 1822,
+      "dating": "recorded",
+      "place": "Paris, France",
+      "description": "Champollion made a key advance using the Rosetta Stone.",
+      "detail": "The decipherment depended on wider scholarly work over a period of years. This entry records the breakthrough, not completion of every aspect of decipherment.",
+      "tags": [
+        "science & tech"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "champ",
+          "text": "The newsletter identifies Champollion's 1822 breakthrough using the Rosetta Stone.",
+          "kind": "factual-summary",
+          "locator": "PDF page 12, article on de Vaucelles papyri"
+        }
+      ]
+    },
+    {
+      "id": "event:world-becquerel-radioactivity-1896",
+      "tradition": null,
+      "title": "Becquerel identifies spontaneous radioactivity",
+      "startYear": 1896,
+      "endYear": 1896,
+      "dating": "recorded",
+      "place": "France",
+      "description": "Becquerel found that uranium emitted radiation spontaneously.",
+      "detail": "The observation prompted further study of radioactive materials. He later described the discovery in his Nobel lecture.",
+      "tags": [
+        "science & tech"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "becq",
+          "text": "Becquerel's primary Nobel lecture dates his observation of spontaneous emission to 1896.",
+          "kind": "factual-summary",
+          "locator": "PDF page 1, retrospective account of 1896 discovery"
+        }
+      ]
+    },
+    {
+      "id": "event:world-united-nations-1945",
+      "tradition": null,
+      "title": "United Nations Charter enters into force",
+      "startYear": 1945,
+      "endYear": 1945,
+      "dating": "recorded",
+      "place": "San Francisco; international",
+      "description": "The charter establishing the United Nations took effect.",
+      "detail": "The document had been signed in San Francisco earlier in the year. Ratifications brought the new international institution into existence.",
+      "tags": [
+        "law"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "un",
+          "text": "The Charter was signed on June 26 and entered into force October 24, 1945.",
+          "kind": "factual-summary",
+          "locator": "Certified treaty record cover, signature and entry into force"
+        }
+      ]
+    },
+    {
+      "id": "event:world-udhr-1948",
+      "tradition": null,
+      "title": "Universal Declaration of Human Rights adopted",
+      "startYear": 1948,
+      "endYear": 1948,
+      "dating": "recorded",
+      "place": "Paris, France",
+      "description": "The United Nations General Assembly adopted a declaration of rights.",
+      "detail": "The resolution became a landmark international statement of human rights. It is a declaration rather than itself a treaty.",
+      "tags": [
+        "law"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "udhr",
+          "text": "The official UN catalogue states that the declaration was adopted under General Assembly resolution 217 A (III) on 10 December 1948.",
+          "kind": "factual-summary",
+          "locator": "Resolution A/RES/217(III)[A], 1948 catalogue record"
+        }
+      ]
+    },
+    {
+      "id": "event:world-apollo-11-1969",
+      "tradition": null,
+      "title": "Apollo 11 lands astronauts on the Moon",
+      "startYear": 1969,
+      "endYear": 1969,
+      "dating": "recorded",
+      "place": "Moon",
+      "description": "The mission achieved the first crewed lunar landing.",
+      "detail": "Two astronauts explored the lunar surface while a third remained in orbit. Lunar samples and observations were brought back to Earth for study.",
+      "tags": [
+        "science & tech"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "apollo",
+          "text": "NASA's mission account places the lunar landing and surface exploration in July 1969.",
+          "kind": "factual-summary",
+          "locator": "Mission Objective and Mission Highlights"
+        }
+      ]
+    },
+    {
+      "id": "event:world-paris-climate-2015",
+      "tradition": null,
+      "title": "Paris climate agreement adopted",
+      "startYear": 2015,
+      "endYear": 2015,
+      "dating": "recorded",
+      "place": "Paris, France",
+      "description": "Governments adopted an international climate agreement.",
+      "detail": "It sets shared temperature goals and a framework for national climate plans. The treaty entered into force the following year.",
+      "tags": [
+        "law"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "paris",
+          "text": "UNFCCC dates adoption to 12 December 2015 and entry into force to November 2016.",
+          "kind": "factual-summary",
+          "locator": "Introductory adoption and entry into force paragraph"
+        }
+      ]
+    },
+    {
+      "id": "event:world-artemis-i-2022",
+      "tradition": null,
+      "title": "Artemis I completes uncrewed lunar mission",
+      "startYear": 2022,
+      "endYear": 2022,
+      "dating": "recorded",
+      "place": "Moon and Pacific Ocean",
+      "description": "An uncrewed spacecraft returned safely from a lunar mission.",
+      "detail": "The flight served as a test for subsequent space exploration. Its conclusion was documented by NASA's contemporary mission report.",
+      "tags": [
+        "science & tech"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "artemis",
+          "text": "NASA confirms the spacecraft returned to Earth on December 11 2022 after its uncrewed lunar mission.",
+          "kind": "factual-summary",
+          "locator": "Mission completion announcement, December 11 2022"
+        }
+      ]
+    },
+    {
+      "id": "event:world-caral-supe-civilization-3000bce",
+      "tradition": null,
+      "title": "Monumental construction at Caral-Supe",
+      "startYear": -3000,
+      "endYear": -1800,
+      "dating": "approximate",
+      "place": "Supe Valley, Peru",
+      "description": "A large planned settlement took shape in the Central Andes.",
+      "detail": "Excavated architecture includes elevated platforms and recessed circular courts. The dates describe the regional Late Archaic period in which the city was built, not a precisely dated building campaign.",
+      "tags": [
+        "cultural & social",
+        "science & tech"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3Caral",
+          "text": "ICOMOS places Caral’s initial construction in the Late Archaic period, 3000–1800 BCE; it reports around a thousand years of occupation.",
+          "kind": "factual-summary",
+          "locator": "Page 1, section 2, Description"
+        }
+      ]
+    },
+    {
+      "id": "event:world-liangzhu-hydraulic-dams-3000bce",
+      "tradition": null,
+      "title": "Liangzhu city and its waterworks",
+      "startYear": -3300,
+      "endYear": -2300,
+      "dating": "approximate",
+      "place": "Yangtze River delta, China",
+      "description": "An early urban center developed extensive water-control structures.",
+      "detail": "Archaeological remains include earthen dams, urban precincts and burials with distinct social status. The dates describe the city and associated archaeological system, not individual dam construction dates.",
+      "tags": [
+        "science & tech",
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3Liangzhu",
+          "text": "The UNESCO assessment dates the city and associated archaeological remains to about 3300–2300 BCE and identifies two areas containing dams.",
+          "kind": "factual-summary",
+          "locator": "Outstanding Universal Value, Brief synthesis and Authenticity"
+        }
+      ]
+    },
+    {
+      "id": "event:world-narmer-unification-egypt-3000bce",
+      "tradition": null,
+      "title": "Early Dynastic unification of Egypt",
+      "startYear": -3100,
+      "endYear": -3100,
+      "dating": "approximate",
+      "place": "Nile Valley, Egypt",
+      "description": "Upper and Lower Egypt came under a single political authority.",
+      "detail": "The Egyptian antiquities ministry associates this transition with Narmer and the imagery preserved on his ceremonial palette. The date is approximate and does not imply that the process happened on one known day.",
+      "tags": [
+        "political",
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3Narmer",
+          "text": "The ministry’s historical overview places political unification around 3100 BCE and discusses the Narmer Palette as evidence.",
+          "kind": "factual-summary",
+          "locator": "Early Dynastic Period, opening overview"
+        }
+      ]
+    },
+    {
+      "id": "event:world-newgrange-atlantic-megaliths-3000bce",
+      "tradition": null,
+      "title": "Passage tomb construction at Newgrange",
+      "startYear": -3200,
+      "endYear": -3200,
+      "dating": "approximate",
+      "place": "Boyne Valley, Ireland",
+      "description": "Neolithic communities built a burial monument with a solar alignment.",
+      "detail": "Its chamber receives dawn sunlight near the winter solstice through an opening above the entrance. The date follows the custodial heritage authority, not a claim about all Atlantic passage tombs.",
+      "tags": [
+        "cultural & social",
+        "science & tech"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3Newgrange",
+          "text": "The heritage authority dates the principal passage tombs to about 3200 BCE and describes the winter solstice illumination at Newgrange.",
+          "kind": "factual-summary",
+          "locator": "Site introduction and Newgrange section"
+        }
+      ]
+    },
+    {
+      "id": "event:world-step-pyramid-djoser-imhotep-2670bce",
+      "tradition": null,
+      "title": "Djoser’s Step Pyramid at Saqqara",
+      "startYear": -2649,
+      "endYear": -2630,
+      "dating": "approximate",
+      "place": "Saqqara, Egypt",
+      "description": "A royal funerary complex introduced a major phase of stone pyramid construction.",
+      "detail": "Djoser’s monument combined a stepped pyramid with an enclosure and extensive underground spaces. The displayed interval is the king’s estimated reign in this source, not a known construction schedule.",
+      "tags": [
+        "science & tech",
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3EgyptOld",
+          "text": "Under Dynasty 3, the essay places Djoser’s reign around 2649–2630 BCE and describes the Step Pyramid at Saqqara.",
+          "kind": "factual-summary",
+          "locator": "Dynasty 3 section"
+        }
+      ]
+    },
+    {
+      "id": "event:world-royal-tombs-of-ur-2600bce",
+      "tradition": null,
+      "title": "Royal Cemetery at Ur",
+      "startYear": -2600,
+      "endYear": -2500,
+      "dating": "approximate",
+      "place": "Ur, Iraq",
+      "description": "Elaborate tombs contained evidence of the wealth and material culture of ancient Sumer.",
+      "detail": "Excavation recovered finely worked objects including jewelry and a headdress associated with Puabi. The date follows the Early Dynastic period assigned by the excavating museum.",
+      "tags": [
+        "cultural & social",
+        "economic & trade"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3UrCemetery",
+          "text": "Penn Museum links the cemetery and Puabi’s burial objects to Early Dynastic IIIA, 2600–2500 BCE.",
+          "kind": "factual-summary",
+          "locator": "Catalogue introduction and Early Dynastic IIIA dating"
+        }
+      ]
+    },
+    {
+      "id": "event:world-sneferu-bent-red-pyramids-2600bce",
+      "tradition": null,
+      "title": "Snefru’s pyramid-building program",
+      "startYear": -2575,
+      "endYear": -2551,
+      "dating": "approximate",
+      "place": "Meidum and Dahshur, Egypt",
+      "description": "Egyptian royal architecture developed smooth-sided pyramids.",
+      "detail": "The Met associates three monumental pyramids with Snefru’s reign and describes a transition from stepped construction. The years represent a chosen reign chronology, not individual completion dates.",
+      "tags": [
+        "science & tech",
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3EgyptOld",
+          "text": "The Dynasty 4 discussion dates Snefru to approximately 2575–2551 BCE and associates him with pyramid construction at Meidum and Dahshur.",
+          "kind": "factual-summary",
+          "locator": "Dynasty 4 section"
+        }
+      ]
+    },
+    {
+      "id": "event:world-great-pyramid-giza-2560bce",
+      "tradition": null,
+      "title": "Khufu’s Great Pyramid at Giza",
+      "startYear": -2551,
+      "endYear": -2528,
+      "dating": "approximate",
+      "place": "Giza, Egypt",
+      "description": "Khufu’s royal pyramid became the largest Egyptian pyramid.",
+      "detail": "The monument formed part of a funerary ensemble connected to temples and a causeway. The range dates Khufu’s reign in the cited chronology, rather than claiming an exact completion year.",
+      "tags": [
+        "science & tech",
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3EgyptOld",
+          "text": "The Met places Khufu’s reign around 2551–2528 BCE and identifies the Great Pyramid with him.",
+          "kind": "factual-summary",
+          "locator": "Dynasty 4 section"
+        }
+      ]
+    },
+    {
+      "id": "event:world-great-bath-harappan-sanitation-2500bce",
+      "tradition": null,
+      "title": "Bathing and drainage at Mohenjo-daro",
+      "startYear": -2500,
+      "endYear": -1500,
+      "dating": "approximate",
+      "place": "Sindh, Pakistan",
+      "description": "A major Indus settlement had public bathing facilities and urban drainage.",
+      "detail": "The excavated city contains wells, drainage features and streets laid out in an ordered plan. The broad range is UNESCO’s interval for the Indus civilization in the valley, not the construction date of a particular bath.",
+      "tags": [
+        "science & tech",
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3Moen",
+          "text": "The UNESCO synthesis places Indus civilization flourishing in the valley around 2500–1500 BCE and describes public baths, wells and drainage at the site.",
+          "kind": "factual-summary",
+          "locator": "Outstanding Universal Value, Brief synthesis"
+        }
+      ]
+    },
+    {
+      "id": "event:world-khafre-pyramid-great-sphinx-2500bce",
+      "tradition": null,
+      "title": "Khafre’s pyramid complex at Giza",
+      "startYear": -2520,
+      "endYear": -2494,
+      "dating": "approximate",
+      "place": "Giza, Egypt",
+      "description": "Khafre commissioned a major royal pyramid and funerary complex.",
+      "detail": "Royal statues belonging to his era illuminate the relationship between monumental art and kingship. The chronology refers to his reign; the exact date and attribution of the nearby Sphinx are not asserted here.",
+      "tags": [
+        "science & tech",
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3EgyptOld",
+          "text": "The cited essay associates Khafre and his pyramid with a reign of approximately 2520–2494 BCE.",
+          "kind": "factual-summary",
+          "locator": "Dynasty 4 section"
+        }
+      ]
+    },
+    {
+      "id": "event:world-stonehenge-sarsen-phase-2500bce",
+      "tradition": null,
+      "title": "Major stone construction at Stonehenge",
+      "startYear": -2500,
+      "endYear": -2500,
+      "dating": "approximate",
+      "place": "Wiltshire, England",
+      "description": "Builders erected the monument’s main central stone arrangements.",
+      "detail": "The large sarsens and smaller bluestones were brought together during a major construction phase. Later changes continued, so the date is not a completion date for the entire monument.",
+      "tags": [
+        "science & tech",
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3Stonehenge",
+          "text": "English Heritage identifies a major central stone-building phase around 2500 BCE after an earlier earthwork enclosure.",
+          "kind": "factual-summary",
+          "locator": "The first monument section"
+        }
+      ]
+    },
+    {
+      "id": "event:world-saqqara-mastaba-officials-2450bce",
+      "tradition": null,
+      "title": "Elite mastaba decoration in Dynasty 5",
+      "startYear": -2465,
+      "endYear": -2323,
+      "dating": "approximate",
+      "place": "Saqqara and nearby cemeteries, Egypt",
+      "description": "Tomb decoration of elite officials portrayed many aspects of daily life.",
+      "detail": "Reliefs in increasingly elaborate tomb complexes depicted activities such as agriculture and food preparation. The dates describe the dynasty associated with this development, not the building date of every tomb.",
+      "tags": [
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3EgyptOld",
+          "text": "The source defines Dynasty 5 as roughly 2465–2323 BCE and discusses the elaboration of officials’ tombs and daily-life scenes.",
+          "kind": "factual-summary",
+          "locator": "Dynasty 5 section"
+        }
+      ]
+    },
+    {
+      "id": "event:world-dholavira-water-reservoirs-2400bce",
+      "tradition": null,
+      "title": "Water management at Dholavira",
+      "startYear": -3000,
+      "endYear": -1500,
+      "dating": "approximate",
+      "place": "Khadir Island, Gujarat, India",
+      "description": "Reservoirs and drainage helped support a Harappan city in an arid setting.",
+      "detail": "Archaeological remains indicate that the inhabitants captured seasonal water and constructed storage facilities. The interval refers to occupation of the site, not the precise construction dates of each reservoir.",
+      "tags": [
+        "science & tech",
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3Dholavira",
+          "text": "The site assessment gives occupation around 3000–1500 BCE and describes reservoirs and drainage among its surviving features.",
+          "kind": "factual-summary",
+          "locator": "Brief synthesis and criterion (iv)"
+        }
+      ]
+    },
+    {
+      "id": "event:world-pyramid-texts-unas-2350bce",
+      "tradition": null,
+      "title": "Pyramid Texts in the tomb of Unas",
+      "startYear": -2353,
+      "endYear": -2323,
+      "dating": "approximate",
+      "place": "Saqqara, Egypt",
+      "description": "Funerary texts were inscribed in the royal pyramid of Unas.",
+      "detail": "These surviving inscriptions preserve evidence about Egyptian beliefs and ritual in the late Old Kingdom. The interval follows the source’s reign dates for Unas, also called Unis.",
+      "tags": [
+        "religious",
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3EgyptOld",
+          "text": "The Dynasty 5 section names Unis as the ruler who had Pyramid Texts carved in his funerary apartments and dates his reign to about 2353–2323 BCE.",
+          "kind": "factual-summary",
+          "locator": "Dynasty 5 section"
+        }
+      ]
+    },
+    {
+      "id": "event:world-naram-sin-victory-stele-2254bce",
+      "tradition": null,
+      "title": "Victory stele of Naram-Sin",
+      "startYear": -2254,
+      "endYear": -2218,
+      "dating": "approximate",
+      "place": "Mesopotamia; artifact found at Susa",
+      "description": "A stone monument commemorated the Akkadian ruler’s military victory.",
+      "detail": "Its imagery presents Naram-Sin in an elevated and divinely associated role, as interpreted by the Louvre. The date is an estimated interval for the monument within his reign.",
+      "tags": [
+        "political",
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3Naram",
+          "text": "The Louvre collection record assigns the stele to the reign of Naram-Sin, 2254–2218 BCE.",
+          "kind": "factual-summary",
+          "locator": "Places and dates, Sb 4"
+        },
+        {
+          "source": "wh3NaramIcon",
+          "text": "The museum interprets the image as a commemoration of Naram-Sin’s victory, presenting him as divinely associated.",
+          "kind": "factual-summary",
+          "locator": "PDF page 24, Stèle de victoire de Naram-Sin"
+        }
+      ]
+    },
+    {
+      "id": "event:world-gudea-lagash-renaissance-2140bce",
+      "tradition": null,
+      "title": "Gudea’s temple restoration and patronage",
+      "startYear": -2144,
+      "endYear": -2124,
+      "dating": "approximate",
+      "place": "Lagash, Iraq",
+      "description": "Royal patronage encouraged temple building and distinctive Sumerian art.",
+      "detail": "An exhibition catalogue associates Gudea with the revival of religious art and building in southern Mesopotamia. The dates reflect that scholarly chronology; other dating systems differ.",
+      "tags": [
+        "cultural & social",
+        "religious"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3Gudea",
+          "text": "The catalogue dates Gudea in one chronology to 2144–2124 BCE and relates his dynasty to temple construction and religious art.",
+          "kind": "factual-summary",
+          "locator": "PDF page 25, Neo-Sumerian period"
+        }
+      ]
+    },
+    {
+      "id": "event:world-ur-iii-empire-2112bce",
+      "tradition": null,
+      "title": "Ur-Nammu establishes the Third Dynasty of Ur",
+      "startYear": -2112,
+      "endYear": -2095,
+      "dating": "approximate",
+      "place": "Ur, Iraq",
+      "description": "Ur-Nammu founded a new Sumerian royal dynasty.",
+      "detail": "A museum exhibition catalogue places the king at the beginning of the Neo-Sumerian political revival. The years represent his estimated reign, not the later end of the entire dynasty.",
+      "tags": [
+        "political",
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3Gudea",
+          "text": "The catalogue identifies Ur-Nammu as founder of the Third Dynasty of Ur and dates his reign 2112–2095 BCE.",
+          "kind": "factual-summary",
+          "locator": "PDF page 25, Neo-Sumerian period"
+        }
+      ]
+    },
+    {
+      "id": "event:world-great-ziggurat-of-ur-2100bce",
+      "tradition": null,
+      "title": "Construction of the ziggurat at Ur",
+      "startYear": -2100,
+      "endYear": -2100,
+      "dating": "approximate",
+      "place": "Ur, Iraq",
+      "description": "Ur-Nammu’s temple-building program included the monumental stepped structure at Ur.",
+      "detail": "The surviving lower stages provide architectural evidence of this period’s religious construction. The selected date marks approximately the beginning of Ur-Nammu’s political and building era, not exact completion.",
+      "tags": [
+        "science & tech",
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3UrZiggurat",
+          "text": "The museum essay places Ur-Nammu’s rule around 2100 BCE and includes the Ur ziggurat among his building projects.",
+          "kind": "factual-summary",
+          "locator": "Opening historical overview"
+        }
+      ]
+    },
+    {
+      "id": "event:world-egypt-coffin-texts-middle-kingdom-2000bce",
+      "tradition": null,
+      "title": "Coffin Texts documented on Hapiankhtifi’s coffin",
+      "startYear": -1981,
+      "endYear": -1802,
+      "dating": "approximate",
+      "place": "Meir, Egypt",
+      "description": "A Middle Kingdom coffin preserves funerary writings beyond those found in royal pyramids.",
+      "detail": "The outer coffin of a steward contains extensive written spells associated with the Egyptian afterlife. The range follows the object's catalogue period, not a claim for the exact origin of the textual corpus.",
+      "tags": [
+        "religious",
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3Coffin",
+          "text": "The museum dates the coffin to 1981–1802 BCE and identifies hundreds of text columns as Coffin Texts.",
+          "kind": "factual-summary",
+          "locator": "Artwork Details, Date and description"
+        }
+      ]
+    },
+    {
+      "id": "event:world-old-assyrian-kanesh-colony-1950bce",
+      "tradition": null,
+      "title": "Assyrian trade documented at Kanesh",
+      "startYear": -1888,
+      "endYear": -1876,
+      "dating": "approximate",
+      "place": "Kültepe (Kanesh), Turkey",
+      "description": "Merchant records document economic links between Anatolia and Assyria.",
+      "detail": "A clay account records costs and investments in materials used in long-distance commerce. The dates refer to attested trading activity of Imdi-ilum, not the entire colony’s lifespan.",
+      "tags": [
+        "economic & trade",
+        "cultural & social"
+      ],
+      "refs": [],
+      "evidence": [
+        {
+          "source": "wh3Kanesh",
+          "text": "The Met’s caravan-account entry identifies Imdi-ilum as active in trade between 1888 and 1876 BCE.",
+          "kind": "factual-summary",
+          "locator": "Object description, merchant Imdi-ilum"
+        }
+      ]
+    }
+  ]
+}

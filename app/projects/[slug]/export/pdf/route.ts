@@ -13,7 +13,7 @@ import { sectionsForPrint } from "@/lib/project-export-content";
 import { exportOutline } from "@/lib/export-outline";
 import { contentPreflight, describePreflight, encodeNotices, exportPreflight, overflowProblem, pageNotices, pagePlace, problemPlaces, selectedBookIds } from "@/lib/export-preflight";
 import { ExportProblem } from "@/lib/export-problem";
-import { withBookApparatus } from "@/lib/book-apparatus";
+import { bibliographyNotice, withBookApparatus } from "@/lib/book-apparatus";
 import { readProjectDocument } from "@/lib/project-tools-server";
 import { composeProjectEpub } from "@/lib/epub-export";
 import { composeProjectWord } from "@/lib/word-export";
@@ -133,7 +133,9 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
         "Content-Disposition":`attachment; filename="${file}.${body.intent}"`,
       }});
     }
-    const result = await composeProjectPdf(withBookApparatus(sectionsForPrint(project,options),options,sources),options,true);
+    const printed = sectionsForPrint(project,options), listed = bibliographyNotice(printed,options,sources);
+    if (listed) project.notices.push(listed);
+    const result = await composeProjectPdf(withBookApparatus(printed,options,sources),options,true);
     if(project.researchAppendices?.length&&!await researchAppendicesUnchanged(access.supabase,access.project.id,project.researchAppendices))return reply({error:"A selected research artifact changed during preview. Build the preview again."},409);
     const placeOf = (finding: PageFinding) => pagePlace(finding, project, context);
     const overflow = overflowProblem(result.findings, placeOf);

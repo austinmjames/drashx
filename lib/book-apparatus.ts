@@ -7,7 +7,8 @@ import { markupText, parseMarkup } from "./print-markup";
 import { escapePrint, isolatedText, type PrintBlock, type PrintSection } from "./project-export-content";
 import type { ExportOptions } from "./project-export-options";
 import { scanScriptureReferences } from "./scripture-reference-index";
-import { bibliographySection } from "./source-formatting";
+import { collectBibliography } from "./bibliography-collection";
+import { bibliographySection, formatSources } from "./source-formatting";
 import type { CitationRecord } from "./citation-records";
 import { collectTocEntries } from "./toc-entries";
 
@@ -54,12 +55,50 @@ function indexableText(block: PrintBlock): string {
   else if (block.html.startsWith('<h4 class="reference">') && block.html.includes("</h4><div")) parts.push(block.html.slice(block.html.indexOf("</h4>")+5));
   return parts.map(html => markupText(parseMarkup(html))).join("\n");
 }
+/** Every block that prints, on facing and study pages too. */
+function printedBlocks(section: PrintSection): PrintBlock[] {
+  return [...section.blocks,
+    ...(section.facing?.rows ?? []).flatMap(row => [row.left, row.right]),
+    ...(section.studyRows ?? []).flatMap(row => [row.verse, ...row.commentary]),
+    ...(section.studyFacing ? [section.studyFacing.opener.left, section.studyFacing.opener.right, ...section.studyFacing.rows.flatMap(row => [row.left, row.right, ...row.commentary])] : []),
+  ].filter(block => block !== undefined);
+}
+// Commas come and go in citations, so they do not count.
+const citationKey = (text: string) => fold(text.replace(/,/gu, " ")).text;
+const wordCharacter = /[\p{L}\p{N}]/u;
+/** Saved sources that the printed prose or a footnote cites (#157), as "Cite a source" writes them: "(Buber 1923)", also inside a longer note, or the reference by author, year and title.
+ * Two works with the same author and year read the same, so both are kept. */
+export function citedSources(sections: readonly PrintSection[], sources: readonly CitationRecord[]): CitationRecord[] {
+  if (!sources.length) return [];
+  const text = citationKey([...new Set(sections.flatMap(printedBlocks))].map(indexableText).join("\n"));
+  const cites = (wanted: string) => {
+    for (let at = text.indexOf(wanted); wanted && at >= 0; at = text.indexOf(wanted, at + 1)) {
+      if (!wordCharacter.test(text[at - 1] ?? " ") && !(wordCharacter.test(wanted.at(-1)!) && wordCharacter.test(text[at + wanted.length] ?? " "))) return true;
+    }
+    return false;
+  };
+  const cited = formatSources(sources, "author-date").filter(row => cites(citationKey(row.inText.slice(1, -1))) || cites(citationKey(row.work))).map(row => row.source.id);
+  const kept = new Set(collectBibliography(sources, cited).entries.map(entry => entry.id));
+  return sources.filter(source => kept.has(source.id));
+}
+
+type BibliographyOptions = Pick<ExportOptions, "bibliography" | "citedSourcesOnly">;
+/** What the preview says when the bibliography prints less than was saved. */
+export function bibliographyNotice(sections: readonly PrintSection[], options: BibliographyOptions, sources: readonly CitationRecord[]): string | null {
+  if (!options.bibliography) return null;
+  if (!sources.length) return "This project has no saved sources, so there is no bibliography.";
+  const left = options.citedSourcesOnly ? sources.length - citedSources(sections, sources).length : 0;
+  if (!left) return null;
+  return left === sources.length ? "No saved source is cited in this export, so there is no bibliography."
+    : `The bibliography leaves out ${left} saved ${left === 1 ? "source that isn’t" : "sources that aren’t"} cited in this export.`;
+}
+
 const refKey = (ref: ParsedReference) => `${ref.osis}|${ref.chapter}|${ref.verseStart}|${ref.verseEnd}`;
 const row = (label: string, mark: string, depth = 1): PrintBlock =>
   ({ html: `<p class="locator depth-${depth}"><span>${isolatedText(label)}</span><span data-pages="${mark}"></span></p>`, notes: [] });
 const heading = (title: string): PrintBlock => ({ html: `<h1>${escapePrint(title)}</h1>`, notes: [] });
 
-export function withBookApparatus(input: readonly PrintSection[], options: Pick<ExportOptions, "contentsPage" | "referenceIndex" | "subjectTerms" | "authorTerms" | "bibliography">, sources: readonly CitationRecord[] = []): PrintSection[] {
+export function withBookApparatus(input: readonly PrintSection[], options: Pick<ExportOptions, "contentsPage" | "referenceIndex" | "subjectTerms" | "authorTerms" | "bibliography" | "citedSourcesOnly">, sources: readonly CitationRecord[] = []): PrintSection[] {
   const subjects = parseIndexTerms(options.subjectTerms ?? ""), authors = parseIndexTerms(options.authorTerms ?? "");
   const matchSubject = termMatcher(subjects), matchAuthor = termMatcher(authors);
   const refs = new Map<string, ParsedReference>();
@@ -88,7 +127,7 @@ export function withBookApparatus(input: readonly PrintSection[], options: Pick<
     ...(section.studyFacing ? { studyFacing: {...section.studyFacing,rows:section.studyFacing.rows.map(row=>({...row,left:once(row.left),right:once(row.right),commentary:row.commentary.map(once)}))} } : {}),
   } : section);
 
-  const bibliography = options.bibliography && bibliographySection(sources, options.bibliography);
+  const bibliography = options.bibliography && bibliographySection(options.citedSourcesOnly ? citedSources(input, sources) : sources, options.bibliography);
   if (bibliography) sections.push(bibliography);
   const backOfBook = (title: string, rows: PrintBlock[]) => { if (rows.length) sections.push({ title, folio: "arabic", startOnRecto: false, blocks: [heading(title), ...rows] }); };
   backOfBook("Scripture index", [...refs.entries()].sort(([ka, a], [kb, b]) =>

@@ -31,11 +31,11 @@ try{
  for(const width of [320,390,768,1280])for(const scheme of ["light","dark"]){
   const page=await browser.newPage({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,colorScheme:scheme});
   await page.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
-  await page.route("**/api/research/people-places",async r=>{await new Promise(resolve=>setTimeout(resolve,350));await r.continue();});
+  await page.route("**/api/research/encyclopedia",async r=>{await new Promise(resolve=>setTimeout(resolve,350));await r.continue();});
   await page.goto(base+"/research/resources");
-  await page.getByRole("link",{name:/^People & places/}).click();
-  await page.getByRole("heading",{name:"People and places",exact:true}).waitFor();
-  const input=page.getByRole("searchbox",{name:"Find a person or place"});
+  await page.getByRole("link",{name:/^Encyclopedia/}).click();
+  await page.getByRole("heading",{name:"Encyclopedia",exact:true}).waitFor();
+  const input=page.getByRole("searchbox",{name:"Find an entry"});
   const wife=data.entities.find(e=>e.name==="a_wife_of_Eliphaz");
   const wifeLink=page.locator('a[href="'+path(wife)+'"]');
   await wifeLink.getByText("A wife of Eliphaz",{exact:true}).waitFor();
@@ -67,14 +67,16 @@ try{
   await page.getByText("Caesarea Philippi",{exact:true}).first().waitFor();
   await page.goto(base+"/research/people-places");
 
-  await page.getByRole("button",{name:"People",exact:true}).click();
+  await page.getByRole("combobox",{name:"Entity type",exact:true}).click();
+  await page.getByRole("option",{name:"People",exact:true}).click();
   await input.fill("Mary");await input.press("Enter");
   await input.locator("..").locator("button[aria-busy=true]").waitFor();
   await page.getByText("Mary",{exact:true}).first().waitFor();
   assert.equal(await input.locator("..").getByRole("button",{name:"Search",exact:true}).getAttribute("aria-busy"),null);
   assert.equal(await page.getByText("Mary",{exact:true}).count(),5);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-  await page.getByRole("button",{name:"Places",exact:true}).click();
+  await page.getByRole("combobox",{name:"Entity type",exact:true}).click();
+  await page.getByRole("option",{name:"Places",exact:true}).click();
   await input.fill("Bethlehem");await input.press("Enter");
   await page.getByText("Bethlehem",{exact:true}).first().waitFor();
   const link=page.locator('a[href="'+path(bethlehem)+'"]');await link.click();
