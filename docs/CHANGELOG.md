@@ -5,10 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## Not yet released
 
 ### Clean verse links on public pages
-Branch `claude/verse-page-links`, on top of `claude/chapter-study-links` (#823, #332, AUS-262). No migration. Verse pages, topic and passage lists and Strong's results link to the clean chapter address with the verse as a fragment; a click still opens the public reader at that verse. Book of Mormon verse pages name their two editions, 1830 and 1920, instead of "English & English". Old `?v=` links work as before. Still to do: which verse pages stay in search, and the same links on people, places, maps and search redirects. Check: `scripts/verify-verse-pages-browser.mjs`.
-
-### Study notes and related verses on chapter pages
-Branch `claude/chapter-study-links` (#824, #241, #332, AUS-263). No migration. A public chapter ends with one closed row. Thirteen chapters have written notes with sources, questions and a link to start a book; other Bible chapters list related verses, and Hebrew Bible chapters stay within the Hebrew Bible. Links such as `#verse-number-8` open at the verse, including in a new tab with a project open; the browser now makes that move into the project, because the server cannot see the fragment. `/read` lets search engines follow it but stays out of results. Homepage collection links and the Read navigation link are unchanged. Checks: `scripts/verify-chapter-studies-browser.mjs`, `scripts/verify-verse-links.ts`.
+Branch `claude/verse-page-links` (#823, #332, AUS-262). No migration. Verse pages, topic and passage lists and Strong's results link to the clean chapter address with the verse as a fragment; a click still opens the public reader at that verse. Book of Mormon verse pages name their two editions, 1830 and 1920, instead of "English & English". Old `?v=` links work as before. Still to do: which verse pages stay in search, and the same links on people, places, maps and search redirects. Check: `scripts/verify-verse-pages-browser.mjs`.
 
 ## Not yet released (next consolidated candidate)
 
