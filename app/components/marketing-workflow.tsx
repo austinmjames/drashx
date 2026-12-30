@@ -9,8 +9,12 @@ const ASSETS="/marketing/dxt-genesis";
 
 export function MarketingHeroPhoto(){
   return <figure className="relative min-w-0 overflow-hidden rounded-[1.5rem] bg-md-surface-container shadow-sm sm:rounded-[2rem]">
-    <Image src={ASSETS+"/hero.webp"} alt="A reader studying a printed book and writing at a laptop in a sunlit home study" width={1440} height={960}
-      sizes="(max-width: 1023px) 95vw, 52vw" unoptimized priority className="block aspect-[16/9] h-auto w-full object-cover object-center sm:aspect-[3/2]"/>
+    {/* Pre-sized static WebP variants avoid an image-optimization function invocation. Native srcset lets the browser select by layout and pixel density. */}
+    {/* eslint-disable-next-line @next/next/no-img-element */}
+    <img src={ASSETS+"/hero.webp"} srcSet={`${ASSETS}/hero-480.webp 480w, ${ASSETS}/hero-768.webp 768w, ${ASSETS}/hero-1080.webp 1080w, ${ASSETS}/hero.webp 1440w`}
+      alt="A reader studying a printed book and writing at a laptop in a sunlit home study" width={1440} height={960}
+      sizes="(min-width: 1152px) 557px, (min-width: 1024px) calc(53.49vw - 60px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 32px)"
+      loading="eager" fetchPriority="high" decoding="async" className="block aspect-[16/9] h-auto w-full object-cover object-center sm:aspect-[3/2]"/>
   </figure>;
 }
 
