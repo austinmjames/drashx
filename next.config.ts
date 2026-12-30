@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       { source: "/:path*", headers: browserSecurityHeaders() },
+      { source: "/maps/terrain/regional-v1/:rest*", headers: [{key:"Cache-Control",value:"public, max-age=31536000, immutable"}] },
       { source: "/maps/terrain/v1/:rest*", headers: [{key:"Cache-Control",value:"public, max-age=31536000, immutable"}] },
       { source: "/offline-sw.js", headers: [{key:"Cache-Control",value:"no-cache"},{key:"Service-Worker-Allowed",value:"/"}] },
       { source: "/offline/:rest*", headers: [{key:"X-Robots-Tag",value:"noindex, nofollow"}] },

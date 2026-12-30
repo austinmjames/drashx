@@ -509,6 +509,8 @@ body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none
 .dark .dx-map-physical { --map-water: #26323a; --map-water-line: #6d8c9e; }
 .dx-map-terrain { opacity: .9; }
 .dark .dx-map-terrain { opacity: .34; }
+.dx-map-regional-terrain { opacity: .9; }
+.dark .dx-map-regional-terrain { filter: invert(1); opacity: .52; }
 
 /* Reserve the Material navigation bar without reducing the scrollable content. */
 @media (width < 768px) {
