@@ -10,7 +10,8 @@ import { StatusNotice } from "@/app/components/status-notice";
 import { loadAccountShell } from "@/lib/account-shell";
 import { readerBookName, type ReaderNaming } from "@/lib/reader-names";
 import { parseReference } from "@/lib/references";
-import { spanHref, spanLabel, spansOverlap, type Span } from "@/lib/related-passages";
+import { PublicVerseLink } from "@/app/components/public-verse-link";
+import { spanEnd, spanLabel, spansOverlap, type Span } from "@/lib/related-passages";
 import { passageText, relatedPassages } from "@/lib/related-passages-server";
 import { loadOpeningTradition } from "@/lib/timeline-religion-server";
 import { collectionForTradition, hasRelatedCollectionData, parseRelatedCollection, relatedCollectionHref, relatedCollectionLabel, relatedTraditions, type RelatedCollection } from "@/lib/related-passage-collection";
@@ -72,9 +73,9 @@ function Parallels({ passages, naming }: { passages: readonly Span[]; naming: Re
     {byGospel.map(group => <article key={group[0].osis} className="grid min-w-0 content-start gap-3 rounded-2xl bg-md-surface-container p-4">{group.map((at, i) => {
       const text = passageText(at, MOST_VERSES);
       return text && <div key={i} className="grid min-w-0 gap-1">
-        <h3><Link href={spanHref(at, text.slug)} prefetch={false} className="inline-flex min-h-11 items-center font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">{spanLabel(at, readerBookName(naming, text.slug, text.title))}</Link></h3>
+        <h3><PublicVerseLink slug={text.slug} chapter={at.chapter} verse={at.verse} end={spanEnd(at)} className="inline-flex min-h-11 items-center font-medium underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">{spanLabel(at, readerBookName(naming, text.slug, text.title))}</PublicVerseLink></h3>
         <p className="leading-relaxed">{text.verses.map(verse => <span key={verse.id}><sup className="me-1 text-fg-secondary">{verse.label}</sup>{verse.english} </span>)}</p>
-        {text.more && <Link href={spanHref(at, text.slug)} prefetch={false} className="inline-flex min-h-11 items-center text-sm text-fg-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">Read the rest</Link>}
+        {text.more && <PublicVerseLink slug={text.slug} chapter={at.chapter} verse={at.verse} end={spanEnd(at)} className="inline-flex min-h-11 items-center text-sm text-fg-primary underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">Read the rest</PublicVerseLink>}
       </div>;
     })}</article>)}
   </div>;

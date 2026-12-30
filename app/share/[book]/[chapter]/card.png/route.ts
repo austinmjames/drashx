@@ -10,7 +10,7 @@ export async function GET(
   if (!info) return new Response("Not found", { status: 404 });
   return previewImage({
     heading: info.heading,
-    subtitle: `${info.original} & English (${info.translation})`,
+    subtitle: `${info.languages} (${info.translation})`,
     excerpt: info.excerpt,
   });
 }

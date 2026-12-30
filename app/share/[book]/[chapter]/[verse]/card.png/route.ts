@@ -5,5 +5,5 @@ export async function GET(_request: Request, {params}: {params: Promise<{book:st
   const {book,chapter,verse} = await params;
   const info = verseSeo(book,chapter,verse);
   if (!info) return new Response("Not found", {status:404});
-  return previewImage({heading:info.heading,subtitle:`${info.original} & English (${info.translation})`,excerpt:info.excerpt});
+  return previewImage({heading:info.heading,subtitle:`${info.languages} (${info.translation})`,excerpt:info.excerpt});
 }

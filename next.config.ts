@@ -28,6 +28,9 @@ const nextConfig: NextConfig = {
       })),
     ];
   },
+  // Next.js streams the canonical address into <body> for Googlebot, and Google only accepts it in <head> (#823).
+  // This is the built-in list with Googlebot added, because setting it replaces that list.
+  htmlLimitedBots: /Googlebot|[\w-]-Google|Google-[\w-]|Chrome-Lighthouse|Slurp|DuckDuckBot|baiduspider|yandex|sogou|bitlybot|tumblr|vkShare|quora link preview|redditbot|ia_archiver|Bingbot|BingPreview|applebot|facebookexternalhit|facebookcatalog|Twitterbot|LinkedInBot|Slackbot|Discordbot|WhatsApp|SkypeUriPreview|Yeti|googleweblight/i,
   cacheComponents: true,
   partialPrefetching: true,
   // The reader falls back to these files when Supabase has no verses.
