@@ -8,6 +8,7 @@ import {setTimeout as sleep} from "node:timers/promises";
 import {createHash} from "node:crypto";
 import {chromium} from "playwright-core";
 import bundled from "@sparticuz/chromium";
+import {publicAssets} from "./verify-proxy-public-assets.ts";
 import {documentBySlug,documentBody,requiredDocuments} from "../lib/legal.ts";
 import {reviewedAnalyticsPublication as manifest,reviewedAnalyticsDisclosure as disclosure} from "../lib/analytics-policy-manifest.mjs";
 const legacy=documentBySlug("privacy");
@@ -47,6 +48,54 @@ const app=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H"
 let browser;
 try{
  let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(3000)})).ok;}catch{await sleep(200);}}assert(ready,"app ready");
+ // Confirm actual static responses are identical and never consult Auth or
+ // legal/profile state, even when the signed-in cookie needs legal acceptance.
+ for(let seen=-1;seen!==asked.length;){seen=asked.length;await sleep(200);}
+ const baseline=new Map();
+ for(const path of publicAssets){
+  asked.length=0;const response=await fetch(base+path,{redirect:"manual"});
+  assert.equal(response.status,200,path);assert.equal(response.headers.get("x-content-type-options"),"nosniff",path);
+  const bytes=Buffer.from(await response.arrayBuffer());assert(bytes.length>0,path);assert.equal(asked.length,0,path+" guest backend reads");
+  baseline.set(path,{digest:createHash("sha256").update(bytes).digest("hex"),type:response.headers.get("content-type")});
+  if(path.startsWith("/offline/"))assert.match(response.headers.get("x-robots-tag"),/noindex/);
+  if(path==="/offline-sw.js"){assert.match(response.headers.get("cache-control"),/no-cache/);assert.equal(response.headers.get("service-worker-allowed"),"/");}
+ }
+ for(const [state,complete] of [["current",true],["legacy",false]]){
+  mode=state;profileComplete=complete;
+  for(const path of publicAssets){
+   asked.length=0;
+   const response=await fetch(base+path+"?probe="+state,{redirect:"manual",headers:{cookie:"sb-127-auth-token="+session}});
+   assert.equal(response.status,200,path+" "+state);assert.equal(response.headers.getSetCookie().length,0,path+" no session write");
+   const digest=createHash("sha256").update(Buffer.from(await response.arrayBuffer())).digest("hex");
+   assert.deepEqual({digest,type:response.headers.get("content-type")},baseline.get(path),path+" byte/content type parity");
+   assert.equal(asked.length,0,path+" "+state+" backend reads");
+  }
+ }
+ // A static-only file has no mutation action. Check unsupported POST parity
+ // against the guest response, not an invented framework-specific status.
+ const staticPost=async(cookie)=>{asked.length=0;const response=await fetch(base+"/offline/index.html",{method:"POST",redirect:"manual",headers:cookie?{cookie}:{}});
+  const bytes=Buffer.from(await response.arrayBuffer());assert.equal(asked.length,0,"static POST has no backend calls");assert.equal(response.headers.getSetCookie().length,0,"static POST has no session writes");
+  assert(response.status>=400||(response.status===200&&createHash("sha256").update(bytes).digest("hex")===baseline.get("/offline/index.html").digest),"unexpected static POST response");
+  return response.status;
+ };
+ const guestPost=await staticPost(),signedPost=await staticPost("sb-127-auth-token="+session);
+ assert.equal(signedPost,guestPost,"static unsupported method must not invoke account-dependent logic");
+ console.log("Public static unsupported POST status "+guestPost+" for guest and signed-in, zero backend calls or session writes");
+ // An attempted Server Action keeps the exact old legal guard; it is not
+ // treated as an ordinary static asset fetch.
+ asked.length=0;const actionResponse=await fetch(base+"/offline/index.html",{method:"POST",redirect:"manual",headers:{"next-action":"synthetic-action",cookie:"sb-127-auth-token="+session,"content-type":"text/plain"},body:"[]"});
+ assert.equal(actionResponse.status,307,"stale action request retains legal gate");
+ const actionLocation=new URL(actionResponse.headers.get("location"),base);
+ assert.equal(actionLocation.pathname,"/legal/accept");assert.equal(actionLocation.searchParams.get("next"),"/offline/index.html");
+ assert(asked.includes("user")&&asked.includes("legal_acceptances"),"action request still consults auth and legal");
+ await actionResponse.body?.cancel();
+ for(const path of publicAssets){
+  asked.length=0;const head=await fetch(base+path,{method:"HEAD",redirect:"manual",headers:{cookie:"sb-127-auth-token="+session}});
+  assert.equal(head.status,200,path+" HEAD");assert.equal(head.headers.getSetCookie().length,0);
+  assert.equal((await head.arrayBuffer()).byteLength,0);assert.equal(asked.length,0,path+" HEAD backend calls");
+ }
+ console.log("Explicit Server Action header retains stale legal guard; fourteen static HEAD requests stay public PASS");
+ console.log("14 public assets: guest/current/stale-cookie byte parity, unchanged security headers, no auth/legal/profile calls or cookies PASS");
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
  for(const width of [390,1280]){
   for(const m of ["current","transient","both","legacy","neither","unavailable","guest"]){
