@@ -26,6 +26,7 @@ fi
 for migration in "$ROOT"/supabase/migrations/*.sql; do
   "${PSQL[@]}" -d "$DB" -f - < "$migration"
 done
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/public_book_translation_availability.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/rls_smoke.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_english.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/commentary_rls.sql"
