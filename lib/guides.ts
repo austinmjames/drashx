@@ -1,14 +1,19 @@
+import { grandchildrenGuide, sermonGuide, wordStudyGuide } from "./guide-articles";
 import { findCatalogBook } from "./scripture";
 
 // Public writing guides (#825). Each is written for one reader and keeps to that reader's own texts.
 // Every claim must describe something that already works. People in the openings are imagined, never quoted as customers.
 export type Question = { question: string; answer: string; link?: { href: string; label: string } };
+/** A paragraph, or a list, sample or table in the running text. */
+export type GuideBlock = string | { list: string[] } | { quote: string[] } | { table: { head: string[]; rows: string[][] } };
 export type Guide = {
   slug: string; label: string; title: string; metaTitle: string; description: string; published: string;
+  /** One line under the title, saying who the guide is for. */
+  deck?: string;
   opening: string[];
-  sections: { title: string; body: string[]; steps?: string[] }[];
-  /** A verse from the public library with a note written for this guide. */
-  example: { book: string; chapter: number; verse: number; noteTitle: string; note: string };
+  sections: { title: string; body: GuideBlock[]; steps?: string[] }[];
+  /** A verse from the public library with a note written for this guide. Guides with examples in their text have none. */
+  example?: { book: string; chapter: number; verse: number; noteTitle: string; note: string };
   /** Pages of the public Job sample book. */
   sample: "opening" | "commentary";
   questions: Question[];
@@ -146,6 +151,7 @@ export const guides: readonly Guide[] = [
     ],
     start: { book: "genesis", chapter: 12, label: "Start with Lech Lecha" },
   },
+  sermonGuide, wordStudyGuide, grandchildrenGuide,
 ];
 export const guidePath = (slug: string) => `/guides/${slug}`;
 export const findGuide = (slug: string) => guides.find(guide => guide.slug === slug);

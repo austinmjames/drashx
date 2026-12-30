@@ -24,6 +24,7 @@ import { browseStaticPaths, bookData, bookSeo, traditionBookSeo, relatedBooks, b
 import { browsePath, categoryBySlug, categoryHasText, childCategories, readPath, resolveBrowsePath } from "@/lib/library";
 import { SECTION_INDEX,listSectionTraditionWorks,sectionReaderHref } from "@/lib/section-reader";
 import { findCatalogBook } from "@/lib/scripture";
+import { researchLinksFor } from "@/lib/indexable-research";
 import {hadeethEncAvailable,hadeethEncPath,hadeethEncTitle} from "@/lib/hadeethenc-catalog";
 
 const group = "divide-y divide-border-strong rounded-2xl bg-md-surface-container p-1.5";
@@ -89,6 +90,7 @@ export default async function BrowsePage({ params, searchParams }: Params) {
   const seo = target.kind === "book" ? bookSeo(target.book.slug) : null;
   const book = seo?.book;
   const related = book ? relatedBooks(book.slug) : [];
+  const research = book ? researchLinksFor(book.slug) : [];
 
   return (
     <main className={pageFrame()}>
@@ -142,6 +144,10 @@ export default async function BrowsePage({ params, searchParams }: Params) {
       {related.length > 0 && <section aria-labelledby="related-books" className="grid gap-2">
         <h2 id="related-books" className="text-lg font-medium">Related books</h2>
         <BrowseRows label="Related books" books items={related} />
+      </section>}
+      {research.length > 0 && <section aria-labelledby="book-research" className="grid gap-2">
+        <h2 id="book-research" className="text-lg font-medium">Topics, people and places</h2>
+        <BrowseRows label="Topics, people and places" items={research} />
       </section>}
     </main>
   );

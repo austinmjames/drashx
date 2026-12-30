@@ -17,3 +17,10 @@ export const privateCrawlRules = nonIndexableRoutes.flatMap(path => [
   `${path}?`,
   `${path}/`,
 ]);
+
+/** Searches and filters change what these pages show, so those addresses stay out of search results.
+ *  Links back to a subject (group) and campaign tags show the same page, so its canonical address covers them. */
+export const researchVariantHeaders = [
+  ["/research/topics", "q"], ["/research/topics", "collection"], ["/research/topics/:id", "collection"],
+  ["/research/people-places/:id", "page"], ["/research/maps", "place"], ["/research/timeline", "place"],
+].map(([source, key]) => ({ source, has: [{ type: "query" as const, key }], headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }] }));

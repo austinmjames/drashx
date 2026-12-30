@@ -1,5 +1,4 @@
 import { pageFrame } from "@/app/components/page-frame";
-import { PageHeader } from "@/app/components/page-header";
 import {Suspense} from 'react';
 import {notFound,redirect} from 'next/navigation';
 import {currentUser} from '@/lib/supabase/server';
@@ -14,5 +13,5 @@ async function Content({params}:{params:Promise<{slug:string}>}){
  const {data:project}=await supabase.from('projects').select('id,title').eq('slug',slug).maybeSingle();if(!project)notFound();
  const {data,error}=await supabase.rpc('my_project_timelines',{p_project:project.id});const timelines=error?null:decodeTimelineData(data);if(!timelines)notFound();
  const canPublish=process.env.DRASHX_PROJECT_RESEARCH_PUBLICATION_ENABLED==="1"&&(await supabase.rpc("project_research_publication_available",{p_project:project.id})).data===true;
- return <main className={pageFrame("split")}><PageHeader title="Project timelines" back={{href:`/projects/${encodeURIComponent(slug)}?tab=settings`,label:"Back to project settings"}}/><TimelineEditor slug={slug} initial={timelines} research={usedResearch(timelines.items)} canPublish={canPublish}/></main>;
+ return <main className={pageFrame("split")}><TimelineEditor slug={slug} initial={timelines} research={usedResearch(timelines.items)} canPublish={canPublish}/></main>;
 }

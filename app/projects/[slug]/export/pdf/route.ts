@@ -124,13 +124,17 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
     if (body.intent === "docx" || body.intent === "epub") {
       // Reflowable files have no facing pages, so each verse keeps its languages together.
       const flowing = {...options, verseLayout:undefined, verseColumns:1 as const,drashxColophon:false};
-      const sections = withBookApparatus(sectionsForPrint(project,flowing),options,sources);
+      const written = sectionsForPrint(project,flowing), unlisted = bibliographyNotice(written,options,sources);
+      const sections = withBookApparatus(written,options,sources);
+      // The page checks need a laid-out page. Everything about the writing itself applies here too (#200).
+      const checks = [...advice.warnings, ...contentWarnings, ...[...project.notices, ...(unlisted ? [unlisted] : [])].map(text => ({text}))];
       const book = body.intent === "docx" ? await composeProjectWord(sections,options,project.title) : composeProjectEpub(sections,options,project.title);
       if(project.researchAppendices?.length&&!await researchAppendicesUnchanged(access.supabase,access.project.id,project.researchAppendices))return reply({error:"A selected research artifact changed during export. Try again."},409);
       if (book.byteLength > 4_250_000) return reply({error:"This file is too large for one download. Export a smaller range."},413);
       return new Response(new Uint8Array(book),{headers:{
         ...privateHeaders, "Content-Type":body.intent === "docx" ? "application/vnd.openxmlformats-officedocument.wordprocessingml.document" : "application/epub+zip",
         "Content-Disposition":`attachment; filename="${file}.${body.intent}"`,
+        "X-DrashX-Export-Warnings":encodeNotices(checks),
       }});
     }
     const printed = sectionsForPrint(project,options), listed = bibliographyNotice(printed,options,sources);
