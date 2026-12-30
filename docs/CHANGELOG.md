@@ -2,6 +2,11 @@
 
 Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [ROADMAP.md](ROADMAP.md) and the linked milestone specs. This log separates production releases from work that still needs a release or follow-up. Add entries newest first, with PR links, what changed, and how it was verified. Do not include private deployment credentials or user data.
 
+## Not yet released
+
+### Google reads the right address for every page
+Branch `claude/google-canonical-head` (#823, AUS-262). No migration or flag. Chapter and verse pages sent Google their canonical address in the page body, where Google does not accept it; Bing already got it in the head. `next.config.ts` now adds Googlebot to the crawlers that receive titles, descriptions and canonical addresses in the head. Readers' pages do not change. `npx tsx scripts/verify-crawler-head.mjs` checks 16 public pages for both crawlers. After release, use "Validate fix" in Search Console for "Duplicate without user-selected canonical".
+
 ## Not yet released (next consolidated candidate)
 
 ### Book and collection pages have their own titles for search engines
