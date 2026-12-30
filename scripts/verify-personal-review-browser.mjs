@@ -225,6 +225,7 @@ if(sectionLanguageFixture||sectionLanguageLegacyFixture){
  await q("insert into public.section_texts(section_id,language_code,direction,body) values($1,'ar','rtl','العربية اختبار'),($2,'ar','rtl','نص ثان'),($3,'grc','ltr','λόγος'),($3,'en-us','ltr','Sample English'),($4,'grc','ltr','ἄνθρωπος'),($4,'es-mx','ltr','Texto')",[arabicFirst.id,second.id,gFirst.id,gSecond.id]);
 }
 const coverageOnly=process.env.DRASHX_COVERAGE_ONLY==="1";
+const coveragePaletteOnly=process.env.DRASHX_COVERAGE_PALETTE_ONLY==="1";
 if(coverageOnly){
  const source=JSON.parse(await readFile("data/texts/tanakh/genesis.json","utf8")).verses.filter(v=>v.chapter===1);
  await q("update public.verses set original_text=$1 where id=$2",[source[0].original,verse.id]);
@@ -2951,10 +2952,18 @@ try{
    return page.getByRole("dialog",{name:"Reader options",exact:true});
   };
   for(const width of process.env.DRASHX_REVIEW_WIDTH?[Number(process.env.DRASHX_REVIEW_WIDTH)]:[320,390,768,1280]){
+   if(coveragePaletteOnly&&width===390){
+    const {DEFAULT_READER_PREFS}=await import("../lib/reader-prefs.ts");
+    await q("update public.profiles set reader_prefs=$1::jsonb where id=$2",[JSON.stringify({...DEFAULT_READER_PREFS,coverage:{showCommentary:true,showTranslation:true,commentaryColor:"cyan",translationColor:"teal"}}),owner]);
+   }
    const context=await make(owner,width),page=await context.newPage();
    await page.goto(source);
    const c1=line(page,1,"commentary"),c2=line(page,2,"commentary"),c4=line(page,4,"commentary"),t2=line(page,2,"translation"),t3=line(page,3,"translation");
    await c1.waitFor();
+   if(coveragePaletteOnly&&width===390){
+    await page.waitForFunction(()=>document.querySelector('[id="Gen.1.2"] [data-verse-coverage="translation"]')?.getAttribute("data-coverage-color")==="teal");
+    assert.equal(await c1.getAttribute("data-coverage-color"),"blue","legacy collision migrates only cyan to pastel blue");
+   }
    const [b1,b2,b4,tb2,tb3]=await Promise.all([c1,c2,c4,t2,t3].map(l=>l.boundingBox()));
    assert(b1&&b2&&b4&&tb2&&tb3);
    assert.equal(b1.width,2);assert.equal(tb2.width,2);
@@ -2972,12 +2981,19 @@ try{
    const palette=options.locator('[data-coverage-palette="commentary"]');
    const translationPalette=options.locator('[data-coverage-palette="translation"]');
    assert.equal(await palette.getByRole("button",{name:/^Commentary color: /}).count(),13);
+   const expectedGroups=[...Array(5).fill("bright"),...Array(5).fill("pastel"),...Array(3).fill("gray")];
+   for(const lane of [palette,translationPalette]){
+    assert.deepEqual(await lane.locator("button[data-coverage-group]").evaluateAll(els=>els.map(e=>e.dataset.coverageGroup)),expectedGroups);
+    assert.equal(await lane.locator(".dx-coverage-swatch").count(),13);
+    assert(await lane.locator(".dx-coverage-swatch").evaluateAll(els=>els.every(e=>getComputedStyle(e).borderTopWidth==="1px")));
+   }
+
    const selectedSwatch=palette.locator('button[aria-pressed="true"] [data-coverage-color]');
    assert.equal(await selectedSwatch.getAttribute("data-coverage-color"),await c1.getAttribute("data-coverage-color"));
    await page.waitForFunction(()=>{const el=document.querySelector('[data-coverage-palette="commentary"] button[aria-pressed="true"]');if(!el)return false;const a=el.getBoundingClientRect(),b=el.parentElement.getBoundingClientRect();return a.left>=b.left-1&&a.right<=b.right+1;});
-   await palette.getByRole("button",{name:"Commentary color: Blue",exact:true}).click();
-   await translationPalette.getByRole("button",{name:"Translation color: Slate gray",exact:true}).click();
-   assert.equal(await palette.getByRole("button",{name:"Commentary color: Blue",exact:true}).getAttribute("aria-pressed"),"true");
+   await palette.getByRole("button",{name:"Commentary color: Pastel blue",exact:true}).click();
+   await translationPalette.getByRole("button",{name:"Translation color: Medium gray",exact:true}).click();
+   assert.equal(await palette.getByRole("button",{name:"Commentary color: Pastel blue",exact:true}).getAttribute("aria-pressed"),"true");
    const defaultBlue=await c1.evaluate(e=>getComputedStyle(e).backgroundColor);
    if(process.env.DRASHX_COVERAGE_SHOT_DIR){
     const paletteBlock=options.locator("fieldset").filter({has:page.getByRole("switch",{name:"Commentary coverage"})});
@@ -2994,26 +3010,47 @@ try{
    assert.equal(await c1.getAttribute("data-coverage-color"),"magenta");
    assert.equal(await palette.getByRole("button",{name:"Commentary color: Magenta",exact:true}).getAttribute("aria-pressed"),"true");
    assert.equal(await translationPalette.getByRole("button",{name:/^Translation color: /}).count(),13);
-   assert.equal(await translationPalette.getByRole("button",{name:"Translation color: Slate gray",exact:true}).getAttribute("aria-pressed"),"true");
+   assert.equal(await translationPalette.getByRole("button",{name:"Translation color: Medium gray",exact:true}).getAttribute("aria-pressed"),"true");
    await translationPalette.getByRole("button",{name:"Translation color: Magenta",exact:true}).click();
    assert.equal(await t2.getAttribute("data-coverage-color"),"magenta");
    assert.equal(await c1.getAttribute("data-coverage-color"),"slate");
-   await palette.getByRole("button",{name:"Commentary color: Blue",exact:true}).click();
-   await translationPalette.getByRole("button",{name:"Translation color: Slate gray",exact:true}).click();
+   await palette.getByRole("button",{name:"Commentary color: Pastel blue",exact:true}).click();
+   await translationPalette.getByRole("button",{name:"Translation color: Medium gray",exact:true}).click();
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await options.getByRole("button",{name:"Dark",exact:true}).click();
    await page.locator("html.dark").waitFor();
    assert.notEqual(await c1.evaluate(e=>getComputedStyle(e).backgroundColor),defaultBlue);
-   await options.getByRole("button",{name:"Commentary color: Teal",exact:true}).click();
+   await options.getByRole("button",{name:"Commentary color: Pastel mint",exact:true}).click();
    assert.equal(await c1.getAttribute("data-coverage-color"),"teal");
    await options.getByRole("switch",{name:"Edited translation coverage"}).click();
    await t2.waitFor({state:"detached"});assert.equal(await c1.count(),1);
    await options.getByRole("switch",{name:"Edited translation coverage"}).click();await t2.waitFor();
-   await options.getByRole("button",{name:"Commentary color: Blue",exact:true}).click();
+   await options.getByRole("button",{name:"Commentary color: Pastel blue",exact:true}).click();
    assert.equal(await c1.getAttribute("data-coverage-color"),"blue");
    await options.getByRole("button",{name:"Light",exact:true}).click();
-   await options.getByRole("button",{name:"Close options"}).click();
-   if(width===1280){
+   if(coveragePaletteOnly){
+    await palette.getByRole("button",{name:"Commentary color: Light gray",exact:true}).click();
+    await translationPalette.getByRole("button",{name:"Translation color: Dark gray",exact:true}).click();
+    assert.equal(await c1.getAttribute("data-coverage-color"),"light-gray");
+    assert.equal(await t2.getAttribute("data-coverage-color"),"dark-gray");
+    let prefs;
+    for(let i=0;i<30;i++){
+     prefs=(await serial(()=>first("select reader_prefs from public.profiles where id=$1",[owner])))?.reader_prefs?.coverage;
+     if(prefs?.commentaryColor==="light-gray"&&prefs?.translationColor==="dark-gray")break;
+     await sleep(200);
+    }
+    assert.deepEqual(prefs,{showCommentary:true,showTranslation:true,commentaryColor:"light-gray",translationColor:"dark-gray"});
+    await options.getByRole("button",{name:"Close options"}).click();await page.goto(source);
+    await c1.waitFor();await page.waitForFunction(()=>document.querySelector('[id="Gen.1.1"] [data-verse-coverage="commentary"]')?.getAttribute("data-coverage-color")==="light-gray");
+    assert.equal(await t2.getAttribute("data-coverage-color"),"dark-gray");
+    const restored=await openSettings(page,width);
+    assert.equal(await restored.getByRole("button",{name:"Commentary color: Light gray",exact:true}).getAttribute("aria-pressed"),"true");
+    assert.equal(await restored.getByRole("button",{name:"Translation color: Dark gray",exact:true}).getAttribute("aria-pressed"),"true");
+    await restored.getByRole("button",{name:"Commentary color: Pastel blue",exact:true}).click();
+    await restored.getByRole("button",{name:"Translation color: Medium gray",exact:true}).click();
+    await restored.getByRole("button",{name:"Close options"}).click();
+   }else await options.getByRole("button",{name:"Close options"}).click();
+   if(width===1280&&!coveragePaletteOnly){
     const r=row(page,3),edit=r.getByRole("button",{name:"Edit translation for Genesis 1:3",exact:true});
     await r.hover();await edit.click();
     const reset=page.getByRole("button",{name:"Reset to base English",exact:true});

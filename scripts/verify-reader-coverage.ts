@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {chooseCoverageColor,COVERAGE_COLORS,DEFAULT_COVERAGE,parseCoverage,readCoverage,resolveCoverageColor,decodeReaderReceiptIds,decodeReaderUnreadRows,readerAttentionState} from "../lib/reader-coverage";
+import {chooseCoverageColor,COVERAGE_COLORS,COVERAGE_GROUPS,DEFAULT_COVERAGE,parseCoverage,readCoverage,resolveCoverageColor,decodeReaderReceiptIds,decodeReaderUnreadRows,readerAttentionState} from "../lib/reader-coverage";
 import {DEFAULT_READER_PREFS,parseReaderPrefsInput,readerPrefsFromStored} from "../lib/reader-prefs";
 assert.deepEqual(readCoverage(null),DEFAULT_COVERAGE);
 assert.deepEqual(parseCoverage(DEFAULT_COVERAGE),DEFAULT_COVERAGE);
@@ -11,8 +11,9 @@ assert.deepEqual(chooseCoverageColor(swapped,"commentary","default"),DEFAULT_COV
 const legacyColors={...DEFAULT_COVERAGE,commentaryColor:"teal",translationColor:"slate"};
 assert.deepEqual(parseCoverage(legacyColors),legacyColors);
 assert.equal(COVERAGE_COLORS.length,13);
-const vibrant=["crimson","orange","emerald","cyan","cobalt","purple","magenta","lime"] as const;
-for(const color of vibrant){
+assert.deepEqual(COVERAGE_GROUPS.map(group=>[group.id,group.colors.length]),[["bright",5],["pastel",5],["gray",3]]);
+assert.equal(new Set(COVERAGE_COLORS).size,13);
+for(const color of COVERAGE_COLORS.filter(color=>color!=="blue"&&color!=="slate")){
  const prefs=chooseCoverageColor(DEFAULT_COVERAGE,"commentary",color);
  assert.equal(prefs.commentaryColor,color);
  assert.deepEqual(parseCoverage(prefs),prefs);
@@ -22,6 +23,30 @@ for(const color of vibrant){
  assert.deepEqual(parseCoverage(swapped),swapped);
 }
 
+// Every valid legacy pair (including default and explicit aliases) migrates
+// without losing a lane or converting to an unknown color.
+const oldChoices=["default","blue","slate","crimson","orange","emerald","cyan","cobalt","purple","magenta","lime","teal","violet","gold"] as const;
+const retired=["cyan","lime","purple"];
+for(const commentaryColor of oldChoices)for(const translationColor of oldChoices){
+ const input={...DEFAULT_COVERAGE,commentaryColor,translationColor,showCommentary:false};
+ const equalOld=(commentaryColor==="default"?"blue":commentaryColor)===(translationColor==="default"?"slate":translationColor);
+ const parsed=parseCoverage(input);
+ if(equalOld){assert.equal(parsed,null);continue;}
+ assert(parsed,JSON.stringify(input));
+ assert.equal(parsed.showCommentary,false);
+ assert.equal(parsed.showTranslation,true);
+ assert.deepEqual(readCoverage(input),parsed);
+ assert.deepEqual(parseCoverage(parsed),parsed);
+ assert.notEqual(resolveCoverageColor("commentary",parsed.commentaryColor),resolveCoverageColor("translation",parsed.translationColor));
+ if(!retired.includes(commentaryColor))assert.equal(parsed.commentaryColor,commentaryColor);
+ if(!retired.includes(translationColor))assert.equal(parsed.translationColor,translationColor);
+}
+assert.deepEqual(parseCoverage({...DEFAULT_COVERAGE,commentaryColor:"teal",translationColor:"cyan"}),{...DEFAULT_COVERAGE,commentaryColor:"teal",translationColor:"blue"});
+assert.deepEqual(parseCoverage({...DEFAULT_COVERAGE,commentaryColor:"purple",translationColor:"violet"}),{...DEFAULT_COVERAGE,commentaryColor:"magenta",translationColor:"violet"});
+for(const commentaryColor of COVERAGE_COLORS)for(const translationColor of COVERAGE_COLORS){
+ const input={...DEFAULT_COVERAGE,commentaryColor,translationColor};
+ assert.deepEqual(parseCoverage(input),commentaryColor===translationColor?null:input);
+}
 assert.deepEqual(chooseCoverageColor(DEFAULT_COVERAGE,"commentary","slate"),{...DEFAULT_COVERAGE,commentaryColor:"slate",translationColor:"blue"});
 assert.deepEqual(chooseCoverageColor(DEFAULT_COVERAGE,"translation","teal"),{...DEFAULT_COVERAGE,translationColor:"teal"});
 assert.equal(parseCoverage({...DEFAULT_COVERAGE,translationColor:"blue"}),null);
@@ -42,6 +67,7 @@ const color=(theme:string,name:string)=>{const match=theme.match(new RegExp("--"
 const luminance=(hex:string)=>{const rgb=hex.slice(1).match(/../g)!.map(part=>parseInt(part,16)/255).map(c=>c<=0.04045?c/12.92:((c+0.055)/1.055)**2.4);return rgb[0]*0.2126+rgb[1]*0.7152+rgb[2]*0.0722;};
 for(const theme of themes)for(const choice of COVERAGE_COLORS)for(const surface of ["bg-canvas","highlight-selection","md-sys-color-dialog-surface"]){
  const fg=luminance(color(theme,"coverage-"+choice)),bg=luminance(color(theme,surface));
+ assert.match(color(theme,"coverage-swatch-"+choice),/^#[0-9a-f]{6}$/i);
  assert((Math.max(fg,bg)+0.05)/(Math.min(fg,bg)+0.05)>=3,choice+" on "+surface);
 }
 console.log("All 13 coverage colors retain 3:1 contrast on normal and selected light/dark/sepia surfaces.");
