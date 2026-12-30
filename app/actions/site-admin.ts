@@ -29,3 +29,18 @@ export async function setVip(username: string, vip: boolean): Promise<{ ok?: tru
   revalidatePath("/admin"); revalidatePath(`/people/${handle}`);
   return { ok: true };
 }
+
+/** Exact canonical username only. Classification is private and changes reports, not access. */
+export async function setInternalAccount(username:string,internal:boolean):Promise<{ok?:true;error?:string}>{
+ const failed={error:"That did not work. Refresh and try again."};
+ if(typeof username!=="string"||typeof internal!=="boolean")return failed;
+ const handle=username.trim().replace(/^@/,"").toLowerCase();
+ if(!usernameShape.test(handle))return {error:"Enter an exact username."};
+ const {supabase,user}=await currentUser();
+ if(!supabase||!user)return failed;
+ const {data,error}=await supabase.rpc("admin_set_internal_account",{p_handle:handle,p_internal:internal});
+ if(error)return failed;
+ if(data!==true)return {error:"Nobody has that exact username."};
+ revalidatePath("/admin");
+ return {ok:true};
+}
