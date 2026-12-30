@@ -118,7 +118,7 @@ try {
   await c.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());await c.addCookies([{name:'sb-127-auth-token',value:session(jewish),url:base}]);
   const p=await c.newPage();p.setDefaultTimeout(20000);const errors=[];p.on('pageerror',e=>errors.push(e.message));
   await p.goto(base+'/projects/search-fixture/maps');await p.getByRole('heading',{name:'Project maps'}).waitFor();
-  await p.getByRole('button',{name:'New map'}).click();await p.getByLabel('Map title').fill('Private map α');
+  assert.equal(await p.getByRole('heading',{name:/^Points|Travel routes/}).count(),0,'no headings for an empty list');await p.getByRole('button',{name:'New map',exact:true}).click();assert(await p.getByLabel('Map title').evaluate(e=>e===document.activeElement),'the title takes focus');await p.getByRole('button',{name:'Cancel',exact:true}).click();await p.waitForFunction(()=>document.activeElement?.getAttribute('aria-label')==='New map');await p.getByRole('button',{name:'New map',exact:true}).click();await p.getByLabel('Map title').fill('Private map α');
   await p.getByRole('searchbox',{name:'Find a place'}).fill('Capernaum');await p.getByRole('button',{name:'Add all shown candidates'}).click();
   assert(await p.getByRole('heading',{name:'Points (2)',exact:true}).count());
   await p.getByText('Add by coordinates',{exact:true}).click();await p.locator('details').filter({has:p.getByText('Add by coordinates',{exact:true})}).getByLabel('Label',{exact:true}).fill('My candidate');await p.getByLabel('Latitude',{exact:true}).fill('31.5');await p.getByLabel('Longitude',{exact:true}).fill('35.2');await p.getByRole('button',{name:'Add point',exact:true}).click();
@@ -137,7 +137,7 @@ try {
   const vb=await svg.getAttribute('viewBox');
   if(width<768){await svg.scrollIntoViewIfNeeded();const box=await svg.boundingBox();const client=await c.newCDPSession(p);const x=box.x+box.width/2,y=box.y+box.height/2;await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x-15,y,id:1},{x:x+15,y,id:2}]});await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-35,y,id:1},{x:x+35,y,id:2}]});await client.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});assert.notEqual(await svg.getAttribute('viewBox'),vb);await svg.focus();await p.keyboard.press('0');}
   await svg.focus();await p.keyboard.press('+');assert.notEqual(await svg.getAttribute('viewBox'),vb);await p.keyboard.press('0');
-  await p.getByRole('button',{name:'Save map'}).click();await p.getByText('Map saved',{exact:true}).waitFor();assert.equal(maps.length,1);assert.equal(maps[0].document.routes.length,1);assert.equal(maps[0].document.display,'labels');
+  await p.getByRole('button',{name:'Save map'}).click();await p.getByText('Map saved',{exact:true}).waitFor();await p.waitForFunction(()=>document.activeElement?.getAttribute('aria-label')==='Edit map');assert.equal(maps.length,1);assert.equal(maps[0].document.routes.length,1);assert.equal(maps[0].document.display,'labels');
   await p.reload();await p.getByRole('button',{name:'Edit map'}).waitFor();assert.equal(await p.getByRole('heading',{name:'Points (2)',exact:true}).count(),1);
   await p.getByRole('button',{name:'Duplicate'}).click();await p.getByRole('button',{name:'Save map'}).click();await p.getByText('Map saved',{exact:true}).waitFor();assert.equal(maps.length,2);
   await p.getByRole('button',{name:'Delete',exact:true}).click();await p.getByRole('dialog').waitFor();await p.keyboard.press('Escape');assert.equal(maps.length,2);await p.getByRole('button',{name:'Delete',exact:true}).click();await p.getByRole('dialog').getByRole('button',{name:'Delete map'}).click();await p.getByText('Map deleted',{exact:true}).waitFor();assert.equal(maps.length,1);
@@ -156,7 +156,7 @@ try {
   assert.equal(await p.locator('svg[data-zoom] [data-added]').count(),2,'both stay on the map');
   await added.getByRole('button',{name:'Remove Capernaum: Tell Hum'}).click();await added.getByText('Added places (1)').waitFor();await added.getByRole('button',{name:'Undo'}).click();await added.getByText('Added places (2)').waitFor();
   // Signed out: nothing is lost by signing in.
-  await added.getByRole('button',{name:'Save to project'}).click();const dialog=p.getByRole('dialog',{name:'Save to project'});assert.match(await dialog.getByRole('link',{name:'Sign in'}).getAttribute('href'),/next=\/research\/maps-timelines/);await p.keyboard.press('Escape');await dialog.waitFor({state:'detached'});
+  await added.getByRole('button',{name:'Save to project'}).click();const dialog=p.getByRole('dialog',{name:'Save to project'});assert.match(await dialog.getByRole('link',{name:'Sign in'}).getAttribute('href'),/next=\/research\/maps$/);await p.keyboard.press('Escape');await dialog.waitFor({state:'detached'});
   await c.addCookies([{name:'sb-127-auth-token',value:session(jewish),url:base}]);await p.reload();await added.getByText('Added places (2)').waitFor();
   await added.getByRole('button',{name:'Save to project'}).click();await dialog.getByRole('combobox',{name:'Project'}).waitFor();
   assert.equal(await dialog.getByRole('button',{name:'Save map'}).isDisabled(),true);await dialog.getByLabel('Map name').fill('Galilee');

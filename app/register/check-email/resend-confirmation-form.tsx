@@ -8,9 +8,9 @@ import { authenticationButtonClass, accountControlClass } from "@/app/components
 import { StatusNotice } from "@/app/components/status-notice";
 import type { ConfirmationResendResult } from "@/lib/confirmation-resend";
 
-export function ResendConfirmationForm({next}:{next:string}) {
+export function ResendConfirmationForm({next, initialEmail = ""}:{next:string; initialEmail?:string}) {
   const [result, submit, pending] = useActionState<ConfirmationResendResult,FormData>(resendConfirmation,"idle");
-  const [email,setEmail]=useState("");
+  const [email,setEmail]=useState(initialEmail);
   const [wait,setWait]=useState(0);
   const [deadline,setDeadline]=useState(0);
   useEffect(()=>{
@@ -21,7 +21,7 @@ export function ResendConfirmationForm({next}:{next:string}) {
   },[deadline]);
   return <details className="group w-full">
     <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-xl text-sm font-medium text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">
-      <Mail aria-hidden="true" className="size-4"/> Didn’t receive the email?
+      <Mail aria-hidden="true" className="size-4"/> {initialEmail ? "Resend confirmation email" : "Didn’t receive the email?"}
       <ChevronDown aria-hidden="true" className="ml-auto size-4 group-open:rotate-180"/>
     </summary>
     <form action={submit} className="flex flex-col gap-3 pt-2" onSubmit={event=>{if(pending||wait>0)event.preventDefault();else {setEmail(String(new FormData(event.currentTarget).get("email")??""));setWait(60);setDeadline(Date.now()+60000);}}}>

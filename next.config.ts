@@ -1,5 +1,5 @@
 import type { NextConfig } from "next";
-import { nonIndexableRoutes } from "./lib/indexing-routes";
+import { nonIndexableRoutes, researchVariantHeaders } from "./lib/indexing-routes";
 import { browserSecurityHeaders } from "./lib/security-headers.mjs";
 
 const nextConfig: NextConfig = {
@@ -24,6 +24,7 @@ const nextConfig: NextConfig = {
       {source:"/published-projects/:rest*",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"}]},
       {source:"/shared-works/:rest*",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"},{key:"X-Robots-Tag",value:"noindex, nofollow"},{key:"Referrer-Policy",value:"no-referrer"}]},
       {source:"/api/shared-works/:rest*",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"},{key:"X-Robots-Tag",value:"noindex, nofollow"},{key:"Referrer-Policy",value:"no-referrer"}]},
+      ...researchVariantHeaders,
       ...nonIndexableRoutes.map((path) => ({
         source: `${path}/:rest*`,
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
