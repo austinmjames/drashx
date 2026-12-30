@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {historicalEvents} from "../lib/research-timelines";
-import {TIMELINE_TAGS,eventInventoryIssues,type EventInventory,type TimelineTag} from "../lib/event-inventory";
+import {eventInventoryIssues,type EventInventory} from "../lib/event-inventory";
 import {readTimelineAddress,writeTimelineAddress} from "../lib/timeline-filter-address";
-import {eventDate,everyEvent,filtersOn,findEvents,linkDates,hebrewYears,inDateOrder,inventoryEvents,nearestEvent,parseYear,timelineTimes,timelineAvailableTags,timelineAvailableTraditions,worldHistory,timelineLongDetail,timelineDateBases,type TimelineEvent} from "../lib/timeline-search";
+import {eventDate,everyEvent,filtersOn,findEvents,linkDates,hebrewYears,inDateOrder,inventoryEvents,nearestEvent,parseYear,timelineTimes,timelineAvailableRegions,timelineAvailableTypes,timelineAvailableTraditions,worldHistory,timelineLongDetail,timelineDateBases,type TimelineEvent} from "../lib/timeline-search";
+import {regionNames,timelineEventTypes,timelineFacets,timelineRegions,type TimelineEventType,type TimelineFacetData,type TimelineRegion} from "../lib/timeline-facets";
 import {timelineEventKind,timelineEventKindLabels} from "../lib/timeline-event-kind";
 import {openingTradition} from "../lib/timeline-religion";
 const inventory=inventoryEvents(JSON.parse(readFileSync("data/research/event-inventory.json","utf8")) as EventInventory);
@@ -54,22 +55,22 @@ for(const time of timelineTimes){const found=findEvents(all,"",{...everyEvent,ti
 assert.equal(new Set(timelineTimes.flatMap(t=>findEvents(all,"",{...everyEvent,time:t.value}).map(e=>e.id))).size,all.filter(e=>e.startYear!==null).length,"every dated event has a time");
 assert(findEvents(all,"",{...everyEvent,beliefs:false}).every(e=>!("theology" in e&&e.theology))&&all.some(e=>"theology" in e&&e.theology));
 assert.equal(filtersOn(everyEvent),0);assert.equal(filtersOn({...everyEvent,traditions:["Jewish"],time:"bce",beliefs:false}),3);
-// Any of the picked religions and any of the picked categories; both together narrow (#724).
-{const ids=(traditions:string[],tags:readonly TimelineTag[]=[])=>new Set(findEvents(all,"",{...everyEvent,traditions,tags}).map(e=>e.id)),jewish=ids(["Jewish"]),islamic=ids(["Islamic"]),world=ids([worldHistory]),both=ids(["Islamic","Jewish"]);
+// Any of the picked religions and any of the picked types; both together narrow (#724).
+{const ids=(traditions:string[],types:readonly TimelineEventType[]=[])=>new Set(findEvents(all,"",{...everyEvent,traditions,types}).map(e=>e.id)),jewish=ids(["Jewish"]),islamic=ids(["Islamic"]),world=ids([worldHistory]),both=ids(["Islamic","Jewish"]);
  assert.deepEqual(both,new Set(all.filter(e=>jewish.has(e.id)||islamic.has(e.id)).map(e=>e.id)));assert(both.size===jewish.size+islamic.size&&islamic.size>0);
  assert(world.size>0&&all.filter(e=>world.has(e.id)).every(e=>e.tradition===null));assert.equal(ids(timelineAvailableTraditions(all)).size,all.length,"every religion and world history is everything");
  assert.deepEqual(timelineAvailableTraditions(all).at(-1),worldHistory);assert.equal(filtersOn({...everyEvent,traditions:["Jewish","Islamic"]}),1);}
-{const tagged=all.map((e,i)=>({...e,tags:i%3===0?["birth" as const]:i%3===1?["law" as const,"death" as const]:[]})),count=(tags:readonly TimelineTag[],traditions:string[]=[])=>findEvents(tagged,"",{...everyEvent,tags,traditions}).length;
- assert.equal(count(["birth","law"]),count(["birth"])+count(["law"]));assert.equal(count(["law","death"]),count(["law"]),"an event with both is shown once");
- assert.equal(count(["birth"],["Islamic"]),tagged.filter(e=>e.tradition==="Islamic"&&e.tags.some(tag=>tag==="birth")).length);}
+{const typed=all.map((e,i)=>({...e,types:i%3===0?["people" as const]:i%3===1?["politics" as const,"literature" as const]:[]})),count=(types:readonly TimelineEventType[],traditions:string[]=[])=>findEvents(typed,"",{...everyEvent,types,traditions}).length;
+ assert.equal(count(["people","politics"]),count(["people"])+count(["politics"]));assert.equal(count(["politics","literature"]),count(["politics"]),"an event with both is shown once");
+ assert.equal(count(["people"],["Islamic"]),typed.filter(e=>e.tradition==="Islamic"&&e.types.some(type=>type==="people")).length);}
 // The address keeps the choices, leaves out usual settings and ignores what it does not know.
-{const traditions=timelineAvailableTraditions(all),available=(opening:string[]=[])=>({traditions,tags:TIMELINE_TAGS,opening}),read=(text:string,opening?:string[])=>readTimelineAddress(new URLSearchParams(text),available(opening));
- const start=read("");assert.deepEqual(start,{...everyEvent,calendar:"common"});assert.equal(writeTimelineAddress("?view=timeline",start,[]),"?view=timeline");assert.equal(writeTimelineAddress("",start,[]),"");
- const view={...start,traditions:["Jewish","Latter-day Saint",worldHistory].filter(name=>traditions.includes(name)),tags:["birth","military & conflict","science & tech"] as const,time:"early",dates:"jewish" as const,beliefs:false,calendar:"hebrew" as const};
- const text=writeTimelineAddress("?view=timeline&religion=old",view,[]);assert.match(text,/^\?view=timeline&religion=jewish,/u);assert.match(text,/type=birth,military-conflict,science-tech/u);assert.deepEqual(read(text),view);
- assert.deepEqual(read("",["Jewish"]).traditions,["Jewish"]);assert.equal(writeTimelineAddress("",{...start,traditions:["Jewish"]},["Jewish"]),"");
- const cleared=writeTimelineAddress("",start,["Jewish"]);assert.equal(cleared,"?religion=all");assert.deepEqual(read(cleared,["Jewish"]).traditions,[]);
- for(const odd of ["religion=nonsense&type=__proto__&time=x&dates=x&calendar=x&beliefs=x","religion=&type=,"])assert.deepEqual(read(odd),start);
+{const traditions=timelineAvailableTraditions(all),available=(opening:string[]=[])=>({traditions,regions:timelineRegions.map(({id})=>id).filter(id=>id!=="elam"),types:timelineEventTypes.map(({id})=>id),opening}),read=(text:string,opening?:string[])=>readTimelineAddress(new URLSearchParams(text),available(opening));
+ const start=read("");assert.deepEqual(start,{...everyEvent,calendar:"common"});assert.equal(writeTimelineAddress("?view=timeline",start,available()),"?view=timeline");assert.equal(writeTimelineAddress("",start,available()),"");
+ const view={...start,traditions:["Jewish","Latter-day Saint",worldHistory].filter(name=>traditions.includes(name)),regions:["judea","babylonia","persia","china"] as const,types:["people","politics","science"] as const,time:"early",dates:"jewish" as const,beliefs:false,calendar:"hebrew" as const};
+ const text=writeTimelineAddress("?view=timeline&religion=old",view,available());assert.match(text,/^\?view=timeline&religion=jewish,/u);assert.match(text,/region=judea,mesopotamia,china&type=people,politics,science/u,"a whole group is one name");assert.deepEqual(read(text),view);
+ assert.deepEqual(read("",["Jewish"]).traditions,["Jewish"]);assert.equal(writeTimelineAddress("",{...start,traditions:["Jewish"]},available(["Jewish"])),"");
+ const cleared=writeTimelineAddress("",start,available(["Jewish"]));assert.equal(cleared,"?religion=all");assert.deepEqual(read(cleared,["Jewish"]).traditions,[]);
+ for(const odd of ["religion=nonsense&type=__proto__&time=x&dates=x&calendar=x&beliefs=x","religion=&type=,&region=,","region=elam,nowhere,__proto__"])assert.deepEqual(read(odd),start);
  assert.deepEqual(read("religion=nonsense",["Jewish"]).traditions,["Jewish"]);}
 // The timeline opens on the project's religion, then the reader's, then everything.
 {const known=["Jewish","Christian","Islamic"],opens=(x:Parameters<typeof openingTradition>[0],list=known)=>openingTradition(x,list);
@@ -89,13 +90,20 @@ const projected=inventoryEvents(fixture);assert.equal(projected[0].detail,fixtur
 assert.equal(timelineLongDetail(projected[0]),fixture.events[0].detail);
 assert.equal(timelineLongDetail({...projected[0],detail:" Short summary. "}),null);
 assert.equal(timelineLongDetail({...projected[0],detail:undefined}),null);
-assert.deepEqual(timelineAvailableTags(projected),["science & tech","cultural & social"]);
 assert.equal(findEvents(projected,"manuscript").length,1);
 assert.equal(findEvents(projected,"science").length,1);
-assert.equal(findEvents(projected,"",{...everyEvent,tags:["science & tech"]}).length,1);
-assert.equal(findEvents(projected,"",{...everyEvent,tags:["birth"]}).length,0);
-assert.equal(filtersOn({...everyEvent,tags:["science & tech"]}),1);
-assert.deepEqual(timelineAvailableTags(all),[]);
+// Regions and types (AUS-279): every event has a type, every stated place is either in a region or listed as unplaced.
+{const data=JSON.parse(readFileSync("data/research/timeline-facets.json","utf8")) as TimelineFacetData,regionIds=new Set<string>(timelineRegions.map(({id})=>id)),typeIds=new Set<string>(timelineEventTypes.map(({id})=>id));
+ assert(Object.values(data.regions).concat(Object.values(data.places)).flat().every(id=>regionIds.has(id))&&Object.values(data.types).flat().every(id=>typeIds.has(id)));
+ const files=["event-inventory","jewish-events","jewish-events-2","jewish-events-3","jewish-events-4","jewish-events-5","jewish-events-6","historical-kings","kings-and-prophets","christian-events","islamic-events","latter-day-saint-events","church-history-events","world-history-events"],shown=[...historicalEvents.map(e=>({id:e.id as string,placeName:null,tags:undefined})),...files.flatMap(name=>inventoryEvents(JSON.parse(readFileSync(`data/research/${name}.json`,"utf8")) as EventInventory))],faceted=shown.map(e=>({...e,...timelineFacets(e,data)}));
+ for(const e of faceted){assert(e.types.length,`${e.id}: no type`);assert(e.regions.length||!e.placeName||data.unplaced.includes(e.placeName),`${e.id}: ${e.placeName} is in no region`);}
+ const ids=new Set(shown.map(e=>e.id)),places=new Set(shown.map(e=>e.placeName));assert(Object.keys(data.types).concat(Object.keys(data.regions)).every(id=>ids.has(id)));assert(data.unplaced.concat(Object.keys(data.places)).every(name=>places.has(name)),"no leftover places");
+ const events=faceted.filter(e=>"title" in e) as unknown as TimelineEvent[],count=(regions:TimelineRegion[],types:TimelineEventType[]=[],traditions:string[]=[])=>findEvents(events,"",{...everyEvent,regions,types,traditions}).length;
+ assert(count(["judea"])>80&&count(["egypt"])>10);assert(count(["judea","egypt"])>=Math.max(count(["judea"]),count(["egypt"]))&&count(["judea"],["literature"])<count(["judea"])&&count(["judea"],["literature"],["Christian"])<=count(["judea"],["literature"]));
+ assert.deepEqual(timelineAvailableRegions(events),timelineRegions.map(({id})=>id));assert(!timelineAvailableTypes(events).includes("archaeology"),"offered once an event has it");
+ // One event may be in several places and of several types; reviewed categories come first.
+ assert.deepEqual(timelineFacets({id:"x",placeName:"Bethel and Dan",tags:["law","death"]},data),{regions:["judea","galilee"],types:["people","politics"]});assert.deepEqual(timelineFacets({id:"__proto__",placeName:"constructor"},data),{regions:[],types:[]});
+ assert.deepEqual(regionNames(["babylonia","persia","elam","egypt"],timelineRegions.map(({id})=>id)).map(({label})=>label),["Mesopotamia and Persia","Egypt"]);}
 assert.equal(timelineEventKind("A new method",["science & tech"]),"science");
 assert.equal(timelineEventKind("A new law",["law"]),"law");
 assert.equal(timelineEventKind("An unknown event",["disasters & crisis"]),"crisis");

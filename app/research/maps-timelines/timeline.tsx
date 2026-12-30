@@ -1,20 +1,22 @@
 "use client";
 import Link from "next/link";
 import {useEffect,useRef,useState} from "react";
-import {ArrowRight,Plus,ChevronDown,ChevronRight,ExternalLink,MapPin,Baby,Skull,Flag,Shield,CircleX,Crown,ScrollText,MessageSquare,BookOpen,UsersRound,Footprints,Hammer,Dot,Landmark,Coins,Lightbulb,BookMarked,TriangleAlert,Handshake} from "lucide-react";
+import {ArrowRight,Plus,ChevronDown,ChevronRight,ExternalLink,MapPin,Baby,Skull,Flag,Shield,CircleX,Crown,ScrollText,MessageSquare,BookOpen,UsersRound,Footprints,Hammer,Dot,Landmark,Coins,Lightbulb,BookMarked,TriangleAlert,Handshake,X} from "lucide-react";
 import {SearchField} from "@/app/components/search-field";
 import {actionButtonClass} from "@/app/components/action-button";
 import {ModalDialog} from "@/app/components/modal-dialog";
 import {semanticIcons} from "@/app/components/semantic-icons";
 import {Switch} from "@/app/components/switch";
 import {ChoiceChips} from "@/app/components/choice-chips";
+import {ChoiceTree} from "@/app/components/choice-tree";
+import {segmentClass} from "@/app/components/segment-class";
 import {SelectMenu} from "@/app/components/select-menu";
 import {StatusLine} from "@/app/components/status-line";
 import {entityHref} from "@/lib/research-entities";
 import type {MapPlace} from "@/lib/research-maps";
-import {timelineTagLabels,type TimelineTag} from "@/lib/event-inventory";
+import {regionNames,timelineEventTypes,timelineRegionGroups,type TimelineEventType,type TimelineRegion} from "@/lib/timeline-facets";
 import {timelineEventKind,timelineEventKindLabels,type TimelineEventKind} from "@/lib/timeline-event-kind";
-import {eventDate,everyEvent,filtersOn,findEvents,nearestEvent,parseYear,timelineTimes,timelineAvailableTags,timelineAvailableTraditions,timelineLongDetail,timelineDateBases,dateBasisLabels,timelineDateChoices,type DateChoice,type Calendar,type TimelineEvent} from "@/lib/timeline-search";
+import {eventDate,everyEvent,filtersOn,findEvents,nearestEvent,parseYear,timelineTimes,timelineAvailableRegions,timelineAvailableTypes,timelineAvailableTraditions,timelineLongDetail,timelineDateBases,dateBasisLabels,timelineDateChoices,type DateChoice,type Calendar,type TimelineEvent} from "@/lib/timeline-search";
 
 import type {TimelineChoices} from "@/lib/timeline-filter-address";
 import {AddToTimeline,type AddedTo} from "./add-to-timeline";
@@ -29,25 +31,34 @@ function References({refs}:{refs:ScriptureRef[]}){return refs.length>0&&<div cla
 /** What to show and how years read. Kept by the page, so a look at the map does not undo it. */
 export type TimelineView=TimelineChoices;
 const {filter:FilterIcon,cite:SourcesIcon}=semanticIcons;
-function FilterSheet({view,traditions,tags,change,onClose}:{view:TimelineView;traditions:string[];tags:readonly TimelineTag[];change:(next:Partial<TimelineView>)=>void;onClose:()=>void}){
+function FilterSheet({view,traditions,regions,types,count,change,onClose}:{view:TimelineView;traditions:string[];regions:readonly TimelineRegion[];types:readonly TimelineEventType[];count:number;change:(next:Partial<TimelineView>)=>void;onClose:()=>void}){
  const pick=(label:string,value:string,options:{value:string;label:string}[],set:(value:string)=>void)=><div className="grid gap-1"><span aria-hidden="true" className="text-sm font-medium">{label}</span><SelectMenu label={label} fullWidth value={value} options={options} onChange={set}/></div>;
- return <ModalDialog title="Filter" sheet closeLabel="Close" onClose={onClose}><div className="grid gap-3 pb-2">
+ return <ModalDialog title="Filter" sheet closeLabel="Close" onClose={onClose} footer={<div className="flex min-h-11 w-full items-center justify-between gap-2 border-t border-border-subtle pt-2"><p role="status" className="text-sm text-fg-secondary">{count} {count===1?"event":"events"}</p>{filtersOn(view)>0&&<button type="button" onClick={()=>change(everyEvent)} className={`${actionButtonClass("quiet")} -me-2`}>Clear filters</button>}</div>}><div className="grid gap-3 pb-2">
   <ChoiceChips label="Religion" all="All religions" value={view.traditions} options={traditions.map(value=>({value,label:value}))} onChange={traditions=>change({traditions})}/>
-  {tags.length>0&&<ChoiceChips label="Event category" all="All categories" value={view.tags} options={tags.map(value=>({value,label:timelineTagLabels[value]}))} onChange={tags=>change({tags})}/>}
+  {types.length>0&&<ChoiceChips label="Event type" all="All types" value={view.types} options={timelineEventTypes.flatMap(({id,label})=>types.includes(id)?[{value:id,label}]:[])} onChange={types=>change({types})}/>}
+  {regions.length>0&&<ChoiceTree label="Region" value={view.regions} onChange={regions=>change({regions})} groups={timelineRegionGroups.flatMap(({id,label,regions:inside})=>{const options=(inside as readonly {id:TimelineRegion;label:string}[]).flatMap(({id,label})=>regions.includes(id)?[{value:id,label}]:[]);return options.length?[{id,label,options}]:[];})}/>}
   {pick("Time",view.time,[{value:"",label:"Any time"},...timelineTimes.map(({value,label})=>({value,label}))],time=>change({time}))}
   {pick("Dates",view.dates??"both",[...timelineDateChoices],dates=>change({dates:dates as DateChoice}))}
   <p className="text-xs text-fg-secondary">Choose between linked alternative dates. Events with only one dating remain visible.</p>
   {pick("Calendar",view.calendar,[{value:"common",label:"BCE / CE"},{value:"hebrew",label:"Hebrew years"}],calendar=>change({calendar:calendar as Calendar}))}
   {view.calendar==="hebrew"&&<p className="text-xs text-fg-secondary">Dates converted from BCE / CE may span two Hebrew years. Traditional dates keep their own reckoning.</p>}
   <Switch inline label="Matters of belief" checked={view.beliefs} onChange={beliefs=>change({beliefs})}/>
-  {filtersOn(view)>0&&<button type="button" onClick={()=>change(everyEvent)} className={`${actionButtonClass("quiet")} -ms-2 justify-self-start`}>Clear filters</button>}
  </div></ModalDialog>;
 }
 
 export function Timeline({canAdd=false,events,places,openMap,view,setView}:{/** Project timelines are switched on, so events can be added to one. */canAdd?:boolean;view:TimelineView;setView:(view:TimelineView)=>void;events:ResearchEvent[];places:MapPlace[];openMap:(p:string)=>void}){
- const [draft,setDraft]=useState(""),[query,setQuery]=useState(""),[open,setOpen]=useState(false),[expanded,setExpanded]=useState<ReadonlySet<string>>(new Set()),[sourcesOf,setSourcesOf]=useState<ResearchEvent|null>(null),[adding,setAdding]=useState<ResearchEvent|null>(null),[added,setAdded]=useState<(AddedTo&{event:string})|null>(null),[jump,setJump]=useState({id:"",count:0}),[target,setTarget]=useState(""),card=useRef<HTMLLIElement>(null),top=useRef<HTMLElement>(null);
+ const [draft,setDraft]=useState(""),[query,setQuery]=useState(""),[open,setOpen]=useState(false),[expanded,setExpanded]=useState<ReadonlySet<string>>(new Set()),[sourcesOf,setSourcesOf]=useState<ResearchEvent|null>(null),[adding,setAdding]=useState<ResearchEvent|null>(null),[added,setAdded]=useState<(AddedTo&{event:string})|null>(null),[jump,setJump]=useState({id:"",count:0}),[target,setTarget]=useState(""),card=useRef<HTMLLIElement>(null),top=useRef<HTMLElement>(null),filterButton=useRef<HTMLButtonElement>(null);
  const {calendar,traditions:chosen}=view,used=filtersOn(view),filterLabel=used?`Filter timeline, ${used} on`:"Filter timeline",toStart=()=>{if(top.current&&top.current.getBoundingClientRect().top<0)top.current.scrollIntoView({block:"start"});},change=(next:Partial<TimelineView>)=>{setView({...view,...next});toStart();};
- const dateBases=timelineDateBases(events),traditions=timelineAvailableTraditions(events),tags=timelineAvailableTags(events),year=parseYear(query,calendar),shown=findEvents(events,year?"":query,view),dated=shown.filter(e=>!e.beforeCreation&&e.startYear!==null&&e.endYear!==null),before=shown.filter(e=>e.beforeCreation),undated=shown.filter(e=>!e.beforeCreation&&(e.startYear===null||e.endYear===null)),picked=year?nearestEvent(dated,year):target?shown.find(e=>e.id===target)??null:null;
+ const dateBases=timelineDateBases(events),traditions=timelineAvailableTraditions(events),regions=timelineAvailableRegions(events),types=timelineAvailableTypes(events),year=parseYear(query,calendar),shown=findEvents(events,year?"":query,view),dated=shown.filter(e=>!e.beforeCreation&&e.startYear!==null&&e.endYear!==null),before=shown.filter(e=>e.beforeCreation),undated=shown.filter(e=>!e.beforeCreation&&(e.startYear===null||e.endYear===null)),picked=year?nearestEvent(dated,year):target?shown.find(e=>e.id===target)??null:null;
+ // What is on, each with the choices that remain without it.
+ const pills:{label:string;next:Partial<TimelineView>}[]=[...chosen.map(name=>({label:name,next:{traditions:chosen.filter(other=>other!==name)}})),
+  ...timelineEventTypes.filter(({id})=>view.types.includes(id)).map(({id,label})=>({label,next:{types:view.types.filter(other=>other!==id)}})),
+  ...regionNames(view.regions,regions).map(({label,regions:gone})=>({label,next:{regions:view.regions.filter(region=>!gone.includes(region))}})),
+  ...timelineTimes.filter(time=>time.value===view.time).map(({label})=>({label,next:{time:""}})),
+  ...timelineDateChoices.filter(({value})=>value!=="both"&&value===view.dates).map(({label})=>({label:`Dates: ${label}`,next:{dates:"both" as const}})),
+  ...(view.beliefs?[]:[{label:"No matters of belief",next:{beliefs:true}}])];
+ // The pressed pill goes away, so focus stays on the filter button beside the search.
+ const drop=(next:Partial<TimelineView>)=>{change(next);filterButton.current?.focus({preventScroll:true});};
  useEffect(()=>{if(!jump.count||!card.current)return;card.current.focus({preventScroll:true});card.current.scrollIntoView({block:"center"});},[jump]);
  // A year moves to its closest event and keeps the whole line in view; words narrow it.
  function search(){const next=draft.trim();setQuery(next);setTarget("");if(parseYear(next,calendar))setJump(old=>({id:next,count:old.count+1}));else toStart();}
@@ -77,11 +88,12 @@ export function Timeline({canAdd=false,events,places,openMap,view,setView}:{/** 
  };
  return <section ref={top} className="grid min-w-0 max-w-5xl scroll-mt-[calc(var(--site-header-height,5rem)+0.5rem)] gap-3" aria-label="Biblical timeline">
   <div data-timeline-bar className="sticky top-[var(--site-header-height,5rem)] z-20 flex min-w-0 items-center gap-1 bg-canvas py-2"><form role="search" aria-label="Timeline" className="min-w-0 flex-1" onSubmit={e=>{e.preventDefault();search();}}><SearchField label="Find an event or year" value={draft} onChange={e=>{setDraft(e.target.value);if(!e.target.value){setQuery("");setTarget("");}}}/></form>
-   <button type="button" aria-haspopup="dialog" aria-label={filterLabel} title="Filter timeline" onClick={()=>setOpen(true)} className={actionButtonClass("quiet",true)}><FilterIcon aria-hidden="true" className="size-5"/>{used>0&&<span aria-hidden="true" className="absolute end-0 top-0 grid size-5 place-items-center rounded-full bg-inverted text-xs text-fg-inverted">{used}</span>}</button></div>
-  {open&&<FilterSheet view={view} traditions={traditions} tags={tags} change={change} onClose={()=>setOpen(false)}/>}
+   <button ref={filterButton} type="button" aria-haspopup="dialog" aria-label={filterLabel} title="Filter timeline" onClick={()=>setOpen(true)} className={actionButtonClass("quiet",true)}><FilterIcon aria-hidden="true" className="size-5"/>{used>0&&<span aria-hidden="true" className="absolute end-0 top-0 grid size-5 place-items-center rounded-full bg-inverted text-xs text-fg-inverted">{used}</span>}</button></div>
+  {pills.length>0&&<ul aria-label="Filters on" className="flex min-w-0 flex-wrap gap-x-1">{pills.map(({label,next})=><li key={label} className="min-w-0"><button type="button" aria-label={`Remove filter: ${label}`} onClick={()=>drop(next)} className={`${segmentClass} max-w-full text-start before:bg-fg-primary/5`}><span className="min-w-0 truncate">{label}</span><X aria-hidden="true" strokeWidth={1.5} className="size-4 shrink-0"/></button></li>)}</ul>}
+  {open&&<FilterSheet view={view} traditions={traditions} regions={regions} types={types} count={shown.length} change={change} onClose={()=>setOpen(false)}/>}
   {adding&&<AddToTimeline event={adding} onClose={()=>setAdding(null)} onAdded={project=>{setAdded({...project,event:adding.id});setAdding(null);}}/>}
   {sourcesOf&&<ModalDialog title="Sources" description={sourcesOf.title} sheet closeLabel="Close" onClose={()=>setSourcesOf(null)}>{calendar==="hebrew"&&sourcesOf.startYear!==null&&sourcesOf.hebrewYear===undefined&&<p className="pb-2 text-xs text-fg-secondary">Hebrew date converted from {eventDate(sourcesOf,"common")}.</p>}{sourcesOf.sources.length>0&&<ul className="pb-2">{sourcesOf.sources.map(source=><li key={source.url}><a className={link} href={source.url} target="_blank" rel="noreferrer">{source.label} <ExternalLink className="size-3 shrink-0" aria-hidden="true"/></a>{source.license&&<p className="pb-1 text-xs text-fg-secondary wrap-anywhere">{source.license}</p>}</li>)}</ul>}{sourcesOf.refs.length>0&&<div className="pb-2"><h3 className="text-sm font-medium">Scripture</h3><References refs={sourcesOf.refs}/></div>}</ModalDialog>}
-  <p role="status" className="text-sm text-fg-secondary">{year?picked?`Closest to ${year.label}: ${picked.title}, ${eventDate(picked,calendar)}`:"No dated events here.":`${chosen.length?`${chosen.join(", ")} · `:""}${shown.length} ${shown.length===1?"event":"events"}`}</p>
+  <p role="status" className="text-sm text-fg-secondary">{year?picked?`Closest to ${year.label}: ${picked.title}, ${eventDate(picked,calendar)}`:"No dated events here.":`${shown.length} ${shown.length===1?"event":"events"}`}</p>
   {!shown.length?<p className="rounded-2xl bg-md-surface-container p-4 text-sm">{used?"No events match these filters.":"No events match. Try a person, a place or a year."}</p>:<>
    {before.length>0&&<section className="grid min-w-0 gap-2" aria-labelledby="before-creation"><h2 id="before-creation" className="font-medium">Before creation</h2><ul data-timeline-track className={track}>{before.map(eventCard)}</ul></section>}
    {dated.length>0&&<ol data-timeline-track aria-label="Events by date" className={track}>{dated.map(eventCard)}</ol>}

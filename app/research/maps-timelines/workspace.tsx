@@ -19,7 +19,7 @@ import {useMapView,useRememberedPosition} from "./map-view";
 import {useFullPage} from "./full-page";
 import {TerrainCredit,TerrainLabels,TerrainLayer,useMapTerrain} from "@/app/components/map-terrain";
 import {Timeline,type ResearchEvent,type TimelineView} from "./timeline";
-import {timelineAvailableTags,timelineAvailableTraditions} from "@/lib/timeline-search";
+import {timelineAvailableRegions,timelineAvailableTraditions,timelineAvailableTypes} from "@/lib/timeline-search";
 import {readTimelineAddress,writeTimelineAddress} from "@/lib/timeline-filter-address";
 import {AddedPlaces,useMapDraft,type MapDraft} from "./added-places";
 import {mapDraftLimit} from "@/lib/map-draft";
@@ -80,9 +80,9 @@ function PlaceMap({world,regions,places,initialPlace,gathered,canSave}:{gathered
  </section>;
 }
 export function MapsTimelines(props:Props){
- const [view,setView]=useState(props.initialView),[initialPlace,setInitialPlace]=useState(props.initialPlace),[mapKey,setMapKey]=useState(0),draft=useMapDraft(props.places),query=useSearchParams(),opening=props.initialTradition?[props.initialTradition]:[],[timeline,setTimeline]=useState<TimelineView>(()=>readTimelineAddress(query,{traditions:timelineAvailableTraditions(props.events),tags:timelineAvailableTags(props.events),opening}));
+ const [view,setView]=useState(props.initialView),[initialPlace,setInitialPlace]=useState(props.initialPlace),[mapKey,setMapKey]=useState(0),draft=useMapDraft(props.places),query=useSearchParams(),[available]=useState(()=>({traditions:timelineAvailableTraditions(props.events),regions:timelineAvailableRegions(props.events),types:timelineAvailableTypes(props.events),opening:props.initialTradition?[props.initialTradition]:[]})),[timeline,setTimeline]=useState<TimelineView>(()=>readTimelineAddress(query,available));
  // Kept in the address, so Back from a map, a reload or a shared link shows the same events. No new page load.
- const changeTimeline=(next:TimelineView)=>{setTimeline(next);window.history.replaceState(window.history.state,"",window.location.pathname+writeTimelineAddress(window.location.search,next,opening)+window.location.hash);};
+ const changeTimeline=(next:TimelineView)=>{setTimeline(next);window.history.replaceState(window.history.state,"",window.location.pathname+writeTimelineAddress(window.location.search,next,available)+window.location.hash);};
  const router=useRouter();
  const openMap=(p:string)=>{if(props.resource==="timeline"){router.push("/research/maps?place="+encodeURIComponent(p.replace(":","-")));return;}setInitialPlace(p);setMapKey(key=>key+1);setView("map");};
  return <main className={pageFrame("workspace")}><PageHeader title={props.resource==="map"?"Maps":props.resource==="timeline"?"Timeline":"Maps and timelines"} back={{href:"/research/resources",label:"Back to Resources"}} actions={!props.resource?<div role="group" aria-label="Research view" className={`${segmentTrackClass} grid grid-cols-2`}><button type="button" title="Maps" aria-pressed={view==="map"} className={seg+" inline-flex items-center justify-center gap-2"} onClick={()=>setView("map")}><Map className="size-4" aria-hidden="true"/><span className="max-sm:sr-only">Maps</span></button><button type="button" title="Timelines" aria-pressed={view==="timeline"} className={seg+" inline-flex items-center justify-center gap-2"} onClick={()=>setView("timeline")}><CalendarRange className="size-4" aria-hidden="true"/><span className="max-sm:sr-only">Timelines</span></button></div>:undefined}/>{props.resource!=="timeline"&&<div hidden={view!=="map"}><PlaceMap key={mapKey} gathered={draft} canSave={props.canSave??false} world={props.world} regions={props.regions} places={props.places} initialPlace={initialPlace}/></div>}{props.resource!=="map"&&<div hidden={view!=="timeline"}><Timeline canAdd={props.canAddEvents} view={timeline} setView={changeTimeline} events={props.events} places={props.places} openMap={openMap}/></div>}</main>;

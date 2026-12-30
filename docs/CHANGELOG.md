@@ -7,6 +7,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Several religions at once on the timeline
 AUS-236 (#724): the timeline's religion and event category filters now take any number of choices, with "World history" for events that belong to no one religion. Picks within a filter add up; different filters narrow each other. Every filter and the calendar are kept in the page address, so a reload, Back or a shared link shows the same events, and the signed-in reader's or project's religion is still only the starting point. On the map, "Show all" brings every added place into view. No database change.
 
+### Regions and event types on the timeline
+AUS-279: the timeline filters now include regions, grouped so that one box takes a whole area or its arrow opens the places inside, and seven event types in place of the older categories. Every event has at least one type, and every event with a stated place has its regions, except Book of Mormon places, Ararat, Sodom, the sea crossing and the Moon, where no region is claimed. What is on shows as removable pills above the events, and the filter shows how many events remain. Open: archaeology appears once events of that type are added, and QA and release.
+
 ### Second Temple events
 AUS-237 (#695): 26 events from about 420 BCE to 73 CE, such as Mattathias at Modin, Herod taking Jerusalem, the census of Quirinius, Pilate's recall and the temple in Egypt, each with two or three sentences and categories. Dates come from Graetz and Schaff and accounts from Josephus; every quotation was found in the books. Dates on which sources differ are marked approximate, and one story of Alexander has no date. Needs `20261230230000_timeline_second_temple.sql`, which only adds these events to the registry. Gemini's Phase 2 list is reviewed in `docs/research/timeline-phase2-review.md`.
 

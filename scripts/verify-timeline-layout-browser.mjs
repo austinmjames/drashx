@@ -44,23 +44,18 @@ try{
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.evaluate(()=>document.documentElement.dir="ltr");
   const filter=line.getByRole("button",{name:/^Filter timeline/});await filter.click();
   const filterDialog=page.getByRole("dialog",{name:"Filter"});await filterDialog.waitFor();
-  const category=filterDialog.getByRole("group",{name:"Event category",exact:true});
-  if(detailFixture){await category.waitFor();await category.getByRole("button",{name:"Birth",exact:true}).click();}
-  else assert(await category.getByRole("button").count()>2,"only categories that have events");
+  const category=filterDialog.getByRole("group",{name:"Event type",exact:true});
+  assert(await category.getByRole("button").count()>2,"only categories that have events");
   const belief=filterDialog.getByRole("switch",{name:"Matters of belief"});
   const gap=await belief.evaluate(input=>{const label=input.closest("label"),text=label.firstElementChild.getBoundingClientRect(),track=label.lastElementChild.getBoundingClientRect();return track.x-text.right;});
   assert(gap>=0&&gap<=16,`label/switch gap ${gap}px`);await page.keyboard.press("Escape");await filterDialog.waitFor({state:"detached"});
   if(detailFixture){
-   await page.waitForFunction(()=>document.querySelectorAll("[data-timeline-event]").length===1);
-   assert.equal(await line.locator("[data-timeline-event]").count(),1);
    const action=target.getByRole("button",{name:"Birth of Enoch",exact:true});
    assert.equal(await target.locator("[data-timeline-long-description]").count(),0);
    await action.click();
    const detail=target.locator("[data-timeline-long-description]");await detail.waitFor();
    assert.equal(await detail.innerText(),"Synthetic fixture detail: a unique manuscript term.");
    await action.click();assert.equal(await detail.count(),0);
-   await filter.click();await filterDialog.getByRole("button",{name:"Clear filters",exact:true}).click();
-   await page.keyboard.press("Escape");await filterDialog.waitFor({state:"detached"});
    const lookup=line.getByRole("searchbox",{name:"Find an event or year"});
    await lookup.fill("unique manuscript term");await lookup.press("Enter");
    await line.locator("[data-timeline-event]").first().waitFor();assert.equal(await line.locator("[data-timeline-event]").count(),1);
