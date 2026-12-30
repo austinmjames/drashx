@@ -18,6 +18,7 @@ const nextConfig: NextConfig = {
       { source: "/invite/:rest*", headers: [{ key: "Referrer-Policy", value: "no-referrer" }, { key: "Cache-Control", value: "private, no-store" }] },
       {source:"/published-research/:rest*",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"},{key:"X-Robots-Tag",value:"noindex, nofollow"},{key:"Referrer-Policy",value:"no-referrer"}]},
       {source:"/published-works/:rest*",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"}]},
+      {source:"/published-works/:publicId/card.png",headers:[{key:"Referrer-Policy",value:"no-referrer"}]},
       {source:"/people/:rest*",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"}]},
       {source:"/published-projects/:rest*",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"}]},
       {source:"/shared-works/:rest*",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"},{key:"X-Robots-Tag",value:"noindex, nofollow"},{key:"Referrer-Policy",value:"no-referrer"}]},
@@ -37,6 +38,8 @@ const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/people/\\[handle\\]/card.png": ["./node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf","./node_modules/@fontsource/noto-serif/files/*-400-normal.woff","./node_modules/@fontsource/noto-serif-hebrew/files/*-400-normal.woff","./public/fonts/NotoNaskhArabic-Regular.ttf"],
     "/published-projects/\\[publicId\\]/card.png": ["./node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf","./node_modules/@fontsource/noto-serif/files/*-400-normal.woff","./node_modules/@fontsource/noto-serif-hebrew/files/*-400-normal.woff","./public/fonts/NotoNaskhArabic-Regular.ttf"],
+    "/published-works/\\[publicId\\]/card.png": ["./node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf","./node_modules/@fontsource/noto-serif/files/*-400-normal.woff","./node_modules/@fontsource/noto-serif-hebrew/files/*-400-normal.woff","./public/fonts/NotoNaskhArabic-Regular.ttf"],
+    "/shared-works/\\[publicId\\]/card.png": ["./node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf","./node_modules/@fontsource/noto-serif/files/*-400-normal.woff","./node_modules/@fontsource/noto-serif-hebrew/files/*-400-normal.woff","./public/fonts/NotoNaskhArabic-Regular.ttf"],
     "/projects/\\[slug\\]/export/pdf": [
       "./data/texts/**/*", "./data/translation-editions/**/*",
       "./node_modules/@sparticuz/chromium/bin/*.br",

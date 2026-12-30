@@ -13,6 +13,12 @@ Branch `claude/verse-page-links` (#823, #332, AUS-262). No migration. Verse page
 ### Compact coverage color choices
 Eight more vibrant colors, horizontal palettes and no redundant reset controls. Existing saved choices remain compatible.
 
+### Lighter homepage photography
+Responsive public hero images use the same artwork and crop with smaller files for common screens. No image transformation function or additional provider.
+
+### Branded commentary and article share previews
+AUS-273: approved published and unlisted work previews use the neutral DrashX card style, local Unicode fonts and bounded text. Unavailable or withdrawn snapshots return no image, and all cards remain uncached. Underlying publication and consent controls are unchanged.
+
 ## Not yet released (next consolidated candidate)
 
 ### Writing guides, audience pages and honest free-plan language
