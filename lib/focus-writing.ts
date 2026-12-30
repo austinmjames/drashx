@@ -1,4 +1,5 @@
-/** Hide only controls behind the editor within its pane; the adjacent reader stays available. */
+/** Hide only controls behind the editor within its pane; the adjacent reader stays available.
+ * So does anything marked `data-writing-beside`, which the editor does not cover. */
 export function isolateWritingPane(editor: HTMLElement, pane: HTMLElement): () => void {
   if (editor === pane || !pane.contains(editor)) return () => {};
   const path = new Map<HTMLElement, HTMLElement>();
@@ -13,7 +14,7 @@ export function isolateWritingPane(editor: HTMLElement, pane: HTMLElement): () =
     const active = path.get(parent);
     if (!active || active.parentElement !== parent) return;
     for (const child of parent.children) {
-      if (child !== active && child instanceof HTMLElement && !child.inert) {
+      if (child !== active && child instanceof HTMLElement && !child.inert && !child.hasAttribute("data-writing-beside")) {
         child.inert = true;
         changed.add(child);
       }

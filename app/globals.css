@@ -601,6 +601,14 @@ body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none
   isolation: isolate;
 }
 
+/* Beside the text, the panel's tabs stay above the editor, so a note in progress and research are one tap apart. */
+@media (width >= 768px) {
+  aside.studio-commentary-surface:has(> div > [data-writing-beside]) [data-studio-expanded-editor]:not([hidden], [hidden] *) { top: 4.125rem; }
+}
+@media (width >= 1024px) {
+  aside.studio-commentary-surface:has(> div > [data-writing-beside]) [data-studio-expanded-editor]:not([hidden], [hidden] *) { top: 4.375rem; }
+}
+
 
 /* Touch/pointer selection colors the verse, never the number's hit area. */
 .verse-commentary-trigger {

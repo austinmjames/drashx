@@ -22,6 +22,9 @@ import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { IntroPanel, type IntroPanelTab } from "./introductions/intro-panel";
 import { readProjectVersePanel } from "./chapter-batch";
 import {resolveCoverageColor,readerAttentionState,type ReaderCoveragePrefs,type VerseAttention} from "@/lib/reader-coverage";
+import { VerseResearchTab } from "./verse-research-tab";
+import { PanelTabs, usePanelTab, type PanelTab } from "./panel-tabs";
+import { PaneDivider } from "@/app/components/pane-divider";
 import { ReaderReceipts,useConfirmedCommentaryReads } from "./reader-receipts-client";
 import { CommentaryRefresh } from "./commentary-refresh";
 import {panelOverrideApplies,panelRefreshDisposition,prunePanelOverrides,clearPanelOverride} from "@/lib/commentary-panel-snapshot";
@@ -102,6 +105,8 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
       ?{...before,[passage.id]:{baseline,revision:result.revision,panel:result.panel,count:result.commentaryCount,attention:result.attention}}:before));
   }
   const [open, setOpen] = useState(false);
+  // A link that asks for commentary shows it, whichever tab was used last.
+  const [asked, setAsked] = useState<PanelTab | null>(focusCommentary || autoOpenCommentary ? "commentary" : null), [lastTab, keepTab] = usePanelTab(), tab = asked ?? lastTab, tabsId = useId();
   const [desktopOpen, setDesktopOpen] = useState(true);
   const mobile = useSyncExternalStore(subscribe, screen, desktop);
   // Beside the text, the selection paints first and a new verse’s panel mounts right after.
@@ -287,10 +292,13 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
     };
   }, []);
 
-  const heading = intro ? "Articles" : "Commentary";
-  const desktopPaneName = intro ? "articles" : "commentary";
+  const research = !intro && tab === "research";
+  const heading = intro ? "Articles" : research ? "Research" : "Commentary";
+  const desktopPaneName = intro ? "articles" : research ? "research" : "commentary";
   const titleContent = <><MessageSquare aria-hidden="true" className="size-4" /> {heading}</>;
-  const contents = <><div hidden={Boolean(intro)}>{panel}</div>
+  const panelTabs = <PanelTabs id={tabsId} tab={tab} onChange={next=>{setAsked(null);keepTab(next);}} />;
+  const contents = <><div hidden={Boolean(intro)||research} data-dx-kept-editors={research?"":undefined} {...(intro?{}:{id:`${tabsId}-commentary`,role:"tabpanel","aria-labelledby":`${tabsId}-commentary-tab`})}>{panel}</div>
+    {!intro && <div data-writing-beside="" hidden={!research} id={`${tabsId}-research`} role="tabpanel" aria-labelledby={`${tabsId}-research-tab`}>{research && <VerseResearchTab passage={selected} onLeave={mobile ? () => sheet.current?.close() : undefined}/>}</div>}
     {intro && activeIntro && <IntroPanel tabs={activeIntro.tabs} current={intro.tab} onSelect={tab=>setIntro({chapter:intro.chapter,tab})} onNavigate={mobile ? () => sheet.current?.close() : undefined} canEdit={activeIntro.canEdit} move={activeIntro.move} remove={activeIntro.remove}/>}
   </>;
   async function closeSheet(){const dialog=sheet.current;if(dialog?.open&&await confirmWorkspaceNavigation(dialog)&&dialog.open)dialog.close();}
@@ -301,13 +309,14 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
 
   return (
     <StudioProjectTitle.Provider value={projectIdentity?{selected:projectIdentity,projects:projectDirectory,resumeSlug,resumeHref}:undefined}><RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={{ open: openIntro, chapterActions }}><Selection.Provider value={{ selected, select }}><ReaderReceipts key={(project??"guest")+":"+(receiptAccount??"guest")}>
-      <div ref={readerShell} data-reader-workspace data-opened-path={project && initialKey ? projectPassageHref(project, initialKey.split(":")[0], Number(initialKey.split(":")[1])) : undefined} data-project-panel-open={project && desktopOpen ? "true" : undefined} className={`grid w-full min-w-0 grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? (desktopOpen ? "md:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]" : "md:grid-cols-[minmax(0,1fr)_3.75rem]") : ""}`}>
+      <div ref={readerShell} data-reader-workspace data-opened-path={project && initialKey ? projectPassageHref(project, initialKey.split(":")[0], Number(initialKey.split(":")[1])) : undefined} data-project-panel-open={project && desktopOpen ? "true" : undefined} className={`grid w-full min-w-0 grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? (desktopOpen ? "relative md:grid-cols-[minmax(0,1fr)_minmax(18rem,var(--studio-pane,38%))]" : "md:grid-cols-[minmax(0,1fr)_3.75rem]") : ""}`}>
         <section aria-label="Scripture reader" className="min-w-0"><FreshCommentary.Provider value={freshCommentary}>{reader}</FreshCommentary.Provider></section>
+        {!mobile && desktopOpen && (project || selected) && <PaneDivider controls={`${title}-desktop-pane`} label="Resize panel" />}
         {!mobile && (project || selected) && (
           <aside aria-label={`${heading} panel`} className={`studio-commentary-surface hidden min-w-0 self-start md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:me-4 md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain ${desktopOpen ? "rounded-3xl bg-md-surface-container" : ""}`}>
             <div className={desktopOpen ? "grid gap-2 p-3 lg:p-4" : ""}>
-              <div className={`flex items-center justify-between gap-2 ${desktopOpen ? "border-b border-border-subtle pb-2" : ""}`}>
-                <div className="flex min-w-0 items-center gap-1">{desktopOpen&&reviewReturn&&<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft className="size-5 rtl:rotate-180" aria-hidden="true"/></GuardedWorkspaceLink>}<h2 className={desktopOpen ? "flex items-center gap-2 text-sm font-semibold" : "sr-only"}>{titleContent}</h2></div>
+              <div data-writing-beside={intro?undefined:""} className={`flex items-center justify-between gap-2 ${desktopOpen ? "border-b border-border-subtle pb-2" : ""}`}>
+                <div className="flex min-w-0 items-center gap-1">{desktopOpen&&reviewReturn&&<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft className="size-5 rtl:rotate-180" aria-hidden="true"/></GuardedWorkspaceLink>}<h2 className={desktopOpen && intro ? "flex items-center gap-2 text-sm font-semibold" : "sr-only"}>{titleContent}</h2>{desktopOpen && !intro && panelTabs}</div>
                 <ExpandCollapse name={desktopPaneName} side="end" placement="inline" controls={`${title}-desktop-pane`} expanded={desktopOpen} onToggle={()=>setDesktopOpen(previous=>!previous)}/>
               </div>
               <div id={`${title}-desktop-pane`} hidden={!desktopOpen}>{contents}</div>
@@ -319,7 +328,8 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
           className="studio-commentary-surface studio-commentary-sheet fixed right-0 left-auto m-0 max-h-none w-[min(100%,30rem)] max-w-full overflow-y-auto overscroll-contain rounded-s-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden">
           {mobile && <div className="grid min-h-full grid-cols-1 content-start gap-2">
             <div className="sticky top-0 z-10 grid grid-cols-1 bg-md-dialog px-3 py-2">{/* At very large text sizes the project moves to its own line instead of widening the panel. */}<div className="flex flex-wrap items-center gap-2">
-              <h2 id={title} data-studio-sheet-heading tabIndex={-1} autoFocus className="order-2 min-w-0 flex-auto inline-flex items-center gap-2 font-semibold outline-none">{titleContent}</h2>
+              <h2 id={title} data-studio-sheet-heading tabIndex={-1} autoFocus className={intro ? "order-2 min-w-0 flex-auto inline-flex items-center gap-2 font-semibold outline-none" : "sr-only"}>{titleContent}</h2>
+              {!intro&&<div className="order-2 min-w-0 flex-auto">{panelTabs}</div>}
               {reviewReturn?<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" onNavigate={()=>sheet.current?.close()} className={`order-1 ${pageBackControlClass}`}><PageBackChevron/></GuardedWorkspaceLink>:<button type="button" aria-label="Back to reader" title="Back to reader" onClick={()=>void closeSheet()} className={`order-1 ${pageBackControlClass}`}><PageBackChevron /></button>}
               {projectIdentity&&<div data-studio-project-context className="order-3 ms-auto shrink-0"><StudioProjectSwitcher compact/></div>}
               </div>

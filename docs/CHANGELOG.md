@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released (1.0.14 candidate)
 
+### Research beside the text
+AUS-295 (AUS-235): the reader's side panel and phone sheet have a Research tab next to Commentary. For the selected verse it lists people and places, timeline events with whose dating they follow, and related passages, each opening in place without leaving the verse. The panel can be resized by dragging or with the arrow keys; its width and the last tab are kept on the device. An unsaved note stays while the reader looks something up, and leaving from the Research tab still asks first. Beside the text, the tabs stay visible while writing; on phones the editor still covers them. Open: notebook tab (AUS-296), third pane (AUS-297), map and timeline in the main pane (AUS-298), and QA and release.
+
 ### Faster first full-library English scripture search
 AUS-267 (#858): build a compact server-side normalized index from the bundled public corpus so a cold unfiltered English search can avoid loading every source book. Original text, verse order, pagination and exact fallback behavior stay unchanged. Scoped and original-language searches use the existing matcher; no user queries are retained. Local parity, cold-start measurements, build-file tracing and required CI passed; protected QA pending. No field latency or cost-savings claim.
 
