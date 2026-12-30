@@ -22,6 +22,7 @@ import { GlobalNavigationPlaceholder } from "./components/global-navigation-clie
 import { SkipToMain } from "./components/skip-to-main";
 import { greekFont, hebrewFont } from "@/lib/fonts";
 import { readerPrefsInitScript } from "@/lib/reader-prefs";
+import { screenTipsInitScript } from "@/lib/screen-tips";
 import { siteUrl } from "@/lib/site-url";
 import { publicMetadata } from "@/lib/public-page-metadata";
 import { homeDescription } from "@/lib/home-share-brand";
@@ -64,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${roboto.variable} ${geistMono.variable} ${hebrewFont.variable} ${greekFont.variable} dx-scroll h-full antialiased`}
     >
       <head>
-        <script dangerouslySetInnerHTML={{ __html: readerPrefsInitScript() }} />
+        <script dangerouslySetInnerHTML={{ __html: readerPrefsInitScript() + screenTipsInitScript() }} />
       </head>
       <body className="dx-mobile-nav-layout flex min-h-full flex-col bg-canvas text-fg-primary">
         <RouteFeedbackProvider><WorkspaceConfirmationProvider><IdentityCardProvider enabled={process.env.DRASHX_IDENTITY_CARDS_ENABLED==="1"}>

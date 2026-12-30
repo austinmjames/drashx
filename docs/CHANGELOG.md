@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### First-visit tips
+AUS-299: the reader, map, timeline and project editor each show one short tip on the first visit, for guests too. It sits in the page, so it covers no control and nothing moves when it is absent. It can be dismissed, and "Hide all tips" turns off the rest. A tip counts as seen once it was on screen, so a link into the middle of a chapter does not use it up. "Reset screen tips" is in Settings, under Help. A project that was just created keeps its own welcome instead. Kept on the device; no request or database change. Open: QA and release.
+
 ### Three new writing guides
 AUS-282: guides for turning sermon notes into a book, doing a Bible word study and writing a family Scripture book for grandchildren, using the approved articles, metadata and questions. Every guide now carries a "By DrashX" line. Tables stack into rows on a phone. Sitemap entries come from the guide list.
 

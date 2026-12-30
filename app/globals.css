@@ -820,3 +820,8 @@ body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none
 @media (forced-colors:active) {
  .dx-personal-highlight { background:Highlight; color:HighlightText; outline:1px solid; }
 }
+
+/* First-visit tips (AUS-299). The script before the first paint names the ones this device still has to see. */
+[data-tip] { display: none; }
+[data-tips~="reader"] [data-tip="reader"], [data-tips~="map"] [data-tip="map"], [data-tips~="timeline"] [data-tip="timeline"], [data-tips~="project"] [data-tip="project"] { display: block; }
+@media print { [data-tip] { display: none !important; } }
