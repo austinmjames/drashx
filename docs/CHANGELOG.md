@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Long articles always show their count
+(AUS-321, #282) An article longer than your current limit always shows its character count, not only near the limit. The 50,000 (Free) and 150,000 (Pro) limits are built and tested, and stay off until the switch in `private.article_limit_controls` is turned on. No migration.
+
 ### Independent source audit for later timeline additions
 AUS-237: independently checked all 392 original book quotations for the 230 newly added events, corrected identified date and description discrepancies, and introduced separately located original factual summaries as supplementary evidence. See `docs/qa/aus-237-later-history-source-review.md`. Local only; release pending.
 

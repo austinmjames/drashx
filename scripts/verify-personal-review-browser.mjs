@@ -1777,7 +1777,7 @@ try{
    if(!astralOnly){
    await serial(()=>q("update auth.users set raw_app_meta_data='{}'::jsonb where id=$1",[owner]));
    const ex=await open(owner,1280,href+longId+"?mode=edit"),ep=ex.p;
-   await ep.getByText(/current limit is 50,000 characters/).waitFor();
+   await ep.getByText(/limit is 50,000 characters/).waitFor();
    await fill(ep,"a ".repeat(60000-1)+"bc",120000,150000,true);await clickSave(ep);await ep.getByRole("button",{name:"Edit article",exact:true}).waitFor();
    assert.equal((await serial(()=>first("select char_length(body) n from public.chapter_intro_articles where id=$1",[longId]))).n,120000);
    await ep.goto(href+longId+"?mode=edit");await fill(ep,"a ".repeat(60000)+"b",120001,120000,true);await error(ep,"without increasing");

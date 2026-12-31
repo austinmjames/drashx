@@ -172,7 +172,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
         <EditorFooter options={{label:"Editor options",open:optionsOpen,controls:`${label}-options`,onToggle:()=>setOptionsOpen(open=>!open)}}
           save={{label:"Save article",pending,disabled:!editor}} cancel={onCancel||cancelHref?{disabled:pending||blocked,onClick:event=>void cancelEditor(event.currentTarget)}:undefined}>
           {editor&&<WritingWordCount count={wordCount}/>}
-          {editor&&count>allowed*0.8&&<span aria-label="Article character count" className={count>allowed?"font-medium text-status-error":undefined}>{articleCountLabel(count)} / {articleCountLabel(allowed)} characters</span>}
+          {editor&&(count>allowed*0.8||savedCount>planLimit)&&<span aria-label="Article character count" className={count>allowed?"font-medium text-status-error":undefined}>{articleCountLabel(count)} / {articleCountLabel(allowed)} characters</span>}
         </EditorFooter>
         <div id={`${label}-options`} hidden={!optionsOpen} className="border-t border-border-subtle px-3 py-1">
           <label className="flex min-h-11 w-fit items-center gap-2 text-sm">
