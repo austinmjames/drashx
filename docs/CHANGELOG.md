@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Try again when a page is stuck (#446)
+The notice after a page has not opened for 45 seconds now has a Try again button that opens it with a full load.
+
 ### Recommendations on public project pages
 A public project page now shows the same "Recommended for you" list as a public profile: up to four people and four other projects, beside the page on a wide screen and after it on a phone. Issue #576, AUS-350.
 

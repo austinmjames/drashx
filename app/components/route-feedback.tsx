@@ -52,7 +52,8 @@ export function RouteFeedbackProvider({children}:{children:ReactNode}) {
       const now=performance.now();
       if(now-intent.started>(intent.plain?longestPlainWaitMs:longestWaitMs)){
         requested.current=null;setIntent(null);
-        if(!intent.plain)showActionToast("This page is taking longer than expected. Try opening it again.","error");
+        // A full page load: asking the same waiting router again would only wait again.
+        if(!intent.plain)showActionToast("This page is taking longer than expected.","error",{action:{label:"Try again",onClick:()=>{if(location.href===intent.href)location.reload();else location.assign(intent.href);}}});
         return;
       }
       // A URL commit by itself is not completion: the reader or project page
