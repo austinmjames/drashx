@@ -1,5 +1,6 @@
 import { grandchildrenGuide, sermonGuide, wordStudyGuide } from "./guide-articles";
 import { waveOneGuides } from "./guide-wave-one";
+import { jeremiahGuide } from "./guide-jeremiah";
 import { findCatalogBook } from "./scripture";
 
 // Public writing guides (#825). Each is written for one reader and keeps to that reader's own texts.
@@ -156,7 +157,7 @@ export const guides: readonly Guide[] = [
     ],
     start: { book: "genesis", chapter: 12, label: "Start with Lech Lecha" },
   },
-  sermonGuide, wordStudyGuide, grandchildrenGuide, ...waveOneGuides,
+  sermonGuide, wordStudyGuide, grandchildrenGuide, ...waveOneGuides, jeremiahGuide,
 ];
 export const guidePath = (slug: string) => `/guides/${slug}`;
 export const findGuide = (slug: string) => guides.find(guide => guide.slug === slug);
