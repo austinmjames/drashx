@@ -83,5 +83,5 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
 }
 
 export default function Page(props:Parameters<typeof ArticleManager>[0]){
-  return <Suspense fallback={<PageLoading title="Articles" shape="split" />}><ArticleManager {...props}/></Suspense>;
+  return <Suspense fallback={<PageLoading title="Articles" shape="articles" />}><ArticleManager {...props}/></Suspense>;
 }
