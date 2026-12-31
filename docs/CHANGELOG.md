@@ -7,6 +7,15 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Component comparison refreshed
 The list of designed components is compared again with the code of 1.0.22, with a map from the sheet's colors and shapes to the app's shared roles and a short list of duplicates to merge next.
 
+### Jewish history 225–1103 on the timeline (#695, AUS-237)
+Adds 58 sourced events: the Talmud academies, Roman and Visigothic laws, the Jews of Medina, the Geonim, and early Spain, France and Germany. Follows the Muslim empires batch. One ids-only migration, 20261231125000. No interface change.
+
+### Muslim empires on the timeline (#695, AUS-237)
+Adds 73 sourced events, 1514–1911: the Ottomans, North Africa, Mughal India, Egypt, the Sudan and Abdelkader's Algeria. Follows the Jews of Poland and Russia batch. One ids-only migration, 20261231124000. No interface change.
+
+### Jews of Poland and Russia on the timeline (#695, AUS-237)
+Adds 103 sourced events, 1113–1913, from Simon Dubnow's three-volume history: charters and expulsions, rabbis and books, Hasidism, the Pale of Settlement, the pogroms and early Zionism. Every date is in a quoted sentence. One ids-only migration, 20261231123000, must run with the release. No interface change.
+
 ### Project glossary notes and tags
 Glossary terms can carry a note and tags, and search covers terms without vowel points, translations, notes and tags. Closing the form returns the keyboard to the button that opened it, in the glossary, style guide and sources. Readers see terms without edit controls. The tool stays behind the project tools switch (AUS-336, #184).
 
