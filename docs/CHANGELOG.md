@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Missing text checks
+Translation checks now list verses saved with no text, verses with no translation, and places where a project does not line up with its base edition, for one chapter or a whole book. Each verse is a link straight to it in the editor. Checking never changes text, and the tool stays behind the project tools switch (AUS-335, #185).
+
 ### Skeletons instead of the "Opening page…" pill
 AUS-312: when a page or a tab takes longer than 150 ms, its shape is drawn in place of the old content. The pill at the top and the small spinner inside tabs are gone. It covers every link and script that changes page, through Next's `instrumentation-client.ts` navigation hook. The header, rail and bottom bar stay in use, the old page stays underneath (drafts and scroll position survive), and a quick page shows nothing extra. Saved marks, saved passages and word references also show rows instead of "Loading…" text. No migration or flag.
 
