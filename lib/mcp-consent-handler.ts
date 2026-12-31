@@ -31,9 +31,8 @@ export async function prepareMcpConsentReview(params:URLSearchParams,projectId:n
   const session=await deps.currentSession();if(!session)return null;
   const request=parseMcpAuthorizationIntent(params,deps.clients);if(!request)return null;
   const signed=mintMcpConsentIntent({request,projectId,session},deps.clients,deps.key,now(deps));if(!signed)return null;
-  const client=deps.clients.find(x=>x.id===request.clientId);if(!client)return null;
   if(!await deps.register(signed.intentHash,signed.claims))return null;
-  return {token:signed.token,clientLabel:client.displayName,projectId,scopes:signed.claims.request.scopes};
+  return {token:signed.token,clientLabel:signed.claims.clientLabel,projectId,scopes:signed.claims.request.scopes};
  }catch{return null;}
 }
 

@@ -220,7 +220,7 @@ begin
  return true;
 end$$;
 
-create function public.mcp_register_consent_intent(p_hash text,p_actor uuid,p_session uuid,p_client uuid,p_redirect text,p_resource text,p_project bigint,
+create function public.mcp_register_consent_intent(p_hash text,p_actor uuid,p_session uuid,p_client uuid,p_client_label text,p_redirect text,p_resource text,p_project bigint,
  p_read boolean,p_commentary boolean,p_translation boolean,p_challenge text,p_expires timestamptz) returns boolean
 language plpgsql security definer set search_path='' as $$
 declare c private.mcp_clients%rowtype; settings private.mcp_controls%rowtype;
@@ -233,7 +233,7 @@ begin
  select * into settings from private.mcp_controls where singleton and enabled for share;
  if settings.singleton is null or p_resource is distinct from settings.resource_url or ((p_commentary or p_translation) and not settings.drafts_enabled) then return false;end if;
  select * into c from private.mcp_clients where id=p_client and enabled for share;
- if c.id is null or not(p_redirect=any(c.redirect_uris)) then return false;end if;
+ if c.id is null or p_client_label is distinct from c.display_label or not(p_redirect=any(c.redirect_uris)) then return false;end if;
  perform 1 from auth.sessions where id=p_session and user_id=p_actor for share;
  if not found or not private.mcp_actor_allowed(p_actor) then return false;end if;
  if p_project is not null and (not private.mcp_project_permission(p_project,p_actor,null) or
@@ -518,10 +518,10 @@ end$$;
 
 revoke all on function private.mcp_actor_allowed(uuid),private.mcp_project_permission(bigint,uuid,text),private.mcp_digest(text),private.mcp_grant_current(private.mcp_grants),
  private.mcp_token_result(private.mcp_grants,text,text),private.mcp_authorize_code(uuid,text,text,bigint,boolean,boolean,boolean,text,text,boolean),
- public.mcp_register_consent_intent(text,uuid,uuid,uuid,text,text,bigint,boolean,boolean,boolean,text,timestamptz),public.mcp_complete_consent_intent(text,text,boolean),public.mcp_deny_consent_intent(text),public.mcp_oauth_attempt(text),public.mcp_exchange_code(text,uuid,text,text,text,text,text),public.mcp_rotate_refresh(text,uuid,text,text,text),
+ public.mcp_register_consent_intent(text,uuid,uuid,uuid,text,text,text,bigint,boolean,boolean,boolean,text,timestamptz),public.mcp_complete_consent_intent(text,text,boolean),public.mcp_deny_consent_intent(text),public.mcp_oauth_attempt(text),public.mcp_exchange_code(text,uuid,text,text,text,text,text),public.mcp_rotate_refresh(text,uuid,text,text,text),
  public.mcp_resource_scope(text),public.mcp_rate_scope(text),public.mcp_store_draft(text,bigint,uuid,text,text,text,text,text),public.my_mcp_drafts(bigint,integer,integer),
  public.remove_my_mcp_draft(uuid),public.my_mcp_grants(),public.revoke_my_mcp_grant(uuid) from public,anon,authenticated,service_role,drashx_mcp_executor;
-grant execute on function public.mcp_register_consent_intent(text,uuid,uuid,uuid,text,text,bigint,boolean,boolean,boolean,text,timestamptz),public.mcp_oauth_attempt(text),public.mcp_exchange_code(text,uuid,text,text,text,text,text),public.mcp_rotate_refresh(text,uuid,text,text,text),public.mcp_resource_scope(text),public.mcp_rate_scope(text),public.mcp_store_draft(text,bigint,uuid,text,text,text,text,text) to drashx_mcp_executor;
+grant execute on function public.mcp_register_consent_intent(text,uuid,uuid,uuid,text,text,text,bigint,boolean,boolean,boolean,text,timestamptz),public.mcp_oauth_attempt(text),public.mcp_exchange_code(text,uuid,text,text,text,text,text),public.mcp_rotate_refresh(text,uuid,text,text,text),public.mcp_resource_scope(text),public.mcp_rate_scope(text),public.mcp_store_draft(text,bigint,uuid,text,text,text,text,text) to drashx_mcp_executor;
 grant execute on function public.mcp_complete_consent_intent(text,text,boolean),public.mcp_deny_consent_intent(text),public.my_mcp_drafts(bigint,integer,integer),public.remove_my_mcp_draft(uuid),
  public.my_mcp_grants(),public.revoke_my_mcp_grant(uuid) to authenticated;
 commit;

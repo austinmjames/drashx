@@ -9,7 +9,7 @@ const MAX_TOKEN_LENGTH = 16_384;
 const VERSION = "dx-mcp-consent-v1";
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export type ConsentSession = { actorId: string; sessionId: string };
-export type McpConsentClaims = { request: McpAuthorizationIntent; session: ConsentSession; projectId: number | null; nonce: string; issuedAt: number; expiresAt: number };
+export type McpConsentClaims = { request: McpAuthorizationIntent; clientLabel: string; session: ConsentSession; projectId: number | null; nonce: string; issuedAt: number; expiresAt: number };
 export type VerifiedConsent = { claims: McpConsentClaims; intentHash: string };
 
 const validSession = (s: ConsentSession) => !!s && typeof s.actorId === "string" && uuid.test(s.actorId) && typeof s.sessionId === "string" && uuid.test(s.sessionId);
@@ -39,7 +39,9 @@ function checkedRequest(request: McpAuthorizationIntent, clients: readonly Regis
 export function mintMcpConsentIntent(input: { request: McpAuthorizationIntent; session: ConsentSession; projectId: number|null }, clients: readonly RegisteredMcpClient[], key: Uint8Array, now=Date.now()): (VerifiedConsent & { token:string }) | null {
  if(!validKey(key)||!validSession(input.session)||!safeTime(now))return null;
  const request=checkedRequest(input.request,clients,input.projectId); if(!request)return null;
- const claims:McpConsentClaims={request,session:{actorId:input.session.actorId,sessionId:input.session.sessionId},projectId:input.projectId,
+ const clientLabel=clients.find(c=>c.id===request.clientId)?.displayName;
+ if(typeof clientLabel!=="string"||clientLabel.length<1||clientLabel.length>80||clientLabel.trim()!==clientLabel||/[@<>\u0000-\u001f\u007f]/.test(clientLabel))return null;
+ const claims:McpConsentClaims={request,clientLabel,session:{actorId:input.session.actorId,sessionId:input.session.sessionId},projectId:input.projectId,
   nonce:randomBytes(32).toString("base64url"),issuedAt:now,expiresAt:now+MAX_AGE_MS};
  const payload=Buffer.from(JSON.stringify(claims),"utf8").toString("base64url");
  const token=payload+"."+mac(payload,key).toString("base64url");
@@ -57,7 +59,8 @@ export function verifyMcpConsentIntent(token: unknown, session: ConsentSession, 
    ||!safeTime(claims.issuedAt)||claims.expiresAt!==claims.issuedAt+MAX_AGE_MS||claims.issuedAt>now||claims.expiresAt<=now
    ||typeof claims.nonce!=="string"||canonicalB64(claims.nonce)?.length!==32)return null;
   const request=checkedRequest(claims.request,clients,claims.projectId);if(!request)return null;
-  return {claims:{request,session:{actorId:session.actorId,sessionId:session.sessionId},projectId:claims.projectId,
+  if(typeof claims.clientLabel!=="string"||claims.clientLabel!==clients.find(c=>c.id===request.clientId)?.displayName)return null;
+  return {claims:{request,clientLabel:claims.clientLabel,session:{actorId:session.actorId,sessionId:session.sessionId},projectId:claims.projectId,
    nonce:claims.nonce,issuedAt:claims.issuedAt,expiresAt:claims.expiresAt},intentHash:hash(token)};
  }catch{return null;}
 }

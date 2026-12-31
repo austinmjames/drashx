@@ -15,6 +15,7 @@ const v=verifyMcpConsentIntent(a.token,session,clients,key,now+1)!;assert(v);ass
 assert(!verifyMcpConsentIntent(a.token,{...session,sessionId:actorId},clients,key,now));
 assert(!verifyMcpConsentIntent(a.token,{...session,actorId:sessionId},clients,key,now));
 assert(!verifyMcpConsentIntent(a.token,session,[],key,now));
+assert(!verifyMcpConsentIntent(a.token,session,[{...clients[0],displayName:'Changed'}],key,now));
 assert(!verifyMcpConsentIntent(a.token,session,clients,otherKey,now));
 assert(!verifyMcpConsentIntent(a.token,session,clients,key,now-1));
 assert(!verifyMcpConsentIntent(a.token,session,clients,key,now+300000));

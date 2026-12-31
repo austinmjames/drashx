@@ -23,10 +23,10 @@ insert into private.mcp_clients(id,display_label,redirect_uris,enabled) values
  (pg_temp.u(11),'Synthetic Client B',array['https://b.example.invalid/callback'],true);
 -- Local-only fixture issuing the service receipt on behalf of the verified test actor.
 -- No application role can call the underlying register RPC directly.
-create function pg_temp.register_intent(n int,p_redirect text default 'https://a.example.invalid/callback',p_resource text default 'https://www.drashx.com/api/mcp')
+create function pg_temp.register_intent(n int,p_redirect text default 'https://a.example.invalid/callback',p_resource text default 'https://www.drashx.com/api/mcp',p_label text default 'Synthetic Client A')
  returns boolean language sql security definer set search_path='' as $$
  select public.mcp_register_consent_intent(pg_temp.hash(n+200),auth.uid(),(auth.jwt()->>'session_id')::uuid,
- pg_temp.u(10),p_redirect,p_resource,current_setting('oauth.p')::bigint,true,true,false,pg_temp.challenge(),now()+interval '5 minutes')
+ pg_temp.u(10),p_label,p_redirect,p_resource,current_setting('oauth.p')::bigint,true,true,false,pg_temp.challenge(),now()+interval '5 minutes')
 $$;
 create function pg_temp.consent(code int,confirmed boolean default true) returns uuid language plpgsql as $$
 begin
@@ -47,8 +47,9 @@ update private.mcp_controls set enabled=true,drafts_enabled=true;
 set local role authenticated;select pg_temp.act(1);
 select pg_temp.no('select pg_temp.consent(20,false)','42501');
 select pg_temp.no('select private.mcp_authorize_code(pg_temp.u(10),''https://a.example.invalid/callback'',''https://www.drashx.com/api/mcp'',null,true,false,false,pg_temp.challenge(),pg_temp.hash(20),true)','42501');
-select pg_temp.no('select public.mcp_register_consent_intent(pg_temp.hash(200),pg_temp.u(1),pg_temp.u(101),pg_temp.u(10),''https://a.example.invalid/callback'',''https://www.drashx.com/api/mcp'',null,true,false,false,pg_temp.challenge(),now()+interval ''5 minutes'')','42501');
+select pg_temp.no('select public.mcp_register_consent_intent(pg_temp.hash(200),pg_temp.u(1),pg_temp.u(101),pg_temp.u(10),''Synthetic Client A'',''https://a.example.invalid/callback'',''https://www.drashx.com/api/mcp'',null,true,false,false,pg_temp.challenge(),now()+interval ''5 minutes'')','42501');
 select pg_temp.ok(not pg_temp.register_intent(20,'https://evil.example/callback'),'unregistered redirect rejected');
+select pg_temp.ok(not pg_temp.register_intent(20,'https://a.example.invalid/callback','https://www.drashx.com/api/mcp','Incorrect visible label'),'stale or wrong shown client label refused');
 select pg_temp.ok(not pg_temp.register_intent(20,'https://a.example.invalid/callback','https://evil.example/mcp'),'wrong resource rejected');
 select pg_temp.act(2);select pg_temp.no('select pg_temp.consent(20)','42501');
 select pg_temp.act(3);select pg_temp.no('select pg_temp.consent(20)','42501');

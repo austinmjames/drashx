@@ -36,8 +36,8 @@ insert into public.legal_acceptances(user_id,slug,version) select '$ACTOR',d.slu
 (select distinct on(slug) slug,version from public.legal_documents where requires_acceptance order by slug,published_at desc,version desc)d;
 insert into private.mcp_clients(id,display_label,redirect_uris,enabled) values('$CLIENT','Local Race Client',array['$CALLBACK'],true);
 set role drashx_mcp_executor;
-select public.mcp_register_consent_intent('$H1','$ACTOR','$SESSION','$CLIENT','$CALLBACK','$RESOURCE',null,true,false,false,'$CHALLENGE',now()+interval '5 minutes');
-select public.mcp_register_consent_intent('$H2','$ACTOR','$SESSION','$CLIENT','$CALLBACK','$RESOURCE',null,true,false,false,'$CHALLENGE',now()+interval '5 minutes');
+select public.mcp_register_consent_intent('$H1','$ACTOR','$SESSION','$CLIENT','Local Race Client','$CALLBACK','$RESOURCE',null,true,false,false,'$CHALLENGE',now()+interval '5 minutes');
+select public.mcp_register_consent_intent('$H2','$ACTOR','$SESSION','$CLIENT','Local Race Client','$CALLBACK','$RESOURCE',null,true,false,false,'$CHALLENGE',now()+interval '5 minutes');
 SQL
 [ "$("${PSQL[@]}" -c "select count(*)=2 from private.mcp_consent_intents where actor_id='$ACTOR' and consumed_at is null")" = t ] || { echo "Receipt setup failed";exit 1;}
 actor_sql="select set_config('request.jwt.claim.sub','$ACTOR',true);select set_config('request.jwt.claims',jsonb_build_object('session_id','$SESSION','is_anonymous',false)::text,true);set local role authenticated;"

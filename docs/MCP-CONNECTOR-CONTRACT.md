@@ -85,13 +85,40 @@ reach existing Data API RLS. Do not enable those tokens for third parties.
   `SUPABASE_SERVICE_ROLE_KEY`; never add it to the web runtime for MCP.
   A separately approved dedicated login and exact role check must precede
   production wiring, with no shared elevated connection or credential.
-- Next: independently review security, mount actual HTTPS consent UI and
-  exact authorization/token/discovery/protected resource metadata routes.
-  Wire verified Supabase sessions, dedicated executor credentials, endpoint
-  rate budgets, no sensitive logs, CSP and no third-party consent assets.
-  Verify provider-specific registration/CIMD/DCR if approved and explicit
-  per-project management/review UI. Test replay/concurrency and real
-  end-to-end OAuth for each target client before launch.
+- The unmounted executor bridge uses only fixed bound SQL statements,
+  starts a transaction, SET LOCAL ROLE on the dedicated no-login executor,
+  confirms the exact configured non-inheriting login and its one non-admin
+  SET-enabled membership, commits before returning success, and rolls back/
+  discards failed connections. It exposes six typed operations; the atomic
+  resource-rate RPC is used rather than direct scope probing. No broad query
+  interface or raw driver errors are passed to route code.
+- The unmounted app-session bridge requires authenticated `getUser()` and
+  verified `getClaims()` agreement (issuer, subject, nonanonymous identity,
+  active session ID, audience, expiry); it re-verifies the same session
+  before fixed actor-bound consent RPCs without passing raw JWTs.
+- The production-pinned configuration fails closed unless exact Vercel and
+  Supabase project, origin/resource and explicit flag match. Narrow login
+  and exact approved Supabase executor host/project/port are validated; driver
+  TLS verification and bounded pool/timeouts cannot be overridden by URI
+  parameters. The signed-intent key is independently required. The lazy
+  node-postgres driver factory pins a single config and caps the process
+  pool at two; the unmounted Next bridge creates a fresh cookie-bound app
+  client per request. No actual driver credential is configured and no route
+  imports these bindings.
+- Synthetic composed tests exercise review → consent/PKCE/token → real
+  Streamable HTTP SDK source lookup and private draft; static approved
+  registry required and empty/invalid registry yields no bindings. The
+  unmounted final review card shows client/project and exact requested
+  permissions, safe Cancel plus explicit Allow access, no external assets.
+- Next: independently review security, wire actual HTTPS routes only after
+  verified protected/local real-session and native PostgreSQL concurrency
+  tests. The project selector must obtain the verified title/membership in
+  the signed-in app session before preparing the review; do not trust
+  browser-provided project titles or labels. Require no-store, strict CSP,
+  no third-party assets or logs of query/form/token/DSN. Approve dedicated
+  login provisioning and provider-specific registration/CIMD/DCR separately.
+  Verify real client compatibility, revocation and project draft review
+  before any launch.
   Actual issuer metadata only once approved and working. No marketplace
   submissions or external accounts without owner authorization; no fee
   or Pro billing changes. No automatic draft application or export.
