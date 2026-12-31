@@ -23,6 +23,30 @@
    "url": "https://www.gutenberg.org/ebooks/47212",
    "license": "Public domain in the United States",
    "standpoint": "Jewish national history by a leading Jewish historian of Russia"
+  },
+  "yivo-poznan": {
+   "title": "Poznań",
+   "author": "YIVO Encyclopedia of Jews in Eastern Europe",
+   "year": 2010,
+   "url": "https://encyclopedia.yivo.org/article.aspx/poznan",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Modern scholarly reference on Eastern European Jewish history"
+  },
+  "yivo-beilis": {
+   "title": "Beilis, Mendel",
+   "author": "YIVO Encyclopedia of Jews in Eastern Europe",
+   "year": 2010,
+   "url": "https://encyclopedia.yivo.org/article/987",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Modern scholarly reference on Eastern European Jewish history"
+  },
+  "yivo-yeshiva": {
+   "title": "The Yeshiva before 1800",
+   "author": "YIVO Encyclopedia of Jews in Eastern Europe",
+   "year": 2010,
+   "url": "https://encyclopedia.yivo.org/article/47",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Modern scholarly account of Jewish education"
   }
  },
  "events": [
@@ -116,22 +140,28 @@
   {
    "id": "event:posen-host-trial",
    "tradition": "jewish",
-   "title": "The rabbi of Posen is burned",
+   "title": "A later legend accuses the Jews of Poznań",
    "startYear": 1399,
    "endYear": 1399,
    "dating": "approximate",
    "place": "Posen",
-   "description": "Jews are accused of harming holy bread.",
-   "detail": "The story says that thirteen elders and a Christian woman died with him. Some modern historians doubt that it happened this way.",
+   "description": "A later account alleges desecration of the Eucharist.",
+   "detail": "The date given here belongs to the legend, not a verified trial. YIVO places the emergence of the legend in the later fifteenth century.",
    "tags": [
-    "death",
-    "religious"
+    "religious",
+    "cultural & social"
    ],
    "refs": [],
    "evidence": [
     {
      "source": "dubnow-1916",
      "text": "after prolonged tortures they were all tied to pillars, and roasted alive on a slow fire (1399)"
+    },
+    {
+     "source": "yivo-poznan",
+     "text": "The later medieval legend placed the purported incident in 1399; the reported trial is not independently established by that account.",
+     "kind": "factual-summary",
+     "locator": "Early Jewish community and origin of the legend"
     }
    ]
   },
@@ -343,8 +373,8 @@
    "endYear": 1572,
    "dating": "recorded",
    "place": "Cracow",
-   "description": "His notes made the Shulchan Arukh fit for Ashkenazi Jews.",
-   "detail": "Joseph Karo had followed Sephardi customs. Isserles added the customs of Germany and Poland, and the two are still printed together.",
+   "description": "His glosses incorporate Ashkenazi rulings and customs.",
+   "detail": "Joseph Karo compiled the Shulchan Arukh, drawing on earlier legal authorities. Isserles wrote glosses that placed Ashkenazi practices and alternative rulings alongside the text.",
    "tags": [
     "religious",
     "death"
@@ -354,6 +384,12 @@
     {
      "source": "dubnow-1916",
      "text": "Moses Isserles, known in literature by the abbreviated name of ReMO (1520-1572)"
+    },
+    {
+     "source": "yivo-yeshiva",
+     "text": "Isserles’s Mapah was published alongside Karo’s law code; the combined work accommodated divergent legal practices.",
+     "kind": "factual-summary",
+     "locator": "Kraków and the teaching of Jewish law"
     }
    ]
   },
@@ -365,8 +401,8 @@
    "endYear": 1573,
    "dating": "recorded",
    "place": "Lublin",
-   "description": "A bold scholar known as the Maharshal.",
-   "detail": "He went back to the Talmud itself and did not rely on later law books. He also corrected errors in its text.",
+   "description": "A Talmudic scholar known as the Maharshal.",
+   "detail": "Luria evaluated legal rulings against the Talmud and earlier authorities. He also produced influential textual corrections and commentaries.",
    "tags": [
     "religious",
     "death"
@@ -541,8 +577,8 @@
    "endYear": 1648,
    "dating": "recorded",
    "place": "Nemirov, Ukraine",
-   "description": "Cossacks trick the Jews into opening the gates.",
-   "detail": "They came under Polish flags. Rabbis later made the date, the 20th of Sivan, a day of mourning.",
+   "description": "Jewish residents and refugees are killed.",
+   "detail": "The violence devastated the Jewish community. The Council of Four Lands subsequently designated a public day of mourning.",
    "tags": [
     "military & conflict",
     "death"
@@ -723,8 +759,8 @@
    "endYear": 1712,
    "dating": "recorded",
    "place": "Sandomierz, Poland",
-   "description": "A false murder charge ends in death and exile.",
-   "detail": "A priest had pressed for a second trial with torture. The synagogue was to become a chapel.",
+   "description": "A false antisemitic murder accusation leads to persecution.",
+   "detail": "Local Jewish residents faced prosecution and expulsion. The synagogue was ordered to become a Christian chapel.",
    "tags": [
     "law",
     "religious"
@@ -767,7 +803,7 @@
    "dating": "recorded",
    "place": "Posen",
    "description": "They had been in prison for four years.",
-   "detail": "They were accused of murdering a Christian child. A preacher named Aryeh Leib Calahora was among the first arrested.",
+   "detail": "The imprisonment followed an antisemitic blood libel, an unfounded allegation of ritual murder. A preacher named Aryeh Leib Calahora was among those detained.",
    "tags": [
     "law",
     "religious"
@@ -854,8 +890,8 @@
    "endYear": 1768,
    "dating": "recorded",
    "place": "Uman, Ukraine",
-   "description": "Rebels kill thousands of Jews and Poles.",
-   "detail": "Jews and Poles had defended the wall together on the first day. The city’s governor then made a deal and opened the way in.",
+   "description": "Jewish and Polish residents are killed during an uprising.",
+   "detail": "The violence affected several communities living in the city. Historical accounts of the event differ in their estimates and details.",
    "tags": [
     "military & conflict",
     "death"
@@ -1265,8 +1301,8 @@
    "endYear": 1823,
    "dating": "recorded",
    "place": "Velizh, Russia",
-   "description": "Jews are blamed for the death of a small boy.",
-   "detail": "The synagogues were later sealed, and many people were jailed. It took twelve years to clear them.",
+   "description": "A false ritual-murder accusation leads to arrests.",
+   "detail": "The accusations were part of the antisemitic blood libel. The authorities sealed synagogues and imprisoned members of the Jewish community, before eventually abandoning the case.",
    "tags": [
     "law",
     "religious"
@@ -1659,13 +1695,13 @@
   {
    "id": "event:book-of-the-kahal",
    "tradition": "jewish",
-   "title": "A book claims that Jews form a secret state",
+   "title": "Brafman publishes an antisemitic tract",
    "startYear": 1869,
    "endYear": 1869,
    "dating": "recorded",
    "place": "Vilna",
-   "description": "Jacob Brafman, a convert, prints community records.",
-   "detail": "He twisted old papers to make his case. The government sent the book to its offices, and it fed hatred for decades.",
+   "description": "The book falsely portrays Jewish communities as a secret state.",
+   "detail": "Jacob Brafman used communal records to support an antisemitic conspiracy claim. Russian officials circulated the book, which reinforced hostility toward Jewish communities.",
    "tags": [
     "political",
     "cultural & social"
@@ -1690,8 +1726,8 @@
    "endYear": 1871,
    "dating": "recorded",
    "place": "Odessa",
-   "description": "It lasts for several days at Easter.",
-   "detail": "A false story about a stolen cross set it off. Some Jewish writers lost their faith that Russia would accept them.",
+   "description": "Antisemitic violence harms the Jewish community.",
+   "detail": "Dubnow describes the circulation of a false accusation against Jews. The violence undermined hopes that Jews would be accepted as equal members of Russian society.",
    "tags": [
     "military & conflict"
    ],
@@ -1733,8 +1769,8 @@
    "endYear": 1879,
    "dating": "recorded",
    "place": "Kutaisi, Georgia",
-   "description": "A girl’s death had brought back the blood accusation.",
-   "detail": "The defense showed that there was no case. All of the accused were freed.",
+   "description": "A court acquits the defendants in a blood-libel case.",
+   "detail": "A child’s death was used to revive the false accusation of Jewish ritual murder. The prosecution failed to substantiate its claims.",
    "tags": [
     "law",
     "religious"
@@ -1755,8 +1791,8 @@
    "endYear": 1881,
    "dating": "recorded",
    "place": "Yelisavetgrad, Ukraine",
-   "description": "They follow the killing of Tsar Alexander II.",
-   "detail": "Kiev and many smaller places were hit within weeks. Large numbers of Jews began to leave for America.",
+   "description": "Antisemitic violence spreads across southern Russia.",
+   "detail": "The attacks followed the assassination of Tsar Alexander II. The ensuing insecurity contributed to the large-scale migration of Russian Jews.",
    "tags": [
     "military & conflict"
    ],
@@ -1780,8 +1816,8 @@
    "endYear": 1881,
    "dating": "recorded",
    "place": "Warsaw",
-   "description": "It lasts for three days at Christmas.",
-   "detail": "News of it shocked western Europe and America. Meetings of protest were held in London and New York a few weeks later.",
+   "description": "Antisemitic violence targets Warsaw’s Jewish community.",
+   "detail": "News of the violence reached western Europe and America. Public protests drew attention to the treatment of Jews in the Russian Empire.",
    "tags": [
     "military & conflict"
    ],
@@ -2133,8 +2169,8 @@
    "endYear": 1903,
    "dating": "recorded",
    "place": "Kishinev",
-   "description": "Dozens of Jews are killed at Easter.",
-   "detail": "A newspaper had spread a false murder story. Dubnow counts forty-five dead, and later lists give forty-nine. The police did little for two days.",
+   "description": "Antisemitic violence devastates the city’s Jewish community.",
+   "detail": "Newspaper coverage had circulated a false accusation of ritual murder. The violence provoked widespread condemnation and concern over the authorities’ failure to protect residents.",
    "tags": [
     "military & conflict",
     "death"
@@ -2197,8 +2233,8 @@
    "endYear": 1905,
    "dating": "recorded",
    "place": "Russia",
-   "description": "Hundreds of towns are attacked within days.",
-   "detail": "The tsar had just promised civil rights. Odessa suffered most, with hundreds of dead.",
+   "description": "Antisemitic violence spreads across the Russian Empire.",
+   "detail": "The violence followed announcements of political reform. Jewish communities suffered extensive losses and were left in need of protection and relief.",
    "tags": [
     "military & conflict",
     "death"
@@ -2309,7 +2345,7 @@
    "dating": "recorded",
    "place": "Kiev",
    "description": "A jury frees him after two years in prison.",
-   "detail": "He managed a brick factory near the place where a boy’s body was found. The case was one of the last blood accusation trials in Europe.",
+   "detail": "Beilis managed a brick factory near the place where a child’s body was found. The case was an antisemitic blood libel, and the prosecution failed despite pressure from officials.",
    "tags": [
     "law",
     "political"
@@ -2319,6 +2355,12 @@
     {
      "source": "dubnow-1920",
      "text": "The court trial which took place in Kiev in October, 1913"
+    },
+    {
+     "source": "yivo-beilis",
+     "text": "The prosecution pursued an unsupported ritual-murder accusation against Beilis despite evidence of innocence; the jury acquitted him in 1913.",
+     "kind": "factual-summary",
+     "locator": "1911–1913 case and acquittal"
     }
    ]
   }
