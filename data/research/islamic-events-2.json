@@ -1,0 +1,1396 @@
+{
+ "sources": {
+  "arnold-1913": {
+   "title": "The Preaching of Islam",
+   "author": "T. W. Arnold",
+   "year": 1913,
+   "url": "https://www.gutenberg.org/ebooks/66960",
+   "license": "Public domain in the United States",
+   "standpoint": "British academic history of how Islam spread"
+  },
+  "gibbons-1916": {
+   "title": "The Foundation of the Ottoman Empire",
+   "author": "Herbert Adams Gibbons",
+   "year": 1916,
+   "url": "https://www.gutenberg.org/ebooks/56836",
+   "license": "Public domain in the United States",
+   "standpoint": "American academic history from mostly European sources, with a dated table"
+  },
+  "hurgronje-1916": {
+   "title": "Mohammedanism",
+   "author": "C. Snouck Hurgronje",
+   "year": 1916,
+   "url": "https://www.gutenberg.org/ebooks/10163",
+   "license": "Public domain in the United States",
+   "standpoint": "Dutch colonial-era academic lectures"
+  }
+ },
+ "events": [
+  {
+   "id": "event:timbuktu-founded",
+   "tradition": "islamic",
+   "title": "Timbuktu is founded",
+   "startYear": 1100,
+   "endYear": 1100,
+   "dating": "approximate",
+   "place": "Timbuktu",
+   "description": "A desert trading post becomes a centre of learning.",
+   "detail": "Timbuktu grew where the caravans from the north met the river Niger. With Jenne, it later had great influence on Islam in West Africa.",
+   "tags": [
+    "economic & trade",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "Timbuktu, the great emporium for the caravan trade with the north, founded about the year A.D. 1100."
+    }
+   ]
+  },
+  {
+   "id": "event:king-of-jenne-becomes-muslim",
+   "tradition": "islamic",
+   "title": "The king of Jenne becomes Muslim",
+   "startYear": 1200,
+   "endYear": 1200,
+   "dating": "approximate",
+   "place": "Jenne",
+   "description": "The people of the city follow him.",
+   "detail": "King Kunburu is said to have gathered the scholars of his kingdom and declared his faith in front of them. The number given, 4,200 scholars, is probably exaggerated.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "The king of Jenne, Kunburu, became a Muslim towards the end of the sixth century of the Hijrah (i.e. about A.D. 1200) and his example was followed by the inhabitants of the city"
+    }
+   ]
+  },
+  {
+   "id": "event:muin-al-din-chishti",
+   "tradition": "islamic",
+   "title": "Death of Muin al-Din Chishti",
+   "startYear": 1234,
+   "endYear": 1234,
+   "dating": "approximate",
+   "place": "Ajmer, India",
+   "description": "A Sufi teacher settled at Ajmer.",
+   "detail": "He came from the east of Persia and is said to have been called to India in a dream at Medina. His following spread widely, and he is one of India’s most famous Muslim saints.",
+   "tags": [
+    "death",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "Khwājah Muʻīn al-Dīn Chishtī, who died in Ajmīr in A.D. 1234."
+    }
+   ]
+  },
+  {
+   "id": "event:jalal-al-din-settles-in-uch",
+   "tradition": "islamic",
+   "title": "Jalal al-Din settles in Uch",
+   "startYear": 1244,
+   "endYear": 1244,
+   "dating": "recorded",
+   "place": "Uch, Pakistan",
+   "description": "A teacher from Bukhara makes his home in the Punjab.",
+   "detail": "Sayyid Jalal al-Din converted many people in the area. His descendants looked after his shrine for centuries.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "He settled in Uch, now in the Bahawalpur territory, in 1244, and converted numbers of persons in the neighbourhood to Islam"
+    }
+   ]
+  },
+  {
+   "id": "event:berke-khan-becomes-muslim",
+   "tradition": "islamic",
+   "title": "A Mongol ruler becomes Muslim",
+   "startYear": 1256,
+   "endYear": 1267,
+   "dating": "approximate",
+   "place": "The Golden Horde",
+   "description": "Berke was the first Mongol prince to do so.",
+   "detail": "Berke ruled the Golden Horde, north of the Black and Caspian Seas. One account says that two merchants from Bukhara explained the faith to him.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "The first Mongol ruling prince who professed Islam was Baraka Khān, who was chief of the Golden Horde from 1256 to 1267."
+    },
+    {
+     "source": "arnold-1913",
+     "text": "taking two of the merchants aside, to have questioned them on the doctrines of Islam"
+    }
+   ]
+  },
+  {
+   "id": "event:nubia-becomes-tributary",
+   "tradition": "islamic",
+   "title": "Northern Nubia pays tribute to Egypt",
+   "startYear": 1275,
+   "endYear": 1275,
+   "dating": "recorded",
+   "place": "Nubia",
+   "description": "Its people keep their Christian faith.",
+   "detail": "A nephew of the Nubian king took the throne with the help of Egyptian troops. In return he gave up his two northern provinces, where each man paid a yearly tribute.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "In 1275 the nephew of the then king of Nubia obtained from the sultan of Egypt a body of troops"
+    },
+    {
+     "source": "arnold-1913",
+     "text": "as the inhabitants elected to retain their Christian faith, an annual tribute of one dīnār for each male was imposed upon them"
+    }
+   ]
+  },
+  {
+   "id": "event:osman-first-ottoman-ruler",
+   "tradition": "islamic",
+   "title": "Osman founds the Ottoman state",
+   "startYear": 1299,
+   "endYear": 1299,
+   "dating": "approximate",
+   "place": "Yeni Şehir, Turkey",
+   "description": "A small state in north-west Turkey takes his name.",
+   "detail": "Osman was one of many Turkish rulers in Asia Minor. His family went on to rule the Ottoman empire.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "gibbons-1916",
+     "text": "1299--Osman, Turkish emir in the valley of the Kara Su, makes Yeni Sheïr, between Brusa and Nicaea, his residence."
+    }
+   ]
+  },
+  {
+   "id": "event:osman-defeats-the-byzantines",
+   "tradition": "islamic",
+   "title": "Osman’s first battle with the Byzantines",
+   "startYear": 1301,
+   "endYear": 1301,
+   "dating": "recorded",
+   "place": "Nicomedia",
+   "description": "He defeats them at Baphaeon.",
+   "detail": "The battle was fought near Nicomedia, not far from Constantinople. It brought the new Ottoman state into direct contact with the Byzantine empire.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "gibbons-1916",
+     "text": "1301--Osman defeats the Byzantine heterarch Muzalon at Baphaeon, near Nicomedia."
+    },
+    {
+     "source": "gibbons-1916",
+     "text": "In 1301, twelve years after Osman began to form his state, he fought his first battle"
+    }
+   ]
+  },
+  {
+   "id": "event:oljeitu-rules-persia",
+   "tradition": "islamic",
+   "title": "Öljeitü rules Persia",
+   "startYear": 1304,
+   "endYear": 1304,
+   "dating": "recorded",
+   "place": "Persia",
+   "description": "A Mongol ruler baptized as a child becomes Muslim.",
+   "detail": "He had been baptized with the name Nicholas. He became a Muslim as a young man, persuaded by his wife, and ruled as Muhammad Khudabanda.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "who succeeded him in 1304, under the name of Muḥammad Khudābandah, had been brought up as a Christian"
+    },
+    {
+     "source": "arnold-1913",
+     "text": "he became a convert to Islam through the persuasions of his wife"
+    }
+   ]
+  },
+  {
+   "id": "event:uzbek-khan-protects-the-church",
+   "tradition": "islamic",
+   "title": "Uzbek Khan protects the Russian church",
+   "startYear": 1313,
+   "endYear": 1313,
+   "dating": "recorded",
+   "place": "The Golden Horde",
+   "description": "A Muslim ruler’s charter guards its clergy and property.",
+   "detail": "Uzbek Khan worked to spread Islam among his own people. His charter to the Metropolitan Peter forbade anyone to insult the church or seize what it owned.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "the charter that Ūzbek Khān granted to the Metropolitan Peter in 1313"
+    },
+    {
+     "source": "arnold-1913",
+     "text": "Let no man insult the metropolitan church of which Peter is the head"
+    }
+   ]
+  },
+  {
+   "id": "event:brusa-surrenders",
+   "tradition": "islamic",
+   "title": "The Ottomans take Bursa",
+   "startYear": 1326,
+   "endYear": 1326,
+   "dating": "recorded",
+   "place": "Bursa, Turkey",
+   "description": "Osman hears the news as he is dying.",
+   "detail": "The siege had lasted about nine years. Osman’s son Orhan followed him as ruler.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "gibbons-1916",
+     "text": "1326--Brusa surrenders. Osman hears the news on his death-bed at Yeni Sheïr."
+    },
+    {
+     "source": "gibbons-1916",
+     "text": "Osman besieged Brusa with a great army in 1317"
+    }
+   ]
+  },
+  {
+   "id": "event:tarmashirin-becomes-muslim",
+   "tradition": "islamic",
+   "title": "Islam spreads among the Mongols of Central Asia",
+   "startYear": 1326,
+   "endYear": 1326,
+   "dating": "approximate",
+   "place": "Central Asia",
+   "description": "Their ruler Tarmashirin becomes a Muslim.",
+   "detail": "Earlier rulers of the Chagatai Mongols had left no lasting change. Tarmashirin was later driven from the throne, but his people remained Muslim.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "It was not until the next century that the conversion of Ṭarmāshīrīn Khān, about 1326, caused Islam to be at all generally adopted by the Chaghatāy Mongols"
+    }
+   ]
+  },
+  {
+   "id": "event:ottomans-take-nicaea",
+   "tradition": "islamic",
+   "title": "Nicaea surrenders to the Ottomans",
+   "startYear": 1329,
+   "endYear": 1329,
+   "dating": "approximate",
+   "place": "Nicaea",
+   "description": "The city of the first church council changes hands.",
+   "detail": "Orhan defeated a Byzantine army that came to help the city. Books differ on the year of the surrender, from 1329 to 1331.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "gibbons-1916",
+     "text": "1329--Byzantines under Andronicus III are defeated at Pelecanon (Maltepé). Nicaea surrenders."
+    },
+    {
+     "source": "arnold-1913",
+     "text": "Nicæa, which capitulated to Urkhān in 1330 under the most favourable terms"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-named-in-china",
+   "tradition": "islamic",
+   "title": "China recognizes Islam by name",
+   "startYear": 1335,
+   "endYear": 1335,
+   "dating": "recorded",
+   "place": "China",
+   "description": "The emperor calls it the “True and Pure Religion.”",
+   "detail": "The request came from a grandson of Sayyid Ajall, a Muslim governor of Yunnan. Chinese Muslims have kept the name.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "it was his grandson who in 1335 obtained from the emperor the recognition of Islam as the “True and Pure Religion”"
+    }
+   ]
+  },
+  {
+   "id": "event:orhan-marries-theodora",
+   "tradition": "islamic",
+   "title": "Orhan marries a Byzantine princess",
+   "startYear": 1346,
+   "endYear": 1346,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Her father wants Ottoman help in a civil war.",
+   "detail": "John Cantacuzenus was fighting for the Byzantine throne. Ottoman soldiers crossed into Europe to help him.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "gibbons-1916",
+     "text": "1346--Orkhan marries Theodora, granddaughter of the Bulgarian czar and daughter of Cantacuzenos, who is besieging Constantinople with Ottoman aid."
+    }
+   ]
+  },
+  {
+   "id": "event:tughluq-timur-becomes-muslim",
+   "tradition": "islamic",
+   "title": "The ruler of Kashgar becomes Muslim",
+   "startYear": 1347,
+   "endYear": 1363,
+   "dating": "approximate",
+   "place": "Kashgar, China",
+   "description": "A teacher named Jamal al-Din is said to have persuaded him.",
+   "detail": "Jamal al-Din had been arrested for crossing the prince’s hunting ground. Tughluq Timur is remembered as the first Muslim king of Kashgar.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "Tūqluq Tīmūr Khān (1347–1363), is said to have owed his conversion to a holy man from Bukhārā, by name Shaykh Jamāl al-Dīn."
+    }
+   ]
+  },
+  {
+   "id": "event:bahmani-kings",
+   "tradition": "islamic",
+   "title": "The Bahmani kings rule the Deccan",
+   "startYear": 1347,
+   "endYear": 1490,
+   "dating": "approximate",
+   "place": "Deccan, India",
+   "description": "More Arabs settle in southern India.",
+   "detail": "Traders, soldiers and missionaries came to the kingdom. The author finds no record of forced conversion under its early rulers.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "Under the Muhammadan dynasties of the Bahmanid (1347–1490) and Bījāpūr (1489–1686) kings, a fresh impulse was given to Arab immigration"
+    }
+   ]
+  },
+  {
+   "id": "event:ottomans-take-gallipoli",
+   "tradition": "islamic",
+   "title": "The Ottomans take Gallipoli",
+   "startYear": 1354,
+   "endYear": 1354,
+   "dating": "recorded",
+   "place": "Gallipoli",
+   "description": "An earthquake breaks the walls.",
+   "detail": "It was their first lasting foothold in Europe. Orhan refused to give the city back.",
+   "tags": [
+    "military & conflict",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "gibbons-1916",
+     "text": "1354--An earthquake, which damaged the walls of Gallipoli, enables the Osmanlis of Soleiman pasha to capture the city."
+    }
+   ]
+  },
+  {
+   "id": "event:janissaries-created",
+   "tradition": "islamic",
+   "title": "The Janissaries are formed",
+   "startYear": 1362,
+   "endYear": 1362,
+   "dating": "approximate",
+   "place": "Ottoman Empire",
+   "description": "Murad I makes soldiers of his captives.",
+   "detail": "Christian captives and, later, boys taken as a tax were raised as Muslims and trained as soldiers. Ottoman historians credit Orhan with the corps, some thirty years earlier.",
+   "tags": [
+    "military & conflict",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "gibbons-1916",
+     "text": "1362--Murad creates corps of ‘janissaries’."
+    },
+    {
+     "source": "gibbons-1916",
+     "text": "The famous corps of the janissaries was, according to the Ottoman historians, a creation of Orkhan."
+    }
+   ]
+  },
+  {
+   "id": "event:adrianople-ottoman-capital",
+   "tradition": "islamic",
+   "title": "Adrianople becomes the Ottoman capital",
+   "startYear": 1366,
+   "endYear": 1366,
+   "dating": "recorded",
+   "place": "Adrianople",
+   "description": "The Ottomans now govern from Europe.",
+   "detail": "Murad I moved from Bursa to Thrace after his victories there. Adrianople, now Edirne, kept its place until Constantinople fell.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "gibbons-1916",
+     "text": "1366--Adrianople becomes the first capital of the Ottoman Empire."
+    }
+   ]
+  },
+  {
+   "id": "event:timur-rules-samarkand",
+   "tradition": "islamic",
+   "title": "Timur takes power in Samarkand",
+   "startYear": 1369,
+   "endYear": 1369,
+   "dating": "recorded",
+   "place": "Samarkand",
+   "description": "He conquers much of the Muslim world in thirty years.",
+   "detail": "Timur ruled from Samarkand while the Ottomans were taking the Balkans. His campaigns reached Syria and Asia Minor.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "gibbons-1916",
+     "text": "He came to the throne of Khorassan, with residence at Samarkand, in 1369."
+    },
+    {
+     "source": "gibbons-1916",
+     "text": "Timur became master of the greater part of the Moslem world"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-reaches-sulu",
+   "tradition": "islamic",
+   "title": "A missionary reaches the Sulu Islands",
+   "startYear": 1380,
+   "endYear": 1380,
+   "dating": "approximate",
+   "place": "Sulu, Philippines",
+   "description": "The people of Bwansa build him a mosque.",
+   "detail": "Karim al-Makhdum was an Arab who had first preached at Malacca. He is said to have visited almost every island in the area.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "he reached Sulu about the year 1380 and settled in Bwansa"
+    },
+    {
+     "source": "arnold-1913",
+     "text": "the people built a mosque for him"
+    }
+   ]
+  },
+  {
+   "id": "event:hamadani-in-kashmir",
+   "tradition": "islamic",
+   "title": "Ali Hamadani comes to Kashmir",
+   "startYear": 1388,
+   "endYear": 1388,
+   "dating": "approximate",
+   "place": "Kashmir",
+   "description": "He arrives with 700 companions.",
+   "detail": "Hamadani had fled from Timur in Persia. His companions set up houses of prayer across the country.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "(in 1388) the progress of Islam was most materially furthered by the advent of Sayyid ʻAlī Hamadānī"
+    },
+    {
+     "source": "arnold-1913",
+     "text": "He was accompanied by 700 Sayyids, who established hermitages all over the country"
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-kosovo",
+   "tradition": "islamic",
+   "title": "Battle of Kosovo",
+   "startYear": 1389,
+   "endYear": 1389,
+   "dating": "recorded",
+   "place": "Kosovo",
+   "description": "The Ottomans defeat Serbia.",
+   "detail": "The Serbian prince Lazar and Sultan Murad I were both killed. Serbia became subject to the Ottomans.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "gibbons-1916",
+     "text": "1389--Osmanlis destroy Serbian independence at Kossova. Murad is assassinated on the battle-field."
+    },
+    {
+     "source": "arnold-1913",
+     "text": "where both the king of Servia and the Turkish sultan were left dead upon the field"
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-nicopolis",
+   "tradition": "islamic",
+   "title": "A crusade fails at Nicopolis",
+   "startYear": 1396,
+   "endYear": 1396,
+   "dating": "recorded",
+   "place": "Nicopolis, Bulgaria",
+   "description": "The Ottomans defeat knights from Western Europe.",
+   "detail": "King Sigismund of Hungary had called for help against the Ottomans. Volunteers came from France, England, Germany and other lands.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "gibbons-1916",
+     "text": "1396--Crusade of Western chivalry, co-operating with Sigismund of Hungary, meets with disaster at Nicopolis in Bulgaria."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-ankara",
+   "tradition": "islamic",
+   "title": "Timur defeats the Ottomans at Ankara",
+   "startYear": 1402,
+   "endYear": 1402,
+   "dating": "recorded",
+   "place": "Ankara, Turkey",
+   "description": "Sultan Bayezid is captured.",
+   "detail": "Bayezid died a prisoner the next year. His sons fought over the empire until 1413.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "gibbons-1916",
+     "text": "1402--Timur defeats and makes prisoner Bayezid at Angora"
+    },
+    {
+     "source": "gibbons-1916",
+     "text": "The march had hardly started when Bayezid died at Ak Sheïr, in March, 1403."
+    }
+   ]
+  },
+  {
+   "id": "event:mehmed-i-reunites-the-ottomans",
+   "tradition": "islamic",
+   "title": "Mehmed I reunites the Ottoman empire",
+   "startYear": 1413,
+   "endYear": 1413,
+   "dating": "recorded",
+   "place": "Ottoman Empire",
+   "description": "He defeats his brothers after ten years of war.",
+   "detail": "The Ottoman lands had been divided since Timur’s victory at Ankara. Mehmed became the only sultan.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "gibbons-1916",
+     "text": "In 1413, Mohammed I, triumphing over his brothers, became sole sovereign of the Osmanlis."
+    }
+   ]
+  },
+  {
+   "id": "event:ma-huan-in-java",
+   "tradition": "islamic",
+   "title": "A Chinese Muslim describes Java",
+   "startYear": 1413,
+   "endYear": 1413,
+   "dating": "recorded",
+   "place": "Java, Indonesia",
+   "description": "He finds Muslims living on the island.",
+   "detail": "He travelled as interpreter for an envoy of the emperor of China. His book is an early account of Muslims in Java.",
+   "tags": [
+    "cultural & social",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "A Chinese Musalman, who accompanied the envoy of the Emperor of China to Java in the capacity of interpreter, six years before the death of Mawlānā Ibrāhīm, i.e. in 1413, mentions the presence of his co-religionists in this island"
+    }
+   ]
+  },
+  {
+   "id": "event:raja-of-bengal-becomes-muslim",
+   "tradition": "islamic",
+   "title": "A Hindu king’s son becomes Muslim in Bengal",
+   "startYear": 1414,
+   "endYear": 1414,
+   "dating": "recorded",
+   "place": "Bengal",
+   "description": "He offers to give up the throne if his chiefs object.",
+   "detail": "He called his officers together after his father’s death and told them his decision. They accepted him as king whatever religion he chose.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "After his father’s death in 1414 he called together all the officers of the state and announced his intention of embracing Islam"
+    }
+   ]
+  },
+  {
+   "id": "event:malik-ibrahim-of-java",
+   "tradition": "islamic",
+   "title": "Death of Malik Ibrahim of Java",
+   "startYear": 1419,
+   "endYear": 1419,
+   "dating": "recorded",
+   "place": "Gresik, Java",
+   "description": "He is honoured as Java’s first Muslim missionary.",
+   "detail": "Malik Ibrahim stayed on after a mission to the king of Majapahit failed. People still visit his tomb at Gresik.",
+   "tags": [
+    "death",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "himself died twenty-one years later, in 1419, and was buried at Gresik, where his tomb is still venerated as that of the first apostle of Islam to Java"
+    }
+   ]
+  },
+  {
+   "id": "event:mosques-in-xian-and-nanjing",
+   "tradition": "islamic",
+   "title": "China allows mosques in its capitals",
+   "startYear": 1420,
+   "endYear": 1420,
+   "dating": "recorded",
+   "place": "China",
+   "description": "They are built in Xi’an and Nanjing.",
+   "detail": "The emperor gave permission to a descendant of Sayyid Ajall. Muslims did well under the Ming emperors, who ruled until 1644.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "another descendant of Sayyid Ajall was authorised by the emperor in 1420 to build mosques in the capitals, Si-ngan-fu and Nan-kin"
+    }
+   ]
+  },
+  {
+   "id": "event:yusuf-al-din-in-sind",
+   "tradition": "islamic",
+   "title": "Yusuf al-Din preaches in Sind",
+   "startYear": 1422,
+   "endYear": 1422,
+   "dating": "recorded",
+   "place": "Sind",
+   "description": "Seven hundred Lohana families become Muslim.",
+   "detail": "He is said to have left Baghdad because of a dream. After ten years in Sind he won over two leading men, and their community followed.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "He came to Sind in 1422 and after labouring there for ten years, he succeeded in winning over to Islam 700 families of the Lohāna caste"
+    }
+   ]
+  },
+  {
+   "id": "event:abu-zarbay-in-harar",
+   "tradition": "islamic",
+   "title": "A teacher from Hadhramaut reaches Harar",
+   "startYear": 1430,
+   "endYear": 1430,
+   "dating": "approximate",
+   "place": "Harar, Ethiopia",
+   "description": "He is one of forty-four missionaries to the Somali lands.",
+   "detail": "They landed at Berbera and spread out across the country. Ibrahim Abu Zarbay won many followers in Harar, where his tomb is honoured.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "Shaykh Ibrāhīm Abū Zarbay, made his way to the city of Harar about A.D. 1430, and gained many converts there"
+    }
+   ]
+  },
+  {
+   "id": "event:envoy-to-calicut",
+   "tradition": "islamic",
+   "title": "Timur’s son sends an envoy to Calicut",
+   "startYear": 1441,
+   "endYear": 1441,
+   "dating": "recorded",
+   "place": "Calicut, India",
+   "description": "He invites its Hindu ruler to accept Islam.",
+   "detail": "The envoy was the historian Abd al-Razzaq. He wrote his own account of the visit, which did not succeed.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "He was sent on this mission in the year 1441 by the Tīmūrid Shāh Rukh Bahādur"
+    },
+    {
+     "source": "arnold-1913",
+     "text": "who has himself left an account of his unsuccessful mission to the court of the Zamorin of Calicut"
+    }
+   ]
+  },
+  {
+   "id": "event:abu-bakr-of-sulu",
+   "tradition": "islamic",
+   "title": "Abu Bakr organizes the Sulu sultanate",
+   "startYear": 1450,
+   "endYear": 1450,
+   "dating": "approximate",
+   "place": "Sulu, Philippines",
+   "description": "He marries the king’s daughter and becomes his heir.",
+   "detail": "He built mosques and taught the people. He is credited with giving Sulu laws based on Islam, as far as local custom allowed.",
+   "tags": [
+    "law",
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "reached Sulu about 1450; he built mosques and carried on a successful propaganda"
+    },
+    {
+     "source": "arnold-1913",
+     "text": "Abū Bakr is credited with having organised the government and legislation of Sulu"
+    }
+   ]
+  },
+  {
+   "id": "event:serbia-becomes-ottoman",
+   "tradition": "islamic",
+   "title": "Serbia becomes an Ottoman province",
+   "startYear": 1459,
+   "endYear": 1459,
+   "dating": "recorded",
+   "place": "Serbia",
+   "description": "It had paid tribute since the 1370s.",
+   "detail": "Hungary had protected Serbia for a time. Ottoman rule returned after Hungary’s defeat at Varna in 1444.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "the defeat of John Hunyady at Varna in 1444 brought her once more under tribute, and in 1459 she finally became a Turkish province"
+    }
+   ]
+  },
+  {
+   "id": "event:majapahit-falls",
+   "tradition": "islamic",
+   "title": "Majapahit falls",
+   "startYear": 1478,
+   "endYear": 1478,
+   "dating": "approximate",
+   "place": "Java, Indonesia",
+   "description": "Muslim rule replaces the Hindu kingdom in eastern Java.",
+   "detail": "Javanese chronicles describe a battle of seven days. Many who kept the Hindu faith moved to Bali.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "into the details of which we need not enter, but in 1478"
+    },
+    {
+     "source": "arnold-1913",
+     "text": "after a desperate battle which lasted seven days, Majapahit fell"
+    },
+    {
+     "source": "arnold-1913",
+     "text": "fled in 1481 to the island of Bali, where the worship of Siva is still the prevailing religion"
+    }
+   ]
+  },
+  {
+   "id": "event:sultan-of-ternate",
+   "tradition": "islamic",
+   "title": "The sultan of Ternate accepts Islam in Java",
+   "startYear": 1495,
+   "endYear": 1495,
+   "dating": "recorded",
+   "place": "Ternate, Indonesia",
+   "description": "He was the leading ruler in the Spice Islands.",
+   "detail": "He is said to have gone to Gresik for the purpose. A man from Amboina who had also studied in Java helped him to spread the faith.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "is said to have made a journey to Gresik, in Java, in order to embrace the Muhammadan faith there, in 1495"
+    }
+   ]
+  },
+  {
+   "id": "event:al-maghili-in-hausaland",
+   "tradition": "islamic",
+   "title": "Al-Maghili teaches in Hausaland",
+   "startYear": 1500,
+   "endYear": 1500,
+   "dating": "approximate",
+   "place": "Kano, Nigeria",
+   "description": "A scholar from Algeria comes to Kano and Katsina.",
+   "detail": "Al-Maghili came from Tlemcen. Little is recorded about how the Hausa states first became Muslim.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "one of the missionaries of Islam to Kano and Katsena would certainly seem to have been a learned and pious teacher from Tlemsen, Muḥammad b. ʻAbd al-Karīm b. Muḥammad al-Majīlī, who flourished about the year 1500"
+    }
+   ]
+  },
+  {
+   "id": "event:kedah-becomes-muslim",
+   "tradition": "islamic",
+   "title": "The ruler of Kedah becomes Muslim",
+   "startYear": 1501,
+   "endYear": 1501,
+   "dating": "approximate",
+   "place": "Kedah, Malaysia",
+   "description": "A visiting scholar asks him about his religion.",
+   "detail": "The story comes from the kingdom’s own chronicle. Another chronicle says that temples were still standing there in 1649.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "we have a curious account of the introduction of Islam into this kingdom, about A.D. 1501"
+    },
+    {
+     "source": "arnold-1913",
+     "text": "a Sultan of this country who conquered Queda in 1649, set himself to “more firmly establish the faith"
+    }
+   ]
+  },
+  {
+   "id": "event:ahmad-gran-invades-abyssinia",
+   "tradition": "islamic",
+   "title": "Ahmad Gran invades Abyssinia",
+   "startYear": 1528,
+   "endYear": 1543,
+   "dating": "approximate",
+   "place": "Abyssinia",
+   "description": "Many Christians become Muslim, some from fear.",
+   "detail": "Ahmad ruled Adal, on the coast. He was killed in 1543, when Portuguese soldiers helped the Abyssinians to drive his army out.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "invaded Abyssinia from 1528 to 1543, many Abyssinian chiefs with their followers joined his victorious army"
+    },
+    {
+     "source": "arnold-1913",
+     "text": "with the help of the Portuguese, the Abyssinians succeeded in shaking off the yoke of their Muhammadan conquerors and Aḥmad Grāñ himself was slain in 1543"
+    }
+   ]
+  },
+  {
+   "id": "event:kuchum-khan-of-siberia",
+   "tradition": "islamic",
+   "title": "Kuchum Khan brings teachers to Siberia",
+   "startYear": 1570,
+   "endYear": 1570,
+   "dating": "approximate",
+   "place": "Siberia",
+   "description": "He asks Bukhara for missionaries.",
+   "detail": "Kuchum was descended from Genghis Khan. One of the men sent to him left an account of the journey.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "became Khān of Siberia (about the year 1570)"
+    },
+    {
+     "source": "arnold-1913",
+     "text": "he made every effort for the conversion of his subjects, and sent to Bukhārā asking for missionaries"
+    }
+   ]
+  },
+  {
+   "id": "event:sulayman-of-darfur",
+   "tradition": "islamic",
+   "title": "Darfur becomes a Muslim kingdom",
+   "startYear": 1596,
+   "endYear": 1596,
+   "dating": "recorded",
+   "place": "Darfur",
+   "description": "King Sulayman begins his reign.",
+   "detail": "Islam reached the kingdoms between Kordofan and Lake Chad in the sixteenth century. In Darfur it was the king who made it the religion of the state.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "Darfur only definitely became Muhammadan through the efforts of one of its kings named Sulaymān who began to reign in 1596"
+    }
+   ]
+  },
+  {
+   "id": "event:macassar-chooses-islam",
+   "tradition": "islamic",
+   "title": "The people of Makassar become Muslim",
+   "startYear": 1603,
+   "endYear": 1603,
+   "dating": "recorded",
+   "place": "Makassar, Indonesia",
+   "description": "A story says that they asked for teachers of both faiths.",
+   "detail": "They are said to have invited both Christian and Muslim teachers and followed whoever came first. The author accepts the story because writers of the time often mention it.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "This event is said to have occurred in the year 1603."
+    },
+    {
+     "source": "arnold-1913",
+     "text": "The frequent references to it in contemporary literature make it impossible to doubt the genuineness of the story."
+    }
+   ]
+  },
+  {
+   "id": "event:wadai-founded",
+   "tradition": "islamic",
+   "title": "The kingdom of Wadai is founded",
+   "startYear": 1612,
+   "endYear": 1612,
+   "dating": "approximate",
+   "place": "Wadai, Chad",
+   "description": "It becomes a centre of Islam near Lake Chad.",
+   "detail": "Its founder was Abd al-Karim. Neighbouring Baghirmi already had a Muslim king, but most of its people became Muslim much later.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "the kingdom of Wadai, which was founded by ʻAbd al-Karīm about A.D. 1612"
+    }
+   ]
+  },
+  {
+   "id": "event:albanians-become-muslim",
+   "tradition": "islamic",
+   "title": "Many Albanians become Muslim",
+   "startYear": 1620,
+   "endYear": 1650,
+   "dating": "approximate",
+   "place": "Albania",
+   "description": "About 300,000 change faith in thirty years.",
+   "detail": "Under Ottoman rule Christians paid a tax that Muslims did not. A church report in 1651 said that most of the remaining Christians were women.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "In the brief space of thirty years, between 1620 and 1650, about 300,000 Albanians are said to have gone over to Islam."
+    },
+    {
+     "source": "arnold-1913",
+     "text": "the majority of the Christian community in 1651 was composed of women"
+    }
+   ]
+  },
+  {
+   "id": "event:chinese-guide-to-islamic-rites",
+   "tradition": "islamic",
+   "title": "A guide to Muslim worship in Chinese",
+   "startYear": 1668,
+   "endYear": 1668,
+   "dating": "recorded",
+   "place": "Guangzhou, China",
+   "description": "It is printed in Canton.",
+   "detail": "Its title was “A Guide to the Rites of the True Religion”. It also speaks about people who had recently become Muslims.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "“A Guide to the Rites of the True Religion” (published in Canton in 1668)"
+    }
+   ]
+  },
+  {
+   "id": "event:ottomans-take-crete",
+   "tradition": "islamic",
+   "title": "The Ottomans take Crete",
+   "startYear": 1669,
+   "endYear": 1669,
+   "dating": "recorded",
+   "place": "Crete",
+   "description": "Candia falls after a siege of nearly three years.",
+   "detail": "Venice and the Ottomans had fought over the island for twenty-five years. It was the last large territory that the Ottomans won.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "the island of Crete, which in 1669 was wrested from the hands of the Venetian Republic by the capture of the city of Candia"
+    }
+   ]
+  },
+  {
+   "id": "event:marracci-latin-quran",
+   "tradition": "islamic",
+   "title": "Marracci publishes the Quran in Latin",
+   "startYear": 1698,
+   "endYear": 1698,
+   "dating": "recorded",
+   "place": "Italy",
+   "description": "He prints it to argue against it.",
+   "detail": "Ludovico Marracci was a Catholic priest. His translation came with a long attempt to refute the text.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "hurgronje-1916",
+     "text": "The learned Abbé Maracci, who in 1698 produced a Latin translation of the Qorân accompanied by an elaborate refutation"
+    }
+   ]
+  },
+  {
+   "id": "event:mosque-beside-the-palace-in-beijing",
+   "tradition": "islamic",
+   "title": "A mosque facing the emperor’s palace",
+   "startYear": 1763,
+   "endYear": 1764,
+   "dating": "approximate",
+   "place": "Beijing",
+   "description": "Its inscription is in four languages.",
+   "detail": "The Qianlong emperor built it for Turkish Muslims in the city. He wrote the Chinese text himself.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "This mosque was built in the years 1763–1764 and contains an inscription in four languages, the Chinese text of which was written by the emperor himself."
+    }
+   ]
+  },
+  {
+   "id": "event:usman-dan-fodio",
+   "tradition": "islamic",
+   "title": "Usman dan Fodio’s revolt",
+   "startYear": 1802,
+   "endYear": 1802,
+   "dating": "approximate",
+   "place": "Sokoto, Nigeria",
+   "description": "A teacher founds a Muslim state in Hausaland.",
+   "detail": "Fighting began when the king of Gobir tried to limit the Fulani people. Hausaland was under his rule before he died; later histories date the war from 1804.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "The first outbreak occurred in the year 1802, in the still pagan kingdom of Gober"
+    },
+    {
+     "source": "arnold-1913",
+     "text": "the whole of Hausaland came under the rule of Danfodio before his death in 1816"
+    }
+   ]
+  },
+  {
+   "id": "event:padri-movement",
+   "tradition": "islamic",
+   "title": "Pilgrims start a reform movement in Sumatra",
+   "startYear": 1803,
+   "endYear": 1803,
+   "dating": "recorded",
+   "place": "Sumatra",
+   "description": "They return from Mecca with new ideas.",
+   "detail": "Three pilgrims had been influenced by the Wahhabi movement in Arabia. The reform turned into a war, and the Dutch broke its power in 1838.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "In 1803 three Sumatran ḥājīs returned from Mecca to their native country"
+    },
+    {
+     "source": "arnold-1913",
+     "text": "In 1821 these so-called Padris came into conflict with the Dutch Government and it was not until 1838 that their last stronghold was taken"
+    }
+   ]
+  },
+  {
+   "id": "event:sanusi-order-founded",
+   "tradition": "islamic",
+   "title": "The Sanusi order is founded",
+   "startYear": 1837,
+   "endYear": 1837,
+   "dating": "recorded",
+   "place": "North Africa",
+   "description": "It wants to reform and spread Islam by peaceful means.",
+   "detail": "Its founder was Muhammad ibn Ali al-Sanusi, a legal scholar from Algeria. By his death in 1859 it governed its own followers across the desert.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "In 1837 a religious society was founded by an Algerian jurisconsult, named Sīdī Muḥammad b. ʻAlī al-Sanūsī, with the object of reforming Islam and spreading the faith; before his death in 1859"
+    }
+   ]
+  },
+  {
+   "id": "event:al-hajj-umar",
+   "tradition": "islamic",
+   "title": "Al-Hajj Umar builds an empire",
+   "startYear": 1841,
+   "endYear": 1865,
+   "dating": "approximate",
+   "place": "Futa Jallon, Guinea",
+   "description": "He takes the Tijani order to the upper Niger by war.",
+   "detail": "Umar made the pilgrimage in 1827 and came home in 1833 as a teacher. He was killed on campaign, in 1865 by this account, and the French later took his empire.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "until about 1841 he reached Futah-Jallon, where he armed his followers"
+    },
+    {
+     "source": "arnold-1913",
+     "text": "It was in one of these expeditions that he met his death in 1865."
+    }
+   ]
+  },
+  {
+   "id": "event:yunnan-muslim-revolt",
+   "tradition": "islamic",
+   "title": "Muslims in Yunnan revolt",
+   "startYear": 1855,
+   "endYear": 1873,
+   "dating": "approximate",
+   "place": "Yunnan, China",
+   "description": "The revolt ends in massacres.",
+   "detail": "Fighting lasted eighteen years. With another war in the north-west, it cut the number of Muslims in China by millions.",
+   "tags": [
+    "military & conflict",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "the wholesale massacres that accompanied the suppression of the Panthay risings in Yunnan from 1855 to 1873"
+    }
+   ]
+  },
+  {
+   "id": "event:circassians-leave-russia",
+   "tradition": "islamic",
+   "title": "Circassian Muslims leave for Turkey",
+   "startYear": 1864,
+   "endYear": 1864,
+   "dating": "recorded",
+   "place": "Caucasus",
+   "description": "More than half a million go after Russia’s victory.",
+   "detail": "The Circassians had fought Russian rule for decades. The Ottoman empire took the refugees in.",
+   "tags": [
+    "military & conflict",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "when the resistance of the Circassians was finally overcome in 1864, more than half a million Circassian Muhammadans migrated into Turkish territory"
+    }
+   ]
+  },
+  {
+   "id": "event:snouck-hurgronje-in-mecca",
+   "tradition": "islamic",
+   "title": "A Dutch scholar lives in Mecca",
+   "startYear": 1884,
+   "endYear": 1884,
+   "dating": "recorded",
+   "place": "Mecca",
+   "description": "Snouck Hurgronje writes about the city and its people.",
+   "detail": "He spent eight months in Mecca and Jedda. His book on Mecca came out in 1888 and 1889.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "hurgronje-1916",
+     "text": "he spent eight months (1884-5) in Mecca and Jidda"
+    },
+    {
+     "source": "hurgronje-1916",
+     "text": "Mekka, The Hague, 1888-9"
+    }
+   ]
+  },
+  {
+   "id": "event:samori-captured",
+   "tradition": "islamic",
+   "title": "The French capture Samori Ture",
+   "startYear": 1898,
+   "endYear": 1898,
+   "dating": "recorded",
+   "place": "Upper Niger, West Africa",
+   "description": "His empire in West Africa comes to an end.",
+   "detail": "Samori was a soldier who became a Muslim and built a state near the source of the Niger. He died a prisoner in 1900.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "he came in conflict with the French, who took him prisoner in 1898 after a series of harassing campaigns"
+    },
+    {
+     "source": "arnold-1913",
+     "text": "He died in 1900."
+    }
+   ]
+  }
+ ]
+}

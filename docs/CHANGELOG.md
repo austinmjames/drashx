@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Later Islamic history on the timeline
+AUS-237 (#695): 58 events from the founding of Timbuktu to 1898, such as the first Mongol ruler to become Muslim, the start and growth of the Ottoman state, Islam in China, Java, Sulu, Kashmir and Hausaland, and the Sanusi order. Dates come from Arnold, Gibbons and Snouck Hurgronje; the last two are newly listed as sources. Every quotation was found in the books, and dates that are rough, traditional or disputed are marked approximate. Needs `20261231020000_timeline_later_islamic_history.sql`, which only adds these events to the registry.
+
 ### Jewish history after the Second Temple on the timeline
 AUS-237 (#695): 90 events from the fixed calendar of 359 to 1873, such as the Babylonian Talmud, the Geonim, Rashi, Judah Halevi, Maimonides, the expulsions from England, France, Spain and Portugal, Safed, Shabbetai Zvi, Hasidism and emancipation. Each has two or three sentences, categories, event types and, where a place is known, its region. Dates come from Graetz, whose volumes 3, 4 and 5 are newly listed as sources; every quotation was found in the books, and dates that are only roughly known are marked approximate. Needs `20261231010000_timeline_later_jewish_history.sql`, which only adds these events to the registry.
 
