@@ -1,0 +1,5749 @@
+{
+  "schemaVersion": "0.1.0",
+  "ticket": "AUS-145",
+  "researchOnly": true,
+  "ingestApproved": false,
+  "edition": {
+    "title": "Ginzā Rabbā [Digitale Edition]",
+    "editor": "Bogdan Burtea",
+    "publisher": "Berlin-Brandenburg Academy of Sciences and Humanities",
+    "year": 2025,
+    "part": "left_only",
+    "publicSource": "https://ginza.bbaw.de/",
+    "siteRightsStatement": "CC BY 4.0, site-wide declaration on publisher's live homepage",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "licenseScope": "Explicit site-wide declaration and exact public XML files loaded by publisher's application. TEI does not carry a per-file availability/licence statement. Confirm attribution/third-party exceptions and product usage before any ingestion.",
+    "copyrightStatus": "licensed_attribution_candidate_not_public_domain",
+    "repo": "https://github.com/telota/ginza_digitale_edition",
+    "repoSHA": "5d18715d4f46f976cadbe8cdf613458a5f86140d",
+    "repoLicense": "MIT software; not the evidence for data license",
+    "retrievedDate": "2026-12-31",
+    "nativeRepresentation": "Latin-based transliteration, not manuscript facsimile or native-script source; published app has a separate software conversion.",
+    "editionAbout": "Publisher's edition notes describe manuscript A (BnF Code Sabéen 1) as base and other witnesses as variants; source may prefer non-A readings. German translation targets same lines where feasible."
+  },
+  "files": [
+    {
+      "file": "index.html",
+      "url": "https://ginza.bbaw.de/",
+      "sha256": "75e4af9be10640bc9e6b0f05dd0f698202c2ae76513d14dbbcbdeefde8683193",
+      "bytes": 19231,
+      "githubSnapshotSHA256": "75e4af9be10640bc9e6b0f05dd0f698202c2ae76513d14dbbcbdeefde8683193",
+      "matchesGithubSnapshot": true
+    },
+    {
+      "file": "ginza_smala_manuscripts.xml",
+      "url": "https://ginza.bbaw.de/data/ginza_smala_manuscripts.xml",
+      "sha256": "0180790d10dc3d7eb540e7f39efcbe80c7c0f553b5be4040214e0fa90ef9c1fd",
+      "bytes": 3282222,
+      "githubSnapshotSHA256": "a621a2782e0605081b207539c4136b4fcecfa089ddabd21267c822e5d79cf80a",
+      "matchesGithubSnapshot": false
+    },
+    {
+      "file": "ginza_smala_translation_de.xml",
+      "url": "https://ginza.bbaw.de/data/ginza_smala_translation_de.xml",
+      "sha256": "8863069699171efd25ba5caaf957805995e0a65105b2bf66d209e3cb7390b17a",
+      "bytes": 392952,
+      "githubSnapshotSHA256": "4df357dc17d5d897804ff16ecb0c80bdf1f890d115e95e3e14396272d55fa4db",
+      "matchesGithubSnapshot": false
+    },
+    {
+      "file": "ginza_smala_about_de.xml",
+      "url": "https://ginza.bbaw.de/data/ginza_smala_about_de.xml",
+      "sha256": "b01a7b41a0202f8f5706159d55a854a09adc0de35815842c6f4676a3ecb0b550",
+      "bytes": 35005,
+      "githubSnapshotSHA256": "b01a7b41a0202f8f5706159d55a854a09adc0de35815842c6f4676a3ecb0b550",
+      "matchesGithubSnapshot": true
+    },
+    {
+      "file": "utils.contentloader.js",
+      "url": "https://ginza.bbaw.de/scripts/utils.contentloader.js",
+      "sha256": "19a776991795a28c80ca2da7e522ef9b423d638b416a514f16eb963181eaf043",
+      "bytes": 6640,
+      "githubSnapshotSHA256": "19a776991795a28c80ca2da7e522ef9b423d638b416a514f16eb963181eaf043",
+      "matchesGithubSnapshot": true
+    },
+    {
+      "file": "pages.docs.data.parsers.js",
+      "url": "https://ginza.bbaw.de/scripts/pages.docs.data.parsers.js",
+      "sha256": "4edf4675d2d684f033da025a4d609d7f04227e96320cdf7cc294f860d38b84a4",
+      "bytes": 17495,
+      "githubSnapshotSHA256": "da3260c61f670530afc8f74e0323b1347341fe9dc53e60f3ad4b06f696eea9eb",
+      "matchesGithubSnapshot": false
+    },
+    {
+      "file": "pages.docs.ui.converttomandaic.js",
+      "url": "https://ginza.bbaw.de/scripts/pages.docs.ui.converttomandaic.js",
+      "sha256": "0cc0002fdc492e3c7f5f700e66a6af56b6003dc4c6843570a9b9f744c738754a",
+      "bytes": 4986,
+      "githubSnapshotSHA256": "0cc0002fdc492e3c7f5f700e66a6af56b6003dc4c6843570a9b9f744c738754a",
+      "matchesGithubSnapshot": true
+    },
+    {
+      "file": "utils.js",
+      "url": "https://ginza.bbaw.de/scripts/utils.js",
+      "sha256": "826a00293dfa21b6625aca6e8aad5e8b9258393a9361a7507bf9ee6e1ed8e1cb",
+      "bytes": 10329,
+      "githubSnapshotSHA256": "826a00293dfa21b6625aca6e8aad5e8b9258393a9361a7507bf9ee6e1ed8e1cb",
+      "matchesGithubSnapshot": true
+    },
+    {
+      "file": "pages.docs.ui.page.js",
+      "url": "https://ginza.bbaw.de/scripts/pages.docs.ui.page.js",
+      "sha256": "d2c85a568338bbb93c449fb90f4825211ffa5a2d7819a9005f9063f9bc53a7dd",
+      "bytes": 66704,
+      "githubSnapshotSHA256": "d4a5c6edd10324ef737d6daad4969bc544a2af3852b25c14cfd38b4880fd69e1",
+      "matchesGithubSnapshot": false
+    },
+    {
+      "file": "pages.docs.ui.js",
+      "url": "https://ginza.bbaw.de/scripts/pages.docs.ui.js",
+      "sha256": "60c78bd7688647abe49ce84bb4a4cced1104457239317777989c6c4f5583bc4b",
+      "bytes": 30600,
+      "githubSnapshotSHA256": "60c78bd7688647abe49ce84bb4a4cced1104457239317777989c6c4f5583bc4b",
+      "matchesGithubSnapshot": true
+    }
+  ],
+  "nativeStructure": {
+    "tags": {
+      "body": 1,
+      "div": 4,
+      "p": 136,
+      "pb": 138,
+      "lb": 3383,
+      "app": 10780,
+      "lem": 10780,
+      "rs": 104,
+      "rdg": 17201,
+      "persName": 33,
+      "g": 1,
+      "hi": 60,
+      "placeName": 6,
+      "seg": 1,
+      "orig": 1
+    },
+    "books": {
+      "1": {
+        "p": 36,
+        "pb": 36,
+        "lb": 867,
+        "app": 2771,
+        "lem": 2771,
+        "rdg": 4473
+      },
+      "2": {
+        "p": 34,
+        "pb": 37,
+        "lb": 896,
+        "app": 3084,
+        "lem": 3084,
+        "rdg": 5117
+      },
+      "3": {
+        "p": 64,
+        "pb": 64,
+        "lb": 1572,
+        "app": 4925,
+        "lem": 4925,
+        "rdg": 7611
+      },
+      "Kolophon": {
+        "p": 2,
+        "lb": 48,
+        "pb": 1
+      }
+    },
+    "witnesses": [
+      {
+        "sourceId": "v_sew_7kq_m5b",
+        "siglum": "A"
+      },
+      {
+        "sourceId": "v_vr1_zrv_m5b",
+        "siglum": "B"
+      },
+      {
+        "sourceId": "v_pvn_5rv_m5b",
+        "siglum": "C"
+      },
+      {
+        "sourceId": "v_zb2_vrv_m5b",
+        "siglum": "D"
+      },
+      {
+        "sourceId": "v_v11_r4x_p5b",
+        "siglum": "E"
+      },
+      {
+        "sourceId": "v_acz_v4x_p5b",
+        "siglum": "F"
+      },
+      {
+        "sourceId": "v_qyn_vrv_m5b",
+        "siglum": "G"
+      },
+      {
+        "sourceId": "v_uhy_z4x_p5b",
+        "siglum": "H"
+      },
+      {
+        "sourceId": "v_dvk_dpx_p5b",
+        "siglum": "I"
+      },
+      {
+        "sourceId": "v_tpp_wrv_m5b",
+        "siglum": "J"
+      },
+      {
+        "sourceId": "v_pl3_xrv_m5b",
+        "siglum": "K"
+      },
+      {
+        "sourceId": "v_bcm_yrv_m5b",
+        "siglum": "L"
+      },
+      {
+        "sourceId": "v_oys_xrv_m5b",
+        "siglum": "S"
+      }
+    ],
+    "apparatusTypes": {
+      "variants": 10777,
+      "(absent)": 3
+    },
+    "readingCauses": {
+      "transposition": 14501,
+      "omission": 1948,
+      "addition": 590,
+      "(absent)": 24,
+      "dittography": 132,
+      "noValue": 4,
+      "transpostition": 1,
+      "âddition": 1
+    },
+    "nestedLineMarkers": [
+      {
+        "page": 2,
+        "lineKey": "22",
+        "parent": "persName"
+      },
+      {
+        "page": 25,
+        "lineKey": "22",
+        "parent": "rs"
+      },
+      {
+        "page": 75,
+        "lineKey": "5",
+        "parent": "persName"
+      },
+      {
+        "page": 91,
+        "lineKey": "18",
+        "parent": "lem"
+      },
+      {
+        "page": 92,
+        "lineKey": "7",
+        "parent": "persName"
+      }
+    ],
+    "anomalousReadings": [
+      {
+        "page": 7,
+        "lineKey": "15",
+        "apparatusOrdinalPath": [
+          541
+        ],
+        "elementPath": [
+          0,
+          6,
+          57,
+          3
+        ],
+        "tag": "rdg",
+        "undeclaredWitnessRefs": [],
+        "causeAsPublished": "noValue",
+        "disposition": "hold_individual_reading_pending_source_review"
+      },
+      {
+        "page": 12,
+        "lineKey": "3",
+        "apparatusOrdinalPath": [
+          886
+        ],
+        "elementPath": [
+          0,
+          11,
+          16,
+          2
+        ],
+        "tag": "rdg",
+        "undeclaredWitnessRefs": [],
+        "causeAsPublished": "noValue",
+        "disposition": "hold_individual_reading_pending_source_review"
+      },
+      {
+        "page": 42,
+        "lineKey": "19",
+        "apparatusOrdinalPath": [
+          3193
+        ],
+        "elementPath": [
+          1,
+          2,
+          75,
+          1
+        ],
+        "tag": "rdg",
+        "undeclaredWitnessRefs": [
+          "witness"
+        ],
+        "causeAsPublished": "transposition",
+        "disposition": "hold_individual_reading_pending_source_review"
+      },
+      {
+        "page": 50,
+        "lineKey": "18",
+        "apparatusOrdinalPath": [
+          3920
+        ],
+        "elementPath": [
+          1,
+          10,
+          80,
+          1
+        ],
+        "tag": "rdg",
+        "undeclaredWitnessRefs": [
+          "witness"
+        ],
+        "causeAsPublished": "dittography",
+        "disposition": "hold_individual_reading_pending_source_review"
+      },
+      {
+        "page": 55,
+        "lineKey": "2",
+        "apparatusOrdinalPath": [
+          4283
+        ],
+        "elementPath": [
+          1,
+          15,
+          7,
+          3
+        ],
+        "tag": "rdg",
+        "undeclaredWitnessRefs": [
+          "witness"
+        ],
+        "causeAsPublished": "transposition",
+        "disposition": "hold_individual_reading_pending_source_review"
+      },
+      {
+        "page": 57,
+        "lineKey": "9",
+        "apparatusOrdinalPath": [
+          4502
+        ],
+        "elementPath": [
+          1,
+          17,
+          44,
+          1
+        ],
+        "tag": "rdg",
+        "undeclaredWitnessRefs": [
+          "witness"
+        ],
+        "causeAsPublished": "transposition",
+        "disposition": "hold_individual_reading_pending_source_review"
+      },
+      {
+        "page": 59,
+        "lineKey": "11",
+        "apparatusOrdinalPath": [
+          4702
+        ],
+        "elementPath": [
+          1,
+          19,
+          49,
+          1
+        ],
+        "tag": "rdg",
+        "undeclaredWitnessRefs": [],
+        "causeAsPublished": "transpostition",
+        "disposition": "hold_individual_reading_pending_source_review"
+      },
+      {
+        "page": 67,
+        "lineKey": "23",
+        "apparatusOrdinalPath": [
+          5403,
+          5405
+        ],
+        "elementPath": [
+          1,
+          27,
+          91,
+          0,
+          1,
+          1
+        ],
+        "tag": "rdg",
+        "undeclaredWitnessRefs": [
+          "witness"
+        ],
+        "causeAsPublished": "transposition",
+        "disposition": "hold_individual_reading_pending_source_review"
+      },
+      {
+        "page": 74,
+        "lineKey": "6",
+        "apparatusOrdinalPath": [
+          5869
+        ],
+        "elementPath": [
+          2,
+          0,
+          20,
+          1
+        ],
+        "tag": "rdg",
+        "undeclaredWitnessRefs": [
+          "witness"
+        ],
+        "causeAsPublished": "dittography",
+        "disposition": "hold_individual_reading_pending_source_review"
+      },
+      {
+        "page": 83,
+        "lineKey": "25",
+        "apparatusOrdinalPath": [
+          6558
+        ],
+        "elementPath": [
+          2,
+          9,
+          102,
+          1
+        ],
+        "tag": "rdg",
+        "undeclaredWitnessRefs": [
+          "witness"
+        ],
+        "causeAsPublished": "transposition",
+        "disposition": "hold_individual_reading_pending_source_review"
+      },
+      {
+        "page": 94,
+        "lineKey": "13",
+        "apparatusOrdinalPath": [
+          7326
+        ],
+        "elementPath": [
+          2,
+          20,
+          49,
+          2
+        ],
+        "tag": "rdg",
+        "undeclaredWitnessRefs": [],
+        "causeAsPublished": "noValue",
+        "disposition": "hold_individual_reading_pending_source_review"
+      },
+      {
+        "page": 102,
+        "lineKey": "17",
+        "apparatusOrdinalPath": [
+          8006
+        ],
+        "elementPath": [
+          2,
+          28,
+          61,
+          1
+        ],
+        "tag": "rdg",
+        "undeclaredWitnessRefs": [
+          "witness"
+        ],
+        "causeAsPublished": "transposition",
+        "disposition": "hold_individual_reading_pending_source_review"
+      },
+      {
+        "page": 107,
+        "lineKey": "4",
+        "apparatusOrdinalPath": [
+          8395,
+          8397
+        ],
+        "elementPath": [
+          2,
+          33,
+          14,
+          0,
+          1,
+          3
+        ],
+        "tag": "rdg",
+        "undeclaredWitnessRefs": [],
+        "causeAsPublished": "noValue",
+        "disposition": "hold_individual_reading_pending_source_review"
+      },
+      {
+        "page": 107,
+        "lineKey": "14",
+        "apparatusOrdinalPath": [
+          8443
+        ],
+        "elementPath": [
+          2,
+          33,
+          59,
+          1
+        ],
+        "tag": "rdg",
+        "undeclaredWitnessRefs": [
+          "witness"
+        ],
+        "causeAsPublished": "addition",
+        "disposition": "hold_individual_reading_pending_source_review"
+      },
+      {
+        "page": 121,
+        "lineKey": "5",
+        "apparatusOrdinalPath": [
+          9505
+        ],
+        "elementPath": [
+          2,
+          47,
+          24,
+          2
+        ],
+        "tag": "rdg",
+        "undeclaredWitnessRefs": [],
+        "causeAsPublished": "âddition",
+        "disposition": "hold_individual_reading_pending_source_review"
+      }
+    ],
+    "characterSummary": {
+      "nativeMandaicBlockCodepoints": 1,
+      "latinAlphabetCharacters": 124208,
+      "nonAsciiAndPunctuationCodepointCounts": [
+        {
+          "codepoint": "U+0023",
+          "name": "NUMBER SIGN",
+          "count": 2
+        },
+        {
+          "codepoint": "U+002D",
+          "name": "HYPHEN-MINUS",
+          "count": 4261
+        },
+        {
+          "codepoint": "U+002F",
+          "name": "SOLIDUS",
+          "count": 2
+        },
+        {
+          "codepoint": "U+0033",
+          "name": "DIGIT THREE",
+          "count": 1
+        },
+        {
+          "codepoint": "U+005B",
+          "name": "LEFT SQUARE BRACKET",
+          "count": 2
+        },
+        {
+          "codepoint": "U+005D",
+          "name": "RIGHT SQUARE BRACKET",
+          "count": 2
+        },
+        {
+          "codepoint": "U+005E",
+          "name": "CIRCUMFLEX ACCENT",
+          "count": 2
+        },
+        {
+          "codepoint": "U+007B",
+          "name": "LEFT CURLY BRACKET",
+          "count": 2
+        },
+        {
+          "codepoint": "U+007D",
+          "name": "RIGHT CURLY BRACKET",
+          "count": 2
+        },
+        {
+          "codepoint": "U+0101",
+          "name": "LATIN SMALL LETTER A WITH MACRON",
+          "count": 6
+        },
+        {
+          "codepoint": "U+0161",
+          "name": "LATIN SMALL LETTER S WITH CARON",
+          "count": 3253
+        },
+        {
+          "codepoint": "U+016B",
+          "name": "LATIN SMALL LETTER U WITH MACRON",
+          "count": 6
+        },
+        {
+          "codepoint": "U+0227",
+          "name": "LATIN SMALL LETTER A WITH DOT ABOVE",
+          "count": 1
+        },
+        {
+          "codepoint": "U+02BB",
+          "name": "MODIFIER LETTER TURNED COMMA",
+          "count": 9
+        },
+        {
+          "codepoint": "U+0307",
+          "name": "COMBINING DOT ABOVE",
+          "count": 1
+        },
+        {
+          "codepoint": "U+085E",
+          "name": "MANDAIC PUNCTUATION",
+          "count": 1
+        },
+        {
+          "codepoint": "U+1E0F",
+          "name": "LATIN SMALL LETTER D WITH LINE BELOW",
+          "count": 2633
+        },
+        {
+          "codepoint": "U+1E23",
+          "name": "LATIN SMALL LETTER H WITH DOT ABOVE",
+          "count": 1
+        },
+        {
+          "codepoint": "U+1E63",
+          "name": "LATIN SMALL LETTER S WITH DOT BELOW",
+          "count": 620
+        },
+        {
+          "codepoint": "U+1E6D",
+          "name": "LATIN SMALL LETTER T WITH DOT BELOW",
+          "count": 1083
+        },
+        {
+          "codepoint": "U+1E96",
+          "name": "LATIN SMALL LETTER H WITH LINE BELOW",
+          "count": 2097
+        },
+        {
+          "codepoint": "U+229A",
+          "name": "CIRCLED RING OPERATOR",
+          "count": 31
+        }
+      ],
+      "limitation": "Character counts of local lemma-only projection, whitespace excluded; not embedded original text or transliteration."
+    },
+    "colophonMarkerCount": 48
+  },
+  "germanStructure": {
+    "tags": {
+      "body": 1,
+      "div": 98,
+      "p": 175,
+      "pb": 138,
+      "lb": 3380
+    },
+    "books": {
+      "1": {
+        "p": 27,
+        "pb": 38,
+        "lb": 907
+      },
+      "2": {
+        "p": 52,
+        "lb": 856,
+        "pb": 36
+      },
+      "3": {
+        "p": 95,
+        "lb": 1569,
+        "pb": 63
+      },
+      "Kolophon": {
+        "p": 1,
+        "lb": 48,
+        "pb": 1
+      }
+    },
+    "colophonMarkerCount": 48
+  },
+  "pageMarkers": [
+    {
+      "page": 1,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 26,
+      "germanRawLineCount": 26,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 2,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [
+        "nested_native_line_marker"
+      ],
+      "alignmentApproved": false
+    },
+    {
+      "page": 3,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 4,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 5,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 6,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 7,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 8,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 9,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 10,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 11,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 12,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 13,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 14,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 15,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 16,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 17,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 18,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 19,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 20,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 21,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 22,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 23,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 24,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 25,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [
+        "nested_native_line_marker"
+      ],
+      "alignmentApproved": false
+    },
+    {
+      "page": 26,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 27,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 23,
+      "germanRawLineCount": 23,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 28,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 29,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 30,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 31,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 32,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 33,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 34,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [
+        "25"
+      ],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [
+        "raw_line_key_mismatch"
+      ],
+      "alignmentApproved": false
+    },
+    {
+      "page": 35,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 36,
+      "nativeBookAtBreak": "1",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "1"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 37,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "1"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [
+        "book_boundary_mismatch"
+      ],
+      "alignmentApproved": false
+    },
+    {
+      "page": 38,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "1",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "1",
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [
+        "book_boundary_mismatch",
+        "mixed_book_or_colophon_page"
+      ],
+      "alignmentApproved": false
+    },
+    {
+      "page": 39,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 40,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 41,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 42,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 43,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 44,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 45,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 46,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 47,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 48,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 49,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 50,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 51,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 52,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 53,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 54,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 55,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 56,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 57,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 58,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 59,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 60,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 61,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [
+        "25"
+      ],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [
+        "raw_line_key_mismatch"
+      ],
+      "alignmentApproved": false
+    },
+    {
+      "page": 62,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 63,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 64,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 65,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 66,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 67,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 68,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 69,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 70,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 71,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 26,
+      "germanRawLineCount": 26,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 72,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 26,
+      "germanRawLineCount": 26,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 73,
+      "nativeBookAtBreak": "2",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "2"
+      ],
+      "germanBooks": [
+        "2"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 74,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "2",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "2",
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [
+        "book_boundary_mismatch",
+        "mixed_book_or_colophon_page"
+      ],
+      "alignmentApproved": false
+    },
+    {
+      "page": 75,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [
+        "nested_native_line_marker"
+      ],
+      "alignmentApproved": false
+    },
+    {
+      "page": 76,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 77,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 78,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 79,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 80,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 81,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 82,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 83,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 84,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 23,
+      "germanRawLineCount": 23,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 85,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 86,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 26,
+      "germanRawLineCount": 26,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 87,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 88,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 26,
+      "germanRawLineCount": 26,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 89,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 90,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 26,
+      "germanRawLineCount": 26,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 91,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [
+        "nested_native_line_marker"
+      ],
+      "alignmentApproved": false
+    },
+    {
+      "page": 92,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [
+        "nested_native_line_marker"
+      ],
+      "alignmentApproved": false
+    },
+    {
+      "page": 93,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 94,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 95,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 96,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 97,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 98,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 99,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 100,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 101,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 102,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 103,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 104,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 26,
+      "germanRawLineCount": 26,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 105,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 106,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 107,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 108,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 23,
+      "nativeOnlyRawKeys": [
+        "24"
+      ],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [
+        "raw_line_key_mismatch"
+      ],
+      "alignmentApproved": false
+    },
+    {
+      "page": 109,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 110,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 26,
+      "germanRawLineCount": 26,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 111,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 26,
+      "germanRawLineCount": 26,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 112,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 113,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 114,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 115,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 116,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 26,
+      "germanRawLineCount": 26,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 117,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 36,
+      "germanRawLineCount": 36,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [
+        "6a",
+        "6b",
+        "6c",
+        "6d",
+        "6e",
+        "6f",
+        "6g",
+        "6h",
+        "6i",
+        "6j",
+        "6k",
+        "6l"
+      ],
+      "germanExplicitLineKeys": [
+        "6a",
+        "6b",
+        "6c",
+        "6d",
+        "6e",
+        "6f",
+        "6g",
+        "6h",
+        "6i",
+        "6j",
+        "6k",
+        "6l"
+      ],
+      "flags": [
+        "explicit_suffixed_line_keys"
+      ],
+      "alignmentApproved": false
+    },
+    {
+      "page": 118,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 119,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 120,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 121,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 122,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 26,
+      "germanRawLineCount": 26,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 123,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 26,
+      "germanRawLineCount": 26,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 124,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 125,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 126,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 127,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 128,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 129,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 130,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 131,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 25,
+      "germanRawLineCount": 25,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 132,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 133,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 134,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 135,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 24,
+      "germanRawLineCount": 24,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 136,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3"
+      ],
+      "germanBooks": [
+        "3"
+      ],
+      "nativeRawLineCount": 26,
+      "germanRawLineCount": 26,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [],
+      "alignmentApproved": false
+    },
+    {
+      "page": 137,
+      "nativeBookAtBreak": "3",
+      "germanBookAtBreak": "3",
+      "nativeBooks": [
+        "3",
+        "Kolophon"
+      ],
+      "germanBooks": [
+        "3",
+        "Kolophon"
+      ],
+      "nativeRawLineCount": 45,
+      "germanRawLineCount": 45,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [
+        "mixed_book_or_colophon_page",
+        "colophon_separate"
+      ],
+      "alignmentApproved": false
+    },
+    {
+      "page": 138,
+      "nativeBookAtBreak": "Kolophon",
+      "germanBookAtBreak": "Kolophon",
+      "nativeBooks": [
+        "Kolophon"
+      ],
+      "germanBooks": [
+        "Kolophon"
+      ],
+      "nativeRawLineCount": 15,
+      "germanRawLineCount": 15,
+      "nativeOnlyRawKeys": [],
+      "germanOnlyRawKeys": [],
+      "nativeExplicitLineKeys": [],
+      "germanExplicitLineKeys": [],
+      "flags": [
+        "colophon_separate"
+      ],
+      "alignmentApproved": false
+    }
+  ],
+  "chapterCandidates": [
+    {
+      "leftBook": 1,
+      "germanChapter": 1,
+      "firstPage": 1,
+      "firstLineKey": "6",
+      "firstOrdinal": 6,
+      "lastPage": 9,
+      "lastLineKey": "5",
+      "nativeSamePageKeyCandidate": {
+        "page": 1,
+        "lineKey": "6",
+        "rawOrdinal": 6,
+        "xmlBook": "1"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L01:section-01",
+        "printedPage": 423,
+        "scanA": 444,
+        "scanB": 438
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 1,
+      "germanChapter": 2,
+      "firstPage": 9,
+      "firstLineKey": "6",
+      "firstOrdinal": 6,
+      "lastPage": 19,
+      "lastLineKey": "21",
+      "nativeSamePageKeyCandidate": {
+        "page": 9,
+        "lineKey": "6",
+        "rawOrdinal": 6,
+        "xmlBook": "1"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L01:section-02",
+        "printedPage": 429,
+        "scanA": 450,
+        "scanB": 444
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 1,
+      "germanChapter": 3,
+      "firstPage": 19,
+      "firstLineKey": "22",
+      "firstOrdinal": 22,
+      "lastPage": 26,
+      "lastLineKey": "9",
+      "nativeSamePageKeyCandidate": {
+        "page": 19,
+        "lineKey": "22",
+        "rawOrdinal": 22,
+        "xmlBook": "1"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L01:section-03",
+        "printedPage": 438,
+        "scanA": 459,
+        "scanB": 453
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 1,
+      "germanChapter": 4,
+      "firstPage": 26,
+      "firstLineKey": "10",
+      "firstOrdinal": 10,
+      "lastPage": 38,
+      "lastLineKey": "17",
+      "nativeSamePageKeyCandidate": {
+        "page": 26,
+        "lineKey": "10",
+        "rawOrdinal": 10,
+        "xmlBook": "1"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L01:section-04",
+        "printedPage": 443,
+        "scanA": 464,
+        "scanB": 458
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 1,
+      "firstPage": 38,
+      "firstLineKey": "18",
+      "firstOrdinal": 18,
+      "lastPage": 40,
+      "lastLineKey": "4",
+      "nativeSamePageKeyCandidate": {
+        "page": 38,
+        "lineKey": "18",
+        "rawOrdinal": 18,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-01",
+        "printedPage": 454,
+        "scanA": 475,
+        "scanB": 469
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [
+        "book_boundary_mismatch",
+        "mixed_book_or_colophon_page"
+      ],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 2,
+      "firstPage": 40,
+      "firstLineKey": "5",
+      "firstOrdinal": 5,
+      "lastPage": 41,
+      "lastLineKey": "6",
+      "nativeSamePageKeyCandidate": {
+        "page": 40,
+        "lineKey": "5",
+        "rawOrdinal": 5,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-02",
+        "printedPage": 456,
+        "scanA": 477,
+        "scanB": 471
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 3,
+      "firstPage": 41,
+      "firstLineKey": "7",
+      "firstOrdinal": 7,
+      "lastPage": 42,
+      "lastLineKey": "17",
+      "nativeSamePageKeyCandidate": {
+        "page": 41,
+        "lineKey": "7",
+        "rawOrdinal": 7,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-03",
+        "printedPage": 457,
+        "scanA": 478,
+        "scanB": 472
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 4,
+      "firstPage": 42,
+      "firstLineKey": "18",
+      "firstOrdinal": 18,
+      "lastPage": 43,
+      "lastLineKey": "17",
+      "nativeSamePageKeyCandidate": {
+        "page": 42,
+        "lineKey": "18",
+        "rawOrdinal": 18,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-04",
+        "printedPage": 459,
+        "scanA": 480,
+        "scanB": 474
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 5,
+      "firstPage": 43,
+      "firstLineKey": "18",
+      "firstOrdinal": 18,
+      "lastPage": 44,
+      "lastLineKey": "14",
+      "nativeSamePageKeyCandidate": {
+        "page": 43,
+        "lineKey": "18",
+        "rawOrdinal": 18,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-05",
+        "printedPage": 461,
+        "scanA": 482,
+        "scanB": 476
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 6,
+      "firstPage": 44,
+      "firstLineKey": "15",
+      "firstOrdinal": 15,
+      "lastPage": 45,
+      "lastLineKey": "15",
+      "nativeSamePageKeyCandidate": {
+        "page": 44,
+        "lineKey": "15",
+        "rawOrdinal": 15,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-06",
+        "printedPage": 462,
+        "scanA": 483,
+        "scanB": 477
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 7,
+      "firstPage": 45,
+      "firstLineKey": "16",
+      "firstOrdinal": 16,
+      "lastPage": 46,
+      "lastLineKey": "18",
+      "nativeSamePageKeyCandidate": {
+        "page": 45,
+        "lineKey": "16",
+        "rawOrdinal": 16,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-07",
+        "printedPage": 463,
+        "scanA": 484,
+        "scanB": 478
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 8,
+      "firstPage": 46,
+      "firstLineKey": "19",
+      "firstOrdinal": 19,
+      "lastPage": 48,
+      "lastLineKey": "1",
+      "nativeSamePageKeyCandidate": {
+        "page": 46,
+        "lineKey": "19",
+        "rawOrdinal": 19,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-08",
+        "printedPage": 465,
+        "scanA": 486,
+        "scanB": 480
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 9,
+      "firstPage": 48,
+      "firstLineKey": "2",
+      "firstOrdinal": 2,
+      "lastPage": 49,
+      "lastLineKey": "7",
+      "nativeSamePageKeyCandidate": {
+        "page": 48,
+        "lineKey": "2",
+        "rawOrdinal": 2,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-09",
+        "printedPage": 467,
+        "scanA": 488,
+        "scanB": 482
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 10,
+      "firstPage": 49,
+      "firstLineKey": "8",
+      "firstOrdinal": 8,
+      "lastPage": 50,
+      "lastLineKey": "23",
+      "nativeSamePageKeyCandidate": {
+        "page": 49,
+        "lineKey": "8",
+        "rawOrdinal": 8,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-10",
+        "printedPage": 468,
+        "scanA": 489,
+        "scanB": 483
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 11,
+      "firstPage": 50,
+      "firstLineKey": "24",
+      "firstOrdinal": 24,
+      "lastPage": 51,
+      "lastLineKey": "20",
+      "nativeSamePageKeyCandidate": {
+        "page": 50,
+        "lineKey": "24",
+        "rawOrdinal": 24,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-11",
+        "printedPage": 471,
+        "scanA": 492,
+        "scanB": 486
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 12,
+      "firstPage": 51,
+      "firstLineKey": "21",
+      "firstOrdinal": 21,
+      "lastPage": 52,
+      "lastLineKey": "22",
+      "nativeSamePageKeyCandidate": {
+        "page": 51,
+        "lineKey": "21",
+        "rawOrdinal": 21,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-12",
+        "printedPage": 472,
+        "scanA": 493,
+        "scanB": 487
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 13,
+      "firstPage": 52,
+      "firstLineKey": "23",
+      "firstOrdinal": 23,
+      "lastPage": 54,
+      "lastLineKey": "23",
+      "nativeSamePageKeyCandidate": {
+        "page": 52,
+        "lineKey": "23",
+        "rawOrdinal": 23,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-13",
+        "printedPage": 474,
+        "scanA": 495,
+        "scanB": 489
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 14,
+      "firstPage": 54,
+      "firstLineKey": "24",
+      "firstOrdinal": 24,
+      "lastPage": 56,
+      "lastLineKey": "20",
+      "nativeSamePageKeyCandidate": {
+        "page": 54,
+        "lineKey": "24",
+        "rawOrdinal": 24,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-14",
+        "printedPage": 477,
+        "scanA": 498,
+        "scanB": 492
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 15,
+      "firstPage": 56,
+      "firstLineKey": "21",
+      "firstOrdinal": 21,
+      "lastPage": 58,
+      "lastLineKey": "21",
+      "nativeSamePageKeyCandidate": {
+        "page": 56,
+        "lineKey": "21",
+        "rawOrdinal": 21,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-15",
+        "printedPage": 479,
+        "scanA": 500,
+        "scanB": 494
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 16,
+      "firstPage": 58,
+      "firstLineKey": "22",
+      "firstOrdinal": 22,
+      "lastPage": 60,
+      "lastLineKey": "2",
+      "nativeSamePageKeyCandidate": {
+        "page": 58,
+        "lineKey": "22",
+        "rawOrdinal": 22,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-16",
+        "printedPage": 482,
+        "scanA": 503,
+        "scanB": 497
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 17,
+      "firstPage": 60,
+      "firstLineKey": "3",
+      "firstOrdinal": 3,
+      "lastPage": 61,
+      "lastLineKey": "5",
+      "nativeSamePageKeyCandidate": {
+        "page": 60,
+        "lineKey": "3",
+        "rawOrdinal": 3,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-17",
+        "printedPage": 484,
+        "scanA": 505,
+        "scanB": 499
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 18,
+      "firstPage": 61,
+      "firstLineKey": "6",
+      "firstOrdinal": 6,
+      "lastPage": 62,
+      "lastLineKey": "7",
+      "nativeSamePageKeyCandidate": {
+        "page": 61,
+        "lineKey": "6",
+        "rawOrdinal": 6,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-18",
+        "printedPage": 486,
+        "scanA": 507,
+        "scanB": 501
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [
+        "raw_line_key_mismatch"
+      ],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 19,
+      "firstPage": 62,
+      "firstLineKey": "8",
+      "firstOrdinal": 8,
+      "lastPage": 64,
+      "lastLineKey": "10",
+      "nativeSamePageKeyCandidate": {
+        "page": 62,
+        "lineKey": "8",
+        "rawOrdinal": 8,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-19",
+        "printedPage": 487,
+        "scanA": 508,
+        "scanB": 502
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 20,
+      "firstPage": 64,
+      "firstLineKey": "11",
+      "firstOrdinal": 11,
+      "lastPage": 65,
+      "lastLineKey": "4",
+      "nativeSamePageKeyCandidate": {
+        "page": 64,
+        "lineKey": "11",
+        "rawOrdinal": 11,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-20",
+        "printedPage": 490,
+        "scanA": 511,
+        "scanB": 505
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 21,
+      "firstPage": 65,
+      "firstLineKey": "5",
+      "firstOrdinal": 5,
+      "lastPage": 66,
+      "lastLineKey": "2",
+      "nativeSamePageKeyCandidate": {
+        "page": 65,
+        "lineKey": "5",
+        "rawOrdinal": 5,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-21",
+        "printedPage": 491,
+        "scanA": 512,
+        "scanB": 506
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 22,
+      "firstPage": 66,
+      "firstLineKey": "3",
+      "firstOrdinal": 3,
+      "lastPage": 67,
+      "lastLineKey": "16",
+      "nativeSamePageKeyCandidate": {
+        "page": 66,
+        "lineKey": "3",
+        "rawOrdinal": 3,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-22",
+        "printedPage": 493,
+        "scanA": 514,
+        "scanB": 508
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 23,
+      "firstPage": 67,
+      "firstLineKey": "17",
+      "firstOrdinal": 17,
+      "lastPage": 68,
+      "lastLineKey": "20",
+      "nativeSamePageKeyCandidate": {
+        "page": 67,
+        "lineKey": "17",
+        "rawOrdinal": 17,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-23",
+        "printedPage": 495,
+        "scanA": 516,
+        "scanB": 510
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 24,
+      "firstPage": 68,
+      "firstLineKey": "21",
+      "firstOrdinal": 21,
+      "lastPage": 70,
+      "lastLineKey": "7",
+      "nativeSamePageKeyCandidate": {
+        "page": 68,
+        "lineKey": "21",
+        "rawOrdinal": 21,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-24",
+        "printedPage": 496,
+        "scanA": 517,
+        "scanB": 511
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 25,
+      "firstPage": 70,
+      "firstLineKey": "8",
+      "firstOrdinal": 8,
+      "lastPage": 71,
+      "lastLineKey": "9",
+      "nativeSamePageKeyCandidate": {
+        "page": 70,
+        "lineKey": "8",
+        "rawOrdinal": 8,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-25",
+        "printedPage": 498,
+        "scanA": 519,
+        "scanB": 513
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 26,
+      "firstPage": 71,
+      "firstLineKey": "10",
+      "firstOrdinal": 10,
+      "lastPage": 71,
+      "lastLineKey": "20",
+      "nativeSamePageKeyCandidate": {
+        "page": 71,
+        "lineKey": "10",
+        "rawOrdinal": 10,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-26",
+        "printedPage": 500,
+        "scanA": 521,
+        "scanB": 515
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 27,
+      "firstPage": 71,
+      "firstLineKey": "21",
+      "firstOrdinal": 21,
+      "lastPage": 72,
+      "lastLineKey": "19",
+      "nativeSamePageKeyCandidate": {
+        "page": 71,
+        "lineKey": "21",
+        "rawOrdinal": 21,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-27",
+        "printedPage": 501,
+        "scanA": 522,
+        "scanB": 516
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 2,
+      "germanChapter": 28,
+      "firstPage": 72,
+      "firstLineKey": "20",
+      "firstOrdinal": 20,
+      "lastPage": 74,
+      "lastLineKey": "2",
+      "nativeSamePageKeyCandidate": {
+        "page": 72,
+        "lineKey": "20",
+        "rawOrdinal": 20,
+        "xmlBook": "2"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L02:section-28",
+        "printedPage": 502,
+        "scanA": 523,
+        "scanB": 517
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 1,
+      "firstPage": 74,
+      "firstLineKey": "13",
+      "firstOrdinal": 13,
+      "lastPage": 77,
+      "lastLineKey": "14",
+      "nativeSamePageKeyCandidate": {
+        "page": 74,
+        "lineKey": "13",
+        "rawOrdinal": 13,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-01",
+        "printedPage": 505,
+        "scanA": 526,
+        "scanB": 520
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [
+        "book_boundary_mismatch",
+        "mixed_book_or_colophon_page"
+      ],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 2,
+      "firstPage": 77,
+      "firstLineKey": "15",
+      "firstOrdinal": 15,
+      "lastPage": 78,
+      "lastLineKey": "18",
+      "nativeSamePageKeyCandidate": {
+        "page": 77,
+        "lineKey": "15",
+        "rawOrdinal": 15,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-02",
+        "printedPage": 509,
+        "scanA": 530,
+        "scanB": 524
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 3,
+      "firstPage": 78,
+      "firstLineKey": "19",
+      "firstOrdinal": 19,
+      "lastPage": 79,
+      "lastLineKey": "10",
+      "nativeSamePageKeyCandidate": {
+        "page": 78,
+        "lineKey": "19",
+        "rawOrdinal": 19,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-03",
+        "printedPage": 511,
+        "scanA": 532,
+        "scanB": 526
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 4,
+      "firstPage": 79,
+      "firstLineKey": "11",
+      "firstOrdinal": 11,
+      "lastPage": 80,
+      "lastLineKey": "12",
+      "nativeSamePageKeyCandidate": {
+        "page": 79,
+        "lineKey": "11",
+        "rawOrdinal": 11,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-04",
+        "printedPage": 512,
+        "scanA": 533,
+        "scanB": 527
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 5,
+      "firstPage": 80,
+      "firstLineKey": "13",
+      "firstOrdinal": 13,
+      "lastPage": 81,
+      "lastLineKey": "9",
+      "nativeSamePageKeyCandidate": {
+        "page": 80,
+        "lineKey": "13",
+        "rawOrdinal": 13,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-05",
+        "printedPage": 513,
+        "scanA": 534,
+        "scanB": 528
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 6,
+      "firstPage": 81,
+      "firstLineKey": "10",
+      "firstOrdinal": 10,
+      "lastPage": 82,
+      "lastLineKey": "4",
+      "nativeSamePageKeyCandidate": {
+        "page": 81,
+        "lineKey": "10",
+        "rawOrdinal": 10,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-06",
+        "printedPage": 515,
+        "scanA": 536,
+        "scanB": 530
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 7,
+      "firstPage": 82,
+      "firstLineKey": "5",
+      "firstOrdinal": 5,
+      "lastPage": 82,
+      "lastLineKey": "20",
+      "nativeSamePageKeyCandidate": {
+        "page": 82,
+        "lineKey": "5",
+        "rawOrdinal": 5,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-07",
+        "printedPage": 516,
+        "scanA": 537,
+        "scanB": 531
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 8,
+      "firstPage": 82,
+      "firstLineKey": "21",
+      "firstOrdinal": 21,
+      "lastPage": 83,
+      "lastLineKey": "22",
+      "nativeSamePageKeyCandidate": {
+        "page": 82,
+        "lineKey": "21",
+        "rawOrdinal": 21,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-08",
+        "printedPage": 516,
+        "scanA": 537,
+        "scanB": 531
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 9,
+      "firstPage": 83,
+      "firstLineKey": "23",
+      "firstOrdinal": 23,
+      "lastPage": 86,
+      "lastLineKey": "9",
+      "nativeSamePageKeyCandidate": {
+        "page": 83,
+        "lineKey": "23",
+        "rawOrdinal": 23,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-09",
+        "printedPage": 518,
+        "scanA": 539,
+        "scanB": 533
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 10,
+      "firstPage": 86,
+      "firstLineKey": "10",
+      "firstOrdinal": 10,
+      "lastPage": 87,
+      "lastLineKey": "21",
+      "nativeSamePageKeyCandidate": {
+        "page": 86,
+        "lineKey": "10",
+        "rawOrdinal": 10,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-10",
+        "printedPage": 522,
+        "scanA": 543,
+        "scanB": 537
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 11,
+      "firstPage": 87,
+      "firstLineKey": "22",
+      "firstOrdinal": 22,
+      "lastPage": 88,
+      "lastLineKey": "26",
+      "nativeSamePageKeyCandidate": {
+        "page": 87,
+        "lineKey": "22",
+        "rawOrdinal": 22,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-11",
+        "printedPage": 524,
+        "scanA": 545,
+        "scanB": 539
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 12,
+      "firstPage": 89,
+      "firstLineKey": "1",
+      "firstOrdinal": 1,
+      "lastPage": 90,
+      "lastLineKey": "16",
+      "nativeSamePageKeyCandidate": {
+        "page": 89,
+        "lineKey": "1",
+        "rawOrdinal": 1,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-12",
+        "printedPage": 525,
+        "scanA": 546,
+        "scanB": 540
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 13,
+      "firstPage": 90,
+      "firstLineKey": "17",
+      "firstOrdinal": 17,
+      "lastPage": 91,
+      "lastLineKey": "18",
+      "nativeSamePageKeyCandidate": {
+        "page": 90,
+        "lineKey": "17",
+        "rawOrdinal": 17,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-13",
+        "printedPage": 527,
+        "scanA": 548,
+        "scanB": 542
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 14,
+      "firstPage": 91,
+      "firstLineKey": "19",
+      "firstOrdinal": 19,
+      "lastPage": 94,
+      "lastLineKey": "8",
+      "nativeSamePageKeyCandidate": {
+        "page": 91,
+        "lineKey": "19",
+        "rawOrdinal": 19,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-14",
+        "printedPage": 529,
+        "scanA": 550,
+        "scanB": 544
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [
+        "nested_native_line_marker"
+      ],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 15,
+      "firstPage": 94,
+      "firstLineKey": "9",
+      "firstOrdinal": 9,
+      "lastPage": 95,
+      "lastLineKey": "15",
+      "nativeSamePageKeyCandidate": {
+        "page": 94,
+        "lineKey": "9",
+        "rawOrdinal": 9,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-15",
+        "printedPage": 532,
+        "scanA": 553,
+        "scanB": 547
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 16,
+      "firstPage": 95,
+      "firstLineKey": "16",
+      "firstOrdinal": 16,
+      "lastPage": 97,
+      "lastLineKey": "7",
+      "nativeSamePageKeyCandidate": {
+        "page": 95,
+        "lineKey": "16",
+        "rawOrdinal": 16,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-16",
+        "printedPage": 534,
+        "scanA": 555,
+        "scanB": 549
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 17,
+      "firstPage": 97,
+      "firstLineKey": "8",
+      "firstOrdinal": 8,
+      "lastPage": 98,
+      "lastLineKey": "10",
+      "nativeSamePageKeyCandidate": {
+        "page": 97,
+        "lineKey": "8",
+        "rawOrdinal": 8,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-17",
+        "printedPage": 536,
+        "scanA": 557,
+        "scanB": 551
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 18,
+      "firstPage": 98,
+      "firstLineKey": "11",
+      "firstOrdinal": 11,
+      "lastPage": 99,
+      "lastLineKey": "3",
+      "nativeSamePageKeyCandidate": {
+        "page": 98,
+        "lineKey": "11",
+        "rawOrdinal": 11,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-18",
+        "printedPage": 538,
+        "scanA": 559,
+        "scanB": 553
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 19,
+      "firstPage": 99,
+      "firstLineKey": "4",
+      "firstOrdinal": 4,
+      "lastPage": 101,
+      "lastLineKey": "22",
+      "nativeSamePageKeyCandidate": {
+        "page": 99,
+        "lineKey": "4",
+        "rawOrdinal": 4,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-19",
+        "printedPage": 539,
+        "scanA": 560,
+        "scanB": 554
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 20,
+      "firstPage": 101,
+      "firstLineKey": "23",
+      "firstOrdinal": 23,
+      "lastPage": 102,
+      "lastLineKey": "18",
+      "nativeSamePageKeyCandidate": {
+        "page": 101,
+        "lineKey": "23",
+        "rawOrdinal": 23,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-20",
+        "printedPage": 543,
+        "scanA": 564,
+        "scanB": 558
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 21,
+      "firstPage": 102,
+      "firstLineKey": "19",
+      "firstOrdinal": 19,
+      "lastPage": 104,
+      "lastLineKey": "5",
+      "nativeSamePageKeyCandidate": {
+        "page": 102,
+        "lineKey": "19",
+        "rawOrdinal": 19,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-21",
+        "printedPage": 544,
+        "scanA": 565,
+        "scanB": 559
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 22,
+      "firstPage": 104,
+      "firstLineKey": "6",
+      "firstOrdinal": 6,
+      "lastPage": 104,
+      "lastLineKey": "25",
+      "nativeSamePageKeyCandidate": {
+        "page": 104,
+        "lineKey": "6",
+        "rawOrdinal": 6,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-22",
+        "printedPage": 546,
+        "scanA": 567,
+        "scanB": 561
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 23,
+      "firstPage": 104,
+      "firstLineKey": "26",
+      "firstOrdinal": 26,
+      "lastPage": 106,
+      "lastLineKey": "7",
+      "nativeSamePageKeyCandidate": {
+        "page": 104,
+        "lineKey": "26",
+        "rawOrdinal": 26,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-23",
+        "printedPage": 547,
+        "scanA": 568,
+        "scanB": 562
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 24,
+      "firstPage": 106,
+      "firstLineKey": "8",
+      "firstOrdinal": 8,
+      "lastPage": 106,
+      "lastLineKey": "18",
+      "nativeSamePageKeyCandidate": {
+        "page": 106,
+        "lineKey": "8",
+        "rawOrdinal": 8,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-24",
+        "printedPage": 549,
+        "scanA": 570,
+        "scanB": 564
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 25,
+      "firstPage": 106,
+      "firstLineKey": "19",
+      "firstOrdinal": 19,
+      "lastPage": 107,
+      "lastLineKey": "19",
+      "nativeSamePageKeyCandidate": {
+        "page": 106,
+        "lineKey": "19",
+        "rawOrdinal": 19,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-25",
+        "printedPage": 550,
+        "scanA": 571,
+        "scanB": 565
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 26,
+      "firstPage": 107,
+      "firstLineKey": "20",
+      "firstOrdinal": 20,
+      "lastPage": 108,
+      "lastLineKey": "18",
+      "nativeSamePageKeyCandidate": {
+        "page": 107,
+        "lineKey": "20",
+        "rawOrdinal": 20,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-26",
+        "printedPage": 551,
+        "scanA": 572,
+        "scanB": 566
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 27,
+      "firstPage": 108,
+      "firstLineKey": "19",
+      "firstOrdinal": 19,
+      "lastPage": 109,
+      "lastLineKey": "16",
+      "nativeSamePageKeyCandidate": {
+        "page": 108,
+        "lineKey": "19",
+        "rawOrdinal": 19,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-27",
+        "printedPage": 552,
+        "scanA": 573,
+        "scanB": 567
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [
+        "raw_line_key_mismatch"
+      ],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 28,
+      "firstPage": 109,
+      "firstLineKey": "17",
+      "firstOrdinal": 17,
+      "lastPage": 110,
+      "lastLineKey": "8",
+      "nativeSamePageKeyCandidate": {
+        "page": 109,
+        "lineKey": "17",
+        "rawOrdinal": 17,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-28",
+        "printedPage": 554,
+        "scanA": 575,
+        "scanB": 569
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 29,
+      "firstPage": 110,
+      "firstLineKey": "9",
+      "firstOrdinal": 9,
+      "lastPage": 111,
+      "lastLineKey": "10",
+      "nativeSamePageKeyCandidate": {
+        "page": 110,
+        "lineKey": "9",
+        "rawOrdinal": 9,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-29",
+        "printedPage": 555,
+        "scanA": 576,
+        "scanB": 570
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 30,
+      "firstPage": 111,
+      "firstLineKey": "11",
+      "firstOrdinal": 11,
+      "lastPage": 112,
+      "lastLineKey": "2",
+      "nativeSamePageKeyCandidate": {
+        "page": 111,
+        "lineKey": "11",
+        "rawOrdinal": 11,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-30",
+        "printedPage": 557,
+        "scanA": 578,
+        "scanB": 572
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 31,
+      "firstPage": 112,
+      "firstLineKey": "3",
+      "firstOrdinal": 3,
+      "lastPage": 113,
+      "lastLineKey": "14",
+      "nativeSamePageKeyCandidate": {
+        "page": 112,
+        "lineKey": "3",
+        "rawOrdinal": 3,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-31",
+        "printedPage": 558,
+        "scanA": 579,
+        "scanB": 573
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 32,
+      "firstPage": 113,
+      "firstLineKey": "15",
+      "firstOrdinal": 15,
+      "lastPage": 113,
+      "lastLineKey": "23",
+      "nativeSamePageKeyCandidate": {
+        "page": 113,
+        "lineKey": "15",
+        "rawOrdinal": 15,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-32",
+        "printedPage": 560,
+        "scanA": 581,
+        "scanB": 575
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 33,
+      "firstPage": 113,
+      "firstLineKey": "24",
+      "firstOrdinal": 24,
+      "lastPage": 114,
+      "lastLineKey": "9",
+      "nativeSamePageKeyCandidate": {
+        "page": 113,
+        "lineKey": "24",
+        "rawOrdinal": 24,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-33",
+        "printedPage": 560,
+        "scanA": 581,
+        "scanB": 575
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 34,
+      "firstPage": 114,
+      "firstLineKey": "10",
+      "firstOrdinal": 10,
+      "lastPage": 115,
+      "lastLineKey": "2",
+      "nativeSamePageKeyCandidate": {
+        "page": 114,
+        "lineKey": "10",
+        "rawOrdinal": 10,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-34",
+        "printedPage": 561,
+        "scanA": 582,
+        "scanB": 576
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 35,
+      "firstPage": 115,
+      "firstLineKey": "3",
+      "firstOrdinal": 3,
+      "lastPage": 116,
+      "lastLineKey": "9",
+      "nativeSamePageKeyCandidate": {
+        "page": 115,
+        "lineKey": "3",
+        "rawOrdinal": 3,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-35",
+        "printedPage": 562,
+        "scanA": 583,
+        "scanB": 577
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 36,
+      "firstPage": 116,
+      "firstLineKey": "10",
+      "firstOrdinal": 10,
+      "lastPage": 117,
+      "lastLineKey": "6",
+      "nativeSamePageKeyCandidate": {
+        "page": 116,
+        "lineKey": "10",
+        "rawOrdinal": 10,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-36",
+        "printedPage": 564,
+        "scanA": 585,
+        "scanB": 579
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 37,
+      "firstPage": 117,
+      "firstLineKey": "6a",
+      "firstOrdinal": 7,
+      "lastPage": 117,
+      "lastLineKey": "6l",
+      "nativeSamePageKeyCandidate": {
+        "page": 117,
+        "lineKey": "6a",
+        "rawOrdinal": 7,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-37",
+        "printedPage": 565,
+        "scanA": 586,
+        "scanB": 580
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [
+        "explicit_suffixed_line_keys"
+      ],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 38,
+      "firstPage": 117,
+      "firstLineKey": "7",
+      "firstOrdinal": 19,
+      "lastPage": 118,
+      "lastLineKey": "2",
+      "nativeSamePageKeyCandidate": {
+        "page": 117,
+        "lineKey": "7",
+        "rawOrdinal": 19,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-38",
+        "printedPage": 566,
+        "scanA": 587,
+        "scanB": 581
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [
+        "explicit_suffixed_line_keys"
+      ],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 39,
+      "firstPage": 118,
+      "firstLineKey": "3",
+      "firstOrdinal": 3,
+      "lastPage": 118,
+      "lastLineKey": "18",
+      "nativeSamePageKeyCandidate": {
+        "page": 118,
+        "lineKey": "3",
+        "rawOrdinal": 3,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-39",
+        "printedPage": 567,
+        "scanA": 588,
+        "scanB": 582
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 40,
+      "firstPage": 118,
+      "firstLineKey": "19",
+      "firstOrdinal": 19,
+      "lastPage": 119,
+      "lastLineKey": "4",
+      "nativeSamePageKeyCandidate": {
+        "page": 118,
+        "lineKey": "19",
+        "rawOrdinal": 19,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-40",
+        "printedPage": 568,
+        "scanA": 589,
+        "scanB": 583
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 41,
+      "firstPage": 119,
+      "firstLineKey": "5",
+      "firstOrdinal": 5,
+      "lastPage": 119,
+      "lastLineKey": "15",
+      "nativeSamePageKeyCandidate": {
+        "page": 119,
+        "lineKey": "5",
+        "rawOrdinal": 5,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-41",
+        "printedPage": 569,
+        "scanA": 590,
+        "scanB": 584
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 42,
+      "firstPage": 119,
+      "firstLineKey": "16",
+      "firstOrdinal": 16,
+      "lastPage": 120,
+      "lastLineKey": "10",
+      "nativeSamePageKeyCandidate": {
+        "page": 119,
+        "lineKey": "16",
+        "rawOrdinal": 16,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-42",
+        "printedPage": 570,
+        "scanA": 591,
+        "scanB": 585
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 43,
+      "firstPage": 120,
+      "firstLineKey": "11",
+      "firstOrdinal": 11,
+      "lastPage": 120,
+      "lastLineKey": "18",
+      "nativeSamePageKeyCandidate": {
+        "page": 120,
+        "lineKey": "11",
+        "rawOrdinal": 11,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-43",
+        "printedPage": 571,
+        "scanA": 592,
+        "scanB": 586
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 44,
+      "firstPage": 120,
+      "firstLineKey": "19",
+      "firstOrdinal": 19,
+      "lastPage": 121,
+      "lastLineKey": "13",
+      "nativeSamePageKeyCandidate": {
+        "page": 120,
+        "lineKey": "19",
+        "rawOrdinal": 19,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-44",
+        "printedPage": 571,
+        "scanA": 592,
+        "scanB": 586
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 45,
+      "firstPage": 121,
+      "firstLineKey": "14",
+      "firstOrdinal": 14,
+      "lastPage": 122,
+      "lastLineKey": "3",
+      "nativeSamePageKeyCandidate": {
+        "page": 121,
+        "lineKey": "14",
+        "rawOrdinal": 14,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-45",
+        "printedPage": 572,
+        "scanA": 593,
+        "scanB": 587
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 46,
+      "firstPage": 122,
+      "firstLineKey": "4",
+      "firstOrdinal": 4,
+      "lastPage": 122,
+      "lastLineKey": "12",
+      "nativeSamePageKeyCandidate": {
+        "page": 122,
+        "lineKey": "4",
+        "rawOrdinal": 4,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-46",
+        "printedPage": 573,
+        "scanA": 594,
+        "scanB": 588
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 47,
+      "firstPage": 122,
+      "firstLineKey": "13",
+      "firstOrdinal": 13,
+      "lastPage": 122,
+      "lastLineKey": "26",
+      "nativeSamePageKeyCandidate": {
+        "page": 122,
+        "lineKey": "13",
+        "rawOrdinal": 13,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-47",
+        "printedPage": 574,
+        "scanA": 595,
+        "scanB": 589
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 48,
+      "firstPage": 123,
+      "firstLineKey": "1",
+      "firstOrdinal": 1,
+      "lastPage": 123,
+      "lastLineKey": "12",
+      "nativeSamePageKeyCandidate": {
+        "page": 123,
+        "lineKey": "1",
+        "rawOrdinal": 1,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-48",
+        "printedPage": 575,
+        "scanA": 596,
+        "scanB": 590
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 49,
+      "firstPage": 123,
+      "firstLineKey": "13",
+      "firstOrdinal": 13,
+      "lastPage": 123,
+      "lastLineKey": "23",
+      "nativeSamePageKeyCandidate": {
+        "page": 123,
+        "lineKey": "13",
+        "rawOrdinal": 13,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-49",
+        "printedPage": 576,
+        "scanA": 597,
+        "scanB": 591
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 50,
+      "firstPage": 123,
+      "firstLineKey": "24",
+      "firstOrdinal": 24,
+      "lastPage": 124,
+      "lastLineKey": "20",
+      "nativeSamePageKeyCandidate": {
+        "page": 123,
+        "lineKey": "24",
+        "rawOrdinal": 24,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-50",
+        "printedPage": 576,
+        "scanA": 597,
+        "scanB": 591
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 51,
+      "firstPage": 124,
+      "firstLineKey": "21",
+      "firstOrdinal": 21,
+      "lastPage": 128,
+      "lastLineKey": "6",
+      "nativeSamePageKeyCandidate": {
+        "page": 124,
+        "lineKey": "21",
+        "rawOrdinal": 21,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-51",
+        "printedPage": 578,
+        "scanA": 599,
+        "scanB": 593
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 52,
+      "firstPage": 128,
+      "firstLineKey": "7",
+      "firstOrdinal": 7,
+      "lastPage": 128,
+      "lastLineKey": "17",
+      "nativeSamePageKeyCandidate": {
+        "page": 128,
+        "lineKey": "7",
+        "rawOrdinal": 7,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-52",
+        "printedPage": 582,
+        "scanA": 603,
+        "scanB": 597
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 53,
+      "firstPage": 128,
+      "firstLineKey": "18",
+      "firstOrdinal": 18,
+      "lastPage": 129,
+      "lastLineKey": "5",
+      "nativeSamePageKeyCandidate": {
+        "page": 128,
+        "lineKey": "18",
+        "rawOrdinal": 18,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-53",
+        "printedPage": 583,
+        "scanA": 604,
+        "scanB": 598
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 54,
+      "firstPage": 129,
+      "firstLineKey": "6",
+      "firstOrdinal": 6,
+      "lastPage": 129,
+      "lastLineKey": "18",
+      "nativeSamePageKeyCandidate": {
+        "page": 129,
+        "lineKey": "6",
+        "rawOrdinal": 6,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-54",
+        "printedPage": 584,
+        "scanA": 605,
+        "scanB": 599
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 55,
+      "firstPage": 129,
+      "firstLineKey": "19",
+      "firstOrdinal": 19,
+      "lastPage": 130,
+      "lastLineKey": "8",
+      "nativeSamePageKeyCandidate": {
+        "page": 129,
+        "lineKey": "19",
+        "rawOrdinal": 19,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-55",
+        "printedPage": 584,
+        "scanA": 605,
+        "scanB": 599
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 56,
+      "firstPage": 130,
+      "firstLineKey": "9",
+      "firstOrdinal": 9,
+      "lastPage": 131,
+      "lastLineKey": "19",
+      "nativeSamePageKeyCandidate": {
+        "page": 130,
+        "lineKey": "9",
+        "rawOrdinal": 9,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-56",
+        "printedPage": 585,
+        "scanA": 606,
+        "scanB": 600
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 57,
+      "firstPage": 131,
+      "firstLineKey": "20",
+      "firstOrdinal": 20,
+      "lastPage": 132,
+      "lastLineKey": "16",
+      "nativeSamePageKeyCandidate": {
+        "page": 131,
+        "lineKey": "20",
+        "rawOrdinal": 20,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-57",
+        "printedPage": 588,
+        "scanA": 613,
+        "scanB": 603
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 58,
+      "firstPage": 132,
+      "firstLineKey": "17",
+      "firstOrdinal": 17,
+      "lastPage": 133,
+      "lastLineKey": "22",
+      "nativeSamePageKeyCandidate": {
+        "page": 132,
+        "lineKey": "17",
+        "rawOrdinal": 17,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-58",
+        "printedPage": 589,
+        "scanA": 614,
+        "scanB": 604
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 59,
+      "firstPage": 133,
+      "firstLineKey": "23",
+      "firstOrdinal": 23,
+      "lastPage": 134,
+      "lastLineKey": "23",
+      "nativeSamePageKeyCandidate": {
+        "page": 133,
+        "lineKey": "23",
+        "rawOrdinal": 23,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-59",
+        "printedPage": 591,
+        "scanA": 616,
+        "scanB": 606
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 60,
+      "firstPage": 134,
+      "firstLineKey": "24",
+      "firstOrdinal": 24,
+      "lastPage": 135,
+      "lastLineKey": "23",
+      "nativeSamePageKeyCandidate": {
+        "page": 134,
+        "lineKey": "24",
+        "rawOrdinal": 24,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-60",
+        "printedPage": 592,
+        "scanA": 617,
+        "scanB": 607
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 61,
+      "firstPage": 135,
+      "firstLineKey": "24",
+      "firstOrdinal": 24,
+      "lastPage": 136,
+      "lastLineKey": "14",
+      "nativeSamePageKeyCandidate": {
+        "page": 135,
+        "lineKey": "24",
+        "rawOrdinal": 24,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-61",
+        "printedPage": 593,
+        "scanA": 618,
+        "scanB": 608
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    },
+    {
+      "leftBook": 3,
+      "germanChapter": 62,
+      "firstPage": 136,
+      "firstLineKey": "15",
+      "firstOrdinal": 15,
+      "lastPage": 137,
+      "lastLineKey": "12",
+      "nativeSamePageKeyCandidate": {
+        "page": 136,
+        "lineKey": "15",
+        "rawOrdinal": 15,
+        "xmlBook": "3"
+      },
+      "historicalHeadingCandidate": {
+        "id": "ginza-lidzbarski-1925:L03:section-62",
+        "printedPage": 595,
+        "scanA": 620,
+        "scanB": 610
+      },
+      "mappingBasis": "equal section order and matching page/line marker candidate only; not translated-text or canonical equivalence",
+      "flags": [],
+      "alignmentApproved": false,
+      "ingestApproved": false
+    }
+  ],
+  "held": [
+    "no native-script source verified",
+    "no semantic line/chapter correspondence approved",
+    "no modern edition text copied into DrashX",
+    "not full Right Ginza",
+    "colophon separate",
+    "independent review and production rights/attribution/RTL QA outstanding"
+  ]
+}
