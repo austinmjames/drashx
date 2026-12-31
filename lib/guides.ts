@@ -1,23 +1,28 @@
 import { grandchildrenGuide, sermonGuide, wordStudyGuide } from "./guide-articles";
+import { waveOneGuides } from "./guide-wave-one";
 import { findCatalogBook } from "./scripture";
 
 // Public writing guides (#825). Each is written for one reader and keeps to that reader's own texts.
 // Every claim must describe something that already works. People in the openings are imagined, never quoted as customers.
 export type Question = { question: string; answer: string; link?: { href: string; label: string } };
 /** A paragraph, or a list, sample or table in the running text. */
-export type GuideBlock = string | { list: string[] } | { quote: string[] } | { table: { head: string[]; rows: string[][] } };
+export type GuideInline = { text: string; href?: string; bold?: boolean; italic?: boolean };
+export type GuideBlock = { rich: GuideInline[] } | { richList: GuideInline[][] } |
+  { richTable: { head: GuideInline[][]; rows: GuideInline[][][] } } |
+  { subheading: { level: 3 | 4; title: string } } | string | { list: string[] } | { quote: string[] } | { table: { head: string[]; rows: string[][] } };
 export type Guide = {
   slug: string; label: string; title: string; metaTitle: string; description: string; published: string;
   /** One line under the title, saying who the guide is for. */
   deck?: string;
-  opening: string[];
+  opening: GuideBlock[];
   sections: { title: string; body: GuideBlock[]; steps?: string[] }[];
   /** A verse from the public library with a note written for this guide. Guides with examples in their text have none. */
   example?: { book: string; chapter: number; verse: number; noteTitle: string; note: string };
   /** Pages of the public Job sample book. */
-  sample: "opening" | "commentary";
+  sample?: "opening" | "commentary";
   questions: Question[];
-  start: { book: string; chapter: number; label: string };
+  resources?: { href: string; label: string }[];
+  start?: { book: string; chapter: number; label: string };
 };
 /** Must say the same as the Pricing page: what is true today, what stays free, and what the later plans will change. */
 export const costQuestion: Question = { question: "What does it cost?", answer: "DrashX is free to use today, and there is no billing. Reading, research, writing your own commentary, access to your saved work and editable Word export will stay free. When the optional Pro plan launches, the Free plan will include articles of up to 50,000 characters and two formatted book PDFs a month in one standard size, with a Created with DrashX credit page. Longer articles, translation editing, larger teams and PDFs without the credit page are planned for Pro.", link: { href: "/pricing", label: "See pricing" } };
@@ -151,7 +156,7 @@ export const guides: readonly Guide[] = [
     ],
     start: { book: "genesis", chapter: 12, label: "Start with Lech Lecha" },
   },
-  sermonGuide, wordStudyGuide, grandchildrenGuide,
+  sermonGuide, wordStudyGuide, grandchildrenGuide, ...waveOneGuides,
 ];
 export const guidePath = (slug: string) => `/guides/${slug}`;
 export const findGuide = (slug: string) => guides.find(guide => guide.slug === slug);

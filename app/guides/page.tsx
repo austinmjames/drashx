@@ -6,13 +6,14 @@ import { JsonLd } from "@/app/components/json-ld";
 import { guidePath, guides } from "@/lib/guides";
 import { breadcrumbsData, publicMetadata } from "@/lib/public-seo";
 
-const description = "Practical guides to writing Scripture commentary, keeping family study notes and turning them into a printed book.";
-export const metadata = publicMetadata("Writing guides | DrashX", description, "/guides");
+import { guideHubDescription, guideHubTitle, guideImagePath } from "@/lib/guide-seo";
+
+export const metadata = publicMetadata("Writing guides | DrashX", guideHubDescription, "/guides", guideImagePath("library"), guideHubTitle);
 
 export default function GuidesPage() {
   return <main className={pageFrame()}>
     <JsonLd value={breadcrumbsData([{ name: "DrashX", path: "/" }, { name: "Writing guides", path: "/guides" }])} />
-    <PageHeader title="Writing guides"><p className="max-w-prose leading-7 text-fg-secondary">From a margin note to a book on the shelf.</p></PageHeader>
+    <PageHeader title="Writing guides"><p className="max-w-prose leading-7 text-fg-secondary">Writing commentary, textual research, religious history and publishing.</p></PageHeader>
     <ul aria-label="Guides" className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">
       {guides.map(guide => <li key={guide.slug}><Link href={guidePath(guide.slug)} className="flex min-w-0 items-center gap-3 rounded-xl p-3 hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">
         <span className="grid min-w-0 flex-1 gap-1"><span className="text-sm text-fg-secondary">{guide.label}</span><span className="font-medium wrap-anywhere">{guide.title}</span><span className="text-sm leading-6 text-fg-secondary">{guide.description}</span></span>
