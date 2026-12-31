@@ -11,9 +11,9 @@ import { Skeleton } from "@/app/components/skeleton";
 /** The map or the timeline in the reader's main pane (AUS-298), opened on one place or event. */
 export type Study = { kind: "map" | "timeline"; id: string };
 export type StudyVerse = { id: string; book: string; chapter: number; verse: number; title: string };
-export type StudyPart = { id: string; passage: StudyVerse; /** The verse under the map or timeline. */ shown: number; show: (verse: number) => void };
-const studyMap = onDemand<StudyPart>(() => import("./study-map").then(part => part.StudyMap), "The map could not be loaded.");
-const studyTimeline = onDemand<StudyPart>(() => import("./study-timeline").then(part => part.StudyTimeline), "The timeline could not be loaded.");
+export type StudyPart = { id: string; passage: StudyVerse; /** In the pane beside the text, where `show` chooses the verse itself, so only a press on a verse calls it. */ beside?: boolean; /** The verse under the map or timeline. */ shown: number; show: (verse: number) => void };
+export const studyMap = onDemand<StudyPart>(() => import("./study-map").then(part => part.StudyMap), "The map could not be loaded.");
+export const studyTimeline = onDemand<StudyPart>(() => import("./study-timeline").then(part => part.StudyTimeline), "The timeline could not be loaded.");
 
 type Line = { lang: string; dir: string; className: string; text: string };
 /** A verse as the reader shows it now: their layout, their edition, the project's own translation. */

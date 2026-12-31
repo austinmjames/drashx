@@ -84,30 +84,48 @@ try{
   await page.reload();await verse(6).click();await research.waitFor();if(!phone){assert(Math.abs(await research.evaluate(el=>el.getBoundingClientRect().width)-width0)<=1);await divider.dblclick();assert.equal(await divider.getAttribute("aria-valuenow"),"38");}
   assert.deepEqual(faults,[]);await context.close();console.log(width,colorScheme,"tabs, verse change, retry, width, reload PASS");
  }));
- // Research in a column of its own, only where there is room (AUS-297).
+ // A middle pane beside the commentary, only where there is room (AUS-297, AUS-304).
  {
   const context=await browser.newContext({viewport:{width:1440,height:850},colorScheme:"light",reducedMotion:"reduce",serviceWorkers:"block"});await context.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
   const page=await context.newPage();page.setDefaultTimeout(15000);const faults=[];page.on("pageerror",e=>faults.push(e.message));
-  const verse=n=>page.locator(`[id="2Kgs.17.${n}-commentary-trigger"]`),column=page.getByRole("complementary",{name:"Research column"}),panel=page.getByRole("complementary",{name:/panel$/}),show=page.getByRole("button",{name:"Show research in its own column"}),hide=page.getByRole("button",{name:"Move research back to a tab"}),tab=name=>page.getByRole("tab",{name,exact:true}),fits=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),size=el=>el.evaluate(node=>node.getBoundingClientRect().width);
-  await page.goto(base+"/read/2-kings/17");await verse(6).click();await tab("Research").click();assert.equal(await column.count(),0,"two panes unless asked");
+  const verse=n=>page.locator(`[id="2Kgs.17.${n}-commentary-trigger"]`),middle=page.getByRole("complementary",{name:/^Middle pane/}),panel=page.getByRole("complementary",{name:/panel$/}),trigger=page.getByRole("button",{name:"View",exact:true}),menu=page.getByRole("group",{name:"View",exact:true}),tab=name=>page.getByRole("tab",{name,exact:true}),fits=()=>page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),size=el=>el.evaluate(node=>node.getBoundingClientRect().width);
+  const view=async name=>{await trigger.click();await menu.getByRole("button",{name,exact:true}).click();await menu.waitFor({state:"hidden"});},shot=async name=>{if(shots)await page.screenshot({path:`${shots}/${name}-1440.png`});};
+  const picker=middle.getByRole("combobox",{name:"Middle pane"}),switchTo=async name=>{await picker.click();await page.getByRole("option",{name,exact:true}).click();};
+  await page.goto(base+"/read/2-kings/17");await verse(6).click();await tab("Research").click();assert.equal(await middle.count(),0,"two panes unless asked");
   const spot=()=>verse(6).evaluate(el=>el.getBoundingClientRect().top),still=async(what,at=start6)=>{await sleep(80);assert(Math.abs(await spot()-at)<=2,`${what} keeps the verse in place: ${at} ${await spot()}`);};const start6=await spot();
-  await show.focus();await page.keyboard.press("Enter");await column.getByRole("heading",{name:/17:6$/}).waitFor();await hide.and(page.locator(":focus")).waitFor();assert.equal(await tab("Research").count(),0);await panel.getByRole("heading",{name:"Commentary",exact:true}).waitFor();assert(await fits());await still("open");
-  if(shots)await page.screenshot({path:`${shots}/columns-1440.png`});
-  await page.getByRole("button",{name:"Collapse commentary"}).click();await still("collapse");await page.getByRole("button",{name:"Expand commentary"}).click();await still("expand");
-  await verse(5).click();await column.getByRole("heading",{name:/17:5$/}).waitFor();await verse(6).click();
+  await trigger.focus();await page.keyboard.press("Enter");await menu.waitFor();await shot("view-menu");assert((await menu.locator("button").evaluateAll(all=>all.map(el=>el.getBoundingClientRect().height))).every(height=>height>=44));assert.equal(await menu.getByRole("button",{name:"2 panes"}).getAttribute("aria-pressed"),"true");
+  await menu.getByRole("button",{name:"3 panes"}).focus();await page.keyboard.press("Enter");await middle.getByRole("heading",{name:/17:6$/}).waitFor();await trigger.and(page.locator(":focus")).waitFor();assert.equal(await tab("Research").count(),0);await panel.getByRole("heading",{name:"Commentary",exact:true}).waitFor();assert(await fits());await still("open");await shot("columns");
+  const right=async()=>{const [a,b]=await Promise.all([middle.boundingBox(),panel.boundingBox()]);assert(a.x+a.width<=b.x,"commentary stays on the right");};await right();
+  await page.getByRole("button",{name:"Collapse commentary"}).click();await still("collapse");await right();assert(await fits());
+  {const divider=page.getByRole("separator",{name:"Resize middle pane"}),box=await divider.boundingBox(),pane=await middle.boundingBox();assert(Math.abs(box.x+box.width-pane.x)<=2,"the border stands beside the pane");}
+  await page.getByRole("button",{name:"Expand commentary"}).click();await still("expand");
+  await verse(5).click();await middle.getByRole("heading",{name:/17:5$/}).waitFor();await verse(6).click();
   const text=page.getByRole("region",{name:"Scripture reader"});assert(await size(text)>=420,"the text keeps a readable width");
-  for(const [name,target] of [["Resize panel",panel],["Resize research",column]]){
+  for(const [name,target] of [["Resize panel",panel],["Resize middle pane",middle]]){
    const here=await spot(),divider=page.getByRole("separator",{name,exact:true}),start=await size(target),box=await divider.boundingBox();
    await page.mouse.move(box.x+box.width/2,400);await page.mouse.down();await page.mouse.move(box.x+box.width/2-50,400,{steps:4});await page.mouse.up();const grown=await size(target)-start;assert(grown>30&&grown<70,`${name} follows the pointer: ${grown}`);
    await divider.press("End");assert.equal(await divider.getAttribute("aria-valuenow"),"34");await still(name,here);
   }
-  assert(await size(text)>=300);assert(await fits());const widths=[await size(panel),await size(column)];
-  await page.reload();await verse(6).click();await column.waitFor();assert((await Promise.all([size(panel),size(column)])).every((now,index)=>Math.abs(now-widths[index])<=1));
-  await page.getByRole("button",{name:"Collapse commentary"}).click();assert(await column.isVisible());assert(await fits());await page.getByRole("button",{name:"Expand commentary"}).click();
-  // Less room: two panes and the tab again. More room: the choice is remembered.
-  await page.setViewportSize({width:1439,height:850});await column.waitFor({state:"detached"});await tab("Research").waitFor();assert.equal(await show.count(),0);assert(await fits());
-  await page.setViewportSize({width:1920,height:900});await column.waitFor();assert(await fits());if(shots)await page.screenshot({path:`${shots}/columns-1920.png`});
-  await hide.click();await column.waitFor({state:"detached"});await show.and(page.locator(":focus")).waitFor();await tab("Research").waitFor();await page.goto(base+"/read/2-kings/17");await verse(6).click();await tab("Research").waitFor();assert.equal(await column.count(),0);
-  assert.deepEqual(faults,[]);await context.close();console.log("1440 research column: open, resize both, reload, collapse, narrow, close PASS");
+  assert(await size(text)>=300);assert(await fits());const widths=[await size(panel),await size(middle)];
+  await page.reload();await verse(6).click();await middle.waitFor();assert((await Promise.all([size(panel),size(middle)])).every((now,index)=>Math.abs(now-widths[index])<=1));for(const name of ["Resize panel","Resize middle pane"])await page.getByRole("separator",{name,exact:true}).dblclick();
+  // Research opens its place in the same pane; the text and the commentary stay.
+  const halah=middle.locator("details",{hasText:"Halah"}).first();await halah.locator("summary").click();await halah.getByRole("button",{name:"Show Halah on the map"}).click();await middle.getByRole("button",{name:"Halah",pressed:true}).waitFor();assert.equal(await text.locator("[inert]").count(),0);assert(await verse(6).isVisible());assert(await panel.isVisible());await shot("middle-map");
+  await verse(24).click();await middle.getByRole("button",{name:/^(Babylon|Cuthah?|Avva|Hamath|Sepharvaim|Samaria)/,pressed:true}).waitFor();
+  await middle.getByRole("button",{name:"Halah"}).click();assert.equal(await verse(24).getAttribute("aria-pressed"),"true","a place alone does not move the commentary");await middle.getByRole("group",{name:"Verses"}).getByRole("button",{name:"17:6"}).click();await page.waitForFunction(()=>document.getElementById("2Kgs.17.6-commentary-trigger").getAttribute("aria-pressed")==="true");assert(await verse(6).evaluate(el=>{const top=el.getBoundingClientRect().top;return top>60&&top<innerHeight;}));
+  await switchTo("Timeline");await middle.locator("li[aria-current=true]").waitFor();await shot("middle-timeline");
+  await switchTo("Resources");assert.match(await middle.getByRole("link",{name:/^Related passages/}).getAttribute("href"),/2-kings/);
+  // Another passage: its verses open the same commentary panel, and the text on the left does not move.
+  await switchTo("Second passage");const box=middle.getByRole("textbox",{name:"Second passage"});await box.waitFor();await box.fill("Genesis 1");await box.press("Enter");const fifth=middle.getByRole("button",{name:/^Open commentary for .+ 1:5$/});await fifth.waitFor();const held=await spot();await fifth.click();
+  await panel.getByRole("heading",{name:/1:5$/}).waitFor();assert.equal(await fifth.getAttribute("aria-pressed"),"true");assert.equal(await text.locator(".verse-commentary-trigger[aria-pressed=true]").count(),0);await still("another passage",held);assert.equal(new URL(page.url()).pathname,"/read/2-kings/17");await shot("middle-passage");
+  await verse(6).click();await panel.getByRole("heading",{name:/17:6$/}).waitFor();assert.equal(await fifth.getAttribute("aria-pressed"),"false");
+  await page.reload();await verse(6).click();await box.waitFor();await switchTo("Research");
+  await page.setViewportSize({width:1920,height:900});assert(await fits());if(shots)await page.screenshot({path:`${shots}/columns-1920.png`});
+  // Less room: two panes and the tab again, and the menu says why. More room: the choice is remembered.
+  await page.setViewportSize({width:1439,height:850});await middle.waitFor({state:"detached"});await tab("Research").waitFor();assert(await fits());await trigger.click();const three=menu.getByRole("button",{name:"3 panes"});assert.equal(await three.getAttribute("aria-disabled"),"true");await menu.getByText("Widen the window for 3 panes.").waitFor();await three.click({force:true});assert.equal(await middle.count(),0);await shot("view-narrow");await page.keyboard.press("Escape");
+  await page.setViewportSize({width:1440,height:850});await middle.waitFor();
+  await middle.getByRole("button",{name:"Close middle pane"}).click();await middle.waitFor({state:"detached"});await trigger.and(page.locator(":focus")).waitFor();await tab("Research").waitFor();
+  // Asked for before any verse is chosen, the first verse in view is chosen.
+  await page.goto(base+"/read/2-kings/17");assert.equal(await middle.count(),0);await view("Map");await middle.waitFor();assert.equal(await verse(1).getAttribute("aria-pressed"),"true");assert(await fits());
+  assert.deepEqual(faults,[]);await context.close();console.log("1440 view menu, middle pane, both widths, map, timeline, second passage, narrow, close PASS");
  }
 }finally{await browser?.close();if(server.exitCode===null){server.kill();await once(server,"exit").catch(()=>{});}}

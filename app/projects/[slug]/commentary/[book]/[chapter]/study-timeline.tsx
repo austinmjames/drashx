@@ -17,7 +17,7 @@ export function StudyTimeline(props: StudyPart) {
   if (!found) return failed ? <StatusNotice tone="error" retry={retry}>The timeline could not be loaded.</StatusNotice> : <Skeleton className="h-full w-full" />;
   return <Events {...props} first={found} />;
 }
-function Events({ id, passage, shown, show, first }: StudyPart & { first: EventsAround }) {
+function Events({ id, passage, shown, show, beside, first }: StudyPart & { first: EventsAround }) {
   const [line, setLine] = useState(first), [busy, setBusy] = useState(false), box = useRef<HTMLDivElement>(null), here = useRef<HTMLLIElement>(null), added = useRef(0);
   const start = passage.id.slice(0, passage.id.lastIndexOf(".") + 1);
   useLayoutEffect(() => { if (box.current && here.current) box.current.scrollTop = here.current.offsetTop - box.current.clientHeight / 4; }, []);
@@ -37,7 +37,7 @@ function Events({ id, passage, shown, show, first }: StudyPart & { first: Events
     <ol className="grid min-w-0 divide-y divide-border-subtle">{line.events.map(event => {
       const verses = [...new Set(event.refs.flatMap(ref => ref.startsWith(start) ? [Number(ref.slice(start.length))] : []))].sort((a, b) => a - b), current = event.id === id;
       return <li key={event.id} ref={current ? here : undefined} aria-current={current || undefined} className={`min-w-0 px-2 ${current ? "rounded-2xl bg-md-surface-container" : ""}`}>
-        <details open={current || undefined} className="min-w-0" onToggle={toggled => { if (toggled.currentTarget.open && verses.length && !verses.includes(shown)) show(verses[0]); }}>
+        <details open={current || undefined} className="min-w-0" onToggle={toggled => { if (!beside && toggled.currentTarget.open && verses.length && !verses.includes(shown)) show(verses[0]); }}>
           <DisclosureSummary><span className="grid min-w-0 py-1"><span className="text-xs font-normal text-fg-secondary wrap-anywhere">{[event.date, event.basis, verses.length && !current ? "This chapter" : ""].filter(Boolean).join(" · ")}</span><span className="font-medium wrap-anywhere">{event.title}</span></span></DisclosureSummary>
           <div className="grid min-w-0 gap-1 pb-2 text-sm leading-6 wrap-anywhere"><p>{event.text}</p>
             <StudyVerses chapter={passage.chapter} verses={verses} shown={shown} show={show} />

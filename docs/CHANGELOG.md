@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### View menu, three panes, and commentary from two passages
+AUS-304, AUS-302: a "View" button in the reader chooses 2 panes or 3. The middle pane shows Research, Notes, Map, Timeline, a second passage or Resources, can be resized and closed, and is kept on the device; commentary always stays on the right. It needs a window of 1440 px or more; below that the menu says so and the tabs stay. A verse chosen on the map, timeline or second passage opens its commentary without moving the text. On Two passages, any verse on either side opens the open project's commentary, research and notes, as a sheet on phones; a draft waits on its verse. The paragraph signs פ and ס stay on the line of the word before them. Text typed in a passage box while a chapter loads is no longer lost. No migration. Checked with `verify-reader-panes-browser.mjs`, `verify-verse-research-browser.mjs` and `verify-hebrew-display.ts`; `docs/qa/aus-304-view-menu.webp`.
+
 ### Independent source audit for later timeline additions
 AUS-237: independently checked all 392 original book quotations for the 230 newly added events, corrected identified date and description discrepancies, and introduced separately located original factual summaries as supplementary evidence. See `docs/qa/aus-237-later-history-source-review.md`. Local only; release pending.
 

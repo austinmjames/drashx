@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 import mapLand from "@/data/research/map-land.json";
 import mapWorld from "@/data/research/map-world.json";
 import { TerrainCredit, TerrainLabels, TerrainLayer, useMapTerrain } from "@/app/components/map-terrain";
@@ -10,7 +10,7 @@ import { useWorldViewport, WorldMapSvg } from "@/app/components/world-map";
 import { useKeptFetch } from "@/lib/kept-fetch";
 import { zoomLimitAt } from "@/lib/map-terrain";
 import { researchNameLabel } from "@/lib/research-display";
-import { fitMapViewport, mapViewportDefault, spreadViewport } from "@/lib/research-map-viewport";
+import { fitMapViewport, inMapViewport, mapViewportDefault, spreadViewport } from "@/lib/research-map-viewport";
 import { mapPosition, naturalEarthSource, type MapRegion } from "@/lib/research-maps";
 import { chapterPlacesHref, type ChapterPlaces } from "@/lib/verse-research";
 import { studyChipClass, StudyVerses, type StudyPart } from "./study-view";
@@ -25,14 +25,18 @@ export function StudyMap(props: StudyPart) {
   if (!found) return failed ? <StatusNotice tone="error" retry={retry}>The map could not be loaded.</StatusNotice> : <Skeleton className="h-full w-full" />;
   return <PlacesMap {...props} places={found.places} />;
 }
-function PlacesMap({ id, passage, shown, show, places }: StudyPart & { places: Place[] }) {
-  const [chosen, setChosen] = useState(id), place = places.find(one => one.id === chosen);
+function PlacesMap({ id, passage, shown, show, beside, places }: StudyPart & { places: Place[] }) {
+  const [chosen, setChosen] = useState(id), [asked, setAsked] = useState(id), place = places.find(one => one.id === chosen);
+  // Beside the text, another verse brings its own place without a new map.
+  if (asked !== id) { setAsked(id); setChosen(id); }
   const viewport = useWorldViewport(world, fitMapViewport(at(place), world.width, world.height), mapViewportDefault, zoomLimitAt, true), terrain = useMapTerrain(viewport), { unit, view } = viewport;
   const markers = places.flatMap(one => at(one).map(xy => ({ place: one, xy }))).sort((a, b) => Number(a.place.id === chosen) - Number(b.place.id === chosen));
+  const reveal = useEffectEvent(() => { const points = at(places.find(one => one.id === id)); if (points.some(point => !inMapViewport(view, world.width, world.height, point))) viewport.fit(points); });
+  useEffect(() => { reveal(); }, [id]);
   function choose(one: Place, fit: boolean) {
     setChosen(one.id); if (fit) viewport.fit(at(one));
     // The verse below names the place; the one being studied stays when it does.
-    if (!one.verses.includes(shown)) show(one.verses.includes(passage.verse) ? passage.verse : one.verses[0]);
+    if (!beside && !one.verses.includes(shown)) show(one.verses.includes(passage.verse) ? passage.verse : one.verses[0]);
   }
   function press(one: Place, xy: [number, number]) {
     if (viewport.wasDragged()) return;
