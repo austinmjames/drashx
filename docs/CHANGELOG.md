@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Article references and footnotes
+Articles can now link to another article in the project from the caret, with the same icon-only Insert article reference and Add footnote tools as commentary. Footnote numbers in an article lead to the note and back. Titles refresh on save, a deleted article is named before saving, and PDF, Word and EPUB keep the words without a private link. Needs migration `20261231121000_article_references.sql` after the article tables migration (AUS-334, #285).
+
 ### Skeletons instead of the "Opening page…" pill
 AUS-312: when a page or a tab takes longer than 150 ms, its shape is drawn in place of the old content. The pill at the top and the small spinner inside tabs are gone. It covers every link and script that changes page, through Next's `instrumentation-client.ts` navigation hook. The header, rail and bottom bar stay in use, the old page stays underneath (drafts and scroll position survive), and a quick page shows nothing extra. Saved marks, saved passages and word references also show rows instead of "Loading…" text. No migration or flag.
 
@@ -27,6 +30,24 @@ AUS-322 (#284): the article editor can insert a table, with a heading row, on Fr
 
 ### Settings sections and shorter account lists
 AUS-319 (#573). Each Settings section has its own address, so a reload or shared link opens the same one. Log out stays in place on wide screens. Follower and referral counts are one line each, the referral code field is gone because Copy referral link already gives it, and Legal lists Request account deletion. The loading outline matches the page. No permission, privacy or password change.
+### Project page: fewer repeats
+AUS-320 (#575): Copy link, Share and Make private stand in one row, without the address, which appears only if it could not be copied. The Pending invites card is hidden only when no current or previous invitations or loading errors exist. The link beside Latest update is named Manage announcements, like the section it opens, and that section's row is the same height as Visibility.
+### Lighter timeline page
+AUS-323, #695: the timeline page carries only what a closed card, the filters and the year search need. An event's longer text, sources and verses load when its card opens, with a held place, a message and Try again if that fails; they are kept while the site is open. Words are now looked for on the server, in titles, texts and source names. The page is 97 KB compressed instead of 198 KB with the same 1,022 events, and has room for 2,300. No migration or switch.
+### One search in the header
+AUS-328, #578: the separate Browse books button beside the desktop search is gone, with the book browser it opened there. Library and the chapter picker in the reader lead to the books, and typing a chapter still opens it.
+### Smaller avatar in the desktop sidebar
+AUS-330, #774: the head-only avatar beside Profile in the desktop sidebar is 20px, the size of the icons around it, open and collapsed. The phone bar and every other avatar stay as they were.
+### Checks for import review and credit roles
+AUS-331, #583 and AUS-333, #378: a browser test now holds two finished features in place. After a review, the import page moves to the result, keeps the chosen file and saves nothing. Export credits use one role box that suggests only the roles of that project.
+### Open a finished PDF on a phone
+AUS-332, #435: after Build preview, phones show Open PDF beside Download. It opens the same finished file in a new tab without building again, and disappears when settings change or a new build starts. Tablets and computers keep the preview in the page.
+### One error message, with a way forward
+AUS-326, #432: a form that comes back with an error now shows one message, beside the form, in view and focused, instead of the same words twice. This covers project details, access changes, invitations, new projects and passwords. Expanded commentary shows its error once as well. A failed Undo of an unfollow or unblock and sources that did not load now offer Try again, and a timeline that could not load more says so beside its button.
+### Secondary buttons all come from one place
+AUS-327, #565: the remaining hand-made edit, save, cancel, undo and clear buttons, in settings, project details, translation names, footnotes, book credits, export book choice, Scripture search and the reader, now use the shared button, with the same hover, focus ring and 44px target. The contributor tag and keyboard shortcut keys use the shared tag. A check stops new hand-made ones.
+### A wrong field looks wrong
+AUS-325, #497: a text box with a problem now has a red outline, and its message sits right under it and is read with it. The shared field does this by itself. It is used for notebook names, note passages, edition details and resetting a password.
 
 ### 1.0.19 combined candidate — local verification in progress
 AUS-237: 232 net new sourced dates, independent source review and duplicate exclusion, bounded chronological browsing, full-catalog search and year jumps, no unnecessary map payload on Timeline. Local response budget described in `docs/qa/aus-237-next-history-source-review.md`. AUS-300: notebook hierarchy with stale-editor safeguards across container rename/deletion and legacy citation preservation. AUS-271, AUS-302–305, AUS-308–311 and AUS-235 combined on the current public 1.0.18 base. No production activation or release yet.

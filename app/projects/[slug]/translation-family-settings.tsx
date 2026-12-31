@@ -1,4 +1,5 @@
 'use client';
+import { actionButtonClass } from "@/app/components/action-button";
 import { FormLock } from "@/app/components/form-lock";
 import { StatusLine } from "@/app/components/status-line";
 import {Pencil,Link2,Check,X} from 'lucide-react';
@@ -8,7 +9,7 @@ import {useActionConfirmation} from '@/app/components/action-confirmation';
 import {reuseChoices,type TranslationFamilyEdition} from '@/lib/project-translation-families';
 import {normalizeNamedTranslation} from '@/lib/named-project-translations';
 import {linkTranslationFamily,renameTranslationFamily} from './translation-family-actions';
-const icon='inline-grid size-11 shrink-0 place-items-center rounded-full text-fg-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50';
+const icon=actionButtonClass("quiet", true);
 export function TranslationFamilySettings({slug,items,editable}:{slug:string;items:TranslationFamilyEdition[];editable:boolean}){
  const groups=items.filter((e,i)=>e.familyId!==null&&items.findIndex(other=>other.familyId===e.familyId)===i);
  const [editing,setEditing]=useState<number|null>(null),[draft,setDraft]=useState(''),[busy,setBusy]=useState(false),[message,setMessage]=useState<{error:boolean;text:string}|null>(null),[linking,setLinking]=useState<number|null>(null),[target,setTarget]=useState('');

@@ -41,4 +41,18 @@ async function main(){
  assert.equal(usedResearch([{events:[copy,copy]}]).length,1);
  console.log(`Research events: ${all.length} can be copied, exported and published with their source PASS`);
 }
-void main();
+// What the timeline page gets, and what it asks for later (AUS-323).
+async function timelinePage(){
+ const {timelineList,timelineDetail,timelineMatches}=await import("../lib/timeline-server"),list=timelineList();
+ assert(list.length>1000&&new Set(list.map(e=>e.id)).size===list.length);
+ for(const e of list){
+  for(const field of ["detail","sources","refs","tags","period"])assert(!(field in e),`${e.id} carries ${field}`);
+  for(const value of Object.values(e))assert(value!==undefined&&value!==false&&!(Array.isArray(value)&&!value.length),`${e.id} carries an empty field`);
+  const more=timelineDetail(e.id,"neutral");assert(more&&(more.sources.length||more.refs.length),`${e.id} has a source or a verse`);
+  assert(more.refs.every(ref=>/^\/read\/[a-z0-9-]+\/\d+\?v=\d+/u.test(ref.href)),e.id);
+ }
+ assert.equal(timelineDetail("event:none","neutral"),null);
+ assert.deepEqual(timelineMatches("  …  ").ids,[]);assert(timelineMatches("birth david").ids.includes("event:birth-of-david"));
+ console.log(`Timeline page data: ${list.length} events without texts or sources, each with its own on request PASS`);
+}
+void main().then(timelinePage);

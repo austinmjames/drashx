@@ -130,7 +130,7 @@ try{
   await fit();
   await page.getByRole("button",{name:"Timelines",exact:true}).click();
   // Search and jump (#695): words narrow the line, a year moves to the closest event and keeps the rest.
-  const when=page.getByRole("searchbox",{name:"Find an event or year"}),line=page.getByRole("region",{name:"Biblical timeline"}),ask=async text=>{await when.fill(text);await when.press("Enter");};
+  const when=page.getByRole("searchbox",{name:"Find an event or year"}),line=page.getByRole("region",{name:"Biblical timeline"}),ask=async text=>{await when.fill(text);await when.press("Enter");await page.waitForFunction(()=>!document.querySelector("section[aria-label='Biblical timeline'][aria-busy]"));};
   await ask("Fall of Samaria");await page.getByRole("heading",{name:"Fall of Samaria"}).first().waitFor();await ask("Fall of Jerusalem");await page.getByText("c. 587–586 BCE",{exact:true}).waitFor();
   await ask("70 CE");await line.getByText("Closest to 70 CE: Destruction of the Second Temple, 70 CE",{exact:true}).waitFor();const here=line.locator("li[aria-current]");assert.equal(await here.count(),1);await page.waitForFunction(()=>document.activeElement?.matches("li[aria-current]"));const spot=await here.boundingBox();assert(spot.y>=0&&spot.y<850,"moved into view");assert.equal(await line.getByRole("list",{name:"Events by date"}).locator(":scope > li").count(),64);
   const filters=page.getByRole("dialog",{name:"Filter"}),opener=page.getByRole("button",{name:/^Filter timeline/}),opened=async()=>{await opener.click();await filters.waitFor();},closed=async()=>{await page.keyboard.press("Escape");await filters.waitFor({state:"detached"});};

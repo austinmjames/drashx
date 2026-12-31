@@ -1,3 +1,4 @@
+import "./verify-form-field";
 import assert from "node:assert/strict";
 import {readFileSync,readdirSync} from "node:fs";
 import {dialogSurfaceClass} from "../app/components/dialog-surface";
