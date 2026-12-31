@@ -3,11 +3,12 @@
 import { holdVerse } from "@/lib/hold-verse";
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 
-/** The widths a reader can set, each a share of the row. `split` is the panel's while research has a column of its own after it. */
+/** The widths a reader can set, each a share of the row. `split` is the panel's while a middle pane stands before it; `middle` is that pane's, and `alone` is the same width beside a collapsed panel. */
 const panes = {
   panel: { key: "drashx:reader-pane", variable: "--studio-pane", least: 25, most: 60, usual: 38, place: "end-[max(18rem,var(--studio-pane,38%))]" },
-  split: { key: "drashx:reader-pane-split", variable: "--studio-pane-split", least: 18, most: 34, usual: 27, place: "end-[calc(max(18rem,var(--studio-pane-split,27%))+max(18rem,var(--studio-research,26%))+1.25rem)]" },
-  research: { key: "drashx:reader-research", variable: "--studio-research", least: 18, most: 34, usual: 26, place: "end-[max(18rem,var(--studio-research,26%))]" },
+  split: { key: "drashx:reader-pane-split", variable: "--studio-pane-split", least: 18, most: 34, usual: 27, place: "end-[max(18rem,var(--studio-pane-split,27%))]" },
+  middle: { key: "drashx:reader-research", variable: "--studio-research", least: 18, most: 34, usual: 26, place: "end-[calc(max(18rem,var(--studio-pane-split,27%))+max(18rem,var(--studio-research,26%))+1.25rem)]" },
+  alone: { key: "drashx:reader-research", variable: "--studio-research", least: 18, most: 34, usual: 26, place: "end-[calc(5rem+max(18rem,var(--studio-research,26%)))]" },
 } as const;
 type Pane = keyof typeof panes;
 /** Never narrower than the 18rem its column allows. */
@@ -30,7 +31,7 @@ export function PaneDivider({ pane = "panel", label, controls }: { pane?: Pane; 
   function keep(next: number) { show(next); try { localStorage.setItem(key, String(next)); } catch { /* Kept until the page closes. */ } }
   const at = (event: PointerEvent) => {
     const grid = handle.current!.parentElement!, row = grid.getBoundingClientRect(), style = getComputedStyle(grid), rtl = style.direction === "rtl";
-    const after = pane === "split" ? parseFloat(style.gridTemplateColumns.split(" ").at(-1)!) + parseFloat(style.columnGap) : 0;
+    const after = pane === "middle" || pane === "alone" ? parseFloat(style.gridTemplateColumns.split(" ").at(-1)!) + parseFloat(style.columnGap) : 0;
     return clamp(set, ((rtl ? event.clientX - row.left : row.right - event.clientX) - handle.current!.offsetWidth / 2 - after) / row.width * 100, grid);
   };
   function press(event: KeyboardEvent<HTMLDivElement>) {

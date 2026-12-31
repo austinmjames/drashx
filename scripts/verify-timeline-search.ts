@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {historicalEvents} from "../lib/research-timelines";
 import {eventInventoryIssues,type EventInventory} from "../lib/event-inventory";
 import {readTimelineAddress,writeTimelineAddress} from "../lib/timeline-filter-address";
-import {eventDate,everyEvent,filtersOn,findEvents,linkDates,hebrewYears,inDateOrder,inventoryEvents,nearestEvent,parseYear,timelineTimes,timelineAvailableRegions,timelineAvailableTypes,timelineAvailableTraditions,worldHistory,timelineLongDetail,timelineDateBases,type TimelineEvent} from "../lib/timeline-search";
+import {eventDate,everyEvent,filtersOn,findEvents,linkDates,hebrewYears,inDateOrder,inventoryEvents,nearestEvent,parseYear,timelineTimes,timelineAvailableRegions,timelineAvailableTypes,timelineAvailableTraditions,worldHistory,timelineLongDetail,timelineDateBases,timelineDatePage,timelineDateWindow,timelinePageSize,isDatedEvent,type TimelineEvent} from "../lib/timeline-search";
 import {regionNames,timelineEventTypes,timelineFacets,timelineRegions,type TimelineEventType,type TimelineFacetData,type TimelineRegion} from "../lib/timeline-facets";
 import {timelineEventKind,timelineEventKindLabels} from "../lib/timeline-event-kind";
 import {openingTradition} from "../lib/timeline-religion";
@@ -95,7 +95,7 @@ assert.equal(findEvents(projected,"science").length,1);
 // Regions and types (AUS-279): every event has a type, every stated place is either in a region or listed as unplaced.
 {const data=JSON.parse(readFileSync("data/research/timeline-facets.json","utf8")) as TimelineFacetData,regionIds=new Set<string>(timelineRegions.map(({id})=>id)),typeIds=new Set<string>(timelineEventTypes.map(({id})=>id));
  assert(Object.values(data.regions).concat(Object.values(data.places)).flat().every(id=>regionIds.has(id))&&Object.values(data.types).flat().every(id=>typeIds.has(id)));
- const files=["event-inventory","jewish-events","jewish-events-2","jewish-events-3","jewish-events-4","jewish-events-5","jewish-events-6","jewish-events-7","historical-kings","kings-and-prophets","christian-events","islamic-events","islamic-events-2","church-history-events-2","latter-day-saint-events","church-history-events","world-history-events"],shown=[...historicalEvents.map(e=>({id:e.id as string,placeName:null,tags:undefined})),...files.flatMap(name=>inventoryEvents(JSON.parse(readFileSync(`data/research/${name}.json`,"utf8")) as EventInventory))],faceted=shown.map(e=>({...e,...timelineFacets(e,data)}));
+ const files=["event-inventory","jewish-events","jewish-events-2","jewish-events-3","jewish-events-4","jewish-events-5","jewish-events-6","jewish-events-7","historical-kings","kings-and-prophets","christian-events","islamic-events","islamic-events-2","church-history-events-2","church-history-events-3","latter-day-saint-events-2","islamic-events-3","latter-day-saint-events","church-history-events","world-history-events"],shown=[...historicalEvents.map(e=>({id:e.id as string,placeName:null,tags:undefined})),...files.flatMap(name=>inventoryEvents(JSON.parse(readFileSync(`data/research/${name}.json`,"utf8")) as EventInventory))],faceted=shown.map(e=>({...e,...timelineFacets(e,data)}));
  for(const e of faceted){assert(e.types.length,`${e.id}: no type`);assert(e.regions.length||!e.placeName||data.unplaced.includes(e.placeName),`${e.id}: ${e.placeName} is in no region`);}
  const ids=new Set(shown.map(e=>e.id)),places=new Set(shown.map(e=>e.placeName));assert(Object.keys(data.types).concat(Object.keys(data.regions)).every(id=>ids.has(id)));assert(data.unplaced.concat(Object.keys(data.places)).every(name=>places.has(name)),"no leftover places");
  const events=faceted.filter(e=>"title" in e) as unknown as TimelineEvent[],count=(regions:TimelineRegion[],types:TimelineEventType[]=[],traditions:string[]=[])=>findEvents(events,"",{...everyEvent,regions,types,traditions}).length;
@@ -114,7 +114,7 @@ for(const mutate of detailMutations){
 }
 
 // Opposing dates are linked explicitly, not inferred from a conversion or a religion label.
-const current=linkDates<TimelineEvent>(inDateOrder<TimelineEvent>([...events,...["jewish-events","jewish-events-2","jewish-events-3","jewish-events-4","jewish-events-5","jewish-events-6","jewish-events-7","historical-kings","kings-and-prophets","christian-events","islamic-events","islamic-events-2","church-history-events-2","latter-day-saint-events","church-history-events"].flatMap(name=>inventoryEvents(JSON.parse(readFileSync(`data/research/${name}.json`,"utf8")) as EventInventory))]));
+const current=linkDates<TimelineEvent>(inDateOrder<TimelineEvent>([...events,...["jewish-events","jewish-events-2","jewish-events-3","jewish-events-4","jewish-events-5","jewish-events-6","jewish-events-7","historical-kings","kings-and-prophets","christian-events","islamic-events","islamic-events-2","church-history-events-2","church-history-events-3","latter-day-saint-events-2","islamic-events-3","latter-day-saint-events","church-history-events"].flatMap(name=>inventoryEvents(JSON.parse(readFileSync(`data/research/${name}.json`,"utf8")) as EventInventory))]));
 const bases=timelineDateBases(current),byId=new Map(current.map(e=>[e.id,e]));
 assert.equal(bases.get("event:birth-of-david"),"jewish");assert.equal(bases.get("event:birth-of-david-historical"),"historical");
 assert.equal(bases.get("event:first-temple-destroyed"),"jewish");assert.equal(bases.get("timeline:jerusalem-first-temple"),"historical");
@@ -137,3 +137,17 @@ for(const fixture of [[known],[{...known,differs:["missing"]}],[{...known,theolo
 }
 console.log(`Timeline dates: ${bases.size} explicitly paired cards, Both and both choices, unrelated/single/undated/belief, search and filters PASS`);
 console.log("Timeline search: words, years in both calendars, no year 0, undated last PASS");
+
+// Every chronological card is reachable without mounting the full catalog.
+const orderedDates=current.filter(isDatedEvent);
+const allWindows=Array.from({length:Math.ceil(orderedDates.length/timelinePageSize)},(_,i)=>timelineDateWindow(orderedDates,i));
+assert(allWindows.every(w=>w.items.length<=timelinePageSize));
+assert.deepEqual(allWindows.flatMap(w=>w.items.map(e=>e.id)),orderedDates.map(e=>e.id));
+const distant=nearestEvent(orderedDates,parseYear("1899 CE","common")!)!;
+const distantPage=timelineDatePage(orderedDates,distant.id);
+assert(distantPage>0&&timelineDateWindow(orderedDates,distantPage).items.some(e=>e.id===distant.id));
+assert.equal(timelineDatePage(orderedDates,"missing"),0);
+assert.deepEqual(timelineDateWindow([],99),{page:0,pages:1,start:0,end:0,items:[]});
+assert.equal(timelineDateWindow(orderedDates,Infinity).page,0);
+assert.equal(timelineDateWindow(orderedDates,99999).page,allWindows.length-1);
+console.log("Timeline complete bounded windows, far jumps and edge clamps PASS");

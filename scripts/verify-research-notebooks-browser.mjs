@@ -42,9 +42,12 @@ const api=createServer(async(req,res)=>{
   if(name==="profiles")return send(id?[{id,full_name:"Synthetic admin fixture",details_prompted_at:"2026-01-01"}]:[]);
   if(name==="legal_documents")return send(legalFixture);
   if(name==="legal_acceptances")return send(id?["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?notice.version:"2026-12-14.2"})):[]);
-  if(name==="my_research_notebook_notes"){const p=await body();return send(await asActor(id,"select public.my_research_notebook_notes($1,$2::integer) data",[p.p_query,p.p_offset]));}
+  if(name==="my_research_notes"){const p=await body();return send(await asActor(id,"select public.my_research_notes($1,$2::integer,$3::uuid,$4::boolean) data",[p.p_query,p.p_offset,p.p_notebook,p.p_unfiled]));}
+  if(name==="my_research_notebooks")return send(await asActor(id,"select public.my_research_notebooks() data"));
+  if(name==="save_my_research_notebook"){const p=await body();return send(await asActor(id,"select public.save_my_research_notebook($1::uuid,$2,$3) data",[p.p_id,p.p_title,p.p_description]));}
+  if(name==="delete_my_research_notebook"){const p=await body();return send(await asActor(id,"select public.delete_my_research_notebook($1::uuid) data",[p.p_id]));}
   if(name==="my_research_notebook_note"){const p=await body();return send(await asActor(id,"select public.my_research_notebook_note($1::uuid) data",[p.p_id]));}
-  if(name==="save_my_research_notebook_note"){const p=await body();return send(await asActor(id,"select public.save_my_research_notebook_note($1::uuid,$2::bigint,$3,$4,$5,$6) data",[p.p_id,p.p_revision,p.p_notebook,p.p_title,p.p_reference,p.p_body]));}
+  if(name==="save_my_research_note"){const p=await body();return send(await asActor(id,"select public.save_my_research_note($1::uuid,$2::bigint,$3::uuid,$4,$5,$6,$7) data",[p.p_id,p.p_revision,p.p_notebook,p.p_title,p.p_reference,p.p_source,p.p_body]));}
   if(name==="delete_my_research_notebook_note"){const p=await body();return send(await asActor(id,"select public.delete_my_research_notebook_note($1::uuid,$2::bigint) data",[p.p_id,p.p_revision]));}
   return send([]);
  }catch(e){return send({code:e.code??"XX000",message:"Fixture database error"},e.code==="42501"?403:400);}
@@ -68,18 +71,40 @@ try{
   await page.goto(base+"/research/resources");await page.getByRole("link",{name:/Private notebooks/}).click();
   await page.getByRole("heading",{name:"Private notebooks",exact:true}).waitFor();
   await page.getByText("Only you can access these notes in DrashX.",{exact:false}).waitFor();
+  // A notebook is named and nothing else (AUS-300).
+  const box="Historical research "+width,dialog=page.getByRole("dialog"),shelf=page.getByRole("list",{name:"Notebooks",exact:true}),choose=async(where,name)=>{await where.getByRole("combobox",{name:"Notebook",exact:true}).click();await page.getByRole("option",{name,exact:true}).click();};
+  await page.getByRole("button",{name:"New notebook",exact:true}).click();assert.deepEqual(await dialog.locator("label").allInnerTexts(),["Name","Description (optional)"]);
+  await dialog.getByLabel("Name",{exact:true}).fill("My notes");await dialog.getByRole("button",{name:"Create notebook"}).click();await dialog.getByText("You already have a notebook with this name.").waitFor();
+  await dialog.getByLabel("Name",{exact:true}).fill(box);await page.keyboard.press("Enter");await shelf.getByRole("link",{name:new RegExp(box+".*0 notes")}).waitFor();
+  if(process.env.DRASHX_SHOTS)await page.screenshot({path:`${process.env.DRASHX_SHOTS}/notebooks-${width}.png`});
   await page.getByRole("button",{name:"New note",exact:true}).click();
   const title="Private note "+width,body="בְּרֵאשִׁית Ἐν ἀρχῇ";
-  await page.getByLabel("Notebook",{exact:true}).fill("Historical research");
+  await choose(page,box);
   await page.getByLabel("Title",{exact:true}).fill(title);
-  await page.getByLabel("Passage or source (optional)",{exact:true}).fill("Job 1:1");
+  const passages=page.getByLabel("Passages (optional)",{exact:true});await passages.fill("Job 1:1; Graetz, volume 6");await page.getByLabel("Source (optional)",{exact:true}).fill("Rashi on Job");
   await page.getByLabel("Research note",{exact:true}).fill(body);
   await page.getByRole("button",{name:"Cancel",exact:true}).click();
   await page.getByRole("dialog",{name:"Discard unsaved changes?"}).waitFor();
   await page.getByRole("dialog").getByRole("button",{name:"Cancel",exact:true}).click();
   try{assert.equal(await page.getByLabel("Research note",{exact:true}).inputValue(),body);}catch(e){console.error(await page.locator("main:visible").allInnerTexts(),page.url(),await page.locator("dialog").count());throw e;}
+  await page.getByRole("button",{name:"Save note",exact:true}).click();await page.getByText("Not a passage: Graetz, volume 6. Put books and articles under Source.").waitFor();
+  await passages.fill("Job 1:1");if(process.env.DRASHX_SHOTS)await page.screenshot({path:`${process.env.DRASHX_SHOTS}/note-form-${width}.png`,fullPage:true});
   await page.getByRole("button",{name:"Save note",exact:true}).click();
-  await page.getByRole("button",{name:new RegExp(title)}).waitFor();
+  const kept=page.getByRole("button",{name:new RegExp(title)});await kept.waitFor();for(const fact of ["Job 1:1","Rashi on Job",box])assert((await kept.innerText()).includes(fact),fact);
+  // Rename it, move the note out and back, then delete a second notebook: its note stays.
+  await shelf.getByRole("link",{name:new RegExp(box+".*1 note")}).click();await page.waitForURL(/in=/);await page.getByRole("heading",{name:box,exact:true}).waitFor();
+  const inside=page.locator("main:visible"),row=inside.getByRole("button",{name:new RegExp(title)});await row.waitFor();
+  await inside.getByRole("button",{name:"Rename notebook"}).click();await dialog.getByLabel("Name",{exact:true}).fill(box+" b");await dialog.getByRole("button",{name:"Save notebook"}).click();await inside.getByRole("heading",{name:box+" b",exact:true}).waitFor();
+  if(process.env.DRASHX_SHOTS)await page.screenshot({path:`${process.env.DRASHX_SHOTS}/notebook-${width}.png`});
+  await row.click();await choose(inside,"My notes");await inside.getByRole("button",{name:"Save note",exact:true}).click();await inside.getByText("No notes in this notebook.").waitFor();
+  await inside.getByRole("button",{name:"New note",exact:true}).click();await inside.getByRole("combobox",{name:"Notebook",exact:true}).getByText(box+" b").waitFor();
+  await inside.getByLabel("Title",{exact:true}).fill("Moved by deletion "+width);await inside.getByRole("button",{name:"New notebook",exact:true}).click();await dialog.getByLabel("Name",{exact:true}).fill("Made while writing "+width);await dialog.getByRole("button",{name:"Create notebook"}).click();
+  await inside.getByRole("combobox",{name:"Notebook",exact:true}).getByText("Made while writing "+width).waitFor();await inside.getByRole("button",{name:"Save note",exact:true}).click();await inside.getByText("No notes in this notebook.").waitFor();
+  await inside.getByRole("link",{name:"Back to Private notebooks"}).click();await page.waitForURL(url=>!url.search);await inside.getByRole("link",{name:new RegExp("Made while writing "+width+".*1 note")}).click();await inside.getByRole("heading",{name:"Made while writing "+width}).waitFor();
+  await inside.getByRole("button",{name:"Delete notebook"}).click();await dialog.getByText("Its 1 note will move to My notes.").waitFor();await dialog.getByRole("button",{name:"Delete notebook"}).click();await page.waitForURL(url=>!url.search);
+  await inside.getByRole("link",{name:/My notes.*2 notes/}).waitFor();assert.equal(await inside.getByRole("link",{name:/Made while writing/}).count(),0);
+  await inside.getByRole("button",{name:new RegExp("Moved by deletion "+width)}).click();await inside.getByRole("button",{name:"Delete note",exact:true}).click();await dialog.getByRole("button",{name:"Delete note",exact:true}).click();
+  await inside.getByRole("button",{name:new RegExp("Moved by deletion "+width)}).waitFor({state:"detached"});await inside.getByRole("button",{name:new RegExp(title)}).click();await choose(inside,box+" b");await inside.getByRole("button",{name:"Save note",exact:true}).click();await inside.getByRole("link",{name:new RegExp(box+" b.*1 note")}).waitFor();
   await page.getByRole("searchbox",{name:"Find a note"}).fill("no matching research");await page.getByRole("search",{name:"Private notebooks"}).getByRole("button",{name:"Search",exact:true}).click();await page.getByText(/No matching notes/).waitFor();
   await page.getByRole("searchbox",{name:"Find a note"}).fill("Ἐν ἀρχῇ");await page.getByRole("search",{name:"Private notebooks"}).getByRole("button",{name:"Search",exact:true}).click();
   await page.getByRole("button",{name:new RegExp(title)}).click();
@@ -106,7 +131,7 @@ try{
    const mine=panel.getByRole("region",{name:"This verse"}).getByRole("button",{name:new RegExp(title)});await mine.waitFor();
    if(process.env.DRASHX_SHOTS)await reader.screenshot({path:`${process.env.DRASHX_SHOTS}/notes-list-${width}.png`});
    await leave();await verse(2).click();await panel.getByText("No notes on this verse.").waitFor();await panel.getByRole("region",{name:"This chapter"}).getByRole("button",{name:new RegExp(title)}).waitFor();
-   await panel.getByRole("button",{name:"New note"}).click();const words=panel.getByLabel("Research note",{exact:true});assert(await words.evaluate(el=>el===document.activeElement));await words.fill("Draft beside the text\nMore");
+   await panel.getByRole("button",{name:"New note"}).click();const words=panel.getByLabel("Research note",{exact:true});assert(await words.evaluate(el=>el===document.activeElement));await panel.getByRole("combobox",{name:"Notebook",exact:true}).getByText(box+" b").waitFor();await words.fill("Draft beside the text\nMore");
    if(process.env.DRASHX_SHOTS)await reader.screenshot({path:`${process.env.DRASHX_SHOTS}/notes-draft-${width}.png`});
    assert(await reader.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert((await reader.getByRole("tab").evaluateAll(all=>all.map(el=>{const box=el.getBoundingClientRect();return Math.min(box.width,box.height);}))).every(size=>size>=44));
    // The timeline over the text leaves the note open beside it (AUS-298). Job 1 has no event of its own, so one is lent to it.
@@ -114,7 +139,7 @@ try{
    // Tab, verse, panel and chapter changes keep it.
    await tab("Research").click();await tab("Commentary").click();await tab("Notes").click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");
    await tab("Research").click();await reader.locator("summary",{hasText:"Fall of Samaria"}).click();await reader.getByRole("button",{name:"Show Fall of Samaria on the timeline"}).click();const timeline=reader.getByRole("region",{name:"Timeline view"});await timeline.locator("li[aria-current=true]").waitFor();await tab("Notes").click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");
-   if(phone)assert.equal(await timeline.count(),0);else{assert(await timeline.isVisible());const dock=await timeline.getByRole("region",{name:"Verse",exact:true}).boundingBox();assert(dock.y+dock.height<=900,"the verse below the timeline is in view");await words.press("End");if(process.env.DRASHX_SHOTS)await reader.screenshot({path:`${process.env.DRASHX_SHOTS}/notes-timeline-${width}.png`});await reader.getByRole("button",{name:"Back to the text"}).click();await timeline.waitFor({state:"detached"});assert.equal(await words.inputValue(),"Draft beside the text\nMore");}
+   if(phone)assert.equal(await timeline.count(),0);else{assert(await timeline.isVisible());const dock=await reader.getByRole("region",{name:"Verse",exact:true}).boundingBox();assert(dock.y+dock.height<=(await words.boundingBox()).y,"the verse stands over the note");await words.press("End");if(process.env.DRASHX_SHOTS)await reader.screenshot({path:`${process.env.DRASHX_SHOTS}/notes-timeline-${width}.png`});await reader.getByRole("button",{name:"Back to the text"}).click();await timeline.waitFor({state:"detached"});assert.equal(await tab("Research").getAttribute("aria-selected"),"true","the tab from before");await tab("Notes").click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");}
    await leave();await verse(3).click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");await panel.getByRole("heading",{name:"Job 1:2"}).waitFor();
    if(!phone){await reader.getByRole("button",{name:/(Collapse|Hide|Close).*notes/i}).click();await panel.waitFor({state:"hidden"});await reader.getByRole("button",{name:/(Expand|Show|Open).*notes/i}).click();assert.equal(await words.inputValue(),"Draft beside the text\nMore");}
    await leave();await reader.evaluate(()=>{const link=document.querySelector('a[rel=next][href*="/read/job/2"]');link?.click();});
@@ -148,5 +173,29 @@ try{
   await page.getByText(/No matching notes|No notes yet/).waitFor();
   await c.clearCookies();await page.goto(base+"/account/notebooks");await page.waitForURL(u=>u.pathname==="/login"&&u.searchParams.get("next")==="/account/notebooks");
   await c.close();console.log(width,"notebook Resources entry, create/reopen, Unicode, discard, download, delete, isolation/guest denial PASS");
+ }
+ // An older client may leave a citation in the passage field even after a
+ // proper Source is saved. Keep both byte-for-byte while editing the body;
+ // a newly introduced invalid reference is still refused.
+ {
+  const id="81010000-0000-4000-8000-000000000099";
+  await asActor(member,"select public.save_my_research_note($1::uuid,0,null,'Legacy citation','Graetz, volume 6','Existing source','Old words') data",[id]);
+  const c=await browser.newContext({viewport:{width:390,height:900},serviceWorkers:"block"});
+  await c.addCookies([{name:"sb-127-auth-token",value:session(member),url:base}]);
+  await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  const page=await c.newPage();await page.goto(base+"/account/notebooks");
+  await page.getByRole("button",{name:/Legacy citation/}).click();
+  await page.getByLabel("Research note",{exact:true}).fill("Revised words");
+  await page.getByRole("button",{name:"Save note",exact:true}).click();
+  await page.getByRole("button",{name:/Legacy citation/}).waitFor();
+  const updated=await asActor(member,"select public.my_research_notebook_note($1::uuid) data",[id]);
+  assert.deepEqual([updated.body,updated.reference,updated.source,updated.revision],["Revised words","Graetz, volume 6","Existing source",2]);
+  await page.getByRole("button",{name:/Legacy citation/}).click();
+  await page.getByLabel("Passages (optional)",{exact:true}).fill("Not a passage");
+  await page.getByRole("button",{name:"Save note",exact:true}).click();
+  await page.getByText(/Not a passage: Not a passage/).waitFor();
+  assert.equal((await asActor(member,"select public.my_research_notebook_note($1::uuid) data",[id])).revision,2);
+  await c.close();assert.equal(await asActor(member,"select public.delete_my_research_notebook_note($1::uuid,2) data",[id]),true);
+  console.log("Legacy mixed citation preserved; new invalid passage rejected PASS");
  }
 }finally{await browser?.close();app.kill("SIGTERM");await new Promise(r=>api.close(r));await db.close();}

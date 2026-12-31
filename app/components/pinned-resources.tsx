@@ -1,6 +1,6 @@
 "use client";
 import {useId,useMemo,useRef,useSyncExternalStore,type HTMLAttributes} from "react";
-import {CalendarRange,Columns2,GitCompareArrows,Hash,LayoutGrid,Map,MapPin,Tags,type LucideIcon} from "lucide-react";
+import {CalendarRange,Columns2,GitCompareArrows,Hash,Map,MapPin,Pin,Tags,type LucideIcon} from "lucide-react";
 import {useAnchoredPopover} from "./help-popover";
 import {parsePinnedResources,pinnableResources,pinnedResourcesKey,pinnedResourcesLimit,togglePinnedResource,type PinnedResourceId} from "@/lib/pinned-resources";
 
@@ -19,14 +19,17 @@ export function usePinnedResources(){
  return useMemo(()=>parsePinnedResources(raw),[raw]);
 }
 
+/** The button's name and hint, in both sidebars. */
+export const pinResourcesLabel="Pin resources to sidebar";
+
 /** Opens the list of Resources that can be pinned. The main destinations are not in it, so they cannot be hidden. */
 export function CustomizeSidebar({compact,className,labelClassName,buttonProps}:{compact:boolean;/** The sidebar's own tile. */className:string;labelClassName:string;buttonProps?:HTMLAttributes<HTMLButtonElement>}){
  const id=useId(),trigger=useRef<HTMLButtonElement>(null),popup=useRef<HTMLFieldSetElement>(null),pinned=usePinnedResources(),full=pinned.length>=pinnedResourcesLimit;
  useAnchoredPopover(trigger,popup,true);
  // Escape closes this list only, not the sidebar around it.
  return <div className="min-w-0" onKeyDown={e=>{if(e.key==="Escape"&&popup.current?.matches(":popover-open"))e.stopPropagation();}}>
-  <button ref={trigger} type="button" popoverTarget={id} title={compact&&!buttonProps?"Customize":undefined} className={className} {...buttonProps}>
-   <LayoutGrid className="size-5 shrink-0" strokeWidth={1.5} aria-hidden="true"/><span className={labelClassName}>Customize</span></button>
+  <button ref={trigger} type="button" popoverTarget={id} aria-label={pinResourcesLabel} title={compact&&!buttonProps?pinResourcesLabel:undefined} className={className} {...buttonProps}>
+   <Pin className="size-5 shrink-0" aria-hidden="true"/><span className={labelClassName}>Pin resources</span></button>
   <fieldset ref={popup} id={id} popover="auto" aria-describedby={`${id}-limit`} style={{visibility:"hidden"}}
    className="fixed inset-auto m-0 w-64 max-w-[calc(100vw-1.5rem)] overflow-auto rounded-2xl border border-border-control bg-md-dialog p-2 text-sm text-fg-primary shadow-lg">
    <legend className="float-start px-2 pt-1 font-medium">Pin to sidebar</legend>
