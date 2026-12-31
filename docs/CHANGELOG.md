@@ -7,6 +7,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Offline edits for a project (switched off)
 AUS-272 ([#890](https://github.com/austinmjames/drashx/pull/890)): Project tools gets an Offline edits page. On a trusted device, with its own passphrase, a person opens chapters while online, keeps the page open, and writes their own plain notes and already edited verses without a connection. Waiting edits are encrypted on the device and sent only after the server confirms the account and project; a lost reply never adds an edit twice. Changes made elsewhere are shown side by side to choose from. It locks after 30 minutes, on leaving, and when another account signs in. Pro only. Needs `DRASHX_OFFLINE_EDITS_ENABLED`, `private.offline_edit_controls` and project tools. Verified with `scripts/verify-offline-edits-browser.mjs` at 320, 390, 768 and 1280.
 
+### Recommendations on public project pages
+A public project page now shows the same "Recommended for you" list as a public profile: up to four people and four other projects, beside the page on a wide screen and after it on a phone. Issue #576, AUS-350.
+
 ### Site-wide UX audit (AUS-371 to AUS-374, #426–#429)
 - The local audit checked 69 addresses at four sizes, 306 delayed taps and 115 menus/dialogs; findings, coverage and exclusions are documented in `docs/qa/ux-audit-2026-12-31.md`. The fixes are in AUS-368.
 - Sign-in browser test repaired; sweep script available at `scripts/ux-audit-sweep.mjs`.
