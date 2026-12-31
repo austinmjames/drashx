@@ -40,6 +40,19 @@ const starts = (value: string) => [...byKey].find(([source]) => source.startsWit
 for (const [from, to] of [["father_of_Lazarus@", "Martha@"], ["father_of_Eunice@", "Eunice@"], ["husband_of_Mary@", "Mark@"], ["Jerusalem_wives@", "Eliada@2Sa"], ["husband_of_Zeruiah@", "Joab@1Sa"], ["a_wife_of_Simeon@", "Jamin@Gen"], ["Caleb@1Ch.2.9", "Regem@"], ["Ashhur@", "Koz@1Ch"]]) assert.ok(starts(from) && starts(to) && !hasLink(from, to), `${from} > ${to} is not shown`);
 for (const gone of ["father_of_Lazarus@", "Jerusalem_wives@", "husband_of_Mary@"]) assert.ok(!tree.people.has(starts(gone)), `${gone} is not listed`);
 assert.ok(hasLink("daughter_of_Putiel@", "Phinehas@Exo"), "a person the passage mentions stays");
+// Dot's counterexample: a named group shows its own links, but nobody becomes a sibling or gains a line through it, whatever the note. A named person still does both.
+for (const kind of ["Group", "Male"]) for (const note of ["", "?", "d", "o"]) {
+  const [adam, g, a, b, c] = ["1", "2", "3", "4", "5"].map(digit => digit.repeat(24)), entity = (id: string, name: string, sourceType = "Male") => ({ ...catalog.entities.find(item => item.kind === "person")!, id: `person:${id}`, sourceKey: `${name}@Gen.1.1`, name, sourceType });
+  const row = (from: string, to: string, how = note) => [from, to, "Gen.1.1", how] as const, other = note === "o", person = kind === "Male" && !other;
+  const small = buildFamilyTree([entity(adam, "Adam"), entity(g, "Gath", kind), entity(a, "Abba"), entity(b, "Beor"), entity(c, "Cush")] as unknown as ResearchCatalog["entities"], { parents: [row(adam, g, ""), ...(other ? [] : [row(g, a), row(g, b)])], partners: [], held: [] }, { people: [], parents: [], partners: [], siblings: [row(a, c, "")], alternatives: other ? [a, b].map(child => ({ child, parent: g, ref: "Gen.1.1", text: "Another account" })) : [], notes: [], called: {}, individuals: {}, named: {} }, () => "tanakh");
+  const family = readFamily(small, a)!, label = `${kind} "${note}"`;
+  assert.deepEqual(family.line.map(step => step.person.name), person ? ["Adam", "Gath", "Abba"] : ["Abba"], `line, ${label}`);
+  assert.equal(small.linked.has(a), person, `linked, ${label}`);
+  assert.deepEqual(family.siblings.map(item => item.person.name), person && note !== "d" ? ["Cush", "Beor"] : ["Cush"], `siblings, ${label}`);
+  assert.deepEqual([...family.parents, ...family.others].map(item => item.person.name), ["Gath"], `the link itself is shown, ${label}`); assert.equal(readFamily(small, g)!.children.length, 2, label);
+}
+// The source files one man as a people. A correction quotes the passage that names one person.
+for (const [source, item] of Object.entries(more.individuals)) { assert.equal(sourceOf.get(key(source))?.sourceType, "Group", source); assert.ok(passage(item.ref).includes(item.text), source); assert.equal(tree.people.get(key(source))!.group, false); }
 for (const id of tree.people.keys()) { const steps = lineTo(tree, id); assert.ok(steps.slice(0, -1).every(step => !step.person.unnamed), `the line to ${id} runs through named people`); }
 // Brothers and sisters a passage names as such, without a parent. An uncertain parent makes them uncertain.
 const martha = readFamily(tree, starts("Martha@"))!; assert.equal(martha.parents.length, 0); assert.deepEqual(martha.siblings.map(item => item.person.name).sort(), ["Lazarus", "Mary"]); assert.ok(martha.stated.every(item => passage(item.at)));

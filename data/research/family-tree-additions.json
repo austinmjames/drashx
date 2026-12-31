@@ -131,6 +131,9 @@
 "called": {
   "Israel@Gen.25.26-Rev": "Jacob (Israel)"
 },
+"individuals": {
+  "Appaim@1Ch.2.30-": {"about": "Son of Nadab, of the family of Jerahmeel", "ref": "1Chr.2.30-1Chr.2.31", "text": "And the sons of Nadab: Seled, and Appaim"}
+},
 "named": {
   "quran": [
     ["Adam@Gen.2.19-Jud", "S002.2.31", "Adam"],

@@ -19,7 +19,7 @@ export type FamilyAdditions = {
   people: { id: string; name: string; about: string; sex: string; in: string; ref: string }[]; parents: Row[]; partners: Row[];
   /** Brothers and sisters a passage names as such, where it does not name the parent. */ siblings: Row[];
   alternatives: { child: string; parent: string; ref: string; text: string }[]; notes: { person: string; text: string; refs: string[] }[];
-  called: Record<string, string>; named: Record<string, Row[] | string[][]>;
+  called: Record<string, string>; /** One person the source files as a people, with the words that show it. */ individuals: Record<string, { about: string; ref: string; text: string }>; named: Record<string, Row[] | string[][]>;
 };
 export type FamilyTree = { people: Map<string, FamilyPerson>; up: Map<string, Link[]>; down: Map<string, Link[]>; beside: Map<string, Link[]>; /** Brothers and sisters a passage names as such. */ kin: Map<string, Link[]>; notes: FamilyAdditions["notes"]; search: { person: FamilyPerson; names: string[] }[]; root: string; /** Everyone with a written line from the root. */ linked: Set<string> };
 export const familyIdPattern = /^(?:[0-9a-f]{24}|[a-z]+(?:-\d)?)$/;
@@ -28,8 +28,8 @@ const push = (map: Map<string, Link[]>, key: string, link: Link) => { const list
 
 /** The source files some people under a relative's name, as "father_of_Eunice". */
 const unnamed = (entity: ResearchEntity) => /_|^[a-z]|^Unnamed/.test(entity.sourceKey.slice(0, entity.sourceKey.indexOf("@")));
-/** A line of descent runs only through parents the texts name: not through another account, a group or an unnamed person. */
-const carries = (people: FamilyTree["people"], link: Link) => { const from = people.get(link.from)!; return link.note !== "o" && !from.unnamed && (!from.group || link.note !== "d"); };
+/** Lines and siblings are worked out only through one named person: not a group, an unnamed person or another account. */
+const carries = (people: FamilyTree["people"], link: Link) => { const from = people.get(link.from)!; return link.note !== "o" && !from.unnamed && !from.group; };
 
 export function buildFamilyTree(entities: readonly ResearchEntity[], links: FamilyLinksFile, more: FamilyAdditions, workOf: (osisBook: string) => string | undefined): FamilyTree {
   const known = entities.filter(entity => entity.kind === "person"), bySource = new Map(known.map(entity => [entity.sourceKey, entity.id.slice(7)])), byId = new Map(known.map(entity => [entity.id.slice(7), entity]));
@@ -37,13 +37,13 @@ export function buildFamilyTree(entities: readonly ResearchEntity[], links: Fami
   const people = new Map<string, FamilyPerson>(), up: FamilyTree["up"] = new Map(), down: FamilyTree["down"] = new Map(), beside: FamilyTree["beside"] = new Map(), kin: FamilyTree["kin"] = new Map();
   const named = new Map<string, FamilySource[]>();
   for (const source of ["quran", "book-of-mormon"] as const) for (const [person] of more.named[source] ?? []) named.set(id(person), [...named.get(id(person)) ?? [], source]);
-  const called = new Map(Object.entries(more.called).map(([key, name]) => [id(key), name]));
+  const called = new Map(Object.entries(more.called).map(([key, name]) => [id(key), name])), individuals = new Map(Object.entries(more.individuals).map(([key, item]) => [id(key), item]));
   for (const item of more.people) people.set(item.id, { id: item.id, name: item.name, about: item.about, female: item.sex === "Female", group: false, unnamed: false, sources: [item.in as FamilySource], entity: null, first: item.ref, era: null, verses: 0 });
   const person = (key: string) => {
     const found = people.get(key), entity = byId.get(key);
     if (found || !entity) return found;
     const works = new Set(entity.references.map(([, osis]) => workOf(osis.slice(0, osis.indexOf(".")))));
-    const made: FamilyPerson = { id: key, name: called.get(key) ?? researchNameLabel(entity.name), about: entity.description ?? "", female: entity.sourceType === "Female", group: entity.sourceType === "Group", unnamed: unnamed(entity), entity: entity.id, first: entity.references[0]?.[1] ?? null, era: eraWords.find(([words]) => words.test(entity.description ?? ""))?.[1] ?? null, verses: entity.references.length,
+    const made: FamilyPerson = { id: key, name: called.get(key) ?? researchNameLabel(entity.name), about: individuals.get(key)?.about ?? entity.description ?? "", female: entity.sourceType === "Female", group: entity.sourceType === "Group" && !individuals.has(key), unnamed: unnamed(entity), entity: entity.id, first: entity.references[0]?.[1] ?? null, era: eraWords.find(([words]) => words.test(entity.description ?? ""))?.[1] ?? null, verses: entity.references.length,
       sources: [...(works.has("tanakh") ? ["tanakh" as const] : []), ...(works.has("nt") ? ["nt" as const] : []), ...(named.get(key) ?? [])] };
     people.set(key, made);
     return made;
@@ -90,8 +90,8 @@ export function readFamily(tree: FamilyTree, id: string): Family | null {
   const up = (tree.up.get(id) ?? []).map(link => relative(link.from, link)).sort((a, b) => Number(a.person.female) - Number(b.person.female));
   const siblings = new Map<string, Relative>();
   for (const link of tree.kin.get(id) ?? []) siblings.set(link.from === id ? link.to : link.from, relative(link.from === id ? link.to : link.from, link));
-  // Otherwise only children the same account gives to a named parent count as brothers and sisters. One uncertain link makes it uncertain.
-  for (const parent of tree.up.get(id) ?? []) if ((parent.note === "" || parent.note === "?") && !tree.people.get(parent.from)!.unnamed) for (const link of tree.down.get(parent.from) ?? []) if (link.to !== id && (link.note === "" || link.note === "?") && !(siblings.get(link.to)?.note === "")) siblings.set(link.to, relative(link.to, parent.note === "?" ? { ...link, note: "?" } : link));
+  // Otherwise only children the same account gives to one named parent count as brothers and sisters. One uncertain link makes it uncertain.
+  for (const parent of tree.up.get(id) ?? []) if (parent.note !== "d" && carries(tree.people, parent)) for (const link of tree.down.get(parent.from) ?? []) if (link.to !== id && (link.note === "" || link.note === "?") && !(siblings.get(link.to)?.note === "")) siblings.set(link.to, relative(link.to, parent.note === "?" ? { ...link, note: "?" } : link));
   const line = lineTo(tree, id);
   return { person, parents: up.filter(item => item.note !== "o"), others: up.filter(item => item.note === "o"), siblings: [...siblings.values()], stated: (tree.kin.get(id) ?? []).map(link => relative(link.from === id ? link.to : link.from, link)),
     partners: (tree.beside.get(id) ?? []).map(link => relative(link.from === id ? link.to : link.from, link)), children: (tree.down.get(id) ?? []).map(link => relative(link.to, link)),
