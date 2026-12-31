@@ -25,5 +25,5 @@ export const eventsAroundHref = (id: string, side: "both" | "before" | "after" =
  * Never bypass server actions, other APIs, POST, or path prefix lookalikes. */
 export function isPublicResearchRead(path: string, method: string, hasActionHeader: boolean) {
   return !hasActionHeader && (method === "GET" || method === "HEAD") &&
-    ["/api/research/verse", "/api/research/places", "/api/research/events", "/api/research/timeline"].includes(path);
+    ["/api/research/verse", "/api/research/places", "/api/research/events", "/api/research/timeline", "/api/research/map-places"].includes(path);
 }
