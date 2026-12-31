@@ -89,6 +89,28 @@ try {
       const third = middle.getByRole("button", { name: /^Open commentary for .+ 2:3$/ }); await third.click(); await panel.getByText("Kept on another chapter").waitFor(); assert.equal(await third.getAttribute("aria-pressed"), "true"); assert.equal(new URL(page.url()).pathname, "/projects/reader-fixture/commentary/genesis/1");
       await check("second-passage"); await page.locator('[id="Gen.1.2-commentary-trigger"]').click(); await editorBox.waitFor(); assert.equal(await editorBox.innerText(), "Unfinished on 1:2", "a draft waits on its verse");
     }
+    if (!phone) {
+      // The layout survives a reload and is there from the first paint (AUS-235).
+      await page.addInitScript(() => { window.shifts = 0; new PerformanceObserver(list => { for (const entry of list.getEntries()) if (!entry.hadRecentInput) window.shifts += entry.value; }).observe({ type: "layout-shift", buffered: true }); });
+      const wide = width >= 1440, address = base + "/projects/reader-fixture/commentary/genesis/1?v=1", region = page.getByRole("region", { name: "Scripture reader" }), size = () => region.evaluate(el => Math.round(el.getBoundingClientRect().width));
+      await page.goto(address); await page.getByRole("button", { name: "Collapse commentary" }).waitFor();
+      const divider = page.getByRole("separator", { name: "Resize panel" }); await divider.focus(); await page.keyboard.press("ArrowLeft"); await page.keyboard.press("ArrowLeft"); const share = await divider.getAttribute("aria-valuenow"), open = await size();
+      await page.getByRole("button", { name: "Collapse commentary" }).click(); const closed = await size(); assert(closed > open);
+      await page.goto(address, { waitUntil: "load" }); await page.getByRole("button", { name: "Expand commentary" }).waitFor(); await sleep(300);
+      assert.equal(await size(), closed, "a closed panel stays closed"); const moved = await page.evaluate(() => window.shifts); assert(moved < 0.05, `the closed layout does not jump in: ${moved}`);
+      if (shots) await page.screenshot({ path: `${shots}/kept-closed-${width}.png` });
+      // Choosing a verse opens it, at the width kept before.
+      await page.locator('[id="Gen.1.2-commentary-trigger"]').click(); await page.getByRole("button", { name: "Collapse commentary" }).waitFor(); assert.equal(await divider.getAttribute("aria-valuenow"), share); assert.equal(await size(), open);
+      await page.goto(address); await page.getByRole("button", { name: "Collapse commentary" }).waitFor(); assert.equal(await size(), open, "an open one opens again");
+      if (wide) {
+        // Under 1440px three panes become two, and return with the room.
+        const pane = page.getByRole("complementary", { name: /^Middle pane/ }); await pane.waitFor(); const three = await size();
+        await page.setViewportSize({ width: 1400, height: 900 }); await pane.waitFor({ state: "detached" }); await page.setViewportSize({ width, height: 900 }); await pane.waitFor(); assert.equal(await size(), three);
+      }
+      // A link to commentary shows it and leaves the kept choice alone.
+      await page.getByRole("button", { name: "Collapse commentary" }).click(); await page.goto(address + "&openCommentary=1"); await page.getByRole("button", { name: "Collapse commentary" }).waitFor(); await page.goto(address); await page.getByRole("button", { name: "Expand commentary" }).waitFor();
+      await page.getByRole("button", { name: "Expand commentary" }).click();
+    }
     await page.goto(base + "/research/panels?left=genesis+1&right=genesis+2&left-text=both&right-text=both&linked=0");
     const left = page.getByRole("region", { name: "First passage" }), right = page.getByRole("region", { name: "Second passage" }), verse = (side, at) => side.getByRole("button", { name: new RegExp(`^Open commentary for .+ ${at}$`) });
     await verse(left, "1:4").waitFor(); await check("passages");

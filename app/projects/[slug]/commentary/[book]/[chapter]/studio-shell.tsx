@@ -29,7 +29,7 @@ import type { RelatedCollection } from "@/lib/related-passage-collection";
 import { NotebookTab, useNoteDraft } from "./notebook-tab";
 import { holdVerse } from "@/lib/hold-verse";
 import { StudyView, type Study, type StudyLink } from "./study-view";
-import { PanelTabs, usePanelTab, usePanes, type MiddleKind, type PanelTab } from "./panel-tabs";
+import { PanelTabs, usePanelOpen, usePanelTab, usePanes, type MiddleKind, type PanelTab } from "./panel-tabs";
 import { MiddlePane } from "./middle-pane";
 import { ReaderViewContext, type ReaderView } from "./view-menu";
 import { Skeleton } from "@/app/components/skeleton";
@@ -135,7 +135,9 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
   const [open, setOpen] = useState(false), guest = guestDrafts && !project && !publicContext, keepsNotes = Boolean(notebook) || guest;
   // A link that asks for commentary shows it, whichever tab was used last.
   const [asked, setAsked] = useState<PanelTab | null>(focusCommentary || autoOpenCommentary ? "commentary" : null), [lastTab, keepTab] = usePanelTab(), { room: wide, three, kind: middleKind, setThree, setKind } = usePanes(), room = wide && !pair, apart = three && !pair, wanted = asked ?? lastTab, tab = wanted === "notes" && !notebook && !guest || apart ? "commentary" : wanted, accountDraft = useNoteDraft(notebook), guestDraft = useGuestUnsaved(), noteDraft = accountDraft || guest && guestDraft, tabsId = useId();
-  const [desktopOpen, setDesktopOpen] = useState(true);
+  // A link to commentary, an article or a review opens the panel without changing what this device keeps.
+  const [keptOpen, keepOpen] = usePanelOpen(), [arrived, setArrived] = useState(Boolean(focusCommentary || autoOpenCommentary || reviewReturn || introductions?.initial)), desktopOpen = keptOpen || arrived;
+  const setDesktopOpen = (next: boolean) => { setArrived(false); keepOpen(next); };
   const mobile = useSyncExternalStore(subscribe, screen, desktop);
   // Beside the text, the selection paints first and a new verse’s panel mounts right after.
   // In the phone sheet the panel is all there is to see, so it mounts with the tap.
@@ -402,7 +404,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
 
   return (
     <StudioProjectTitle.Provider value={projectIdentity?{selected:projectIdentity,projects:projectDirectory,resumeSlug,resumeHref}:undefined}><RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={{ open: openIntro, chapterActions }}><Selection.Provider value={{ selected, select: pair ? selectElsewhere : select }}><Linked.Provider value={linked}><ReaderViewContext.Provider value={pair ? null : view}><ReaderReceipts key={(project??"guest")+":"+(receiptAccount??"guest")}>
-      <div ref={readerShell} data-reader-workspace data-studio-middle={pair?undefined:""} data-opened-path={project && initialKey ? projectPassageHref(project, initialKey.split(":")[0], Number(initialKey.split(":")[1])) : undefined} data-studio-columns={project || selected ? desktopOpen ? "open" : "collapsed" : undefined} data-project-panel-open={project && desktopOpen ? "true" : undefined} className={`relative grid w-full min-w-0 grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? (desktopOpen ? "md:grid-cols-[minmax(0,1fr)_minmax(18rem,var(--studio-pane,38%))]" : "md:grid-cols-[minmax(0,1fr)_3.75rem]") : ""}`}>
+      <div ref={readerShell} data-reader-workspace data-studio-recall={arrived?undefined:""} data-studio-middle={pair?undefined:""} data-opened-path={project && initialKey ? projectPassageHref(project, initialKey.split(":")[0], Number(initialKey.split(":")[1])) : undefined} data-studio-columns={project || selected ? desktopOpen ? "open" : "collapsed" : undefined} data-project-panel-open={project && desktopOpen ? "true" : undefined} className={`relative grid w-full min-w-0 grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? (desktopOpen ? "md:grid-cols-[minmax(0,1fr)_minmax(18rem,var(--studio-pane,38%))]" : "md:grid-cols-[minmax(0,1fr)_3.75rem]") : ""}`}>
         <section aria-label="Scripture reader" className="relative min-w-0"><div inert={covering} className={covering?"invisible":undefined}><FreshCommentary.Provider value={freshCommentary}>{reader}</FreshCommentary.Provider></div>{covering&&study&&selected&&<StudyView key={study.kind+study.id} study={study} passage={selected} onClose={()=>setOpened(null)}/>}</section>
         {!mobile && desktopOpen && (project || selected) && <PaneDivider key={apart?"split":"panel"} pane={apart?"split":"panel"} controls={`${title}-desktop-pane`} label="Resize panel" />}
         {!mobile && apart && (project || selected) && <PaneDivider key={desktopOpen?"middle":"alone"} pane={desktopOpen?"middle":"alone"} controls={`${title}-middle-pane`} label="Resize middle pane" />}
@@ -414,7 +416,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
             <div className={desktopOpen ? "grid gap-2 p-3 lg:p-4" : ""}>
               <div data-writing-beside={intro?undefined:""} className={`flex items-center justify-between gap-2 ${desktopOpen ? "border-b border-border-subtle pb-2" : ""}`}>
                 <div className="flex min-w-0 flex-1 items-center gap-1">{desktopOpen&&reviewReturn&&<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" className="grid size-11 shrink-0 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><ChevronLeft className="size-5 rtl:rotate-180" aria-hidden="true"/></GuardedWorkspaceLink>}<h2 className={desktopOpen && !showTabs ? "flex min-h-11 items-center gap-2 text-sm font-semibold" : "sr-only"}>{titleContent}</h2>{desktopOpen && showTabs && panelTabs}</div>
-                <ExpandCollapse name={desktopPaneName} side="end" placement="inline" controls={`${title}-desktop-pane`} expanded={desktopOpen} onToggle={()=>holdVerse(readerShell.current,()=>setDesktopOpen(previous=>!previous))}/>
+                <ExpandCollapse name={desktopPaneName} side="end" placement="inline" controls={`${title}-desktop-pane`} expanded={desktopOpen} onToggle={()=>holdVerse(readerShell.current,()=>setDesktopOpen(!desktopOpen))}/>
               </div>
               <div id={`${title}-desktop-pane`} hidden={!desktopOpen}>{contents}</div>
             </div>

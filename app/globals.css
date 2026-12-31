@@ -324,6 +324,24 @@ svg.lucide * { vector-effect: non-scaling-stroke; }
   [data-reader-columns="3"] [data-studio-middle] > [data-studio-panel] {
     grid-column: 3;
   }
+  [data-reader-columns="3"][data-reader-panel="closed"] [data-studio-middle][data-studio-recall][data-studio-columns="open"] {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, var(--studio-research, 26%)) 3.75rem;
+  }
+}
+
+/* The page arrives with the panel open. One closed here last time looks closed from the first paint, until the page itself takes over (AUS-235). */
+@media (width >= 768px) {
+  [data-reader-panel="closed"]:not([data-reader-columns="3"]) [data-studio-recall][data-studio-columns="open"] {
+    grid-template-columns: minmax(0, 1fr) 3.75rem;
+  }
+  [data-reader-panel="closed"] [data-studio-recall][data-studio-columns="open"] > :is([role="separator"], [data-studio-panel], [data-project-commentary-placeholder]) {
+    visibility: hidden;
+  }
+}
+@media (768px <= width < 1440px) {
+  [data-reader-panel="closed"][data-reader-columns="3"] [data-studio-recall][data-studio-columns="open"] {
+    grid-template-columns: minmax(0, 1fr) 3.75rem;
+  }
 }
 
 .scripture-he {

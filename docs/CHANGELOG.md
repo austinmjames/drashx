@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### The reader keeps its layout
+AUS-235, second part: a panel closed beside the text stays closed after a reload, in every chapter, and is closed from the first paint. Pane widths, two or three panes and the middle view were already kept. Choosing a verse opens the panel at its kept width; a link to commentary, an article or a review opens it without changing the kept choice. Under 1440px three panes become two and return with the room. No migration. Checked with `verify-reader-panes-browser.mjs`; `docs/qa/aus-235-kept-layout.webp`.
+
 ### The chosen verse across the panes
 AUS-235, first part: with a map or timeline beside the text, choosing a verse fills every pin the verse names and marks the events that cite it, without a page change or a jump in the text. A timeline already open moves to the verse's event and is not loaded again. Pressing a place or event marks its verses in the text with a soft gray and a dot, and says so to screen readers; closing it takes the marks back. Archaeology and textual variants are not included, because no published data lists them by verse. No migration. Checked with `verify-verse-research-browser.mjs`; `docs/qa/aus-235-synced-selection.webp`.
 

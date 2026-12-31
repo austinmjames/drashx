@@ -17,6 +17,18 @@ export function usePanelTab(): [PanelTab, (tab: PanelTab) => void] {
   return [tab, useCallback(next => { chosen = next; try { localStorage.setItem(key, next); } catch { /* Kept until the page closes. */ } listeners.forEach(tell => tell()); }, [])];
 }
 
+const panelKey = "drashx:reader-panel-open", readPanelOpen = () => document.documentElement.dataset.readerPanel !== "closed";
+/** Whether the panel beside the text is open, kept on this device (AUS-235). Like the columns, it sits on the page itself, so a closed panel is closed before the first paint. */
+export function usePanelOpen(): [boolean, (open: boolean) => void] {
+  const open = useSyncExternalStore(listen, readPanelOpen, () => true);
+  return [open, useCallback(next => {
+    if (next === readPanelOpen()) return;
+    if (next) delete document.documentElement.dataset.readerPanel; else document.documentElement.dataset.readerPanel = "closed";
+    try { localStorage.setItem(panelKey, next ? "1" : "0"); } catch { /* Kept until the page closes. */ }
+    listeners.forEach(tell => tell());
+  }, [])];
+}
+
 const wide = "(min-width: 1440px)", columnsKey = "drashx:reader-columns";
 const listenWide = (heard: () => void) => { const media = window.matchMedia(wide); media.addEventListener("change", heard); listeners.add(heard); return () => { media.removeEventListener("change", heard); listeners.delete(heard); }; };
 export const middleKinds = ["research", "notes", "map", "timeline", "passage", "resources"] as const;
