@@ -46,6 +46,10 @@ try{
    await back.click();await map.waitFor({state:"detached"});await sleep(100);assert.deepEqual(await spot(),start,"same verse, same place");if(!phone)assert(Math.abs(await inner()-held)<=1,"the panel is scrolled as before");assert(await open.evaluate(el=>el===document.activeElement));assert.equal(address(),"/read/2-kings/17");
    const line=research.getByRole("button",{name:"Show Fall of Samaria on the timeline"}).first();await line.scrollIntoViewIfNeeded();const again=await spot();await line.click();const timeline=page.getByRole("region",{name:"Timeline view"});await timeline.locator("li[aria-current=true]").waitFor();const first=await timeline.locator("ol>li").count();
    if(shots)await page.screenshot({path:`${shots}/timeline-${width}-${colorScheme}.png`});
+   // A failed read says so beside the button that asked, which tries again (AUS-326).
+   const around="**/api/research/events**",refuse=r=>r.fulfill({status:503,body:"{}"});await page.route(around,refuse);await timeline.getByRole("button",{name:"Show later events"}).click();
+   const failure=timeline.getByText("These events could not be loaded. Try again.",{exact:false});await failure.waitFor();assert.equal(await page.locator("[data-action-toast]").count(),0);await page.unroute(around,refuse);
+   await timeline.getByRole("button",{name:"Show later events"}).click();await failure.waitFor({state:"detached"});
    const current=()=>timeline.locator("li[aria-current=true]").evaluate(el=>Math.round(el.getBoundingClientRect().top)),earlier=timeline.getByRole("button",{name:"Show earlier events"});await earlier.focus();const was=await current();await page.keyboard.press("Enter");await page.waitForFunction(count=>document.querySelectorAll("[aria-label='Events by date'] ol>li").length>count,first);assert(Math.abs(await current()-was)<=60,"earlier events do not push the list away");assert(await clean());
    await page.keyboard.press("Escape");await timeline.waitFor({state:"detached"});await sleep(100);assert.deepEqual(await spot(),again);assert(await line.evaluate(el=>el===document.activeElement));assert(await research.isVisible());
   }

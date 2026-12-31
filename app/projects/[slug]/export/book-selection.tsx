@@ -1,5 +1,6 @@
 "use client";
 
+import { actionButtonClass } from "@/app/components/action-button";
 import { SearchField } from "@/app/components/search-field";
 import { Check, Filter, LibraryBig, ListChecks, Plus, Trash2, X } from "lucide-react";
 import { SelectMenu } from "@/app/components/select-menu";
@@ -13,8 +14,8 @@ import type { ReaderNaming } from "@/lib/reader-names";
 
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus-ring";
 const panel = "min-w-0 rounded-xl border border-border-subtle bg-surface p-2.5";
-const iconButton = `inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high disabled:opacity-50 ${focus}`;
-const clearButton = `inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-fg-secondary hover:bg-md-surface-high ${focus}`;
+const iconButton = actionButtonClass("quiet", true);
+const clearButton = actionButtonClass("quiet");
 
 export function ExportBookSelection({ roots, books, coverage, naming, ids, onChange }: {
   roots: BookChoiceNode[]; books: { id: number; slug: string; title: string }[];

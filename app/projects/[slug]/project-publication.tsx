@@ -19,14 +19,14 @@ export function ProjectPublication({slug,value,scope}:{slug:string;value:Project
  const iconChanged=!liveIdentity&&publicProjectIconNeedsReview(value);
  const detailsChanged=value.published&&(value.publishedTitle!==value.currentTitle||value.publishedAbout!==value.currentAbout||value.publishedStartDate!==value.currentStartDate||value.publishedCollaboratorCount!==value.currentCollaboratorCount||value.publishedProgress!==null&&JSON.stringify(value.publishedProgress)!==JSON.stringify(value.currentProgress));
  const changed=detailsChanged||iconChanged;
+ const makePrivate=value.published?<form action={setProjectPublication}><input type="hidden" name="slug" value={slug}/><input type="hidden" name="mode" value="hide"/><input type="hidden" name="revision" value={value.revision}/><PendingSubmitButton pendingLabel="Making project private…" className={accountSecondaryButtonClass}>Make private</PendingSubmitButton></form>:null;
  return <section id="project-publication" className="min-w-0 scroll-mt-24 rounded-2xl bg-md-surface-container" aria-labelledby="project-visibility-title">
   <details className="group" open={visible&&iconChanged||undefined}>
   <summary className="flex min-h-12 cursor-pointer list-none items-center gap-2 rounded-2xl px-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden"><h2 id="project-visibility-title" aria-label={"Project visibility: "+(visible?"Public":"Private")} className="flex min-w-0 flex-1 items-center gap-2 text-sm font-medium">{visible? <Globe className="size-4" aria-hidden="true"/>:<LockKeyhole className="size-4" aria-hidden="true"/>} Visibility <span className={infoPillClass+" ms-auto"}>{visible?"Public":"Private"}</span></h2><ChevronDown aria-hidden="true" className="size-4 shrink-0 text-fg-secondary group-open:rotate-180"/></summary>
   <div className="grid min-w-0 gap-3 px-4 pb-4">
   <p className="text-sm text-fg-secondary">{liveIdentity?"New saved changes to the project name, About and icon appear on its public page. Member identities, invitations and private writing remain private.":"A public page shows the approved project name, About, icon, start date and collaborator count. Member identities, invitations and private writing remain private."}</p>
-  {url&&value.enabled&&<PublicProjectShare url={siteUrl()+url} title={value.publishedTitle??value.currentTitle}/>}
+  {url&&value.enabled?<PublicProjectShare url={siteUrl()+url} title={value.publishedTitle??value.currentTitle}>{makePrivate}</PublicProjectShare>:makePrivate}
   {value.published&&!value.enabled&&<p className="text-xs text-fg-secondary">Public pages are temporarily unavailable. You can still withdraw your publication.</p>}
-  {value.published&&<form action={setProjectPublication}><input type="hidden" name="slug" value={slug}/><input type="hidden" name="mode" value="hide"/><input type="hidden" name="revision" value={value.revision}/><PendingSubmitButton pendingLabel="Making project private…" className={accountSecondaryButtonClass}>Make private</PendingSubmitButton></form>}
   {visible&&iconChanged&&value.iconRefreshReady&&<form action={setProjectPublicIcon} data-public-icon-review className="grid min-w-0 gap-2 rounded-xl bg-surface p-3">
    <input type="hidden" name="slug" value={slug}/><input type="hidden" name="revision" value={value.revision}/>
    <input type="hidden" name="previousBadge" value={JSON.stringify(value.publishedBadge)}/><input type="hidden" name="badge" value={JSON.stringify(value.currentBadge)}/>
@@ -46,7 +46,6 @@ export function ProjectPublication({slug,value,scope}:{slug:string;value:Project
     {visible&&iconChanged&&!value.iconRefreshReady&&<div data-public-icon-review className="grid min-w-0 grid-cols-2 gap-2 rounded-xl bg-surface p-3">
      <div className="grid min-w-0 justify-items-start gap-1"><ProjectBadge slug={value.publishedTitle??value.currentTitle} badge={value.publishedBadge}/><span className="text-xs text-fg-secondary">Currently public</span></div>
      <div className="grid min-w-0 justify-items-start gap-1"><ProjectBadge slug={value.currentTitle} badge={value.currentBadge}/><span className="text-xs text-fg-secondary">New project icon</span></div>
-     <p className="col-span-2 text-xs text-fg-secondary">Update the public page to show the new icon.</p>
     </div>}
     {!liveIdentity&&<div className="grid min-w-0 gap-2 rounded-xl bg-surface p-3">
      <div className="flex min-w-0 gap-2"><ProjectBadge slug={value.currentTitle} badge={value.currentBadge}/><div className="min-w-0"><p className="font-medium wrap-anywhere">{value.currentTitle}</p><p className="whitespace-pre-wrap text-sm wrap-anywhere">{value.currentAbout}</p></div></div>

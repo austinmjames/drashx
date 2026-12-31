@@ -79,7 +79,7 @@ try{
  const page=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
  await page.goto(root+"/other/line");await page.getByText("Wrong branch passage",{exact:true}).waitFor();
  await page.goto(root+"/order/line");await page.getByText("Page not found",{exact:true}).waitFor();
- await page.goto(base+"/read/genesis/1?resume=0");await page.getByRole("heading",{name:"Genesis 1",exact:true}).waitFor();
+ await page.goto(base+"/read/genesis/1?resume=0");await page.getByRole("heading",{name:"Genesis 1",exact:true,level:1}).waitFor();
  assert(await page.locator('[id="Gen.1.1"]').isVisible());
  assert.equal(await page.getByText("Exact ninth-level test passage",{exact:true}).count(),0);
  console.log("Exact parent chain rejects cross-branch path; normal Genesis verse reader unaffected PASS");
