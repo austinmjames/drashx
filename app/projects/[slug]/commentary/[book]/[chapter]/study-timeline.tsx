@@ -9,7 +9,7 @@ import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
 import { keptFetch, useKeptFetch } from "@/lib/kept-fetch";
 import { eventsAroundHref, type EventsAround } from "@/lib/verse-research";
-import { StudyVerses, useStudyLink, type StudyPart } from "./study-view";
+import { StudyVerses, useStudyHere, useStudyLink, type StudyPart } from "./study-view";
 
 /** What happened before and after one event (AUS-298). */
 export function StudyTimeline(props: StudyPart) {
@@ -20,11 +20,12 @@ export function StudyTimeline(props: StudyPart) {
   if (!line) return failed ? <StatusNotice tone="error" retry={retry}>The timeline could not be loaded.</StatusNotice> : <Skeleton className="h-full w-full" />;
   return <Events key={anchor} {...props} line={line} setLine={setMore} />;
 }
-function Events({ id, passage, shown, show, beside, onLink, line, setLine }: StudyPart & { line: EventsAround; setLine: (line: EventsAround) => void }) {
+function Events({ id, passage, shown, show, beside, onLink, onHere, line, setLine }: StudyPart & { line: EventsAround; setLine: (line: EventsAround) => void }) {
   const [opened, setOpened] = useState<string | null>(null), [busy, setBusy] = useState(false), box = useRef<HTMLDivElement>(null), here = useRef<HTMLLIElement>(null), added = useRef(0);
   const start = passage.id.slice(0, passage.id.lastIndexOf(".") + 1);
   const cited = (refs: readonly string[]) => [...new Set(refs.flatMap(ref => ref.startsWith(start) ? [Number(ref.slice(start.length))] : []))].sort((a, b) => a - b);
   const open = line.events.find(event => event.id === opened);
+  useStudyHere("timeline", opened ?? id, onHere);
   useStudyLink(beside && open ? { name: open.title, verses: cited(open.refs) } : null, onLink);
   useLayoutEffect(() => { if (box.current && here.current) box.current.scrollTop = here.current.offsetTop - box.current.clientHeight / 4; }, [id]);
   // Earlier events arrive above; what was being read stays put.

@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### A larger map or timeline, and back
+AUS-235, third part: Enlarge in the middle pane shows the open place or event over the text; the arrow or Esc goes back. Beside it stands one narrow strip with the verse, Notes and Commentary, for writing while you look. Going back restores the panes, tab, widths, scroll position, focus and unsaved words. On tablets the end of the side panel no longer sits under the bottom bar. No migration. Checked with `verify-verse-research-browser.mjs` and `verify-research-notebooks-browser.mjs`; `docs/qa/aus-235-large-view.webp`.
+
 ### The reader keeps its layout
 AUS-235, second part: a panel closed beside the text stays closed after a reload, in every chapter, and is closed from the first paint. Pane widths, two or three panes and the middle view were already kept. Choosing a verse opens the panel at its kept width; a link to commentary, an article or a review opens it without changing the kept choice. Under 1440px three panes become two and return with the room. No migration. Checked with `verify-reader-panes-browser.mjs`; `docs/qa/aus-235-kept-layout.webp`.
 

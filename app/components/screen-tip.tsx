@@ -72,7 +72,9 @@ export function ScreenTip({ screen }: { screen: TipScreen }) {
     size.observe(panel); size.observe(document.body);
     later();
     addEventListener("scroll", later, true); addEventListener("resize", later); document.addEventListener("click", used);
-    return () => { cancelAnimationFrame(waiting); size.disconnect(); removeEventListener("scroll", later, true); removeEventListener("resize", later); document.removeEventListener("click", used); };
+    // A press may cover the control or bring it back.
+    addEventListener("click", later); addEventListener("keyup", later);
+    return () => { cancelAnimationFrame(waiting); size.disconnect(); removeEventListener("scroll", later, true); removeEventListener("resize", later); document.removeEventListener("click", used); removeEventListener("click", later); removeEventListener("keyup", later); };
   }, [next, screen, step]);
 
   if (!run || !step) return null;

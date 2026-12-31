@@ -13,7 +13,7 @@ import { researchNameLabel } from "@/lib/research-display";
 import { fitMapViewport, inMapViewport, mapViewportDefault, spreadViewport } from "@/lib/research-map-viewport";
 import { mapPosition, naturalEarthSource, type MapRegion } from "@/lib/research-maps";
 import { chapterPlacesHref, type ChapterPlaces } from "@/lib/verse-research";
-import { studyChipClass, StudyVerses, useStudyLink, type StudyPart } from "./study-view";
+import { studyChipClass, StudyVerses, useStudyHere, useStudyLink, type StudyPart } from "./study-view";
 
 const world = mapWorld.world as MapRegion, regions = mapLand.regions as MapRegion[];
 type Place = ChapterPlaces["places"][number];
@@ -25,11 +25,12 @@ export function StudyMap(props: StudyPart) {
   if (!found) return failed ? <StatusNotice tone="error" retry={retry}>The map could not be loaded.</StatusNotice> : <Skeleton className="h-full w-full" />;
   return <PlacesMap {...props} places={found.places} />;
 }
-function PlacesMap({ id, passage, shown, show, beside, onLink, places }: StudyPart & { places: Place[] }) {
+function PlacesMap({ id, passage, shown, show, beside, onLink, onHere, places }: StudyPart & { places: Place[] }) {
   const [chosen, setChosen] = useState(id), [asked, setAsked] = useState(id), place = places.find(one => one.id === chosen);
   const [opened, setOpened] = useState(""), linked = (one: Place) => one.verses.includes(shown);
   // Beside the text, another verse brings its own place without a new map. A place it also names stays.
   if (asked !== id) { setAsked(id); if (!place || !linked(place)) { setChosen(id); setOpened(""); } }
+  useStudyHere("map", chosen, onHere);
   useStudyLink(beside && place && opened === place.id ? { name: researchNameLabel(place.name), verses: place.verses } : null, onLink);
   const viewport = useWorldViewport(world, fitMapViewport(at(place), world.width, world.height), mapViewportDefault, zoomLimitAt, true), terrain = useMapTerrain(viewport), { unit, view } = viewport;
   const markers = places.flatMap(one => at(one).map(xy => ({ place: one, xy }))).sort((a, b) => Number(a.place.id === chosen) - Number(b.place.id === chosen) || Number(linked(a.place)) - Number(linked(b.place)));
