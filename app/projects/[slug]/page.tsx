@@ -436,10 +436,10 @@ async function ProjectDetail({
             {singleAvailable&&<SingleUseInviteForm slug={project.slug}/>}
           </div>
         </details>
-        <section aria-labelledby="pending-invitations-heading" className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3">
+        {/* Nothing waiting, nothing past and nothing failed: no empty card. */}
+        {(inviteLoadError||usernameOutboxError||singleOutbox.error||singleInvites.length>0||usernameInvites.length>0||pendingEmails.length>0||expiredEmails.length>0||declinedEmails.length>0)&&<section aria-labelledby="pending-invitations-heading" className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3">
           <h2 id="pending-invitations-heading" className="text-sm font-semibold">Pending invites{!inviteLoadError&&!usernameOutboxError&&!singleOutbox.error&&<> ({pendingSingles.length+pendingUsernames.length+pendingEmails.length})</>}</h2>
           {inviteLoadError||usernameOutboxError||singleOutbox.error ? <StatusNotice tone="error" retry>Pending invites could not be loaded.</StatusNotice> : null}
-          {!inviteLoadError&&!usernameOutboxError&&!singleOutbox.error&&!pendingSingles.length&&!pendingUsernames.length&&!pendingEmails.length&&<p className="text-sm text-fg-secondary">No pending invitations.</p>}
             {pendingSingles.length>0&&<ul aria-label="Single-use invitation links" className="grid gap-2">{pendingSingles.map(invite=><li key={invite.id} className="grid gap-2 rounded-2xl bg-surface p-3 text-sm"><p className="font-medium">Single-use link</p><p className="text-fg-secondary">{PROJECT_ACCESS_LABELS[invite.level]} · Unused · Expires {formatInvitationExpiry(invite.expiresAt)}</p>{pendingAccessAvailable&&<PendingInviteAccess slug={project.slug} kind="single" id={invite.id} revision={invite.revision} level={invite.level} permissions={invite.permissions} recipient="single-use invitation"/>}<div className="flex flex-wrap items-center gap-2">{invite.token&&singleInvitePath(invite.token)&&<CopyLink path={singleInvitePath(invite.token)!} email="single-use invitation"/>}<form action={revokeSingleUseInvite}><input type="hidden" name="slug" value={project.slug}/><input type="hidden" name="inviteId" value={invite.id}/><PendingSubmitButton pendingLabel="Revoking…" aria-label="Revoke single-use link" className={accountSecondaryButtonClass}>Revoke</PendingSubmitButton></form></div></li>)}</ul>}
             {pendingUsernames.length>0&&<ul aria-label="Requested username invitations" className="grid gap-2">
               {pendingUsernames.map(invite=><li key={invite.id} className="grid gap-2 rounded-2xl bg-surface p-3 text-sm">
@@ -479,7 +479,7 @@ async function ProjectDetail({
               <DisclosureSummary>Previous invitations</DisclosureSummary>
               <ul className="mt-2 grid gap-2 text-fg-secondary">{pastSingles.map(invite=><li key={`single-${invite.id}`}>Single-use link · {invite.state}</li>)}{pastUsernames.map(invite=><li key={`username-${invite.id}`} className="wrap-anywhere">@{invite.requestedUsername} · {invite.state}</li>)}{declinedEmails.map(invite=><li key={`declined-${invite.id}`} className="wrap-anywhere">{invite.email} · Declined</li>)}{expiredEmails.map(invite=><li key={`email-${invite.id}`} className="flex flex-wrap items-center justify-between gap-2"><span className="wrap-anywhere">{invite.email} · Expired</span><form action={revokeInvite}><input type="hidden" name="slug" value={project.slug}/><input type="hidden" name="inviteId" value={invite.id}/><PendingSubmitButton pendingLabel="Removing…" aria-label={`Remove expired invite for ${invite.email}`} className="min-h-11 rounded-full px-3 font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Remove</PendingSubmitButton></form></li>)}</ul>
             </details>}
-        </section>
+        </section>}
       </> : null}
       </div> : null}
     </main>
