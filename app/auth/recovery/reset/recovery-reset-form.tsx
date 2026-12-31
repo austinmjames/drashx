@@ -2,6 +2,7 @@
 
 import { ButtonProgress } from "@/app/components/button-progress";
 import { accountControlClass, authenticationButtonClass } from "@/app/components/account-fields";
+import { StatusLine } from "@/app/components/status-line";
 import { StatusNotice } from "@/app/components/status-notice";
 import { KeyRound } from "lucide-react";
 import Link from "next/link";
@@ -26,6 +27,7 @@ export function RecoveryResetForm() {
     return () => { active = false; };
   }, []);
   const changed = result === "changed" || result === "changed-signout-incomplete";
+  const problem = result === "invalid-password" ? "Enter a password of at least 6 characters." : result === "password-mismatch" ? "The passwords don’t match. Try again." : "";
   const unavailable = result === "invalid-link" || result === "reset-failed" || (ready && !token);
   if (changed) return <>
     <StatusNotice tone="success">Your password was changed. Log in with your new password.</StatusNotice>
@@ -43,13 +45,12 @@ export function RecoveryResetForm() {
     <input type="hidden" name="token_hash" value={token ?? ""} />
     <p className="text-sm leading-6 text-fg-secondary">Choose a password of at least 6 characters.</p>
     <label className="flex flex-col gap-1 text-sm font-medium">New password
-      <input name="password" type="password" autoComplete="new-password" minLength={6} maxLength={1024} required readOnly={pending} className={accountControlClass} />
+      <input name="password" type="password" aria-invalid={result === "invalid-password" || undefined} aria-describedby={problem ? "reset-problem" : undefined} autoComplete="new-password" minLength={6} maxLength={1024} required readOnly={pending} className={accountControlClass} />
     </label>
     <label className="flex flex-col gap-1 text-sm font-medium">Confirm password
-      <input name="confirmation" type="password" autoComplete="new-password" minLength={6} maxLength={1024} required readOnly={pending} className={accountControlClass} />
+      <input name="confirmation" type="password" aria-invalid={Boolean(problem) || undefined} aria-describedby={problem ? "reset-problem" : undefined} autoComplete="new-password" minLength={6} maxLength={1024} required readOnly={pending} className={accountControlClass} />
     </label>
-    {result === "invalid-password" ? <StatusNotice tone="error">Enter a password of at least 6 characters.</StatusNotice> :
-      result === "password-mismatch" ? <StatusNotice tone="error">The passwords don’t match. Try again.</StatusNotice> : null}
+    {problem && <StatusLine error id="reset-problem">{problem}</StatusLine>}
     <button type="submit" className={authenticationButtonClass} disabled={pending} aria-busy={pending || undefined}>
       <ButtonProgress pending={pending}><KeyRound aria-hidden="true" className="size-4" />Change password</ButtonProgress>
     </button>

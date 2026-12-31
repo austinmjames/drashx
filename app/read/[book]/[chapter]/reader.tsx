@@ -42,8 +42,7 @@ function nextChapterLead(viewport: number) {
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const toolbarButton = actionButtonClass("tonal");
-const chapterNavigationButton =
-  "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary hover:bg-md-tonal-hover hover:text-fg-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
+const chapterNavigationButton = actionButtonClass("quiet", true);
 
 function PublicChapterLinks({ chapter, naming }: { chapter: ReaderChapter; naming: ReaderNaming }) {
   const renderLink = (target: ChapterPointer, direction: "prev" | "next") => {

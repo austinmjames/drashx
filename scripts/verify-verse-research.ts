@@ -8,7 +8,7 @@ async function main(){
  const {verseResearch,chapterPlaces,eventsAround}=await import("../lib/verse-research-server");
  const {isPublicResearchRead,passageSources}=await import("../lib/verse-research");
  const {researchCollection}=await import("../lib/related-passage-collection"),{NT_BOOKS}=await import("./catalog");
- for(const path of ["/api/research/verse","/api/research/places","/api/research/events"]){assert(isPublicResearchRead(path,"GET",false));assert(isPublicResearchRead(path,"HEAD",false));assert(!isPublicResearchRead(path,"GET",true));assert(!isPublicResearchRead(path,"POST",false));assert(!isPublicResearchRead(path+"/private","GET",false));}
+ for(const path of ["/api/research/verse","/api/research/places","/api/research/events","/api/research/timeline"]){assert(isPublicResearchRead(path,"GET",false));assert(isPublicResearchRead(path,"HEAD",false));assert(!isPublicResearchRead(path,"GET",true));assert(!isPublicResearchRead(path,"POST",false));assert(!isPublicResearchRead(path+"/private","GET",false));}
  assert(!isPublicResearchRead("/api/project-backup","GET",false));
  assert.ok(passageSources.reference.label.includes("CC BY 4.0"));assert.ok(passageSources.parallel.label.includes("public domain"));assert.ok(passageSources.quotation.label.includes("public domain"));
  const samaria=verseResearch("2-kings",17,6)!;assert(samaria.entities.some(e=>e.name==="Halah"&&e.kind==="place"&&e.located));

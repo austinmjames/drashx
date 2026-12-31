@@ -21,9 +21,9 @@ export type EventsAround = { earlier: boolean; later: boolean; events: { id: str
 export const chapterPlacesHref = (book: string, chapter: number) => `/api/research/places?book=${encodeURIComponent(book)}&chapter=${chapter}`;
 export const eventsAroundHref = (id: string, side: "both" | "before" | "after" = "both") => `/api/research/events?event=${encodeURIComponent(id)}${side === "both" ? "" : `&side=${side}`}`;
 
-/** Only these three account-independent read endpoints may skip auth refresh.
+/** Only these exact account-independent read endpoints may skip auth refresh.
  * Never bypass server actions, other APIs, POST, or path prefix lookalikes. */
 export function isPublicResearchRead(path: string, method: string, hasActionHeader: boolean) {
   return !hasActionHeader && (method === "GET" || method === "HEAD") &&
-    ["/api/research/verse", "/api/research/places", "/api/research/events"].includes(path);
+    ["/api/research/verse", "/api/research/places", "/api/research/events", "/api/research/timeline"].includes(path);
 }

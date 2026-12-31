@@ -3,9 +3,10 @@ import { FormLock } from "@/app/components/form-lock";
 import { ImportMyWorkLink } from "../import/import-link";
 import { PageHeader } from "@/app/components/page-header";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
-import { RedirectErrorToast } from "@/app/components/action-toast";
+import { RedirectError } from "@/app/components/redirect-error";
 import { FolderPlus } from "lucide-react";
 import { accountButtonClass, accountControlClass } from "@/app/components/account-fields";
+import { Field } from "@/app/components/form-field";
 import { LegalFormError } from "@/app/components/legal-form-error";
 import { ProjectLoading } from "@/app/components/project-loading";
 import { redirect } from "next/navigation";
@@ -67,12 +68,8 @@ async function NewProject({
       {eligible&&<p className="text-sm text-fg-secondary">Starting source: {eligible.work.title} · {eligible.node?.title}</p>}
       {!sectionRequested&&from&&<p className="text-sm text-fg-secondary">Starting passage: {findCatalogBook(from.book)?.title??from.book} {from.chapter}{from.verse?":"+from.verse:""}</p>}
       {params.error === "invalidPassage" ? <LegalFormError>Choose an available starting chapter, or leave it blank.</LegalFormError> : null}
-      {params.error === "invalid" ? <LegalFormError>Enter a project name.</LegalFormError> : null}
       {params.error === "changed" ? <LegalFormError>That translation changed. Choose it again.</LegalFormError> : null}
-      {params.error === "save" ? <LegalFormError>The project could not be saved. Please try again.</LegalFormError> : null}
-      {params.error === "save" && params.saveFailed === "1"
-        ? <RedirectErrorToast message="The project could not be saved. Try again." parameter="saveFailed" />
-        : null}
+      {params.error === "save" ? <RedirectError parameter="saveFailed"><LegalFormError>The project could not be saved. Try again.</LegalFormError></RedirectError> : null}
         <form action={createProject} className="flex flex-col gap-4">
           {section&&eligible&&<><input type="hidden" name="sectionWork" value={section.work}/><input type="hidden" name="sectionPath" value={section.segments.join("/")}/></>}
           {!sectionRequested&&from && <>
@@ -80,10 +77,9 @@ async function NewProject({
             <input type="hidden" name="chapter" value={from.chapter} />
             {from.verse && <input type="hidden" name="v" value={from.verse} />}{openCommentary&&<input type="hidden" name="openCommentary" value="1"/>}
           </>}
-          <FormLock><label className="grid gap-1 text-sm font-medium">
-            Project name
+          <FormLock><Field label="Project name" error={params.error==="invalid"?"Enter a project name.":undefined}>
             <input name="title" required className={accountControlClass} />
-          </label>
+          </Field>
           <label className="grid gap-1 text-sm font-medium">
             Description (optional)
             <textarea name="description" rows={3} className={`${accountControlClass} py-2`} />
