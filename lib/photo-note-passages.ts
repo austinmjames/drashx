@@ -19,5 +19,9 @@ export async function readNotePassages(db:SupabaseClient,project:number,raw:unkn
  const reads=await Promise.all(parts.map(part=>db.from("verses").select("id,original_text,verse_translations(body,translations!inner(slug))").in("id",part).in("verse_translations.translations.slug",["jps-1917","web"])));
  if(reads.some(read=>read.error))return null;
  const text=new Map(reads.flatMap(read=>(read.data??[]) as unknown as {id:number;original_text:string;verse_translations:{body:string}[]}[]).map(row=>[row.id,row]));
- return found.map(({book,chapter,verse,id})=>({book,chapter,verse,id,original:text.get(id)?.original_text??"",english:text.get(id)?.verse_translations[0]?.body??""}));
+ // A catalog ID alone is not a reviewed passage. The requested text may be
+ // absent/hidden after the catalog lookup; preserve the paste and fail closed.
+ const reviewed=found.map(({book,chapter,verse,id})=>({book,chapter,verse,id,original:text.get(id)?.original_text??"",english:text.get(id)?.verse_translations?.[0]?.body??""}));
+ if(reviewed.some(row=>!row.original.trim()&&!row.english.trim()))return null;
+ return reviewed;
 }

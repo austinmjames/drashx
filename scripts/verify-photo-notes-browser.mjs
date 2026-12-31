@@ -2,7 +2,7 @@
 // email or payment provider, no real user data. All fixture state disappears.
 import assert from "node:assert/strict";
 import {readFile,readdir} from "node:fs/promises";
-import {createServer} from "node:http";
+import {createServer,request as httpRequest} from "node:http";
 import {spawn} from "node:child_process";
 import {once} from "node:events";
 import {setTimeout as sleep} from "node:timers/promises";
@@ -45,7 +45,7 @@ function asActor(id,sql,params=[],write=false){
 const legacy=documentBySlug("privacy"),privacy={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(s=>s.heading==="Cookies and analytics"?{...s,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:s)};
 const legal=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(privacy),requires_acceptance:true}];
 const rpcs={project_import_pro:["p_project"],project_import_commit_available:["p_project","p_kind"],project_import_preview_available:["p_project"],project_import_catalog:["p_project","p_kind","p_chapters"],project_import_snapshot:["p_project","p_kind","p_verses","p_sources"],project_import_receipt:["p_project","p_request","p_hash","p_kind","p_numbering"],project_import_recent_receipt:["p_project"],project_import_commit:["p_project","p_request","p_hash","p_kind","p_numbering","p_rows"],project_import_undo:["p_project","p_batch"]};
-const writes=new Set(["project_import_commit","project_import_undo"]);let chain=Promise.resolve(),lose=false;const calls={},sent=[];
+const writes=new Set(["project_import_commit","project_import_undo"]);let chain=Promise.resolve(),lose=false,hidePassage=false;const calls={},sent=[];
 const api=createServer(async(req,res)=>{
  const actor=who(req),url=new URL(req.url,"http://127.0.0.1"),name=url.pathname.split("/").at(-1);
  const send=(v,status=200)=>{if(req.headers.accept?.includes("object")&&Array.isArray(v))v=v[0]??null;res.writeHead(status,{"Content-Type":"application/json"}).end(JSON.stringify(v));};
@@ -56,7 +56,7 @@ const api=createServer(async(req,res)=>{
   if(name==="legal_documents")return send(legal);
   if(name==="legal_acceptances")return send(actor?["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?notice.version:"2026-12-14.2"})):[]);
   if(name==="projects"||name==="project_members"){const rows=await asActor(actor,`select coalesce(jsonb_agg(to_jsonb(t)),'[]') data from public.${name} t`+(name==="project_members"?" where user_id=auth.uid()":""));return send(rows);}
-  if(name==="verses"){const ids=url.searchParams.get("id").match(/\d+/g).map(Number);return send(await asActor(actor,"select jsonb_agg(jsonb_build_object('id',v.id,'original_text',v.original_text,'verse_translations',(select jsonb_agg(jsonb_build_object('body',t.body)) from public.verse_translations t where t.verse_id=v.id))) data from public.verses v where v.id=any($1)",[ids]));}
+  if(name==="verses"){if(hidePassage)return send([]);const ids=url.searchParams.get("id").match(/\d+/g).map(Number);return send(await asActor(actor,"select jsonb_agg(jsonb_build_object('id',v.id,'original_text',v.original_text,'verse_translations',(select jsonb_agg(jsonb_build_object('body',t.body)) from public.verse_translations t where t.verse_id=v.id))) data from public.verses v where v.id=any($1)",[ids]));}
   if(rpcs[name]){calls[name]=(calls[name]??0)+1;sent.push(JSON.stringify(p));
    const data=await asActor(actor,`select to_jsonb(public.${name}(${rpcs[name].map((key,i)=>`${key}=>$${i+1}`).join(",")})) data`,rpcs[name].map(key=>["p_chapters","p_rows"].includes(key)?JSON.stringify(p[key]):p[key]),writes.has(name));
    if(lose&&writes.has(name)){lose=false;return send({code:"XX000",message:"Reply lost"},500);}return send(data);}
@@ -80,11 +80,20 @@ try{
   const p=await context(owner),main=p.locator("main:visible"),errors=[];p.on("pageerror",error=>errors.push(String(error)));
   const check=async name=>{assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+" fits");await p.evaluate(axe);const bad=await p.evaluate(()=>axe.run("main",{runOnly:["wcag2a","wcag2aa"]}).then(r=>r.violations.map(v=>v.id+": "+v.nodes.map(n=>n.target.join(" ")).join(", "))));assert.deepEqual(bad,[],name);if(shots)await p.screenshot({path:`${shots}/notes-${name}-${width}.png`,fullPage:true});};
   for(const actor of [reader,outsider]){const other=await context(actor);await other.goto(base+path);await other.getByRole("heading",{name:"Page not found"}).waitFor();
-   assert((await other.evaluate(async path=>(await fetch(path+"/passages",{method:"POST",body:JSON.stringify([{book:"Gen",chapter:1,verse:1}])})).status,path))>=400,"no verse lookup");await other.context().close();}
+   assert((await other.evaluate(async path=>(await fetch(path+"/passages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify([{book:"Gen",chapter:1,verse:1}])})).status,path))>=400,"no verse lookup");await other.context().close();}
   await p.goto(base+path);await main.getByRole("link",{name:"See Pro"}).waitFor();assert.equal(await main.getByLabel("Your notes").count(),0);
+  const requestPassages=body=>p.evaluate(async ({path,body})=>{const r=await fetch(path+"/passages",{method:"POST",headers:{"Content-Type":"application/json"},body});return {status:r.status,cache:r.headers.get("cache-control")};},{path,body:JSON.stringify(body)});
+  assert.equal((await requestPassages([{book:"Gen",chapter:1,verse:1}])).status,403,"Free cannot bypass the Pro page");
   await pro(true);await p.goto(base+"/projects/photo-fixture/import");await main.getByRole("link",{name:"Handwritten notes"}).click();await p.waitForURL("**"+path);
   await main.getByRole("button",{name:"Copy prompt"}).click();assert.match(await p.evaluate(()=>navigator.clipboard.readText()),/^Transcribe only my handwritten/);
   await main.getByLabel("Your notes").fill(paste);await check("paste");const before=sent.length,first=calls.project_import_commit??0;
+  const catalogBefore=calls.project_import_catalog??0;
+  assert.deepEqual(await requestPassages({oversize:"x".repeat(120001)}),{status:413,cache:"private, no-store"});
+  const chunked=await new Promise((resolve,reject)=>{const req=httpRequest(base+path+"/passages",{method:"POST",headers:{"Content-Type":"application/json","Transfer-Encoding":"chunked",Cookie:"sb-127-auth-token="+session(owner),}},res=>{res.resume();res.on("end",()=>resolve(res.statusCode));});req.on("error",reject);req.write("[");req.write(" ".repeat(60000));req.write(" ".repeat(60000));req.end("]");});
+  assert.equal(chunked,413,"chunked byte limit also rejects without Content-Length");
+  assert.equal(calls.project_import_catalog??0,catalogBefore,"Oversize does not reach catalog");
+  hidePassage=true;await main.getByRole("button",{name:"Check notes"}).click();await main.getByText("The verses could not be loaded. Your text is still here. Try again.").waitFor();
+  assert.equal(await main.getByLabel("Your notes").inputValue(),paste);assert.equal((await saved()).length,0);assert.equal(await main.getByRole("checkbox").count(),0);hidePassage=false;
   await main.getByRole("button",{name:"Check notes"}).click();await main.getByRole("heading",{name:"Check your notes before adding them"}).waitFor();
   assert(!sent.slice(before).some(body=>/SECRET|heading|λόγος/.test(body)),"only references are looked up");
   const card=n=>main.getByRole("group",{name:"Note "+n,exact:true}),tick=n=>card(n).getByRole("checkbox"),add=main.getByRole("button",{name:/^Add/});
