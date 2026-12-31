@@ -1,0 +1,1764 @@
+{
+  "schemaVersion": "0.2.0-research-only",
+  "ticket": "AUS-143",
+  "scope": "Historical source intake, first-pass draft excerpts; no reader import or activation",
+  "targetCuratedCount": 50,
+  "actualDraftCount": 50,
+  "ingestReady": false,
+  "normalization": "Arabic working transcriptions remove most vowel marks and printed apparatus numbers, join visual lines, use normalized Unicode and conventional hamza; retain actual wording, order and source honorific abbreviations when within the selected excerpt. English is freshly drafted directly from the historical Arabic source; no modern rendering consulted. Not a diplomatic transcription.",
+  "sourceEditions": [
+    {
+      "id": "sira-wustenfeld-1858-pt1",
+      "work": "sira",
+      "edition": "Ferdinand Wüstenfeld, Göttingen, Dieterichsche Universitäts-Buchhandlung, Erster Band, Text, Erster Theil, 1858",
+      "repository": "University of Toronto / Internet Archive",
+      "item": "p1daslebenmuhamm01ibnhuoft",
+      "url": "https://archive.org/download/p1daslebenmuhamm01ibnhuoft/p1daslebenmuhamm01ibnhuoft.pdf",
+      "file": "sira-toronto-p1.pdf",
+      "pdfPages": 552,
+      "titlePage": 5,
+      "datePrinted": "1858",
+      "imageLicense": "not established; historical publication distinct from scan-rights metadata",
+      "orientation": "Arabic body is reverse PDF order",
+      "verifiedPageAnchors": [
+        {
+          "pdf": 7,
+          "printed": "540",
+          "remark": "end of tenth juzʾ"
+        },
+        {
+          "pdf": 546,
+          "printed": null,
+          "remark": "unnumbered opening, immediately preceding printed p.4; inferred p.3, not a printed numeral"
+        },
+        {
+          "pdf": 545,
+          "printed": "4"
+        },
+        {
+          "pdf": 463,
+          "printed": "86"
+        },
+        {
+          "pdf": 430,
+          "printed": "119"
+        },
+        {
+          "pdf": 424,
+          "printed": "125"
+        },
+        {
+          "pdf": 398,
+          "printed": "151"
+        },
+        {
+          "pdf": 397,
+          "printed": "152"
+        },
+        {
+          "pdf": 396,
+          "printed": "153"
+        },
+        {
+          "pdf": 341,
+          "printed": "208"
+        },
+        {
+          "pdf": 330,
+          "printed": "219"
+        },
+        {
+          "pdf": 329,
+          "printed": "220"
+        },
+        {
+          "pdf": 328,
+          "printed": "221"
+        },
+        {
+          "pdf": 447,
+          "printed": "102",
+          "remark": "Birth and nursing of Muhammad"
+        },
+        {
+          "pdf": 446,
+          "printed": "103",
+          "remark": "Birth and nursing of Muhammad"
+        },
+        {
+          "pdf": 208,
+          "printed": "341",
+          "remark": "Document between Emigrants and Helpers and accord with Jews"
+        },
+        {
+          "pdf": 207,
+          "printed": "342",
+          "remark": "Document between Emigrants and Helpers and accord with Jews"
+        },
+        {
+          "pdf": 206,
+          "printed": "343",
+          "remark": "Document between Emigrants and Helpers and accord with Jews"
+        },
+        {
+          "pdf": 205,
+          "printed": "344",
+          "remark": "Brotherhood between Emigrants and Helpers"
+        },
+        {
+          "pdf": 202,
+          "printed": "347",
+          "remark": "Beginning of the call to prayer"
+        }
+      ],
+      "sha256": "e47612deb7dbf1154aa7205a361f6830b74b7bec21ecb1af0c3e9c9e7f24e8ca",
+      "bytes": 27182186,
+      "historicalPublicationUSPD": "pre-1931 publication; edition date visually verified; territorial and scan-rights approval pending",
+      "allowIngest": false
+    },
+    {
+      "id": "sira-wustenfeld-1859-pt2",
+      "work": "sira",
+      "edition": "Ferdinand Wüstenfeld, Göttingen, Dieterichsche Universitäts-Buchhandlung, Erster Band, Text, Zweiter Theil, 1859",
+      "repository": "University of Toronto / Internet Archive",
+      "item": "pt2daslebenmuham01ibnh",
+      "url": "https://archive.org/download/pt2daslebenmuham01ibnh/pt2daslebenmuham01ibnh.pdf",
+      "file": "sira-toronto-p2.pdf",
+      "pdfPages": 498,
+      "titlePage": 5,
+      "datePrinted": "1859",
+      "imageLicense": "not established; historical publication distinct from scan-rights metadata",
+      "orientation": "Arabic body is reverse PDF order",
+      "verifiedPageAnchors": [
+        {
+          "pdf": 7,
+          "printed": "1026",
+          "remark": "final colophon gives 3 Safar 1276 AH"
+        },
+        {
+          "pdf": 492,
+          "printed": null,
+          "remark": "unnumbered opening; immediately preceding printed p.544; inferred p.543"
+        },
+        {
+          "pdf": 491,
+          "printed": "544"
+        },
+        {
+          "pdf": 67,
+          "printed": "946"
+        },
+        {
+          "pdf": 66,
+          "printed": "947"
+        },
+        {
+          "pdf": 65,
+          "printed": "948"
+        },
+        {
+          "pdf": 64,
+          "printed": "949"
+        },
+        {
+          "pdf": 35,
+          "printed": "998",
+          "remark": "Account of delegation under Alqama ibn Mujazziz"
+        },
+        {
+          "pdf": 29,
+          "printed": "1004",
+          "remark": "Account of Muhammad's wives, entry on Zaynab bint Khuzayma"
+        },
+        {
+          "pdf": 27,
+          "printed": "1006",
+          "remark": "Muhammad's illness and address"
+        }
+      ],
+      "sha256": "75e818793b434f8a2844dfe56c76f3769160cf8d916872b38d724b4556067bc6",
+      "bytes": 25699249,
+      "historicalPublicationUSPD": "pre-1931 publication; edition date visually verified; territorial and scan-rights approval pending",
+      "allowIngest": false
+    },
+    {
+      "id": "nahj-abduh-1885-a",
+      "work": "nahj",
+      "edition": "Nahj al-Balagha, annotated by Muhammad Abduh, Beirut, al-Matbaʿa al-Adabiyya, 1885",
+      "repository": "Bibliotheca Alexandrina / Internet Archive, Osmania University Library scan",
+      "item": "AAlexandrina-027913",
+      "url": "https://archive.org/download/AAlexandrina-027913/027913%20-%20%D9%83%D8%AA%D8%A7%D8%A8%20%D9%86%D9%87%D8%AC%20%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%BA%D8%A9.pdf",
+      "file": "nahj-1885-a.pdf",
+      "pdfPages": 436,
+      "titlePage": 16,
+      "datePrinted": "1885",
+      "imageLicense": "no explicit rights field located; 1885 colophon reserves printing rights in historical edition; not a current scan licence",
+      "orientation": "ascending within two separate printed parts and their preliminary tables",
+      "verifiedPageAnchors": [
+        {
+          "pdf": 6,
+          "printed": "1",
+          "part": "I table"
+        },
+        {
+          "pdf": 15,
+          "printed": "10",
+          "part": "I table"
+        },
+        {
+          "pdf": 21,
+          "printed": "6",
+          "part": "I",
+          "remark": "compiler preface"
+        },
+        {
+          "pdf": 24,
+          "printed": "9",
+          "part": "I",
+          "remark": "first sermon"
+        },
+        {
+          "pdf": 26,
+          "printed": "11",
+          "part": "I",
+          "remark": "creation of Adam"
+        },
+        {
+          "pdf": 274,
+          "printed": "1",
+          "part": "II table"
+        },
+        {
+          "pdf": 276,
+          "printed": "3",
+          "part": "II table"
+        },
+        {
+          "pdf": 277,
+          "printed": "4",
+          "part": "II table"
+        },
+        {
+          "pdf": 282,
+          "printed": null,
+          "part": "II",
+          "remark": "second title page located"
+        },
+        {
+          "pdf": 331,
+          "printed": "50",
+          "part": "II",
+          "remark": "heading for letter to al-Ashtar"
+        },
+        {
+          "pdf": 332,
+          "printed": "51",
+          "part": "II"
+        },
+        {
+          "pdf": 368,
+          "printed": "87",
+          "part": "II",
+          "remark": "end letters / start sayings"
+        },
+        {
+          "pdf": 369,
+          "printed": "88",
+          "part": "II"
+        },
+        {
+          "pdf": 371,
+          "printed": "90",
+          "part": "II"
+        },
+        {
+          "pdf": 432,
+          "printed": "151",
+          "part": "II",
+          "remark": "colophon and compiler identification"
+        },
+        {
+          "pdf": 284,
+          "printed": "3",
+          "part": "II",
+          "remark": "Letter to Shurayh the judge"
+        },
+        {
+          "pdf": 324,
+          "printed": "43",
+          "part": "II",
+          "remark": "Letter to Uthman ibn Hunayf"
+        },
+        {
+          "pdf": 325,
+          "printed": "44",
+          "part": "II",
+          "remark": "Letter to Uthman ibn Hunayf"
+        },
+        {
+          "pdf": 330,
+          "printed": "49",
+          "part": "II",
+          "remark": "Letter to tax collectors"
+        },
+        {
+          "pdf": 333,
+          "printed": "52",
+          "part": "II",
+          "remark": "Letter to al-Ashtar on governance"
+        },
+        {
+          "pdf": 387,
+          "printed": "106",
+          "part": "II",
+          "remark": "Selected maxims"
+        },
+        {
+          "pdf": 27,
+          "printed": "12",
+          "part": "I",
+          "remark": "First sermon, continuation on prophets"
+        }
+      ],
+      "sha256": "27272c049c464b73866bcca2bd98eead0c1cb2281cf832cfbb6d1df6a3a9f32b",
+      "bytes": 59886702,
+      "historicalPublicationUSPD": "pre-1931 publication; edition date visually verified; territorial and scan-rights approval pending",
+      "allowIngest": false
+    },
+    {
+      "id": "nahj-abduh-1885-b",
+      "work": "nahj",
+      "edition": "Same 1885 Beirut impression; second digitization, not independent manuscript evidence",
+      "repository": "Bibliotheca Alexandrina / Internet Archive, Universal Library OU_190290",
+      "item": "AAlexandrina-076454",
+      "url": "https://archive.org/download/AAlexandrina-076454/076454%20-%20%D9%83%D8%AA%D8%A7%D8%A8%20%D9%86%D9%87%D8%AC%20%D8%A7%D9%84%D8%A8%D9%84%D8%A7%D8%BA%D8%A9.pdf",
+      "file": "nahj-1885-b.pdf",
+      "pdfPages": 439,
+      "titlePage": 18,
+      "datePrinted": "1885",
+      "imageLicense": "no explicit rights field located; scan-rights review remains pending",
+      "orientation": "ascending within separately numbered parts, distinct front matter",
+      "verifiedPageAnchors": [
+        {
+          "pdf": 26,
+          "printed": "9",
+          "part": "I"
+        },
+        {
+          "pdf": 28,
+          "printed": "11",
+          "part": "I"
+        },
+        {
+          "pdf": 334,
+          "printed": "51",
+          "part": "II"
+        },
+        {
+          "pdf": 370,
+          "printed": "87",
+          "part": "II"
+        },
+        {
+          "pdf": 371,
+          "printed": "88",
+          "part": "II"
+        },
+        {
+          "pdf": 373,
+          "printed": "90",
+          "part": "II"
+        },
+        {
+          "pdf": 434,
+          "printed": "151",
+          "part": "II",
+          "remark": "colophon and compiler identification"
+        },
+        {
+          "pdf": 286,
+          "printed": "3",
+          "part": "II",
+          "remark": "Letter to Shurayh the judge"
+        },
+        {
+          "pdf": 326,
+          "printed": "43",
+          "part": "II",
+          "remark": "Letter to Uthman ibn Hunayf"
+        },
+        {
+          "pdf": 327,
+          "printed": "44",
+          "part": "II",
+          "remark": "Letter to Uthman ibn Hunayf"
+        },
+        {
+          "pdf": 332,
+          "printed": "49",
+          "part": "II",
+          "remark": "Letter to tax collectors"
+        },
+        {
+          "pdf": 333,
+          "printed": "50",
+          "part": "II",
+          "remark": "Letter to governors on prayer times"
+        },
+        {
+          "pdf": 335,
+          "printed": "52",
+          "part": "II",
+          "remark": "Letter to al-Ashtar on governance"
+        },
+        {
+          "pdf": 389,
+          "printed": "106",
+          "part": "II",
+          "remark": "Selected maxims"
+        },
+        {
+          "pdf": 29,
+          "printed": "12",
+          "part": "I",
+          "remark": "First sermon, continuation on prophets"
+        }
+      ],
+      "sha256": "d0523a1fbaaadb5387333ebbc6e62e7cf6aae105c2847adf3fd17df17e8ecf0e",
+      "bytes": 63254386,
+      "historicalPublicationUSPD": "pre-1931 publication; edition date visually verified; territorial and scan-rights approval pending",
+      "allowIngest": false
+    }
+  ],
+  "editionFindings": [
+    {
+      "finding": "The two Sira Arabic text-part title pages read 1858 and 1859, not 1860. The broader 1858–1860 publication range includes other material; no 1860 volume is used here.",
+      "review": "verified title pages"
+    },
+    {
+      "finding": "The Arabic Sira leaves run in descending PDF order. Printed numbering is not a simple global offset: p.4/PDF545 and p.540/PDF7 yield different sums; p.544/PDF491 and p.1026/PDF7 likewise. Never derive an uninspected citation by arithmetic. Preserve the separate first-part and second-part scan file IDs.",
+      "review": "verified endpoint and selected anchors"
+    },
+    {
+      "finding": "Both Nahj title pages name al-Sayyid al-Murtada. Both final colophon notes explicitly name the compiler al-Sharif al-Husayni known as al-Radi (محمد بن الحسين) and explain the additional al-Murtada nickname by his ancestor Ibrahim. This edition itself identifies al-Radi; preserve the title-page wording as bibliographic evidence, not a competing asserted attribution. Independent bibliographic review still required.",
+      "review": "both actual title pages and part II p.151 colophons compared"
+    },
+    {
+      "finding": "Nahj repeatedly resets pagination: preliminary tables and two main parts. The printed footer on part II p.151 reserves historical printing rights to Muhammad Abduh; no current scan licence shown. Do not confuse compiler, attributed speaker, editor, printer and archive roles.",
+      "review": "both scans, actual colophon"
+    },
+    {
+      "finding": "Both Nahj digitizations are of the same impression; matching text is a scan cross-check only, not independent manuscript corroboration or an independent linguistic review.",
+      "review": "both scans"
+    }
+  ],
+  "excludedLeads": [
+    {
+      "source": "Alfred Guillaume 1955, Syed Mohammed Askari Jafery, Syed Ali Raza",
+      "reason": "modern translations excluded; not consulted or paraphrased"
+    },
+    {
+      "source": "QNL:00018327 and QNL:00018328",
+      "url": "https://ediscovery.qnl.qa/islandora/object/QNL:00018327",
+      "reason": "catalog-only corroboration, no QNL scans used"
+    },
+    {
+      "source": "QNL:00015671",
+      "url": "https://ediscovery.qnl.qa/islandora/object/QNL:00015671",
+      "reason": "1885 catalog rights not evaluated, not the exact Alexandria PDF"
+    },
+    {
+      "source": "QNL:00005618",
+      "url": "https://ediscovery.qnl.qa/islandora/object/QNL:00005618",
+      "reason": "1895–96 alternate edition; direct bookreader first-page request returned 403; held, no bypass"
+    },
+    {
+      "source": "Google digitized Michigan Sira copy",
+      "reason": "different scan with noncommercial notice lead; not used for the excerpts, not a commercial-use clearance"
+    }
+  ],
+  "remainingGates": [
+    "50 pilot excerpts are drafted, not complete texts or a release-quality corpus. Broader coverage and further curation can follow independent review.",
+    "Independent Arabic line-level transcription and English semantic review of every draft, plus source attribution/variant and modern cross-edition numbering review",
+    "Territorial public-domain and archive scan terms/attribution review; do not redistribute scan images",
+    "Reader classification, Arabic RTL and diacritics, source-note separation and print/export QA",
+    "Separate staging, cleanup, and release approval after reviewed import contract"
+  ],
+  "rows": [
+    {
+      "id": "aus143-nahj-001",
+      "work": "nahj",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 24,
+        "printedPage": "9",
+        "printedPart": "I",
+        "headingOrContext": "First sermon on creation",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 26
+        }
+      },
+      "title": "Praise and human limitation",
+      "arabicDraft": "الحمد لله الذي لا يبلغ مدحته القائلون ولا يحصي نعماءه العادون ولا يؤدي حقه المجتهدون",
+      "englishDraft": "Praise belongs to God, whose praise speakers cannot attain, whose blessings those who count cannot enumerate, and whose due even the diligent cannot render.",
+      "contextNote": "Words attributed to Ali in the collection; not a statement of historical authorship certainty.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-002",
+      "work": "nahj",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 24,
+        "printedPage": "9",
+        "printedPart": "I",
+        "headingOrContext": "First sermon on creation",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 26
+        }
+      },
+      "title": "Knowing and affirming God",
+      "arabicDraft": "أول الدين معرفته وكمال معرفته التصديق به وكمال التصديق به توحيده وكمال توحيده الإخلاص له",
+      "englishDraft": "The beginning of religion is knowing Him; the perfection of knowing Him is affirming Him; the perfection of affirming Him is confessing His oneness; the perfection of confessing His oneness is sincerity toward Him.",
+      "contextNote": "Excerpt ends before the discussion of attributes and Abduh's historical explanatory note. It is not a full exposition of the sermon.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-003",
+      "work": "nahj",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 26,
+        "printedPage": "11",
+        "printedPart": "I",
+        "headingOrContext": "Description of Adam's creation",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 28
+        }
+      },
+      "title": "Human discernment",
+      "arabicDraft": "ثم نفخ فيها من روحه فمثلت إنسانا ذا أذهان يجيلها وفكر يتصرف بها وجوارح يختدمها وأدوات يقلبها ومعرفة يفرق بها بين الحق والباطل",
+      "englishDraft": "Then He breathed into it of His spirit, and it took shape as a human being with faculties of mind he could exercise, thoughts he could employ, limbs he could use, instruments he could manipulate, and knowledge by which he could distinguish truth from falsehood.",
+      "contextNote": "Religious cosmological account; no physical or scientific chronology asserted. The Arabic draft excludes numbered commentator note markers.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-004",
+      "work": "nahj",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 332,
+        "printedPage": "51",
+        "printedPart": "II",
+        "headingOrContext": "Letter to al-Ashtar on governance",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 334
+        }
+      },
+      "title": "Responsibility under public scrutiny",
+      "arabicDraft": "ثم اعلم يا مالك أني قد وجهتك إلى بلاد قد جرت عليها دول قبلك من عدل وجور وأن الناس ينظرون من أمورك في مثل ما كنت تنظر فيه من أمور الولاة قبلك ويقولون فيك ما كنت تقول فيهم",
+      "englishDraft": "Know, Malik, that I have sent you to a land over which governments have passed before you, both just and unjust. People will view your conduct as you viewed the conduct of the governors before you, and will say of you what you said of them.",
+      "contextNote": "Letter attributed to Ali, addressed to al-Ashtar; page 50 carries the heading. Modern numbering is not assumed from another edition.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-005",
+      "work": "nahj",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 332,
+        "printedPage": "51",
+        "printedPart": "II",
+        "headingOrContext": "Letter to al-Ashtar on governance",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 334
+        }
+      },
+      "title": "Mercy toward subjects",
+      "arabicDraft": "وأشعر قلبك الرحمة للرعية والمحبة لهم واللطف بهم ولا تكونن عليهم سبعا ضاريا تغتنم أكلهم فإنهم صنفان إما أخ لك في الدين أو نظير لك في الخلق",
+      "englishDraft": "Clothe your heart in mercy for your subjects, love for them and gentleness toward them. Do not be a ravenous beast over them, eager to devour them: they are of two kinds, either your brother in religion or your counterpart in creation.",
+      "contextNote": "A continuous excerpt from the attributed administrative letter. Translation takes 'ashʿir' as making an inner garment, rather than paraphrasing a modern translation.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-006",
+      "work": "nahj",
+      "unitType": "complete_saying",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 368,
+        "printedPage": "87",
+        "printedPart": "II",
+        "headingOrContext": "Selected maxims, following end of letters",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 370
+        }
+      },
+      "title": "Self-respect and restraint",
+      "arabicDraft": "أزرى بنفسه من استشعر الطمع ورضي بالذل من كشف عن ضره وهانت عليه نفسه من أمر عليها لسانه",
+      "englishDraft": "One who makes greed his inner garment belittles himself; one who exposes his distress accepts humiliation; and one who lets his tongue rule him holds himself cheap.",
+      "contextNote": "Complete printed saying after the repeated attribution formula; markers omitted, not canonical numbered by this audit.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-007",
+      "work": "nahj",
+      "unitType": "complete_saying",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 368,
+        "printedPage": "87",
+        "printedPart": "II",
+        "headingOrContext": "Selected maxims",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 370
+        }
+      },
+      "title": "Contentment and learning",
+      "arabicDraft": "نعم القرين الرضى والعلم وراثة كريمة والآداب حلل مجددة والفكر مرآة صافية",
+      "englishDraft": "Contentment is an excellent companion, knowledge a noble inheritance, cultivated manners robes renewed, and thought a clear mirror.",
+      "contextNote": "Complete printed saying after the attribution formula; Arabic spelling normalized without altering word sequence.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-008",
+      "work": "nahj",
+      "unitType": "complete_saying",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 369,
+        "printedPage": "88",
+        "printedPart": "II",
+        "headingOrContext": "Selected maxims",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 371
+        }
+      },
+      "title": "Worldly fortune",
+      "arabicDraft": "إذا أقبلت الدنيا على أحد أعارته محاسن غيره وإذا أدبرت عنه سلبته محاسن نفسه",
+      "englishDraft": "When worldly fortune comes toward someone, it lends him others' merits; when it turns away, it strips him of his own merits.",
+      "contextNote": "Complete printed saying; 'world' here is interpreted as worldly fortune.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-009",
+      "work": "nahj",
+      "unitType": "complete_saying",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 369,
+        "printedPage": "88",
+        "printedPart": "II",
+        "headingOrContext": "Selected maxims",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 371
+        }
+      },
+      "title": "Companionable conduct",
+      "arabicDraft": "خالطوا الناس مخالطة إن متم معها بكوا عليكم وإن عشتم حنوا إليكم",
+      "englishDraft": "Associate with people in such a manner that, if you die, they weep for you, and if you live, they yearn for you.",
+      "contextNote": "Complete printed saying. No canonical modern number assigned.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-010",
+      "work": "nahj",
+      "unitType": "complete_saying",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 369,
+        "printedPage": "88",
+        "printedPart": "II",
+        "headingOrContext": "Selected maxims",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 371
+        }
+      },
+      "title": "Power and forgiveness",
+      "arabicDraft": "إذا قدرت على عدوك فاجعل العفو عنه شكرا للقدرة عليه",
+      "englishDraft": "When you have power over your enemy, make pardoning him your gratitude for having that power.",
+      "contextNote": "Complete printed saying. No canonical modern number assigned.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-011",
+      "work": "nahj",
+      "unitType": "complete_saying",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 369,
+        "printedPage": "88",
+        "printedPart": "II",
+        "headingOrContext": "Selected maxims",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 371
+        }
+      },
+      "title": "Keeping friendships",
+      "arabicDraft": "أعجز الناس من عجز عن اكتساب الإخوان وأعجز منه من ضيع من ظفر به منهم",
+      "englishDraft": "The most incapable person is one unable to acquire friends; more incapable still is one who loses those he has gained.",
+      "contextNote": "Complete printed saying. 'Brothers' is rendered as friends in context.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-012",
+      "work": "nahj",
+      "unitType": "complete_saying",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 369,
+        "printedPage": "88",
+        "printedPart": "II",
+        "headingOrContext": "Selected maxims",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 371
+        }
+      },
+      "title": "Gratitude for blessings",
+      "arabicDraft": "إذا وصلت إليكم أطراف النعم فلا تنفروا أقصاها بقلة الشكر",
+      "englishDraft": "When the first reaches of blessings come to you, do not drive away their furthest reaches through lack of gratitude.",
+      "contextNote": "Complete printed saying; a deliberately close rendering of the metaphor; review for idiomatic English.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-013",
+      "work": "nahj",
+      "unitType": "complete_saying",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 369,
+        "printedPage": "88",
+        "printedPart": "II",
+        "headingOrContext": "Selected maxims",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 371
+        }
+      },
+      "title": "Kinship and other helpers",
+      "arabicDraft": "من ضيعه الأقرب أتيح له الأبعد",
+      "englishDraft": "When those nearer neglect someone, those farther away are made available to him.",
+      "contextNote": "Complete printed saying; 'nearer' and 'farther' retain the comparative wording and can refer to kinship.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-014",
+      "work": "nahj",
+      "unitType": "complete_saying",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 369,
+        "printedPage": "88",
+        "printedPart": "II",
+        "headingOrContext": "Selected maxims",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 371
+        }
+      },
+      "title": "Limits of blame",
+      "arabicDraft": "ما كل مفتون يعاتب",
+      "englishDraft": "Not everyone caught in a trial is to be reproached.",
+      "contextNote": "Complete printed saying. The historical note discusses people drawn into tribulation involuntarily; not silently inserted into the base text.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-015",
+      "work": "nahj",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 371,
+        "printedPage": "90",
+        "printedPart": "II",
+        "headingOrContext": "Response concerning faith",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 373
+        }
+      },
+      "title": "Four supports of faith",
+      "arabicDraft": "الإيمان على أربع دعائم على الصبر واليقين والعدل والجهاد",
+      "englishDraft": "Faith rests on four supports: patience, certainty, justice and striving.",
+      "contextNote": "Opening clause of a much longer attributed response; the remaining branches are not included. Jihad retains a broad lexical rendering here; later clauses must be reviewed in context.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-016",
+      "work": "nahj",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 284,
+        "printedPage": "3",
+        "printedPart": "II",
+        "headingOrContext": "Letter to Shurayh the judge",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 286
+        }
+      },
+      "title": "Honest purchase",
+      "arabicDraft": "فانظر يا شريح لا تكون ابتعت هذه الدار من غير مالك أو نقدت الثمن من غير حلالك فإذا أنت قد خسرت دار الدنيا ودار الآخرة",
+      "englishDraft": "Take care, Shurayh, that you have not purchased this house with money not yours, or paid the price from something not lawfully yours; then you would have lost both the abode of this world and the abode of the hereafter.",
+      "contextNote": "Excerpt from the reported admonition about a house purchase. The surrounding letter and commentary are not silently included.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-017",
+      "work": "nahj",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 324,
+        "printedPage": "43",
+        "printedPart": "II",
+        "headingOrContext": "Letter to Uthman ibn Hunayf",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 326
+        }
+      },
+      "title": "Exclusion from a banquet",
+      "arabicDraft": "وما ظننت أنك تجيب إلى طعام قوم عائلهم مجفو وغنيهم مدعو",
+      "englishDraft": "I did not think you would accept a meal from people whose needy are turned away and whose wealthy are invited.",
+      "contextNote": "Attributed reproach in a letter to a governor. The source print includes a note marker after majfuww; it is omitted from the base excerpt.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-018",
+      "work": "nahj",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 325,
+        "printedPage": "44",
+        "printedPart": "II",
+        "headingOrContext": "Letter to Uthman ibn Hunayf",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 327
+        }
+      },
+      "title": "Sharing hardship",
+      "arabicDraft": "أأقنع من نفسي بأن يقال أمير المؤمنين ولا أشاركهم في مكاره الدهر أو أكون أسوة لهم في جشوبة العيش",
+      "englishDraft": "Should I be satisfied with myself merely because I am called Commander of the Faithful, while I neither share their hardships of time nor set them an example in the roughness of life?",
+      "contextNote": "Selected rhetorical question; do not turn it into a claim about the specific historical circumstances of every resident.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-019",
+      "work": "nahj",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 330,
+        "printedPage": "49",
+        "printedPart": "II",
+        "headingOrContext": "Letter to tax collectors",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 332
+        }
+      },
+      "title": "Stewards of public needs",
+      "arabicDraft": "فأنصفوا الناس من أنفسكم واصبروا لحوائجهم فإنكم خزان الرعية ووكلاء الأمة وسفراء الأئمة",
+      "englishDraft": "Deal fairly with the people, even against yourselves, and be patient with their needs, for you are the subjects' treasurers, the community's agents, and the leaders' envoys.",
+      "contextNote": "Continuous portion of the letter to revenue collectors; kharaj is historical land/revenue taxation, not a modern tax-law prescription.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-020",
+      "work": "nahj",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 330,
+        "printedPage": "49",
+        "printedPart": "II",
+        "headingOrContext": "Letter to tax collectors",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 332
+        }
+      },
+      "title": "Restraint in revenue collection",
+      "arabicDraft": "ولا تبيعن للناس في الخراج كسوة شتاء ولا صيف ولا دابة يعتملون عليها ولا عبدا ولا تضربن أحدا سوطا لمكان درهم",
+      "englishDraft": "Do not sell people's winter or summer clothing for land tax, nor an animal they use for work, nor an enslaved person; and do not strike anyone with a lash on account of a dirham.",
+      "contextNote": "The historical reference to enslaved persons is retained; this is a bounded excerpt, not a modern legal or ethical endorsement.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-021",
+      "work": "nahj",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 331,
+        "printedPage": "50",
+        "printedPart": "II",
+        "headingOrContext": "Letter to governors on prayer times",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 333
+        }
+      },
+      "title": "Consideration in congregational prayer",
+      "arabicDraft": "وصلوا بهم صلاة أضعفهم ولا تكونوا فتانين",
+      "englishDraft": "Lead them in prayer at the level of the weakest among them, and do not put them to trial.",
+      "contextNote": "The concluding instruction of the letter; Abduh's historical note clarifies the burden of excessive length. The explanatory note is not part of the base text.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-022",
+      "work": "nahj",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 333,
+        "printedPage": "52",
+        "printedPart": "II",
+        "headingOrContext": "Letter to al-Ashtar on governance",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 335
+        }
+      },
+      "title": "Justice and public satisfaction",
+      "arabicDraft": "وليكن أحب الأمور إليك أوسطها في الحق وأعمها في العدل وأجمعها لرضى الرعية",
+      "englishDraft": "Let the affairs dearest to you be those most balanced in truth, broadest in justice, and most inclusive of the subjects' satisfaction.",
+      "contextNote": "Excerpt from the administrative letter with the following contrast between the common people and elites omitted, not presented as the full argument.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-023",
+      "work": "nahj",
+      "unitType": "complete_saying",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 387,
+        "printedPage": "106",
+        "printedPart": "II",
+        "headingOrContext": "Selected maxims",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 389
+        }
+      },
+      "title": "Fasting and intention",
+      "arabicDraft": "كم من صائم ليس له من صيامه إلا الظمأ وكم من قائم ليس له من قيامه إلا السهر والعناء حبذا نوم الأكياس وإفطارهم",
+      "englishDraft": "How many who fast gain nothing from their fasting but thirst, and how many who stand in prayer gain nothing from their standing but sleeplessness and hardship. How good are the wise people's sleep and their breaking of the fast.",
+      "contextNote": "Complete printed saying; the final contrast is preserved, not generalized into a prohibition on fasting or prayer.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-024",
+      "work": "nahj",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 387,
+        "printedPage": "106",
+        "printedPart": "II",
+        "headingOrContext": "Address to Kumayl ibn Ziyad",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 389
+        }
+      },
+      "title": "Knowledge and wealth",
+      "arabicDraft": "يا كميل العلم خير من المال العلم يحرسك وأنت تحرس المال المال تنقصه النفقة والعلم يزكو على الإنفاق وصنيع المال يزول بزواله",
+      "englishDraft": "Kumayl, knowledge is better than wealth. Knowledge guards you, while you guard wealth. Spending diminishes wealth, but knowledge grows through expenditure; the good done by wealth vanishes when it vanishes.",
+      "contextNote": "Selected continuous segment from a longer address; the translation of saniʿ/ṣanīʿ merits independent philological review.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-nahj-025",
+      "work": "nahj",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "nahj-abduh-1885-a",
+        "pdfPage": 27,
+        "printedPage": "12",
+        "printedPart": "I",
+        "headingOrContext": "First sermon, continuation on prophets",
+        "parallelScan": {
+          "sourceId": "nahj-abduh-1885-b",
+          "pdfPage": 29
+        }
+      },
+      "title": "Continuity of revelation",
+      "arabicDraft": "ولم يخل سبحانه خلقه من نبي مرسل أو كتاب منزل أو حجة لازمة أو محجة قائمة",
+      "englishDraft": "Glory be to Him: He did not leave His creation without a sent prophet, a revealed book, a binding proof, or an established clear path.",
+      "contextNote": "Theological affirmation in the attributed first sermon. No modern canonical number or historical proof is inferred.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": true,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-001",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 545,
+        "printedPage": "4",
+        "headingOrContext": "Ibn Hisham's editorial preface"
+      },
+      "title": "Editorial starting point",
+      "arabicDraft": "وأنا إن شاء الله مبتدئ هذا الكتاب بذكر إسماعيل بن إبراهيم ومن ولد رسول الله صلعم من ولده",
+      "englishDraft": "God willing, I shall begin this book by mentioning Ishmael son of Abraham, and those among his descendants from whom the Messenger of God (peace be upon him) was born.",
+      "contextNote": "Ibn Hisham speaks in his own editorial voice. This is not the full genealogy or a historical verification of ancestry.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-002",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 545,
+        "printedPage": "4",
+        "headingOrContext": "Ibn Hisham's editorial preface"
+      },
+      "title": "Selective recension",
+      "arabicDraft": "وتارك بعض ما ذكر ابن إسحاق في هذا الكتاب مما ليس لرسول الله صلعم فيه ذكر وما نزل فيه من القرآن شيء",
+      "englishDraft": "I will omit some of what Ibn Ishaq mentioned in this book, in which there is no mention of the Messenger of God (peace be upon him) and concerning which nothing of the Quran was revealed.",
+      "contextNote": "Excerpt from the stated editorial method, not a complete description of every criterion; the recension explicitly edits Ibn Ishaq.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-003",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 463,
+        "printedPage": "86",
+        "headingOrContext": "Hilf al-Fudul account"
+      },
+      "title": "Remembering a covenant",
+      "arabicDraft": "لقد شهدت في دار عبد الله ابن جدعان حلفا ما أحب أن لي به حمر النعم لو أدعى به في الإسلام لأجبت",
+      "englishDraft": "I witnessed an alliance in the house of Abd Allah ibn Judʿan, in exchange for which I would not wish to have red camels; if I were summoned to it in Islam, I would respond.",
+      "contextNote": "Attributed speech in Ibn Ishaq's transmitted report; red camels signify valuable property, not a literal market price.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-004",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 430,
+        "printedPage": "119",
+        "headingOrContext": "Marriage to Khadija"
+      },
+      "title": "Khadija's commerce",
+      "arabicDraft": "وكانت خديجة ابنة خويلد امرأة تاجرة ذات شرف ومال تستأجر الرجال في مالها وتضاربهم إياه بشيء تجعله لهم وكانت قريش قوما تجارا",
+      "englishDraft": "Khadija daughter of Khuwaylid was a woman engaged in trade, of standing and wealth. She employed men with her capital and entrusted it to them in partnership for a share she assigned to them; Quraysh were a trading people.",
+      "contextNote": "Ibn Ishaq's narrative about Khadija. The commercial term mudāraba denotes a profit-sharing arrangement; not a modern contractual classification.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-005",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 424,
+        "printedPage": "125",
+        "headingOrContext": "Rebuilding of the Kaaba"
+      },
+      "title": "A shared solution",
+      "arabicDraft": "ثم قال لتأخذ كل قبيلة بناحية من الثوب ثم ارفعوه جميعا ففعلوا حتى إذا بلغوا به موضعه وضعه هو بيده وبنى عليه",
+      "englishDraft": "Then he said, 'Let each clan take one side of the cloth, then lift it together.' They did so until they brought it to its place; he set it there with his own hand, and built above it.",
+      "contextNote": "Narrative of placing the corner stone; the excerpt deliberately does not claim an independently authenticated event.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-006",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 398,
+        "printedPage": "151",
+        "headingOrContext": "True dreams"
+      },
+      "title": "Dreams and solitude",
+      "arabicDraft": "لا يرى رسول الله صلعم رؤيا في منامه إلا جاءت كفلق الصبح قالت وحبب الله إليه الخلوة فلم يكن شيء أحب إليه من أن يخلو وحده",
+      "englishDraft": "The Messenger of God (peace be upon him) would see no dream in sleep but that it came like daybreak. She said: God made solitude dear to him, and nothing was dearer to him than being alone.",
+      "contextNote": "A report attributed through Urwa to Aisha in the recension; this is the religious account, not independently verified experience.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-007",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 397,
+        "printedPage": "152",
+        "headingOrContext": "Beginning of Gabriel's descent"
+      },
+      "title": "Feeding the poor at Hira",
+      "arabicDraft": "فكان رسول الله صلعم يجاور ذلك الشهر من كل سنة يطعم من جاءه من المساكين",
+      "englishDraft": "The Messenger of God (peace be upon him) would spend that month in retreat each year, feeding whichever of the poor came to him.",
+      "contextNote": "Within the report transmitted by Wahb ibn Kaysan from Ubayd; the excerpt does not assign a Gregorian date.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-008",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 396,
+        "printedPage": "153",
+        "headingOrContext": "Beginning of Gabriel's descent"
+      },
+      "title": "Khadija's response",
+      "arabicDraft": "أبشر يا ابن عم واثبت فوالذي نفس خديجة بيده إني لأرجو أن تكون نبي هذه الأمة",
+      "englishDraft": "Take heart, cousin, and stand firm. By Him in whose hand is Khadija's soul, I hope that you are the prophet of this community.",
+      "contextNote": "Khadija's speech as reported in the narrative; the expression of hope is retained.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-009",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 396,
+        "printedPage": "153",
+        "headingOrContext": "Beginning of Gabriel's descent"
+      },
+      "title": "Waraqa and earlier scriptures",
+      "arabicDraft": "وكان ورقة قد تنصر وقرأ الكتب وسمع من أهل التوراة والإنجيل",
+      "englishDraft": "Waraqa had become a Christian, had read the books, and had heard from the people of the Torah and the Gospel.",
+      "contextNote": "The recension's characterization of Waraqa ibn Nawfal; not an independent account of his training.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-010",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 341,
+        "printedPage": "208",
+        "headingOrContext": "First migration to Abyssinia"
+      },
+      "title": "Seeking a just refuge",
+      "arabicDraft": "لو خرجتم إلى أرض الحبشة فإن بها ملكا لا يظلم عنده أحد وهي أرض صدق حتى يجعل الله لكم فرجا مما أنتم فيه",
+      "englishDraft": "If you were to go to the land of Abyssinia, there is a king there under whom no one is wronged. It is a land of truthfulness, until God gives you relief from what you are enduring.",
+      "contextNote": "Attributed recommendation in Ibn Ishaq's first migration narrative; historical geography and modern national boundaries are distinct.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-011",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 330,
+        "printedPage": "219",
+        "headingOrContext": "Audience before the Negus"
+      },
+      "title": "Moral duties in Jaʿfar's account",
+      "arabicDraft": "وأمرنا بصدق الحديث وأداء الأمانة وصلة الرحم وحسن الجوار والكف عن المحارم والدماء ونهانا عن الفواحش وقول الزور وأكل مال اليتيم وقذف المحصنات",
+      "englishDraft": "He commanded us to speak truthfully, discharge trusts, maintain kinship ties, treat neighbors well, and refrain from forbidden acts and bloodshed. He forbade indecent deeds, false speech, consuming an orphan's property, and slandering chaste women.",
+      "contextNote": "A selected continuous portion of a speech attributed to Jaʿfar ibn Abi Talib before the Negus; not the complete speech.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-012",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 329,
+        "printedPage": "220",
+        "headingOrContext": "Migrants' statement about Jesus before the Negus"
+      },
+      "title": "Jesus in the migrants' account",
+      "arabicDraft": "هو عبد الله ورسوله وروحه وكلمته ألقاها إلى مريم العذراء البتول",
+      "englishDraft": "He is God's servant, His messenger, His spirit and His word, which He cast to Mary, the virgin, the chaste one.",
+      "contextNote": "Jaʿfar's reported formulation of an Islamic belief; not presented as a Christian creed or as an independent historical quotation.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-013",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1859-pt2",
+        "pdfPage": 65,
+        "printedPage": "948",
+        "headingOrContext": "Farewell pilgrimage sermon"
+      },
+      "title": "Protection of life and property",
+      "arabicDraft": "أيها الناس إن دماءكم وأموالكم عليكم حرام إلى أن تلقوا ربكم كحرمة يومكم هذا وكحرمة شهركم هذا",
+      "englishDraft": "People, your blood and property are inviolable to one another until you meet your Lord, as inviolable as this day of yours and this month of yours.",
+      "contextNote": "Selected excerpt from the farewell sermon in Ibn Ishaq's recension; not a claim that every version of the speech is identical.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-014",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1859-pt2",
+        "pdfPage": 65,
+        "printedPage": "948",
+        "headingOrContext": "Farewell pilgrimage sermon"
+      },
+      "title": "Returning trusts and forbidding usury",
+      "arabicDraft": "فمن كانت عنده أمانة فليؤدها إلى من ائتمنه عليها وإن كل ربا موضوع ولكن لكم رؤوس أموالكم لا تظلمون ولا تظلمون",
+      "englishDraft": "Whoever holds something in trust must return it to the one who entrusted it to him. All usury is set aside, but your principal sums are yours: neither do wrong nor suffer wrong.",
+      "contextNote": "A contiguous section of the same sermon; the pair of verbs has active/passive vocalization in print. No claim about modern financial products.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-015",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1859-pt2",
+        "pdfPage": 64,
+        "printedPage": "949",
+        "headingOrContext": "Farewell pilgrimage sermon"
+      },
+      "title": "Consent to surrender property",
+      "arabicDraft": "فلا يحل لامرئ من أخيه إلا ما أعطاه عن طيب نفس منه فلا تظلمن أنفسكم",
+      "englishDraft": "Thus nothing belonging to a man's brother is lawful for him except what that brother freely gives; so do not wrong yourselves.",
+      "contextNote": "Selected sentence from the sermon, not the entire speech. Other passages on this printed page are omitted rather than silently presented as part of the excerpt.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-016",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 447,
+        "printedPage": "102",
+        "headingOrContext": "Birth and nursing of Muhammad"
+      },
+      "title": "Traditional birth date",
+      "arabicDraft": "قال ابن إسحاق ولد رسول الله صلعم يوم الاثنين لثنتي عشرة ليلة مضت من شهر ربيع الأول عام الفيل",
+      "englishDraft": "Ibn Ishaq said: The Messenger of God (peace be upon him) was born on Monday, after twelve nights had passed in the month of Rabiʿ al-Awwal, in the Year of the Elephant.",
+      "contextNote": "Date according to Ibn Ishaq's transmitted tradition; the audit does not establish a Gregorian date or reconcile competing birth traditions.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-017",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 446,
+        "printedPage": "103",
+        "headingOrContext": "Birth and nursing of Muhammad"
+      },
+      "title": "Halima the wet nurse",
+      "arabicDraft": "فاسترضع له امرأة من بني سعد بن بكر يقال لها حليمة بنت أبي ذؤيب",
+      "englishDraft": "A woman from Banu Saʿd ibn Bakr, called Halima daughter of Abu Dhuʾayb, was engaged to nurse him.",
+      "contextNote": "Selected introductory clause; the extended genealogy immediately following is not included.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-018",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 208,
+        "printedPage": "341",
+        "headingOrContext": "Document between Emigrants and Helpers and accord with Jews"
+      },
+      "title": "The agreement at Medina",
+      "arabicDraft": "وكتب رسول الله صلعم كتابا بين المهاجرين والأنصار وادع فيه يهود وعاهدهم وأقرهم على دينهم وأموالهم واشترط عليهم وشرط لهم",
+      "englishDraft": "The Messenger of God (peace be upon him) drew up a document between the Emigrants and the Helpers, in which he made peace with Jews and entered into a covenant with them, confirmed them in their religion and property, laid conditions upon them and made stipulations for them.",
+      "contextNote": "Ibn Ishaq's narrative introduction to the transmitted document. Not a claim that the document has been independently authenticated or that it governed every community.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-019",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 207,
+        "printedPage": "342",
+        "headingOrContext": "Document between Emigrants and Helpers and accord with Jews"
+      },
+      "title": "Religious identities under the agreement",
+      "arabicDraft": "وأن يهود بني عوف أمة مع المؤمنين لليهود دينهم وللمسلمين دينهم مواليهم وأنفسهم إلا من ظلم أو أثم فإنه لا يوتغ إلا نفسه وأهل بيته",
+      "englishDraft": "The Jews of Banu Awf are a community with the believers: the Jews have their religion and the Muslims have theirs, their clients and themselves, except one who commits injustice or sin, for he brings ruin only upon himself and his household.",
+      "contextNote": "A specific clause of the transmitted Medina document, with its qualification retained; not a claim about all Jewish-Muslim relations. The term umma requires cross-edition and specialist review.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-020",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 206,
+        "printedPage": "343",
+        "headingOrContext": "Document between Emigrants and Helpers and accord with Jews"
+      },
+      "title": "Counsel and aid to the wronged",
+      "arabicDraft": "وأن بينهم النصح والنصيحة والبر دون الإثم وأنه لم يأثم امرؤ بحليفه وأن النصر للمظلوم",
+      "englishDraft": "Between them there shall be sincere counsel and advice, righteousness rather than sin; a person is not guilty on account of his ally, and aid belongs to the wronged.",
+      "contextNote": "Continuous clauses from the transmitted document; full surrounding agreement contains additional obligations, not reproduced in this excerpt.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-021",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 205,
+        "printedPage": "344",
+        "headingOrContext": "Brotherhood between Emigrants and Helpers"
+      },
+      "title": "Pairing companions",
+      "arabicDraft": "وآخى رسول الله صلعم بين أصحابه من المهاجرين والأنصار فقال فيما بلغني ونعوذ بالله أن نقول عليه ما لم يقل تآخوا في الله أخوين أخوين",
+      "englishDraft": "The Messenger of God (peace be upon him) established bonds of brotherhood among his companions, the Emigrants and the Helpers. He said, as it has reached me—and we seek refuge in God from attributing to him what he did not say—'Become brothers in God, two by two.'",
+      "contextNote": "The narrator's explicit qualification of the report is included; it is not treated as independently authenticated speech.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-022",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1858-pt1",
+        "pdfPage": 202,
+        "printedPage": "347",
+        "headingOrContext": "Beginning of the call to prayer"
+      },
+      "title": "Bilal's voice",
+      "arabicDraft": "إنها لرؤيا حق إن شاء الله فقم مع بلال فألقها عليه فليؤذن بها فإنه أندى صوتا منك",
+      "englishDraft": "It is indeed a true vision, God willing. Go with Bilal and convey it to him, so that he may give the call with it, for his voice carries better than yours.",
+      "contextNote": "Attributed response in the account of Abd Allah ibn Zayd's vision. This is an excerpt of the narrative about the call to prayer, not a universal ruling on ritual details.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-023",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1859-pt2",
+        "pdfPage": 35,
+        "printedPage": "998",
+        "headingOrContext": "Account of delegation under Alqama ibn Mujazziz"
+      },
+      "title": "Limits on obedience",
+      "arabicDraft": "من أمركم منهم بمعصية فلا تطيعوه",
+      "englishDraft": "Whoever among them commands you to disobey [God], do not obey him.",
+      "contextNote": "Single sentence attributed to Muhammad in a report about orders from a delegated leader; no generalization beyond its stated context.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-024",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1859-pt2",
+        "pdfPage": 29,
+        "printedPage": "1004",
+        "headingOrContext": "Account of Muhammad's wives, entry on Zaynab bint Khuzayma"
+      },
+      "title": "Mother of the poor",
+      "arabicDraft": "وكانت تسمى أم المساكين لرحمتها إياهم ورقتها عليهم",
+      "englishDraft": "She was called the Mother of the Poor because of her mercy toward them and her tenderness toward them.",
+      "contextNote": "The preceding lines identify Zaynab daughter of Khuzayma. This selected biographical phrase is not the full marriage account.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    },
+    {
+      "id": "aus143-sira-025",
+      "work": "sira",
+      "unitType": "curated_contiguous_excerpt",
+      "locator": {
+        "sourceId": "sira-wustenfeld-1859-pt2",
+        "pdfPage": 27,
+        "printedPage": "1006",
+        "headingOrContext": "Muhammad's illness and address"
+      },
+      "title": "Companionship with Abu Bakr",
+      "arabicDraft": "فإني لو كنت متخذا من العباد خليلا لاتخذت أبا بكر خليلا ولكن صحبة وإخاء إيمان حتى يجمع الله بيننا عنده",
+      "englishDraft": "Were I to take an intimate friend from among God's servants, I would take Abu Bakr as that friend; but there is companionship and brotherhood of faith until God gathers us together with Him.",
+      "contextNote": "Ibn Ishaq reports this statement during the illness narrative; do not infer historical certainty or import a modern hadith text.",
+      "verification": {
+        "visualFirstPass": true,
+        "sameEditionSecondScan": false,
+        "independentArabicReviewer": false,
+        "independentEnglishReviewer": false,
+        "canonicalAlignment": false,
+        "allowIngest": false
+      }
+    }
+  ]
+}
