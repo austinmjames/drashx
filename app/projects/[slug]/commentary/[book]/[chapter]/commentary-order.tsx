@@ -209,7 +209,7 @@ export function CommentaryOrder({ empty, items, verse, targetReference, canEdit,
       <AddAction ref={add} inert={Boolean(draft)} data-commentary-add title={ids.length ? "Add a note after the existing commentary" : undefined}
         label="Add commentary" className="ms-auto shrink-0" disabled={saving} onClick={event => addAt(gaps[ids.length], event.currentTarget)}/>
     </div>{empty}</>}
-    <div ref={list} inert={Boolean(draft)} aria-label="Commentary notes" aria-busy={saving} className={canAdd ? "grid min-w-0" : "grid min-w-0 gap-3"}>
+    <div ref={list} inert={Boolean(draft)} role="group" aria-label="Commentary notes" aria-busy={saving} className={canAdd ? "grid min-w-0" : "grid min-w-0 gap-3"}>
       {canAdd && ids.length > 0 && <CommentaryInsertButton index={0} count={ids.length} placement={gaps[0]} saving={saving} onInsert={addAt} />}
       {ids.map((id, index) => <Fragment key={id}>
         <div data-commentary-order-item={id} className="min-w-0">{byId.get(id)}</div>

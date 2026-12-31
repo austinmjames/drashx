@@ -1,17 +1,24 @@
 import assert from "node:assert/strict";
-import {decodeNote,decodeNoteList,validNote,noteLimits,newNote,noteChanged,finishedNote,noteNearness} from "../lib/research-notebook";
-import {notePlaces} from "../lib/note-places";
+import {decodeNote,decodeNoteList,decodeShelf,validNote,validNotebook,noteLimits,newNote,noteChanged,finishedNote,noteNearness} from "../lib/research-notebook";
+import {notPassages,notePlaces,placedNote} from "../lib/note-places";
 import {readerBookName} from "../lib/reader-names";
 import {quranSurahsByOsis} from "../lib/quran-reference";
 import {ALL_BOOKS} from "./catalog";
 import {analyticsPage} from "../lib/analytics-tag";
 import {nonIndexableRoutes} from "../lib/indexing-routes";
-const value={notebook:"Job",title:"Background",reference:"Job 1:1",body:"בְּרֵאשִׁית Ἐν ἀρχῇ"};
-const row={...value,id:"16100000-0000-4000-8000-000000000101",revision:1,updated_at:"2026-12-28T19:00:00Z",user_id:"another id"};
+const value={notebook_id:null,title:"Background",reference:"Job 1:1",source:"Rashi on Job",body:"בְּרֵאשִׁית Ἐν ἀρχῇ"};
+const row={...value,notebook:"My notes",id:"16100000-0000-4000-8000-000000000101",revision:1,updated_at:"2026-12-28T19:00:00Z",user_id:"another id"};
 assert(validNote(value));assert(!validNote({...value,title:"  "}));assert(!validNote({...value,body:"\0"}));assert(!validNote({...value,body:"a".repeat(noteLimits.body+1)}));
 assert.equal(decodeNote(row)?.body,value.body);assert.equal(decodeNote({...row,revision:0}),null);
 const summary=decodeNoteList([row]);assert(summary&&!("body" in summary[0])&&!("user_id" in summary[0]));
 assert.equal(decodeNoteList(Array(32).fill(row)),null);assert.equal(decodeNoteList([null]),null);
+const container={id:row.id,title:"Job",description:"",notes:2};
+assert(validNote({...value,notebook_id:row.id}));assert(!validNote({...value,notebook_id:"Job"}));assert(!validNote({...value,source:"a".repeat(noteLimits.source+1)}));assert(!validNotebook({title:" ",description:""}));
+// A notebook is a container: nothing about passages or sources gets through (AUS-300).
+assert.deepEqual(decodeShelf({unfiled:1,notebooks:[{...container,reference:"Job 1:1",source:"x"}]}),{unfiled:1,notebooks:[container]});assert.equal(decodeShelf({unfiled:1,notebooks:[{...container,id:"x"}]}),null);assert.equal(decodeShelf(null),null);
+// Older notes kept a source with the passage. Each opens in its own field, and nothing is dropped.
+assert.deepEqual(notPassages("Job 1:1; Graetz, volume 6; Gen 2:3-5"),["Graetz, volume 6"]);assert.deepEqual(notPassages(""),[]);assert.deepEqual(notPassages("Job"),[]);
+assert.deepEqual(placedNote({reference:"Job 1:1; Graetz, volume 6",source:""}),{reference:"Job 1:1",source:"Graetz, volume 6"});assert.deepEqual(placedNote({reference:"Graetz",source:"Rashi"}),{reference:"Graetz",source:"Rashi"});assert.deepEqual(placedNote({reference:"Gen 2:3; Job 1:1",source:""}),{reference:"Gen 2:3; Job 1:1",source:""});
 assert.equal(analyticsPage("/account/notebooks"),null);assert(nonIndexableRoutes.includes("/account"));
 const surah=(osis:string)=>quranSurahsByOsis.get(osis)?.number??1;
 // Notes find their verse by the passage written on them, in the names the reader shows (AUS-296).
