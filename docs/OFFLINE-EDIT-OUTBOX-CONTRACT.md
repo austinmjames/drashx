@@ -1,0 +1,104 @@
+# AUS-272 Phase 2 — local encrypted outbox foundation
+
+Phase 1 public offline reading already exists and remains untouched. This
+2.0 backlog slice adds local primitives only, no UI, feature activation,
+network write, database migration, background sync, provider or billing
+change. Do not wire it into production until its server protocol and UX are
+reviewed and all independent QA passes.
+
+## Trusted-device opt-in and threat model
+
+- Explicit opt-in on a trusted device, no private content saved by default.
+  Confirm account/project while online before first enabling or downloading
+  an editable snapshot. Offline edits are never authentication or permission
+  evidence. After reconnection re-check actual current session, legal
+  acceptance, project membership, role, Pro entitlement and source/edition
+  availability before any write. Unauthorized writes fail closed.
+- `lib/offline-edit-vault.ts` uses browser Web Crypto, a 16-byte random salt,
+  PBKDF2-HMAC-SHA-256 at 600,000 iterations (version 1), AES-256-GCM with fresh
+  random 96-bit nonce, 128-bit authentication tag and associated data bound
+  to vault/version/account/project/snapshot tag. A separate device unlock
+  passphrase (15–256 Unicode code points; recommend a long random phrase) is
+  never stored/transmitted; do not reuse a DrashX login password. Derive a
+  nonextractable key and keep only in memory while unlocked. No cloud key
+  recovery. If the scheme changes, version explicitly; don't silently
+  downgrade. Sources: [Web Crypto specification](https://www.w3.org/TR/webcrypto-1/)
+  and [OWASP password-storage guidance](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+- This protects locked data at rest; it does **not** protect an unlocked
+  session, compromised browser/device, same-origin XSS, malicious extensions
+  or weak passphrase. Browser clearing, eviction and lost passphrases can
+  cause data loss. No guarantee of secure physical disk erasure. Display
+  these limits in plain language, no claim of end-to-end encrypted cloud
+  sync. No local raw account/project ID, private text, key, auth session or
+  token in persistent envelope metadata. Account/project scope exists only
+  in the authenticated ciphertext and associated data at operation time.
+- Keep encrypted private DB distinct from public reader cache and worker.
+  Never have a service worker register/cache private HTML, RSC, API,
+  draft, signup/login, cookie or token responses; do not send decrypted
+  drafts to analytics, logs, search, URLs, or third parties. Explicitly lock
+  on sign-out, account switch, tab close/visibility or timeout according to
+  reviewed UX. Sign-out should not silently erase unsynced edits; warn and
+  offer export/discard or lock them for the same account with device unlock.
+  Clear in-memory keys/drafts, prevent late saves, require account scope and
+  unlock again. Account deletion and explicit removal must offer a reliable
+  local purge, including a deliberate recovery path for corrupt vaults.
+
+## Local state contract
+
+`lib/offline-edit-outbox.ts` validates exact scope and target, UUID operation
+ID and SHA-256 revision label, a bounded opaque serialized editor payload
+(160,000 UTF-8 bytes, no surrogate corruption), max 100 operations/4 MB per
+account/project vault. The caller must build payload from the existing
+editor content schema only (no token/session, private route, arbitrary
+metadata). Preserve original text, rich document JSON and footnotes bytes
+for server-side validation; do not parse/render unknown payload as HTML.
+
+- One outstanding operation per distinct canonical target. Existing
+  commentary target uses actual entry ID; new commentary uses a stable
+  logical draft UUID so more than one note per verse is possible. Translation
+  target includes the exact editable edition. Server independently validates
+  canonical verse, range, project, actor and edition. Creation uses a
+  server-issued absence/base revision token for the authorized draft target.
+- A not-yet-sent edit can be replaced with a fresh operation ID and same
+  baseline. Persist `inflight` atomically **before** sending. After timeout,
+  disconnect or ambiguous HTTP response, retry exact ID + immutable payload
+  and base revision; don't generate a new ID or overwrite an in-flight one.
+  One request at a time per vault; cross-tab CAS before every state transition.
+- Only accept exact, committed, authenticated receipt bound to op ID, target,
+  expected base revision and SHA-256 payload digest, plus resulting revision.
+  Do not clear on generic success, redirect, unparseable response or timeout.
+  Conflict and denied/blocked retain data and do not automatically retry.
+  Compare latest authorized server history side by side; explicit
+  human-reviewed resolution creates a fresh operation with new baseline,
+  never overwrites automatically. Blocked access does not bypass permissions.
+- The existing checked-translation save and chapter history logic can be
+  building blocks, but **there is no server outbox receipt/CAS API yet**.
+  Next slice must add a private immutable op receipt with actor/project/
+  target/base/digest uniqueness, lock/recheck current authorization and
+  atomic checked save+receipt. Repeat exact request returns exact receipt;
+  changed payload/target fails; conflict and permission denial cannot
+  overwrite or leak server data. Ensure atomicity under concurrent saves,
+  membership removal and publication changes. Do not expose service keys
+  or automate writes from the worker. Use same-origin authenticated endpoint,
+  bounded request, and explicit approved sync feature switch.
+- `lib/offline-edit-storage.ts` opens separate private IndexedDB only on
+  explicit opt-in, stores ciphertext envelopes only and uses transactional
+  compare-and-swap by random snapshot tag. No overwrite or deletion after a
+  stale read even across tabs. Report success only on transaction completion.
+  On quota/blocked/corrupt/unavailable, keep previous ciphertext and unpersisted
+  plaintext only in current unlocked view; show storage/error status and
+  allow safe explicit export, never silently drop draft. Avoid silent
+  eviction: check aggregate device capacity and per-device vault count in UI,
+  since browsers enforce overall storage limits.
+
+## Required next QA
+
+Pure queue and encryption tests plus actual Chromium IndexedDB CAS, stale
+deletion, scope isolation and cleanup. These are primitives; not a substitute
+for end-to-end protected app QA. Before UI handoff, finish server exact
+checked-save/receipt contract and synthetic rollback/concurrency tests.
+Then test 320/390/1280, Safari/iOS storage and offline install/reconnect,
+sign-out and account switching, stale revision conflict/history and resolution,
+network response lost after commit, membership revoked, quota/corruption,
+fresh restart and wrong passphrase, and confirm worker/network/cache never
+contain decrypted private data. Keep 2.0 disabled until approved.
