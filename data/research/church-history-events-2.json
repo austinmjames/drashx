@@ -1,0 +1,1949 @@
+{
+ "sources": {
+  "arnold-1913": {
+   "title": "The Preaching of Islam",
+   "author": "T. W. Arnold",
+   "year": 1913,
+   "url": "https://www.gutenberg.org/ebooks/66960",
+   "license": "Public domain in the United States",
+   "standpoint": "British academic history of how Islam spread"
+  },
+  "kurtz-2": {
+   "title": "Church History, Volume 2",
+   "author": "J. H. Kurtz",
+   "year": 1889,
+   "url": "https://www.gutenberg.org/ebooks/51490",
+   "license": "Public domain in the United States",
+   "standpoint": "German Lutheran academic history"
+  },
+  "kurtz-3": {
+   "title": "Church History, Volume 3",
+   "author": "J. H. Kurtz",
+   "year": 1890,
+   "url": "https://www.gutenberg.org/ebooks/37404",
+   "license": "Public domain in the United States",
+   "standpoint": "German Lutheran academic history, critical of the Roman Catholic Church, with a dated table"
+  },
+  "bacon-1897": {
+   "title": "A History of American Christianity",
+   "author": "Leonard Woolsey Bacon",
+   "year": 1897,
+   "url": "https://www.gutenberg.org/ebooks/20160",
+   "license": "Public domain in the United States",
+   "standpoint": "American Protestant history"
+  },
+  "schaff-7": {
+   "title": "History of the Christian Church, Volume VII",
+   "author": "Philip Schaff",
+   "year": 1888,
+   "url": "https://www.ccel.org/ccel/schaff/hcc7",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "catechism-1992-491": {
+   "title": "Catechism of the Catholic Church",
+   "author": "Holy See",
+   "year": 1992,
+   "url": "https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_two/artcile_3/paragraph_2_conceived_by_the_power_of_the_holy_spirit_and_born_of_the_virgin_mary.html",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Institutional, primary documentary or academic historical source; factual summary with specific locator"
+  },
+  "pastor-aeternus-1870": {
+   "title": "Pastor Aeternus",
+   "author": "First Vatican Council",
+   "year": 1870,
+   "url": "https://www.vatican.va/content/pius-ix/la/documents/constitutio-dogmatica-pastor-aeternus-18-iulii-1870.html",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Institutional, primary documentary or academic historical source; factual summary with specific locator"
+  },
+  "desan-2008": {
+   "title": "The French Revolution and religion, 1795–1815",
+   "author": "Suzanne Desan",
+   "year": 2008,
+   "url": "https://www.cambridge.org/core/books/abs/cambridge-history-of-christianity/french-revolution-and-religion-17951815/23080915D6DF1353015D048BF043A357",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Institutional, primary documentary or academic historical source; factual summary with specific locator"
+  }
+ },
+ "events": [
+  {
+   "id": "event:giordano-bruno-burned",
+   "tradition": "christian",
+   "title": "Giordano Bruno is burned",
+   "startYear": 1600,
+   "endYear": 1600,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "The Inquisition condemns a former Dominican monk.",
+   "detail": "Bruno had left Rome’s teaching and taught across Europe. He believed that God and the universe were one.",
+   "tags": [
+    "death",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1600. Giordano Bruno at the Stake"
+    },
+    {
+     "source": "kurtz-2",
+     "text": "the Italian Dominican monk, Giordano Bruno of Nola"
+    }
+   ]
+  },
+  {
+   "id": "event:gunpowder-plot",
+   "tradition": "christian",
+   "title": "The Gunpowder Plot",
+   "startYear": 1605,
+   "endYear": 1605,
+   "dating": "recorded",
+   "place": "London",
+   "description": "A conspiracy against Parliament is uncovered.",
+   "detail": "The plot was thwarted. English restrictions on Catholics subsequently became harsher.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1605. Landgrave Maurice calvinizes Hesse Cassel, § 154, 1. Gunpowder Plot"
+    }
+   ]
+  },
+  {
+   "id": "event:jamestown-church",
+   "tradition": "christian",
+   "title": "English settlers bring their church to Virginia",
+   "startYear": 1607,
+   "endYear": 1607,
+   "dating": "recorded",
+   "place": "Jamestown, Virginia",
+   "description": "Three small ships land on the James River.",
+   "detail": "This was the first lasting English colony in America. Only thirty-eight of the first 105 settlers were alive the next January.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "which on the 13th of May, 1607, were moored to the trees on the bank of the James River brought to the soil of America the germ of a Christian church"
+    }
+   ]
+  },
+  {
+   "id": "event:jesuit-missions-of-paraguay",
+   "tradition": "christian",
+   "title": "The Jesuit towns of Paraguay",
+   "startYear": 1610,
+   "endYear": 1750,
+   "dating": "approximate",
+   "place": "Paraguay",
+   "description": "Native people live in towns run by priests.",
+   "detail": "By the Jesuits’ own account more than 100,000 converts lived there. The towns ended when Spain and Portugal redrew their border.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "under the mild, patriarchal rule of the Jesuits for 140 years, A.D. 1610-1750"
+    }
+   ]
+  },
+  {
+   "id": "event:king-james-bible",
+   "tradition": "christian",
+   "title": "The King James Bible",
+   "startYear": 1611,
+   "endYear": 1611,
+   "dating": "recorded",
+   "place": "England",
+   "description": "A new English Bible for the churches.",
+   "detail": "It was made by order of King James I. The translators built on three generations of earlier English Bibles.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "The English Version of 1611 had the great advantage of the labors of three generations of translators and revisers"
+    }
+   ]
+  },
+  {
+   "id": "event:galileo-warned",
+   "tradition": "christian",
+   "title": "The church warns Galileo",
+   "startYear": 1616,
+   "endYear": 1616,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He is told to stop teaching that the earth moves.",
+   "detail": "Monks said that his view went against Scripture. He was later made to take it back.",
+   "tags": [
+    "science & tech",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "he was charged by the monks with contradicting Scripture. In A.D. 1616 Paul V., through Cardinal Bellarmine, threatened him with the Inquisition"
+    }
+   ]
+  },
+  {
+   "id": "event:synod-of-dort",
+   "tradition": "christian",
+   "title": "The Synod of Dort",
+   "startYear": 1618,
+   "endYear": 1619,
+   "dating": "approximate",
+   "place": "Dordrecht",
+   "description": "Reformed churches reject the teaching of Arminius.",
+   "detail": "The question was whether God alone decides who is saved. The synod held 154 sessions, with guests from several countries.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "It held 154 sessions, from Nov. 13th, 1618, to May 9th, 1619."
+    }
+   ]
+  },
+  {
+   "id": "event:thirty-years-war",
+   "tradition": "christian",
+   "title": "The Thirty Years’ War",
+   "startYear": 1618,
+   "endYear": 1648,
+   "dating": "approximate",
+   "place": "Germany",
+   "description": "A religious conflict becomes a European war.",
+   "detail": "It began between Catholic and Protestant rulers in the German empire. Sweden and France later joined in.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1618-1648. The Thirty Years’ War"
+    }
+   ]
+  },
+  {
+   "id": "event:pilgrims-reach-cape-cod",
+   "tradition": "christian",
+   "title": "The Pilgrims reach Cape Cod",
+   "startYear": 1620,
+   "endYear": 1620,
+   "dating": "recorded",
+   "place": "Cape Cod, Massachusetts",
+   "description": "They sign an agreement on board the Mayflower.",
+   "detail": "They had left the Church of England and lived in Holland for a time. They had no charter, so they agreed to govern themselves.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "1620, when, arrived off the shore of Cape Cod, the little company"
+    },
+    {
+     "source": "bacon-1897",
+     "text": "gathered in the cabin of the \"Mayflower,\""
+    }
+   ]
+  },
+  {
+   "id": "event:propaganda-fide-founded",
+   "tradition": "christian",
+   "title": "Rome sets up an office for missions",
+   "startYear": 1622,
+   "endYear": 1622,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "It directs Catholic missions around the world.",
+   "detail": "Its Latin name speaks of spreading the faith. Before this, missions had mostly been run by the religious orders and by Spain and Portugal.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1622. Francis de Sales dies, § 157, 1. Congregatio de propaganda fide"
+    }
+   ]
+  },
+  {
+   "id": "event:confession-of-cyril-lucaris",
+   "tradition": "christian",
+   "title": "The confession of Cyril Lucaris",
+   "startYear": 1629,
+   "endYear": 1629,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "A Greek patriarch leans towards Protestant teaching.",
+   "detail": "He had met Protestant scholars in his youth and kept writing to them. Later synods rejected his confession.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "In 1629 Cyril published a Confession of Faith"
+    }
+   ]
+  },
+  {
+   "id": "event:maryland-founded",
+   "tradition": "christian",
+   "title": "Maryland is founded",
+   "startYear": 1634,
+   "endYear": 1634,
+   "dating": "recorded",
+   "place": "Maryland",
+   "description": "A Catholic lord’s colony is open to all Christians.",
+   "detail": "Lord Baltimore was Catholic, but most of the settlers were Protestant. Two Jesuit priests came with the first group.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "The occupation of Maryland dates from the year 1634."
+    },
+    {
+     "source": "bacon-1897",
+     "text": "in general it was a Protestant emigration under Catholic patronage"
+    }
+   ]
+  },
+  {
+   "id": "event:shimabara-rebellion",
+   "tradition": "christian",
+   "title": "Japanese Christians rebel at Shimabara",
+   "startYear": 1637,
+   "endYear": 1637,
+   "dating": "recorded",
+   "place": "Shimabara, Japan",
+   "description": "Their fortress falls and Christianity goes underground.",
+   "detail": "The shogun’s army besieged them for three months, with Dutch help. The book says that 37,000 people were killed.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Those who escaped organized in A.D. 1637 an armed resistance"
+    },
+    {
+     "source": "kurtz-3",
+     "text": "After a three months’ siege the fortress was conquered by the help of Dutch cannon; 37,000 were massacred in the fort"
+    }
+   ]
+  },
+  {
+   "id": "event:scottish-national-covenant",
+   "tradition": "christian",
+   "title": "The Scottish National Covenant",
+   "startYear": 1638,
+   "endYear": 1638,
+   "dating": "recorded",
+   "place": "Scotland",
+   "description": "Scots promise to defend their form of church.",
+   "detail": "King Charles I had tried to give Scotland a prayer book like England’s. The Scots sent an army into England.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "they formed a league in A.D. 1638 for the defence of Presbyterianism, the so called Great Covenant"
+    }
+   ]
+  },
+  {
+   "id": "event:jansen-condemned",
+   "tradition": "christian",
+   "title": "The pope bans Jansen’s book",
+   "startYear": 1642,
+   "endYear": 1642,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "It starts a long dispute among French Catholics.",
+   "detail": "Jansen wrote about Augustine’s teaching on grace. His readers in France opposed the Jesuits.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1642. Condemnation of the “Augustinus” of Jansen"
+    }
+   ]
+  },
+  {
+   "id": "event:westminster-assembly",
+   "tradition": "christian",
+   "title": "The Westminster Assembly",
+   "startYear": 1643,
+   "endYear": 1648,
+   "dating": "approximate",
+   "place": "London",
+   "description": "Ministers write a confession for English-speaking Presbyterians.",
+   "detail": "Parliament called them together to remake the Church of England. Their confession is still used by Presbyterian churches.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "in A.D. 1643, summoned the Westminster Assembly to remodel the organization of the English church, at which Scotch representatives were to have a seat. After long and violent debates with an Independent minority, till A.D. 1648, the Assembly drew up a Presbyterian constitution"
+    }
+   ]
+  },
+  {
+   "id": "event:george-fox-and-the-quakers",
+   "tradition": "christian",
+   "title": "George Fox leads the Quakers",
+   "startYear": 1647,
+   "endYear": 1647,
+   "dating": "recorded",
+   "place": "England",
+   "description": "They wait in silence for God’s light in each person.",
+   "detail": "Fox had been a shoemaker. Quakers refused to take oaths or to fight in wars.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1647. George Fox appears as Leader of the Quakers"
+    },
+    {
+     "source": "kurtz-3",
+     "text": "They refused to take oaths or to serve as soldiers"
+    }
+   ]
+  },
+  {
+   "id": "event:peace-of-westphalia",
+   "tradition": "christian",
+   "title": "The Peace of Westphalia",
+   "startYear": 1648,
+   "endYear": 1648,
+   "dating": "recorded",
+   "place": "Westphalia, Germany",
+   "description": "It ends the Thirty Years’ War.",
+   "detail": "Reformed churches gained the legal place that Lutherans already had in Germany. The pope protested against the treaty.",
+   "tags": [
+    "political",
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1648. Peace of Westphalia"
+    },
+    {
+     "source": "kurtz-2",
+     "text": "The Reformed were not included in the Religious Peace; this was first done in the Peace of Westphalia"
+    }
+   ]
+  },
+  {
+   "id": "event:maryland-toleration-act",
+   "tradition": "christian",
+   "title": "Maryland protects freedom of worship",
+   "startYear": 1649,
+   "endYear": 1649,
+   "dating": "recorded",
+   "place": "Maryland",
+   "description": "The law covers Christians only.",
+   "detail": "It punished insults over religion and protected people who believed in Christ. Lord Baltimore, a Catholic, sent it to the assembly.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "commended to the Maryland Assembly, in 1649, the enacting of \"an Act concerning Religion,\""
+    }
+   ]
+  },
+  {
+   "id": "event:old-believers",
+   "tradition": "christian",
+   "title": "The Old Believers break away",
+   "startYear": 1652,
+   "endYear": 1652,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "They refuse changes to Russian worship.",
+   "detail": "Patriarch Nikon had revised the service books. Many ordinary people kept the older forms, and they were persecuted for it.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "They originated in A.D. 1652, in consequence of the liturgical reform of the learned and powerful patriarch Nikon"
+    }
+   ]
+  },
+  {
+   "id": "event:pascal-provincial-letters",
+   "tradition": "christian",
+   "title": "Pascal’s Provincial Letters",
+   "startYear": 1656,
+   "endYear": 1656,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "He attacks the Jesuits with wit.",
+   "detail": "Pascal was a mathematician who had joined the circle at Port-Royal. He wrote under another name.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1656. George Calixtus dies, § 159, 2. Pascal’s Lettres Provinciales"
+    },
+    {
+     "source": "kurtz-3",
+     "text": "began, under the name of Louis de Montalte to publish his famous “Provincial Letters,”"
+    }
+   ]
+  },
+  {
+   "id": "event:synod-of-jerusalem-1672",
+   "tradition": "christian",
+   "title": "The Synod of Jerusalem",
+   "startYear": 1672,
+   "endYear": 1672,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "The Greek Church answers Protestant teaching.",
+   "detail": "It rejected the confession of Cyril Lucaris. Protestants had been claiming that the Greek Church agreed with them.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "In 1672 a third synod met at Jerusalem to repudiate the heretical articles of this Confession of Faith"
+    }
+   ]
+  },
+  {
+   "id": "event:speners-pious-wishes",
+   "tradition": "christian",
+   "title": "Spener’s Pious Wishes",
+   "startYear": 1675,
+   "endYear": 1675,
+   "dating": "recorded",
+   "place": "Germany",
+   "description": "The book that starts Pietism.",
+   "detail": "Spener asked for Bible study in homes and a faith shown in daily life. He had begun to hold such meetings in his own house.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "This he did in his work of A.D. 1675, “Pia Desideria.”"
+    }
+   ]
+  },
+  {
+   "id": "event:pennsylvania-founded",
+   "tradition": "christian",
+   "title": "William Penn founds Pennsylvania",
+   "startYear": 1682,
+   "endYear": 1682,
+   "dating": "recorded",
+   "place": "Pennsylvania",
+   "description": "A Quaker colony opens to people of many churches.",
+   "detail": "Penn had travelled in Holland and Germany and invited settlers from there. Mennonites, Lutherans and others came.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1682. Quatuor propositiones Cleri Gallicani, § 156, 1. Founding of Pennsylvania"
+    }
+   ]
+  },
+  {
+   "id": "event:edict-of-nantes-revoked",
+   "tradition": "christian",
+   "title": "France bans Protestant worship",
+   "startYear": 1685,
+   "endYear": 1685,
+   "dating": "recorded",
+   "place": "France",
+   "description": "Louis XIV cancels the Edict of Nantes.",
+   "detail": "Protestants had held limited rights since 1598. Many fled to other countries and to America.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The Revocation of the Edict of Nantes, A.D. 1685, gave the deathblow to the French Reformed theology"
+    },
+    {
+     "source": "bacon-1897",
+     "text": "which set westward upon the revocation of the Edict of Nantes in 1685"
+    }
+   ]
+  },
+  {
+   "id": "event:germantown-against-slavery",
+   "tradition": "christian",
+   "title": "Germantown’s protest against slavery",
+   "startYear": 1688,
+   "endYear": 1688,
+   "dating": "recorded",
+   "place": "Germantown, Pennsylvania",
+   "description": "Settlers write a petition to end it.",
+   "detail": "It is one of the first written protests against slavery in America. Quaker meetings later took up the cause.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "The Mennonites of Germantown, in 1688, framed in quaint and touching language their petition for the abolition of slavery"
+    }
+   ]
+  },
+  {
+   "id": "event:english-toleration-act",
+   "tradition": "christian",
+   "title": "The English Toleration Act",
+   "startYear": 1689,
+   "endYear": 1689,
+   "dating": "recorded",
+   "place": "England",
+   "description": "Protestants outside the Church of England may worship.",
+   "detail": "Catholics and those who denied the Trinity were left out. Dissenters still could not hold public office.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "It was William of Orange, by his Act of Toleration of A.D. 1689"
+    },
+    {
+     "source": "kurtz-3",
+     "text": "religious liberty was extended to all with the exception of Catholics and Socinians"
+    }
+   ]
+  },
+  {
+   "id": "event:serbs-move-to-hungary",
+   "tradition": "christian",
+   "title": "Serbian families move to Hungary",
+   "startYear": 1690,
+   "endYear": 1690,
+   "dating": "recorded",
+   "place": "Serbia",
+   "description": "Their patriarch leads 40,000 families across the border.",
+   "detail": "A revolt against Ottoman rule had failed. Patriarch Arsenije III led the families into Austrian lands.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "Arsenius III Tsernoïevich, in 1690 emigrated with 40,000 Servian families across the border into Hungary"
+    }
+   ]
+  },
+  {
+   "id": "event:society-for-the-propagation-of-the-gospel",
+   "tradition": "christian",
+   "title": "The Society for the Propagation of the Gospel",
+   "startYear": 1701,
+   "endYear": 1701,
+   "dating": "recorded",
+   "place": "London",
+   "description": "The Church of England sends ministers to the colonies.",
+   "detail": "Thomas Bray had seen how few clergy there were in Maryland. The society worked in America for most of the century.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "In 1701 he had the satisfaction of attending the first meeting of the Society for the Propagation of the Gospel in Foreign Parts"
+    }
+   ]
+  },
+  {
+   "id": "event:tranquebar-mission",
+   "tradition": "christian",
+   "title": "The Tranquebar mission",
+   "startYear": 1706,
+   "endYear": 1706,
+   "dating": "recorded",
+   "place": "Tranquebar, India",
+   "description": "The first Protestant missionaries reach India.",
+   "detail": "The king of Denmark sent Ziegenbalg and Plütschau. Ziegenbalg translated the New Testament into Tamil.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "the Tranquebar mission in A.D. 1706, under Ziegenbalg and Plutschau"
+    },
+    {
+     "source": "kurtz-3",
+     "text": "Ziegenbalg, who translated the New Testament into Tamil, died in A.D. 1719."
+    }
+   ]
+  },
+  {
+   "id": "event:makemie-arrested",
+   "tradition": "christian",
+   "title": "Francis Makemie is tried for preaching",
+   "startYear": 1706,
+   "endYear": 1706,
+   "dating": "recorded",
+   "place": "New York",
+   "description": "He preached without the governor’s permission.",
+   "detail": "Makemie was a Presbyterian minister from Ireland. He defended himself and was found not guilty.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "The arrest and imprisonment of Makemie in 1706, under the authority of Lord Cornbury, for the offense of preaching the gospel without a license from the government"
+    }
+   ]
+  },
+  {
+   "id": "event:unigenitus",
+   "tradition": "christian",
+   "title": "The bull Unigenitus",
+   "startYear": 1713,
+   "endYear": 1713,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "The pope condemns 101 statements from a French book.",
+   "detail": "The statements came from Quesnel, a follower of Jansen. The French church split over whether to accept the ruling.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "In the Constitution Unigenitus of A.D. 1713, Clement pronounced these heretical"
+    }
+   ]
+  },
+  {
+   "id": "event:russian-holy-synod",
+   "tradition": "christian",
+   "title": "Peter the Great sets up the Holy Synod",
+   "startYear": 1721,
+   "endYear": 1721,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "A council replaces the patriarch of Moscow.",
+   "detail": "Peter had left the office of patriarch empty. An official of the state watched over the council.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "in A.D. 1721 constituted “the Holy Synod,” to which"
+    }
+   ]
+  },
+  {
+   "id": "event:hans-egede-in-greenland",
+   "tradition": "christian",
+   "title": "Hans Egede sails to Greenland",
+   "startYear": 1721,
+   "endYear": 1721,
+   "dating": "recorded",
+   "place": "Greenland",
+   "description": "He goes to look for the lost Norse settlers.",
+   "detail": "He found no trace of them or their faith. He stayed and preached to the people who lived there.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "he sailed with his family in A.D. 1721 for these frozen and inhospitable shores"
+    }
+   ]
+  },
+  {
+   "id": "event:herrnhut-founded",
+   "tradition": "christian",
+   "title": "Herrnhut is founded",
+   "startYear": 1722,
+   "endYear": 1722,
+   "dating": "recorded",
+   "place": "Herrnhut, Germany",
+   "description": "Moravian refugees settle on Count Zinzendorf’s land.",
+   "detail": "The settlement became the centre of the Moravian Church. It sent missionaries to many parts of the world.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1722. Founding of Herrnhut"
+    }
+   ]
+  },
+  {
+   "id": "event:methodist-society-at-oxford",
+   "tradition": "christian",
+   "title": "A small society at Oxford",
+   "startYear": 1729,
+   "endYear": 1729,
+   "dating": "recorded",
+   "place": "Oxford",
+   "description": "Others call its members “Methodists.”",
+   "detail": "John and Charles Wesley met with friends to live more devoutly. George Whitefield joined them in 1732.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1729. Buddeus dies, § 168, 2. Methodist Society formed"
+    },
+    {
+     "source": "kurtz-3",
+     "text": "Those thus leagued together were scornfully called Methodists."
+    }
+   ]
+  },
+  {
+   "id": "event:salzburg-protestants-expelled",
+   "tradition": "christian",
+   "title": "Protestants leave Salzburg",
+   "startYear": 1731,
+   "endYear": 1731,
+   "dating": "recorded",
+   "place": "Salzburg",
+   "description": "The archbishop drives them out.",
+   "detail": "They had been left alone for forty years. Protestant countries took them in, and some went to Georgia.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1731. Emigration of Evangelicals of Salzburg"
+    }
+   ]
+  },
+  {
+   "id": "event:northampton-revival",
+   "tradition": "christian",
+   "title": "A revival in Northampton",
+   "startYear": 1735,
+   "endYear": 1735,
+   "dating": "recorded",
+   "place": "Northampton, Massachusetts",
+   "description": "Jonathan Edwards writes an account of it.",
+   "detail": "Edwards was the town’s minister. Similar revivals across the colonies became known as the Great Awakening.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "in the spring and summer, anno 1735, the town seemed to be full of the presence of God"
+    }
+   ]
+  },
+  {
+   "id": "event:whitefield-preaches-in-america",
+   "tradition": "christian",
+   "title": "George Whitefield preaches in America",
+   "startYear": 1739,
+   "endYear": 1739,
+   "dating": "recorded",
+   "place": "Philadelphia",
+   "description": "Crowds too large for the churches hear him outdoors.",
+   "detail": "He preached from the balcony of the old courthouse in Philadelphia. His tours joined local revivals into one movement.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "he sailed in August, 1739, for Philadelphia, on his way to Georgia"
+    }
+   ]
+  },
+  {
+   "id": "event:chinese-rites-forbidden",
+   "tradition": "christian",
+   "title": "Rome forbids the Chinese rites",
+   "startYear": 1742,
+   "endYear": 1742,
+   "dating": "recorded",
+   "place": "China",
+   "description": "Catholics may no longer honour ancestors in the old way.",
+   "detail": "Jesuits had allowed these customs, and Dominicans had opposed them. Persecution followed in China.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "In the accommodation controversy (§ 156, 12), the Dominicans prevailed in A.D. 1742; but the abolishing of native customs led to a sore persecution in China"
+    }
+   ]
+  },
+  {
+   "id": "event:jean-calas-executed",
+   "tradition": "christian",
+   "title": "Jean Calas is executed",
+   "startYear": 1762,
+   "endYear": 1762,
+   "dating": "recorded",
+   "place": "Toulouse",
+   "description": "Voltaire shows that he was innocent.",
+   "detail": "Calas, a Protestant, was accused of killing his son to stop him becoming Catholic. The case was reopened and his family cleared.",
+   "tags": [
+    "law",
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The judicial murder of Jean Calas at Toulouse in A.D. 1762"
+    }
+   ]
+  },
+  {
+   "id": "event:first-methodists-in-new-york",
+   "tradition": "christian",
+   "title": "Methodists meet in New York",
+   "startYear": 1766,
+   "endYear": 1766,
+   "dating": "recorded",
+   "place": "New York",
+   "description": "Philip Embury begins to preach in his house.",
+   "detail": "The group soon needed a larger room, and built a chapel on John Street in 1768. Wesley sent preachers the year after.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "At last, in 1766, in a little group of Methodist families that had found one another out among the recent comers in New York, Philip Embury"
+    },
+    {
+     "source": "bacon-1897",
+     "text": "In 1768 a lot on John Street was secured and a meeting-house was built."
+    }
+   ]
+  },
+  {
+   "id": "event:california-missions",
+   "tradition": "christian",
+   "title": "Franciscan missions in California",
+   "startYear": 1769,
+   "endYear": 1769,
+   "dating": "recorded",
+   "place": "California",
+   "description": "Spain sends friars and soldiers together.",
+   "detail": "Each settlement had a fort, a town and a mission. Native people in the missions lived under strict control until the 1830s.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "missions on that Pacific coast date from so late as 1769"
+    }
+   ]
+  },
+  {
+   "id": "event:jesuits-suppressed",
+   "tradition": "christian",
+   "title": "The pope dissolves the Jesuits",
+   "startYear": 1773,
+   "endYear": 1773,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Catholic kings had pressed him to do it.",
+   "detail": "The order had 22,600 members when it was closed. It was restored in 1814.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "issued in A.D. 1773 the bull Dominus ac Redemtor Noster suppressing the Jesuit order. The order numbered 22,600 members"
+    }
+   ]
+  },
+  {
+   "id": "event:joseph-ii-protestants",
+   "tradition": "christian",
+   "title": "Joseph II lets Protestants worship",
+   "startYear": 1781,
+   "endYear": 1781,
+   "dating": "recorded",
+   "place": "Vienna",
+   "description": "They gain civil rights in Austrian lands.",
+   "detail": "Their churches could have no bells or towers. The emperor also closed many monasteries.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "In A.D. 1781 he issued his Edict of Toleration, by which, under various restrictions, the Protestants obtained civil rights and liberty of worship."
+    }
+   ]
+  },
+  {
+   "id": "event:methodist-episcopal-church",
+   "tradition": "christian",
+   "title": "American Methodists form their own church",
+   "startYear": 1784,
+   "endYear": 1784,
+   "dating": "recorded",
+   "place": "Baltimore",
+   "description": "Wesley sends Thomas Coke to lead them.",
+   "detail": "The church was organized at Baltimore in Christmas week. Francis Asbury became its other leader.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "that second day of September, 1784, when John Wesley"
+    },
+    {
+     "source": "bacon-1897",
+     "text": "there, in Christmas week of the same year, Asbury was ordained"
+    }
+   ]
+  },
+  {
+   "id": "event:american-episcopal-bishops",
+   "tradition": "christian",
+   "title": "The Episcopal Church gets its bishops",
+   "startYear": 1787,
+   "endYear": 1787,
+   "dating": "recorded",
+   "place": "London",
+   "description": "Two Americans are made bishops at Lambeth.",
+   "detail": "Samuel Seabury had been made a bishop in Scotland in 1784. After independence the American church needed its own leaders.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "were consecrated by the Archbishop of Canterbury at the chapel of Lambeth Palace, February 4, 1787."
+    }
+   ]
+  },
+  {
+   "id": "event:first-catholic-bishop-in-united-states",
+   "tradition": "christian",
+   "title": "The first Catholic bishop in the United States",
+   "startYear": 1790,
+   "endYear": 1790,
+   "dating": "recorded",
+   "place": "Baltimore",
+   "description": "John Carroll takes up his office.",
+   "detail": "There were 18,200 Catholics counted in the country in 1785, and twenty-four priests. Carroll opened a seminary the next year.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "In December, 1790, Bishop Carroll, having been consecrated in England, arrived and entered upon his see of Baltimore."
+    }
+   ]
+  },
+  {
+   "id": "event:baptist-missionary-society",
+   "tradition": "christian",
+   "title": "William Carey starts a missionary society",
+   "startYear": 1792,
+   "endYear": 1792,
+   "dating": "recorded",
+   "place": "Kettering, England",
+   "description": "He goes to India himself the next year.",
+   "detail": "Carey was a Baptist minister. He founded a mission at Serampore in Bengal.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "in A.D. 1792, William Carey was the means of starting the Baptist Missionary Society"
+    },
+    {
+     "source": "kurtz-3",
+     "text": "He sailed for India in A.D. 1793, and founded the Serampore Mission in Bengal."
+    }
+   ]
+  },
+  {
+   "id": "event:france-abolishes-christianity",
+   "tradition": "christian",
+   "title": "Dechristianization intensifies in France",
+   "startYear": 1793,
+   "endYear": 1793,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "Revolutionaries turn Notre-Dame into a Temple of Reason.",
+   "detail": "Revolutionaries closed churches, displaced clergy and introduced new civic cults during the campaign against Christianity. Christianity itself did not cease to exist in France.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1793. Execution of Louis XVI. and his Queen. Abolition of Christian reckoning of time and of the Christian religion in France."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "laid waste 2,000 churches and converted Notre Dame into a Temple de la Raison"
+    },
+    {
+     "source": "desan-2008",
+     "text": "By 1794, radical revolutionaries had sought to suppress Christianity through closures, pressure on clergy and replacement civic cults; Catholics subsequently restored religious practice.",
+     "kind": "factual-summary",
+     "locator": "Chapter 28, opening discussion of dechristianization"
+    }
+   ]
+  },
+  {
+   "id": "event:london-missionary-society",
+   "tradition": "christian",
+   "title": "The London Missionary Society",
+   "startYear": 1795,
+   "endYear": 1795,
+   "dating": "recorded",
+   "place": "London",
+   "description": "Christians of several churches found it together.",
+   "detail": "Its first ship sailed to the South Seas the next year with twenty-nine missionaries. It later worked in India, Africa and China.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "founded in A.D. 1795, the London Missionary Society, and in the following year the first missionary ship, The Duff"
+    }
+   ]
+  },
+  {
+   "id": "event:french-concordat",
+   "tradition": "christian",
+   "title": "Napoleon makes peace with the pope",
+   "startYear": 1801,
+   "endYear": 1801,
+   "dating": "recorded",
+   "place": "France",
+   "description": "The Catholic Church returns to public life in France.",
+   "detail": "The state would name bishops and pay the clergy. The agreement lasted for a century.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1801. French Concordat"
+    }
+   ]
+  },
+  {
+   "id": "event:cane-ridge-revival",
+   "tradition": "christian",
+   "title": "The Cane Ridge camp meeting",
+   "startYear": 1801,
+   "endYear": 1801,
+   "dating": "recorded",
+   "place": "Cane Ridge, Kentucky",
+   "description": "Twenty thousand people or more gather in the woods.",
+   "detail": "Several preachers spoke at once in different parts of the camp. It was the largest meeting of the frontier revivals.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "A memorable meeting was held at Cane Ridge in August, 1801."
+    },
+    {
+     "source": "bacon-1897",
+     "text": "between twenty and thirty thousand persons were assembled"
+    }
+   ]
+  },
+  {
+   "id": "event:british-and-foreign-bible-society",
+   "tradition": "christian",
+   "title": "The British and Foreign Bible Society",
+   "startYear": 1804,
+   "endYear": 1804,
+   "dating": "recorded",
+   "place": "London",
+   "description": "It prints Bibles without notes for all churches.",
+   "detail": "Members came from many Protestant churches. Similar societies soon started in other countries.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "the great British and Foreign Bible Society was founded in London in A.D. 1804"
+    }
+   ]
+  },
+  {
+   "id": "event:robert-morrison-in-china",
+   "tradition": "christian",
+   "title": "Robert Morrison goes to China",
+   "startYear": 1807,
+   "endYear": 1807,
+   "dating": "recorded",
+   "place": "Guangzhou, China",
+   "description": "He is the first Protestant missionary there.",
+   "detail": "He learned the language and began to translate the Bible. The London Missionary Society had sent him.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The work in China began in A.D. 1807, when the London Missionary Society settled Morrison in Canton, where he began the study of the language and the translation of the Bible."
+    }
+   ]
+  },
+  {
+   "id": "event:american-board-of-missions",
+   "tradition": "christian",
+   "title": "American churches begin foreign missions",
+   "startYear": 1810,
+   "endYear": 1810,
+   "dating": "recorded",
+   "place": "Bradford, Massachusetts",
+   "description": "Four students ask to be sent.",
+   "detail": "The first missionaries sailed for Calcutta in February 1812. Adoniram Judson was among them.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "In June, 1810, the General Association of Massachusetts met at the neighboring town of Bradford; there four of the students"
+    },
+    {
+     "source": "bacon-1897",
+     "text": "At last, in February, 1812, the first American missionaries to a foreign country"
+    }
+   ]
+  },
+  {
+   "id": "event:jesuits-restored",
+   "tradition": "christian",
+   "title": "The Jesuits are restored",
+   "startYear": 1814,
+   "endYear": 1814,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Pius VII returns from captivity in France.",
+   "detail": "It was one of his first acts in Rome. He also set up the Index of forbidden books again.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1814. Vienna Congress. Restoration of the Pope, § 185, 1. Restoration of the Jesuits"
+    },
+    {
+     "source": "kurtz-3",
+     "text": "One of his first official acts was the restoration of the Jesuits by the bull Sollicitudo omnium"
+    }
+   ]
+  },
+  {
+   "id": "event:american-bible-society",
+   "tradition": "christian",
+   "title": "The American Bible Society",
+   "startYear": 1816,
+   "endYear": 1816,
+   "dating": "recorded",
+   "place": "New York",
+   "description": "Local Bible societies join together.",
+   "detail": "Samuel Mills had travelled in the West and found few Bibles there. He proposed one society for the whole country.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "he proposed the organization of the American Bible Society, which was accomplished in 1816"
+    }
+   ]
+  },
+  {
+   "id": "event:catholic-emancipation",
+   "tradition": "christian",
+   "title": "Catholics may sit in Parliament",
+   "startYear": 1829,
+   "endYear": 1829,
+   "dating": "recorded",
+   "place": "London",
+   "description": "Britain lifts an old ban.",
+   "detail": "Daniel O’Connell had led a mass movement in Ireland. Catholics could now hold most public offices.",
+   "tags": [
+    "law",
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The Emancipation Act of 1829 opened the door to both Houses of Parliament to the Catholics"
+    }
+   ]
+  },
+  {
+   "id": "event:oxford-movement",
+   "tradition": "christian",
+   "title": "The Oxford Movement",
+   "startYear": 1833,
+   "endYear": 1833,
+   "dating": "recorded",
+   "place": "Oxford",
+   "description": "Some Anglicans look back to older Catholic teaching.",
+   "detail": "Newman and Pusey led it, and printed ninety Tracts for the Times by 1841. Newman later became a Catholic.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The centre of this movement since 1833 was the university of Oxford. Its leaders were Professors Pusey and Newman"
+    },
+    {
+     "source": "kurtz-3",
+     "text": "This was a series of ninety treatises, published 1833-1841"
+    }
+   ]
+  },
+  {
+   "id": "event:madagascar-christians-persecuted",
+   "tradition": "christian",
+   "title": "Christians are persecuted in Madagascar",
+   "startYear": 1835,
+   "endYear": 1835,
+   "dating": "recorded",
+   "place": "Madagascar",
+   "description": "Queen Ranavalona turns against the new faith.",
+   "detail": "London missionaries had come in 1818 with the king’s support. The church survived in secret until her death in 1861.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "his successor Ranavalona instituted a bloody persecution of the Christians in A.D. 1835"
+    }
+   ]
+  },
+  {
+   "id": "event:strauss-life-of-jesus",
+   "tradition": "christian",
+   "title": "Strauss’s Life of Jesus",
+   "startYear": 1835,
+   "endYear": 1835,
+   "dating": "recorded",
+   "place": "Germany",
+   "description": "He treats the miracle stories as myth.",
+   "detail": "The book caused an outcry and cost Strauss his post. It opened a long debate over the Gospels as history.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1835. Strauss’ first Life of Jesus"
+    }
+   ]
+  },
+  {
+   "id": "event:presbyterians-divide",
+   "tradition": "christian",
+   "title": "American Presbyterians divide",
+   "startYear": 1837,
+   "endYear": 1837,
+   "dating": "recorded",
+   "place": "Philadelphia",
+   "description": "Old School and New School part ways.",
+   "detail": "They differed over revivals, teaching and work with other churches. The northern branches joined again in 1869.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "At the time when the Presbyterian Church suffered its great schism, in 1837"
+    },
+    {
+     "source": "bacon-1897",
+     "text": "The consolidation of the two sects into one powerful organization was consummated at Pittsburg, November 12, 1869"
+    }
+   ]
+  },
+  {
+   "id": "event:free-church-of-scotland",
+   "tradition": "christian",
+   "title": "The Free Church of Scotland",
+   "startYear": 1843,
+   "endYear": 1843,
+   "dating": "recorded",
+   "place": "Scotland",
+   "description": "Hundreds of ministers leave the state church.",
+   "detail": "They would not let landowners choose a parish’s minister. Thomas Chalmers led them, and they built new churches themselves.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1843. Disruption and Founding of the Free Church of Scotland"
+    }
+   ]
+  },
+  {
+   "id": "event:millerites-expect-the-return",
+   "tradition": "christian",
+   "title": "William Miller expects Christ’s return",
+   "startYear": 1843,
+   "endYear": 1843,
+   "dating": "recorded",
+   "place": "United States",
+   "description": "He works out a date from Daniel and Revelation.",
+   "detail": "Some people sold what they owned before April 23. The day passed, and Adventist churches later grew from the movement.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "the great event was set down for April 23, 1843"
+    }
+   ]
+  },
+  {
+   "id": "event:ymca-founded",
+   "tradition": "christian",
+   "title": "The YMCA begins",
+   "startYear": 1844,
+   "endYear": 1844,
+   "dating": "recorded",
+   "place": "London",
+   "description": "It offers young workers Bible study and company.",
+   "detail": "It reached the United States and Canada in the 1850s. By 1896 there were 1,429 associations in North America.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "Beginning in London in 1844, it had so far demonstrated its usefulness in 1851"
+    },
+    {
+     "source": "bacon-1897",
+     "text": "In 1896 there were in North America 1429 Associations"
+    }
+   ]
+  },
+  {
+   "id": "event:american-churches-divide-over-slavery",
+   "tradition": "christian",
+   "title": "American churches divide over slavery",
+   "startYear": 1845,
+   "endYear": 1845,
+   "dating": "recorded",
+   "place": "United States",
+   "description": "Southern Methodists and Baptists form their own bodies.",
+   "detail": "Northern Methodists would not accept a bishop who held slaves. Southern Baptists wanted slaveholders sent as missionaries.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "in the next year (1845) was organized the \"Methodist Episcopal Church, South.\""
+    },
+    {
+     "source": "bacon-1897",
+     "text": "The Southern Baptist Convention was organized in May, 1845"
+    }
+   ]
+  },
+  {
+   "id": "event:evangelical-alliance",
+   "tradition": "christian",
+   "title": "The Evangelical Alliance",
+   "startYear": 1846,
+   "endYear": 1846,
+   "dating": "recorded",
+   "place": "London",
+   "description": "Protestants from many churches meet.",
+   "detail": "They agreed on a short list of shared beliefs. They also spoke up for freedom of conscience.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "the first session of the Evangelical Alliance was held in London in August, A.D. 1846"
+    }
+   ]
+  },
+  {
+   "id": "event:immaculate-conception-defined",
+   "tradition": "christian",
+   "title": "The Immaculate Conception is defined as Catholic dogma",
+   "startYear": 1854,
+   "endYear": 1854,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Pius IX defines Mary’s preservation from original sin from conception.",
+   "detail": "The Catholic doctrine concerns Mary’s own conception, not the conception of Jesus. Pius IX formally defined it in 1854.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "on 8th December, 1854 (§ 104, 7), the pope read in the Sixtine chapel the bull Ineffabilis"
+    },
+    {
+     "source": "catechism-1992-491",
+     "text": "Catholic teaching states that Mary was preserved from original sin from the beginning of her conception; the dogma was defined in 1854.",
+     "kind": "factual-summary",
+     "locator": "Paragraphs 490–493, especially 491"
+    }
+   ]
+  },
+  {
+   "id": "event:lourdes-visions",
+   "tradition": "christian",
+   "title": "Bernadette’s visions at Lourdes",
+   "startYear": 1858,
+   "endYear": 1858,
+   "dating": "recorded",
+   "place": "Lourdes",
+   "description": "A girl of fourteen says that she saw the Virgin Mary.",
+   "detail": "A spring there became known for healings. It is still one of the largest Catholic places of pilgrimage.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The most celebrated of these manifestations occurred in 1858 at Lourdes"
+    }
+   ]
+  },
+  {
+   "id": "event:codex-sinaiticus-published",
+   "tradition": "christian",
+   "title": "Codex Sinaiticus is published",
+   "startYear": 1862,
+   "endYear": 1862,
+   "dating": "recorded",
+   "place": "Saint Petersburg",
+   "description": "One of the oldest Bible manuscripts comes into print.",
+   "detail": "Constantin von Tischendorf found it at the monastery on Mount Sinai. This history calls it a gift to the tsar; the monastery has said that it was a loan.",
+   "tags": [
+    "science & tech",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "the Cod. Sinaiticus, a present from the Sinaitic monks to the czar on the thousandth anniversary of the Russian empire in A.D. 1862"
+    }
+   ]
+  },
+  {
+   "id": "event:syllabus-of-errors",
+   "tradition": "christian",
+   "title": "The Syllabus of Errors",
+   "startYear": 1864,
+   "endYear": 1864,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Pius IX lists the modern ideas that he rejects.",
+   "detail": "They included freedom of worship and a free press. The pope was losing his lands to the new kingdom of Italy.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "the encyclical, Quanta cura, of December 8th, 1864, and the accompanying syllabus"
+    }
+   ]
+  },
+  {
+   "id": "event:korean-catholics-killed",
+   "tradition": "christian",
+   "title": "Catholics are killed in Korea",
+   "startYear": 1866,
+   "endYear": 1866,
+   "dating": "recorded",
+   "place": "Korea",
+   "description": "More than 2,000 people die.",
+   "detail": "Korea’s rulers feared foreign influence. The book also records a new persecution in Japan two years later.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "in A.D. 1866 Christianity was rooted out of Corea, and over 2,000 Christians slain"
+    }
+   ]
+  },
+  {
+   "id": "event:first-lambeth-conference",
+   "tradition": "christian",
+   "title": "The first Lambeth Conference",
+   "startYear": 1867,
+   "endYear": 1867,
+   "dating": "recorded",
+   "place": "London",
+   "description": "Anglican bishops from many countries meet.",
+   "detail": "The Archbishop of Canterbury invited them. They have met about every ten years since.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "of Protestant Episcopal bishops gathered at Lambeth by invitation of the Archbishop of Canterbury in 1867"
+    }
+   ]
+  },
+  {
+   "id": "event:irish-church-disestablished",
+   "tradition": "christian",
+   "title": "Ireland’s state church ends",
+   "startYear": 1869,
+   "endYear": 1869,
+   "dating": "recorded",
+   "place": "Ireland",
+   "description": "The Anglican church loses its special place.",
+   "detail": "Most people in Ireland were Catholic but had paid to support it. All churches now stood on the same footing.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "by the Irish Church Bill of 1869, which deprived the Anglican church in Ireland of the character of a state church"
+    }
+   ]
+  },
+  {
+   "id": "event:papal-infallibility",
+   "tradition": "christian",
+   "title": "The First Vatican Council defines papal infallibility",
+   "startYear": 1870,
+   "endYear": 1870,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Infallibility is defined for certain teachings on faith or morals.",
+   "detail": "It applies when the pope speaks ex cathedra to define doctrine on faith or morals for the whole Catholic Church. It does not extend to every papal statement.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1870. Proclamation of Doctrine of Infallibility, July 18th"
+    },
+    {
+     "source": "pastor-aeternus-1870",
+     "text": "The council defined papal infallibility in 1870 when the pope definitively teaches faith or morals for the universal church.",
+     "kind": "factual-summary",
+     "locator": "Chapter IV, definition of ex cathedra teaching"
+    }
+   ]
+  },
+  {
+   "id": "event:old-catholic-congress",
+   "tradition": "christian",
+   "title": "The Old Catholics meet in Munich",
+   "startYear": 1871,
+   "endYear": 1871,
+   "dating": "recorded",
+   "place": "Munich",
+   "description": "They refuse the new teaching about the pope.",
+   "detail": "The historian Döllinger had been put out of the church for his protest. About 500 delegates came.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "the first congress of the Old Catholics was held in Munich in September, 1871"
+    }
+   ]
+  },
+  {
+   "id": "event:womans-christian-temperance-union",
+   "tradition": "christian",
+   "title": "Women campaign against alcohol",
+   "startYear": 1874,
+   "endYear": 1874,
+   "dating": "recorded",
+   "place": "Ohio",
+   "description": "They pray and sing outside saloons.",
+   "detail": "The Women’s Christian Temperance Union grew out of the campaign. It became one of the largest women’s organizations of its time.",
+   "tags": [
+    "cultural & social",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "In 1874, in an outburst of zeal, \"women's crusades\" were undertaken"
+    }
+   ]
+  },
+  {
+   "id": "event:christian-missions-in-uganda",
+   "tradition": "christian",
+   "title": "Missionaries go to Uganda",
+   "startYear": 1877,
+   "endYear": 1877,
+   "dating": "recorded",
+   "place": "Uganda",
+   "description": "Stanley’s letters had called for them.",
+   "detail": "King Mutesa had welcomed Muslims and Christians. The Church Missionary Society answered Stanley’s letters.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The Church Missionary Society in A.D. 1877 set up a"
+    }
+   ]
+  },
+  {
+   "id": "event:salvation-army-named",
+   "tradition": "christian",
+   "title": "The Salvation Army takes its name",
+   "startYear": 1878,
+   "endYear": 1878,
+   "dating": "recorded",
+   "place": "London",
+   "description": "William Booth gives his mission uniforms and ranks.",
+   "detail": "Booth had opened a mission in a poor part of London in 1865. The army soon spread to other countries.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "who in 1865 founded in one of the lowest quarters of London a new mission station, fell upon the idea in 1878"
+    }
+   ]
+  },
+  {
+   "id": "event:ethiopia-forces-conversions",
+   "tradition": "christian",
+   "title": "Ethiopia’s king orders one religion",
+   "startYear": 1878,
+   "endYear": 1878,
+   "dating": "recorded",
+   "place": "Abyssinia",
+   "description": "Muslims are forced to be baptized.",
+   "detail": "King Yohannes IV called the clergy together to decide on doctrine. About 50,000 Muslims are said to have been baptized by 1880.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "arnold-1913",
+     "text": "In 1878, King John summoned a Convocation of the Abyssinian clergy"
+    },
+    {
+     "source": "arnold-1913",
+     "text": "By 1880 King John is said to have compelled about 50,000 Muhammadans to be baptised"
+    }
+   ]
+  },
+  {
+   "id": "event:christian-endeavor",
+   "tradition": "christian",
+   "title": "Christian Endeavor begins",
+   "startYear": 1881,
+   "endYear": 1881,
+   "dating": "recorded",
+   "place": "Portland, Maine",
+   "description": "A pastor starts a society for young people.",
+   "detail": "Members promised to come and to take part. The idea spread quickly to other churches.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bacon-1897",
+     "text": "In February, 1881, a pastor in Portland, Me., the Rev. Francis E. Clark, organized"
+    }
+   ]
+  }
+ ]
+}

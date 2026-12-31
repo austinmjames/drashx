@@ -3,17 +3,27 @@
 begin;
 
 -- Regression: the database must not expose any way to remove work while leaving.
--- There is exactly one leave function, with exactly one argument, and no function
+-- There is one exposed leave function and its private implementation, each with one argument, and no function
 -- whose name suggests removing a member's work.
 do $$
 begin
   if (select count(*) from pg_proc p join pg_namespace n on n.oid = p.pronamespace
-      where n.nspname in ('public', 'private') and p.proname ilike '%leave%') <> 1 then
-    raise exception 'Expected exactly one leave function';
+      where n.nspname in ('public', 'private') and p.proname ilike '%leave%') <> 2 then
+    raise exception 'Expected one exposed wrapper and one private leave function';
   end if;
   if (select pronargs from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and p.proname = 'leave_project') <> 1 then
     raise exception 'leave_project must take only the project id';
+  end if;
+  if (select prosecdef from pg_proc where oid='public.leave_project(bigint)'::regprocedure)
+     or not (select prosecdef from pg_proc where oid='private.leave_project(bigint)'::regprocedure)
+     or has_function_privilege('anon','public.leave_project(bigint)','execute')
+     or has_function_privilege('anon','private.leave_project(bigint)','execute')
+     or has_function_privilege('service_role','public.leave_project(bigint)','execute')
+     or has_function_privilege('service_role','private.leave_project(bigint)','execute')
+     or not has_function_privilege('authenticated','public.leave_project(bigint)','execute')
+     or not has_function_privilege('authenticated','private.leave_project(bigint)','execute') then
+    raise exception 'Unsafe leave privileges';
   end if;
   if exists (select from pg_proc p join pg_namespace n on n.oid = p.pronamespace
              where n.nspname in ('public', 'private')
@@ -81,6 +91,26 @@ do $$ begin
 exception when insufficient_privilege then
   if sqlerrm <> 'owners must transfer ownership before leaving' then raise; end if;
 end $$;
+-- A legacy/mismatched owner record may still have a non-owner membership. It must not leave.
+reset role;
+update public.project_members set role='owner' where project_id=current_setting('drashx.p_other')::bigint and user_id='a2780003-0000-4000-8000-000000000003';
+update public.project_members set role='editor' where project_id=current_setting('drashx.p_other')::bigint and user_id='a2780001-0000-4000-8000-000000000001';
+set local role authenticated;
+do $$ begin
+  perform public.leave_project(current_setting('drashx.p_other')::bigint);
+  raise exception 'Canonical owner was allowed to leave with mismatched role';
+exception when insufficient_privilege then
+  if sqlerrm <> 'owners must transfer ownership before leaving' then raise; end if;
+end $$;
+reset role;
+do $$ begin
+  if not exists(select 1 from public.project_members where project_id=current_setting('drashx.p_other')::bigint and user_id='a2780001-0000-4000-8000-000000000001') then
+    raise exception 'Canonical owner membership was removed';
+  end if;
+end $$;
+update public.project_members set role='owner' where project_id=current_setting('drashx.p_other')::bigint and user_id='a2780001-0000-4000-8000-000000000001';
+update public.project_members set role='editor' where project_id=current_setting('drashx.p_other')::bigint and user_id='a2780003-0000-4000-8000-000000000003';
+set local role authenticated;
 select set_config('request.jwt.claim.sub', 'a2780004-0000-4000-8000-000000000004', true);
 do $$ begin
   perform public.leave_project(current_setting('drashx.p_main')::bigint);

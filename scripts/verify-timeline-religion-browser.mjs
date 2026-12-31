@@ -53,6 +53,15 @@ try{
   ["a religion without its own events shows all",()=>{religion="Buddhism";},"All religions"],
   ["nothing chosen shows all",()=>{religion="";},"All religions"]]){set();const {context}=await chosen(expected);await context.close();console.log(label+" PASS");}
  religion="Islam";{const {context}=await chosen("All religions",false);await context.close();console.log("visitors see all PASS");}
+ // The reader's related passages stay inside the same religion (AUS-301).
+ for(const [label,choice,signedIn,scope,newTestament] of [["Judaism","Judaism",true,"tanakh",false],["Christianity","Christianity",true,"bible",true],["Islam","Islam",true,"quran",false],["none chosen","",true,null,false],["a visitor","Christianity",false,null,false]]){
+  religion=choice;hasProject=false;projectTradition=null;const context=await browser.newContext({viewport:{width:1280,height:850},serviceWorkers:"block"});if(signedIn)await context.addCookies([{name:"sb-127-auth-token",value:session,url:base}]);
+  await context.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());await context.addInitScript(()=>localStorage.setItem("drashx:reader-panel-tab","research"));
+  const page=await context.newPage();page.setDefaultTimeout(15000);const asked=page.waitForResponse(r=>new URL(r.url()).pathname==="/api/research/verse");await page.goto(base+"/read/isaiah/40");await page.locator('[id="Isa.40.3-commentary-trigger"]').click();
+  const answer=await asked;assert.equal(new URL(answer.url()).searchParams.get("collection"),scope,label);const slugs=(await answer.json()).passages.map(p=>p.slug);assert.equal(slugs.some(slug=>["matthew","mark","luke","john"].includes(slug)),newTestament,label);assert.equal(slugs.length>0,scope!=="quran",label);
+  await page.getByRole("complementary",{name:"Research panel"}).getByRole("button",{name:"Filter research"}).waitFor();await context.close();console.log("reader, "+label+": related passages PASS");
+ }
+ religion="Islam";
  // It is only a starting point: all religions stay one choice away.
  {const {context,page}=await chosen("Islamic");await page.getByRole("button",{name:"Clear filters"}).click();await page.keyboard.press("Escape");await page.getByRole("heading",{name:"Fall of Samaria"}).first().waitFor();await context.close();console.log("the default can be cleared PASS");}
 }finally{await browser?.close();if(server?.exitCode===null){server.kill();await once(server,"exit").catch(()=>{});}fixture.close();}

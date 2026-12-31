@@ -34,6 +34,10 @@ export function collectionForTradition(tradition: string): RelatedCollection {
 export function openingRelatedCollection(preferences: Parameters<typeof openingTradition>[0]): RelatedCollection {
   return collectionForTradition(openingTradition(preferences, relatedTraditions));
 }
+/** For the reader’s Research tab. Undefined when no religion with its own scriptures was chosen. */
+export function researchCollection(tradition: string): RelatedCollection | undefined {
+  return tradition ? collectionForTradition(tradition) : undefined;
+}
 const workByOsis = new Map<string, ScriptureWork>([
   ...TANAKH_BOOKS.map(book => [book.osis, "tanakh"] as const),
   ...NT_BOOKS.map(book => [book.osis, "nt"] as const),
