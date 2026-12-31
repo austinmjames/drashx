@@ -1,0 +1,1466 @@
+{
+  "schemaVersion": "0.1.0",
+  "ticket": "AUS-142",
+  "work": "Kitáb-i-Íqán (Book of Ighan)",
+  "author": "Bahá’u’lláh",
+  "verifiedOn": "2026-12-31",
+  "status": "section-locator-audit-only",
+  "sourceEditions": [
+    {
+      "id": "iqan-fa-ar-bombay-1893",
+      "role": "original-language witness",
+      "publication": "Bombay lithograph, 1310 AH (1893), Dhu al-Qi'dah colophon",
+      "catalog": "https://archive.org/details/Kitab-i-iqan1893Edition",
+      "facsimile": "https://archive.org/download/Kitab-i-iqan1893Edition/bahaullah_kitabiiqan_1893.pdf",
+      "sha256": "06a98d013fa309fe68038448cc1c6b5e73fa06dded4ede59626144154e3794b3",
+      "bytes": 11060835,
+      "pdfPages": 213,
+      "languages": [
+        "fa",
+        "ar"
+      ],
+      "openingPdfPage": 1,
+      "printedOpeningPage": null,
+      "numberedPrintedPageRange": [
+        3,
+        214
+      ],
+      "numberedPdfPageRange": [
+        2,
+        213
+      ],
+      "finalColophonPdfPage": 213
+    },
+    {
+      "id": "iqan-en-chicago-1907",
+      "role": "independent English witness",
+      "publication": "Second edition, September 1907, Chicago; Ali Kuli Khan assisted by Howard MacNutt",
+      "catalog": "https://archive.org/details/bookofighan00bahiala",
+      "facsimile": "https://archive.org/download/bookofighan00bahiala/bookofighan00bahiala.pdf",
+      "sha256": "9baa6c2603ca049b560c6a5be7d889d2e5c1f09a6a9ed79417dc6561ecfd04fa",
+      "bytes": 7358226,
+      "pdfPages": 208,
+      "bodyPdfRange": [
+        13,
+        197
+      ],
+      "blankPdfPage": 198,
+      "glossaryPdfRange": [
+        199,
+        202
+      ]
+    },
+    {
+      "id": "iqan-en-chicago-1915",
+      "role": "independent English witness",
+      "publication": "Third edition, February 1915, Chicago; Ali Kuli Khan assisted by Howard MacNutt",
+      "catalog": "https://bahai-library.com/bahaullah_ali-kuli-khan_macnutt_iqan",
+      "facsimile": "https://bahai-library.com/pdf/b/bahaullah_ali-kuli-khan_kitab_iqan_images.pdf",
+      "sha256": "dfa39534c69b501ffa0e171c2fab2aae6dff44879081fb62246726c963985451",
+      "bytes": 1550782,
+      "pdfPages": 196,
+      "bodyPdfRange": [
+        7,
+        191
+      ],
+      "blankPdfPage": 192,
+      "glossaryPdfRange": [
+        193,
+        196
+      ]
+    }
+  ],
+  "sectionBoundaries": [
+    {
+      "section": 1,
+      "native": {
+        "pdfPage": 1,
+        "printPage": null,
+        "locator": "opening invocation and first section in mixed Persian/Arabic; first sheet unnumbered"
+      },
+      "english1907": {
+        "pdfPage": 13,
+        "printPage": 1
+      },
+      "english1915": {
+        "pdfPage": 7,
+        "printPage": 1
+      },
+      "review": "visual section start; native segmentation and translation alignment provisional"
+    },
+    {
+      "section": 2,
+      "native": {
+        "pdfPage": 74,
+        "printPage": 75,
+        "locator": "inline Arabic incipit in lower third, after preceding section; continues on following sheet, PDF75 printed76"
+      },
+      "english1907": {
+        "pdfPage": 80,
+        "printPage": 68
+      },
+      "english1915": {
+        "pdfPage": 74,
+        "printPage": 68
+      },
+      "review": "visually located section incipit and continuation; not a page-by-page or semantic alignment"
+    }
+  ],
+  "englishCandidatePageMap": [
+    {
+      "printedPage": 1,
+      "english1907Pdf": 13,
+      "english1915Pdf": 7,
+      "kind": "body",
+      "visuallySampled": true
+    },
+    {
+      "printedPage": 2,
+      "english1907Pdf": 14,
+      "english1915Pdf": 8,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 3,
+      "english1907Pdf": 15,
+      "english1915Pdf": 9,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 4,
+      "english1907Pdf": 16,
+      "english1915Pdf": 10,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 5,
+      "english1907Pdf": 17,
+      "english1915Pdf": 11,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 6,
+      "english1907Pdf": 18,
+      "english1915Pdf": 12,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 7,
+      "english1907Pdf": 19,
+      "english1915Pdf": 13,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 8,
+      "english1907Pdf": 20,
+      "english1915Pdf": 14,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 9,
+      "english1907Pdf": 21,
+      "english1915Pdf": 15,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 10,
+      "english1907Pdf": 22,
+      "english1915Pdf": 16,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 11,
+      "english1907Pdf": 23,
+      "english1915Pdf": 17,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 12,
+      "english1907Pdf": 24,
+      "english1915Pdf": 18,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 13,
+      "english1907Pdf": 25,
+      "english1915Pdf": 19,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 14,
+      "english1907Pdf": 26,
+      "english1915Pdf": 20,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 15,
+      "english1907Pdf": 27,
+      "english1915Pdf": 21,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 16,
+      "english1907Pdf": 28,
+      "english1915Pdf": 22,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 17,
+      "english1907Pdf": 29,
+      "english1915Pdf": 23,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 18,
+      "english1907Pdf": 30,
+      "english1915Pdf": 24,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 19,
+      "english1907Pdf": 31,
+      "english1915Pdf": 25,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 20,
+      "english1907Pdf": 32,
+      "english1915Pdf": 26,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 21,
+      "english1907Pdf": 33,
+      "english1915Pdf": 27,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 22,
+      "english1907Pdf": 34,
+      "english1915Pdf": 28,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 23,
+      "english1907Pdf": 35,
+      "english1915Pdf": 29,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 24,
+      "english1907Pdf": 36,
+      "english1915Pdf": 30,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 25,
+      "english1907Pdf": 37,
+      "english1915Pdf": 31,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 26,
+      "english1907Pdf": 38,
+      "english1915Pdf": 32,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 27,
+      "english1907Pdf": 39,
+      "english1915Pdf": 33,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 28,
+      "english1907Pdf": 40,
+      "english1915Pdf": 34,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 29,
+      "english1907Pdf": 41,
+      "english1915Pdf": 35,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 30,
+      "english1907Pdf": 42,
+      "english1915Pdf": 36,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 31,
+      "english1907Pdf": 43,
+      "english1915Pdf": 37,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 32,
+      "english1907Pdf": 44,
+      "english1915Pdf": 38,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 33,
+      "english1907Pdf": 45,
+      "english1915Pdf": 39,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 34,
+      "english1907Pdf": 46,
+      "english1915Pdf": 40,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 35,
+      "english1907Pdf": 47,
+      "english1915Pdf": 41,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 36,
+      "english1907Pdf": 48,
+      "english1915Pdf": 42,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 37,
+      "english1907Pdf": 49,
+      "english1915Pdf": 43,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 38,
+      "english1907Pdf": 50,
+      "english1915Pdf": 44,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 39,
+      "english1907Pdf": 51,
+      "english1915Pdf": 45,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 40,
+      "english1907Pdf": 52,
+      "english1915Pdf": 46,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 41,
+      "english1907Pdf": 53,
+      "english1915Pdf": 47,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 42,
+      "english1907Pdf": 54,
+      "english1915Pdf": 48,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 43,
+      "english1907Pdf": 55,
+      "english1915Pdf": 49,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 44,
+      "english1907Pdf": 56,
+      "english1915Pdf": 50,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 45,
+      "english1907Pdf": 57,
+      "english1915Pdf": 51,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 46,
+      "english1907Pdf": 58,
+      "english1915Pdf": 52,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 47,
+      "english1907Pdf": 59,
+      "english1915Pdf": 53,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 48,
+      "english1907Pdf": 60,
+      "english1915Pdf": 54,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 49,
+      "english1907Pdf": 61,
+      "english1915Pdf": 55,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 50,
+      "english1907Pdf": 62,
+      "english1915Pdf": 56,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 51,
+      "english1907Pdf": 63,
+      "english1915Pdf": 57,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 52,
+      "english1907Pdf": 64,
+      "english1915Pdf": 58,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 53,
+      "english1907Pdf": 65,
+      "english1915Pdf": 59,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 54,
+      "english1907Pdf": 66,
+      "english1915Pdf": 60,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 55,
+      "english1907Pdf": 67,
+      "english1915Pdf": 61,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 56,
+      "english1907Pdf": 68,
+      "english1915Pdf": 62,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 57,
+      "english1907Pdf": 69,
+      "english1915Pdf": 63,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 58,
+      "english1907Pdf": 70,
+      "english1915Pdf": 64,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 59,
+      "english1907Pdf": 71,
+      "english1915Pdf": 65,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 60,
+      "english1907Pdf": 72,
+      "english1915Pdf": 66,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 61,
+      "english1907Pdf": 73,
+      "english1915Pdf": 67,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 62,
+      "english1907Pdf": 74,
+      "english1915Pdf": 68,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 63,
+      "english1907Pdf": 75,
+      "english1915Pdf": 69,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 64,
+      "english1907Pdf": 76,
+      "english1915Pdf": 70,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 65,
+      "english1907Pdf": 77,
+      "english1915Pdf": 71,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 66,
+      "english1907Pdf": 78,
+      "english1915Pdf": 72,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 67,
+      "english1907Pdf": 79,
+      "english1915Pdf": 73,
+      "kind": "body",
+      "visuallySampled": true
+    },
+    {
+      "printedPage": 68,
+      "english1907Pdf": 80,
+      "english1915Pdf": 74,
+      "kind": "body",
+      "visuallySampled": true
+    },
+    {
+      "printedPage": 69,
+      "english1907Pdf": 81,
+      "english1915Pdf": 75,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 70,
+      "english1907Pdf": 82,
+      "english1915Pdf": 76,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 71,
+      "english1907Pdf": 83,
+      "english1915Pdf": 77,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 72,
+      "english1907Pdf": 84,
+      "english1915Pdf": 78,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 73,
+      "english1907Pdf": 85,
+      "english1915Pdf": 79,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 74,
+      "english1907Pdf": 86,
+      "english1915Pdf": 80,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 75,
+      "english1907Pdf": 87,
+      "english1915Pdf": 81,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 76,
+      "english1907Pdf": 88,
+      "english1915Pdf": 82,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 77,
+      "english1907Pdf": 89,
+      "english1915Pdf": 83,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 78,
+      "english1907Pdf": 90,
+      "english1915Pdf": 84,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 79,
+      "english1907Pdf": 91,
+      "english1915Pdf": 85,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 80,
+      "english1907Pdf": 92,
+      "english1915Pdf": 86,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 81,
+      "english1907Pdf": 93,
+      "english1915Pdf": 87,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 82,
+      "english1907Pdf": 94,
+      "english1915Pdf": 88,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 83,
+      "english1907Pdf": 95,
+      "english1915Pdf": 89,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 84,
+      "english1907Pdf": 96,
+      "english1915Pdf": 90,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 85,
+      "english1907Pdf": 97,
+      "english1915Pdf": 91,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 86,
+      "english1907Pdf": 98,
+      "english1915Pdf": 92,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 87,
+      "english1907Pdf": 99,
+      "english1915Pdf": 93,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 88,
+      "english1907Pdf": 100,
+      "english1915Pdf": 94,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 89,
+      "english1907Pdf": 101,
+      "english1915Pdf": 95,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 90,
+      "english1907Pdf": 102,
+      "english1915Pdf": 96,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 91,
+      "english1907Pdf": 103,
+      "english1915Pdf": 97,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 92,
+      "english1907Pdf": 104,
+      "english1915Pdf": 98,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 93,
+      "english1907Pdf": 105,
+      "english1915Pdf": 99,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 94,
+      "english1907Pdf": 106,
+      "english1915Pdf": 100,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 95,
+      "english1907Pdf": 107,
+      "english1915Pdf": 101,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 96,
+      "english1907Pdf": 108,
+      "english1915Pdf": 102,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 97,
+      "english1907Pdf": 109,
+      "english1915Pdf": 103,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 98,
+      "english1907Pdf": 110,
+      "english1915Pdf": 104,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 99,
+      "english1907Pdf": 111,
+      "english1915Pdf": 105,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 100,
+      "english1907Pdf": 112,
+      "english1915Pdf": 106,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 101,
+      "english1907Pdf": 113,
+      "english1915Pdf": 107,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 102,
+      "english1907Pdf": 114,
+      "english1915Pdf": 108,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 103,
+      "english1907Pdf": 115,
+      "english1915Pdf": 109,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 104,
+      "english1907Pdf": 116,
+      "english1915Pdf": 110,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 105,
+      "english1907Pdf": 117,
+      "english1915Pdf": 111,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 106,
+      "english1907Pdf": 118,
+      "english1915Pdf": 112,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 107,
+      "english1907Pdf": 119,
+      "english1915Pdf": 113,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 108,
+      "english1907Pdf": 120,
+      "english1915Pdf": 114,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 109,
+      "english1907Pdf": 121,
+      "english1915Pdf": 115,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 110,
+      "english1907Pdf": 122,
+      "english1915Pdf": 116,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 111,
+      "english1907Pdf": 123,
+      "english1915Pdf": 117,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 112,
+      "english1907Pdf": 124,
+      "english1915Pdf": 118,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 113,
+      "english1907Pdf": 125,
+      "english1915Pdf": 119,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 114,
+      "english1907Pdf": 126,
+      "english1915Pdf": 120,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 115,
+      "english1907Pdf": 127,
+      "english1915Pdf": 121,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 116,
+      "english1907Pdf": 128,
+      "english1915Pdf": 122,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 117,
+      "english1907Pdf": 129,
+      "english1915Pdf": 123,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 118,
+      "english1907Pdf": 130,
+      "english1915Pdf": 124,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 119,
+      "english1907Pdf": 131,
+      "english1915Pdf": 125,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 120,
+      "english1907Pdf": 132,
+      "english1915Pdf": 126,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 121,
+      "english1907Pdf": 133,
+      "english1915Pdf": 127,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 122,
+      "english1907Pdf": 134,
+      "english1915Pdf": 128,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 123,
+      "english1907Pdf": 135,
+      "english1915Pdf": 129,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 124,
+      "english1907Pdf": 136,
+      "english1915Pdf": 130,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 125,
+      "english1907Pdf": 137,
+      "english1915Pdf": 131,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 126,
+      "english1907Pdf": 138,
+      "english1915Pdf": 132,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 127,
+      "english1907Pdf": 139,
+      "english1915Pdf": 133,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 128,
+      "english1907Pdf": 140,
+      "english1915Pdf": 134,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 129,
+      "english1907Pdf": 141,
+      "english1915Pdf": 135,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 130,
+      "english1907Pdf": 142,
+      "english1915Pdf": 136,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 131,
+      "english1907Pdf": 143,
+      "english1915Pdf": 137,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 132,
+      "english1907Pdf": 144,
+      "english1915Pdf": 138,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 133,
+      "english1907Pdf": 145,
+      "english1915Pdf": 139,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 134,
+      "english1907Pdf": 146,
+      "english1915Pdf": 140,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 135,
+      "english1907Pdf": 147,
+      "english1915Pdf": 141,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 136,
+      "english1907Pdf": 148,
+      "english1915Pdf": 142,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 137,
+      "english1907Pdf": 149,
+      "english1915Pdf": 143,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 138,
+      "english1907Pdf": 150,
+      "english1915Pdf": 144,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 139,
+      "english1907Pdf": 151,
+      "english1915Pdf": 145,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 140,
+      "english1907Pdf": 152,
+      "english1915Pdf": 146,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 141,
+      "english1907Pdf": 153,
+      "english1915Pdf": 147,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 142,
+      "english1907Pdf": 154,
+      "english1915Pdf": 148,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 143,
+      "english1907Pdf": 155,
+      "english1915Pdf": 149,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 144,
+      "english1907Pdf": 156,
+      "english1915Pdf": 150,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 145,
+      "english1907Pdf": 157,
+      "english1915Pdf": 151,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 146,
+      "english1907Pdf": 158,
+      "english1915Pdf": 152,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 147,
+      "english1907Pdf": 159,
+      "english1915Pdf": 153,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 148,
+      "english1907Pdf": 160,
+      "english1915Pdf": 154,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 149,
+      "english1907Pdf": 161,
+      "english1915Pdf": 155,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 150,
+      "english1907Pdf": 162,
+      "english1915Pdf": 156,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 151,
+      "english1907Pdf": 163,
+      "english1915Pdf": 157,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 152,
+      "english1907Pdf": 164,
+      "english1915Pdf": 158,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 153,
+      "english1907Pdf": 165,
+      "english1915Pdf": 159,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 154,
+      "english1907Pdf": 166,
+      "english1915Pdf": 160,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 155,
+      "english1907Pdf": 167,
+      "english1915Pdf": 161,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 156,
+      "english1907Pdf": 168,
+      "english1915Pdf": 162,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 157,
+      "english1907Pdf": 169,
+      "english1915Pdf": 163,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 158,
+      "english1907Pdf": 170,
+      "english1915Pdf": 164,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 159,
+      "english1907Pdf": 171,
+      "english1915Pdf": 165,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 160,
+      "english1907Pdf": 172,
+      "english1915Pdf": 166,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 161,
+      "english1907Pdf": 173,
+      "english1915Pdf": 167,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 162,
+      "english1907Pdf": 174,
+      "english1915Pdf": 168,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 163,
+      "english1907Pdf": 175,
+      "english1915Pdf": 169,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 164,
+      "english1907Pdf": 176,
+      "english1915Pdf": 170,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 165,
+      "english1907Pdf": 177,
+      "english1915Pdf": 171,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 166,
+      "english1907Pdf": 178,
+      "english1915Pdf": 172,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 167,
+      "english1907Pdf": 179,
+      "english1915Pdf": 173,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 168,
+      "english1907Pdf": 180,
+      "english1915Pdf": 174,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 169,
+      "english1907Pdf": 181,
+      "english1915Pdf": 175,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 170,
+      "english1907Pdf": 182,
+      "english1915Pdf": 176,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 171,
+      "english1907Pdf": 183,
+      "english1915Pdf": 177,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 172,
+      "english1907Pdf": 184,
+      "english1915Pdf": 178,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 173,
+      "english1907Pdf": 185,
+      "english1915Pdf": 179,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 174,
+      "english1907Pdf": 186,
+      "english1915Pdf": 180,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 175,
+      "english1907Pdf": 187,
+      "english1915Pdf": 181,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 176,
+      "english1907Pdf": 188,
+      "english1915Pdf": 182,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 177,
+      "english1907Pdf": 189,
+      "english1915Pdf": 183,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 178,
+      "english1907Pdf": 190,
+      "english1915Pdf": 184,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 179,
+      "english1907Pdf": 191,
+      "english1915Pdf": 185,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 180,
+      "english1907Pdf": 192,
+      "english1915Pdf": 186,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 181,
+      "english1907Pdf": 193,
+      "english1915Pdf": 187,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 182,
+      "english1907Pdf": 194,
+      "english1915Pdf": 188,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 183,
+      "english1907Pdf": 195,
+      "english1915Pdf": 189,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 184,
+      "english1907Pdf": 196,
+      "english1915Pdf": 190,
+      "kind": "body",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 185,
+      "english1907Pdf": 197,
+      "english1915Pdf": 191,
+      "kind": "body",
+      "visuallySampled": true
+    },
+    {
+      "printedPage": 186,
+      "english1907Pdf": 198,
+      "english1915Pdf": 192,
+      "kind": "blank",
+      "visuallySampled": true
+    },
+    {
+      "printedPage": 187,
+      "english1907Pdf": 199,
+      "english1915Pdf": 193,
+      "kind": "glossary",
+      "visuallySampled": true
+    },
+    {
+      "printedPage": 188,
+      "english1907Pdf": 200,
+      "english1915Pdf": 194,
+      "kind": "glossary",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 189,
+      "english1907Pdf": 201,
+      "english1915Pdf": 195,
+      "kind": "glossary",
+      "visuallySampled": false
+    },
+    {
+      "printedPage": 190,
+      "english1907Pdf": 202,
+      "english1915Pdf": 196,
+      "kind": "glossary",
+      "visuallySampled": true
+    }
+  ],
+  "visualChecks": [
+    "Opening sheets of all witnesses",
+    "English closing of Chapter I, p67",
+    "English Chapter II start, p68, and native inline boundary p75 / continuation p76",
+    "English last body page p185",
+    "English blank after body, inferred p186",
+    "English glossary opening p187 and final p190",
+    "Native final p214 including separate colophon"
+  ],
+  "reviewGates": {
+    "readyForIngest": false,
+    "independentNativeReview": false,
+    "semanticAlignmentVerified": false,
+    "rightsCleared": false,
+    "fullEnglishCollationCompleted": false,
+    "exactNativeUnitSpansVerified": false
+  },
+  "notes": [
+    "Printed native p2 is inferred from pagination, not visible; do not assign it as an observed value.",
+    "PDF sheet numbers are one-indexed.",
+    "English p186 is an inferred blank; p187–190 glossary not body.",
+    "Native final sheet includes conclusion and colophon; do not ingest colophon as work text.",
+    "Native print pagination is not an English page mapping; English numbers are historical edition locators, not verse or OSIS identifiers.",
+    "No text transcriptions or modern English edition used. Exact historical work and global distribution/scan rights still require review."
+  ]
+}
