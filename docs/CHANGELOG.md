@@ -7,6 +7,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### One rule for every text you can translate
 Find & Replace and starting a project from your own translation now follow the same list of open texts as the editor, instead of naming the Tanakh and New Testament themselves. Those two are still the only texts open, and an edition whose license forbids changes still cannot be opened. Run migration `20261231122000_start_from_open_collections.sql` before the app (AUS-339, #502).
 
+### Recommendations on public project pages
+A public project page now shows the same "Recommended for you" list as a public profile: up to four people and four other projects, beside the page on a wide screen and after it on a phone. Issue #576, AUS-350.
+
 ### Site-wide UX audit (AUS-371 to AUS-374, #426–#429)
 - The local audit checked 69 addresses at four sizes, 306 delayed taps and 115 menus/dialogs; findings, coverage and exclusions are documented in `docs/qa/ux-audit-2026-12-31.md`. The fixes are in AUS-368.
 - Sign-in browser test repaired; sweep script available at `scripts/ux-audit-sweep.mjs`.
