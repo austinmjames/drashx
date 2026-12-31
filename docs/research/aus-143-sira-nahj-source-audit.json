@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "0.2.0-research-only",
+  "schemaVersion": "0.3.0-research-only",
   "ticket": "AUS-143",
   "scope": "Historical source intake, first-pass draft excerpts; no reader import or activation",
   "targetCuratedCount": 50,
@@ -146,19 +146,19 @@
         },
         {
           "pdf": 67,
-          "printed": "946"
+          "printed": "966"
         },
         {
           "pdf": 66,
-          "printed": "947"
+          "printed": "967"
         },
         {
           "pdf": 65,
-          "printed": "948"
+          "printed": "968"
         },
         {
           "pdf": 64,
-          "printed": "949"
+          "printed": "969"
         },
         {
           "pdf": 35,
@@ -428,15 +428,165 @@
       "bytes": 63254386,
       "historicalPublicationUSPD": "pre-1931 publication; edition date visually verified; territorial and scan-rights approval pending",
       "allowIngest": false
+    },
+    {
+      "id": "sira-wustenfeld-uchicago",
+      "work": "sira",
+      "edition": "University of Chicago Library preservation PDF of Wüstenfeld edition; title PDF4 (Volume I, Part I, 1858) and PDF6 (Volume II, Introduction, Notes and Index, 1860); both Arabic text parts also present in reverse binding-volume order, reading order ascending within parts.",
+      "repository": "University of Chicago Library Preservation",
+      "item": "pres2007-0301",
+      "url": "https://storage.lib.uchicago.edu/pres/2007/pres2007-0301.pdf",
+      "file": "sira-uchicago.pdf",
+      "pdfPages": 1392,
+      "titlePage": 4,
+      "datePrinted": "1858",
+      "otherTitlePages": [
+        {
+          "pdf": 6,
+          "datePrinted": "1860",
+          "part": "Volume II apparatus"
+        }
+      ],
+      "imageLicense": "Research visual comparison only; UChicago full-book digitization service accepts public-domain material and provides PDFs through catalog, but exact scan redistribution not authorized or proposed.",
+      "termsURL": "https://www.lib.uchicago.edu/about/directory/departments/pres/full-book-digitization-service/",
+      "orientation": "Volume II introductory apparatus then Arabic part II (ascending printed pages), then Arabic part I (ascending printed pages); do not infer uninspected locators.",
+      "verifiedPageAnchors": [
+        {
+          "pdf": 792,
+          "printed": "968",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 793,
+          "printed": "969",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 822,
+          "printed": "998",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 828,
+          "printed": "1004",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 830,
+          "printed": "1006",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 856,
+          "printed": "4",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 938,
+          "printed": "86",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 954,
+          "printed": "102",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 955,
+          "printed": "103",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 971,
+          "printed": "119",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 977,
+          "printed": "125",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 1003,
+          "printed": "151",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 1004,
+          "printed": "152",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 1005,
+          "printed": "153",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 1060,
+          "printed": "208",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 1071,
+          "printed": "219",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 1072,
+          "printed": "220",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 1193,
+          "printed": "341",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 1194,
+          "printed": "342",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 1195,
+          "printed": "343",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 1196,
+          "printed": "344",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        },
+        {
+          "pdf": 1199,
+          "printed": "347",
+          "remark": "Visually matched selected excerpt against Toronto scan at exact printed page; same Wüstenfeld impression."
+        }
+      ],
+      "sha256": "8cf36f869d6c7b3a38db8f3ae277f59c3aeb886123b0f90f9b4eb9266672d2fc",
+      "bytes": 26949325,
+      "historicalPublicationUSPD": "Historical printed edition predates 1931; exact digitization and territory/attribution review remains pending; no image redistribution.",
+      "allowIngest": false,
+      "indexEvidence": [
+        {
+          "pdf": 364,
+          "printed": "285",
+          "remark": "Volume II contemporary Latin-numbered index explicitly dates Farewell pilgrimage to printed 966, meeting Ali 967, farewell sermon 968; corrects misreading digit 6 as 4 in initial transcription."
+        },
+        {
+          "pdf": 365,
+          "printed": "286",
+          "remark": "Volume II index lists reports on 998 and subsequent illness/account of wives; these are index pages and never Arabic-text page locators."
+        }
+      ]
     }
   ],
   "editionFindings": [
     {
-      "finding": "The two Sira Arabic text-part title pages read 1858 and 1859, not 1860. The broader 1858–1860 publication range includes other material; no 1860 volume is used here.",
+      "finding": "The two Toronto Sira Arabic text-part title pages read 1858 and 1859; the separate Chicago preservation PDF includes the actual 1860 Volume II title for introduction, notes and index. The broader 1858–1860 range does not mean both Arabic text parts are dated 1860.",
       "review": "verified title pages"
     },
     {
-      "finding": "The Arabic Sira leaves run in descending PDF order. Printed numbering is not a simple global offset: p.4/PDF545 and p.540/PDF7 yield different sums; p.544/PDF491 and p.1026/PDF7 likewise. Never derive an uninspected citation by arithmetic. Preserve the separate first-part and second-part scan file IDs.",
+      "finding": "The Toronto Sira Arabic leaves run in descending PDF order, although the Chicago text parts each ascend in separately ordered volumes. Do not derive uninspected citations by a universal arithmetic offset; the 1860 index is separately paginated and the Chicago volume order differs from Toronto.",
       "review": "verified endpoint and selected anchors"
     },
     {
@@ -450,6 +600,10 @@
     {
       "finding": "Both Nahj digitizations are of the same impression; matching text is a scan cross-check only, not independent manuscript corroboration or an independent linguistic review.",
       "review": "both scans"
+    },
+    {
+      "finding": "A University of Chicago Library preservation copy provides a separate digitization of Wüstenfeld, including 1860 title and printed index. Each of the 25 Sira excerpts has now been visually compared to the same impression at its explicitly recorded alternate PDF page. Three draft rows had misread printed 968/969 as 948/949; corrected against Latin-numbered index p285 and exact Arabic text. Repaired passive construction verb in Sira-005 and محبة in Sira-025. Same-edition comparison and first-pass corrections are not independent scholarly reviewer agreement.",
+      "review": "all 25 Sira excerpt spans checked against the second digitization"
     }
   ],
   "excludedLeads": [
@@ -1193,7 +1347,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 545,
         "printedPage": "4",
-        "headingOrContext": "Ibn Hisham's editorial preface"
+        "headingOrContext": "Ibn Hisham's editorial preface",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 856
+        }
       },
       "title": "Editorial starting point",
       "arabicDraft": "وأنا إن شاء الله مبتدئ هذا الكتاب بذكر إسماعيل بن إبراهيم ومن ولد رسول الله صلعم من ولده",
@@ -1201,7 +1359,7 @@
       "contextNote": "Ibn Hisham speaks in his own editorial voice. This is not the full genealogy or a historical verification of ancestry.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1216,7 +1374,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 545,
         "printedPage": "4",
-        "headingOrContext": "Ibn Hisham's editorial preface"
+        "headingOrContext": "Ibn Hisham's editorial preface",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 856
+        }
       },
       "title": "Selective recension",
       "arabicDraft": "وتارك بعض ما ذكر ابن إسحاق في هذا الكتاب مما ليس لرسول الله صلعم فيه ذكر وما نزل فيه من القرآن شيء",
@@ -1224,7 +1386,7 @@
       "contextNote": "Excerpt from the stated editorial method, not a complete description of every criterion; the recension explicitly edits Ibn Ishaq.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1239,7 +1401,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 463,
         "printedPage": "86",
-        "headingOrContext": "Hilf al-Fudul account"
+        "headingOrContext": "Hilf al-Fudul account",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 938
+        }
       },
       "title": "Remembering a covenant",
       "arabicDraft": "لقد شهدت في دار عبد الله ابن جدعان حلفا ما أحب أن لي به حمر النعم لو أدعى به في الإسلام لأجبت",
@@ -1247,7 +1413,7 @@
       "contextNote": "Attributed speech in Ibn Ishaq's transmitted report; red camels signify valuable property, not a literal market price.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1262,7 +1428,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 430,
         "printedPage": "119",
-        "headingOrContext": "Marriage to Khadija"
+        "headingOrContext": "Marriage to Khadija",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 971
+        }
       },
       "title": "Khadija's commerce",
       "arabicDraft": "وكانت خديجة ابنة خويلد امرأة تاجرة ذات شرف ومال تستأجر الرجال في مالها وتضاربهم إياه بشيء تجعله لهم وكانت قريش قوما تجارا",
@@ -1270,7 +1440,7 @@
       "contextNote": "Ibn Ishaq's narrative about Khadija. The commercial term mudāraba denotes a profit-sharing arrangement; not a modern contractual classification.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1285,15 +1455,19 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 424,
         "printedPage": "125",
-        "headingOrContext": "Rebuilding of the Kaaba"
+        "headingOrContext": "Rebuilding of the Kaaba",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 977
+        }
       },
       "title": "A shared solution",
-      "arabicDraft": "ثم قال لتأخذ كل قبيلة بناحية من الثوب ثم ارفعوه جميعا ففعلوا حتى إذا بلغوا به موضعه وضعه هو بيده وبنى عليه",
-      "englishDraft": "Then he said, 'Let each clan take one side of the cloth, then lift it together.' They did so until they brought it to its place; he set it there with his own hand, and built above it.",
-      "contextNote": "Narrative of placing the corner stone; the excerpt deliberately does not claim an independently authenticated event.",
+      "arabicDraft": "ثم قال لتأخذ كل قبيلة بناحية من الثوب ثم ارفعوه جميعا ففعلوا حتى إذا بلغوا به موضعه وضعه هو بيده وبني عليه",
+      "englishDraft": "Then he said, 'Let each clan take one side of the cloth, then lift it together.' They did so until they brought it to its place; he set it there with his own hand, and construction proceeded over it.",
+      "contextNote": "Narrative of placing the corner stone; the excerpt deliberately does not claim an independently authenticated event. The clearer second scan confirms passive vocalization of the final construction verb.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1308,7 +1482,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 398,
         "printedPage": "151",
-        "headingOrContext": "True dreams"
+        "headingOrContext": "True dreams",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 1003
+        }
       },
       "title": "Dreams and solitude",
       "arabicDraft": "لا يرى رسول الله صلعم رؤيا في منامه إلا جاءت كفلق الصبح قالت وحبب الله إليه الخلوة فلم يكن شيء أحب إليه من أن يخلو وحده",
@@ -1316,7 +1494,7 @@
       "contextNote": "A report attributed through Urwa to Aisha in the recension; this is the religious account, not independently verified experience.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1331,7 +1509,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 397,
         "printedPage": "152",
-        "headingOrContext": "Beginning of Gabriel's descent"
+        "headingOrContext": "Beginning of Gabriel's descent",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 1004
+        }
       },
       "title": "Feeding the poor at Hira",
       "arabicDraft": "فكان رسول الله صلعم يجاور ذلك الشهر من كل سنة يطعم من جاءه من المساكين",
@@ -1339,7 +1521,7 @@
       "contextNote": "Within the report transmitted by Wahb ibn Kaysan from Ubayd; the excerpt does not assign a Gregorian date.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1354,7 +1536,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 396,
         "printedPage": "153",
-        "headingOrContext": "Beginning of Gabriel's descent"
+        "headingOrContext": "Beginning of Gabriel's descent",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 1005
+        }
       },
       "title": "Khadija's response",
       "arabicDraft": "أبشر يا ابن عم واثبت فوالذي نفس خديجة بيده إني لأرجو أن تكون نبي هذه الأمة",
@@ -1362,7 +1548,7 @@
       "contextNote": "Khadija's speech as reported in the narrative; the expression of hope is retained.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1377,7 +1563,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 396,
         "printedPage": "153",
-        "headingOrContext": "Beginning of Gabriel's descent"
+        "headingOrContext": "Beginning of Gabriel's descent",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 1005
+        }
       },
       "title": "Waraqa and earlier scriptures",
       "arabicDraft": "وكان ورقة قد تنصر وقرأ الكتب وسمع من أهل التوراة والإنجيل",
@@ -1385,7 +1575,7 @@
       "contextNote": "The recension's characterization of Waraqa ibn Nawfal; not an independent account of his training.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1400,7 +1590,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 341,
         "printedPage": "208",
-        "headingOrContext": "First migration to Abyssinia"
+        "headingOrContext": "First migration to Abyssinia",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 1060
+        }
       },
       "title": "Seeking a just refuge",
       "arabicDraft": "لو خرجتم إلى أرض الحبشة فإن بها ملكا لا يظلم عنده أحد وهي أرض صدق حتى يجعل الله لكم فرجا مما أنتم فيه",
@@ -1408,7 +1602,7 @@
       "contextNote": "Attributed recommendation in Ibn Ishaq's first migration narrative; historical geography and modern national boundaries are distinct.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1423,7 +1617,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 330,
         "printedPage": "219",
-        "headingOrContext": "Audience before the Negus"
+        "headingOrContext": "Audience before the Negus",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 1071
+        }
       },
       "title": "Moral duties in Jaʿfar's account",
       "arabicDraft": "وأمرنا بصدق الحديث وأداء الأمانة وصلة الرحم وحسن الجوار والكف عن المحارم والدماء ونهانا عن الفواحش وقول الزور وأكل مال اليتيم وقذف المحصنات",
@@ -1431,7 +1629,7 @@
       "contextNote": "A selected continuous portion of a speech attributed to Jaʿfar ibn Abi Talib before the Negus; not the complete speech.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1446,7 +1644,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 329,
         "printedPage": "220",
-        "headingOrContext": "Migrants' statement about Jesus before the Negus"
+        "headingOrContext": "Migrants' statement about Jesus before the Negus",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 1072
+        }
       },
       "title": "Jesus in the migrants' account",
       "arabicDraft": "هو عبد الله ورسوله وروحه وكلمته ألقاها إلى مريم العذراء البتول",
@@ -1454,7 +1656,7 @@
       "contextNote": "Jaʿfar's reported formulation of an Islamic belief; not presented as a Christian creed or as an independent historical quotation.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1468,8 +1670,12 @@
       "locator": {
         "sourceId": "sira-wustenfeld-1859-pt2",
         "pdfPage": 65,
-        "printedPage": "948",
-        "headingOrContext": "Farewell pilgrimage sermon"
+        "printedPage": "968",
+        "headingOrContext": "Farewell pilgrimage sermon",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 792
+        }
       },
       "title": "Protection of life and property",
       "arabicDraft": "أيها الناس إن دماءكم وأموالكم عليكم حرام إلى أن تلقوا ربكم كحرمة يومكم هذا وكحرمة شهركم هذا",
@@ -1477,7 +1683,7 @@
       "contextNote": "Selected excerpt from the farewell sermon in Ibn Ishaq's recension; not a claim that every version of the speech is identical.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1491,8 +1697,12 @@
       "locator": {
         "sourceId": "sira-wustenfeld-1859-pt2",
         "pdfPage": 65,
-        "printedPage": "948",
-        "headingOrContext": "Farewell pilgrimage sermon"
+        "printedPage": "968",
+        "headingOrContext": "Farewell pilgrimage sermon",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 792
+        }
       },
       "title": "Returning trusts and forbidding usury",
       "arabicDraft": "فمن كانت عنده أمانة فليؤدها إلى من ائتمنه عليها وإن كل ربا موضوع ولكن لكم رؤوس أموالكم لا تظلمون ولا تظلمون",
@@ -1500,7 +1710,7 @@
       "contextNote": "A contiguous section of the same sermon; the pair of verbs has active/passive vocalization in print. No claim about modern financial products.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1514,8 +1724,12 @@
       "locator": {
         "sourceId": "sira-wustenfeld-1859-pt2",
         "pdfPage": 64,
-        "printedPage": "949",
-        "headingOrContext": "Farewell pilgrimage sermon"
+        "printedPage": "969",
+        "headingOrContext": "Farewell pilgrimage sermon",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 793
+        }
       },
       "title": "Consent to surrender property",
       "arabicDraft": "فلا يحل لامرئ من أخيه إلا ما أعطاه عن طيب نفس منه فلا تظلمن أنفسكم",
@@ -1523,7 +1737,7 @@
       "contextNote": "Selected sentence from the sermon, not the entire speech. Other passages on this printed page are omitted rather than silently presented as part of the excerpt.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1538,7 +1752,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 447,
         "printedPage": "102",
-        "headingOrContext": "Birth and nursing of Muhammad"
+        "headingOrContext": "Birth and nursing of Muhammad",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 954
+        }
       },
       "title": "Traditional birth date",
       "arabicDraft": "قال ابن إسحاق ولد رسول الله صلعم يوم الاثنين لثنتي عشرة ليلة مضت من شهر ربيع الأول عام الفيل",
@@ -1546,7 +1764,7 @@
       "contextNote": "Date according to Ibn Ishaq's transmitted tradition; the audit does not establish a Gregorian date or reconcile competing birth traditions.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1561,7 +1779,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 446,
         "printedPage": "103",
-        "headingOrContext": "Birth and nursing of Muhammad"
+        "headingOrContext": "Birth and nursing of Muhammad",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 955
+        }
       },
       "title": "Halima the wet nurse",
       "arabicDraft": "فاسترضع له امرأة من بني سعد بن بكر يقال لها حليمة بنت أبي ذؤيب",
@@ -1569,7 +1791,7 @@
       "contextNote": "Selected introductory clause; the extended genealogy immediately following is not included.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1584,7 +1806,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 208,
         "printedPage": "341",
-        "headingOrContext": "Document between Emigrants and Helpers and accord with Jews"
+        "headingOrContext": "Document between Emigrants and Helpers and accord with Jews",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 1193
+        }
       },
       "title": "The agreement at Medina",
       "arabicDraft": "وكتب رسول الله صلعم كتابا بين المهاجرين والأنصار وادع فيه يهود وعاهدهم وأقرهم على دينهم وأموالهم واشترط عليهم وشرط لهم",
@@ -1592,7 +1818,7 @@
       "contextNote": "Ibn Ishaq's narrative introduction to the transmitted document. Not a claim that the document has been independently authenticated or that it governed every community.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1607,7 +1833,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 207,
         "printedPage": "342",
-        "headingOrContext": "Document between Emigrants and Helpers and accord with Jews"
+        "headingOrContext": "Document between Emigrants and Helpers and accord with Jews",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 1194
+        }
       },
       "title": "Religious identities under the agreement",
       "arabicDraft": "وأن يهود بني عوف أمة مع المؤمنين لليهود دينهم وللمسلمين دينهم مواليهم وأنفسهم إلا من ظلم أو أثم فإنه لا يوتغ إلا نفسه وأهل بيته",
@@ -1615,7 +1845,7 @@
       "contextNote": "A specific clause of the transmitted Medina document, with its qualification retained; not a claim about all Jewish-Muslim relations. The term umma requires cross-edition and specialist review.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1630,7 +1860,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 206,
         "printedPage": "343",
-        "headingOrContext": "Document between Emigrants and Helpers and accord with Jews"
+        "headingOrContext": "Document between Emigrants and Helpers and accord with Jews",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 1195
+        }
       },
       "title": "Counsel and aid to the wronged",
       "arabicDraft": "وأن بينهم النصح والنصيحة والبر دون الإثم وأنه لم يأثم امرؤ بحليفه وأن النصر للمظلوم",
@@ -1638,7 +1872,7 @@
       "contextNote": "Continuous clauses from the transmitted document; full surrounding agreement contains additional obligations, not reproduced in this excerpt.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1653,7 +1887,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 205,
         "printedPage": "344",
-        "headingOrContext": "Brotherhood between Emigrants and Helpers"
+        "headingOrContext": "Brotherhood between Emigrants and Helpers",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 1196
+        }
       },
       "title": "Pairing companions",
       "arabicDraft": "وآخى رسول الله صلعم بين أصحابه من المهاجرين والأنصار فقال فيما بلغني ونعوذ بالله أن نقول عليه ما لم يقل تآخوا في الله أخوين أخوين",
@@ -1661,7 +1899,7 @@
       "contextNote": "The narrator's explicit qualification of the report is included; it is not treated as independently authenticated speech.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1676,7 +1914,11 @@
         "sourceId": "sira-wustenfeld-1858-pt1",
         "pdfPage": 202,
         "printedPage": "347",
-        "headingOrContext": "Beginning of the call to prayer"
+        "headingOrContext": "Beginning of the call to prayer",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 1199
+        }
       },
       "title": "Bilal's voice",
       "arabicDraft": "إنها لرؤيا حق إن شاء الله فقم مع بلال فألقها عليه فليؤذن بها فإنه أندى صوتا منك",
@@ -1684,7 +1926,7 @@
       "contextNote": "Attributed response in the account of Abd Allah ibn Zayd's vision. This is an excerpt of the narrative about the call to prayer, not a universal ruling on ritual details.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1699,7 +1941,11 @@
         "sourceId": "sira-wustenfeld-1859-pt2",
         "pdfPage": 35,
         "printedPage": "998",
-        "headingOrContext": "Account of delegation under Alqama ibn Mujazziz"
+        "headingOrContext": "Account of delegation under Alqama ibn Mujazziz",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 822
+        }
       },
       "title": "Limits on obedience",
       "arabicDraft": "من أمركم منهم بمعصية فلا تطيعوه",
@@ -1707,7 +1953,7 @@
       "contextNote": "Single sentence attributed to Muhammad in a report about orders from a delegated leader; no generalization beyond its stated context.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1722,7 +1968,11 @@
         "sourceId": "sira-wustenfeld-1859-pt2",
         "pdfPage": 29,
         "printedPage": "1004",
-        "headingOrContext": "Account of Muhammad's wives, entry on Zaynab bint Khuzayma"
+        "headingOrContext": "Account of Muhammad's wives, entry on Zaynab bint Khuzayma",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 828
+        }
       },
       "title": "Mother of the poor",
       "arabicDraft": "وكانت تسمى أم المساكين لرحمتها إياهم ورقتها عليهم",
@@ -1730,7 +1980,7 @@
       "contextNote": "The preceding lines identify Zaynab daughter of Khuzayma. This selected biographical phrase is not the full marriage account.",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,
@@ -1745,15 +1995,19 @@
         "sourceId": "sira-wustenfeld-1859-pt2",
         "pdfPage": 27,
         "printedPage": "1006",
-        "headingOrContext": "Muhammad's illness and address"
+        "headingOrContext": "Muhammad's illness and address",
+        "parallelScan": {
+          "sourceId": "sira-wustenfeld-uchicago",
+          "pdfPage": 830
+        }
       },
-      "title": "Companionship with Abu Bakr",
-      "arabicDraft": "فإني لو كنت متخذا من العباد خليلا لاتخذت أبا بكر خليلا ولكن صحبة وإخاء إيمان حتى يجمع الله بيننا عنده",
-      "englishDraft": "Were I to take an intimate friend from among God's servants, I would take Abu Bakr as that friend; but there is companionship and brotherhood of faith until God gathers us together with Him.",
-      "contextNote": "Ibn Ishaq reports this statement during the illness narrative; do not infer historical certainty or import a modern hadith text.",
+      "title": "Love and brotherhood with Abu Bakr",
+      "arabicDraft": "فإني لو كنت متخذا من العباد خليلا لاتخذت أبا بكر خليلا ولكن محبة وإخاء إيمان حتى يجمع الله بيننا عنده",
+      "englishDraft": "Were I to take an intimate friend from among God's servants, I would take Abu Bakr as that friend; but there is love and brotherhood of faith until God gathers us together with Him.",
+      "contextNote": "Ibn Ishaq reports this statement during the illness narrative; do not infer historical certainty or import a modern hadith text. Clearer comparison scan confirms محبة (love), not صحبة (companionship).",
       "verification": {
         "visualFirstPass": true,
-        "sameEditionSecondScan": false,
+        "sameEditionSecondScan": true,
         "independentArabicReviewer": false,
         "independentEnglishReviewer": false,
         "canonicalAlignment": false,

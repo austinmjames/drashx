@@ -16,6 +16,7 @@ SOURCE_IDS = {
     "sira-wustenfeld-1859-pt2": ("sira", 1859, 498),
     "nahj-abduh-1885-a": ("nahj", 1885, 436),
     "nahj-abduh-1885-b": ("nahj", 1885, 439),
+    "sira-wustenfeld-uchicago": ("sira", 1858, 1392),
 }
 EXPECTED_FLAGS = {
     "visualFirstPass", "sameEditionSecondScan", "independentArabicReviewer",
@@ -30,14 +31,14 @@ def require(condition, reason):
 
 def verify(data, pdf_dir=None):
     require(data["ticket"] == "AUS-143", "ticket")
-    require(data["schemaVersion"] == "0.2.0-research-only", "schema")
+    require(data["schemaVersion"] == "0.3.0-research-only", "schema")
     require(data["ingestReady"] is False, "manifest must remain quarantined")
     require(data["targetCuratedCount"] == data["actualDraftCount"] == 50, "count")
     sources = data["sourceEditions"]
     require(len(sources) == len(SOURCE_IDS), "source count")
     lookup = {s["id"]: s for s in sources}
     require(set(lookup) == set(SOURCE_IDS), "source IDs")
-    require(len({s["sha256"] for s in sources}) == 4, "distinct exact scans")
+    require(len({s["sha256"] for s in sources}) == 5, "distinct exact scans")
     for source_id, source in lookup.items():
         work, year, pages = SOURCE_IDS[source_id]
         require(source["work"] == work and source["datePrinted"] == str(year), "edition")
@@ -45,7 +46,7 @@ def verify(data, pdf_dir=None):
         require(source["pdfPages"] == pages, "edition page count")
         require(1 <= source["titlePage"] <= pages, "title locator")
         require(re.fullmatch(r"[a-f0-9]{64}", source["sha256"]) is not None, "sha")
-        require(source["bytes"] > 0 and source["url"].startswith("https://archive.org/download/"), "source metadata")
+        require(source["bytes"] > 0 and (source["url"].startswith("https://archive.org/download/") or source["url"] == "https://storage.lib.uchicago.edu/pres/2007/pres2007-0301.pdf"), "source metadata")
         anchor_keys = [(a["pdf"], a["printed"], a.get("part")) for a in source["verifiedPageAnchors"]]
         require(len(anchor_keys) == len(set(anchor_keys)), "duplicate anchor")
         require(all(isinstance(a[0], int) and 1 <= a[0] <= pages for a in anchor_keys), "anchor PDF range")
@@ -71,7 +72,7 @@ def verify(data, pdf_dir=None):
         require(row["unitType"] in {"curated_contiguous_excerpt", "complete_saying"}, "unit type")
         loc = row["locator"]
         src = lookup[loc["sourceId"]]
-        require(src["work"] == work and loc["sourceId"] != "nahj-abduh-1885-b", "wrong edition")
+        require(src["work"] == work and loc["sourceId"] not in {"nahj-abduh-1885-b", "sira-wustenfeld-uchicago"}, "wrong edition")
         require(isinstance(loc["printedPage"], str) and loc["printedPage"].isdigit(), "printed locator")
         require(matches(src, loc["pdfPage"], loc["printedPage"], loc.get("printedPart")), "unverified source anchor")
         require(bool(loc["headingOrContext"].strip()) and bool(row["contextNote"].strip()), "context")
@@ -95,13 +96,16 @@ def verify(data, pdf_dir=None):
             require(alternate["sourceId"] == "nahj-abduh-1885-b", "alternate scan identity")
             require(matches(lookup[alternate["sourceId"]], alternate["pdfPage"], loc["printedPage"], loc["printedPart"]), "alternate source anchor")
         else:
-            require("printedPart" not in loc and "parallelScan" not in loc and flags["sameEditionSecondScan"] is False, "false parallel scan claim")
+            require("printedPart" not in loc and flags["sameEditionSecondScan"] is True, "Sira paired scan check")
+            alternate = loc["parallelScan"]
+            require(alternate["sourceId"] == "sira-wustenfeld-uchicago", "alternate source identity")
+            require(matches(lookup[alternate["sourceId"]], alternate["pdfPage"], loc["printedPage"]), "alternate source anchor")
     for work in ("sira", "nahj"):
         require({r["id"] for r in rows if r["work"] == work} == {f"aus143-{work}-{i:03d}" for i in range(1, 26)}, "ID series")
     require(len(data["remainingGates"]) >= 5, "release gate inventory")
     return {"sources": len(sources), "drafts": len(rows), "sira": 25, "nahj": 25,
             "source_anchors": sum(len(s["verifiedPageAnchors"]) for s in sources),
-            "nahj_same_edition_parallel": 25, "independent_reviews": 0, "ingest_ready": False,
+            "nahj_same_edition_parallel": 25, "sira_same_edition_parallel":25, "independent_reviews": 0, "ingest_ready": False,
             "exact_pdf_fingerprints": bool(pdf_dir)}
 
 
@@ -131,7 +135,9 @@ def self_test(data):
         replace(["rows", 0, "verification", "allowIngest"], True),
         replace(["rows", 0, "verification", "independentEnglishReviewer"], True),
         replace(["rows", 0, "verification", "sameEditionSecondScan"], False),
-        replace(["rows", -1, "verification", "sameEditionSecondScan"], True),
+        replace(["rows", -1, "verification", "sameEditionSecondScan"], False),
+        replace(["rows", -1, "locator", "parallelScan", "sourceId"], "nahj-abduh-1885-b"),
+        replace(["rows", -1, "locator", "parallelScan", "pdfPage"], 772),
     ]
     for i, attack in enumerate(attacks, 1):
         bad = copy.deepcopy(data)
