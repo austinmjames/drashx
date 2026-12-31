@@ -2,14 +2,14 @@
 
 Compared on December 31, 2026 at commit `23d324cf` (release 1.0.22) with **DrashX Components Library Spec Sheet** in Google Drive, tab Components, cells A1:N138 (137 components). The source sheet was last changed December 23, 2026 (23:36:56 UTC). Design rules: [STYLE-GUIDE.md](STYLE-GUIDE.md). List of what is in the code: [COMPONENTS.md](COMPONENTS.md).
 
-Independent QA, December 31: the live sheet has the same 137 unique IDs and matching component names (the BIDI example is HTML-escaped for Markdown). Regenerated the import/route registry against the 1.0.25 candidate (tree `1280b69e`); 163 shared parts, zero unimported. The status classification below is the 1.0.22 comparison except for the explicitly corrected navigation note. This does not assert a full fresh visual audit of every screen.
+Independent QA, December 31: the live sheet has the same 137 unique IDs and matching component names (the BIDI example is HTML-escaped for Markdown). Regenerated the import/route registry against the 1.0.25 candidate (tree `1280b69e`); 163 shared parts, zero unimported. The status classification below is the 1.0.22 comparison except for the explicitly corrected navigation note and the AUS-350 candidate shared recommendations component. This does not assert a full fresh visual audit of every screen.
 
 Read from the code, not by viewing every screen. "Not built" means no matching code was found. **The sheet is a proposal.** Shared, One place and Partly describe what is live or merged; a Not built row is an idea, not approval to build it.
 
 | Status | Meaning | Rows |
 | --- | --- | --- |
-| Shared | A shared part exists; use it | 39 |
-| One place | Built, but inside one screen or copied | 28 |
+| Shared | A shared part exists; use it | 40 |
+| One place | Built, but inside one screen or copied | 27 |
 | Partly | Some of the row is built | 35 |
 | Not built | No matching code | 32 |
 | Decided against | A later decision rules it out | 3 |
@@ -74,7 +74,7 @@ What the sheet asks for, and the color role to use instead. Every role has a lig
 | HOM-02 | KPI & Status Summary Cards | Partly | `app/projects/[slug]/project-progress.tsx` | Project progress only |
 | HOM-03 | Smooth Gradient Area Trend Chart | Not built |  |  |
 | HOM-04 | Recently Accessed Horizontal Strip | Not built |  |  |
-| HOM-05 | Suggested / Featured Projects Card | One place | `app/people/[handle]/profile-recommendations.tsx` | Similar public projects on a profile; nothing on the home page |
+| HOM-05 | Suggested / Featured Projects Card | Shared | `app/components/public-recommendations.tsx` | AUS-350 candidate shares recommendations on public profile and project pages; nothing on the home page |
 | HOM-06 | Empty-State Onboarding Card | Shared | `app/components/empty-state.tsx` | Five lists still write their own line; see Fix first |
 | RDR-01 | Per-Chapter Sticky Push-Up Header + Options | Shared | `app/components/sticky-chapter-header.tsx` |  |
 | RDR-02 | Parallel Original + English Verse Row | One place | `app/read/[book]/[chapter]/reader.tsx` | The project reader has its own row |

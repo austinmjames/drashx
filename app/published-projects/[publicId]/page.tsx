@@ -5,6 +5,7 @@ import {ProjectCommunity,PublicProjectFollow,PublicProjectWritingPrompt} from "@
 import {listProjectPreviews,listPublicProjectWorks,readPublishedProjectIdentity} from "@/lib/public-work-data";
 import {PublicBook} from "@/app/components/public-book";
 import {readPublicProjectBook} from "@/lib/published-books-server";
+import {ProjectRecommendations} from "@/app/components/public-recommendations";
 import {PreviewWork} from "@/app/components/preview-work";
 import {PublicWorkList} from "@/app/components/public-work-list";
 import type { Metadata } from "next";
@@ -39,9 +40,9 @@ async function PublicProject({params}:Props){
   <PublicIdentityHeader label="Public project header" art={<ProjectBadge slug={project.title} badge={project.badge} size="header"/>} title={project.title} summary={brief?project.about:null}
    actions={<><Suspense fallback={null}><ManagerEdit publicId={project.publicId}/></Suspense><PublicProjectFollow publicId={project.publicId}/><PublicShareButton url={siteUrl()+publicProjectPath(project.publicId)} title={project.title} label="Share project"/></>}
    facts={[...project.startDate?[["Started",<time key="started" dateTime={project.startDate}>{publicProjectDate(project.startDate)}</time>] as const]:[],...project.collaboratorCount!==null?[["Collaborators",project.collaboratorCount] as const]:[]]}/>
-  <div className="grid min-w-0 items-start gap-4 lg:has-[aside]:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+  <div className="grid min-w-0 items-start gap-4 lg:has-[aside]:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:has-[aside]:grid-rows-[auto_1fr]">
   <ProjectCommunity publicId={project.publicId}/>
-  <div className="grid min-w-0 gap-3 lg:col-start-1 lg:row-start-1">
+  <div className="grid min-w-0 gap-3 lg:col-start-1 lg:row-span-2 lg:row-start-1">
   {(about||project.supportUrl)&&<section aria-label={about?"About project":"Support project"} className="grid min-w-0 gap-2 border-b border-border-subtle pb-3">{about&&<><h2 className="text-base font-semibold">About</h2><p dir="auto" className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed">{about}</p></>}
    {project.supportUrl&&<a href={project.supportUrl} target="_blank" rel="noopener noreferrer nofollow ugc" referrerPolicy="no-referrer" className={accountSecondaryButtonClass+" w-fit max-w-full justify-self-start"} aria-label={`Support project (opens ${new URL(project.supportUrl).hostname} in a new tab)`}><HeartHandshake className="size-4 shrink-0" aria-hidden="true"/>Support project<ExternalLink className="size-4 shrink-0" aria-hidden="true"/></a>}
   </section>}
@@ -53,7 +54,9 @@ async function PublicProject({params}:Props){
   {project.showPublicWorks&&<PublicWorkList works={await listPublicProjectWorks(publicId)}/>}
   <PublicProjectWritingPrompt publicId={project.publicId}/>
   <p className="text-sm text-fg-secondary">Only expressly approved project details are shown. Private manuscript content and project access are not shared.</p>
-  </div></div>
+  </div>
+  <ProjectRecommendations publicId={project.publicId}/>
+  </div>
  </main>;
 }
 export default function Page(props:Props){return <Suspense fallback={<main aria-busy="true" className={pageFrame()}><Skeleton className="h-48 w-full"/></main>}><PublicProject {...props}/></Suspense>;}
