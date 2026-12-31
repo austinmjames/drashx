@@ -17,13 +17,13 @@ export const editorTitleClass = "min-h-12 w-full min-w-0 flex-1 rounded-2xl bg-t
 /** One tool. Tools that open something, such as a footnote, use this too. */
 export const editorToolClass = `${actionButtonClass("quiet", true)} aria-pressed:before:bg-fg-primary/15 aria-expanded:before:bg-fg-primary/10`;
 
-export type EditorTool = { label: string; icon: LucideIcon; active?: boolean; toggle: () => void };
+export type EditorTool = { label: string; icon: LucideIcon; active?: boolean; /** The text at the cursor cannot take it, such as a list in a table cell. */ unavailable?: boolean; toggle: () => void };
 
 /** One row of tools, most used first. It scrolls sideways when it does not fit. */
 export function EditorToolbar({ tools = [], disabled, children, className = "" }: { tools?: EditorTool[]; disabled?: boolean; children?: ReactNode; className?: string }) {
   return <div role="group" aria-label="Formatting controls" data-editor-toolbar className={`relative border-b border-border-subtle bg-surface ${className}`}>
     <Carousel label="tools" keepFocus>
-      {tools.map(({ label, icon: Icon, active, toggle }) => <button key={label} type="button" disabled={disabled} aria-label={label} title={label} aria-pressed={active ?? false}
+      {tools.map(({ label, icon: Icon, active, unavailable, toggle }) => <button key={label} type="button" disabled={disabled || unavailable} aria-label={label} title={label} aria-pressed={active ?? false}
         className={editorToolClass} onMouseDown={event => event.preventDefault()} onClick={toggle}><Icon aria-hidden="true" className="size-5" /></button>)}
       {children}
     </Carousel>

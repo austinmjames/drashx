@@ -1,15 +1,16 @@
 "use client";
 
-import { PendingIndicator } from "./pending-indicator";
+import { measureSkeletonPlace, RouteSkeleton, type SkeletonPlace } from "./route-skeleton";
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
 import { showActionToast } from "./action-toast";
+import { onNavigationStart } from "@/lib/navigation-start";
 
-type RouteOptions = { replace?: boolean; scroll?: boolean; inlineFeedback?: boolean };
-type RouteFeedback = { navigate:(href:string,options?:RouteOptions)=>boolean; pending:boolean; target:string|null; delayed:boolean; inline:boolean };
-type RouteIntent = { target:string; href:string; origin:string; started:number; inline:boolean };
-const RouteFeedbackContext=createContext<RouteFeedback>({navigate:()=>false,pending:false,target:null,delayed:false,inline:false});
-const feedbackDelayMs=300;
+type RouteOptions = { replace?: boolean; scroll?: boolean; inlineFeedback?: boolean; /** The pressed control, so only the part it changes is drawn as loading. */ trigger?: Element | null };
+type RouteFeedback = { navigate:(href:string,options?:RouteOptions)=>boolean; pending:boolean; target:string|null };
+type RouteIntent = { target:string; href:string; origin:string; started:number; trigger:Element|null; /** An ordinary link or script: it can end where it began (a redirect back), so its placeholder gives up sooner and quietly. */ plain?:boolean };
+const RouteFeedbackContext=createContext<RouteFeedback>({navigate:()=>false,pending:false,target:null});
+const feedbackDelayMs=150,longestWaitMs=45000,longestPlainWaitMs=10000;
 
 function destinationContentReady(){
   const content=document.querySelector<HTMLElement>("[data-dx-route-content]");
@@ -34,29 +35,33 @@ export function RouteFeedbackProvider({children}:{children:ReactNode}) {
   const [transitionPending,start]=useTransition();
   const requested=useRef<RouteIntent|null>(null);
   const [intent,setIntent]=useState<RouteIntent|null>(null);
-  const [delayedIntent,setDelayedIntent]=useState<RouteIntent|null>(null);
-  // A short operation needs no spinner. Delay only presentation, never the
+  const [skeleton,setSkeleton]=useState<{intent:RouteIntent;place:SkeletonPlace}|null>(null);
+  // A short operation needs no placeholder. Delay only presentation, never the
   // router request or the immediate selected/pending affordance. A newer
-  // intent never inherits an earlier operation’s spinner.
+  // intent never inherits an earlier operation’s placeholder.
   useEffect(()=>{
     if(!intent)return;
-    const timer=setTimeout(()=>{if(requested.current===intent)setDelayedIntent(intent);},Math.max(0,feedbackDelayMs-(performance.now()-intent.started)));
+    const timer=setTimeout(()=>{if(requested.current!==intent||location.href!==intent.origin)return;const place=measureSkeletonPlace(intent.trigger);if(place)setSkeleton({intent,place});},Math.max(0,feedbackDelayMs-(performance.now()-intent.started)));
     return()=>clearTimeout(timer);
   },[intent]);
   useEffect(()=>{
     if(!intent)return;
-    let timer:ReturnType<typeof setTimeout>,readySince=0;
+    let timer:ReturnType<typeof setTimeout>,readySince=0,arrivedAt=0;
     const check=()=>{
       if(requested.current!==intent)return;
       const now=performance.now();
-      if(now-intent.started>45000){
+      if(now-intent.started>(intent.plain?longestPlainWaitMs:longestWaitMs)){
         requested.current=null;setIntent(null);
-        showActionToast("This page is taking longer than expected. Try opening it again.","error");
+        if(!intent.plain)showActionToast("This page is taking longer than expected. Try opening it again.","error");
         return;
       }
       // A URL commit by itself is not completion: the reader or project page
       // can still be streaming its skeleton (including after a redirect).
-      if(!transitionPending&&location.href!==intent.origin&&destinationContentReady()){
+      const arrived=!transitionPending&&location.href!==intent.origin,ready=arrived&&destinationContentReady();
+      // The new page takes over: its content at once, its own placeholder once that has faded in.
+      if(arrived&&!arrivedAt)arrivedAt=now;
+      if(ready||arrivedAt&&now-arrivedAt>=200)setSkeleton(null);
+      if(ready){
         if(!readySince)readySince=now;
         if(now-readySince>=80){requested.current=null;setIntent(null);return;}
       }else readySince=0;
@@ -67,6 +72,13 @@ export function RouteFeedbackProvider({children}:{children:ReactNode}) {
     window.addEventListener("popstate",cancel);
     return()=>{clearTimeout(timer);window.removeEventListener("popstate",cancel);};
   },[intent,transitionPending]);
+  useEffect(()=>onNavigationStart(url=>{
+    const target=new URL(url,location.href);
+    // Links that report here themselves are already under way, and a change within the page has its own feedback.
+    if(target.origin!==location.origin||target.pathname===location.pathname||requested.current?.href===target.href)return;
+    const next={target:target.pathname+target.search+target.hash,href:target.href,origin:location.href,started:performance.now(),trigger:null,plain:true};
+    requested.current=next;setIntent(next);
+  }),[]);
   const navigate=useCallback((href:string, options:RouteOptions={})=>{
     const target=new URL(href,location.href);
     if(target.origin!==location.origin)return false;
@@ -77,7 +89,7 @@ export function RouteFeedbackProvider({children}:{children:ReactNode}) {
       try{router[options.replace?"replace":"push"](path,{scroll:options.scroll});return true;}
       catch{showActionToast("Could not open that page. Try again.","error");return false;}
     }
-    const next={target:path,href:target.href,origin:location.href,started:performance.now(),inline:!!options.inlineFeedback&&target.pathname===location.pathname};
+    const next={target:path,href:target.href,origin:location.href,started:performance.now(),trigger:options.inlineFeedback&&target.pathname===location.pathname?options.trigger??null:null};
     requested.current=next;setIntent(next);
     start(()=>{
       try{router[options.replace?"replace":"push"](path,{scroll:options.scroll});}
@@ -88,10 +100,11 @@ export function RouteFeedbackProvider({children}:{children:ReactNode}) {
     });
     return true;
   },[router]);
-  const delayed=!!intent&&delayedIntent===intent;
-  return <RouteFeedbackContext.Provider value={{navigate,pending:!!intent,target:intent?.target??null,delayed,inline:!!intent?.inline}}>
+  const wait=skeleton&&skeleton.intent===intent?skeleton:null;
+  return <RouteFeedbackContext.Provider value={{navigate,pending:!!intent,target:intent?.target??null}}>
     {children}
-    <div data-dx-route-feedback><PendingIndicator active={delayed&&!intent?.inline} label="Opening page…" className="pointer-events-none fixed inset-x-0 top-[calc(var(--site-header-height,5rem)+0.5rem)] z-40 flex justify-center px-3"/></div>
+    <div data-dx-route-feedback><span role="status" aria-atomic="true" className="sr-only">{wait?wait.place.part==="page"?"Opening page…":"Updating view…":""}</span>
+      {wait&&<RouteSkeleton path={wait.intent.target.split(/[?#]/)[0]} place={wait.place}/>}</div>
   </RouteFeedbackContext.Provider>;
 }
 export function useRouteFeedback(){return useContext(RouteFeedbackContext);}

@@ -90,6 +90,27 @@ async function main() {
   assert.match(opf, /<dc:language>he<\/dc:language>/u);
   assert.match(opf, /properties="svg"/u);
 
+  // Tables (#284) stay tables: headings, mixed directions, empty cells and footnotes.
+  const cell = (type: string, text: string, note?: string) => ({ type, content: [{ type: "paragraph", ...(text ? { content: [{ type: "text", text }, ...(note ? [{ type: "footnoteReference", attrs: { number: 1, body: note } }] : [])] } : {}) }] });
+  const tableRow = (...content: unknown[]) => ({ type: "tableRow", content });
+  const tables = { type: "doc", content: [
+    { type: "table", content: [tableRow(cell("tableHeader", "Word"), cell("tableHeader", "Meaning")), tableRow(cell("tableCell", "בְּרֵאשִׁית"), cell("tableCell", "In the beginning", "A table note")), tableRow(cell("tableCell", "λόγος"), cell("tableCell", ""))] },
+    { type: "table", content: [tableRow(cell("tableCell", "אחד"), cell("tableCell", "שנים"))] },
+  ] };
+  const tabled = sectionsForPrint({ ...bookData, projectIntros: [{ title: "Tables", body: "", body_doc: tables }] }, bookOptions);
+  const tableWord = unzip(await composeProjectWord(tabled, bookOptions, "Synthetic")), tableDocument = tableWord.get("word/document.xml")!.toString();
+  wellFormed("tables in Word", tableDocument);
+  assert.equal(tableDocument.match(/<w:tbl>/gu)?.length, 2);
+  assert.equal(tableDocument.match(/<w:tblHeader\/>/gu)?.length, 1);
+  assert.equal(tableDocument.match(/<w:bidiVisual\/>/gu)?.length, 1, "only the all-Hebrew table runs from the right");
+  assert.equal(tableDocument.match(/<w:tc>/gu)?.length, 8);
+  assert.doesNotMatch(tableDocument, /<\/w:tcPr><\/w:tc>/u, "an empty cell still holds a paragraph");
+  assert.match(tableDocument, /<w:b\/><w:bCs\/><\/w:rPr><w:t xml:space="preserve">Meaning</u);
+  assert.match(tableWord.get("word/footnotes.xml")!.toString(), /A table note/u);
+  const tablePages = [...unzip(composeProjectEpub(tabled, bookOptions, "Synthetic", new Date(0)))].filter(([name]) => name.endsWith(".xhtml"));
+  for (const [name, data] of tablePages) wellFormed(name, data.toString());
+  assert.match(tablePages.map(([, data]) => data.toString()).join(""), /<table class="article-table"><thead><tr><th scope="col"><p class="prose">Word<\/p><\/th>/u);
+
   for (const files of [word, epub]) for (const [name, data] of files) assert(!data.toString().includes("SECRET"), `${name} has no private fields`);
   console.log("Book formats verified.");
 }

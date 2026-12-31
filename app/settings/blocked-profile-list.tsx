@@ -1,7 +1,7 @@
 "use client";
 import {IdentityCardTrigger} from "@/app/components/identity-card-provider";
 
-import { Ban, Unlock } from "lucide-react";
+import { Unlock } from "lucide-react";
 import { useId, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { setProfileBlock,unblockProfileUser } from "@/app/actions/profile-block";
@@ -29,7 +29,7 @@ export function BlockedProfileList({profiles}:{profiles:BlockedProfile[]}){
     });
   }
   return <section aria-labelledby={heading} className="mt-5 grid min-w-0 gap-2 border-t border-border-subtle pt-4">
-    <h3 id={heading} className="flex items-center gap-2 text-base font-semibold"><Ban aria-hidden="true" className="size-4 shrink-0 text-fg-secondary"/>Blocked accounts</h3>
+    <h3 id={heading} className="text-base font-semibold">Blocked accounts</h3>
     <p className="text-sm text-fg-secondary">They can’t reply to you, mention you or accept your invitations. Shared project work stays visible.</p>
     {profiles.length===0?<p className="py-2 text-sm text-fg-secondary">No blocked accounts.</p>:<ul className="divide-y divide-border-subtle">
       {profiles.map(profile=><li key={profile.id} className="flex min-w-0 items-center gap-2 py-1.5">

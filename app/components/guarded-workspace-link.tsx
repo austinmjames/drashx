@@ -78,7 +78,7 @@ export function GuardedWorkspaceLink({onNavigate,onClick,replace,scroll,inlineFe
       if(!anchor.isConnected)return;
       let blocked=false;
       onNavigate?.({preventDefault:()=>{blocked=true;}});
-      if(!blocked)navigate(url.pathname+url.search+url.hash,{replace,scroll,inlineFeedback});
+      if(!blocked)navigate(url.pathname+url.search+url.hash,{replace,scroll,inlineFeedback,trigger:anchor});
     };
     // A clean editor navigates immediately and retains native Link prefetch/modifier behavior.
     if(workspaceState()==="clean"){proceed();return;}

@@ -3,7 +3,7 @@ import { footnoteEntries } from "../app/components/manuscript-footnote-node";
 import { Schema } from "@tiptap/pm/model";
 import { normalizeStudioDocument, unpackStudioEditorDocument, studioFootnotes } from "../lib/studio-document";
 import { normalizeIntroDocument, introFootnotes } from "../lib/chapter-intro-document";
-import { packCommentaryFootnotes, removeConfirmedUnlinkedFootnote } from "../lib/manuscript-footnotes";
+import { packCommentaryFootnotes, removeConfirmedUnlinkedFootnote, numberedArticleEditorDocument } from "../lib/manuscript-footnotes";
 import { sectionsForPrint } from "../lib/project-export-content";
 import { defaultsForExport } from "../lib/project-export-options";
 import { openTranslationFootnotes, packTranslationFootnotes } from "../lib/translation-footnotes";
@@ -116,3 +116,8 @@ const printSections=sectionsForPrint({title:"Test",chapters:[],matter:[],notices
 const printed=printSections.flatMap(section=>section.blocks.flatMap(block=>block.notes));
 assert.equal(printed[0],'Source <em>A &lt;unsafe&gt; <bdi lang="grc" dir="ltr">λόγος</bdi></em> — <bdi lang="he" dir="rtl">שָׁלוֹם</bdi><br>Next line');
 console.log("Verified formatted notes: literal legacy text, italic spans, script text, safe print HTML, serialization and shared storage.");
+
+// Raw REST or legacy cells must never give the editor non-unit spans. Content/footnotes stay intact.
+const untrustedTable:JSONContent={type:"doc",content:[{type:"table",content:[{type:"tableRow",content:[{type:"tableCell",attrs:{colspan:9,rowspan:2,colwidth:[24]},content:[paragraph([text("Keep"),marker("Inside")])]}]}]}]};
+const safeCell=numberedArticleEditorDocument(untrustedTable).content![0].content![0].content![0];
+assert.equal(safeCell.attrs,undefined);assert.equal(safeCell.content![0].content![0].text,"Keep");assert.equal(safeCell.content![0].content![1].attrs?.body,"Inside");

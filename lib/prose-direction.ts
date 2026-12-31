@@ -16,3 +16,11 @@ type Prose = { text?: string; content?: readonly Prose[] };
 const proseText = (node: Prose): string => node.text ?? (node.content ?? []).map(proseText).join(" ");
 /** The same, for a paragraph, heading or list in a saved document. */
 export const nodeDirection = (node: Prose) => proseDirection(proseText(node));
+
+/** The order of a table's columns: from the right only when every cell with words in it reads that way. */
+export function tableDirection(cells: readonly string[]): "ltr" | "rtl" {
+  const worded = cells.filter(cell => /\p{L}/u.test(cell));
+  return worded.length > 0 && worded.every(cell => proseDirection(cell) === "rtl") ? "rtl" : "ltr";
+}
+/** The same, for a table in a saved document. */
+export const nodeTableDirection = (table: Prose) => tableDirection((table.content ?? []).flatMap(row => (row.content ?? []).map(proseText)));

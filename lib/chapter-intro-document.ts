@@ -1,4 +1,5 @@
 import { ARTICLE_DOCUMENT_BYTES,PRO_ARTICLE_LIMIT,articleCharacterCount } from "./article-length";
+import { validTable } from "./article-table";
 import { footnoteLimit, footnoteNode, readFootnoteBody } from "./manuscript-footnotes";
 
 export type IntroNode = {
@@ -9,7 +10,7 @@ export type IntroNode = {
   content?: IntroNode[];
 };
 
-const blocks = ["paragraph", "heading", "bulletList", "orderedList"] as const;
+const blocks = ["paragraph", "heading", "bulletList", "orderedList", "table"] as const;
 const marks = new Set(["bold", "italic", "underline"]);
 
 export type IntroDocumentResult={ok:true;document:IntroNode;body:string;count:number}|{ok:false;reason:"payload"|"invalid"|"empty"|"length"};
@@ -26,6 +27,9 @@ function inspectIntroDocumentInternal(raw: string, allowDraft=false):IntroDocume
     const expected: readonly string[] = parent === "" ? ["doc"] : parent === "doc" ? blocks
       : parent === "orderedList" || parent === "bulletList" ? ["listItem"]
       : parent === "listItem" ? ["paragraph", "orderedList", "bulletList"]
+      : parent === "table" ? ["tableRow"]
+      : parent === "tableRow" ? ["tableHeader", "tableCell"]
+      : parent === "tableHeader" || parent === "tableCell" ? ["paragraph"]
       : ["text", "hardBreak", footnoteNode];
     if (!expected.includes(node.type)) throw new Error("Invalid block");
     if (node.type === footnoteNode) {
@@ -40,6 +44,13 @@ function inspectIntroDocumentInternal(raw: string, allowDraft=false):IntroDocume
     const children = Array.isArray(node.content) ? node.content.map(n=>read(n,node.type,depth+1)) : [];
     if ((node.type === "bulletList" || node.type === "orderedList") && !children.length) throw new Error("Empty list");
     if (node.type === "listItem" && children[0]?.type !== "paragraph") throw new Error("Invalid list item");
+    if (node.type === "table") {
+      if (!validTable(children)) throw new Error("Invalid table");
+      // Only a first row can hold column headings, and then all of it does.
+      const headed = children[0].content![0].type === "tableHeader";
+      children.forEach((row, index) => row.content!.forEach(cell => { cell.type = headed && index === 0 ? "tableHeader" : "tableCell"; }));
+    }
+    if ((node.type === "tableHeader" || node.type === "tableCell") && !children.length) children.push({ type: "paragraph" });
     const attrs = node.type === "heading" ? {level: node.attrs?.level === 3 ? 3 : 2} : node.type === "orderedList" ? {
       listStyle: node.attrs?.listStyle === "lower-alpha" || node.attrs?.listStyle === "upper-alpha" ? node.attrs.listStyle : "decimal" as const,
       start: typeof node.attrs?.start === "number" && Number.isInteger(node.attrs.start) && node.attrs.start > 0 && node.attrs.start < 10000 ? node.attrs.start : 1,

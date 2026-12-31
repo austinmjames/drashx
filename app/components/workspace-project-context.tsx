@@ -7,7 +7,7 @@ import { PROJECT_READER_SELECTION, PROJECT_RESUME_CHANGED, parseProjectResumePos
 import {parseSectionTarget,sectionProjectHref} from "@/lib/project-section-translation";
 import { notificationsHref } from "@/lib/notifications";
 import { parseVerseQuery } from "@/lib/reader-types";
-import { anchoredSurfaceClass, sheetSurfaceClass } from "./dialog-surface";
+import { anchoredSurfaceClass, sheetHeaderClass, sheetSurfaceClass } from "./dialog-surface";
 import { ProjectBadge } from "./project-badge";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
 
@@ -80,11 +80,11 @@ export function ProjectContextControl({projects,selected,pathname,resumeSlug,res
  const projectHref=(item:ReaderProject)=>pathname==="/review"?notificationsHref({project:item.slug,tab:query.get("tab")==="social"?"social":"project",scope:"project",attention:query.get("attention")==="1"}):articleWorkspace?`/projects/${encodeURIComponent(item.slug)}/articles`:sectionContext?sectionProjectHref(item.slug,sectionContext.work,sectionContext.segments):item.sectionStartHref??(current?projectPassageHref(item.slug,current.book,current.chapter,current.verse):item.slug===resumeSlug&&resumeHref?.startsWith(`/projects/${encodeURIComponent(item.slug)}/commentary/`)?resumeHref:projectPassageHref(item.slug,"genesis",1));
  return <div className={root} data-project-context={variant}>
   <button ref={trigger} type="button" title={label} aria-label={label} aria-haspopup="dialog" aria-expanded={open} aria-controls={id} className={style} onClick={()=>setOpen(true)}><span className="relative inline-flex shrink-0">{badge}{invitationCount>0&&isIconOnly&&<span aria-hidden="true" className="absolute -end-0.5 -top-0.5 rounded-full bg-inverted px-1 text-[10px] font-medium text-fg-inverted">{invitationCount>99?"99+":invitationCount}</span>}</span><span className={text}>{selected?.title??"Projects"}</span>{invitationCount>0&&!isIconOnly&&<span aria-hidden="true" className="rounded-full bg-inverted px-1.5 text-xs text-fg-inverted">{invitationCount>99?"99+":invitationCount}</span>}{(!isIconOnly||variant==="mobile")&&<ChevronDown className={(variant==="mobile"?"size-3":"size-3.5")+" shrink-0 text-fg-secondary"} aria-hidden="true"/>}</button>
-  <dialog ref={dialog} id={id} aria-labelledby={id+"-title"} className={`max-h-[75dvh] px-2 pt-2 ${variant!=="rail"?sheetSurfaceClass:`dx-scroll fixed inset-auto m-0 w-[min(20rem,calc(100vw-7rem))] overscroll-contain pb-2 ${anchoredSurfaceClass}`}`}
+  <dialog ref={dialog} id={id} aria-labelledby={id+"-title"} className={`max-h-[75dvh] px-2 ${variant!=="rail"?sheetSurfaceClass:`dx-scroll fixed inset-auto m-0 w-[min(20rem,calc(100vw-7rem))] overscroll-contain pb-2 ${anchoredSurfaceClass}`}`}
    onKeyDown={e=>{if(e.key==="Escape")e.stopPropagation();}} onCancel={e=>{e.preventDefault();e.stopPropagation();close();}} onClose={()=>setOpen(false)} onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close();}}}>
    {/* Every page holds this menu more than once, so its project list is built only while it is open. */}
    {open&&<>
-   <header className="flex items-center justify-between gap-2 px-3"><h2 ref={heading} id={id+"-title"} tabIndex={-1} className="text-base font-semibold outline-none">Projects</h2><button type="button" aria-label="Close projects" onClick={()=>close()} className="grid size-11 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><X className={iconClass} aria-hidden="true"/></button></header>
+   <header className={sheetHeaderClass+" flex items-center justify-between gap-2 px-3"}><h2 ref={heading} id={id+"-title"} tabIndex={-1} className="text-base font-semibold outline-none">Projects</h2><button type="button" aria-label="Close projects" onClick={()=>close()} className="grid size-11 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><X className={iconClass} aria-hidden="true"/></button></header>
    {selected&&<section aria-labelledby={id+"-current"}>
     <h3 id={id+"-current"} className={sectionHeading}>Current project</h3>
     <div className="flex min-w-0 items-center gap-1" data-current-project={selected.slug}>

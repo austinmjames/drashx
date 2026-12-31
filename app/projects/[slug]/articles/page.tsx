@@ -56,7 +56,7 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
             </PendingRouteLink></li>)}
           </ul>}
         </section>
-        <section aria-label="Article preview" className={`${selected?"":"hidden md:block"} min-w-0 rounded-2xl border border-border-subtle bg-canvas p-3 sm:p-4`}>
+        <section data-dx-route-panel aria-label="Article preview" className={`${selected?"":"hidden md:block"} min-w-0 rounded-2xl border border-border-subtle bg-canvas p-3 sm:p-4`}>
           {!selected?<p className="text-sm text-fg-secondary">Select an article to preview it.</p>:
             <>
               <header className="flex min-w-0 flex-wrap items-start justify-between gap-2 border-b border-border-subtle pb-2">
