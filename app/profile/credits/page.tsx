@@ -35,5 +35,5 @@ async function Content({searchParams}:{searchParams:Promise<{saved?:string;error
  </main>;
 }
 export default function Page(props:{searchParams:Promise<{saved?:string;error?:string;creditSaved?:string;projectCreditSaved?:string}>}){
- return <Suspense fallback={<PageLoading title="Credits" shape="list" />}><Content {...props}/></Suspense>;
+ return <Suspense fallback={<PageLoading title="Manage credits" back shape="list" />}><Content {...props}/></Suspense>;
 }

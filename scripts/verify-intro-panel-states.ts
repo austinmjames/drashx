@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const source = readFileSync("app/projects/[slug]/commentary/[book]/[chapter]/introductions/intro-panel.tsx", "utf8");
-assert.match(source, /const arrowClass="[^"]*disabled:cursor-wait disabled:opacity-50"/);
+assert.match(source, /const arrowClass=actionButtonClass\("quiet", true\)/);
 assert.match(source, /const menuItem="[^"]*disabled:cursor-wait disabled:opacity-50"/);
 // The options menu: one button drawn for each direction, and Delete.
 assert.match(source, /\[-1,"up",ArrowUp,first\],\[1,"down",ArrowDown,last\]/);

@@ -3,7 +3,7 @@
 import { ExternalLink } from "lucide-react";
 import { useLayoutEffect, useRef, useState } from "react";
 import { actionButtonClass } from "@/app/components/action-button";
-import { showActionToast } from "@/app/components/action-toast";
+import { StatusLine } from "@/app/components/status-line";
 import { DisclosureSummary } from "@/app/components/disclosure-summary";
 import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -21,7 +21,7 @@ export function StudyTimeline(props: StudyPart) {
   return <Events key={anchor} {...props} line={line} setLine={setMore} />;
 }
 function Events({ id, passage, shown, show, beside, onLink, onHere, line, setLine }: StudyPart & { line: EventsAround; setLine: (line: EventsAround) => void }) {
-  const [opened, setOpened] = useState<string | null>(null), [busy, setBusy] = useState(false), box = useRef<HTMLDivElement>(null), here = useRef<HTMLLIElement>(null), added = useRef(0);
+  const [opened, setOpened] = useState<string | null>(null), [busy, setBusy] = useState(false), [failed, setFailed] = useState<"before" | "after" | null>(null), box = useRef<HTMLDivElement>(null), here = useRef<HTMLLIElement>(null), added = useRef(0);
   const start = passage.id.slice(0, passage.id.lastIndexOf(".") + 1);
   const cited = (refs: readonly string[]) => [...new Set(refs.flatMap(ref => ref.startsWith(start) ? [Number(ref.slice(start.length))] : []))].sort((a, b) => a - b);
   const open = line.events.find(event => event.id === opened);
@@ -31,16 +31,17 @@ function Events({ id, passage, shown, show, beside, onLink, onHere, line, setLin
   // Earlier events arrive above; what was being read stays put.
   useLayoutEffect(() => { if (box.current && added.current) { box.current.scrollTop += box.current.scrollHeight - added.current; added.current = 0; } }, [line]);
   async function more(side: "before" | "after") {
-    setBusy(true);
+    setBusy(true); setFailed(null);
     try {
       const next = await keptFetch<EventsAround>(eventsAroundHref(line.events.at(side === "before" ? 0 : -1)!.id, side));
       if (side === "before") added.current = box.current?.scrollHeight ?? 0;
       setLine(side === "before" ? { events: [...next.events, ...line.events], earlier: next.earlier, later: line.later } : { events: [...line.events, ...next.events], earlier: line.earlier, later: next.later });
-    } catch { showActionToast("The timeline could not be loaded. Try again.", "error"); } finally { setBusy(false); }
+    } catch { setFailed(side); } finally { setBusy(false); }
   }
   const button = (side: "before" | "after", label: string) => <button type="button" aria-disabled={busy} onClick={() => { if (!busy) void more(side); }} className={`${actionButtonClass("quiet")} justify-self-start`}>{label}</button>;
+  const problem = (side: "before" | "after") => failed === side && <StatusLine error>These events could not be loaded. Try again.</StatusLine>;
   return <div ref={box} tabIndex={0} aria-label="Events by date" role="group" className="dx-scroll relative grid h-full min-w-0 content-start gap-1 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring">
-    {line.earlier && button("before", "Show earlier events")}
+    {line.earlier && button("before", "Show earlier events")}{problem("before")}
     <ol className="grid min-w-0 divide-y divide-border-subtle">{line.events.map(event => {
       const verses = cited(event.refs), current = event.id === id, named = verses.includes(shown);
       return <li key={event.id} ref={current ? here : undefined} aria-current={current || undefined} className={`min-w-0 px-2 ${named ? "rounded-2xl bg-highlight-selection" : current ? "rounded-2xl bg-md-surface-container" : ""}`}>
@@ -53,6 +54,6 @@ function Events({ id, passage, shown, show, beside, onLink, onHere, line, setLin
         </details>
       </li>;
     })}</ol>
-    {line.later && button("after", "Show later events")}
+    {line.later && button("after", "Show later events")}{problem("after")}
   </div>;
 }

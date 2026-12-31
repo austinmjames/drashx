@@ -86,7 +86,7 @@ export function WordImport({ limit, titles, articlesHref, save }: Props) {
     </li>;
   };
   return <form className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4" onSubmit={event => { event.preventDefault(); void add(); }}>
-    <Field label="Word file" helpId="word-file-help" help="A .docx file. It is read on this device. Only the articles you add are saved."><input type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="word-file-help" disabled={Boolean(saving)}
+    <Field label="Word file" help="A .docx file. It is read on this device. Only the articles you add are saved."><input type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" disabled={Boolean(saving)}
       className={`${inputClass} w-full file:me-2 file:rounded-full file:border-0 file:bg-md-secondary-container file:px-3 file:py-2 file:text-md-on-secondary-container`} onChange={event => void choose(event.target.files?.[0])} /></Field>
     <p role="status" className={reading || saving ? "text-sm text-fg-secondary" : "sr-only"}>{reading ? "Reading the file…" : saving ? `Adding ${saving.done + 1} of ${saving.total}…` : loaded ? `${count(articles.length, "article")} found.` : ""}</p>
     {loaded && <>

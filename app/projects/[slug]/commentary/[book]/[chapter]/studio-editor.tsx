@@ -51,6 +51,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
   const [fullPanel, setFullPanel] = useState(Boolean(props.open && props.lockFullPanel));
   const [state, setState] = useState<StudioResult>();
   const trigger = useRef<HTMLButtonElement>(null);
+  const notice = useRef<HTMLDivElement>(null);
   const restoreFocus = useRef(false);
   const translation = props.op === "translation";
   const targetId = useId();
@@ -86,6 +87,9 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
     setExpanded(!expanded);
   }
 
+  // One message, in the editor, wherever the reader has scrolled.
+  useEffect(() => { if (state) notice.current?.scrollIntoView({ block: "nearest" }); }, [state]);
+
   function result(value: StudioResult) {
     if (value.ok) {
       announceTranslationCoverage(value.translationCoverage);
@@ -93,7 +97,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
       setState(undefined);
       setOpened(false);
       close(value);
-    } else {setState(value);if(props.lockFullPanel) showActionToast(value.message,"error");if(value.positionConflict) props.onPositionConflict?.();}
+    } else {setState(value);if(value.positionConflict) props.onPositionConflict?.();}
   }
 
   const cancel = translation || props.hideTrigger || fullPanel ? () => { setState(undefined); setOpened(false); close(); } : undefined;
@@ -121,7 +125,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
         onLeave={cancel}
         {...props} proposedTranslationName={proposedTranslationName} proposedTranslationMetadata={proposedTranslationMetadata} proposedFamilyChoice={proposedFamilyChoice} fullPanel={fullPanel} toggleFullPanel={() => setFullPanel(value => !value)}
         onResult={result} onCancel={cancel} />
-      {state && (!state.positionConflict || props.positionNeedsChoice) && <div className="my-2"><StatusNotice tone="error">{state.message}</StatusNotice></div>}
+      {state && (!state.positionConflict || props.positionNeedsChoice) && <div ref={notice} className="my-2"><StatusNotice tone="error">{state.message}</StatusNotice></div>}
     </div>}
   </div>;
 }

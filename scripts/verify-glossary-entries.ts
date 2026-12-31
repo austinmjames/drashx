@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { MAX_GLOSSARY_ENTRIES, validateGlossaryEntries } from "../lib/glossary-entries";
+import { MAX_GLOSSARY_ENTRIES, splitTags, validateGlossaryEntries } from "../lib/glossary-entries";
 
 const g = (id: string, term: unknown, translation: unknown, extra: Record<string, unknown> = {}) => ({ id, term, translation, ...extra });
 const codes = (input: unknown) => validateGlossaryEntries(input).issues.map(i => `${i.index}:${i.code}`);
@@ -97,4 +97,13 @@ assert.equal(many.issues.filter(i => i.code === "too-many-entries").length, 1);
 assert.ok(!JSON.stringify(validateGlossaryEntries([g("SECRET", "SECRET\u0000", "SECRET", { locale: "SECRET" })]).issues).includes("SECRET"));
 const raw = [g("a", " t ", " x ", { locale: "HE" })]; const snap = JSON.stringify(raw); validateGlossaryEntries(raw); assert.equal(JSON.stringify(raw), snap);
 
+// Notes keep their lines, tags are short, trimmed and one per spelling. Entries without them are unchanged.
+out = validateGlossaryEntries([g("n", "חֶסֶד", "kindness", { note: "  First.\r\nשורה שנייה.  ", tags: [" Psalms ", "psalms", "ספר  תהילים", ""] })]);
+assert.deepEqual([out.entries[0].note, out.entries[0].tags, out.issues], ["First.\nשורה שנייה.", ["Psalms", "ספר תהילים"], []]);
+assert.deepEqual(validateGlossaryEntries(out.entries).entries, out.entries, "stable when saved again");
+assert.deepEqual(Object.keys(validateGlossaryEntries([g("n", "a", "b", { note: " ", tags: [] })]).entries[0]), Object.keys(validateGlossaryEntries([g("n", "a", "b")]).entries[0]));
+for (const note of [5, "a\u202Eb", "x".repeat(2001)]) assert.deepEqual(codes([g("n", "a", "b", { note })]), ["0:invalid-note"]);
+for (const tags of ["Psalms", [5], ["x".repeat(41)], ["a\u202Eb"], Array.from({ length: 11 }, (_, i) => `t${i}`)]) assert.deepEqual(codes([g("n", "a", "b", { tags })]), ["0:invalid-tags"]);
+assert.deepEqual(codes([g("a", "a", "b", { tags: ["x"] }), g("b", "a", "b", { tags: ["y"] })]), ["1:duplicate-entry"], "a tag does not make a second entry");
+assert.deepEqual(splitTags("Psalms, ספר،شعر、詩\n , Law"), ["Psalms", "ספר", "شعر", "詩", "Law"]);
 console.log("glossary entries verified");
