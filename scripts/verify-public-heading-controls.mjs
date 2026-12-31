@@ -90,7 +90,7 @@ try {
         const sections = page.getByRole("link", { name: "Works by section", exact: true });
         const box = await sections.boundingBox();
         assert.ok(box && box.height >= 44 && box.width >= 44, "Works by section link must remain an accessible touch target");
-        assert.equal(await sections.count(),1);assert.equal(await sections.getAttribute("title"),"Works by section");
+        assert.equal(await sections.count(),1);assert.equal((await sections.innerText()).trim(),viewport.width<640?"Sections":"Works by section");
         assert.equal(await sections.locator("svg").count(), 1);
         await sections.focus();
         assert.ok(await sections.evaluate(element => element.matches(":focus-visible")));
