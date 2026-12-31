@@ -6,6 +6,7 @@ import { projectArticlesHref } from "@/lib/article-manager";
 import { revalidatePath } from "next/cache";
 import {articleCharacterCount,articleLengthError,effectiveArticleLimit,PRO_ARTICLE_LIMIT} from "@/lib/article-length";
 import {loadArticleLimit} from "@/lib/article-limit-server";
+import { refreshArticleReferences } from "@/lib/article-reference-check";
 import { inspectIntroDocument } from "@/lib/chapter-intro-document";
 import { commentaryContext, commentaryHref, type CommentaryRoute } from "../context";
 import { introHref, introsBack, getIntro, resolveIntroTabs, choicesFor, introList } from "./data";
@@ -21,13 +22,18 @@ export async function saveIntro(route: CommentaryRoute, existing: number | null,
   const title = String(input.get("title") ?? "").trim();
   if (!title || title.length > 200) return { error: "Enter a title of 1–200 characters." };
   const hideTitle = input.get("hideTitle") === "on";
-  const parsed = inspectIntroDocument(String(input.get("document") ?? ""));
+  let parsed = inspectIntroDocument(String(input.get("document") ?? ""));
   const tabs=await resolveIntroTabs(ctx);
   const scope=choicesFor(tabs).find(choice=>choice.key===key);
   const prior=existing?await getIntro(ctx,existing,tabs):null;
   if(!scope || (existing&&!prior))return {error:"This article is not available."};
   const revision=String(input.get("articleRevision")??"");
   if(prior&&(!revision||revision!==prior.article.updated_at))return {error:"This article changed elsewhere. Your draft is still here. Copy your changes before reopening the latest version."};
+  if(parsed.ok){
+    const wrong=await refreshArticleReferences(ctx.supabase,ctx.project.id,parsed.document,"article");
+    if(wrong)return {error:wrong};
+    parsed=inspectIntroDocument(JSON.stringify(parsed.document));
+  }
   const plan=await loadArticleLimit(ctx.supabase,ctx.project.id),oldCount=prior?articleCharacterCount(prior.article.body):0;
   if(!parsed.ok){
     if(parsed.reason==="length")return {error:articleLengthError(plan,oldCount)};

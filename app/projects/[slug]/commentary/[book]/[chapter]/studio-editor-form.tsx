@@ -3,7 +3,7 @@ import { ParagraphDirection } from "@/app/components/paragraph-direction";
 import { WritingScopeNotice } from "@/app/components/writing-scope-notice";
 import { EditorFooter,EditorToolbar,editorCardClass,editorTextClass,editorTitleClass,editorToolClass } from "@/app/components/editor-chrome";
 
-import { Extension,Node as EditorNode,type JSONContent } from "@tiptap/core";
+import { Extension,type JSONContent } from "@tiptap/core";
 import { Plugin } from "@tiptap/pm/state";
 import { EditorContent,useEditor,useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
@@ -34,24 +34,12 @@ import { openTranslationFootnotes,packTranslationFootnotes,translationBodyLimit 
 import { footnotePlainText } from "@/lib/footnote-format";
 import { packCommentaryFootnotes } from "@/lib/manuscript-footnotes";
 import { ArticleReferencePicker } from "./article-reference-picker";
-import { parseArticleReference } from "@/lib/article-reference";
+import { ArticleReferenceNode } from "@/app/components/article-reference-node";
 import type { StudioResult } from "./studio-actions";
 
 import type { EditorProps } from "./studio-editor";
 import { StudioActionForm } from "./studio-action-form";
 
-export const ArticleReferenceNode = EditorNode.create({
-  name: "articleReference",
-  group: "inline",
-  inline: true,
-  atom: true,
-  addAttributes: () => ({ articleId: { default: null }, label: { default: "" } }),
-  renderText({ node }) { return parseArticleReference(node.attrs)?.label ?? "Article reference"; },
-  renderHTML({ node }) {
-    return ["span", { class: "mx-0.5 rounded bg-md-secondary-container px-1 text-md-on-secondary-container" },
-      parseArticleReference(node.attrs)?.label ?? "Article reference"];
-  },
-});
 const translationKit = StarterKit.configure({
   blockquote: false, bold: false, bulletList: false, code: false, codeBlock: false,
   heading: false, horizontalRule: false, italic: false, link: false, listItem: false,

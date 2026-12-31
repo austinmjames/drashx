@@ -49,7 +49,7 @@ export function ArticleReferencePicker({ search, insert, prepare }: {
     trigger.current?.focus();
   }
   return <>
-    <button ref={trigger} type="button" aria-label="Reference article" title="Reference article" aria-expanded={open} aria-controls={id}
+    <button ref={trigger} type="button" aria-label="Insert article reference" title="Insert article reference" aria-expanded={open} aria-controls={id}
       className={editorToolClass}
       onClick={() => {
         if (open) close();
