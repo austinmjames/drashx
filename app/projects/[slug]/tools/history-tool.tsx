@@ -8,11 +8,12 @@ import { useEffect, useRef, useState } from "react";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { actionButtonClass } from "@/app/components/action-button";
 import { showActionToast } from "@/app/components/action-toast";
+import { SelectMenu } from "@/app/components/select-menu";
 import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
 import type { RevisionItem } from "@/lib/project-tools-server";
 import type { RevisionChanges } from "@/lib/revision-changes";
-import { compareRevision, earlierRevisions, restoreRevision } from "./actions";
+import { compareRevision, compareSavedRevisions, earlierRevisions, restoreRevision, type SavedVersion } from "./actions";
 import { WordingComparison } from "./wording-comparison";
 
 // Matches the page size of `list_project_revisions`.
@@ -50,24 +51,29 @@ export function HistoryTool({ project, slug, chapter = null, initial, names }: {
   </section>;
 }
 
-type Loaded = { changes: RevisionChanges; seen: string };
+type Loaded = { changes: RevisionChanges; /** Only when compared with the current wording, which is all a restore may replace. */ seen: string | null };
+const when = (at: string, seconds = false) => new Date(at).toLocaleString("en", { dateStyle: "medium", timeStyle: seconds ? "medium" : "short" });
+const CURRENT = "current";
 function Version({ item, project, slug, names, inChapter, confirm, onRestored }: { item: RevisionItem; project: number; slug: string; names: Names; inChapter: boolean; confirm: () => Promise<boolean>; onRestored: () => void }) {
   const [loaded, setLoaded] = useState<Loaded | null>(null), [failure, setFailure] = useState<{ text: string; reload: boolean } | null>(null), [pending, setPending] = useState(false);
-  const alive = useRef(true), busy = useRef(false);
+  const [versions, setVersions] = useState<SavedVersion[]>([]), [other, setOther] = useState(CURRENT);
+  const alive = useRef(true), asked = useRef(0);
   useEffect(() => { alive.current = true; return () => { alive.current = false; }; }, []);
   // A name is missing when someone has left the project, or when no names could be read at all.
   const who = item.replacedBy && (names[item.replacedBy] ?? (Object.keys(names).length ? "a former member" : null));
-  async function compare() {
-    if (busy.current) return;
-    busy.current = true; setLoaded(null); setFailure(null);
-    const result = await compareRevision(project, item.id).catch(() => ({ error: "This version could not be loaded." } as Awaited<ReturnType<typeof compareRevision>>));
-    busy.current = false;
-    if (!alive.current) return;
-    if (result.changes && result.seen) setLoaded({ changes: result.changes, seen: result.seen });
-    else setFailure({ text: result.error ?? "This version could not be loaded.", reload: true });
+  async function compare(target = other) {
+    // A slower answer to an earlier choice must not replace the latest one.
+    const turn = ++asked.current, saved = target !== CURRENT;
+    setLoaded(null); setFailure(null);
+    const lost = saved ? "These versions could not be compared." : "This version could not be loaded.";
+    const result: Awaited<ReturnType<typeof compareRevision>> = await (saved ? compareSavedRevisions(project, item.id, Number(target)) : compareRevision(project, item.id)).catch(() => ({ error: lost }));
+    if (!alive.current || turn !== asked.current) return;
+    if (result.versions) setVersions(result.versions);
+    if (result.changes && (saved || result.seen)) setLoaded({ changes: result.changes, seen: result.seen ?? null });
+    else setFailure({ text: result.error ?? lost, reload: true });
   }
   async function restore() {
-    if (!loaded || !await confirm()) return;
+    if (!loaded?.seen || !await confirm()) return;
     setPending(true); setFailure(null);
     const result = await restoreRevision(project, slug, item.id, loaded.seen).catch(() => ({ error: "This version was not restored. Check your connection and try again.", changed: true }));
     if (!alive.current) return;
@@ -76,24 +82,31 @@ function Version({ item, project, slug, names, inChapter, confirm, onRestored }:
     else onRestored();
   }
   const same = loaded && !loaded.changes.changes.length && !loaded.changes.formatting;
+  const others = versions.filter(version => version.id !== item.id), chosen = others.find(version => String(version.id) === other);
+  // Two saves in one minute would otherwise read the same.
+  const seconds = new Set(versions.map(version => when(version.replacedAt))).size < versions.length;
+  const [first, second] = chosen && chosen.id < item.id ? [chosen, item] : [item, chosen];
   const label = inChapter && item.reference?.verse ? `Verse ${item.reference.verse}` : nameOf(item);
-  return <li><details className="group min-w-0" onToggle={event => { if (event.currentTarget.open && !loaded && !failure) void compare(); }}>
+  return <li><details className="group min-w-0" onToggle={event => { if (event.currentTarget.open && !asked.current) void compare(); }}>
     <summary className="flex min-h-14 min-w-0 cursor-pointer list-none items-center gap-3 px-4 py-2 hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring [&::-webkit-details-marker]:hidden">
       <span className="min-w-0 flex-1 wrap-anywhere"><span className="block font-medium"><bdi>{label}</bdi></span>
         <span className="block text-sm text-fg-secondary">{kinds[item.kind]}, changed <time dateTime={item.replacedAt} suppressHydrationWarning>{new Date(item.replacedAt).toLocaleString("en", { dateStyle: "medium", timeStyle: "short" })}</time>{who && <> by <bdi>{who}</bdi></>}</span></span>
       <ChevronDown aria-hidden="true" className="size-4 shrink-0 group-open:rotate-180" />
     </summary>
     <div className="grid min-w-0 gap-3 border-t border-border-subtle bg-canvas p-4">
-      <h2 className="text-sm font-medium">What changed since this version</h2>
+      {others.length > 0 && <div className="grid min-w-0 gap-1 sm:max-w-xs"><span aria-hidden="true" className="text-sm font-medium">Compare with</span>
+        <SelectMenu label="Compare with" fullWidth value={other} disabled={pending} onChange={value => { setOther(value); void compare(value); }}
+          options={[{ value: CURRENT, label: "Current wording" }, ...others.map(version => ({ value: String(version.id), label: `Before ${when(version.replacedAt, seconds)}` }))]} /></div>}
+      <h2 className="text-sm font-medium">{second ? `What changed between ${when(first.replacedAt, seconds)} and ${when(second.replacedAt, seconds)}` : "What changed since this version"}</h2>
       {!loaded && !failure && <div role="status" aria-label="Loading this version"><Skeleton className="h-12 w-full rounded-xl" /></div>}
-      {loaded && (same ? <p className="text-sm text-fg-secondary">This matches the current wording.</p> : <>
+      {loaded && (same ? <p className="text-sm text-fg-secondary">{chosen ? "These versions are the same." : "This matches the current wording."}</p> : <>
         {loaded.changes.changes.map((change, _, all) => <div key={change.label} className="grid min-w-0 gap-1">{(all.length > 1 || change.label !== "Text") && <h3 className="text-sm text-fg-secondary">{change.label}</h3>}<WordingComparison before={change.before} after={change.after} /></div>)}
         {!loaded.changes.changes.length && <p className="text-sm text-fg-secondary">Only the formatting or settings changed.</p>}
       </>)}
       {failure && <StatusNotice tone="error" {...(failure.reload ? { retry: () => void compare() } : {})}>{failure.text}</StatusNotice>}
-      {loaded && !same && !item.canRestore && <p className="text-sm text-fg-secondary">{item.kind === "commentary" ? "Only its author or a project admin can restore this." : "You can’t edit this, so you can’t restore it."}</p>}
+      {loaded?.seen && !same && !item.canRestore && <p className="text-sm text-fg-secondary">{item.kind === "commentary" ? "Only its author or a project admin can restore this." : "You can’t edit this, so you can’t restore it."}</p>}
       <div className="flex flex-wrap gap-2">
-        {item.canRestore && loaded && !same && !failure?.reload && <button type="button" className={actionButtonClass("tonal")} disabled={pending} aria-busy={pending} onClick={() => void restore()}><ButtonProgress pending={pending}><RotateCcw aria-hidden="true" className="size-4" />Restore version</ButtonProgress></button>}
+        {item.canRestore && loaded?.seen && !same && !failure?.reload && <button type="button" className={actionButtonClass("tonal")} disabled={pending} aria-busy={pending} onClick={() => void restore()}><ButtonProgress pending={pending}><RotateCcw aria-hidden="true" className="size-4" />Restore version</ButtonProgress></button>}
         {item.reference && !inChapter && <Link className={actionButtonClass("quiet")} href={`/projects/${encodeURIComponent(slug)}/commentary/${item.reference.slug}/${item.reference.chapter}`}>Open chapter</Link>}
       </div>
     </div>
