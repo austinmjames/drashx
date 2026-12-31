@@ -1,0 +1,1611 @@
+{
+  "researchOnly": true,
+  "ingestApproved": false,
+  "method": "Exact live publisher parser executed via jsdom 26.1.0, not a native browser or semantic check; source text was read in local process but never serialized.",
+  "sourceHashes": {
+    "ginza_smala_manuscripts.xml": "0180790d10dc3d7eb540e7f39efcbe80c7c0f553b5be4040214e0fa90ef9c1fd",
+    "ginza_smala_translation_de.xml": "8863069699171efd25ba5caaf957805995e0a65105b2bf66d209e3cb7390b17a",
+    "pages.docs.data.parsers.js": "4edf4675d2d684f033da025a4d609d7f04227e96320cdf7cc294f860d38b84a4",
+    "pages.docs.ui.converttomandaic.js": "0cc0002fdc492e3c7f5f700e66a6af56b6003dc4c6843570a9b9f744c738754a",
+    "utils.js": "826a00293dfa21b6625aca6e8aad5e8b9258393a9361a7507bf9ee6e1ed8e1cb"
+  },
+  "nativeRenderedCount": 3382,
+  "germanRenderedCount": 3380,
+  "rows": [
+    {
+      "page": 1,
+      "nativeRenderedCount": 26,
+      "germanRenderedCount": 26,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 2,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 3,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 4,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 5,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 6,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 7,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 8,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 9,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 10,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 11,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 12,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 13,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 14,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 15,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 16,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 17,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 18,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 19,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 20,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 21,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 22,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 23,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 24,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 25,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 26,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 27,
+      "nativeRenderedCount": 23,
+      "germanRenderedCount": 23,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 28,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 29,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 30,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 31,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 32,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 33,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 34,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 35,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 36,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 37,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 38,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 39,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 40,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 41,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 42,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 43,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 44,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 45,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 46,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 47,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 48,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 49,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 50,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 51,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 52,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 53,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 54,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 55,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 56,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 57,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 58,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 59,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 60,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 61,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 24,
+      "onlyNative": [
+        "25"
+      ],
+      "onlyGerman": []
+    },
+    {
+      "page": 62,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 63,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 64,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 65,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 66,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 67,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 68,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 69,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 70,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 71,
+      "nativeRenderedCount": 26,
+      "germanRenderedCount": 26,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 72,
+      "nativeRenderedCount": 26,
+      "germanRenderedCount": 26,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 73,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 74,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 75,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 76,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 77,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 78,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 79,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 80,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 81,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 82,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 83,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 84,
+      "nativeRenderedCount": 23,
+      "germanRenderedCount": 23,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 85,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 86,
+      "nativeRenderedCount": 26,
+      "germanRenderedCount": 26,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 87,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 88,
+      "nativeRenderedCount": 26,
+      "germanRenderedCount": 26,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 89,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 90,
+      "nativeRenderedCount": 26,
+      "germanRenderedCount": 26,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 91,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 92,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 93,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 94,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 95,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 96,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 97,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 98,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 99,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 100,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 101,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 102,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 103,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 104,
+      "nativeRenderedCount": 26,
+      "germanRenderedCount": 26,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 105,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 106,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 107,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 108,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 23,
+      "onlyNative": [
+        "24"
+      ],
+      "onlyGerman": []
+    },
+    {
+      "page": 109,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 110,
+      "nativeRenderedCount": 26,
+      "germanRenderedCount": 26,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 111,
+      "nativeRenderedCount": 26,
+      "germanRenderedCount": 26,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 112,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 113,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 114,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 115,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 116,
+      "nativeRenderedCount": 26,
+      "germanRenderedCount": 26,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 117,
+      "nativeRenderedCount": 36,
+      "germanRenderedCount": 36,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 118,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 119,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 120,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 121,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 122,
+      "nativeRenderedCount": 26,
+      "germanRenderedCount": 26,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 123,
+      "nativeRenderedCount": 26,
+      "germanRenderedCount": 26,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 124,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 125,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 126,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 127,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 128,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 129,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 130,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 131,
+      "nativeRenderedCount": 25,
+      "germanRenderedCount": 25,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 132,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 133,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 134,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 135,
+      "nativeRenderedCount": 24,
+      "germanRenderedCount": 24,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 136,
+      "nativeRenderedCount": 26,
+      "germanRenderedCount": 26,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 137,
+      "nativeRenderedCount": 45,
+      "germanRenderedCount": 45,
+      "onlyNative": [],
+      "onlyGerman": []
+    },
+    {
+      "page": 138,
+      "nativeRenderedCount": 15,
+      "germanRenderedCount": 15,
+      "onlyNative": [],
+      "onlyGerman": []
+    }
+  ],
+  "chapterAnchors": [
+    {
+      "page": 1,
+      "book": 1,
+      "chapter": 1,
+      "afterLine": 5
+    },
+    {
+      "page": 9,
+      "book": 1,
+      "chapter": 2,
+      "afterLine": 5
+    },
+    {
+      "page": 19,
+      "book": 1,
+      "chapter": 3,
+      "afterLine": 21
+    },
+    {
+      "page": 26,
+      "book": 1,
+      "chapter": 4,
+      "afterLine": 9
+    },
+    {
+      "page": 38,
+      "book": 2,
+      "chapter": 1,
+      "afterLine": 17
+    },
+    {
+      "page": 40,
+      "book": 2,
+      "chapter": 2,
+      "afterLine": 4
+    },
+    {
+      "page": 41,
+      "book": 2,
+      "chapter": 3,
+      "afterLine": 6
+    },
+    {
+      "page": 42,
+      "book": 2,
+      "chapter": 4,
+      "afterLine": 17
+    },
+    {
+      "page": 43,
+      "book": 2,
+      "chapter": 5,
+      "afterLine": 17
+    },
+    {
+      "page": 44,
+      "book": 2,
+      "chapter": 6,
+      "afterLine": 14
+    },
+    {
+      "page": 45,
+      "book": 2,
+      "chapter": 7,
+      "afterLine": 15
+    },
+    {
+      "page": 46,
+      "book": 2,
+      "chapter": 8,
+      "afterLine": 18
+    },
+    {
+      "page": 48,
+      "book": 2,
+      "chapter": 9,
+      "afterLine": 1
+    },
+    {
+      "page": 49,
+      "book": 2,
+      "chapter": 10,
+      "afterLine": 7
+    },
+    {
+      "page": 50,
+      "book": 2,
+      "chapter": 11,
+      "afterLine": 23
+    },
+    {
+      "page": 51,
+      "book": 2,
+      "chapter": 12,
+      "afterLine": 20
+    },
+    {
+      "page": 52,
+      "book": 2,
+      "chapter": 13,
+      "afterLine": 22
+    },
+    {
+      "page": 54,
+      "book": 2,
+      "chapter": 14,
+      "afterLine": 23
+    },
+    {
+      "page": 56,
+      "book": 2,
+      "chapter": 15,
+      "afterLine": 20
+    },
+    {
+      "page": 58,
+      "book": 2,
+      "chapter": 16,
+      "afterLine": 21
+    },
+    {
+      "page": 60,
+      "book": 2,
+      "chapter": 17,
+      "afterLine": 2
+    },
+    {
+      "page": 61,
+      "book": 2,
+      "chapter": 18,
+      "afterLine": 5
+    },
+    {
+      "page": 62,
+      "book": 2,
+      "chapter": 19,
+      "afterLine": 7
+    },
+    {
+      "page": 64,
+      "book": 2,
+      "chapter": 20,
+      "afterLine": 10
+    },
+    {
+      "page": 65,
+      "book": 2,
+      "chapter": 21,
+      "afterLine": 4
+    },
+    {
+      "page": 66,
+      "book": 2,
+      "chapter": 22,
+      "afterLine": 2
+    },
+    {
+      "page": 67,
+      "book": 2,
+      "chapter": 23,
+      "afterLine": 16
+    },
+    {
+      "page": 68,
+      "book": 2,
+      "chapter": 24,
+      "afterLine": 20
+    },
+    {
+      "page": 70,
+      "book": 2,
+      "chapter": 25,
+      "afterLine": 7
+    },
+    {
+      "page": 71,
+      "book": 2,
+      "chapter": 26,
+      "afterLine": 9
+    },
+    {
+      "page": 71,
+      "book": 2,
+      "chapter": 27,
+      "afterLine": 20
+    },
+    {
+      "page": 72,
+      "book": 2,
+      "chapter": 28,
+      "afterLine": 19
+    },
+    {
+      "page": 74,
+      "book": 3,
+      "chapter": 1,
+      "afterLine": 12
+    },
+    {
+      "page": 77,
+      "book": 3,
+      "chapter": 2,
+      "afterLine": 14
+    },
+    {
+      "page": 78,
+      "book": 3,
+      "chapter": 3,
+      "afterLine": 18
+    },
+    {
+      "page": 79,
+      "book": 3,
+      "chapter": 4,
+      "afterLine": 10
+    },
+    {
+      "page": 80,
+      "book": 3,
+      "chapter": 5,
+      "afterLine": 12
+    },
+    {
+      "page": 81,
+      "book": 3,
+      "chapter": 6,
+      "afterLine": 9
+    },
+    {
+      "page": 82,
+      "book": 3,
+      "chapter": 7,
+      "afterLine": 4
+    },
+    {
+      "page": 82,
+      "book": 3,
+      "chapter": 8,
+      "afterLine": 20
+    },
+    {
+      "page": 83,
+      "book": 3,
+      "chapter": 9,
+      "afterLine": 22
+    },
+    {
+      "page": 86,
+      "book": 3,
+      "chapter": 10,
+      "afterLine": 9
+    },
+    {
+      "page": 87,
+      "book": 3,
+      "chapter": 11,
+      "afterLine": 21
+    },
+    {
+      "page": 89,
+      "book": 3,
+      "chapter": 12,
+      "afterLine": 0
+    },
+    {
+      "page": 90,
+      "book": 3,
+      "chapter": 13,
+      "afterLine": 16
+    },
+    {
+      "page": 91,
+      "book": 3,
+      "chapter": 14,
+      "afterLine": 18
+    },
+    {
+      "page": 94,
+      "book": 3,
+      "chapter": 15,
+      "afterLine": 8
+    },
+    {
+      "page": 95,
+      "book": 3,
+      "chapter": 16,
+      "afterLine": 15
+    },
+    {
+      "page": 97,
+      "book": 3,
+      "chapter": 17,
+      "afterLine": 7
+    },
+    {
+      "page": 98,
+      "book": 3,
+      "chapter": 18,
+      "afterLine": 10
+    },
+    {
+      "page": 99,
+      "book": 3,
+      "chapter": 19,
+      "afterLine": 3
+    },
+    {
+      "page": 101,
+      "book": 3,
+      "chapter": 20,
+      "afterLine": 22
+    },
+    {
+      "page": 102,
+      "book": 3,
+      "chapter": 21,
+      "afterLine": 18
+    },
+    {
+      "page": 104,
+      "book": 3,
+      "chapter": 22,
+      "afterLine": 5
+    },
+    {
+      "page": 104,
+      "book": 3,
+      "chapter": 23,
+      "afterLine": 25
+    },
+    {
+      "page": 106,
+      "book": 3,
+      "chapter": 24,
+      "afterLine": 7
+    },
+    {
+      "page": 106,
+      "book": 3,
+      "chapter": 25,
+      "afterLine": 18
+    },
+    {
+      "page": 107,
+      "book": 3,
+      "chapter": 26,
+      "afterLine": 19
+    },
+    {
+      "page": 108,
+      "book": 3,
+      "chapter": 27,
+      "afterLine": 18
+    },
+    {
+      "page": 109,
+      "book": 3,
+      "chapter": 28,
+      "afterLine": 16
+    },
+    {
+      "page": 110,
+      "book": 3,
+      "chapter": 29,
+      "afterLine": 8
+    },
+    {
+      "page": 111,
+      "book": 3,
+      "chapter": 30,
+      "afterLine": 10
+    },
+    {
+      "page": 112,
+      "book": 3,
+      "chapter": 31,
+      "afterLine": 2
+    },
+    {
+      "page": 113,
+      "book": 3,
+      "chapter": 32,
+      "afterLine": 14
+    },
+    {
+      "page": 113,
+      "book": 3,
+      "chapter": 33,
+      "afterLine": 23
+    },
+    {
+      "page": 114,
+      "book": 3,
+      "chapter": 34,
+      "afterLine": 9
+    },
+    {
+      "page": 115,
+      "book": 3,
+      "chapter": 35,
+      "afterLine": 2
+    },
+    {
+      "page": 116,
+      "book": 3,
+      "chapter": 36,
+      "afterLine": 9
+    },
+    {
+      "page": 117,
+      "book": 3,
+      "chapter": 37,
+      "afterLine": 6
+    },
+    {
+      "page": 117,
+      "book": 3,
+      "chapter": 38,
+      "afterLine": "6l"
+    },
+    {
+      "page": 118,
+      "book": 3,
+      "chapter": 39,
+      "afterLine": 2
+    },
+    {
+      "page": 118,
+      "book": 3,
+      "chapter": 40,
+      "afterLine": 18
+    },
+    {
+      "page": 119,
+      "book": 3,
+      "chapter": 41,
+      "afterLine": 4
+    },
+    {
+      "page": 119,
+      "book": 3,
+      "chapter": 42,
+      "afterLine": 15
+    },
+    {
+      "page": 120,
+      "book": 3,
+      "chapter": 43,
+      "afterLine": 10
+    },
+    {
+      "page": 120,
+      "book": 3,
+      "chapter": 44,
+      "afterLine": 18
+    },
+    {
+      "page": 121,
+      "book": 3,
+      "chapter": 45,
+      "afterLine": 13
+    },
+    {
+      "page": 122,
+      "book": 3,
+      "chapter": 46,
+      "afterLine": 3
+    },
+    {
+      "page": 122,
+      "book": 3,
+      "chapter": 47,
+      "afterLine": 12
+    },
+    {
+      "page": 123,
+      "book": 3,
+      "chapter": 48,
+      "afterLine": 0
+    },
+    {
+      "page": 123,
+      "book": 3,
+      "chapter": 49,
+      "afterLine": 12
+    },
+    {
+      "page": 123,
+      "book": 3,
+      "chapter": 50,
+      "afterLine": 23
+    },
+    {
+      "page": 124,
+      "book": 3,
+      "chapter": 51,
+      "afterLine": 20
+    },
+    {
+      "page": 128,
+      "book": 3,
+      "chapter": 52,
+      "afterLine": 6
+    },
+    {
+      "page": 128,
+      "book": 3,
+      "chapter": 53,
+      "afterLine": 17
+    },
+    {
+      "page": 129,
+      "book": 3,
+      "chapter": 54,
+      "afterLine": 5
+    },
+    {
+      "page": 129,
+      "book": 3,
+      "chapter": 55,
+      "afterLine": 18
+    },
+    {
+      "page": 130,
+      "book": 3,
+      "chapter": 56,
+      "afterLine": 8
+    },
+    {
+      "page": 131,
+      "book": 3,
+      "chapter": 57,
+      "afterLine": 19
+    },
+    {
+      "page": 132,
+      "book": 3,
+      "chapter": 58,
+      "afterLine": 16
+    },
+    {
+      "page": 133,
+      "book": 3,
+      "chapter": 59,
+      "afterLine": 22
+    },
+    {
+      "page": 134,
+      "book": 3,
+      "chapter": 60,
+      "afterLine": 23
+    },
+    {
+      "page": 135,
+      "book": 3,
+      "chapter": 61,
+      "afterLine": 23
+    },
+    {
+      "page": 136,
+      "book": 3,
+      "chapter": 62,
+      "afterLine": 14
+    }
+  ],
+  "nativeBlankMarkers": [
+    {
+      "page": 34,
+      "rawOrdinal": 17,
+      "lineKey": "17",
+      "parent": "p"
+    }
+  ],
+  "p117SuffixLineKeys": [
+    "6a",
+    "6b",
+    "6c",
+    "6d",
+    "6e",
+    "6f",
+    "6g",
+    "6h",
+    "6i",
+    "6j",
+    "6k",
+    "6l"
+  ],
+  "syntheticConverterExamples": [
+    {
+      "input": "abgd ḏ š ṭ ṣ ẖ",
+      "output": "ࡀࡁࡂࡃ ࡖ ࡔ ࡈ ࡑ ࡇ"
+    },
+    {
+      "input": "kd",
+      "output": "ࡗ"
+    },
+    {
+      "input": "[ab]",
+      "output": "[ab]"
+    },
+    {
+      "input": "ā",
+      "output": "ā"
+    },
+    {
+      "input": "ū",
+      "output": "ū"
+    },
+    {
+      "input": "ḥ",
+      "output": "ḥ"
+    },
+    {
+      "input": "ȧ",
+      "output": "ȧ"
+    }
+  ],
+  "limitations": [
+    "Same displayed key is not semantic equivalence",
+    "Raw p34 marker 17 is skipped in source rendering; no automatic re-alignment",
+    "p61 native line 25 and p108 native line 24 lack German keys",
+    "Keep p117 suffixes as strings and XML order; never coerce or add one to an alphanumeric anchor",
+    "Actual Mandaic font/bidi and content accuracy are not tested"
+  ]
+}
