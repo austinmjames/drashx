@@ -93,6 +93,8 @@ const identityCardFixture=process.env.DRASHX_IDENTITY_CARD_FIXTURE==="1";
 const identityFixture=process.env.DRASHX_COLLABORATION_IDENTITY_FIXTURE==="1";
 let failThreadCounts=false,hideVerses=null;
 const branchFixture=process.env.DRASHX_REPLY_BRANCH_FIXTURE==="1";
+const projectToolsBundleFixture=process.env.DRASHX_PROJECT_TOOLS_BUNDLE_FIXTURE==="1";
+const editorialApprovalFixture=process.env.DRASHX_EDITORIAL_APPROVAL_FIXTURE==="1"||projectToolsBundleFixture;
 // The live site has reply branches off; the list must work the same way there.
 const notificationsFlat=process.env.DRASHX_NOTIFICATIONS_FLAT==="1";
 let notificationsDelay=0,notificationsFailure=false;
@@ -102,6 +104,7 @@ const creditDependents=["_project_announcement_discussions.sql","_manage_book_cr
 // Article-limit legacy UI models a missing PostgREST RPC (see the fixture API), while retaining the paused 20k SQL guard. Later translations and tables depend on these migrations.
 const migrationFiles=(await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")&&(!translationDraftLegacyFixture||(!x.endsWith("_translation_draft_checked_save.sql")&&!x.endsWith("_named_project_translation_editions.sql")&&!x.endsWith("_manuscript_find_replace.sql")))&&(!sectionLanguageLegacyFixture||!x.endsWith("_section_language_availability.sql"))&&(!directInviteLegacyFixture||!creditDependents.some(suffix=>x.endsWith(suffix)))&&(!(pendingAccessLegacyFixture||singleUseLegacyFixture)||!["_project_publication_credit_choices.sql","_publication_credit_preferences.sql","_manage_book_credits.sql"].some(suffix=>x.endsWith(suffix)))&&(!singleUseLegacyFixture||!x.endsWith("_single_use_project_invitations.sql"))&&(!pendingAccessLegacyFixture||(!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!directInviteLegacyFixture||(!x.endsWith("_direct_project_invitations.sql")&&!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!articleMentionLegacyFixture||(!x.endsWith("_article_reply_mentions.sql")&&!x.endsWith("_private_user_blocks.sql")&&!x.endsWith("_private_follow_graph.sql")&&!x.endsWith("_review_notification_filters.sql")&&!x.endsWith("_project_announcement_discussions.sql")))).filter(x=>!translationDraftLegacyFixture||(!x.endsWith("_effective_manuscript_replace.sql")&&!x.endsWith("_named_translation_metadata.sql"))).sort();
 for(const file of migrationFiles)await db.exec(await readFile("supabase/migrations/"+file,"utf8"));
+if(editorialApprovalFixture)await db.exec("update private.project_tool_controls set enabled=true");
 const projectTimelinePackaged=migrationFiles.some(x=>x.endsWith("_project_timelines.sql"));
 if((projectTimelineFixture||researchExportFixture)&&projectTimelinePackaged)await db.exec("update private.project_timeline_controls set enabled=true");
 const projectMapPackaged=migrationFiles.some(x=>x.endsWith("_project_maps.sql"));
@@ -185,7 +188,11 @@ if(findReplaceFixture){
 
 const project=await first("insert into public.projects(slug,title,owner_id) values('review-fixture','Review fixture',$1) returning id",[owner]);
 await q("insert into public.project_members(project_id,user_id,role,access_level) values($1,$2,'viewer','reply_only'),($1,$3,'viewer','read_only')",[project.id,recipient,viewer]);
-if(translationDraftFixture||sectionDraftFixture)await q("update public.project_members set role='editor',access_level='full_editor' where project_id=$1 and user_id=$2",[project.id,recipient]);
+if(translationDraftFixture||sectionDraftFixture||editorialApprovalFixture)await q("update public.project_members set role='editor',access_level='full_editor' where project_id=$1 and user_id=$2",[project.id,recipient]);
+if(editorialApprovalFixture){
+  await q("insert into public.project_books(project_id,book_id) values($1,$2) on conflict do nothing",[project.id,book.id]);
+  for(let i=0;i<ids.length;i++)await q("update public.profiles set collaboration_name=$1 where id=$2",[names[i],ids[i]]);
+}
 let discussionPublicId;
 if(discussionFixture){
  await q("delete from public.project_members where project_id=$1 and user_id=$2",[project.id,viewer]);
@@ -335,6 +342,20 @@ const api=createServer(async(req,res)=>{
     if(referralFixture&&name==="claim_my_referral_prompt")return (await first("select public.claim_my_referral_prompt() data")).data;
     if(referralFixture&&name==="dismiss_my_referral_prompt")return (await first("select public.dismiss_my_referral_prompt($1) data",[info.p_claim])).data;
     if(referralFixture&&name==="collaboration_identity_available")return (await first("select public.collaboration_identity_available() data")).data;
+    if(projectToolsBundleFixture&&name==="read_project_document")return (await first("select public.read_project_document($1,$2,$3) data",[info.p_project,info.p_kind,info.p_key??""])).data;
+    if(projectToolsBundleFixture&&name==="save_project_document")return (await first("select public.save_project_document($1,$2,$3,$4,$5::jsonb) data",[info.p_project,info.p_kind,info.p_key,info.p_revision,JSON.stringify(info.p_body)])).data;
+    if(projectToolsBundleFixture&&name==="list_project_alignments")return (await first("select public.list_project_alignments($1) data",[info.p_project])).data;
+    if(projectToolsBundleFixture&&name==="list_project_revisions")return (await first("select public.list_project_revisions($1,p_before=>$2,p_chapter=>$3) data",[info.p_project,info.p_before??null,info.p_chapter??null])).data;
+    if(projectToolsBundleFixture&&name==="list_project_languages")return (await first("select public.list_project_languages($1) data",[info.p_project])).data;
+    if(projectToolsBundleFixture&&name==="add_project_language"){await q("select public.add_project_language($1,$2)",[info.p_project,info.p_tag]);return null;}
+    if(projectToolsBundleFixture&&name==="read_language_verses")return (await first("select public.read_language_verses($1,$2,$3,$4) data",[info.p_project,info.p_tag,info.p_book,info.p_chapter??null])).data;
+    if(projectToolsBundleFixture&&name==="read_back_translations")return (await first("select public.read_back_translations($1,$2,$3,$4) data",[info.p_project,info.p_tag,info.p_book,info.p_chapter])).data;
+    if(projectToolsBundleFixture&&name==="save_language_verse")return (await first("select public.save_language_verse($1,$2,$3,$4,$5) data",[info.p_project,info.p_tag,info.p_verse,info.p_revision,info.p_body])).data;
+    if(editorialApprovalFixture&&name==="project_tools_available")return (await first("select public.project_tools_available($1) data",[info.p_project])).data;
+    if(editorialApprovalFixture&&name==="list_chapter_reviews")return (await first("select public.list_chapter_reviews($1) data",[info.p_project])).data;
+    if(editorialApprovalFixture&&name==="list_verse_reviews")return (await first("select public.list_verse_reviews($1,$2) data",[info.p_project,info.p_chapter])).data;
+    if(editorialApprovalFixture&&name==="transition_chapter_review")return (await first("select public.transition_chapter_review($1,$2,$3,$4) data",[info.p_project,info.p_chapter,info.p_action,info.p_revision])).data;
+    if(editorialApprovalFixture&&name==="transition_verse_review")return (await first("select public.transition_verse_review($1,$2,$3,$4) data",[info.p_project,info.p_verse,info.p_action,info.p_revision])).data;
     if(name==="legal_documents")return rows("select slug,version,published_at,title,body,requires_acceptance from public.legal_documents where slug='privacy' order by published_at desc,version desc limit 2");
     if((referralCommunityFixture||socialFixture)&&name==="legal_acceptances"&&req.method==="POST"){for(const row of (Array.isArray(info)?info:[info]))await q("insert into public.legal_acceptances(user_id,slug,version,accepted_at) values($1,$2,$3,$4) on conflict do nothing",[row.user_id,row.slug,row.version,row.accepted_at]);return null;}
     if(name==="legal_acceptances")return rows("select slug,version from public.legal_acceptances where ($1::text is null or slug=$1) and ($2::text is null or version=$2)",[eq(url,"slug"),eq(url,"version")]);
@@ -624,7 +645,71 @@ try{
  let ready=false;for(let i=0;i<60&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(3000)})).ok;}catch{await sleep(200);}}assert(ready);
  browser=await chromium.launch(process.env.DRASHX_CHROMIUM_PATH||translationFamilyFixture&&process.env.DRASHX_FAMILY_CHROMIUM||projectTimelineFixture&&process.env.DRASHX_TIMELINE_CHROMIUM?{executablePath:process.env.DRASHX_CHROMIUM_PATH||process.env.DRASHX_FAMILY_CHROMIUM||process.env.DRASHX_TIMELINE_CHROMIUM,args:["--no-sandbox","--disable-gpu","--disable-dev-shm-usage"]}:{executablePath:await bundled.executablePath(),args:process.env.DRASHX_TEST_DISABLE_GPU==="1"?["--no-sandbox","--disable-dev-shm-usage","--disable-gpu"]:bundled.args});
  const make=async(id,width)=>{const ctx=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768});await ctx.route("**/*",r=>{const target=new URL(r.request().url());if(target.origin===base||socialFixture&&target.origin==="http://127.0.0.1:"+apiPort&&target.pathname==="/auth/v1/authorize")return r.continue();return r.abort();});if(id)await ctx.addCookies([{name:"sb-127-auth-token",value:session(id),url:base}]);return ctx;};
- if(growthReturnFixture){
+ if(projectToolsBundleFixture){
+  const {selectMenuValue}=await import("./select-menu-test-helper.mjs");
+  const root=base+"/projects/review-fixture/tools", docs=[["sources","Sources"],["outline","Outline"],["glossary","Glossary"],["style-guide","Style guide"],["alignment","Word alignment"],["checks","Translation checks"],["languages","Languages"],["approvals","Approvals"],["history","Version history"]];
+  const start=async(page,path,title)=>{await page.goto(root+path);await page.getByRole("heading",{name:title,exact:true}).waitFor();};
+  const fits=async page=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"tool overflow");
+  const activeDocument=kind=>serial(()=>first("select revision,body from private.project_documents where project_id=$1 and kind=$2",[project.id,kind]));
+  for(const width of [390,1280]){
+   const oc=await make(owner,width),vc=await make(viewer,width),admin=await oc.newPage(),read=await vc.newPage();admin.setDefaultTimeout(30000);read.setDefaultTimeout(30000);
+   await start(admin,"","Project tools");for(const [key,title] of docs)assert.equal(await admin.getByRole("link",{name:new RegExp("^"+title)}).count(),1,key);
+   await start(read,"","Project tools");assert.equal(await read.getByRole("link",{name:/^Version history/}).count(),0);
+   await start(admin,"/sources","Sources");await admin.getByRole("button",{name:"Add source",exact:true}).click();await admin.getByLabel(/Title.*required/).fill("QA Source "+width);await admin.getByLabel("Private note").fill("Fixture research only");await admin.getByRole("button",{name:"Save source",exact:true}).click();await admin.getByText("QA Source "+width,{exact:false}).first().waitFor();assert((await activeDocument("sources")).body.some(x=>x.title==="QA Source "+width));await fits(admin);
+   await start(admin,"/glossary","Glossary");await admin.getByRole("button",{name:"Add term",exact:true}).click();await admin.getByLabel(/Original term.*required/).fill(width===390?"חֶסֶד":"בְּרֵאשִׁית");await admin.getByLabel(/Translation.*required/).fill("QA rendering "+width);await admin.getByRole("textbox",{name:/^Tags/}).fill("fixture, research");await admin.getByLabel("Note",{exact:true}).fill("Glossary note");await admin.getByRole("button",{name:"Save term",exact:true}).click();await admin.getByText("QA rendering "+width,{exact:true}).waitFor();assert((await activeDocument("glossary")).body.some(x=>x.translation==="QA rendering "+width&&x.tags.includes("fixture")));await fits(admin);
+   await start(admin,"/style-guide","Style guide");await admin.getByRole("button",{name:"Add rule",exact:true}).click();await admin.getByLabel(/^Term.*required/).fill("Rule "+width);await admin.getByLabel(/Rendering.*required/).fill("Rule wording "+width);await admin.getByRole("button",{name:"Save rule",exact:true}).click();await admin.getByText("Rule wording "+width,{exact:true}).waitFor();assert((await activeDocument("style_guide")).body.some(x=>x.rendering==="Rule wording "+width));await fits(admin);
+   await start(admin,"/outline","Outline");await admin.getByLabel("New section",{exact:true}).fill("Part "+width);await admin.getByRole("button",{name:"Add section",exact:true}).click();await admin.getByRole("button",{name:"Save outline",exact:true}).click();await admin.getByText("Outline saved.",{exact:true}).waitFor();assert((await activeDocument("outline")).body.some(x=>x.title==="Part "+width));
+   await start(admin,"/alignment?book=genesis&chapter=1","Word alignment");const w=admin.getByRole("region",{name:"Word links",exact:true});await w.waitFor();if(width===390){await w.getByRole("group",{name:"Original",exact:true}).getByRole("button").first().click();await w.getByRole("group",{name:"Translation",exact:true}).getByRole("button").first().click();await w.getByRole("button",{name:"Link words",exact:true}).click();await w.getByRole("button",{name:"Save links",exact:true}).click();await w.getByRole("button",{name:"Save links",exact:true}).waitFor();assert((await activeDocument("alignment")).body[0].links.length>0);}else assert(await w.getByRole("button",{name:"Remove link 1"}).count()===1);
+   await fits(admin);await start(admin,"/checks?book=genesis&chapter=1","Translation checks");await admin.getByRole("heading",{name:/Missing text/}).waitFor();await fits(admin);
+   await start(admin,"/languages?book=genesis&chapter=1&language=ar","Languages");if(width===390){await selectMenuValue(admin.getByRole("combobox",{name:"Add language",exact:true}),"ar");}
+   const field=admin.getByRole("textbox",{name:"Arabic, verse 1",exact:true});await field.waitFor();await field.fill(width===390?"فِي الْبَدْءِ":"نَصّ تَجْرِيبِي");assert.equal(await field.getAttribute("dir"),"rtl");await field.blur();await admin.waitForTimeout(1300);const saved=await serial(()=>first("select body from private.project_language_verses where project_id=$1 and tag='ar' and verse_id=$2",[project.id,verse.id]));assert.equal(saved.body,width===390?"فِي الْبَدْءِ":"نَصّ تَجْرِيبِي");
+   await start(admin,"/approvals?book=genesis","Approvals");await admin.getByRole("region",{name:"Approvals"}).waitFor();await start(admin,"/history","Version history");await admin.getByText("No earlier versions yet.",{exact:true}).waitFor();
+   for(const [path,title,add] of [["/sources","Sources","Add source"],["/glossary","Glossary","Add term"],["/style-guide","Style guide","Add rule"],["/outline","Outline","Add section"],["/alignment?book=genesis&chapter=1","Word alignment","Link words"]]){await start(read,path,title);assert.equal(await read.getByRole("button",{name:add,exact:true}).count(),0);await fits(read);}
+   await start(read,"/languages?book=genesis&chapter=1&language=ar","Languages");assert.equal(await read.getByRole("textbox",{name:"Arabic, verse 1"}).count(),0);await fits(read);
+   await Promise.all([oc.close(),vc.close()]);console.log(width+" all nine gated tools, actual source/glossary/style/outline/alignment/language saves, checks/history smoke and read-only controls PASS");
+  }
+  await serial(()=>q("update private.project_tool_controls set enabled=false"));const c=await make(owner,390),page=await c.newPage();for(const path of ["","/sources","/outline","/glossary","/style-guide","/alignment","/checks","/languages","/approvals","/history"]){const response=await page.goto(root+path);assert(response&&response.status()===404||!await page.getByRole("heading",{name:path===""?"Project tools":docs.find(x=>"/"+x[0]===path)?.[1],exact:true}).isVisible(),"gate-off route visible "+path);}await c.close();console.log("All project tools off routes denied PASS");
+ }else if(editorialApprovalFixture){
+  const path=base+"/projects/review-fixture/tools/approvals?book=genesis";
+  const button=(page,action,item)=>page.getByRole("button",{name:action+", "+item,exact:true});
+  const section=page=>page.getByRole("region",{name:"Approvals",exact:true});
+  const openVerses=async page=>{const toggle=page.getByRole("button",{name:"Verses in chapter 1",exact:true});await toggle.waitFor();if(await toggle.getAttribute("aria-expanded")!=="true")await toggle.click();await page.getByRole("list",{name:"Verses in chapter 1",exact:true}).waitFor();};
+  const current=async(table,column,id)=>serial(()=>first("select state,revision,updated_by from private."+table+" where project_id=$1 and "+column+"=$2",[project.id,id]));
+  const fits=async page=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),"approval page overflow");
+  const manuscript=()=>serial(()=>first("select (select md5(coalesce(string_agg(to_jsonb(c)::text,'' order by id),'')) from public.commentaries c where project_id=$1) commentary,(select md5(coalesce(string_agg(to_jsonb(v)::text,'' order by verse_id),'')) from public.project_verse_translations v where project_id=$1) translations",[project.id]));
+  const manuscriptBefore=await manuscript();
+  for(const width of [320,390,1280]){
+   const ec=await make(recipient,width),vc=await make(viewer,width),oc=await make(owner,width),editor=await ec.newPage(),read=await vc.newPage(),admin=await oc.newPage(),stale=await oc.newPage();
+   for(const p of [editor,read,admin,stale])p.setDefaultTimeout(30000);
+   await editor.goto(path);await section(editor).waitFor();await fits(editor);await openVerses(editor);await fits(editor);
+   await button(editor,"Send for review","chapter 1").click();await button(editor,"Withdraw","chapter 1").waitFor();
+   await button(editor,"Send for review","verse 1").click();await button(editor,"Withdraw","verse 1").waitFor();
+   assert.equal((await current("project_chapter_reviews","chapter_id",chapter.id)).state,"in_review");assert.equal((await current("project_verse_reviews","verse_id",verse.id)).state,"in_review");
+   assert.equal(await section(editor).getByText("Fixture Recipient",{exact:true}).count(),2);
+   assert.equal(await button(editor,"Approve","chapter 1").count(),0);assert.equal(await button(editor,"Approve","verse 1").count(),0);
+   await read.goto(path);await section(read).waitFor();await openVerses(read);assert.equal(await section(read).getByText("In review",{exact:true}).count(),2);assert.equal(await section(read).getByRole("button",{name:/^(Approve|Send for review|Withdraw|Request changes|Reopen|Send again),/}).count(),0);await fits(read);
+   await admin.goto(path);await section(admin).waitFor();await openVerses(admin);await stale.goto(path);await section(stale).waitFor();await openVerses(stale);
+   await button(admin,"Request changes","chapter 1").click();await button(admin,"Send again","chapter 1").waitFor();
+   await button(stale,"Approve","chapter 1").click();await section(stale).getByRole("alert").filter({hasText:"This chapter’s status changed. Reload the page to see the latest."}).waitFor();
+   assert.equal((await current("project_chapter_reviews","chapter_id",chapter.id)).state,"changes_requested");assert.equal((await current("project_verse_reviews","verse_id",verse.id)).state,"in_review");
+   await editor.reload();await button(editor,"Send again","chapter 1").click();await button(editor,"Withdraw","chapter 1").waitFor();
+   await admin.reload();await button(admin,"Approve","chapter 1").click();await button(admin,"Reopen","chapter 1").waitFor();assert.equal((await current("project_chapter_reviews","chapter_id",chapter.id)).updated_by,owner);
+   await openVerses(admin);await button(admin,"Approve","verse 1").click();await button(admin,"Reopen","verse 1").waitFor();
+   assert.equal((await current("project_verse_reviews","verse_id",verse.id)).updated_by,owner);
+   assert.equal(await section(admin).getByText("Fixture Owner",{exact:true}).count(),2);
+   await section(admin).getByText("1 of 1 chapter approved. Approval is a record only. It does not lock or publish the text.",{exact:true}).waitFor();
+   await read.reload();await section(read).waitFor();await openVerses(read);assert.equal(await section(read).getByText("Approved",{exact:true}).count(),2);await fits(read);
+   await admin.evaluate(()=>document.documentElement.dir="rtl");await fits(admin);assert.equal(await section(admin).getByRole("link",{name:"Verse 1",exact:true}).count(),1);
+   await button(admin,"Reopen","chapter 1").click();await button(admin,"Send for review","chapter 1").waitFor();await button(admin,"Reopen","verse 1").click();await button(admin,"Send for review","verse 1").waitFor();
+   assert.equal((await current("project_chapter_reviews","chapter_id",chapter.id)).state,"draft");assert.equal((await current("project_verse_reviews","verse_id",verse.id)).state,"draft");
+   await Promise.all([ec.close(),vc.close(),oc.close()]);console.log(width+" actual editorial chapter/verse approvals, reviewer attribution, stale revision, role denial, independent state, RTL and reopen PASS");
+  }
+  await serial(()=>q("update private.project_tool_controls set enabled=false"));
+  const off=await make(owner,390),page=await off.newPage(),response=await page.goto(path);assert(response&&response.status()===404||!await section(page).isVisible(),"Default off still hides approvals");await off.close();
+  console.log("Project tools gate off hides approval page PASS");
+  assert.deepEqual(await manuscript(),manuscriptBefore,"Approval transitions never mutate manuscript text");
+  console.log("Manuscript data unchanged PASS");
+ }else if(growthReturnFixture){
   const target="/read/genesis/1?v=1&openCommentary=1#verse-number-1";
   const passage="/read/genesis/1/1";
   for(const width of [320,390,768,1280]){
