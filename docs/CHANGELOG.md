@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Unused planning code removed
+Six early planners that finished features replaced, the retired verse of the day's data, and a few exports nothing used are gone. Old verse-of-the-day links still open Resources.
+
 ### Project glossary notes and tags
 Glossary terms can carry a note and tags, and search covers terms without vowel points, translations, notes and tags. Closing the form returns the keyboard to the button that opened it, in the glossary, style guide and sources. Readers see terms without edit controls. The tool stays behind the project tools switch (AUS-336, #184).
 
