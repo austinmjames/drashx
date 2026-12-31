@@ -37,10 +37,20 @@ const connect=async():Promise<McpExecutorConnection>=>{connections++;return {que
  return {rows:[]};
  },release:()=>{}};
 };
-let currentSession=sessionId;
+let currentSession=sessionId,eligible=true,changeSessionOnRead=false;
 const app:McpAppClient={auth:{getUser:async()=>({data:{user:{id:actorId,is_anonymous:false,email_confirmed_at:"2020-01-01T00:00:00Z"}},error:null}),
  getClaims:async()=>({data:{claims:{sub:actorId,session_id:currentSession,role:"authenticated",is_anonymous:false,iss:provider+"/auth/v1",aud:"authenticated",iat:now/1000-10,exp:now/1000+300}},error:null})},
  rpc:async(op,p)=>{
+  if(op==="mcp_my_consent_projects"){
+   assert.deepEqual(p,{p_commentary:true,p_translation:false,p_after:p.p_after,p_limit:24});
+   const items=eligible&&p.p_after===null?[{id:42,title:"Synthetic private project"}]:[];
+   return {data:{items,nextId:null},error:null};
+  }
+  if(op==="mcp_my_consent_project"){
+   assert.equal(p.p_commentary,true);assert.equal(p.p_translation,false);
+   if(changeSessionOnRead)currentSession=grantId;
+   return {data:eligible&&p.p_project===42?{id:42,title:"Synthetic private project"}:null,error:null};
+  }
   const receipt=receipts.get(String(p.p_hash));if(!receipt||receipt.actor!==actorId||receipt.session!==currentSession)return {data:null,error:"invalid"};
   receipts.delete(String(p.p_hash));if(op==="mcp_deny_consent_intent"){denied++;return {data:true,error:null};}
   assert.equal(p.p_confirmed,true);codes.set(String(p.p_code_hash),receipt);return {data:grantId,error:null};
@@ -53,8 +63,25 @@ assert.equal(createMcpRuntimeBindings({env,verifiedStaticRegistry:[{...registry[
 assert.equal(connections,0);
 const b=createMcpRuntimeBindings({env,verifiedStaticRegistry:registry,connect,now:()=>now})!;assert(b);assert.equal(connections,0);assert.equal(b.authorizationMetadata.issuer,origin+"/oauth");assert.equal(b.protectedResourceMetadata.resource,origin+"/api/mcp");
 const params=new URLSearchParams({response_type:"code",client_id:clientId,redirect_uri:redirect,state:"oauth-state-"+"x".repeat(600),code_challenge:pkce,code_challenge_method:"S256",scope:"scripture:read draft:commentary",resource:origin+"/api/mcp"});
-const review=(await b.prepareReview(params,42,app))!;assert.equal(review.clientLabel,registry[0].displayName);assert.equal(review.projectId,42);
+const selected=(await b.beginAuthorization(params,app))!;assert.equal(selected.kind,"selection");
+if(selected.kind!=="selection")throw Error("Expected selection");
+assert.equal(selected.clientLabel,registry[0].displayName);assert.deepEqual(selected.items,[{id:42,title:"Synthetic private project"}]);assert.equal(receipts.size,0);
+const choose=(token:string,decision:string,fields:Record<string,string>={},requestOrigin=origin)=>new Request(origin+"/oauth/select-project",{method:"POST",headers:{origin:requestOrigin,"content-type":"application/x-www-form-urlencoded"},body:new URLSearchParams({selection:token,decision,...fields})});
+async function status(request:Request,expected:number){const result=await b.selectProject(request,app);assert(result instanceof Response);assert.equal(result.status,expected);return result;}
+await status(choose(selected.token,"continue",{project:"42"},"https://evil.example.invalid"),403);
+await status(choose(selected.token,"continue",{project:"43"}),403);
+await status(choose(selected.token,"continue",{project:"42",title:"Injected name"}),400);
+currentSession=grantId;await status(choose(selected.token,"continue",{project:"42"}),403);currentSession=sessionId;
+eligible=false;await status(choose(selected.token,"continue",{project:"42"}),403);eligible=true;
+changeSessionOnRead=true;await status(choose(selected.token,"continue",{project:"42"}),403);changeSessionOnRead=false;currentSession=sessionId;
+const next=await b.selectProject(choose(selected.token,"more",{after:"42"}),app);assert(!(next instanceof Response)&&next.kind==="selection");assert.equal(next.after,42);assert.deepEqual(next.items,[]);
+const first=await b.selectProject(choose(selected.token,"first"),app);assert(!(first instanceof Response)&&first.kind==="selection");assert.equal(first.after,null);assert.equal(first.items.length,1);
+const cancel=await status(choose(selected.token,"cancel"),303);const canceled=new URL(cancel.headers.get("location")!);assert.equal(canceled.searchParams.get("error"),"access_denied");assert.equal(canceled.searchParams.get("code"),null);assert.equal(receipts.size,0);
+const step=await b.selectProject(choose(selected.token,"continue",{project:"42"}),app);assert(!(step instanceof Response)&&step.kind==="review");
+const review=step.review;assert.equal(review.clientLabel,registry[0].displayName);assert.equal(review.projectId,42);assert.deepEqual(step.project,{id:42,title:"Synthetic private project"});
 const post=(token:string,decision:string)=>new Request(origin+"/oauth/consent",{method:"POST",headers:{origin,"content-type":"application/x-www-form-urlencoded"},body:new URLSearchParams({intent:token,decision})});
+assert.equal((await b.decide(post(selected.token,"approve"),app)).status,403);
+await status(choose(review.token,"continue",{project:"42"}),403);
 currentSession=grantId;assert.equal((await b.decide(post(review.token,"approve"),app)).status,403);
 currentSession=sessionId;const approved=await b.decide(post(review.token,"approve"),app);assert.equal(approved.status,303);
 const callback=new URL(approved.headers.get("location")!);assert.equal(callback.origin,"https://synthetic-client.example.invalid");assert.equal(callback.searchParams.get("state"),params.get("state"));const code=callback.searchParams.get("code")!;
@@ -74,7 +101,9 @@ const draft={projectId:42,requestId:"27600000-0000-4000-8000-000000000006",sourc
 const wrong=await json(await b.resource(rpc("tools/call",{name:"create_commentary_draft",arguments:{...draft,projectId:43}})));assert(wrong.result.isError);assert.equal(drafts.size,0);
 const created=await json(await b.resource(rpc("tools/call",{name:"create_commentary_draft",arguments:draft})));assert.equal(created.result.structuredContent.status,"unverified_draft");
 await b.resource(rpc("tools/call",{name:"create_commentary_draft",arguments:draft}));assert.equal(drafts.size,1);
-const review2=(await b.prepareReview(params,42,app))!;assert.equal((await b.decide(post(review2.token,"deny"),app)).status,303);assert.equal(denied,1);
+const selected2=await b.beginAuthorization(params,app);assert(selected2?.kind==="selection");
+const step2=await b.selectProject(choose(selected2.token,"continue",{project:"42"}),app);assert(!(step2 instanceof Response)&&step2.kind==="review");
+const review2=step2.review;assert.equal((await b.decide(post(review2.token,"deny"),app)).status,303);assert.equal(denied,1);
 assert.equal((await b.decide(post(review2.token,"approve"),app)).status,403);
 assert(!sqls.some(x=>x.includes(code)||x.includes(token)||x.includes(draft.body)));
 console.log("Unmounted composed MCP runtime PASS: off by default, exact reviewed registry, actor/session consent → PKCE token → real SDK scope/public source/private draft, duplicate/revoked receipt denial and no raw tokens in SQL.");

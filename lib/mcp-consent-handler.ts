@@ -1,4 +1,4 @@
-import {mintMcpAuthorizationCode, parseMcpAuthorizationIntent, type RegisteredMcpClient} from "./mcp-oauth-contract";
+import {mintMcpAuthorizationCode, parseMcpAuthorizationIntent, type RegisteredMcpClient,type McpAuthorizationIntent} from "./mcp-oauth-contract";
 import {mintMcpConsentIntent,verifyMcpConsentIntent,validMcpConsentPost,mcpConsentRedirect,type ConsentSession,type McpConsentClaims} from "./mcp-consent-intent";
 
 /** Unmounted adapters; production wiring must verify getUser/getClaims and
@@ -30,15 +30,21 @@ export async function prepareMcpConsentReview(params:URLSearchParams,projectId:n
   if(!await deps.reserve("authorize"))return null;
   const session=await deps.currentSession();if(!session)return null;
   const request=parseMcpAuthorizationIntent(params,deps.clients);if(!request)return null;
-  const signed=mintMcpConsentIntent({request,projectId,session},deps.clients,deps.key,now(deps));if(!signed)return null;
-  if(!await deps.register(signed.intentHash,signed.claims))return null;
-  return {token:signed.token,clientLabel:signed.claims.clientLabel,projectId,scopes:signed.claims.request.scopes};
+  return await registerMcpReviewedRequest(request,projectId,session,deps);
  }catch{return null;}
+}
+
+/** Internal transition; caller must already verify the session and, if
+ * requested, retrieve the selected title through the actor-only project RPC. */
+export async function registerMcpReviewedRequest(request:McpAuthorizationIntent,projectId:number|null,session:ConsentSession,deps:McpConsentDependencies):Promise<ConsentReview|null>{
+ const signed=mintMcpConsentIntent({request,projectId,session},deps.clients,deps.key,now(deps));if(!signed)return null;
+ if(!await deps.register(signed.intentHash,signed.claims))return null;
+ return {token:signed.token,clientLabel:signed.claims.clientLabel,projectId,scopes:signed.claims.request.scopes};
 }
 
 // Reject duplicate/unknown form fields, unsupported media, malformed UTF-8,
 // oversized streams or accidental URL/bearer-based credentials.
-async function readDecision(request:Request):Promise<{token:string;decision:"approve"|"deny"}|null>{
+export async function readMcpBoundedForm(request:Request):Promise<URLSearchParams|null>{
  if(!/^application\/x-www-form-urlencoded(?:\s*;\s*charset=utf-8)?$/i.test(request.headers.get("content-type")??"")||
     request.headers.has("authorization")||new URL(request.url).search||!request.body)return null;
  const len=request.headers.get("content-length");
@@ -47,12 +53,15 @@ async function readDecision(request:Request):Promise<{token:string;decision:"app
  try{
   reader=request.body.getReader();const decoder=new TextDecoder("utf-8",{fatal:true});let body="";
   for(;;){const item=await reader.read();if(item.done)break;bytes+=item.value.byteLength;if(bytes>maxForm){await reader.cancel();return null;}body+=decoder.decode(item.value,{stream:true});}
-  body+=decoder.decode();const p=new URLSearchParams(body),keys=[...p.keys()];
-  if(keys.length!==2||p.getAll("intent").length!==1||p.getAll("decision").length!==1)return null;
-  const token=p.get("intent")!,decision=p.get("decision");
-  if(!token||(decision!=="approve"&&decision!=="deny"))return null;
-  return {token,decision};
+  body+=decoder.decode();return new URLSearchParams(body);
  }catch{return null;}finally{reader?.releaseLock();}
+}
+
+async function readDecision(request:Request):Promise<{token:string;decision:"approve"|"deny"}|null>{
+ const p=await readMcpBoundedForm(request);
+ if(!p||[...p.keys()].length!==2||p.getAll("intent").length!==1||p.getAll("decision").length!==1)return null;
+ const token=p.get("intent")!,decision=p.get("decision");
+ return token&&(decision==="approve"||decision==="deny")?{token,decision}:null;
 }
 
 /** Call at the fixed consent POST boundary only. This never accepts raw

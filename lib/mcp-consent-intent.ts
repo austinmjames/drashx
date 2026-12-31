@@ -7,6 +7,7 @@ import { parseMcpAuthorizationIntent, type McpAuthorizationIntent, type Register
 const MAX_AGE_MS = 5 * 60_000;
 const MAX_TOKEN_LENGTH = 16_384;
 const VERSION = "dx-mcp-consent-v1";
+const SELECTION_VERSION = "dx-mcp-selection-v1";
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export type ConsentSession = { actorId: string; sessionId: string };
 export type McpConsentClaims = { request: McpAuthorizationIntent; clientLabel: string; session: ConsentSession; projectId: number | null; nonce: string; issuedAt: number; expiresAt: number };
@@ -14,7 +15,7 @@ export type VerifiedConsent = { claims: McpConsentClaims; intentHash: string };
 
 const validSession = (s: ConsentSession) => !!s && typeof s.actorId === "string" && uuid.test(s.actorId) && typeof s.sessionId === "string" && uuid.test(s.sessionId);
 const validKey = (key: Uint8Array): boolean => key instanceof Uint8Array && key.length === 32;
-const mac = (value: string, key: Uint8Array) => createHmac("sha256", key).update(VERSION + "." + value, "ascii").digest();
+const mac = (value: string, key: Uint8Array, domain=VERSION) => createHmac("sha256", key).update(domain + "." + value, "ascii").digest();
 const hash = (token: string) => "sha256:" + createHash("sha256").update(token,"ascii").digest("hex");
 const canonicalB64 = (value: string): Buffer | null => {
  if (!/^[A-Za-z0-9_-]+$/.test(value)) return null;
@@ -22,14 +23,14 @@ const canonicalB64 = (value: string): Buffer | null => {
  return bytes.toString("base64url")===value?bytes:null;
 };
 const safeTime = (now: number) => Number.isSafeInteger(now) && now >= 0 && now <= Number.MAX_SAFE_INTEGER-MAX_AGE_MS;
-function requestParams(request: McpAuthorizationIntent): URLSearchParams | null {
+export function mcpRequestParams(request: McpAuthorizationIntent): URLSearchParams | null {
  if (!request || !Array.isArray(request.scopes) || request.scopes.some(x=>typeof x!=="string")
   || [request.clientId,request.redirectUri,request.state,request.challenge,request.resource].some(x=>typeof x!=="string")) return null;
  return new URLSearchParams({response_type:"code",client_id:request.clientId,redirect_uri:request.redirectUri,state:request.state,
   code_challenge:request.challenge,code_challenge_method:"S256",scope:request.scopes.join(" "),resource:request.resource});
 }
 function checkedRequest(request: McpAuthorizationIntent, clients: readonly RegisteredMcpClient[], project: number|null): McpAuthorizationIntent|null {
- const params=requestParams(request);
+ const params=mcpRequestParams(request);
  const parsed=params&&parseMcpAuthorizationIntent(params,clients);
  if(!parsed || !uuid.test(parsed.clientId))return null;
  const hasDraft=parsed.scopes.some(s=>s!=="scripture:read");
@@ -64,6 +65,37 @@ export function verifyMcpConsentIntent(token: unknown, session: ConsentSession, 
    nonce:claims.nonce,issuedAt:claims.issuedAt,expiresAt:claims.expiresAt},intentHash:hash(token)};
  }catch{return null;}
 }
+// Selection tokens authorize only a read of the actor's eligible project
+// labels and a transition to review. They are never grant receipts, and
+// cannot pass the final consent MAC domain. No selected project is encoded.
+export type McpSelectionClaims=Omit<McpConsentClaims,"projectId">;
+function selectionRequest(request:McpAuthorizationIntent,clients:readonly RegisteredMcpClient[]):McpAuthorizationIntent|null{
+ const params=mcpRequestParams(request),parsed=params&&parseMcpAuthorizationIntent(params,clients);
+ return parsed&&uuid.test(parsed.clientId)&&parsed.scopes.some(s=>s!=="scripture:read")?parsed:null;
+}
+export function mintMcpProjectSelection(request:McpAuthorizationIntent,session:ConsentSession,clients:readonly RegisteredMcpClient[],key:Uint8Array,now=Date.now()):{token:string;claims:McpSelectionClaims}|null{
+ if(!validKey(key)||!validSession(session)||!safeTime(now))return null;
+ const parsed=selectionRequest(request,clients);if(!parsed)return null;
+ const clientLabel=clients.find(c=>c.id===parsed.clientId)?.displayName;
+ if(typeof clientLabel!=="string"||clientLabel.length<1||clientLabel.length>80||clientLabel.trim()!==clientLabel||/[@<>\u0000-\u001f\u007f]/.test(clientLabel))return null;
+ const claims:McpSelectionClaims={request:parsed,clientLabel,session:{actorId:session.actorId,sessionId:session.sessionId},nonce:randomBytes(32).toString("base64url"),issuedAt:now,expiresAt:now+MAX_AGE_MS};
+ const payload=Buffer.from(JSON.stringify(claims),"utf8").toString("base64url"),token=payload+"."+mac(payload,key,SELECTION_VERSION).toString("base64url");
+ return token.length<=MAX_TOKEN_LENGTH?{token,claims}:null;
+}
+export function verifyMcpProjectSelection(token:unknown,session:ConsentSession,clients:readonly RegisteredMcpClient[],key:Uint8Array,now=Date.now()):McpSelectionClaims|null{
+ if(typeof token!=="string"||token.length>MAX_TOKEN_LENGTH||!validKey(key)||!validSession(session)||!safeTime(now))return null;
+ const parts=token.split(".");if(parts.length!==2)return null;
+ const [payload,signature]=parts,bytes=canonicalB64(payload),sig=canonicalB64(signature);
+ if(!bytes||!sig||sig.length!==32||!timingSafeEqual(sig,mac(payload,key,SELECTION_VERSION)))return null;
+ try{
+  const claims=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes)) as McpSelectionClaims;
+  if(!claims||Object.keys(claims).length!==6||!validSession(claims.session)||claims.session.actorId!==session.actorId||claims.session.sessionId!==session.sessionId||
+   !safeTime(claims.issuedAt)||claims.expiresAt!==claims.issuedAt+MAX_AGE_MS||claims.issuedAt>now||claims.expiresAt<=now||
+   typeof claims.nonce!=="string"||canonicalB64(claims.nonce)?.length!==32)return null;
+  const request=selectionRequest(claims.request,clients);if(!request||claims.clientLabel!==clients.find(c=>c.id===request.clientId)?.displayName)return null;
+  return {request,clientLabel:claims.clientLabel,session:{actorId:session.actorId,sessionId:session.sessionId},nonce:claims.nonce,issuedAt:claims.issuedAt,expiresAt:claims.expiresAt};
+ }catch{return null;}
+}
 /** Call only after the server verified user/session, presented the exact
  * client/project/scopes, and selected an explicit decision. Denial is separate.
  * No origin fallback, wildcard, host-header interpretation or GET approval. */
@@ -77,16 +109,23 @@ export function validMcpConsentPost(request: Request, approvedOrigin: string): b
 }
 /** Only the previously verified registered URI can receive the OAuth code or
  * explicit denial. Return 303, never forward the consent POST body. */
-export function mcpConsentRedirect(verified: VerifiedConsent, decision: { code: string }|{ denied:true }, issuer: string, approvedIssuer: string): Response|null {
+function callbackRedirect(request:McpAuthorizationIntent, decision: { code: string }|{ denied:true }, issuer: string, approvedIssuer: string): Response|null {
  try{
   if(issuer!==approvedIssuer||new URL(issuer).protocol!=="https:"||new URL(issuer).href!==issuer||new URL(issuer).search||new URL(issuer).hash)return null;
-  const uri=new URL(verified.claims.request.redirectUri);
+  const uri=new URL(request.redirectUri);
   if(uri.protocol!=="https:"||uri.username||uri.password||uri.hash||["code","state","error","error_description","iss"].some(k=>uri.searchParams.has(k)))return null;
   if("code" in decision){
    if(typeof decision.code!=="string"||!/^dxcode_[A-Za-z0-9_-]{43}$/.test(decision.code)||canonicalB64(decision.code.slice(7))?.length!==32)return null;
    uri.searchParams.set("code",decision.code);
   }else if(decision.denied===true)uri.searchParams.set("error","access_denied");else return null;
-  uri.searchParams.set("state",verified.claims.request.state);uri.searchParams.set("iss",issuer);
+  uri.searchParams.set("state",request.state);uri.searchParams.set("iss",issuer);
   return new Response(null,{status:303,headers:{Location:uri.href,"Cache-Control":"no-store","Referrer-Policy":"no-referrer"}});
  }catch{return null;}
+}
+
+export function mcpConsentRedirect(verified:VerifiedConsent,decision:{code:string}|{denied:true},issuer:string,approvedIssuer:string):Response|null{
+ return callbackRedirect(verified.claims.request,decision,issuer,approvedIssuer);
+}
+export function mcpSelectionDeniedRedirect(selection:McpSelectionClaims,issuer:string,approvedIssuer:string):Response|null{
+ return callbackRedirect(selection.request,{denied:true},issuer,approvedIssuer);
 }

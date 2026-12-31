@@ -2,7 +2,8 @@ import {createMcpExecutorAdapter,type McpExecutorConnection} from "./mcp-executo
 import {createMcpAppConsentAdapter,type McpAppClient} from "./mcp-app-session-adapter";
 import {mcpRuntimeConfiguration,type McpExecutorConnectionOptions} from "./mcp-runtime-configuration";
 import {MCP_SCOPES,mcpProtectedResourceMetadata,type RegisteredMcpClient} from "./mcp-oauth-contract";
-import {prepareMcpConsentReview,handleMcpConsentDecision,type McpConsentDependencies} from "./mcp-consent-handler";
+import {handleMcpConsentDecision} from "./mcp-consent-handler";
+import {beginMcpAuthorization,handleMcpProjectSelection} from "./mcp-project-selection";
 import {handleMcpTokenRequest,mcpAuthorizationServerMetadata} from "./mcp-token-handler";
 import {createDrashMcpRequestHandler} from "./mcp-request-handler";
 
@@ -50,16 +51,15 @@ export function createMcpRuntimeBindings(input:{
  const protectedResourceMetadata=mcpProtectedResourceMetadata(config.issuer,config.issuer);
  if(!authorizationMetadata||!protectedResourceMetadata)return null;
  const resource=createDrashMcpRequestHandler({enabled:true,authorizeAndReserve:executor.authorizeAndReserve,storeDraft:executor.storeDraft});
- const consentDependencies=(appClient:McpAppClient):McpConsentDependencies=>{
+ const consentDependencies=(appClient:McpAppClient)=>{
   const app=createMcpAppConsentAdapter(appClient,config.providerOrigin,input.now);
   return {clients,key:config.consentKey,origin:config.origin,issuer:config.issuer,currentSession:app.currentSession,
-   reserve:executor.reserve,register:executor.register,complete:app.complete,deny:app.deny,now:input.now};
+   reserve:executor.reserve,register:executor.register,complete:app.complete,deny:app.deny,listProjects:app.listProjects,readProject:app.readProject,now:input.now};
  };
  return {
   authorizationMetadata,protectedResourceMetadata,
-  // The route must first obtain projectId through explicit selection and
-  // display the authorized project title. SQL receipt verifies its access.
-  prepareReview:(params:URLSearchParams,projectId:number|null,appClient:McpAppClient)=>prepareMcpConsentReview(params,projectId,consentDependencies(appClient)),
+  beginAuthorization:(params:URLSearchParams,appClient:McpAppClient)=>beginMcpAuthorization(params,consentDependencies(appClient)),
+  selectProject:(request:Request,appClient:McpAppClient)=>handleMcpProjectSelection(request,consentDependencies(appClient)),
   decide:(request:Request,appClient:McpAppClient)=>handleMcpConsentDecision(request,consentDependencies(appClient)),
   token:(request:Request)=>handleMcpTokenRequest(request,{origin:config.origin,clients,reserve:()=>executor.reserve("token"),exchange:executor.exchange,rotate:executor.rotate}),
   resource,

@@ -125,6 +125,52 @@ create function private.mcp_grant_current(p_grant private.mcp_grants) returns bo
   and (p_grant.project_id is null or private.mcp_project_permission(p_grant.project_id,p_grant.actor_id,null))
 $$;
 
+-- Actor-only project selection. This deliberately exposes only the ID and
+-- title of a currently editable private project, not manuscript contents,
+-- collaborator identities, project metadata, unpublished drafts or a grant.
+create function private.mcp_project_selector_actor() returns uuid language plpgsql stable set search_path='' as $$
+declare actor uuid:=auth.uid(); session_text text:=auth.jwt()->>'session_id';
+begin
+ if actor is null or coalesce(auth.jwt()->>'is_anonymous','true')<>'false' or
+ session_text is null or session_text!~'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+ or not coalesce(private.community_actor_allowed(),false) or not private.mcp_actor_allowed(actor)
+ or not exists(select 1 from private.mcp_controls where singleton and enabled and drafts_enabled)
+ then return null;end if;
+ if not exists(select 1 from auth.sessions where id=session_text::uuid and user_id=actor) then return null;end if;
+ return actor;
+end$$;
+
+create function public.mcp_my_consent_projects(p_commentary boolean,p_translation boolean,p_after bigint default null,p_limit integer default 24)
+returns jsonb language plpgsql stable security definer set search_path='' as $$
+declare actor uuid:=private.mcp_project_selector_actor(); result jsonb;
+begin
+ if actor is null or p_commentary is null or p_translation is null or not(p_commentary or p_translation)
+ or (p_after is not null and p_after<=0) or p_limit is null or p_limit not between 1 and 50 then return null;end if;
+ with eligible as (
+  select p.id,coalesce(nullif(left(btrim(regexp_replace(p.title,'[[:cntrl:]]','','g')),200),''),'Untitled project') title
+  from public.project_members m join public.projects p on p.id=m.project_id
+  where m.user_id=actor and (p_after is null or p.id>p_after)
+  and private.mcp_project_permission(p.id,actor,null)
+  and (not p_commentary or private.mcp_project_permission(p.id,actor,'commentary'))
+  and (not p_translation or private.mcp_project_permission(p.id,actor,'translation'))
+  order by p.id limit p_limit+1
+ ), page as (select * from eligible order by id limit p_limit)
+ select jsonb_build_object('items',coalesce(jsonb_agg(jsonb_build_object('id',id,'title',title) order by id),'[]'::jsonb),
+ 'nextId',case when (select count(*) from eligible)>p_limit then max(id) else null end) into result from page;
+ return result;
+end$$;
+
+create function public.mcp_my_consent_project(p_project bigint,p_commentary boolean,p_translation boolean)
+returns jsonb language plpgsql stable security definer set search_path='' as $$
+declare actor uuid:=private.mcp_project_selector_actor();
+begin
+ if actor is null or p_project is null or p_project<=0 or p_commentary is null or p_translation is null or not(p_commentary or p_translation)
+ or not private.mcp_project_permission(p_project,actor,null)
+ or (p_commentary and not private.mcp_project_permission(p_project,actor,'commentary'))
+ or (p_translation and not private.mcp_project_permission(p_project,actor,'translation')) then return null;end if;
+ return (select jsonb_build_object('id',id,'title',coalesce(nullif(left(btrim(regexp_replace(title,'[[:cntrl:]]','','g')),200),''),'Untitled project')) from public.projects where id=p_project);
+end$$;
+
 -- Explicit consent core. Only a current, signed-in user may create a
 -- one-use code grant for an enabled static client and exact registered URI.
 -- The future website consent POST must bind a server-protected intent,
@@ -516,12 +562,12 @@ begin
  return found;
 end$$;
 
-revoke all on function private.mcp_actor_allowed(uuid),private.mcp_project_permission(bigint,uuid,text),private.mcp_digest(text),private.mcp_grant_current(private.mcp_grants),
+revoke all on function private.mcp_project_selector_actor(),public.mcp_my_consent_projects(boolean,boolean,bigint,integer),public.mcp_my_consent_project(bigint,boolean,boolean),private.mcp_actor_allowed(uuid),private.mcp_project_permission(bigint,uuid,text),private.mcp_digest(text),private.mcp_grant_current(private.mcp_grants),
  private.mcp_token_result(private.mcp_grants,text,text),private.mcp_authorize_code(uuid,text,text,bigint,boolean,boolean,boolean,text,text,boolean),
  public.mcp_register_consent_intent(text,uuid,uuid,uuid,text,text,text,bigint,boolean,boolean,boolean,text,timestamptz),public.mcp_complete_consent_intent(text,text,boolean),public.mcp_deny_consent_intent(text),public.mcp_oauth_attempt(text),public.mcp_exchange_code(text,uuid,text,text,text,text,text),public.mcp_rotate_refresh(text,uuid,text,text,text),
  public.mcp_resource_scope(text),public.mcp_rate_scope(text),public.mcp_store_draft(text,bigint,uuid,text,text,text,text,text),public.my_mcp_drafts(bigint,integer,integer),
  public.remove_my_mcp_draft(uuid),public.my_mcp_grants(),public.revoke_my_mcp_grant(uuid) from public,anon,authenticated,service_role,drashx_mcp_executor;
 grant execute on function public.mcp_register_consent_intent(text,uuid,uuid,uuid,text,text,text,bigint,boolean,boolean,boolean,text,timestamptz),public.mcp_oauth_attempt(text),public.mcp_exchange_code(text,uuid,text,text,text,text,text),public.mcp_rotate_refresh(text,uuid,text,text,text),public.mcp_resource_scope(text),public.mcp_rate_scope(text),public.mcp_store_draft(text,bigint,uuid,text,text,text,text,text) to drashx_mcp_executor;
-grant execute on function public.mcp_complete_consent_intent(text,text,boolean),public.mcp_deny_consent_intent(text),public.my_mcp_drafts(bigint,integer,integer),public.remove_my_mcp_draft(uuid),
+grant execute on function public.mcp_my_consent_projects(boolean,boolean,bigint,integer),public.mcp_my_consent_project(bigint,boolean,boolean),public.mcp_complete_consent_intent(text,text,boolean),public.mcp_deny_consent_intent(text),public.my_mcp_drafts(bigint,integer,integer),public.remove_my_mcp_draft(uuid),
  public.my_mcp_grants(),public.revoke_my_mcp_grant(uuid) to authenticated;
 commit;

@@ -44,6 +44,8 @@ begin
  if has_schema_privilege('drashx_mcp_executor','private','CREATE') or has_schema_privilege('drashx_mcp_executor','public','CREATE') or
  has_function_privilege('drashx_mcp_executor','public.mcp_complete_consent_intent(text,text,boolean)','EXECUTE') or
  has_function_privilege('drashx_mcp_executor','public.mcp_deny_consent_intent(text)','EXECUTE') or
+ has_function_privilege('drashx_mcp_executor','public.mcp_my_consent_projects(boolean,boolean,bigint,integer)','EXECUTE') or
+ has_function_privilege('drashx_mcp_executor','public.mcp_my_consent_project(bigint,boolean,boolean)','EXECUTE') or
  has_function_privilege('drashx_mcp_executor','private.mcp_authorize_code(uuid,text,text,bigint,boolean,boolean,boolean,text,text,boolean)','EXECUTE')
  then raise exception 'MCP executor may not create objects or complete user consent';end if;
  if not (effective_anon @> anon_expected and anon_expected @> effective_anon) then raise exception 'Unexpected SECURITY DEFINER anon grants: %',effective_anon;end if;
@@ -51,6 +53,7 @@ begin
  if not has_function_privilege('authenticated','public.accept_my_invites()','EXECUTE') or not has_function_privilege('authenticated','public.accept_project_invite(text)','EXECUTE')
   or not has_function_privilege('authenticated','public.has_current_legal_acceptance(uuid)','EXECUTE') or not has_function_privilege('authenticated','public.search_public_profiles(text)','EXECUTE')
   or not has_function_privilege('authenticated','public.seed_project_book(bigint,bigint)','EXECUTE') then raise exception 'Signed-in operation grant lost';end if;
+ if not has_function_privilege('authenticated','public.mcp_my_consent_projects(boolean,boolean,bigint,integer)','EXECUTE') or not has_function_privilege('authenticated','public.mcp_my_consent_project(bigint,boolean,boolean)','EXECUTE') or has_function_privilege('authenticated','private.mcp_project_selector_actor()','EXECUTE') then raise exception 'MCP selector grant changed';end if;
  if not has_function_privilege('drashx_metrics_reserver','private.reserve_public_metrics_attempt()','EXECUTE') or has_function_privilege('authenticated','private.reserve_public_metrics_attempt()','EXECUTE') then raise exception 'Dedicated metrics grant changed';end if;
  if exists(select 1 from pg_roles where rolname='supabase_auth_admin') then
   if not has_function_privilege('supabase_auth_admin','private.insert_profile_for_user()','EXECUTE') or not has_function_privilege('supabase_auth_admin','private.profile_from_metadata(jsonb)','EXECUTE') then raise exception 'Auth signup trigger grant lost';end if;

@@ -40,19 +40,31 @@ create function pg_temp.rotate(old_refresh int,access int,refresh int) returns j
  select public.mcp_rotate_refresh(pg_temp.hash(old_refresh),pg_temp.u(10),'https://www.drashx.com/api/mcp',pg_temp.hash(access),pg_temp.hash(refresh))
 $$;
 set local role authenticated;select pg_temp.act(1);
+select pg_temp.ok(public.mcp_my_consent_projects(true,false,null,24) is null,'disabled selector denied');
 select pg_temp.no('select pg_temp.consent(20)','42501');
 select pg_temp.no('select pg_temp.exchange(20,21,22)','42501');
 reset role;
 update private.mcp_controls set enabled=true,drafts_enabled=true;
 set local role authenticated;select pg_temp.act(1);
+select pg_temp.ok(jsonb_array_length(public.mcp_my_consent_projects(true,false,null,24)->'items')=1,'owner eligible');
+select pg_temp.ok(public.mcp_my_consent_project(current_setting('oauth.p')::bigint,true,true)->>'title'='OAuth private QA','exact authorized title');
+select pg_temp.ok(public.mcp_my_consent_projects(false,false,null,24) is null,'read only has no project');
+select pg_temp.ok(public.mcp_my_consent_projects(true,false,null,51) is null,'invalid page size');
+select pg_temp.ok(jsonb_array_length(public.mcp_my_consent_projects(true,false,current_setting('oauth.p')::bigint,1)->'items')=0,'keyset cursor');
+select pg_temp.no('select private.mcp_project_selector_actor()','42501');
 select pg_temp.no('select pg_temp.consent(20,false)','42501');
 select pg_temp.no('select private.mcp_authorize_code(pg_temp.u(10),''https://a.example.invalid/callback'',''https://www.drashx.com/api/mcp'',null,true,false,false,pg_temp.challenge(),pg_temp.hash(20),true)','42501');
 select pg_temp.no('select public.mcp_register_consent_intent(pg_temp.hash(200),pg_temp.u(1),pg_temp.u(101),pg_temp.u(10),''Synthetic Client A'',''https://a.example.invalid/callback'',''https://www.drashx.com/api/mcp'',null,true,false,false,pg_temp.challenge(),now()+interval ''5 minutes'')','42501');
 select pg_temp.ok(not pg_temp.register_intent(20,'https://evil.example/callback'),'unregistered redirect rejected');
 select pg_temp.ok(not pg_temp.register_intent(20,'https://a.example.invalid/callback','https://www.drashx.com/api/mcp','Incorrect visible label'),'stale or wrong shown client label refused');
 select pg_temp.ok(not pg_temp.register_intent(20,'https://a.example.invalid/callback','https://evil.example/mcp'),'wrong resource rejected');
-select pg_temp.act(2);select pg_temp.no('select pg_temp.consent(20)','42501');
-select pg_temp.act(3);select pg_temp.no('select pg_temp.consent(20)','42501');
+select pg_temp.act(2);
+select pg_temp.ok(jsonb_array_length(public.mcp_my_consent_projects(true,false,null,24)->'items')=0,'viewer excluded');
+select pg_temp.ok(public.mcp_my_consent_project(current_setting('oauth.p')::bigint,true,false) is null,'viewer cannot read title');
+select pg_temp.no('select pg_temp.consent(20)','42501');
+select pg_temp.act(3);
+select pg_temp.ok(public.mcp_my_consent_projects(true,false,null,24) is null,'unconfirmed actor excluded');
+select pg_temp.no('select pg_temp.consent(20)','42501');
 select pg_temp.act(1);
 select pg_temp.no('select public.mcp_complete_consent_intent(pg_temp.hash(999),pg_temp.hash(20),true)','42501');
 select pg_temp.ok(pg_temp.register_intent(20),'service receipt registered');
@@ -77,12 +89,15 @@ select pg_temp.no('select public.mcp_complete_consent_intent(pg_temp.hash(227),p
 select pg_temp.ok(pg_temp.register_intent(28),'logout fixture registered');
 reset role;delete from auth.sessions where id=pg_temp.u(101);
 set local role authenticated;select pg_temp.act(1);
+select pg_temp.ok(public.mcp_my_consent_projects(true,false,null,24) is null,'revoked session selector unavailable');
 select pg_temp.no('select public.mcp_complete_consent_intent(pg_temp.hash(228),pg_temp.hash(28),true)','42501');
 reset role;insert into auth.sessions(id,user_id) values(pg_temp.u(101),pg_temp.u(1));
 set local role authenticated;select pg_temp.act(1);
 
 select pg_temp.ok(jsonb_array_length(public.my_mcp_grants())=1,'explicit grant');
 reset role;set local role drashx_mcp_executor;
+select pg_temp.no('select public.mcp_my_consent_projects(true,false,null,24)','42501');
+select pg_temp.no('select public.mcp_my_consent_project(1,true,false)','42501');
 select pg_temp.no('select pg_temp.consent(99)','42501');
 select pg_temp.no('select * from private.mcp_oauth_codes','42501');
 select pg_temp.no('select * from private.mcp_consent_intents','42501');
@@ -123,4 +138,32 @@ reset role;
 select pg_temp.ok((select count(*) from private.mcp_resource_tokens where grant_id in(select id from private.mcp_grants where actor_id=pg_temp.u(1)))=3,'only exact exchanges minted tokens');
 select pg_temp.ok((select count(*) from private.mcp_refresh_tokens where grant_id in(select id from private.mcp_grants where actor_id=pg_temp.u(1)))=3,'only exact rotations');
 select pg_temp.ok(not exists(select 1 from private.mcp_draft_inbox where actor_id=pg_temp.u(1)),'OAuth never writes draft by itself');
+-- Selection-only fixtures: mixed scope, publication, keyset and role boundaries.
+insert into public.projects(slug,title,owner_id) values
+ ('mcp-selection-published','Published QA',pg_temp.u(1)),
+ ('mcp-selection-extra','Extra private QA',pg_temp.u(1)),
+ ('mcp-selection-custom','Custom commentary QA',pg_temp.u(2)),
+ ('mcp-selection-outside','Other user QA',pg_temp.u(2));
+insert into public.project_members(project_id,user_id,role,access_level,permissions)
+ select id,pg_temp.u(1),'viewer','custom',array['add_commentary'] from public.projects where slug='mcp-selection-custom';
+insert into private.project_publications(project_id,published,title,consented_by,consented_at)
+ select id,true,title,pg_temp.u(1),now() from public.projects where slug='mcp-selection-published';
+select set_config('oauth.custom',(select id::text from public.projects where slug='mcp-selection-custom'),true),
+ set_config('oauth.published',(select id::text from public.projects where slug='mcp-selection-published'),true),
+ set_config('oauth.outside',(select id::text from public.projects where slug='mcp-selection-outside'),true);
+set local role authenticated;select pg_temp.act(1);
+select pg_temp.ok(jsonb_array_length(public.mcp_my_consent_projects(true,false,null,24)->'items')=3,'private owner and custom comment-only');
+select pg_temp.ok(jsonb_array_length(public.mcp_my_consent_projects(true,true,null,24)->'items')=2,'all requested scopes required');
+select pg_temp.ok(public.mcp_my_consent_project(current_setting('oauth.custom')::bigint,true,false)->>'title'='Custom commentary QA','custom comment permission');
+select pg_temp.ok(public.mcp_my_consent_project(current_setting('oauth.custom')::bigint,true,true) is null,'custom missing translation denied');
+select pg_temp.ok(public.mcp_my_consent_project(current_setting('oauth.published')::bigint,true,false) is null,'published project denied');
+select pg_temp.ok(public.mcp_my_consent_project(current_setting('oauth.outside')::bigint,true,false) is null,'nonmember title denied');
+select pg_temp.ok((public.mcp_my_consent_projects(true,false,null,1)->>'nextId')::bigint=current_setting('oauth.p')::bigint,'page cursor exact');
+select pg_temp.ok(jsonb_array_length(public.mcp_my_consent_projects(true,false,current_setting('oauth.p')::bigint,2)->'items')=2 and
+ public.mcp_my_consent_projects(true,false,current_setting('oauth.p')::bigint,2)->>'nextId' is null,'last page');
+reset role;
+set local role anon;select pg_temp.no('select public.mcp_my_consent_projects(true,false,null,24)','42501');
+reset role;
+set local role service_role;select pg_temp.no('select public.mcp_my_consent_project(1,true,false)','42501');
+reset role;
 rollback;

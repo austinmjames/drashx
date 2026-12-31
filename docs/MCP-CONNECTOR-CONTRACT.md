@@ -105,16 +105,30 @@ reach existing Data API RLS. Do not enable those tokens for third parties.
   pool at two; the unmounted Next bridge creates a fresh cookie-bound app
   client per request. No actual driver credential is configured and no route
   imports these bindings.
-- Synthetic composed tests exercise review → consent/PKCE/token → real
+- Draft-capable authorization begins with a separate five-minute,
+  domain-separated signed selection envelope bound to the verified client,
+  request, actor/session and current registry label. Its MAC cannot be used
+  as final consent. The actor-only fixed RPC lists keyset-paginated eligible
+  private project IDs/titles (max 50; UI 24) and resolves one exact selected
+  project. Both derive actor and live session from verified Auth, check
+  current legal/community permission and default-off controls, restrict all
+  requested draft types, and reveal no private manuscript or other user data.
+  The executor, anon and service roles cannot call the selector. No project
+  RPC for read-only scope. No browser-provided title, actor or raw state URL.
+  The unmounted selection form has no preselected radio; paging and cancel
+  are separate, bounded same-origin POSTs. Cancel emits access_denied only.
+  Selection envelopes may page until expiry but convey no grant; an exact
+  current title lookup and same-session recheck precede the separate final
+  single-use review receipt. SQL rechecks authority when granting.
+- Synthetic composed tests exercise selection → review → consent/PKCE/token → real
   Streamable HTTP SDK source lookup and private draft; static approved
   registry required and empty/invalid registry yields no bindings. The
   unmounted final review card shows client/project and exact requested
   permissions, safe Cancel plus explicit Allow access, no external assets.
 - Next: independently review security, wire actual HTTPS routes only after
   verified protected/local real-session and native PostgreSQL concurrency
-  tests. The project selector must obtain the verified title/membership in
-  the signed-in app session before preparing the review; do not trust
-  browser-provided project titles or labels. Require no-store, strict CSP,
+  tests. Wire only the composed begin/selection/review boundary and do not
+  bypass the actor lookup with direct review preparation. Require no-store, strict CSP,
   no third-party assets or logs of query/form/token/DSN. Approve dedicated
   login provisioning and provider-specific registration/CIMD/DCR separately.
   Verify real client compatibility, revocation and project draft review
