@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Fewer database reads on every signed-in page (#452)
+The agreement check downloaded the full Privacy Policy on every page and every link fetched ahead. Each server now remembers the published version for one minute. The memory may only confirm someone is up to date; any other answer is read again, and each person's own record is always read.
+
 ### Recommendations on public project pages
 A public project page now shows the same "Recommended for you" list as a public profile: up to four people and four other projects, beside the page on a wide screen and after it on a phone. Issue #576, AUS-350.
 
