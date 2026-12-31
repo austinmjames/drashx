@@ -70,6 +70,21 @@ answers, exact target, malformed response, timeout and terminal mismatch.
 The real outbound transport has not been invoked against a provider and
 requires separately approved network/transport proof.
 
+The isolated DB registry now reserves a unique nullable external document
+identity (null = static UUID client) and rejects identity reassignment.
+An external-document row cannot be enabled yet: the runtime and
+executor RPCs have not been bound to the external identifier. Per-client
+read/commentary/translation flags default false; enabled static rows
+require at least one scope. A fresh DB-generated policy version is
+snapshotted at receipt registration and grant issuance. Any change to
+label, callbacks, scope bits, or enabled state invalidates old receipts,
+codes, refresh/access tokens and draft retries, even if the policy is
+later restored. Re-consent is required; owner grant summaries expose
+`clientPolicyCurrent` (not a substitute for current membership, legal,
+expiry or revocation checks). Token issuance locks the current policy
+row; no API role can directly read or modify the registry. Retire real
+registrations in place. Native concurrent behavior remains a release gate.
+
 No current OAuth runtime consumes this candidate or advertises
 `client_id_metadata_document_supported`. Before enabling:
 

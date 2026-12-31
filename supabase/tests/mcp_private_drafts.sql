@@ -25,21 +25,21 @@ create function pg_temp.p() returns bigint language sql stable as $$select curre
 create function pg_temp.store(token int,req int,kind text default 'commentary',body text default 'Unverified fixture') returns jsonb language sql as $$
  select public.mcp_store_draft(pg_temp.token(token),pg_temp.p(),pg_temp.mu(req),kind,'Gen.1.1',current_setting('mcp.hash'),'',body)
 $$;
-insert into private.mcp_clients(id,display_label,redirect_uris,enabled) values
- (pg_temp.mu(101),'Synthetic Client A',array['https://a.example.invalid/callback'],true),
- (pg_temp.mu(102),'Synthetic Client B',array['https://b.example.invalid/callback'],true);
+insert into private.mcp_clients(id,display_label,redirect_uris,can_read,can_commentary,can_translation,enabled) values
+ (pg_temp.mu(101),'Synthetic Client A',array['https://a.example.invalid/callback'],true,true,true,true),
+ (pg_temp.mu(102),'Synthetic Client B',array['https://b.example.invalid/callback'],true,true,true,true);
 -- Same actor + different registered client, separate authorized editor, viewer,
 -- outsider, unconfirmed, anonymous and read-only public-source grant.
-insert into private.mcp_grants(id,actor_id,project_id,client_id,client_label,can_read,can_commentary,can_translation,expires_at)
+insert into private.mcp_grants(id,actor_id,project_id,client_id,client_policy_version,client_label,can_read,can_commentary,can_translation,expires_at)
  values
- (pg_temp.mu(11),pg_temp.mu(1),pg_temp.p(),pg_temp.mu(101),'Synthetic Client A',true,true,true,now()+interval '1 day'),
- (pg_temp.mu(12),pg_temp.mu(1),pg_temp.p(),pg_temp.mu(102),'Synthetic Client B',true,true,true,now()+interval '1 day'),
- (pg_temp.mu(13),pg_temp.mu(2),pg_temp.p(),pg_temp.mu(101),'Synthetic Client A',true,true,false,now()+interval '1 day'),
- (pg_temp.mu(14),pg_temp.mu(3),pg_temp.p(),pg_temp.mu(101),'Synthetic Client A',true,true,true,now()+interval '1 day'),
- (pg_temp.mu(15),pg_temp.mu(4),pg_temp.p(),pg_temp.mu(101),'Synthetic Client A',true,true,true,now()+interval '1 day'),
- (pg_temp.mu(16),pg_temp.mu(5),pg_temp.p(),pg_temp.mu(101),'Synthetic Client A',true,true,true,now()+interval '1 day'),
- (pg_temp.mu(17),pg_temp.mu(6),pg_temp.p(),pg_temp.mu(101),'Synthetic Client A',true,true,true,now()+interval '1 day'),
- (pg_temp.mu(18),pg_temp.mu(1),null,pg_temp.mu(101),'Synthetic Read Only',true,false,false,now()+interval '1 day');
+ (pg_temp.mu(11),pg_temp.mu(1),pg_temp.p(),pg_temp.mu(101),(select policy_version from private.mcp_clients where id=pg_temp.mu(101)),'Synthetic Client A',true,true,true,now()+interval '1 day'),
+ (pg_temp.mu(12),pg_temp.mu(1),pg_temp.p(),pg_temp.mu(102),(select policy_version from private.mcp_clients where id=pg_temp.mu(102)),'Synthetic Client B',true,true,true,now()+interval '1 day'),
+ (pg_temp.mu(13),pg_temp.mu(2),pg_temp.p(),pg_temp.mu(101),(select policy_version from private.mcp_clients where id=pg_temp.mu(101)),'Synthetic Client A',true,true,false,now()+interval '1 day'),
+ (pg_temp.mu(14),pg_temp.mu(3),pg_temp.p(),pg_temp.mu(101),(select policy_version from private.mcp_clients where id=pg_temp.mu(101)),'Synthetic Client A',true,true,true,now()+interval '1 day'),
+ (pg_temp.mu(15),pg_temp.mu(4),pg_temp.p(),pg_temp.mu(101),(select policy_version from private.mcp_clients where id=pg_temp.mu(101)),'Synthetic Client A',true,true,true,now()+interval '1 day'),
+ (pg_temp.mu(16),pg_temp.mu(5),pg_temp.p(),pg_temp.mu(101),(select policy_version from private.mcp_clients where id=pg_temp.mu(101)),'Synthetic Client A',true,true,true,now()+interval '1 day'),
+ (pg_temp.mu(17),pg_temp.mu(6),pg_temp.p(),pg_temp.mu(101),(select policy_version from private.mcp_clients where id=pg_temp.mu(101)),'Synthetic Client A',true,true,true,now()+interval '1 day'),
+ (pg_temp.mu(18),pg_temp.mu(1),null,pg_temp.mu(101),(select policy_version from private.mcp_clients where id=pg_temp.mu(101)),'Synthetic Client A',true,false,false,now()+interval '1 day');
 insert into private.mcp_resource_tokens(token_hash,grant_id,can_read,can_commentary,can_translation,expires_at)
  select pg_temp.token(n),g.id,g.can_read,g.can_commentary,g.can_translation,now()+interval '10 minutes' from generate_series(1,8)n join private.mcp_grants g on g.id=pg_temp.mu(n+10);
 insert into private.mcp_resource_tokens(token_hash,grant_id,can_read,issued_at,expires_at) values(pg_temp.token(9),pg_temp.mu(11),true,now()-interval '10 minutes',now()-interval '1 minute');
@@ -142,6 +142,15 @@ do $$begin
 end$$;
 reset role;
 select pg_temp.mok((select attempts from private.mcp_global_rate)=120 and not exists(select 1 from private.mcp_actor_rate),'global counter only, no token-specific state');
+-- Current registry policy is rechecked even for exact idempotent draft retry.
+update private.mcp_clients set display_label='Reviewed new name' where id=pg_temp.mu(102);
+set local role drashx_mcp_executor;
+select pg_temp.mok(public.mcp_resource_scope(pg_temp.token(2)) is null,'changed client label invalidates access');
+select pg_temp.mno('select pg_temp.store(2,220)','42501');
+reset role;update private.mcp_clients set display_label='Synthetic Client B' where id=pg_temp.mu(102);
+set local role drashx_mcp_executor;
+select pg_temp.mno('select pg_temp.store(2,220)','42501');
+reset role;
 update private.mcp_controls set enabled=false,drafts_enabled=false;
 set local role authenticated;select pg_temp.ma(2);
 select pg_temp.mok(public.remove_my_mcp_draft(current_setting('mcp.editor_draft')::uuid),'author removal while off and membership revoked');

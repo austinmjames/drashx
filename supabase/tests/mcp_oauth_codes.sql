@@ -18,9 +18,9 @@ insert into public.legal_acceptances(user_id,slug,version) select pg_temp.u(n),d
 insert into public.projects(slug,title,owner_id) values('mcp-oauth-fixture','OAuth private QA',pg_temp.u(1));
 insert into public.project_members(project_id,user_id,role,access_level,permissions) select id,pg_temp.u(n),'viewer','read_only','{}'::text[] from public.projects cross join generate_series(2,3)n where slug='mcp-oauth-fixture';
 select set_config('oauth.p',(select id::text from public.projects where slug='mcp-oauth-fixture'),true);
-insert into private.mcp_clients(id,display_label,redirect_uris,enabled) values
- (pg_temp.u(10),'Synthetic Client A',array['https://a.example.invalid/callback'],true),
- (pg_temp.u(11),'Synthetic Client B',array['https://b.example.invalid/callback'],true);
+insert into private.mcp_clients(id,display_label,redirect_uris,can_read,can_commentary,can_translation,enabled) values
+ (pg_temp.u(10),'Synthetic Client A',array['https://a.example.invalid/callback'],true,true,false,true),
+ (pg_temp.u(11),'Synthetic Client B',array['https://b.example.invalid/callback'],true,true,true,true);
 -- Local-only fixture issuing the service receipt on behalf of the verified test actor.
 -- No application role can call the underlying register RPC directly.
 create function pg_temp.register_intent(n int,p_redirect text default 'https://a.example.invalid/callback',p_resource text default 'https://www.drashx.com/api/mcp',p_label text default 'Synthetic Client A')
@@ -138,6 +138,47 @@ reset role;
 select pg_temp.ok((select count(*) from private.mcp_resource_tokens where grant_id in(select id from private.mcp_grants where actor_id=pg_temp.u(1)))=3,'only exact exchanges minted tokens');
 select pg_temp.ok((select count(*) from private.mcp_refresh_tokens where grant_id in(select id from private.mcp_grants where actor_id=pg_temp.u(1)))=3,'only exact rotations');
 select pg_temp.ok(not exists(select 1 from private.mcp_draft_inbox where actor_id=pg_temp.u(1)),'OAuth never writes draft by itself');
+-- Registry identity and client policy are independent of the actor's project permissions.
+insert into private.mcp_clients(id,display_label,redirect_uris,external_client_id,can_read) values
+ (pg_temp.u(12),'Pinned metadata fixture',array['https://c.example.invalid/callback'],'https://c.example.invalid/client.json',true);
+select pg_temp.no('update private.mcp_clients set external_client_id=''https://other.example.invalid/client.json'' where id=pg_temp.u(12)','22023');
+select pg_temp.no('update private.mcp_clients set id=pg_temp.u(15) where id=pg_temp.u(12)','22023');
+select pg_temp.no('insert into private.mcp_clients(id,display_label,redirect_uris,external_client_id) values(pg_temp.u(13),''Duplicate'',array[''https://c.example.invalid/callback''],''https://c.example.invalid/client.json'')','23505');
+select pg_temp.no('update private.mcp_clients set enabled=true where id=pg_temp.u(12)','23514');
+select pg_temp.no('insert into private.mcp_clients(id,display_label,redirect_uris,enabled) values(pg_temp.u(14),''No scopes'',array[''https://d.example.invalid/callback''],true)','23514');
+select set_config('oauth.version',(select policy_version::text from private.mcp_clients where id=pg_temp.u(10)),true);
+update private.mcp_clients set policy_version=gen_random_uuid() where id=pg_temp.u(10);
+select pg_temp.ok((select policy_version::text=current_setting('oauth.version') from private.mcp_clients where id=pg_temp.u(10)),'direct generation rewrite ignored');
+set local role drashx_mcp_executor;select pg_temp.act(1);
+select pg_temp.no('select * from private.mcp_clients','42501');
+select pg_temp.no('select private.mcp_client_policy_guard()','42501');
+select pg_temp.ok(not public.mcp_register_consent_intent(pg_temp.hash(299),pg_temp.u(1),pg_temp.u(101),pg_temp.u(10),'Synthetic Client A','https://a.example.invalid/callback','https://www.drashx.com/api/mcp',current_setting('oauth.p')::bigint,true,false,true,pg_temp.challenge(),now()+interval '5 minutes'),'client cannot request translation even for owner');
+select pg_temp.ok(not public.mcp_register_consent_intent(pg_temp.hash(298),pg_temp.u(1),pg_temp.u(101),pg_temp.u(12),'Pinned metadata fixture','https://c.example.invalid/callback','https://www.drashx.com/api/mcp',null,true,false,false,pg_temp.challenge(),now()+interval '5 minutes'),'URL registry cannot bypass external mapping using UUID');
+reset role;set local role authenticated;select pg_temp.act(1);
+select pg_temp.ok(pg_temp.consent(60) is not null,'policy fixture grant');
+select pg_temp.ok(pg_temp.consent(70) is not null,'unexchanged code fixture');
+select pg_temp.ok(pg_temp.register_intent(80),'unconsumed policy receipt fixture');
+reset role;set local role drashx_mcp_executor;
+select pg_temp.ok(pg_temp.exchange(60,61,62)->>'status'='issued','initial client policy valid');
+reset role;update private.mcp_clients set can_commentary=false where id=pg_temp.u(10);
+select pg_temp.ok((select policy_version::text<>current_setting('oauth.version') from private.mcp_clients where id=pg_temp.u(10)),'policy generation changed');
+set local role drashx_mcp_executor;
+select pg_temp.ok(public.mcp_resource_scope(pg_temp.hash(61)) is null,'narrowing client policy invalidates entire issued grant');
+select pg_temp.ok(pg_temp.rotate(62,63,64)->>'status'='invalid_grant','narrowed client refresh denied');
+select pg_temp.ok(pg_temp.exchange(70,71,72)->>'status'='invalid_grant','narrowed client pending code denied');
+reset role;update private.mcp_clients set can_commentary=true where id=pg_temp.u(10);
+set local role authenticated;select pg_temp.act(1);
+select pg_temp.no('select public.mcp_complete_consent_intent(pg_temp.hash(280),pg_temp.hash(80),true)','42501');
+select pg_temp.ok(pg_temp.consent(90) is not null,'new reviewed consent after policy change');
+select pg_temp.ok((select count(*)=1 from jsonb_array_elements(public.my_mcp_grants()) g where g->>'clientPolicyCurrent'='true'),'owner grant list distinguishes stale client policy');
+reset role;set local role drashx_mcp_executor;
+select pg_temp.ok(public.mcp_resource_scope(pg_temp.hash(61)) is null and pg_temp.rotate(62,63,64)->>'status'='invalid_grant' and pg_temp.exchange(70,71,72)->>'status'='invalid_grant','restoring old policy does not revive tokens or codes');
+select pg_temp.ok(pg_temp.exchange(90,91,92)->>'status'='issued','new grant works');
+reset role;update private.mcp_clients set enabled=false where id=pg_temp.u(10);
+update private.mcp_clients set enabled=true where id=pg_temp.u(10);
+set local role drashx_mcp_executor;
+select pg_temp.ok(public.mcp_resource_scope(pg_temp.hash(91)) is null and pg_temp.rotate(92,93,94)->>'status'='invalid_grant','disable and reenable cannot revive grant');
+reset role;
 -- Selection-only fixtures: mixed scope, publication, keyset and role boundaries.
 insert into public.projects(slug,title,owner_id) values
  ('mcp-selection-published','Published QA',pg_temp.u(1)),
