@@ -100,7 +100,7 @@ async function Chapter({
       }} />
       <div className="w-full min-w-0 px-4 pt-1 md:px-6"><PublicBreadcrumbs trail={seo.crumbs} /></div>
       <ScreenTip screen="reader"/>
-      <StudioShell researchScope={researchCollection(tradition)} key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}-${openCommentary}`} initial={selection} autoOpenCommentary={Boolean(selection)} guestDrafts={guestReaderDraftsEnabled()} notebook={user&&!user.is_anonymous?user.id:undefined} publicContext={user ? {projects,activeSlug:workspace?.slug??null,resumeSlug:resume?.project.slug??null,resumeHref:resume?.href??null,storageKey:projectResumeCookie(user.id)+":rail",initialPath:requestHeaders.get("x-drashx-navigation-path")??"/read/"+loaded.slug+"/"+loaded.chapter} : undefined} reader={<Reader
+      <StudioShell naming={account.readerNaming} researchScope={researchCollection(tradition)} key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}-${openCommentary}`} initial={selection} autoOpenCommentary={Boolean(selection)} guestDrafts={guestReaderDraftsEnabled()} notebook={user&&!user.is_anonymous?user.id:undefined} publicContext={user ? {projects,activeSlug:workspace?.slug??null,resumeSlug:resume?.project.slug??null,resumeHref:resume?.href??null,storageKey:projectResumeCookie(user.id)+":rail",initialPath:requestHeaders.get("x-drashx-navigation-path")??"/read/"+loaded.slug+"/"+loaded.chapter} : undefined} reader={<Reader
         key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`}
         naming={account.readerNaming}
         initial={loaded}
