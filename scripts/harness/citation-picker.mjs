@@ -56,7 +56,7 @@ try {
     // Keyboard only: search, move with arrows, confirm.
     await open();
     await page.keyboard.type("filler volume 3");
-    check((await page.getByRole("dialog").getByRole("status").textContent()) === "4 sources", `${at} status counts results`);
+    check((await page.getByRole("dialog").getByRole("status").filter({ hasText: /source/ }).textContent()) === "4 sources", `${at} status counts results`);
     for (let i = 0; i < 3 && await focused() !== "radio"; i++) await page.keyboard.press("Tab");
     check(await focused() === "radio", `${at} radios reachable by Tab`);
     await page.keyboard.press("Space");
@@ -70,9 +70,9 @@ try {
     await open();
     await page.keyboard.type("ruth");
     check(await page.getByRole("button", { name: "Use source" }).isDisabled(), `${at} hidden selection cannot be confirmed`);
-    await page.getByRole("textbox").fill("zzz");
-    check((await page.getByRole("dialog").getByRole("status").textContent()) === "No sources match.", `${at} no-match state`);
-    await page.getByRole("textbox").fill("מבוא");
+    await page.getByRole("searchbox").fill("zzz");
+    check((await page.getByRole("dialog").getByRole("status").filter({ hasText: /source/ }).textContent()) === "No sources match.", `${at} no-match state`);
+    await page.getByRole("searchbox").fill("מבוא");
     check(await page.locator("input[type=radio]").count() === 1, `${at} Hebrew search`);
     check(await page.locator("[role=radiogroup] span[dir=auto]").first().evaluate(e => getComputedStyle(e).direction) === "rtl", `${at} Hebrew title is right to left`);
     await page.getByRole("button", { name: "Cancel" }).click();
