@@ -185,9 +185,9 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
   const showVerse = useCallback(() => {
     const dialog = sheet.current, card = readerShell.current?.querySelector(".verse-commentary-trigger[aria-pressed=true]")?.closest("[data-studio-verse-card]") ?? readerShell.current?.querySelector(".verse-commentary-trigger:focus")?.closest("[data-studio-verse-card]");
     if (!dialog || !card || dialog.dataset.sheetStop !== "half") return;
-    const root = document.documentElement, box = card.getBoundingClientRect(), view = window.visualViewport, edge = (view?.offsetTop ?? 0) + (view?.height ?? innerHeight) * .42 - 12, held = parseFloat(root.style.getPropertyValue("--studio-reader-locked-y")) || 0;
+    const { style } = document.body, box = card.getBoundingClientRect(), view = window.visualViewport, edge = (view?.offsetTop ?? 0) + (view?.height ?? innerHeight) * .42 - 12, held = parseFloat(style.getPropertyValue("--studio-reader-locked-y")) || 0;
     if (box.top >= 12 && box.bottom <= edge) return;
-    root.style.setProperty("--studio-reader-locked-y", `${held - (box.top - Math.max(12, Math.min(edge - box.height, 72)))}px`);
+    style.setProperty("--studio-reader-locked-y", `${held - (box.top - Math.max(12, Math.min(edge - box.height, 72)))}px`);
   }, []);
   const openPanel = useCallback(() => {
     const shell = readerShell.current;
@@ -206,11 +206,12 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
     // Freeze URL and continuation observers while the keyboard and modal
     // can resize/scroll the page behind this sheet.
     shell.setAttribute("data-studio-sheet-active", "");
+    // Before the dialog opens, so the page restyles once for both instead of once for each.
+    releaseScroll.current = bindMobileStudioModal(dialog, anchor);
     dialog.showModal();
     // Focus the non-action heading rather than the native dialog’s first button.
     // This keeps Back neutral on touch while keyboard Tab still reaches it.
     dialog.querySelector<HTMLElement>("[data-studio-sheet-heading]")?.focus({preventScroll:true});
-    releaseScroll.current = bindMobileStudioModal(dialog, anchor);
     showVerse();
     setOpen(true);
   }, [setOpen, showVerse]);
