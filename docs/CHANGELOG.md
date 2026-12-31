@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Replies are written where they belong
+(AUS-317, #571) Choosing Reply in commentary or an article discussion now opens the one reply box right under that reply, instead of at the end of the thread. Choosing another reply moves the box and keeps what was typed; Cancel returns to the reply. No migration.
+
 ### Independent source audit for later timeline additions
 AUS-237: independently checked all 392 original book quotations for the 230 newly added events, corrected identified date and description discrepancies, and introduced separately located original factual summaries as supplementary evidence. See `docs/qa/aus-237-later-history-source-review.md`. Local only; release pending.
 

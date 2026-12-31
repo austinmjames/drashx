@@ -2775,7 +2775,10 @@ try{
    const author=await open(owner),collaborator=await open(recipient);
    const row=(t,id)=>t.pane.locator(`[data-article-note="${id}"]`);
    const text=t=>t.pane.locator('textarea[name="body"]');
-   const choose=async(t,id,label)=>{await row(t,id).getByRole("button",{name:"Reply to "+label,exact:true}).click();await t.pane.getByText("Replying to "+label,{exact:true}).waitFor();};
+   const choose=async(t,id,label)=>{await row(t,id).getByRole("button",{name:"Reply to "+label,exact:true}).click();await t.pane.getByText("Replying to "+label,{exact:true}).waitFor();
+    // #571: one form, inside the note being answered, focused and in view.
+    await row(t,id).locator("[data-reply-slot] textarea[name=body]").waitFor();assert.equal(await text(t).count(),1);
+    await t.p.waitForFunction(()=>document.activeElement?.getAttribute("name")==="body"&&(b=>b.top>=0&&b.bottom<=innerHeight)(document.activeElement.form.getBoundingClientRect()));};
    const post=async(t,body)=>{await text(t).fill(body);await t.pane.getByRole("button",{name:"Post reply",exact:true}).click();let saved;
       for(let i=0;i<30&&!saved;i++){saved=await serial(()=>first("select id,parent_id,thread_root_id from public.chapter_intro_notes where body=$1",[body]));if(!saved)await sleep(300);}assert(saved);await row(t,saved.id).waitFor();return saved;};
    await row(collaborator,root.id).getByText("Existing quote",{exact:true}).waitFor();
@@ -2784,6 +2787,13 @@ try{
    await collaborator.pane.getByRole("button",{name:"Cancel article reply target",exact:true}).click();
    assert.equal(await text(collaborator).inputValue(),"Article draft");
    assert.equal(await collaborator.pane.locator('input[name="parent"]').count(),0);
+   await collaborator.p.waitForFunction(id=>document.activeElement?.closest("[data-article-note]")?.getAttribute("data-article-note")===String(id),root.id);
+   assert.equal(await collaborator.pane.locator("[data-reply-slot] textarea").count(),0);
+   await choose(collaborator,other.id,ownerLabel);assert.equal(await text(collaborator).inputValue(),"Article draft");
+   await collaborator.p.evaluate(()=>{document.documentElement.dir="rtl";});assert(await collaborator.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   const place=await Promise.all([row(collaborator,other.id).boundingBox(),text(collaborator).boundingBox()]);assert(place[1].x>=place[0].x-1&&place[1].x+place[1].width<=place[0].x+place[0].width+1,JSON.stringify(place));
+   if(process.env.DRASHX_REPLY_SHOTS)await collaborator.p.screenshot({path:`${process.env.DRASHX_REPLY_SHOTS}/article-rtl-${width}.png`});
+   await collaborator.p.evaluate(()=>{document.documentElement.dir="ltr";});
    await choose(collaborator,root.id,ownerLabel);
    const child=await post(collaborator,"Article child "+width);assert.equal(child.parent_id,root.id);assert.equal(child.thread_root_id,root.id);
    await author.p.reload();await row(author,child.id).waitFor();await choose(author,child.id,recipientLabel);
@@ -2812,7 +2822,7 @@ try{
    assert(await author.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await collaborator.c.close();await author.c.close();console.log(width,colorScheme,"article nested reply, cancel retains draft, quote preserved, one group, readonly and removed-root display PASS");
   }
-  oldThreadSchema=true;const c=await make(recipient,390),p=await c.newPage();await p.goto(href);const pane=p.getByRole("complementary",{name:"Project discussion"});await pane.getByRole("button",{name:"New note",exact:true}).waitFor();assert.equal(await pane.getByRole("button",{name:/^Reply to /}).count(),0);await c.close();console.log("Missing article thread column preserves legacy note UI PASS");
+  oldThreadSchema=true;const c=await make(recipient,390),p=await c.newPage();await p.goto(href);const pane=p.getByRole("complementary",{name:"Project discussion"});await pane.getByRole("button",{name:"New note",exact:true}).waitFor();assert.equal(await pane.locator('[data-nested-note="true"]').getByRole("button",{name:/^Reply to /}).count(),0);await c.close();console.log("Missing article thread column preserves legacy note UI PASS");
  }else if(nestedFixture){
   const labels=await serial(()=>actor(recipient,()=>rows("select * from public.review_mention_candidates($1)",[project.id])));
   const ownerLabel=labels.find(x=>x.user_id===owner).label,recipientLabel=labels.find(x=>x.user_id===recipient).label;
@@ -2830,7 +2840,10 @@ try{
    };
    const author=await open(owner),collaborator=await open(recipient);
    const row=(t,id)=>t.thread.locator(`[data-commentary-reply="${id}"]`);
-   const choose=async(t,id,label)=>{const item=row(t,id);await item.waitFor();if(width>=768)await item.hover();await item.getByRole("button",{name:"Reply to "+label,exact:true}).click();await t.thread.getByText("Replying to "+label,{exact:true}).waitFor();};
+   const choose=async(t,id,label)=>{const item=row(t,id);await item.waitFor();if(width>=768)await item.hover();await item.getByRole("button",{name:"Reply to "+label,exact:true}).click();await t.thread.getByText("Replying to "+label,{exact:true}).waitFor();await under(t,item);};
+   // #571: the one form sits right under the reply being answered, inside the thread's width, and in view.
+   const under=async(t,item)=>{await item.locator("[data-reply-slot]").getByRole("textbox",{name:"Write a reply",exact:true}).waitFor();assert.equal(await composer(t).count(),1);
+    const [text,form]=await Promise.all([item.locator("p").filter({visible:true}).last().boundingBox(),composer(t).boundingBox()]);const all=await item.boundingBox();assert(form.y>=all.y&&form.y+form.height<=all.y+all.height+1&&form.x>=all.x&&form.x+form.width<=width,JSON.stringify({text,form,all}));assert(form.y>=0&&form.y+form.height<=860,"form in view");};
    const composer=t=>t.thread.getByRole("textbox",{name:"Write a reply",exact:true});
    const post=async(t,body)=>{await composer(t).fill(body);await t.thread.getByRole("button",{name:"Send reply",exact:true}).click();let saved;for(let i=0;i<30&&!saved;i++){saved=await serial(()=>first("select id,reply_to_id,thread_root_id from public.project_commentary_discussions where body=$1",[body]));if(!saved)await sleep(300);}assert(saved,"reply stored");await row(t,saved.id).waitFor();return saved;};
    assert.equal(await composer(collaborator).count(),1);
@@ -2840,6 +2853,12 @@ try{
    await collaborator.thread.getByRole("button",{name:"Cancel reply target",exact:true}).click();
    assert.equal(await composer(collaborator).inputValue(),"Retain my draft");
    assert.equal(await collaborator.thread.locator('input[name="replyTo"]').count(),0);
+   // Cancel goes back to the control that opened it; the form returns to the end of the thread.
+   await collaborator.p.waitForFunction(id=>document.activeElement?.closest("[data-commentary-reply]")?.getAttribute("data-commentary-reply")===String(id)&&document.activeElement.getAttribute("aria-label")?.startsWith("Reply to "),root.id);
+   assert.equal(await collaborator.thread.locator("[data-reply-slot] textarea").count(),0);
+   await choose(collaborator,other.id,ownerLabel);assert.equal(await composer(collaborator).inputValue(),"Retain my draft");
+   assert.equal(await row(collaborator,root.id).locator("textarea").count(),0);
+   if(process.env.DRASHX_REPLY_SHOTS)await collaborator.p.screenshot({path:`${process.env.DRASHX_REPLY_SHOTS}/reply-${width}.png`});
    await choose(collaborator,root.id,ownerLabel);
    await collaborator.p.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Write a reply");
    const child=await post(collaborator,"Child fixture "+width);
