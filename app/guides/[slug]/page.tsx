@@ -11,7 +11,8 @@ import { QuestionList } from "@/app/components/question-list";
 import { SampleSpread } from "@/app/components/sample-spread";
 import { Skeleton } from "@/app/components/skeleton";
 import { findGuide, guideEdition, guidePath, guides } from "@/lib/guides";
-import { absoluteUrl, breadcrumbsData, publicMetadata } from "@/lib/public-seo";
+import { breadcrumbsData } from "@/lib/public-seo";
+import { guideArticleData, guideMetadata } from "@/lib/guide-seo";
 import { findCatalogBook, publicReferenceVerse } from "@/lib/scripture";
 import { textDirection } from "@/lib/project-tools";
 import { GuideAction } from "../guide-action";
@@ -25,7 +26,7 @@ export function generateStaticParams() { return guides.map(({ slug }) => ({ slug
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const guide = findGuide((await params).slug);
   if (!guide) notFound();
-  return publicMetadata(guide.metaTitle, guide.description, guidePath(guide.slug));
+  return guideMetadata(guide);
 }
 
 const heading = "text-xl font-semibold tracking-tight sm:text-2xl";
@@ -39,7 +40,7 @@ export default async function GuidePage({ params }: Props) {
   const direction = textDirection(book?.languageCode ?? "en");
   return <main className={pageFrame()}>
     <JsonLd value={breadcrumbsData(trail)} />
-    <JsonLd value={{ "@context": "https://schema.org", "@type": "Article", headline: guide.title, description: guide.description, datePublished: guide.published, inLanguage: "en", mainEntityOfPage: absoluteUrl(guidePath(guide.slug)), ...(guide.sample ? { image: absoluteUrl(`/marketing/job-study/pages/${guide.sample === "opening" ? "018" : "184"}.webp`) } : {}), author: { "@type": "Organization", name: "DrashX", url: absoluteUrl("/") }, publisher: { "@type": "Organization", name: "DrashX", url: absoluteUrl("/") } }} />
+    <JsonLd value={guideArticleData(guide)} />
     <PublicBreadcrumbs trail={trail} />
     <article className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
       <PageHeader title={guide.title}>

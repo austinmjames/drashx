@@ -6,8 +6,9 @@ import { JsonLd } from "@/app/components/json-ld";
 import { guidePath, guides } from "@/lib/guides";
 import { breadcrumbsData, publicMetadata } from "@/lib/public-seo";
 
-const description = "Guides to writing Scripture commentary, researching textual traditions and religious history, and turning study notes into printed books.";
-export const metadata = publicMetadata("Writing guides | DrashX", description, "/guides");
+import { guideHubDescription, guideHubTitle, guideImagePath } from "@/lib/guide-seo";
+
+export const metadata = publicMetadata("Writing guides | DrashX", guideHubDescription, "/guides", guideImagePath("library"), guideHubTitle);
 
 export default function GuidesPage() {
   return <main className={pageFrame()}>
