@@ -49,7 +49,7 @@ reach existing Data API RLS. Do not enable those tokens for third parties.
   actor/session (including the live Auth session ID), a short-lived
   HMAC-SHA256 intent bound to the exact registered client, redirect, PKCE,
   resource, project and scopes, and explicit same-origin POST approval.
-  Register the service-only hashed receipt before showing the consent review;
+  Register the executor-only hashed receipt before showing the consent review;
   the actor-bound RPC consumes it under a row lock and creates a code in the
   same transaction. Denial consumes the receipt without creating a grant.
   Neither route nor schema stores the raw signed envelope, OAuth state, code
@@ -58,7 +58,7 @@ reach existing Data API RLS. Do not enable those tokens for third parties.
   Missing/expired/foreign-session/replayed/tampered intents, changed client
   labels, or revoked sessions are rejected. Intent registration is capped
   per actor; endpoint budgets are fixed enum buckets with no IP/body data.
-  Service-only `mcp_exchange_code` and
+  Executor-only `mcp_exchange_code` and
   `mcp_rotate_refresh` require exact client/resource, actual verifier
   S256 calculated on server, single-use code/refresh under row locks,
   reuse revokes grant, current scope contraction, short token lifetimes
@@ -66,7 +66,7 @@ reach existing Data API RLS. Do not enable those tokens for third parties.
 - `mcp_rate_scope` atomic global120/min and current actor30/min, unknown
   tokens count globally only, one-hour rolling operational counters, no
   raw query, token hash, IP, or analytics content. `mcp_store_draft`
-  service-only revalidates token and actual authority within transaction.
+  executor-only revalidates token and actual authority within transaction.
   `my_mcp_grants`, `revoke_my_mcp_grant`, `my_mcp_drafts`, `remove_my_mcp_draft`
   signed-in own-only access independent of feature toggle. No public
   registration or token endpoint is exposed. The unmounted token adapter
@@ -76,9 +76,18 @@ reach existing Data API RLS. Do not enable those tokens for third parties.
   The approved-origin discovery descriptor supports code/refresh,
   S256, public-client token auth and authorization response issuer;
   it does not advertise unimplemented registration.
+- Dedicated least-privilege NOLOGIN `drashx_mcp_executor` has only seven
+  reviewed MCP RPC EXECUTE grants; it cannot directly read/write app/auth
+  tables, create schema objects, call unrelated app routines, or complete
+  actor consent. Broad service_role is not granted these MCP functions.
+  No LOGIN role, membership, password, DSN or service key is provisioned.
+  Existing analytics/recovery environment fences reject
+  `SUPABASE_SERVICE_ROLE_KEY`; never add it to the web runtime for MCP.
+  A separately approved dedicated login and exact role check must precede
+  production wiring, with no shared elevated connection or credential.
 - Next: independently review security, mount actual HTTPS consent UI and
   exact authorization/token/discovery/protected resource metadata routes.
-  Wire verified Supabase sessions, dedicated service credentials, endpoint
+  Wire verified Supabase sessions, dedicated executor credentials, endpoint
   rate budgets, no sensitive logs, CSP and no third-party consent assets.
   Verify provider-specific registration/CIMD/DCR if approved and explicit
   per-project management/review UI. Test replay/concurrency and real
