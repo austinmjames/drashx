@@ -25,16 +25,17 @@ export async function composeProjectWord(sections: readonly PrintSection[], opti
   const page = hardcoverPreset(options.trim, options.margins, 300);
   const textWidth = page.widthIn - page.outsideIn - page.gutterIn;
   const located = locateMarks(sections);
-  let listId = 0;
+  let listId = 0, tableId = 0;
+  let base: WordFormat = {}, cell: WordParagraph["cell"];
 
-  const inline = (nodes: readonly MarkupNode[], notes: readonly string[], format: WordFormat = {}): WordRun[] => {
+  const inline = (nodes: readonly MarkupNode[], notes: readonly string[], format: WordFormat = base): WordRun[] => {
     const runs: WordRun[] = [];
     for (const node of nodes) {
       if (typeof node === "string") { for (const run of textRuns(node, format)) pushRun(runs, run); continue; }
       if (node.tag === "br") { runs.push({ break: true }); continue; }
       if (node.tag === "sup" && node.attrs["data-note"] !== undefined) {
         const note = notes[Number(node.attrs["data-note"])];
-        if (note !== undefined) runs.push({ note: footnotes.push(inline(parseMarkup(note), [])) });
+        if (note !== undefined) runs.push({ note: footnotes.push(inline(parseMarkup(note), [], {})) });
         continue;
       }
       const pages = node.attrs["data-pages"];
@@ -53,8 +54,8 @@ export async function composeProjectWord(sections: readonly PrintSection[], opti
   for (const [sectionIndex, section] of sections.entries()) {
     let opened = false;
     const add = (style: WordParagraphStyle, runs: WordRun[], list?: WordList) => {
-      if (!runs.length) return;
-      paragraphs.push({ sectionIndex, style, direction: paragraphDirection(runs), ...(opened ? {} : { startsSection: true as const }), ...(list ? { list } : {}), runs });
+      if (!runs.length && !cell) return;
+      paragraphs.push({ sectionIndex, style, direction: paragraphDirection(runs), ...(opened ? {} : { startsSection: true as const }), ...(list ? { list } : {}), ...(cell ? { cell } : {}), runs });
       opened = true;
     };
     const walk = async (nodes: readonly MarkupNode[], notes: readonly string[], style: WordParagraphStyle, list?: WordList, item?: { marked: boolean }, lead: WordRun[] = []): Promise<WordRun[]> => {
@@ -88,6 +89,20 @@ export async function composeProjectWord(sections: readonly PrintSection[], opti
             const here: WordList = node.tag === "ul" ? { id: ++listId, kind: "bullet", level }
               : { id: ++listId, kind: "number", level, ...(start > 0 ? { start } : {}), format: LETTERS[node.attrs.type] ?? "decimal" };
             for (const child of node.children) if (typeof child !== "string" && child.tag === "li") await walk(child.children, notes, style, here, { marked: false });
+            break;
+          }
+          case "table": {
+            const rows = node.children.flatMap(group => typeof group === "string" ? [] : group.children.filter(row => typeof row !== "string"));
+            const table = ++tableId, rtl = node.attrs.dir === "rtl", columns = rows[0]?.children.length ?? 0;
+            for (const [row, { children }] of rows.entries()) for (const [column, own] of children.entries()) {
+              if (typeof own === "string") continue;
+              const heading = own.tag === "th", before = paragraphs.length;
+              cell = { table, row, column, columns, heading, rtl };
+              base = heading ? { bold: true } : {};
+              await walk(own.children, notes, "Normal");
+              if (paragraphs.length === before) add("Normal", []);
+            }
+            cell = undefined; base = {};
             break;
           }
           case "svg": await picture(node); break;

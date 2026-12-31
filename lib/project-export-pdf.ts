@@ -118,6 +118,11 @@ h1,h2,h3,h4,p,ul,ol,blockquote{margin:0 0 5pt}
 h1{font-size:21pt;line-height:26pt;margin-bottom:12pt}
 h3{font-size:12pt}
 h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
+.article-table{width:100%;table-layout:fixed;border-collapse:collapse;margin:0 0 7pt;font-size:9.5pt;line-height:12.5pt}
+.article-table th,.article-table td{border:.5pt solid #000;padding:3pt 4pt;vertical-align:top;text-align:start}
+.article-table th{font-weight:700}
+.article-table p{margin:0 0 3pt}
+.article-table p:last-child{margin-bottom:0}
 .title-page{padding-top:.75in;text-align:center}
 .verse{display:grid;grid-template-columns:25pt minmax(0,1fr);gap:3pt;margin-bottom:4pt}
 .verse-number{font-size:9pt}
@@ -380,6 +385,51 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
           this.range(sheet,section,block.verse);
           helpers.locate(block.marks, sheet.label);
           return true;
+        },
+        // A table that does not fit continues on the next page between rows, with its headings repeated.
+        tableRows(block:PrintBlock) {
+          if(!block.html.startsWith('<table class="article-table"'))return 0;
+          const box=document.createElement("div");
+          box.innerHTML=block.html;
+          return box.querySelectorAll("tbody>tr").length;
+        },
+        tablePart(block:PrintBlock,from:number,count:number):PrintBlock {
+          const box=document.createElement("div");
+          box.innerHTML=block.html;
+          box.querySelectorAll("tbody>tr").forEach((row,index)=>{if(index<from||index>=from+count)row.remove();});
+          // A heading's footnote prints once, on the page where the table starts.
+          if(from)box.querySelectorAll("thead [data-note]").forEach(marker=>marker.remove());
+          const notes=[...box.querySelectorAll<HTMLElement>("[data-note]")].map((marker,index)=>{
+            const note=block.notes[Number(marker.dataset.note)];
+            marker.dataset.note=String(index);
+            return note;
+          });
+          return {html:box.innerHTML,notes,...(from?{}:{lead:block.lead,marks:block.marks})};
+        },
+        placeTable(section:PrintSection,sheet:Sheet,block:PrintBlock,total:number):Sheet {
+          let from=0;
+          while(from<total){
+            let fit=0,most=total-from;
+            while(fit<most){
+              const count=Math.ceil((fit+most)/2),trial=this.append(sheet,section,this.tablePart(block,from,count));
+              if(this.fits(sheet))fit=count;else most=count-1;
+              trial.undo();
+            }
+            if(fit){
+              this.placeBlock(section,sheet,this.tablePart(block,from,fit));
+              from+=fit;
+              if(from===total)break;
+            }else if(sheet.flow.childElementCount)this.measureGap(sheet,section,block);
+            else{
+              // One row taller than a page cannot be split.
+              this.report("overflow",section,this.tablePart(block,from,1));
+              from++;
+              continue;
+            }
+            sheet=helpers.make(section,false);
+            this.limit();
+          }
+          return sheet;
         },
         };
         let tooMany = false;
@@ -706,6 +756,8 @@ ${paragraphStyleCss(options.paragraphStyles,"pt")}
               if(!together){ops.measureGap(page,section,block);page=helpers.make(section,false);}
             }
             if (!ops.placeBlock(section,page,block)) {
+              const rows=ops.tableRows(block);
+              if (rows > 1) { page = ops.placeTable(section,page,block,rows); continue; }
               if (page.flow.childElementCount > 0) {
                 ops.measureGap(page,section,block);
                 page = helpers.make(section,false);

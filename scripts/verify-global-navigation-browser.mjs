@@ -26,6 +26,7 @@ function session(id){
   return "base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:id,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user:makeUser(id)});
 }
 let numbering;
+let browseReligion=null; // [own religion, own denomination, project religion]
 let fixtureEdition="standard";
 let ownerPublished=false;
 let ownerBio="Synthetic private draft";
@@ -90,10 +91,10 @@ const api=createServer(async(req,res)=>{
         const row=JSON.parse(Buffer.concat(chunks));assert.equal(row.published,false);assert.equal(row.publication_consent_at,null);assert.equal(row.search_discoverable,false);
         profileWrites++;ownerBio=row.bio;ownerUpdatedAt=new Date(Date.parse(ownerUpdatedAt)+1000).toISOString();return send([{user_id:id}]);
       }
-      return send(accounts[id]?[{...profileSchemaDefaults(),avatar_look:railAvatar,show_bio_public:id===jewish,public_name:"Fixture Author",handle:id===jewish?"fixture-author":null,bio:id===jewish?ownerBio:"",status:"",religion:accounts[id],show_religion:false,denomination:"",show_denomination:false,interests:[],primary_language:"",published:id===jewish&&ownerPublished,publication_consent_at:id===jewish&&ownerPublished?"2026-01-01":null,author_url:"",organization_name:"",organization_url:"",project_titles:[],show_projects:false,image_data:null,search_discoverable:false,updated_at:ownerUpdatedAt}]:[]);
+      return send(accounts[id]?[{...profileSchemaDefaults(),avatar_look:railAvatar,show_bio_public:id===jewish,public_name:"Fixture Author",handle:id===jewish?"fixture-author":null,bio:id===jewish?ownerBio:"",status:"",religion:browseReligion?browseReligion[0]:accounts[id],show_religion:false,denomination:browseReligion?.[1]??"",show_denomination:false,interests:[],primary_language:"",published:id===jewish&&ownerPublished,publication_consent_at:id===jewish&&ownerPublished?"2026-01-01":null,author_url:"",organization_name:"",organization_url:"",project_titles:[],show_projects:false,image_data:null,search_discoverable:false,updated_at:ownerUpdatedAt}]:[]);
     }
     case "project_members": if(membershipLoadError&&id===Object.keys(accounts)[2])return send({code:"XX000",message:"Synthetic membership lookup failed"},400);return send(authorized?[{project_id:10,user_id:id,role},...(contextFixture?[{project_id:11,user_id:id,role}]:[]),...(activeResearchFixture&&id===jewish?createdFixtureProjects.map(p=>({project_id:p.id,user_id:id,role:"owner"})):[])].filter(p=>!params.has("project_id")||params.get("project_id")==="eq."+p.project_id):[]);
-    case "project_browse_traditions":return send(authorized&&activeResearchFixture?[{tradition:"judaism",projects:{slug:project.slug}},{tradition:"christianity",projects:{slug:secondProject.slug}}].filter(row=>!params.has("projects.slug")||params.get("projects.slug").includes(row.projects.slug)):authorized&&focusFixture?[{tradition:"christianity",projects:{slug:project.slug}}]:[]);
+    case "project_browse_traditions":return send(browseReligion?(browseReligion[2]?[{tradition:browseReligion[2],projects:{slug:project.slug}}]:[]):authorized&&activeResearchFixture?[{tradition:"judaism",projects:{slug:project.slug}},{tradition:"christianity",projects:{slug:secondProject.slug}}].filter(row=>!params.has("projects.slug")||params.get("projects.slug").includes(row.projects.slug)):authorized&&focusFixture?[{tradition:"christianity",projects:{slug:project.slug}}]:[]);
     case "project_maps_available": {if(!activeResearchFixture)return send(false);let raw="";for await(const chunk of req)raw+=chunk;const data=JSON.parse(raw||"{}");return send(authorized&&data.p_project!==11);}
     case "project_timelines_available":return send(activeResearchFixture&&authorized);
     case "projects": {
@@ -530,9 +531,9 @@ if(railStreamFixture){
    const target=document.querySelector(selector);if(!target)throw Error("missing target "+selector);
    const measure=()=>{
     const el=document.querySelector(selector);if(!el||window.__probe.start===null)return;
-    const globalPill=document.querySelector('[data-dx-route-feedback] [role=status]')?.textContent?.includes('Opening page…');
+    const globalPill=!!document.querySelector('[data-dx-route-skeleton=page]');
     if(globalPill)window.__probe.globalPill=true;
-    if(el.querySelector("[data-dx-inline-route-feedback]")&&window.__probe.spinner===null)window.__probe.spinner=performance.now()-window.__probe.start;
+    if(document.querySelector('[data-dx-route-skeleton=panel]')&&window.__probe.spinner===null)window.__probe.spinner=performance.now()-window.__probe.start;
     const visible=kind==="route"?el.getAttribute("aria-busy")==="true":el.closest('[aria-busy="true"]');
     if(visible&&window.__probe.feedback===null){
       window.__probe.feedback=performance.now()-window.__probe.start;
@@ -544,48 +545,75 @@ if(railStreamFixture){
    setTimeout(()=>mo.disconnect(),8000);
   },{selector,kind});
   const results=[];
+  // Every control of the header, the rail and the bottom bar stays on top of a placeholder, edge to edge.
+  const clear=async()=>assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll("header.sticky a,header.sticky button,[data-global-navigation] a,[data-global-navigation] button,[data-mobile-workspace-bar] a,[data-mobile-workspace-bar] button")].filter(el=>{
+   const r=el.getBoundingClientRect();return r.width&&r.height&&r.top>=0&&r.bottom<=innerHeight&&[r.left+2,r.right-2].some(x=>document.elementFromPoint(x,r.top+r.height/2)?.closest("[data-dx-route-skeleton]"));}).map(el=>el.getAttribute("aria-label")||el.textContent)),[]);
+  // The part a tab changes is drawn as loading: below the tabs, as wide as they are allowed to be, without covering them.
+  const tabSkeleton=async tabs=>{
+   const cover=p.locator("[data-dx-route-skeleton=panel]");await cover.waitFor();
+   const [box,row]=await Promise.all([cover.boundingBox(),tabs.boundingBox()]);
+   assert(box&&row&&box.y>=row.y+row.height-1&&box.y-row.y-row.height<4&&box.x>=0&&box.x+box.width<=width,JSON.stringify({box,row}));
+   assert.equal(await cover.locator(".animate-spin").count(),0);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await clear();
+   if(process.env.DRASHX_NAV_SHOTS)await p.screenshot({path:`${process.env.DRASHX_NAV_SHOTS}/panel-skeleton-${width}-${theme}.png`});
+  };
   await p.goto(base+"/projects/search-fixture?tab=people");const nav=p.getByRole("navigation",{name:"Project details sections"});await nav.waitFor();
   const tab=nav.getByRole("link",{name:"Settings",exact:true});
   const tabSelector='nav[aria-label="Project details sections"] a[href$="tab=settings"]';
-  await p.route("**/projects/search-fixture?tab=settings*",async r=>{if(delay)await sleep(delay);await r.continue();});
+  await p.route("**/projects/search-fixture?tab=settings*",async r=>{if(delay)await sleep(delay);await r.continue().catch(()=>{});});
   await setProbe(tabSelector,"route");const start=Date.now();
   if(mobile)await tab.tap();else{await tab.focus();await tab.press("Enter");}
   if(delay){
-   await tab.locator("[data-dx-inline-route-feedback]").waitFor();assert.equal(await tab.getAttribute("aria-busy"),"true");assert.equal(await tab.getAttribute("aria-disabled"),"true");
+   await tabSkeleton(nav);assert.equal(await tab.getAttribute("aria-busy"),"true");assert.equal(await tab.getAttribute("aria-disabled"),"true");
    assert.equal(await p.locator(".route-pending-indicator").count(),0);
    const old=nav.getByRole("link",{name:"People",exact:true});assert.equal(await old.getAttribute("aria-current"),"page");
    assert.notEqual(await tab.getAttribute("aria-current"),"page");
   }
-  await p.waitForURL(u=>u.searchParams.get("tab")==="settings");await nav.getByRole("link",{name:"Settings",exact:true}).waitFor();await p.locator("[data-dx-route-feedback]").getByText("Opening page…",{exact:true}).waitFor({state:"hidden"});
+  await p.waitForURL(u=>u.searchParams.get("tab")==="settings");await nav.getByRole("link",{name:"Settings",exact:true}).waitFor();await p.locator("[data-dx-route-skeleton]").waitFor({state:"detached"});
   const routeProbe=await p.evaluate(()=>window.__probe);
-  results.push({kind:"Project tab",feedbackMs:routeProbe.feedback,spinnerMs:routeProbe.spinner,completionMs:Date.now()-start});assert(!routeProbe.globalPill,"same-page tab never shows global page pill");if(delay){assert(routeProbe.feedback!==null&&routeProbe.feedback<=100,"Delayed project tab feedback exceeds 100ms");assert(routeProbe.spinner!==null&&routeProbe.spinner>=275,"spinner flashed before delay");assert(Date.now()-start>=1800,"Delay fixture did not exercise a slow route");}else if(routeProbe.spinner!==null)assert(routeProbe.spinner>=275);
+  results.push({kind:"Project tab",feedbackMs:routeProbe.feedback,spinnerMs:routeProbe.spinner,completionMs:Date.now()-start});assert(!routeProbe.globalPill,"same-page tab never covers the whole page");if(delay){assert(routeProbe.feedback!==null&&routeProbe.feedback<=100,"Delayed project tab feedback exceeds 100ms");assert(routeProbe.spinner!==null&&routeProbe.spinner>=140,"skeleton flashed before delay");assert(Date.now()-start>=1800,"Delay fixture did not exercise a slow route");}else if(routeProbe.spinner!==null)assert(routeProbe.spinner>=140);
   await p.unroute("**/projects/search-fixture?tab=settings*");
   await p.goto(base+"/review?project=search-fixture");
-  const modes=p.getByRole("navigation",{name:"Notification projects"}),mention=modes.getByRole("link",{name:/This project/});await mention.waitFor();
-  const href=await mention.getAttribute("href"),modeSelector='nav[aria-label="Notification projects"] a[href="'+href+'"]';
-  await p.route("**"+href+"*",async r=>{if(delay)await sleep(delay);await r.continue();});
+  const modes=p.getByRole("navigation",{name:"Notification type"}),mention=modes.getByRole("link",{name:/^Social/});await mention.waitFor();
+  const href=await mention.getAttribute("href"),modeSelector='nav[aria-label="Notification type"] a[href="'+href+'"]';
+  await p.route("**"+href+"*",async r=>{if(delay)await sleep(delay);await r.continue().catch(()=>{});});
   await setProbe(modeSelector,"route");const startMode=Date.now();
   if(mobile)await mention.tap();else{await mention.focus();await mention.press("Enter");}
-  if(delay){await mention.locator("[data-dx-inline-route-feedback]").waitFor();assert.equal(await mention.getAttribute("aria-busy"),"true");assert.notEqual(await mention.getAttribute("aria-current"),"page");}
-  await p.waitForURL(u=>u.pathname==="/review"&&u.searchParams.has("scope"));await mention.waitFor();await p.waitForFunction(()=>document.querySelector('nav[aria-label="Notification projects"] a[aria-current="page"]')?.textContent?.includes("This project"));
-  await mention.locator("[data-dx-inline-route-feedback]").waitFor({state:"hidden"});
-  const modeProbe=await p.evaluate(()=>window.__probe);assert(!modeProbe.globalPill,"Review segmented filter never shows global page pill");if(delay){assert(modeProbe.feedback!==null&&modeProbe.feedback<=100);assert(modeProbe.spinner!==null&&modeProbe.spinner>=275);}else if(modeProbe.spinner!==null)assert(modeProbe.spinner>=275);
+  if(delay){await tabSkeleton(modes);assert.equal(await mention.getAttribute("aria-busy"),"true");assert.notEqual(await mention.getAttribute("aria-current"),"page");}
+  await p.waitForURL(u=>u.pathname==="/review"&&u.searchParams.get("tab")==="social");await mention.waitFor();await p.waitForFunction(()=>document.querySelector('nav[aria-label="Notification type"] a[aria-current="page"]')?.textContent?.includes("Social"));
+  await p.locator("[data-dx-route-skeleton]").waitFor({state:"detached"});
+  const modeProbe=await p.evaluate(()=>window.__probe);assert(!modeProbe.globalPill,"Review segmented filter never covers the whole page");if(delay){assert(modeProbe.feedback!==null&&modeProbe.feedback<=100);assert(modeProbe.spinner!==null&&modeProbe.spinner>=140);}else if(modeProbe.spinner!==null)assert(modeProbe.spinner>=140);
   results.push({kind:"Review segment",feedbackMs:modeProbe.feedback,spinnerMs:modeProbe.spinner,completionMs:Date.now()-startMode});await p.unroute("**"+href+"*");
+  // A page whose own placeholder has not arrived yet: its shape is drawn over the old page, below the header and beside the rail.
+  if(delay){
+   await p.route(/\/projects(\?|$)/,async r=>{await sleep(delay);await r.continue().catch(()=>{});});
+   await p.goto(base+"/projects/search-fixture?tab=people");const back=p.getByRole("link",{name:"Back to projects"}).filter({visible:true}).first();await back.waitFor();
+   const pressed=Date.now();if(mobile)await back.tap();else await back.click();
+   const cover=p.locator("[data-dx-route-skeleton=page]");await cover.waitFor({timeout:1500});const [box,head]=await Promise.all([cover.boundingBox(),p.locator("header.sticky:visible").first().boundingBox()]);
+   assert(Math.abs(box.y-head.y-head.height)<2&&box.x>=0&&box.x+box.width<=width,JSON.stringify({box,head}));if(width===1280)assert(box.x>=56,"the rail stays in view");
+   const bar=p.locator("[data-mobile-workspace-bar]").filter({visible:true});if(await bar.count())assert(box.y+box.height<=(await bar.boundingBox()).y+1,"the bottom bar stays in view");
+   assert.equal(await cover.locator("main").count(),0);assert.equal(await p.locator("[data-dx-route-feedback] [role=status]").textContent(),"Opening page…");assert.equal(await p.locator("[data-dx-route-feedback] .animate-spin").count(),0);
+   assert(await cover.locator(".skeleton-slot").first().evaluate(el=>getComputedStyle(el).opacity==="1"),"no blank moment before the bars");
+   await clear();
+   if(process.env.DRASHX_NAV_SHOTS)await p.screenshot({path:`${process.env.DRASHX_NAV_SHOTS}/page-skeleton-${width}-${theme}.png`});
+   await p.waitForURL(u=>u.pathname==="/projects");await p.getByRole("heading",{name:"Projects",exact:true}).filter({visible:true}).waitFor();await cover.waitFor({state:"detached"});
+   results.push({kind:"New page",completionMs:Date.now()-pressed});await p.unroute(/\/projects(\?|$)/);
+  }
   await p.goto(base+"/review?project=search-fixture");
-  const sw=p.getByRole("switch",{name:"Needs attention",exact:true});
-  await sw.waitFor();assert.equal(await sw.isChecked(),false);
-  const description=p.getByText("No notifications yet.",{exact:true});const before=await description.boundingBox();assert(before);
-  await p.route("**/review?project=search-fixture&attention=1*",async r=>{if(delay)await sleep(delay);await r.continue();});
+  const sw=p.getByRole("switch",{name:"Current project only",exact:true});
+  await sw.waitFor();const was=await sw.isChecked();
+  const description=p.locator("main:visible > :last-child");const before=await description.boundingBox();assert(before);
+  await p.route(/\/review\?.*_rsc/,async r=>{if(delay)await sleep(delay);await r.continue().catch(()=>{});});
   await setProbe('[role="switch"]',"filter");const startFilter=Date.now();
   if(mobile)await sw.tap();else{await sw.focus();await sw.press("Space");}
   if(delay){
    await p.waitForFunction(()=>document.querySelector('[role="switch"]')?.closest("[aria-busy=true]"));
-   assert.equal(await sw.isChecked(),true);assert.equal(await sw.isDisabled(),false);
+   assert.equal(await sw.isChecked(),!was);assert.equal(await sw.isDisabled(),false);
    assert.equal(await p.getByRole("status").filter({hasText:"Updating notifications…"}).count(),1);
    const mid=await description.boundingBox();assert(mid);
    results.push({kind:"Review filter layout",deltaY:mid.y-before.y});assert(Math.abs(mid.y-before.y)<=1,"Pending filter feedback must not move the Review list");
   }
-  await p.waitForURL(u=>u.searchParams.get("attention")==="1");await p.waitForFunction(()=>document.querySelector('[role="switch"]')?.checked===true);
+  await p.waitForURL(u=>u.search!=="?project=search-fixture");await p.waitForFunction(was=>document.querySelector('[role="switch"]')?.checked===!was,was);
   const filterProbe=await p.evaluate(()=>window.__probe);
   results.push({kind:"Review filter",feedbackMs:filterProbe.feedback,completionMs:Date.now()-startFilter});if(delay){assert(filterProbe.feedback!==null&&filterProbe.feedback<=100,"Delayed Review filter feedback exceeds 100ms");assert(Date.now()-startFilter>=1800,"Delay fixture did not exercise a slow filter");}
   console.log(JSON.stringify({width,theme,delay,results}));
@@ -624,7 +652,7 @@ if(railStreamFixture){
   if(mobile)await action.tap();else{await action.focus();assert(await action.evaluate(el=>document.activeElement===el));await action.press("Enter");}
   await p.waitForURL(u=>u.pathname==="/read/sections");await p.getByRole("heading",{name:"Section reader",exact:true}).waitFor();
   await p.getByText("No section-based works are available yet.",{exact:true}).waitFor();
-  await p.getByRole("link",{name:"Back to Browse texts",exact:true}).click();await title.waitFor();
+  await p.getByRole("link",{name:"Back to Books",exact:true}).click();await title.waitFor();
   await p.goto(base+"/browse/tanakh/torah/genesis");await p.getByRole("heading",{name:"Genesis",exact:true}).waitFor();
   assert.equal(await p.getByRole("link",{name:"Works by section",exact:true}).count(),0);
   await p.getByRole("link",{name:"Genesis 1",exact:true}).waitFor();
@@ -634,7 +662,7 @@ if(railStreamFixture){
 }else if(focusFixture){
  for(const width of [390,768,1280]){
   const c=await browser.newContext({viewport:{width,height:860},isMobile:width<768,hasTouch:width<768,colorScheme:width===768?"dark":"light"});await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);const p=await c.newPage();p.setDefaultTimeout(15000);
-  await p.goto(base+"/projects/search-fixture?tab=people");await p.getByRole("navigation",{name:"Project details sections"}).waitFor();const tab=p.getByRole("navigation",{name:"Project details sections"}).getByRole("link",{name:"Settings",exact:true});await p.route("**/projects/search-fixture?tab=settings*",async r=>{await sleep(1400);await r.continue();});await tab.click();await tab.locator("[data-dx-inline-route-feedback]").waitFor({timeout:2500});await p.waitForURL(u=>u.searchParams.get("tab")==="settings");await p.unroute("**/projects/search-fixture?tab=settings*");
+  await p.goto(base+"/projects/search-fixture?tab=people");await p.getByRole("navigation",{name:"Project details sections"}).waitFor();const tab=p.getByRole("navigation",{name:"Project details sections"}).getByRole("link",{name:"Settings",exact:true});await p.route("**/projects/search-fixture?tab=settings*",async r=>{await sleep(1400);await r.continue();});await tab.click();await p.locator("[data-dx-route-skeleton=panel]").waitFor({timeout:2500});assert.equal(await tab.getAttribute("aria-busy"),"true");await p.waitForURL(u=>u.searchParams.get("tab")==="settings");await p.unroute("**/projects/search-fixture?tab=settings*");
   if(width>=1280){const frame=await p.locator(".dx-site-header-frame").boundingBox(),parent=await p.locator(".dx-site-header-frame").evaluate(e=>e.parentElement.getBoundingClientRect().width);assert(frame&&Math.abs(frame.width-parent)<=2);}
   const trigger=p.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true});await trigger.click();const picker=p.getByRole("dialog",{name:"Projects",exact:true});await picker.getByRole("heading",{name:"Current project"}).waitFor();await picker.getByRole("heading",{name:"Switch project"}).waitFor();assert.equal(await picker.locator("[data-current-project=search-fixture] [aria-current=true]").count(),1);assert.equal(await picker.getByRole("link",{name:"Search fixture",exact:true}).count(),0);await picker.getByRole("link",{name:"Project manager",exact:true}).waitFor();await p.keyboard.press("Escape");
   await p.goto(base+"/browse");await p.getByRole("heading",{name:"Christianity",exact:true}).waitFor();assert.equal(await p.getByRole("navigation",{name:"Filter by religion"}).count(),0);
@@ -643,6 +671,43 @@ if(railStreamFixture){
   await p.getByRole("link",{name:"Back to religions"}).click();await p.getByRole("list",{name:"Religions"}).waitFor();assert.equal(await p.getByRole("link",{name:"Verse of the day",exact:true}).filter({visible:true}).count(),0);await p.goto(base+"/research/resources");assert.equal(await p.getByRole("link",{name:/Verse of the day/}).count(),0);
   await p.goto(base+"/projects/search-fixture/commentary/genesis/1");await p.locator("[data-reader-sticky-header]").getByRole("button",{name:"Reader options",exact:true}).click();const readerOptions=p.getByRole("dialog",{name:"Reader options"});await readerOptions.waitFor();
   assert.equal(await readerOptions.getByRole("group",{name:"Layout",exact:true}).count(),width<1024?0:1);await p.keyboard.press("Escape");assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await c.close();console.log(width,"grouped project selector, authenticated header, project religion, valid layout controls PASS");
+ }
+}else if(process.argv.includes("--browse-religion")){
+ // Browse texts (#448): where it opens for each kind of reader, and that looking elsewhere is temporary.
+ const cases=[
+  [["Christianity","","judaism"],"Judaism","light","ltr",1280],
+  [["Judaism","",null],"Judaism","dark","ltr",390],
+  [["Christianity","Baptist",null],"Christianity","light","rtl",768],
+  [["Buddhism","",null],null,"dark","rtl",320],
+  [["","",null],null,"light","ltr",1280],
+  [null,null,"light","ltr",390],
+  [["Islam","Sunni",null],"Islam","light","ltr",320],[["Christianity","Latter-day Saint",null],"Latter Day Saints","dark","ltr",1280],
+ ];
+ for(const [who,opens,theme,dir,width] of cases){
+  browseReligion=who;const c=await browser.newContext({viewport:{width,height:860},hasTouch:width<1024,colorScheme:theme,reducedMotion:"reduce",serviceWorkers:"block"});
+  const writes=[];await c.route("**/*",r=>{const q=r.request();if(q.method()!=="GET"&&!q.url().includes("/_next/"))writes.push(q.method()+" "+new URL(q.url()).pathname);return new URL(q.url()).origin===base?r.continue():r.abort();});
+  if(who)await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+  if(dir==="rtl")await c.addInitScript(()=>{document.addEventListener("DOMContentLoaded",()=>{document.documentElement.dir="rtl";});});
+  const p=await c.newPage();p.setDefaultTimeout(15000);const errors=[];p.on("pageerror",e=>errors.push(e.message));
+  const religions=p.getByRole("list",{name:"Religions"}).filter({visible:true}),collections=name=>p.getByRole("list",{name:name+" collections"}).filter({visible:true});
+  const plain=async()=>{assert.equal(await p.getByRole("navigation",{name:"Filter by religion"}).count(),0);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"no sideways scroll");};
+  const start=async()=>{if(opens){await p.getByRole("heading",{name:opens,exact:true}).filter({visible:true}).waitFor();await collections(opens).waitFor();assert.equal(await religions.count(),0);}else await religions.waitFor();await plain();};
+  await p.goto(base+"/browse");await start();await p.reload();await start();
+  if(process.env.DRASHX_NAV_SHOTS)await p.screenshot({path:`${process.env.DRASHX_NAV_SHOTS}/browse-${who?opens??"none":"guest"}-${width}.png`});
+  if(opens){
+   // One way back to the religions, then another religion, without changing any setting.
+   const back=p.getByRole("main").filter({visible:true}).getByRole("link",{name:/^Back to /}).filter({visible:true});assert.equal(await back.count(),1);assert.equal(await back.getAttribute("aria-label"),"Back to religions");const box=await back.boundingBox();assert(box.width>=44&&box.height>=44);
+   await back.click();await religions.waitFor();assert.equal(new URL(p.url()).search,"?tradition=all");await p.reload();await religions.waitFor();await p.waitForFunction(d=>(document.documentElement.dir||"ltr")===d,dir);
+   assert.deepEqual(await back.evaluateAll(all=>all.map(el=>el.getAttribute("aria-label"))),["Back to Resources"]);const now=await back.boundingBox();assert(Math.abs(now.x-box.x)<1&&Math.abs(now.y-box.y)<1,"the arrow stays in place");
+  }
+  const other=opens==="Judaism"?"Christianity":"Judaism";
+  await religions.getByRole("link",{name:other,exact:true}).click();await p.waitForURL(url=>url.pathname==="/browse/"+other.toLowerCase());await p.getByRole("heading",{name:other,exact:true}).filter({visible:true}).waitFor();await plain();
+  await p.goBack();await religions.waitFor();
+  // Direct links open what they name, at every level, for everyone.
+  for(const [path,heading] of [["/browse/judaism","Judaism"],["/browse/christianity","Christianity"],["/browse/tanakh/torah","Torah"],["/browse/tanakh/torah/genesis","Genesis"]]){await p.goto(base+path);await p.getByRole("heading",{level:1,name:heading}).filter({visible:true}).waitFor();await plain();}
+  await p.goto(base+"/browse");await start();
+  assert.deepEqual(writes.filter(w=>!w.includes("/api/")),[],"browsing changes no setting");assert.deepEqual(errors,[]);
+  await c.close();console.log(width,theme,dir,who?JSON.stringify(who):"guest","opens on",opens??"every religion","and back, refresh, direct links PASS");
  }
 }else if(process.argv.includes("--mobile-avatar")){
  const beard={...startingAvatar,hat:"fedora",beard:"bushy",mustache:"classic",glasses:"round",outfitColor:"red",background:"blue"};
