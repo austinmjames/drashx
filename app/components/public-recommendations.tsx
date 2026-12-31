@@ -2,10 +2,11 @@ import Link from "next/link";
 import { BookOpen, UserRound } from "lucide-react";
 import { currentUser } from "@/lib/supabase/server";
 import { decodeProfileRecommendations, type ProfileRecommendations as Recommendations } from "@/lib/profile-recommendations";
-import { FollowProfileButton, GuestFollowProfileLink } from "./follow-profile";
-import { IdentityCardTrigger } from "@/app/components/identity-card-provider";
-import { FollowProject } from "@/app/components/project-community-controls";
+import { FollowProfileButton, GuestFollowProfileLink } from "@/app/people/[handle]/follow-profile";
+import { IdentityCardTrigger } from "./identity-card-provider";
+import { FollowProject } from "./project-community-controls";
 
+/** Other people and projects to follow, beside a public profile or a public project. */
 export function RecommendationList({items,signedIn}:{items:Recommendations;signedIn:boolean}){
   if(!items.people.length&&!items.projects.length)return null;
   return <aside aria-label="Recommendations" className="grid min-w-0 self-start gap-4 rounded-2xl bg-md-surface-container p-4">
@@ -30,10 +31,16 @@ export function RecommendationList({items,signedIn}:{items:Recommendations;signe
     </section>}
   </aside>;
 }
-export async function readProfileRecommendations(handle:string){
+/** The database leaves out the page being read, anything not publicly discoverable, and whatever the reader already follows or blocked. */
+async function readRecommendations(name:"read_profile_recommendations"|"read_project_recommendations",page:Record<string,string>){
   const {supabase,user}=await currentUser();
   if(!supabase)return null;
-  const {data,error}=await supabase.rpc("read_profile_recommendations",{p_handle:handle});
+  const {data,error}=await supabase.rpc(name,page);
   const items=error?null:decodeProfileRecommendations(data);
   return items&&(items.people.length||items.projects.length)?{items,signedIn:!!user}:null;
+}
+export const readProfileRecommendations=(handle:string)=>readRecommendations("read_profile_recommendations",{p_handle:handle});
+export async function ProjectRecommendations({publicId}:{publicId:string}){
+  const found=await readRecommendations("read_project_recommendations",{p_public_id:publicId});
+  return found&&<RecommendationList {...found}/>;
 }
