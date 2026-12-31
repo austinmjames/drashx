@@ -3,7 +3,7 @@ import { FormLock } from "@/app/components/form-lock";
 import { ImportMyWorkLink } from "../import/import-link";
 import { PageHeader } from "@/app/components/page-header";
 import { PendingSubmitButton } from "@/app/components/pending-submit-button";
-import { RedirectErrorToast } from "@/app/components/action-toast";
+import { RedirectError } from "@/app/components/redirect-error";
 import { FolderPlus } from "lucide-react";
 import { accountButtonClass, accountControlClass } from "@/app/components/account-fields";
 import { LegalFormError } from "@/app/components/legal-form-error";
@@ -69,10 +69,7 @@ async function NewProject({
       {params.error === "invalidPassage" ? <LegalFormError>Choose an available starting chapter, or leave it blank.</LegalFormError> : null}
       {params.error === "invalid" ? <LegalFormError>Enter a project name.</LegalFormError> : null}
       {params.error === "changed" ? <LegalFormError>That translation changed. Choose it again.</LegalFormError> : null}
-      {params.error === "save" ? <LegalFormError>The project could not be saved. Please try again.</LegalFormError> : null}
-      {params.error === "save" && params.saveFailed === "1"
-        ? <RedirectErrorToast message="The project could not be saved. Try again." parameter="saveFailed" />
-        : null}
+      {params.error === "save" ? <RedirectError parameter="saveFailed"><LegalFormError>The project could not be saved. Try again.</LegalFormError></RedirectError> : null}
         <form action={createProject} className="flex flex-col gap-4">
           {section&&eligible&&<><input type="hidden" name="sectionWork" value={section.work}/><input type="hidden" name="sectionPath" value={section.segments.join("/")}/></>}
           {!sectionRequested&&from && <>

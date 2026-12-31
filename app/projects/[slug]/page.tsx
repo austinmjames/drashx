@@ -53,6 +53,7 @@ import { decodeManagedLinkShares } from "@/lib/link-share";
 import { ProFeaturePrompts } from "@/app/projects/pro-feature-prompts";
 import { ProjectLoading } from "@/app/components/project-loading";
 import { RedirectErrorToast, RedirectSuccessToast } from "@/app/components/action-toast";
+import { RedirectError } from "@/app/components/redirect-error";
 import { StatusNotice } from "@/app/components/status-notice";
 import { ChevronDown, ChevronRight, Download, Upload, FolderOpen, Settings, UserPlus, UsersRound } from "lucide-react";
 import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -257,7 +258,7 @@ async function ProjectDetail({
         </Suspense>}
       {query.inviteAccepted==="1"&&<RedirectSuccessToast message="You joined this project." parameter="inviteAccepted"/>}
       {error && !memberError ? (
-        <StatusNotice tone="error">{projectError}</StatusNotice>
+        <RedirectError parameter="saveFailed"><StatusNotice tone="error">{projectError}</StatusNotice></RedirectError>
       ) : query.renamed === "1" && canEdit ? (
         <RedirectSuccessToast message="Project renamed." parameter="renamed" />
       ) : query.descriptionSaved === "1" && canEdit ? (
@@ -266,7 +267,6 @@ async function ProjectDetail({
         <RedirectSuccessToast message="Project created." parameter="created" />
       ) : null}
       {query.created==="1"&&isOwner&&<NewProjectGuidance slug={project.slug}/>}
-      {error && query.saveFailed === "1" ? <RedirectErrorToast message={projectError} parameter="saveFailed" /> : null}
       {query.publicationError==="1"&&<StatusNotice tone="error">Project visibility was not changed. Review the current details and try again.</StatusNotice>}
       {query.publicationSaved==="1"&&<RedirectSuccessToast message="Project visibility updated." parameter="publicationSaved"/>}
       {query.publicationIconSaved==="1"&&<RedirectSuccessToast message="Public project icon updated." parameter="publicationIconSaved"/>}
@@ -352,9 +352,8 @@ async function ProjectDetail({
       <section id="project-people" aria-labelledby="project-people-heading" className="flex scroll-mt-24 flex-col gap-2">
         <h2 id="project-people-heading" className="sr-only">People</h2>
         {memberError ? (
-          <StatusNotice tone="error">{memberMessage}</StatusNotice>
+          <RedirectError parameter="memberFailed"><StatusNotice tone="error">{memberMessage}</StatusNotice></RedirectError>
         ) : null}
-        {query.memberFailed === "1" && memberError ? <RedirectErrorToast message={memberMessage} parameter="memberFailed" /> : null}
         {query.accessSaved === "1" && isOwner ? <RedirectSuccessToast message="Access updated." parameter="accessSaved" /> : null}
         {wordContributions&&<WordContributionLegend value={wordContributions}/>}
         {unavailableWords&&<StatusNotice tone="warning">Word contribution shares are temporarily unavailable.</StatusNotice>}
@@ -414,9 +413,7 @@ async function ProjectDetail({
             <p className="text-sm leading-6 text-fg-secondary">
               {directAvailable?"Invite with an exact username or email. The recipient decides whether to join.":"Create an invitation link for a specific email address. The recipient signs in with that address."}
             </p>
-            {inviteNotice ? <StatusNotice tone="error">{inviteNotice}</StatusNotice> : null}
-            {inviteNotice && query.inviteFailed === "1"
-              ? <RedirectErrorToast message={inviteNotice} parameter="inviteFailed" /> : null}
+            {inviteNotice ? <RedirectError parameter="inviteFailed"><StatusNotice tone="error">{inviteNotice}</StatusNotice></RedirectError> : null}
             {query.usernameRequested==="1"&&<StatusNotice tone="success">Invitation requested. If the username is eligible, the recipient can accept in DrashX.</StatusNotice>}
             {mailStatus==="accepted"&&<StatusNotice tone="success">Email accepted by the mail provider. Delivery is not confirmed.</StatusNotice>}
             {mailStatus==="unconfirmed"&&<StatusNotice tone="warning">Email delivery is not confirmed. If the invitation is still pending, its link is available to copy below.</StatusNotice>}

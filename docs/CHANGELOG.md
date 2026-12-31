@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### One error message, with a way forward
+AUS-326, #432: a form that comes back with an error now shows one message, beside the form, in view and focused, instead of the same words twice. This covers project details, access changes, invitations, new projects and passwords. Expanded commentary shows its error once as well. A failed Undo of an unfollow or unblock and sources that did not load now offer Try again, and a timeline that could not load more says so beside its button.
+
 ### 1.0.19 combined candidate — local verification in progress
 AUS-237: 232 net new sourced dates, independent source review and duplicate exclusion, bounded chronological browsing, full-catalog search and year jumps, no unnecessary map payload on Timeline. Local response budget described in `docs/qa/aus-237-next-history-source-review.md`. AUS-300: notebook hierarchy with stale-editor safeguards across container rename/deletion and legacy citation preservation. AUS-271, AUS-302–305, AUS-308–311 and AUS-235 combined on the current public 1.0.18 base. No production activation or release yet.
 

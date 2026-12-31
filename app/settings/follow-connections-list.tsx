@@ -14,6 +14,11 @@ export function FollowConnectionsList({followers,following,profiles}:{followers:
   const [error,setError]=useState("");
   const [working,setWorking]=useState<string|null>(null);
   const [pending,startTransition]=useTransition();
+  async function followAgain(handle:string){
+    const again=await setProfileFollow(handle,true).catch(()=>null);
+    if(again?.state){showActionToast("Following again.");router.refresh();}
+    else showActionToast("Could not follow this account again.","error",{action:{label:"Try again",onClick:()=>void followAgain(handle)}});
+  }
   function unfollow({id,handle}:FollowingProfile){
     if(pending)return;
     setWorking(id);setError("");
@@ -21,10 +26,7 @@ export function FollowConnectionsList({followers,following,profiles}:{followers:
       try{
         const result=await unfollowProfileUser(id);
         if(!result.ok){setError(result.error??"The follow could not be removed.");return;}
-        showActionToast("Account unfollowed.","success",handle?{action:{label:"Undo",onClick:async()=>{
-          const again=await setProfileFollow(handle,true).catch(()=>null);
-          if(again?.state){showActionToast("Following again.");router.refresh();}else showActionToast("Could not follow this account again.","error");
-        }}}:{});router.refresh();
+        showActionToast("Account unfollowed.","success",handle?{action:{label:"Undo",onClick:()=>void followAgain(handle)}}:{});router.refresh();
       }catch{setError("The follow could not be removed. Try again.");}
       finally{setWorking(null);}
     });

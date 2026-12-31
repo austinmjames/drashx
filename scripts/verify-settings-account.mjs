@@ -177,7 +177,8 @@ try {
     };
     await submitPassword(oldPassword, newPassword, "Fixture-mismatch-491!");
     await security.getByText(/The new passwords don’t match\.$/).waitFor();
-    await page.locator("[data-action-toast][role=alert]").getByText(/The new passwords don’t match\.$/).waitFor();
+    const mismatch = page.locator("main:visible [role=alert]").getByText("The new passwords don’t match.");
+    await mismatch.waitFor(); assert.equal(await page.locator("[data-action-toast]").count(), 0, "one message only");
     assert.deepEqual(credentialChecks, []);
     await submitPassword("not-the-password", newPassword, newPassword);
     await security.getByText(/Your current password could not be verified/).waitFor();

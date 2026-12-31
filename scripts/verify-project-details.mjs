@@ -387,6 +387,31 @@ try {
     await viewerNav.getByRole("link",{name:"Resources",exact:true}).click();const viewerLibrary=viewerTab.getByRole("list",{name:"Study tools"});await viewerLibrary.waitFor();
     assert.equal(await viewerLibrary.getByRole("link",{name:"Books",exact:true}).getAttribute("href"),"/browse");assert.equal(await viewerLibrary.getByText("Notebook",{exact:true}).count(),0);
     console.log("Verified mobile, tablet and desktop navigation, disabled roadmap entries, project access, mobile export link and keyboard dismissal.");
+  } else if (process.argv.includes("--redirect-errors")) {
+    // A form that comes back with an error shows one message: inline, in view and focused, once (#432).
+    const home = new URL(details).origin;
+    await Promise.all([320, 390, 768, 1280].map(async width => {
+      const tab = await page("owner", width, width === 390 || width === 1280);
+      for (const [address, marker, message] of [
+        [details + "?tab=people&error=member-save&memberFailed=1#project-people", "memberFailed", "Could not change this collaborator’s access. Refresh and try again."],
+        [details + "?tab=people&inviteError=duplicate&inviteFailed=1#project-invites", "inviteFailed", null],
+        [details + "?error=forbidden&saveFailed=1", "saveFailed", "You do not have edit access for that change."],
+        [home + "/projects/new?error=save&saveFailed=1", "saveFailed", "The project could not be saved. Try again."],
+        [home + "/settings?password=mismatch&accountSaveFailed=1", "accountSaveFailed", "The new passwords don’t match."],
+      ]) {
+        if ((await tab.goto(address)).status() === 404) throw new Error("missing page " + address);
+        await tab.waitForFunction(name => !new URLSearchParams(location.search).has(name), marker);
+        const notice = tab.locator("main:visible [role=alert]").filter({ visible: true });
+        if (message) await notice.getByText(message, { exact: false }).waitFor();
+        assert.equal(await notice.count(), 1, "one message at " + address); assert.equal(await tab.locator("[data-action-toast]").count(), 0, "no second copy at " + address);
+        assert(await notice.evaluate(node => node.parentElement === document.activeElement), "the message has focus at " + address);
+        const box = await notice.boundingBox(); assert(box.y >= 0 && box.y + box.height <= tab.viewportSize().height, "the message is in view at " + address);
+        if (process.env.DRASHX_SHOTS && marker === "inviteFailed") await tab.screenshot({ path: `${process.env.DRASHX_SHOTS}/redirect-${width}.png` });
+        assert(await tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      }
+      await tab.close(); console.log(width, "one inline message per failed form, in view and focused PASS");
+    }));
+    process.exitCode = 0;
   } else if (process.argv.includes("--page-estimate-only")) {
     const phone = await page("owner", 390);
     await phone.goto(details);

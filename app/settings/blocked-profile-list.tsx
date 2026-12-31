@@ -14,16 +14,18 @@ export function BlockedProfileList({profiles}:{profiles:BlockedProfile[]}){
   const [error,setError]=useState("");
   const [working,setWorking]=useState<string|null>(null);
   const [pending,startTransition]=useTransition();
+  async function blockAgain(handle:string){
+    const again=await setProfileBlock(handle,true).catch(()=>null);
+    if(again?.blocked){showActionToast("Blocked again.");router.refresh();}
+    else showActionToast("This account is still unblocked.","error",{action:{label:"Try again",onClick:()=>void blockAgain(handle)}});
+  }
   function unblock({id,handle}:BlockedProfile){
     if(pending)return;
     setWorking(id);setError("");
     startTransition(async()=>{
       try{const result=await unblockProfileUser(id);
         if(!result.ok){setError(result.error??"The block could not be removed.");return;}
-        showActionToast("Account unblocked.","success",handle?{action:{label:"Undo",onClick:async()=>{
-          const again=await setProfileBlock(handle,true).catch(()=>null);
-          if(again?.blocked){showActionToast("Blocked again.");router.refresh();}else showActionToast("This account is still unblocked. Open its profile to block it.","error");
-        }}}:{});router.refresh();
+        showActionToast("Account unblocked.","success",handle?{action:{label:"Undo",onClick:()=>void blockAgain(handle)}}:{});router.refresh();
       }catch{setError("The block could not be removed. Try again.");}
       finally{setWorking(null);}
     });
