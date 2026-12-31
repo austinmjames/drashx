@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Article cards take one row
+AUS-303: in the reader's Articles panel each article is one row: the title, a chevron and the options menu. The chevron opens the preview under the row, with a small "Preview" label inside. Move up and Move down are now in the options menu, as on the article's own page, so a long title keeps its room on a phone. No migration. Checked with `verify-article-title-ui.mjs --controls`; `docs/qa/aus-303-article-card.webp`.
+
 ### Independent source audit for later timeline additions
 AUS-237: independently checked all 392 original book quotations for the 230 newly added events, corrected identified date and description discrepancies, and introduced separately located original factual summaries as supplementary evidence. See `docs/qa/aus-237-later-history-source-review.md`. Local only; release pending.
 

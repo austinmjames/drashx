@@ -341,12 +341,24 @@ try {
       await remove.waitFor();
       await remove.click();const confirmation=page.getByRole("dialog",{name:"Delete this article?",exact:true});await confirmation.waitFor();await confirmation.getByRole("button",{name:"Cancel",exact:true}).click();await confirmation.waitFor({state:"hidden"});
       assert.equal(rows.length,2);
-      const move=sheet.getByRole("button",{name:"Move First article down",exact:true});
+      // One row: title, chevron, options. The preview opens under it, with its label inside (AUS-303).
+      const row=sheet.getByRole("listitem").filter({has:page.getByRole("button",{name:"Options for First article",exact:true})}),chevron=row.getByRole("button",{name:"Preview First article",exact:true}),label=row.getByText("Preview",{exact:true});
+      const flat=(await row.boundingBox()).height,chevronBox=await chevron.boundingBox(),besideBox=await options.boundingBox();
+      assert.ok(chevronBox.width>=44&&chevronBox.height>=44);assert.ok(flat<=68,"one row: "+flat);assert.ok(chevronBox.x+chevronBox.width<=besideBox.x+1&&Math.abs(chevronBox.y-besideBox.y)<2,"the chevron stands before the options");
+      assert.equal(await chevron.getAttribute("aria-expanded"),"false");assert.equal(await label.isVisible(),false);
+      if(width<768)await chevron.tap();else await chevron.press("Enter");
+      await label.waitFor();assert.equal(await chevron.getAttribute("aria-expanded"),"true");await row.getByRole("link",{name:"Read article and notes",exact:true}).waitFor();
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      if(process.env.DRASHX_SHOTS){await sleep(250);await page.screenshot({path:`${process.env.DRASHX_SHOTS}/open-${width}.png`});await options.click();await actions.waitFor();await page.screenshot({path:`${process.env.DRASHX_SHOTS}/menu-${width}.png`});await page.keyboard.press("Escape");}
+      await chevron.click();await label.waitFor({state:"hidden"});if(process.env.DRASHX_SHOTS)await sleep(250);if(process.env.DRASHX_SHOTS)await page.screenshot({path:`${process.env.DRASHX_SHOTS}/closed-${width}.png`});
+      await options.click();
+      const move=actions.getByRole("button",{name:"Move First article down",exact:true});
       const startingMoves=moves;
       if(width<768)await move.tap();else await move.press("Enter");
-      await sheet.getByRole("button",{name:"Move First article up",exact:true}).waitFor();
+      await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Options for First article");
+      await page.getByText("Article order saved.",{exact:true}).waitFor();
       assert.equal(moves,startingMoves+1);
-      if(width>=768)await page.waitForFunction(()=>document.activeElement?.textContent?.trim()==="First article");
+      await options.click();await actions.getByRole("button",{name:"Move First article up",exact:true}).waitFor();assert.equal(await move.count(),0);await page.keyboard.press("Escape");
       assert.equal(await sheet.getByRole("listitem").first().getByRole("link").first().innerText(),rows.find(row=>row.position===0).title);
       await options.click();
       await edit.click();
