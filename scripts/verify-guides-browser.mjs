@@ -69,10 +69,12 @@ try {
         assert.match(next, new RegExp(`^/projects/new\\?.*book=${guide.start.book}.*chapter=${guide.start.chapter}`));
       }
       for (const table of await page.locator("main table").all()) assert.equal((await table.locator("thead").boundingBox()).height > 20, width >= 640, `${path} column headings at ${width}`);
-      if (path !== "/guides") {
+      if (path !== "/guides" && (!guide || guide.questions.length > 0)) {
         const summary = page.locator("details summary").first(); await summary.focus(); await page.keyboard.press("Enter");
         assert(await page.locator("details p").first().isVisible(), path + " opens with the keyboard");
         assert((await summary.boundingBox()).height >= 44);
+      } else if (guide) {
+        assert.equal(await page.locator("main #guide-questions").count(), 0, path + " has no invented FAQ");
       }
       if (shots && ["/guides", "/for/authors", ...guides.slice(4).map(item => guidePath(item.slug))].includes(path)) { await page.evaluate(() => { for (const image of document.images) image.loading = "eager"; }); await page.waitForLoadState("networkidle"); await page.screenshot({ path: `${shots}/${path.slice(1).replaceAll("/", "-")}-${width}.png`, fullPage: true }); }
     }
