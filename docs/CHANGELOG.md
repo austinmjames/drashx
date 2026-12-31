@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Secondary buttons all come from one place
+AUS-327, #565: the remaining hand-made edit, save, cancel, undo and clear buttons, in settings, project details, translation names, footnotes, book credits, export book choice, Scripture search and the reader, now use the shared button, with the same hover, focus ring and 44px target. The contributor tag and keyboard shortcut keys use the shared tag. A check stops new hand-made ones.
+
 ### 1.0.19 combined candidate — local verification in progress
 AUS-237: 232 net new sourced dates, independent source review and duplicate exclusion, bounded chronological browsing, full-catalog search and year jumps, no unnecessary map payload on Timeline. Local response budget described in `docs/qa/aus-237-next-history-source-review.md`. AUS-300: notebook hierarchy with stale-editor safeguards across container rename/deletion and legacy citation preservation. AUS-271, AUS-302–305, AUS-308–311 and AUS-235 combined on the current public 1.0.18 base. No production activation or release yet.
 

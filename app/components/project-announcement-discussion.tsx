@@ -1,4 +1,5 @@
 "use client";
+import { actionButtonClass } from "@/app/components/action-button";
 import { ButtonProgress } from "@/app/components/button-progress";
 import { StatusLine } from "@/app/components/status-line";
 import {useEffect,useId,useRef,useState,useTransition} from "react";
@@ -8,11 +9,12 @@ import {useSearchParams} from "next/navigation";
 import {readAnnouncementComments,setAnnouncementLike,writeAnnouncementComment} from "@/app/actions/project-announcement-discussion";
 import {discussionBody,discussionUuid,orderDiscussionComments,type AnnouncementComment,type DiscussionSummary,type DiscussionPage} from "@/lib/project-announcement-discussion";
 import {accountControlClass,accountSecondaryButtonClass} from "./account-fields";
+import {infoPillClass} from "./neutral-pill";
 import {IdentityCardTrigger} from "./identity-card-provider";
 import {Skeleton} from "./skeleton";
 import {useActionConfirmation} from "./action-confirmation";
 const action="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-2 text-sm text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50";
-const smallAction="grid size-11 shrink-0 place-items-center rounded-full text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50";
+const smallAction=actionButtonClass("quiet",true);
 export function ProjectAnnouncementDiscussion({publicId,announcementId,initial,signedIn}:{publicId:string;announcementId:string;initial:DiscussionSummary;signedIn:boolean}){
  const params=useSearchParams(),deepLink=params?.get("discussion")===announcementId;
  const id=useId(),[summary,setSummary]=useState(initial),[open,setOpen]=useState(deepLink),[comments,setComments]=useState<AnnouncementComment[]|null>(null),[more,setMore]=useState(false),[pending,start]=useTransition(),[error,setError]=useState(""),[draft,setDraft]=useState(""),[editing,setEditing]=useState<AnnouncementComment|null>(null),[editDraft,setEditDraft]=useState("");
@@ -81,7 +83,7 @@ export function ProjectAnnouncementDiscussion({publicId,announcementId,initial,s
      {orderDiscussionComments(comments).map(c=><li key={c.id} className={"grid min-w-0 gap-1 py-2 "+(c.depth?"border-s border-border-subtle ps-2 ms-2":"")}>
       <div className="flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
        <span className="min-w-0 text-sm font-medium wrap-anywhere"><IdentityCardTrigger username={c.handle} fallbackHref={c.handle?"/people/"+c.handle:undefined} inline>{c.isMine?"You":c.name}</IdentityCardTrigger></span>
-       {c.contributor&&<span className="rounded-md bg-md-secondary-container px-1.5 py-0.5 text-[11px] font-medium text-md-on-secondary-container">Project Contributor</span>}
+       {c.contributor&&<span className={infoPillClass}>Project Contributor</span>}
        <time dateTime={c.createdAt} className="text-xs text-fg-secondary">{new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UTC"}).format(new Date(c.createdAt))}</time>
        {editing?.id!==c.id&&(c.canEdit||c.canDelete||c.depth<3&&(summary.canInteract||!signedIn))&&<div className="ms-auto flex shrink-0 items-center gap-0">
         {c.depth<3&&(summary.canInteract?<button type="button" className={smallAction} aria-label={"Reply to "+c.name} disabled={pending} onClick={()=>{setReplyTo(c.id);newId.current=null;composer.current?.focus();}}><Reply size={16} aria-hidden="true"/></button>:!signedIn?<CommunityIntentButton publicId={publicId} action="reply" post={announcementId} parent={c.id} className={smallAction} label={"Reply to "+c.name}><Reply size={16} aria-hidden="true"/></CommunityIntentButton>:null)}

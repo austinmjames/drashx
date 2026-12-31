@@ -1,3 +1,4 @@
+import { infoPillClass } from "@/app/components/neutral-pill";
 import { pageFrame } from "@/app/components/page-frame";
 import { publicMetadata } from "@/lib/public-page-metadata";
 import { InformationPageHeading } from "@/app/components/information-page-heading";
@@ -76,7 +77,7 @@ export default function KeyboardShortcutsPage() {
                     {keys.map((combination, index) => (
                       <span key={combination.join("+")} className="inline-flex flex-wrap items-center gap-1">
                         {index > 0 && <span>or</span>}
-                        <kbd className="rounded-md bg-md-secondary-container px-2 font-mono text-md-on-secondary-container">
+                        <kbd className={`${infoPillClass} font-mono`}>
                           {combination.join(" + ")}
                         </kbd>
                       </span>
