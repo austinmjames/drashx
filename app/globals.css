@@ -528,26 +528,27 @@ svg.lucide * { vector-effect: non-scaling-stroke; }
   }
 
   .studio-commentary-sheet {
-    top: var(--studio-sheet-top, 0px);
+    top: calc(var(--studio-sheet-top, 0px) + var(--studio-sheet-down, 0px));
     bottom: auto;
-    height: var(--studio-sheet-height, 100dvh);
+    height: calc(var(--studio-sheet-height, 100dvh) - var(--studio-sheet-down, 0px));
   }
+  /* The lower part of the phone, with the verse above it. The editor always has the whole height. */
+  .studio-commentary-sheet[data-sheet-stop="half"]:not([data-sheet-drag], :has([data-studio-expanded-editor]:not([hidden], [hidden] *))) {
+    --studio-sheet-down: calc(var(--studio-sheet-height, 100dvh) * 0.42);
+  }
+  .studio-commentary-sheet[data-sheet-stop="half"]::backdrop { background: transparent; }
+  .studio-commentary-sheet[data-sheet-stop="full"]:not([data-sheet-drag]) { border-radius: 0; }
 }
 
-/* The 30rem commentary drawer is edge-to-edge at phone widths. */
-@media (width <= 30rem) {
-  .studio-commentary-sheet {
-    border-radius: 0;
-  }
-}
-
+/* The phone panel (AUS-235). */
 @media (prefers-reduced-motion: no-preference) and (width < 768px) {
   .studio-commentary-sheet[open] {
     animation: studio-commentary-enter 190ms ease-out;
   }
+  .studio-commentary-sheet:not([data-sheet-drag]) { transition: top 200ms cubic-bezier(0.2, 0, 0, 1), height 200ms cubic-bezier(0.2, 0, 0, 1); }
   @keyframes studio-commentary-enter {
-    from { transform: translateX(100%); }
-    to { transform: translateX(0); }
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
   }
 }
 

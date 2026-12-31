@@ -123,6 +123,29 @@ try {
       await page.getByRole("button", { name: "Collapse commentary" }).click(); await page.goto(address + "&openCommentary=1"); await page.getByRole("button", { name: "Collapse commentary" }).waitFor(); await page.goto(address); await page.getByRole("button", { name: "Expand commentary" }).waitFor();
       await page.getByRole("button", { name: "Expand commentary" }).click();
     }
+    if (phone) {
+      // The panel rises from the bottom over half the phone, with the verse above it (AUS-235).
+      const tall = 900, trigger = page.locator('[id="Gen.1.9-commentary-trigger"]'), top = () => panel.evaluate(el => Math.round(el.getBoundingClientRect().top)), rest = async (want, why) => { await sleep(260); assert(Math.abs(await top() - want) <= 2, `${why}: ${await top()} is not ${want}`); };
+      const half = Math.round(tall * .42), card = page.locator('[id="Gen.1.9"]'), handle = panel.locator("[data-sheet-handle]"), pull = async (by, steps = 8) => { const box = await handle.boundingBox(); await page.mouse.move(width / 2, box.y + 10); await page.mouse.down(); for (let i = 1; i <= steps; i++) { await page.mouse.move(width / 2, box.y + 10 + by * i / steps); await sleep(16); } await sleep(120); await page.mouse.up(); };
+      await page.goto(base + "/projects/reader-fixture/commentary/genesis/1"); await sleep(800); await page.evaluate(() => document.getElementById("Gen.1.9").scrollIntoView({ block: "center" })); await sleep(200); const at = () => trigger.evaluate(el => Math.round(el.getBoundingClientRect().top));
+      await trigger.click(); await panel.waitFor(); await rest(half, "opens at half"); { const box = await card.boundingBox(); assert(box.y >= 0 && box.y < half - 40, "the verse is above the panel"); } assert.equal(await page.locator("[data-tip]").filter({ visible: true }).count(), 0, "no tip behind the panel"); await check("phone-half");
+      const size = await handle.boundingBox(); assert(size.height >= 44 && size.width >= 44); assert.equal(await handle.getAttribute("aria-label"), "Expand panel");
+      await handle.focus(); await page.keyboard.press("Enter"); await rest(0, "Enter fills the phone"); assert.equal(await handle.getAttribute("aria-label"), "Shrink panel"); await handle.click(); await rest(half, "a press shrinks it");
+      await pull(-300); await rest(0, "dragged up"); await pull(350); await rest(half, "dragged down"); await pull(60); await rest(half, "a short pull goes back");
+      // Another tab keeps the height; writing takes the whole phone and keeps the words.
+      await panel.getByRole("tab", { name: "Research" }).click(); await rest(half, "another tab"); await panel.getByRole("tab", { name: "Commentary" }).click();
+      await compose(); await editorBox.click(); await rest(0, "writing"); await editorBox.fill("On the phone"); if (shots) await page.screenshot({ path: `${shots}/phone-write-${width}.png` });
+      page.once("dialog", dialog => dialog.accept()); await page.goto(base + "/projects/reader-fixture/commentary/genesis/1"); await sleep(800); await page.evaluate(() => document.getElementById("Gen.1.9").scrollIntoView({ block: "center" })); await sleep(400);
+      // Pulled away, and back at the same place in the text with the focus on the verse.
+      const place = async () => [await page.evaluate(() => scrollY), await at()], again = await place(); await trigger.click(); await panel.waitFor(); await rest(half, "half again"); await pull(330); await panel.waitFor({ state: "detached" }); await sleep(150); assert.deepEqual(await place(), again, "the text is where it was"); assert(await trigger.evaluate(el => el === document.activeElement));
+      await page.keyboard.press("Control+."); await panel.waitFor(); await page.keyboard.press("Escape"); await panel.waitFor({ state: "detached" });
+      // The height is kept.
+      await trigger.click(); await handle.click(); await rest(0, "full"); await page.reload(); await trigger.click(); await panel.waitFor(); await rest(0, "full after a reload"); await handle.click(); await close();
+    } else {
+      // Ctrl or Command + . takes the focus along.
+      await page.goto(base + "/projects/reader-fixture/commentary/genesis/1?v=1"); await page.getByRole("button", { name: "Collapse commentary" }).waitFor(); await sleep(600); await page.keyboard.press("Control+."); await page.getByRole("button", { name: "Expand commentary" }).waitFor(); await page.keyboard.press("Control+."); await page.getByRole("button", { name: "Collapse commentary" }).waitFor();
+      assert(await page.evaluate(() => Boolean(document.activeElement?.closest("[data-studio-panel]"))), "the focus is in the panel"); await page.keyboard.press("Control+."); await page.getByRole("button", { name: "Expand commentary" }).waitFor(); assert.equal(await page.evaluate(() => document.activeElement?.id), "Gen.1.1-commentary-trigger"); await page.keyboard.press("Control+.");
+    }
     await page.goto(base + "/research/panels?left=genesis+1&right=genesis+2&left-text=both&right-text=both&linked=0");
     const left = page.getByRole("region", { name: "First passage" }), right = page.getByRole("region", { name: "Second passage" }), verse = (side, at) => side.getByRole("button", { name: new RegExp(`^Open commentary for .+ ${at}$`) });
     await verse(left, "1:4").waitFor(); await check("passages");

@@ -15,7 +15,7 @@ import { useRouter } from "next/navigation";
 import { type ContextProps, useWorkspaceProject } from "@/app/components/workspace-project-context";
 import { GuardedWorkspaceLink, useWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
 import { Link2 } from "lucide-react";
-import { createContext, startTransition, useCallback, useContext, useDeferredValue, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+import { createContext, startTransition, useCallback, useContext, useDeferredValue, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { accountButtonClass } from "@/app/components/account-fields";
 import { bindMobileStudioModal } from "@/app/components/mobile-studio-modal";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
@@ -28,6 +28,7 @@ import { GuestWriting, useGuestUnsaved } from "./guest-writing";
 import type { RelatedCollection } from "@/lib/related-passage-collection";
 import { NotebookTab, useNoteDraft } from "./notebook-tab";
 import { holdVerse } from "@/lib/hold-verse";
+import { SheetHandle, useSheetStop } from "./sheet-handle";
 import { StudyView, type Study, type StudyLink } from "./study-view";
 import { PanelTabs, usePanelOpen, usePanelTab, usePanes, type MiddleKind, type PanelTab } from "./panel-tabs";
 import { MiddlePane } from "./middle-pane";
@@ -142,6 +143,8 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
   const [asked, setAsked] = useState<PanelTab | null>(focusCommentary || autoOpenCommentary ? "commentary" : null), [lastTab, keepTab] = usePanelTab(), { room: wide, three, kind: middleKind, setThree, setKind } = usePanes(), room = wide && !pair, panes = three && !pair, apart = panes && !covering, usual = asked ?? lastTab, wanted = covering ? stripTab : usual, tab = wanted === "notes" && !notebook && !guest || apart ? "commentary" : wanted, accountDraft = useNoteDraft(notebook), guestDraft = useGuestUnsaved(), noteDraft = accountDraft || guest && guestDraft, tabsId = useId();
   // A link to commentary, an article or a review opens the panel without changing what this device keeps.
   const [keptOpen, keepOpen] = usePanelOpen(), [arrived, setArrived] = useState(Boolean(focusCommentary || autoOpenCommentary || reviewReturn || introductions?.initial)), desktopOpen = keptOpen || arrived || covering;
+  // Writing, an article, a map or a review takes the whole phone; reading beside the verse needs half.
+  const [keptStop, keepStop] = useSheetStop(), [writing, setWriting] = useState(false), whole = Boolean(study || intro || reviewReturn || focusCommentary), stop = whole || writing ? "full" : keptStop;
   const setDesktopOpen = (next: boolean) => { setArrived(false); keepOpen(next); };
   // Beside the text, the selection paints first and a new verse’s panel mounts right after.
   // In the phone sheet the panel is all there is to see, so it mounts with the tap.
@@ -178,6 +181,14 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
     </div>
   );
 
+  /** The text behind the panel holds still; only the chosen verse moves up when the panel would cover it. */
+  const showVerse = useCallback(() => {
+    const dialog = sheet.current, card = readerShell.current?.querySelector(".verse-commentary-trigger[aria-pressed=true]")?.closest("[data-studio-verse-card]") ?? readerShell.current?.querySelector(".verse-commentary-trigger:focus")?.closest("[data-studio-verse-card]");
+    if (!dialog || !card || dialog.dataset.sheetStop !== "half") return;
+    const root = document.documentElement, box = card.getBoundingClientRect(), view = window.visualViewport, edge = (view?.offsetTop ?? 0) + (view?.height ?? innerHeight) * .42 - 12, held = parseFloat(root.style.getPropertyValue("--studio-reader-locked-y")) || 0;
+    if (box.top >= 12 && box.bottom <= edge) return;
+    root.style.setProperty("--studio-reader-locked-y", `${held - (box.top - Math.max(12, Math.min(edge - box.height, 72)))}px`);
+  }, []);
   const openPanel = useCallback(() => {
     const shell = readerShell.current;
     const dialog = sheet.current;
@@ -200,9 +211,11 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
     // This keeps Back neutral on touch while keyboard Tab still reaches it.
     dialog.querySelector<HTMLElement>("[data-studio-sheet-heading]")?.focus({preventScroll:true});
     releaseScroll.current = bindMobileStudioModal(dialog, anchor);
+    showVerse();
     setOpen(true);
-  }, [setOpen]);
+  }, [setOpen, showVerse]);
 
+  useEffect(() => { if (open && stop === "half") showVerse(); }, [open, stop, showVerse]);
   useEffect(()=>{
     if(autoOpenCommentary&&initial&&!autoOpened.current){autoOpened.current=true;openPanel();}
   },[autoOpenCommentary,initial,openPanel]);
@@ -211,7 +224,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
     if (sheet.current?.open) return;
     releaseScroll.current?.();
     releaseScroll.current = null;
-    setOpen(false);
+    setOpen(false); setWriting(false);
     const anchor = sheetReturn.current;
     const shell = readerShell.current;
     sheetReturn.current = null;
@@ -384,6 +397,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
     {intro && activeIntro && <IntroPanel tabs={activeIntro.tabs} current={intro.tab} onSelect={tab=>setIntro({chapter:intro.chapter,tab})} onNavigate={mobile ? () => sheet.current?.close() : undefined} canEdit={activeIntro.canEdit} move={activeIntro.move} remove={activeIntro.remove}/>}
   </>;
   const showTabs=!intro&&!apart;
+  const chooseInView=()=>[...readerShell.current?.querySelectorAll<HTMLElement>("[data-studio-verse-card]")??[]].find(card=>card.getBoundingClientRect().bottom>200)?.querySelector<HTMLButtonElement>(".verse-commentary-trigger")?.click();
   /** Two panes or three (AUS-304). The verse being read stays where it is. */
   function changeView(next:boolean,kind?:MiddleKind){
     holdVerse(readerShell.current,()=>{
@@ -395,10 +409,26 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
     // Panes follow a verse. Without one yet, the first verse in view is chosen.
     if(next&&!selected&&!viewSelected.current){
       viewSelected.current=true;
-      [...readerShell.current?.querySelectorAll<HTMLElement>("[data-studio-verse-card]")??[]].find(card=>card.getBoundingClientRect().bottom>200)?.querySelector<HTMLButtonElement>(".verse-commentary-trigger")?.click();
+      chooseInView();
     }
   }
   const view:ReaderView={room,three:apart,kind:middleKind,notes:keepsNotes,choose:changeView};
+  /** Ctrl or Command + . opens and closes the panel; the focus goes along (AUS-235). */
+  const togglePanel=useEffectEvent(()=>{
+    const shell=readerShell.current;
+    if(!shell?.getClientRects().length||covering)return;
+    if(mobile){if(sheet.current?.open)void closeSheet();else if(selected)openPanel();else chooseInView();return;}
+    if(!project&&!selected){chooseInView();return;}
+    const inside=panelBox()?.contains(document.activeElement),next=!desktopOpen;
+    holdVerse(shell,()=>setDesktopOpen(next));
+    if(next)panelBox()?.querySelector<HTMLElement>("[role=tab][aria-selected=true],[data-expand-collapse]")?.focus({preventScroll:true});
+    else if(inside)(shell.querySelector<HTMLElement>(".verse-commentary-trigger[aria-pressed=true]")??panelBox()?.querySelector<HTMLElement>("[data-expand-collapse]"))?.focus({preventScroll:true});
+  });
+  useEffect(()=>{
+    const press=(event:KeyboardEvent)=>{if(event.key!=="."||!(event.ctrlKey||event.metaKey)||event.altKey||event.shiftKey||event.defaultPrevented)return;event.preventDefault();togglePanel();};
+    document.addEventListener("keydown",press);
+    return()=>document.removeEventListener("keydown",press);
+  },[]);
   const viewTrigger=()=>readerShell.current?.querySelector<HTMLElement>("[data-view-menu]")?.focus({preventScroll:true});
   const middleShown=middleKind==="notes"&&!keepsNotes?"research":middleKind;
   async function closeSheet(){const dialog=sheet.current;if(dialog?.open&&await confirmWorkspaceNavigation(dialog)&&dialog.open)dialog.close();}
@@ -430,9 +460,9 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
         )}
         <dialog ref={sheet} aria-labelledby={title} onClose={event=>{if(event.target===event.currentTarget)onSheetClose();}} onCancel={event=>{if(event.target!==event.currentTarget)return;/* a menu inside the sheet closes only itself */event.preventDefault();if(study)setOpened(null);else void closeSheet();}}
           onClick={event=>{if(event.target===event.currentTarget)void closeSheet();}}
-          className="studio-commentary-surface studio-commentary-sheet fixed right-0 left-auto m-0 max-h-none w-[min(100%,30rem)] max-w-full overflow-y-auto overscroll-contain rounded-s-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden">
+          className="studio-commentary-surface studio-commentary-sheet fixed inset-x-0 mx-auto my-0 max-h-none w-full max-w-160 overflow-y-auto overscroll-contain rounded-t-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden" data-sheet-stop={stop} onFocus={event=>{if(event.target.matches("textarea,[contenteditable=true],input:not([type=checkbox],[type=radio])"))setWriting(true);}}>
           {mobile && <div className="grid min-h-full grid-cols-1 content-start gap-2">
-            <div className="sticky top-0 z-10 grid grid-cols-1 bg-md-dialog px-3 py-2">{/* At very large text sizes the project moves to its own line instead of widening the panel. */}<div className="flex flex-wrap items-center gap-2">
+            <div className="sticky top-0 z-10 grid grid-cols-1 bg-md-dialog px-3 py-2">{!whole&&<SheetHandle stop={stop} onStop={next=>{setWriting(false);keepStop(next);}} onClose={()=>void closeSheet()}/>}{/* At very large text sizes the project moves to its own line instead of widening the panel. */}<div className="relative flex flex-wrap items-center gap-2">
               <h2 id={title} data-studio-sheet-heading tabIndex={-1} autoFocus className={intro ? "order-2 min-w-0 flex-auto inline-flex items-center gap-2 font-semibold outline-none" : "sr-only"}>{titleContent}</h2>
               {!intro&&<div className="order-2 min-w-0 flex-auto">{panelTabs}</div>}
               {reviewReturn?<GuardedWorkspaceLink href={reviewReturn} prefetch={false} aria-label="Return to review queue" title="Return to review queue" onNavigate={()=>sheet.current?.close()} className={`order-1 ${pageBackControlClass}`}><PageBackChevron/></GuardedWorkspaceLink>:<button type="button" aria-label={study?"Back to research":"Back to reader"} title={study?"Back to research":"Back to reader"} onClick={()=>{if(study)setOpened(null);else void closeSheet();}} className={`order-1 ${pageBackControlClass}`}><PageBackChevron /></button>}

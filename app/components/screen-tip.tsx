@@ -5,7 +5,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { actionButtonClass } from "@/app/components/action-button";
 import { hideAllTips, markTipsSeen, tipsWanted, tipSteps, type TipScreen } from "@/lib/screen-tips";
 
-const usable = (node: Element) => node.getClientRects().length > 0 && !node.closest("[inert]");
+/** Not covered, and not behind an open dialog, where neither the control nor the tip could be pressed. */
+const usable = (node: Element) => node.getClientRects().length > 0 && !node.closest("[inert]") && [...document.querySelectorAll("dialog:modal")].every(open => open.contains(node));
 /** The page's top bar and, on a phone, its bottom bar are not free space. */
 function frame() {
   const top = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;

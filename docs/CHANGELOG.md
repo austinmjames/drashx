@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### The reader's panel on phones, and its keys
+AUS-235, fourth part: on a phone the panel now rises from the bottom over half the screen, with the chosen verse above it. Drag its bar up, down or away, or press it to change the height, which this device keeps. Writing, articles, maps and reviews use the whole screen, and closing returns to the same place in the text. Ctrl or Command + . opens and closes the panel at every width and takes the focus along. Help tips no longer show behind an open panel. No migration. Checked with `verify-reader-panes-browser.mjs`; `docs/qa/aus-235-phone-panel.webp`.
+
 ### A larger map or timeline, and back
 AUS-235, third part: Enlarge in the middle pane shows the open place or event over the text; the arrow or Esc goes back. Beside it stands one narrow strip with the verse, Notes and Commentary, for writing while you look. Going back restores the panes, tab, widths, scroll position, focus and unsaved words. On tablets the end of the side panel no longer sits under the bottom bar. No migration. Checked with `verify-verse-research-browser.mjs` and `verify-research-notebooks-browser.mjs`; `docs/qa/aus-235-large-view.webp`.
 
