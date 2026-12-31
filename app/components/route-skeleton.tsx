@@ -38,10 +38,12 @@ function Shape({ path }: { path: string }) {
   if (area === "read" && second && second !== "sections") return <ReaderSkeleton />;
   if (area === "projects") {
     if (third === "commentary" && !path.includes("/introductions/") || third === "english") return <ReaderSkeleton project />;
-    if (third === "articles" || third === "export") return <PageLoading cover shape="split" />;
+    if (third === "articles") return <PageLoading cover shape={path.endsWith("/import") ? "list" : "articles"} />;
+    if (third === "export") return <PageLoading cover shape="export" />;
     return <ProjectLoading cover view={!second ? "list" : second === "new" || second === "import" ? "create" : "detail"} />;
   }
-  if (area === "settings") return <PageLoading cover shape="split" />;
+  if (area === "settings") return <PageLoading cover shape="settings" />;
+  if (area === "review" && !second) return <PageLoading cover shape="notifications" />;
   if (area === "research" && (second === "maps" || second === "timeline" || second === "maps-timelines")) return <div className={pageFrame("workspace")}><Skeleton className="h-9 w-40" /><Skeleton className="h-11 w-full max-w-5xl !rounded-full" /><Skeleton className="h-[60vh] w-full !rounded-2xl" /></div>;
   if (isMarketingPath(path)) return <div className={pageFrame()}><Skeleton className="h-9 w-3/4" /><Skeleton className="h-5 w-full" /><Skeleton className="h-5 w-5/6" /><Skeleton className="h-64 w-full !rounded-2xl" /></div>;
   return <PageLoading cover shape="list" />;

@@ -96,9 +96,14 @@ export async function loadBookText(db: DB, project: number, book: { id: number; 
   return { edition, verses };
 }
 
-export type RevisionItem = { id: number; kind: "commentary" | "translation" | "article"; title: string; replacedAt: string; replacedBy: string | null; canRestore: boolean; /** No verse for a chapter article; null for an article about a book or the whole project. */ reference: { slug: string; title: string; chapter: number; verse: string | null } | null };
+export type RevisionItem = { id: number; kind: "commentary" | "translation" | "article"; entityId: number; title: string; replacedAt: string; replacedBy: string | null; canRestore: boolean; /** No verse for a chapter article; null for an article about a book or the whole project. */ reference: { slug: string; title: string; chapter: number; verse: string | null } | null };
 export async function listRevisions(db: DB, project: number, before: number | null, chapter: number | null = null): Promise<RevisionItem[] | null> {
   const { data, error } = await db.rpc("list_project_revisions", { p_project: project, p_before: before, p_chapter: chapter });
+  return error || !Array.isArray(data) ? null : data as RevisionItem[];
+}
+/** Every saved version of one entry, newest first. An entry keeps 20 at most, so one page holds them all. */
+export async function listEntryRevisions(db: DB, project: number, kind: RevisionItem["kind"], entity: number): Promise<RevisionItem[] | null> {
+  const { data, error } = await db.rpc("list_project_revisions", { p_project: project, p_kind: kind, p_entity: entity });
   return error || !Array.isArray(data) ? null : data as RevisionItem[];
 }
 export type Review = { state: "draft" | "in_review" | "changes_requested" | "approved"; revision: number; updatedAt: string; updatedBy: string | null };
