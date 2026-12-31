@@ -104,7 +104,7 @@ export function StickyChapterHeader({ chapter, heading: Heading, chapters, namin
         <ChevronDown className="size-3.5 shrink-0 text-fg-secondary" aria-hidden/>
       </button> : <span className="truncate">{bookTitle} {displayLabel}</span>}
     </Heading>
-    <div className="flex shrink-0 items-center">{actions}<ReaderPaneOptions chapter={chapter} project={project} active={active}/></div>
+    <div className="flex shrink-0 items-center">{actions}<ReaderPaneOptions chapter={chapter} project={project}/></div>
     {picker && (phone
       ? <dialog id={id} ref={sheet} aria-labelledby={`${id}-title`} onCancel={event=>{event.preventDefault();close();}} onClose={close}
         onClick={event=>{if(event.target===event.currentTarget){const r=event.currentTarget.getBoundingClientRect();if(event.clientY<r.top)close();}}}
