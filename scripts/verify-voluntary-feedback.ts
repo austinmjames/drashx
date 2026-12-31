@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {validateFeedbackSave,decodeFeedbackOwner,decodePublicFeedback,mayPromptForFeedback,FEEDBACK_PROMPT_COOLDOWN_MS} from "../lib/voluntary-feedback";
+import {validateFeedbackSave,decodeFeedbackOwner,decodePublicFeedback,mayPromptForFeedback,decodeAdminFeedback,FEEDBACK_PROMPT_COOLDOWN_MS} from "../lib/voluntary-feedback";
 const save={p_revision:0,p_request:"27800000-0000-4000-8000-000000000001",p_rating:1,p_comment:"helpful",p_public:true,p_name:"רחל",p_surface:"reader"};
 assert.deepEqual(validateFeedbackSave(save),save);
 for(const change of [{p_rating:2.5},{p_rating:0},{p_rating:6},{p_revision:-1},{p_revision:Number.MAX_SAFE_INTEGER},{p_request:"bad"},{p_public:false},{p_name:"joe@example.invalid"},{p_name:"https://example.invalid"},{p_name:""},{p_name:"x".repeat(100)},{p_comment:"x".repeat(1001)},{p_surface:"/reader/private"},{url:"/private"}]) assert.equal(validateFeedbackSave({...save,...change}),null);
@@ -15,6 +15,10 @@ const review={rating:1,comment:"Honest feedback",displayName:"Rachel",featured:t
 const page={visible:true,count:10,average:4.6,schemaCandidate:true,reviews:[review],hasMore:true};
 assert.deepEqual(decodePublicFeedback(page),page);
 for(const change of [{count:4},{average:0},{schemaCandidate:false},{reviews:[{...review,email:"private"}]},{reviews:[{...review,displayName:"a@b"}]},{reviews:Array(5).fill(review)}]) assert.equal(decodePublicFeedback({...page,...change}),null);
+const row={id:3,revision:1,rating:1,comment:null,publicOptIn:true,displayName:"Rachel",internal:false,surface:"reader",createdAt:"2026-12-31T00:00:00+00:00",moderationStatus:"hidden",moderationReason:"spam",featured:false};
+assert.deepEqual(decodeAdminFeedback([{...row,updatedAt:"x"}]),[row]);
+for(const change of [{rating:6},{displayName:"a@b.example"},{surface:"/read"},{moderationReason:"low rating"},{createdAt:"x"}])assert.equal(decodeAdminFeedback([{...row,...change}]),null);
+assert.equal(decodeAdminFeedback(Array(51).fill(row)),null);
 const prefs={lastShownAt:null,neverAsk:false},context={eligible:true,completedValueMoment:true,editing:false};
 assert(mayPromptForFeedback(prefs,0,context));
 assert(!mayPromptForFeedback(prefs,0,{...context,completedValueMoment:false}));

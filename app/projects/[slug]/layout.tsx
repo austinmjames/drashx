@@ -1,4 +1,5 @@
 import { Suspense, type ReactNode } from "react";
+import { FeedbackPrompt } from "@/app/components/feedback-prompt";
 import { Skeleton } from "@/app/components/skeleton";
 import { currentUser } from "@/lib/supabase/server";
 import { loadProjectMembership } from "@/lib/project-membership";
@@ -21,5 +22,5 @@ async function AuthorizedProjectNavigation({params,children}:{
   if (!project) return bare();
   const {membership} = await loadProjectMembership(supabase,project.id,user.id);
   if (!membership) return bare();
-  return <div className="dx-project-layout flex w-full min-w-0 flex-1 flex-col">{children}</div>;
+  return <div className="dx-project-layout flex w-full min-w-0 flex-1 flex-col">{children}<Suspense fallback={null}><FeedbackPrompt/></Suspense></div>;
 }

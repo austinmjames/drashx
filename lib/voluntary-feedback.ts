@@ -1,6 +1,8 @@
 /** AUS-278, deliberately separate from automatic analytics and UI feedback toasts. */
 export const feedbackSurfaces = ["reader", "writing", "export", "research", "account", "other"] as const;
 export type FeedbackSurface = typeof feedbackSurfaces[number];
+/** What the "About" choice says. */
+export const feedbackAbout: Record<FeedbackSurface, string> = { reader: "Reading", writing: "Writing", export: "Export", research: "Research", account: "Account", other: "Something else" };
 export const feedbackStatuses = ["pending", "approved", "hidden"] as const;
 export type FeedbackStatus = typeof feedbackStatuses[number];
 const member = <T extends string>(values: readonly T[], v: unknown): v is T =>
@@ -46,6 +48,27 @@ export function decodeFeedbackOwner(value:unknown): FeedbackOwner|null {
   return {canSubmit:v.canSubmit,revision:v.revision,rating:v.rating as number|null,comment:v.comment as string|null,
     publicOptIn:v.publicOptIn,displayName:v.displayName as string|null,surface:v.surface as FeedbackSurface|null,
     moderationStatus:v.moderationStatus as FeedbackStatus|null};
+}
+export const feedbackReasons = ["spam", "privacy", "off-topic", "incentivized", "other"] as const;
+export type FeedbackReason = typeof feedbackReasons[number];
+export const FEEDBACK_ADMIN_PAGE = 50;
+export type AdminFeedback = {
+  id:number;revision:number;rating:number;comment:string|null;publicOptIn:boolean;displayName:string|null;internal:boolean;
+  surface:FeedbackSurface;createdAt:string;moderationStatus:FeedbackStatus;moderationReason:FeedbackReason|null;featured:boolean;
+};
+export function decodeAdminFeedback(value:unknown): AdminFeedback[]|null {
+  if (!Array.isArray(value) || value.length>FEEDBACK_ADMIN_PAGE) return null;
+  const rows:AdminFeedback[]=[];
+  for (const item of value) {
+    const r=obj(item);
+    if (!r || !count(r.id) || !count(r.revision) || !stars(r.rating) || (r.comment!==null&&!bounded(r.comment,1000)) ||
+      typeof r.publicOptIn!=="boolean" || (r.displayName!==null&&!name(r.displayName)) || typeof r.internal!=="boolean" ||
+      !member(feedbackSurfaces,r.surface) || typeof r.createdAt!=="string" || !Number.isFinite(Date.parse(r.createdAt)) ||
+      !member(feedbackStatuses,r.moderationStatus) || (r.moderationReason!==null&&!member(feedbackReasons,r.moderationReason)) || typeof r.featured!=="boolean") return null;
+    rows.push({id:r.id,revision:r.revision,rating:r.rating,comment:r.comment as string|null,publicOptIn:r.publicOptIn,displayName:r.displayName as string|null,
+      internal:r.internal,surface:r.surface,createdAt:r.createdAt,moderationStatus:r.moderationStatus,moderationReason:r.moderationReason as FeedbackReason|null,featured:r.featured});
+  }
+  return rows;
 }
 export type PublicFeedbackReview = {rating:number;comment:string|null;displayName:string;featured:boolean};
 export type PublicFeedbackPage = {visible:false;reviews:[]} |
