@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Phone sheets keep their Close button in view
+AUS-314 (#498): the title and Close button of the Projects, Profile, More and profile card sheets no longer scroll away on short screens. The Reader options popover stays inside an 800 px high window. The reported iOS case (Reader options sheet) was already fixed by the shared dialog. Removed the account menu's unreachable phone and rail versions. How to move another sheet: `docs/qa/aus-314-sheets.md`. No migration or flag.
+
 ### Independent source audit for later timeline additions
 AUS-237: independently checked all 392 original book quotations for the 230 newly added events, corrected identified date and description discrepancies, and introduced separately located original factual summaries as supplementary evidence. See `docs/qa/aus-237-later-history-source-review.md`. Local only; release pending.
 
