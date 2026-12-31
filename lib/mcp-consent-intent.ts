@@ -1,0 +1,89 @@
+import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { parseMcpAuthorizationIntent, type McpAuthorizationIntent, type RegisteredMcpClient } from "./mcp-oauth-contract";
+
+/** Unmounted server-only primitives. Pair a signed intent with a service-issued
+ * database receipt; HMAC validation alone is not a replay defense. Only a
+ * verified current session may mint/consume it. No cookie or route is installed. */
+const MAX_AGE_MS = 5 * 60_000;
+const MAX_TOKEN_LENGTH = 16_384;
+const VERSION = "dx-mcp-consent-v1";
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+export type ConsentSession = { actorId: string; sessionId: string };
+export type McpConsentClaims = { request: McpAuthorizationIntent; session: ConsentSession; projectId: number | null; nonce: string; issuedAt: number; expiresAt: number };
+export type VerifiedConsent = { claims: McpConsentClaims; intentHash: string };
+
+const validSession = (s: ConsentSession) => !!s && typeof s.actorId === "string" && uuid.test(s.actorId) && typeof s.sessionId === "string" && uuid.test(s.sessionId);
+const validKey = (key: Uint8Array): boolean => key instanceof Uint8Array && key.length === 32;
+const mac = (value: string, key: Uint8Array) => createHmac("sha256", key).update(VERSION + "." + value, "ascii").digest();
+const hash = (token: string) => "sha256:" + createHash("sha256").update(token,"ascii").digest("hex");
+const canonicalB64 = (value: string): Buffer | null => {
+ if (!/^[A-Za-z0-9_-]+$/.test(value)) return null;
+ const bytes=Buffer.from(value,"base64url");
+ return bytes.toString("base64url")===value?bytes:null;
+};
+const safeTime = (now: number) => Number.isSafeInteger(now) && now >= 0 && now <= Number.MAX_SAFE_INTEGER-MAX_AGE_MS;
+function requestParams(request: McpAuthorizationIntent): URLSearchParams | null {
+ if (!request || !Array.isArray(request.scopes) || request.scopes.some(x=>typeof x!=="string")
+  || [request.clientId,request.redirectUri,request.state,request.challenge,request.resource].some(x=>typeof x!=="string")) return null;
+ return new URLSearchParams({response_type:"code",client_id:request.clientId,redirect_uri:request.redirectUri,state:request.state,
+  code_challenge:request.challenge,code_challenge_method:"S256",scope:request.scopes.join(" "),resource:request.resource});
+}
+function checkedRequest(request: McpAuthorizationIntent, clients: readonly RegisteredMcpClient[], project: number|null): McpAuthorizationIntent|null {
+ const params=requestParams(request);
+ const parsed=params&&parseMcpAuthorizationIntent(params,clients);
+ if(!parsed || !uuid.test(parsed.clientId))return null;
+ const hasDraft=parsed.scopes.some(s=>s!=="scripture:read");
+ if(hasDraft ? !(typeof project==="number"&&Number.isSafeInteger(project)&&project>0) : project!==null)return null;
+ return parsed;
+}
+export function mintMcpConsentIntent(input: { request: McpAuthorizationIntent; session: ConsentSession; projectId: number|null }, clients: readonly RegisteredMcpClient[], key: Uint8Array, now=Date.now()): (VerifiedConsent & { token:string }) | null {
+ if(!validKey(key)||!validSession(input.session)||!safeTime(now))return null;
+ const request=checkedRequest(input.request,clients,input.projectId); if(!request)return null;
+ const claims:McpConsentClaims={request,session:{actorId:input.session.actorId,sessionId:input.session.sessionId},projectId:input.projectId,
+  nonce:randomBytes(32).toString("base64url"),issuedAt:now,expiresAt:now+MAX_AGE_MS};
+ const payload=Buffer.from(JSON.stringify(claims),"utf8").toString("base64url");
+ const token=payload+"."+mac(payload,key).toString("base64url");
+ if(token.length>MAX_TOKEN_LENGTH)return null;
+ return {token,claims,intentHash:hash(token)};
+}
+export function verifyMcpConsentIntent(token: unknown, session: ConsentSession, clients: readonly RegisteredMcpClient[], key: Uint8Array, now=Date.now()): VerifiedConsent|null {
+ if(typeof token!=="string"||token.length>MAX_TOKEN_LENGTH||!validKey(key)||!validSession(session)||!safeTime(now))return null;
+ const parts=token.split("."); if(parts.length!==2)return null;const [payload,signature]=parts;
+ const bytes=canonicalB64(payload),sig=canonicalB64(signature);
+ if(!bytes||!sig||sig.length!==32||!timingSafeEqual(sig,mac(payload,key)))return null;
+ try{
+  const claims=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes)) as McpConsentClaims;
+  if(!claims||!validSession(claims.session)||claims.session.actorId!==session.actorId||claims.session.sessionId!==session.sessionId
+   ||!safeTime(claims.issuedAt)||claims.expiresAt!==claims.issuedAt+MAX_AGE_MS||claims.issuedAt>now||claims.expiresAt<=now
+   ||typeof claims.nonce!=="string"||canonicalB64(claims.nonce)?.length!==32)return null;
+  const request=checkedRequest(claims.request,clients,claims.projectId);if(!request)return null;
+  return {claims:{request,session:{actorId:session.actorId,sessionId:session.sessionId},projectId:claims.projectId,
+   nonce:claims.nonce,issuedAt:claims.issuedAt,expiresAt:claims.expiresAt},intentHash:hash(token)};
+ }catch{return null;}
+}
+/** Call only after the server verified user/session, presented the exact
+ * client/project/scopes, and selected an explicit decision. Denial is separate.
+ * No origin fallback, wildcard, host-header interpretation or GET approval. */
+export function validMcpConsentPost(request: Request, approvedOrigin: string): boolean {
+ try{
+  const origin=new URL(approvedOrigin);
+  return origin.protocol==="https:"&&origin.origin===approvedOrigin&&new URL(request.url).origin===approvedOrigin&&
+   request.method==="POST"&&request.headers.get("origin")===approvedOrigin&&
+   (!request.headers.has("sec-fetch-site")||request.headers.get("sec-fetch-site")==="same-origin");
+ }catch{return false;}
+}
+/** Only the previously verified registered URI can receive the OAuth code or
+ * explicit denial. Return 303, never forward the consent POST body. */
+export function mcpConsentRedirect(verified: VerifiedConsent, decision: { code: string }|{ denied:true }, issuer: string, approvedIssuer: string): Response|null {
+ try{
+  if(issuer!==approvedIssuer||new URL(issuer).protocol!=="https:"||new URL(issuer).href!==issuer||new URL(issuer).search||new URL(issuer).hash)return null;
+  const uri=new URL(verified.claims.request.redirectUri);
+  if(uri.protocol!=="https:"||uri.username||uri.password||uri.hash||["code","state","error","error_description","iss"].some(k=>uri.searchParams.has(k)))return null;
+  if("code" in decision){
+   if(typeof decision.code!=="string"||!/^dxcode_[A-Za-z0-9_-]{43}$/.test(decision.code)||canonicalB64(decision.code.slice(7))?.length!==32)return null;
+   uri.searchParams.set("code",decision.code);
+  }else if(decision.denied===true)uri.searchParams.set("error","access_denied");else return null;
+  uri.searchParams.set("state",verified.claims.request.state);uri.searchParams.set("iss",issuer);
+  return new Response(null,{status:303,headers:{Location:uri.href,"Cache-Control":"no-store","Referrer-Policy":"no-referrer"}});
+ }catch{return null;}
+}

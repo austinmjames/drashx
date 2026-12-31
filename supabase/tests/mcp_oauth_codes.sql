@@ -3,11 +3,16 @@ begin;
 alter table auth.users add column if not exists email text,add column if not exists email_confirmed_at timestamptz,add column if not exists is_anonymous boolean default false;
 create function pg_temp.u(n int) returns uuid language sql immutable as $$select ('27600000-0000-4000-8000-'||lpad((n+600)::text,12,'0'))::uuid$$;
 create function pg_temp.hash(n int) returns text language sql immutable as $$select 'sha256:'||lpad(to_hex(n+600),64,'0')$$;
-create function pg_temp.act(n int) returns void language sql as $$select set_config('request.jwt.claim.sub',pg_temp.u(n)::text,true)$$;
+create function pg_temp.act(n int) returns void language plpgsql as $$begin
+ perform set_config('request.jwt.claim.sub',pg_temp.u(n)::text,true);
+ perform set_config('request.jwt.claims',jsonb_build_object('session_id',pg_temp.u(n+100),'is_anonymous',false)::text,true);
+end$$;
 create function pg_temp.ok(v boolean,msg text) returns void language plpgsql as $$begin if not coalesce(v,false) then raise exception 'Failure %',msg;end if;end$$;
 create function pg_temp.no(command text,wanted text) returns void language plpgsql as $$begin begin execute command;exception when others then if sqlstate<>wanted then raise exception 'Wrong error % % %',wanted,sqlstate,sqlerrm;end if;return;end;raise exception 'Allowed %',command;end$$;
 create function pg_temp.challenge() returns text language sql immutable as $$select translate(trim(trailing '=' from encode(sha256(convert_to(repeat('a',64),'UTF8')),'base64')),'+/','-_')$$;
 insert into auth.users(id,email,email_confirmed_at,is_anonymous) values(pg_temp.u(1),'oauth-fixture@example.invalid',now(),false),(pg_temp.u(2),'oauth-viewer@example.invalid',now(),false),(pg_temp.u(3),'oauth-unconfirmed@example.invalid',null,false);
+insert into auth.sessions(id,user_id) select pg_temp.u(n+100),pg_temp.u(n) from generate_series(1,3)n;
+insert into auth.sessions(id,user_id) values(pg_temp.u(199),pg_temp.u(1));
 insert into public.legal_acceptances(user_id,slug,version) select pg_temp.u(n),d.slug,d.version from generate_series(1,3)n cross join
 (select distinct on(slug) slug,version from public.legal_documents where requires_acceptance order by slug,published_at desc,version desc)d;
 insert into public.projects(slug,title,owner_id) values('mcp-oauth-fixture','OAuth private QA',pg_temp.u(1));
@@ -16,9 +21,18 @@ select set_config('oauth.p',(select id::text from public.projects where slug='mc
 insert into private.mcp_clients(id,display_label,redirect_uris,enabled) values
  (pg_temp.u(10),'Synthetic Client A',array['https://a.example.invalid/callback'],true),
  (pg_temp.u(11),'Synthetic Client B',array['https://b.example.invalid/callback'],true);
-create function pg_temp.consent(code int,confirmed boolean default true) returns uuid language sql as $$
- select public.mcp_authorize_code(pg_temp.u(10),'https://a.example.invalid/callback','https://www.drashx.com/api/mcp',current_setting('oauth.p')::bigint,true,true,false,pg_temp.challenge(),pg_temp.hash(code),confirmed)
+-- Local-only fixture issuing the service receipt on behalf of the verified test actor.
+-- No application role can call the underlying register RPC directly.
+create function pg_temp.register_intent(n int,p_redirect text default 'https://a.example.invalid/callback',p_resource text default 'https://www.drashx.com/api/mcp')
+ returns boolean language sql security definer set search_path='' as $$
+ select public.mcp_register_consent_intent(pg_temp.hash(n+200),auth.uid(),(auth.jwt()->>'session_id')::uuid,
+ pg_temp.u(10),p_redirect,p_resource,current_setting('oauth.p')::bigint,true,true,false,pg_temp.challenge(),now()+interval '5 minutes')
 $$;
+create function pg_temp.consent(code int,confirmed boolean default true) returns uuid language plpgsql as $$
+begin
+ if not pg_temp.register_intent(code) then raise exception 'Fixture consent unavailable' using errcode='42501';end if;
+ return public.mcp_complete_consent_intent(pg_temp.hash(code+200),pg_temp.hash(code),confirmed);
+end$$;
 create function pg_temp.exchange(code int,access int,refresh int,challenge text default pg_temp.challenge()) returns jsonb language sql as $$
  select public.mcp_exchange_code(pg_temp.hash(code),pg_temp.u(10),'https://a.example.invalid/callback','https://www.drashx.com/api/mcp',challenge,pg_temp.hash(access),pg_temp.hash(refresh))
 $$;
@@ -32,16 +46,50 @@ reset role;
 update private.mcp_controls set enabled=true,drafts_enabled=true;
 set local role authenticated;select pg_temp.act(1);
 select pg_temp.no('select pg_temp.consent(20,false)','42501');
-select pg_temp.no('select public.mcp_authorize_code(pg_temp.u(10),''https://evil.example/callback'',''https://www.drashx.com/api/mcp'',null,true,false,false,pg_temp.challenge(),pg_temp.hash(20),true)','42501');
-select pg_temp.no('select public.mcp_authorize_code(pg_temp.u(10),''https://a.example.invalid/callback'',''https://evil.example/mcp'',null,true,false,false,pg_temp.challenge(),pg_temp.hash(20),true)','42501');
+select pg_temp.no('select private.mcp_authorize_code(pg_temp.u(10),''https://a.example.invalid/callback'',''https://www.drashx.com/api/mcp'',null,true,false,false,pg_temp.challenge(),pg_temp.hash(20),true)','42501');
+select pg_temp.no('select public.mcp_register_consent_intent(pg_temp.hash(200),pg_temp.u(1),pg_temp.u(101),pg_temp.u(10),''https://a.example.invalid/callback'',''https://www.drashx.com/api/mcp'',null,true,false,false,pg_temp.challenge(),now()+interval ''5 minutes'')','42501');
+select pg_temp.ok(not pg_temp.register_intent(20,'https://evil.example/callback'),'unregistered redirect rejected');
+select pg_temp.ok(not pg_temp.register_intent(20,'https://a.example.invalid/callback','https://evil.example/mcp'),'wrong resource rejected');
 select pg_temp.act(2);select pg_temp.no('select pg_temp.consent(20)','42501');
 select pg_temp.act(3);select pg_temp.no('select pg_temp.consent(20)','42501');
 select pg_temp.act(1);
-select set_config('oauth.grant1',pg_temp.consent(20)::text,true);
+select pg_temp.no('select public.mcp_complete_consent_intent(pg_temp.hash(999),pg_temp.hash(20),true)','42501');
+select pg_temp.ok(pg_temp.register_intent(20),'service receipt registered');
+select pg_temp.act(2);
+select pg_temp.no('select public.mcp_complete_consent_intent(pg_temp.hash(220),pg_temp.hash(20),true)','42501');
+select pg_temp.act(1);
+select set_config('request.jwt.claims',jsonb_build_object('session_id',pg_temp.u(199),'is_anonymous',false)::text,true);
+select pg_temp.no('select public.mcp_complete_consent_intent(pg_temp.hash(220),pg_temp.hash(20),true)','42501');
+select pg_temp.act(1);
+select set_config('oauth.grant1',public.mcp_complete_consent_intent(pg_temp.hash(220),pg_temp.hash(20),true)::text,true);
+select pg_temp.no('select public.mcp_complete_consent_intent(pg_temp.hash(220),pg_temp.hash(25),true)','42501');
+select pg_temp.ok(not pg_temp.register_intent(20),'same digest cannot be registered again after consumption');
+select pg_temp.ok(pg_temp.register_intent(26),'denial fixture registered');
+select pg_temp.ok(public.mcp_deny_consent_intent(pg_temp.hash(226)),'explicit denial consumes receipt');
+select pg_temp.ok(not public.mcp_deny_consent_intent(pg_temp.hash(226)),'denial replay refused');
+select pg_temp.no('select public.mcp_complete_consent_intent(pg_temp.hash(226),pg_temp.hash(26),true)','42501');
+select pg_temp.ok(pg_temp.register_intent(27),'expiry fixture registered');
+reset role;
+update private.mcp_consent_intents set issued_at=now()-interval '6 minutes',expires_at=now()-interval '1 minute' where intent_hash=pg_temp.hash(227);
+set local role authenticated;select pg_temp.act(1);
+select pg_temp.no('select public.mcp_complete_consent_intent(pg_temp.hash(227),pg_temp.hash(27),true)','42501');
+select pg_temp.ok(pg_temp.register_intent(28),'logout fixture registered');
+reset role;delete from auth.sessions where id=pg_temp.u(101);
+set local role authenticated;select pg_temp.act(1);
+select pg_temp.no('select public.mcp_complete_consent_intent(pg_temp.hash(228),pg_temp.hash(28),true)','42501');
+reset role;insert into auth.sessions(id,user_id) values(pg_temp.u(101),pg_temp.u(1));
+set local role authenticated;select pg_temp.act(1);
+
 select pg_temp.ok(jsonb_array_length(public.my_mcp_grants())=1,'explicit grant');
 reset role;set local role service_role;
 select pg_temp.no('select pg_temp.consent(99)','42501');
 select pg_temp.no('select * from private.mcp_oauth_codes','42501');
+select pg_temp.no('select * from private.mcp_consent_intents','42501');
+select pg_temp.no('select * from private.mcp_oauth_rate','42501');
+select pg_temp.ok(not public.mcp_oauth_attempt('unknown'),'unknown endpoint rejected');
+select pg_temp.ok(bool_and(v),'bounded first 120 requests') from (select public.mcp_oauth_attempt('token') v from generate_series(1,120)) t;
+select pg_temp.ok(not public.mcp_oauth_attempt('token'),'121st request refused');
+select pg_temp.ok(public.mcp_oauth_attempt('authorize'),'separate fixed endpoint budget');
 select pg_temp.no('select * from private.mcp_refresh_tokens','42501');
 select pg_temp.ok(pg_temp.exchange(20,21,22,'invalid-challenge')->>'status'='invalid_grant','wrong verifier');
 select pg_temp.ok(public.mcp_exchange_code(pg_temp.hash(20),pg_temp.u(11),'https://b.example.invalid/callback','https://www.drashx.com/api/mcp',pg_temp.challenge(),pg_temp.hash(21),pg_temp.hash(22))->>'status'='invalid_grant','wrong client/redirect');

@@ -44,13 +44,21 @@ reach existing Data API RLS. Do not enable those tokens for third parties.
   static registered public clients only (registry empty), HTTPS exact URI,
   S256 challenge only, opaque state 1–2048 chars; no wildcard, redirect
   URI fetch, DCR, CIMD resolution or client secrets in this slice.
-- `mcp_authorize_code` is signed-in consent core; future web consent page/POST
-  must verify existing DrashX session, same-origin/CSRF and a one-use
-  server-protected intent, display exact registered client and selected
-  project/scopes, explicit consent; generate code, store hash and safely
-  echo exact state to registered URI. Never trust a body-supplied actor,
-  redirect, resource, verifier hash or consent flag alone. Denied/invalid
-  client callback must not redirect. Service-only `mcp_exchange_code` and
+- The grant-issuing core is now private and cannot be invoked directly by any
+  API role. The unmounted consent adapter requires a verified Supabase
+  actor/session (including the live Auth session ID), a short-lived
+  HMAC-SHA256 intent bound to the exact registered client, redirect, PKCE,
+  resource, project and scopes, and explicit same-origin POST approval.
+  Register the service-only hashed receipt before showing the consent review;
+  the actor-bound RPC consumes it under a row lock and creates a code in the
+  same transaction. Denial consumes the receipt without creating a grant.
+  Neither route nor schema stores the raw signed envelope, OAuth state, code
+  or signing key. Consent response uses 303 to the exact registered target,
+  with state and issuer, never forwards the credential-bearing POST body.
+  Missing/expired/foreign-session/replayed/tampered intents, changed client
+  labels, or revoked sessions are rejected. Intent registration is capped
+  per actor; endpoint budgets are fixed enum buckets with no IP/body data.
+  Service-only `mcp_exchange_code` and
   `mcp_rotate_refresh` require exact client/resource, actual verifier
   S256 calculated on server, single-use code/refresh under row locks,
   reuse revokes grant, current scope contraction, short token lifetimes
@@ -61,14 +69,20 @@ reach existing Data API RLS. Do not enable those tokens for third parties.
   service-only revalidates token and actual authority within transaction.
   `my_mcp_grants`, `revoke_my_mcp_grant`, `my_mcp_drafts`, `remove_my_mcp_draft`
   signed-in own-only access independent of feature toggle. No public
-  registration or token endpoint is implemented or exposed.
-- Next: independently review security, implement actual consent + signed
-  one-use intent, authorization/token/discovery/protected resource metadata
-  routes with bounded form parsing, global OAuth endpoint rate limits,
-  CSRF, redirect safety, no logs/raw secrets, dedicated token exchange,
-  provider-specific verified redirect registration/CIMD/DCR if approved,
-  and explicit per-project management/review UI. Test replay/concurrency
-  and real end-to-end OAuth for each target client before any launch.
+  registration or token endpoint is exposed. The unmounted token adapter
+  enforces bounded URL-encoded POST, strict public-client forms, exact
+  resource/redirect, actual PKCE verifier, hash-only exchange/rotation,
+  no cookie or authorization header, no-store and fixed endpoint budget.
+  The approved-origin discovery descriptor supports code/refresh,
+  S256, public-client token auth and authorization response issuer;
+  it does not advertise unimplemented registration.
+- Next: independently review security, mount actual HTTPS consent UI and
+  exact authorization/token/discovery/protected resource metadata routes.
+  Wire verified Supabase sessions, dedicated service credentials, endpoint
+  rate budgets, no sensitive logs, CSP and no third-party consent assets.
+  Verify provider-specific registration/CIMD/DCR if approved and explicit
+  per-project management/review UI. Test replay/concurrency and real
+  end-to-end OAuth for each target client before launch.
   Actual issuer metadata only once approved and working. No marketplace
   submissions or external accounts without owner authorization; no fee
   or Pro billing changes. No automatic draft application or export.

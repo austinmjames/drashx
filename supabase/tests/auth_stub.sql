@@ -8,6 +8,8 @@ create table if not exists auth.users (
   created_at timestamptz default now()
 );
 
+create table if not exists auth.sessions (id uuid primary key,user_id uuid not null references auth.users(id) on delete cascade);
+
 create or replace function auth.uid()
 returns uuid
 language sql

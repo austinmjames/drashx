@@ -126,7 +126,7 @@ $$;
 -- The future website consent POST must bind a server-protected intent,
 -- enforce same-origin CSRF, then generate a high-entropy code and pass only
 -- its hash. No redirect is performed by SQL; untrusted raw state is never stored.
-create function public.mcp_authorize_code(p_client uuid,p_redirect text,p_resource text,p_project bigint,p_read boolean,p_commentary boolean,p_translation boolean,p_challenge text,p_code_hash text,p_confirmed boolean)
+create function private.mcp_authorize_code(p_client uuid,p_redirect text,p_resource text,p_project bigint,p_read boolean,p_commentary boolean,p_translation boolean,p_challenge text,p_code_hash text,p_confirmed boolean)
 returns uuid language plpgsql security definer set search_path='' as $$
 declare actor uuid:=auth.uid(); c private.mcp_clients%rowtype; g uuid; settings private.mcp_controls%rowtype;
 begin
@@ -162,6 +162,127 @@ begin
  insert into private.mcp_oauth_codes(code_hash,grant_id,redirect_uri,challenge,expires_at)
  values(p_code_hash,g,p_redirect,p_challenge,now()+interval '5 minutes');
  return g;
+end$$;
+
+-- Short-lived, service-issued consent receipts. Never store the signed
+-- envelope, OAuth state, raw token, client secret, or external conversation.
+-- The public signed-in RPC cannot choose or change the registered inputs.
+create table private.mcp_consent_intents(
+ intent_hash text primary key check(intent_hash~'^sha256:[a-f0-9]{64}$'),
+ actor_id uuid not null references auth.users(id) on delete cascade,
+ session_id uuid not null,
+ client_id uuid not null references private.mcp_clients(id) on delete cascade,
+ client_label text not null,
+ redirect_uri text not null,
+ resource_url text not null,
+ project_id bigint references public.projects(id) on delete cascade,
+ can_read boolean not null,can_commentary boolean not null,can_translation boolean not null,
+ challenge text not null check(challenge~'^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$'),
+ issued_at timestamptz not null default now(),
+ expires_at timestamptz not null,consumed_at timestamptz,
+ check(expires_at>issued_at and expires_at-issued_at<=interval '5 minutes'),
+ check(can_read or can_commentary or can_translation),
+ check((project_id is not null)=(can_commentary or can_translation))
+);
+create index mcp_consent_intents_actor_idx on private.mcp_consent_intents(actor_id,expires_at);
+create index mcp_consent_intents_expiry_idx on private.mcp_consent_intents(expires_at);
+create index mcp_consent_intents_project_idx on private.mcp_consent_intents(project_id);
+create index mcp_consent_intents_client_idx on private.mcp_consent_intents(client_id);
+alter table private.mcp_consent_intents enable row level security;
+revoke all on private.mcp_consent_intents from public,anon,authenticated,service_role;
+
+-- A separate cheap global envelope budget for each fixed OAuth endpoint,
+-- reserved by the future service route before parsing untrusted requests.
+-- Do not retain IP addresses, request bodies, code/refresh hashes or state.
+create table private.mcp_oauth_rate(
+ endpoint text not null check(endpoint in ('authorize','consent','token')),
+ minute timestamptz not null,attempts integer not null check(attempts between 1 and 120),
+ primary key(endpoint,minute)
+);
+create index mcp_oauth_rate_minute_idx on private.mcp_oauth_rate(minute);
+alter table private.mcp_oauth_rate enable row level security;
+revoke all on private.mcp_oauth_rate from public,anon,authenticated,service_role;
+create function public.mcp_oauth_attempt(p_endpoint text) returns boolean
+language plpgsql security definer set search_path='' as $$
+declare bucket timestamptz:=date_trunc('minute',now());
+begin
+ if p_endpoint is null or p_endpoint not in ('authorize','consent','token') then return false;end if;
+ perform 1 from private.mcp_controls where singleton and enabled for share;
+ if not found then return false;end if;
+ insert into private.mcp_oauth_rate(endpoint,minute,attempts) values(p_endpoint,bucket,1)
+ on conflict(endpoint,minute) do update set attempts=private.mcp_oauth_rate.attempts+1 where private.mcp_oauth_rate.attempts<120;
+ if not found then return false;end if;
+ delete from private.mcp_oauth_rate where minute<bucket-interval '1 hour';
+ return true;
+end$$;
+
+create function public.mcp_register_consent_intent(p_hash text,p_actor uuid,p_session uuid,p_client uuid,p_redirect text,p_resource text,p_project bigint,
+ p_read boolean,p_commentary boolean,p_translation boolean,p_challenge text,p_expires timestamptz) returns boolean
+language plpgsql security definer set search_path='' as $$
+declare c private.mcp_clients%rowtype; settings private.mcp_controls%rowtype;
+begin
+ if p_hash is null or p_hash!~'^sha256:[a-f0-9]{64}$' or p_actor is null or p_session is null or p_client is null or
+ p_read is null or p_commentary is null or p_translation is null or not(p_read or p_commentary or p_translation)
+ or ((p_project is not null)<>(p_commentary or p_translation)) or p_challenge is null or p_challenge!~'^[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]$'
+ or p_expires is null or p_expires<=now() or p_redirect is null or char_length(p_redirect)>2048 or p_redirect!~'^https://[a-zA-Z0-9.-]+(:[0-9]+)?/[^#[:space:]]*$'
+ then return false;end if;
+ select * into settings from private.mcp_controls where singleton and enabled for share;
+ if settings.singleton is null or p_resource is distinct from settings.resource_url or ((p_commentary or p_translation) and not settings.drafts_enabled) then return false;end if;
+ select * into c from private.mcp_clients where id=p_client and enabled for share;
+ if c.id is null or not(p_redirect=any(c.redirect_uris)) then return false;end if;
+ perform 1 from auth.sessions where id=p_session and user_id=p_actor for share;
+ if not found or not private.mcp_actor_allowed(p_actor) then return false;end if;
+ if p_project is not null and (not private.mcp_project_permission(p_project,p_actor,null) or
+ (p_commentary and not private.mcp_project_permission(p_project,p_actor,'commentary')) or
+ (p_translation and not private.mcp_project_permission(p_project,p_actor,'translation'))) then return false;end if;
+ perform pg_advisory_xact_lock(hashtextextended('drashx:mcp-intent:'||p_actor,0));
+ delete from private.mcp_consent_intents where expires_at<now()-interval '1 hour';
+ -- Keep consumed receipts briefly as tombstones; repeated confirmations
+ -- cannot free the per-actor issuance cap or reuse an identical digest.
+ if (select count(*) from private.mcp_consent_intents where actor_id=p_actor and expires_at>now())>=12 then return false;end if;
+ insert into private.mcp_consent_intents(intent_hash,actor_id,session_id,client_id,client_label,redirect_uri,resource_url,project_id,
+ can_read,can_commentary,can_translation,challenge,expires_at)
+ values(p_hash,p_actor,p_session,p_client,c.display_label,p_redirect,p_resource,p_project,p_read,p_commentary,p_translation,p_challenge,least(p_expires,now()+interval '5 minutes'))
+ on conflict(intent_hash) do nothing;
+ return found;
+end$$;
+
+-- Session-bound authenticated completion; ignore all request fields except
+-- the service-issued intent digest, explicit decision and generated code hash.
+-- Consume and issue atomically, with all original role/legal/current-control
+-- checks inside the private issuer. A second request waits and then fails.
+create function public.mcp_complete_consent_intent(p_hash text,p_code_hash text,p_confirmed boolean) returns uuid
+language plpgsql security definer set search_path='' as $$
+declare actor uuid:=auth.uid(); session_text text:=auth.jwt()->>'session_id'; i private.mcp_consent_intents%rowtype; g uuid;
+begin
+ if actor is null or coalesce(auth.jwt()->>'is_anonymous','false')<>'false' or not coalesce(p_confirmed,false) or
+ session_text is null or session_text!~'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
+ or p_hash is null or p_hash!~'^sha256:[a-f0-9]{64}$' or p_code_hash is null or p_code_hash!~'^sha256:[a-f0-9]{64}$'
+ then raise exception 'Connector consent unavailable' using errcode='42501';end if;
+ perform 1 from auth.sessions where id=session_text::uuid and user_id=actor for share;
+ if not found then raise exception 'Connector consent unavailable' using errcode='42501';end if;
+ select * into i from private.mcp_consent_intents where intent_hash=p_hash and actor_id=actor and session_id=session_text::uuid
+ and expires_at>now() and consumed_at is null for update;
+ if i.intent_hash is null or i.expires_at<=clock_timestamp() then raise exception 'Connector consent unavailable' using errcode='42501';end if;
+ perform 1 from private.mcp_clients where id=i.client_id and display_label=i.client_label and enabled for share;
+ if not found then raise exception 'Connector consent unavailable' using errcode='42501';end if;
+ update private.mcp_consent_intents set consumed_at=now() where intent_hash=i.intent_hash;
+ g:=private.mcp_authorize_code(i.client_id,i.redirect_uri,i.resource_url,i.project_id,i.can_read,i.can_commentary,i.can_translation,i.challenge,p_code_hash,true);
+ return g;
+end$$;
+
+create function public.mcp_deny_consent_intent(p_hash text) returns boolean
+language plpgsql security definer set search_path='' as $$
+declare actor uuid:=auth.uid(); session_text text:=auth.jwt()->>'session_id';
+begin
+ if actor is null or coalesce(auth.jwt()->>'is_anonymous','false')<>'false' or session_text is null or
+ session_text!~'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$' or p_hash is null or p_hash!~'^sha256:[a-f0-9]{64}$'
+ then return false;end if;
+ perform 1 from auth.sessions where id=session_text::uuid and user_id=actor for share;
+ if not found then return false;end if;
+ update private.mcp_consent_intents set consumed_at=now() where intent_hash=p_hash and actor_id=actor and session_id=session_text::uuid
+ and expires_at>clock_timestamp() and consumed_at is null;
+ return found;
 end$$;
 
 -- Service-only token exchange receives a SHA-256 challenge calculated from
@@ -392,10 +513,11 @@ begin
 end$$;
 
 revoke all on function private.mcp_actor_allowed(uuid),private.mcp_project_permission(bigint,uuid,text),private.mcp_digest(text),private.mcp_grant_current(private.mcp_grants),
- private.mcp_token_result(private.mcp_grants,text,text),public.mcp_authorize_code(uuid,text,text,bigint,boolean,boolean,boolean,text,text,boolean),public.mcp_exchange_code(text,uuid,text,text,text,text,text),public.mcp_rotate_refresh(text,uuid,text,text,text),
+ private.mcp_token_result(private.mcp_grants,text,text),private.mcp_authorize_code(uuid,text,text,bigint,boolean,boolean,boolean,text,text,boolean),
+ public.mcp_register_consent_intent(text,uuid,uuid,uuid,text,text,bigint,boolean,boolean,boolean,text,timestamptz),public.mcp_complete_consent_intent(text,text,boolean),public.mcp_deny_consent_intent(text),public.mcp_oauth_attempt(text),public.mcp_exchange_code(text,uuid,text,text,text,text,text),public.mcp_rotate_refresh(text,uuid,text,text,text),
  public.mcp_resource_scope(text),public.mcp_rate_scope(text),public.mcp_store_draft(text,bigint,uuid,text,text,text,text,text),public.my_mcp_drafts(bigint,integer,integer),
  public.remove_my_mcp_draft(uuid),public.my_mcp_grants(),public.revoke_my_mcp_grant(uuid) from public,anon,authenticated,service_role;
-grant execute on function public.mcp_exchange_code(text,uuid,text,text,text,text,text),public.mcp_rotate_refresh(text,uuid,text,text,text),public.mcp_resource_scope(text),public.mcp_rate_scope(text),public.mcp_store_draft(text,bigint,uuid,text,text,text,text,text) to service_role;
-grant execute on function public.mcp_authorize_code(uuid,text,text,bigint,boolean,boolean,boolean,text,text,boolean),public.my_mcp_drafts(bigint,integer,integer),public.remove_my_mcp_draft(uuid),
+grant execute on function public.mcp_register_consent_intent(text,uuid,uuid,uuid,text,text,bigint,boolean,boolean,boolean,text,timestamptz),public.mcp_oauth_attempt(text),public.mcp_exchange_code(text,uuid,text,text,text,text,text),public.mcp_rotate_refresh(text,uuid,text,text,text),public.mcp_resource_scope(text),public.mcp_rate_scope(text),public.mcp_store_draft(text,bigint,uuid,text,text,text,text,text) to service_role;
+grant execute on function public.mcp_complete_consent_intent(text,text,boolean),public.mcp_deny_consent_intent(text),public.my_mcp_drafts(bigint,integer,integer),public.remove_my_mcp_draft(uuid),
  public.my_mcp_grants(),public.revoke_my_mcp_grant(uuid) to authenticated;
 commit;
