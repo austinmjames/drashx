@@ -54,9 +54,11 @@ export function GlobalNavigationClient({ account, projectSlugs, initialPath }: {
     { label: "Read", href: account.signedIn ? "/" : "/read", icon: semanticIcons.books, current: pathname.startsWith("/read") },
     { label: "Resources", href: RESOURCES_HREF, icon: semanticIcons.resources, current: isResourcesPath(pathname) && !pins.some(pin => pin.current) },
     ...(account.signedIn ? [{ label: "Projects", href: "/projects", icon: semanticIcons.project, current: pathname.startsWith("/projects") }] : []),
-    ...(account.signedIn ? [{label:"Profile",href:"/profile/view",icon:semanticIcons.profile,current:pathname.startsWith("/profile")||pathname===account.ownerPublicHref}] : []),
   ];
-  const settings = { label: "Settings", href: "/settings", icon: semanticIcons.settings, current: pathname.startsWith("/settings") };
+  const own = [
+    ...(account.signedIn ? [{label:"Profile",href:"/profile/view",icon:semanticIcons.profile,current:pathname.startsWith("/profile")||pathname===account.ownerPublicHref}] : []),
+    { label: "Settings", href: "/settings", icon: semanticIcons.settings, current: pathname.startsWith("/settings") },
+  ];
 
   const tile=tileBase+(compact?" min-h-14 flex-col justify-center gap-0.5 px-1 py-1.5 text-[11px]":" min-h-11 justify-start gap-3 px-3 py-2 text-sm");
   const link=({label,href,icon:Icon,current}:(typeof destinations)[number])=><GuardedWorkspaceLink href={href} prefetch={false} aria-current={current?"page":undefined} title={compact?label:undefined} className={tile}>
@@ -64,7 +66,7 @@ export function GlobalNavigationClient({ account, projectSlugs, initialPath }: {
   </GuardedWorkspaceLink>;
   return <>
     <GuestMobileWorkspaceNavigation pathname={pathname}/>
-    {/* Same frame as the project rail: fixed to the window, with Settings at the very bottom. */}
+    {/* Same frame as the project rail: fixed to the window, with Profile and Settings at the very bottom. */}
     <div data-global-navigation className={`hidden shrink-0 self-stretch xl:block ${compact?"w-14":"w-52"}`}>
       <aside className={`fixed bottom-0 start-0 top-[var(--site-header-height,5rem)] z-20 flex flex-col border-e border-border-subtle bg-md-surface-container ${compact?"w-14":"w-52"}`}>
         <ExpandCollapse name="sidebar" side="start" placement="edge" controls="workspace-rail" expanded={!compact} onToggle={()=>setCompact(v=>!v)}/>
@@ -72,10 +74,10 @@ export function GlobalNavigationClient({ account, projectSlugs, initialPath }: {
           <ul className={`dx-scroll grid min-h-0 min-w-0 flex-1 content-start gap-1 overflow-y-auto ${compact?"[scrollbar-gutter:auto]! [scrollbar-width:none]!":""}`}>
             {destinations.map(item=><li key={item.label} className="min-w-0">{link(item)}</li>)}
             {pins.map(item=><li key={item.label} className="min-w-0">{link(item)}</li>)}
-            <li className="min-w-0"><CustomizeSidebar compact={compact} className={tile} labelClassName={compact?"sr-only":"dx-nav-label"}/></li>
             {!account.signedIn&&<li className="min-w-0">{link({label:"Log in",href:"/login",icon:LogIn,current:pathname==="/login"})}</li>}
           </ul>
-          <div className="mt-auto shrink-0 border-t border-border-subtle pt-1">{link(settings)}</div>
+          <div className="mt-auto shrink-0 py-1"><CustomizeSidebar compact={compact} className={tile} labelClassName={compact?"sr-only":"dx-nav-label"}/></div>
+          <ul className="grid shrink-0 gap-1 border-t border-border-subtle pt-1">{own.map(item=><li key={item.label} className="min-w-0">{link(item)}</li>)}</ul>
         </nav>
       </aside>
     </div>
