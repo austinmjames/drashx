@@ -14,7 +14,7 @@ export function onDemand<P extends object>(load: () => Promise<ComponentType<P>>
     return request ??= load().then(part => (ready = part), error => { request = undefined; throw error; });
   }
   const warm = () => { void start().catch(() => {}); };
-  function Part({ fallback, onLeave, ...part }: P & { fallback: ReactNode; /** Offers Cancel beside a failure. */ onLeave?: () => void }) {
+  function Part({ fallback, onLeave, frame = content => content, ...part }: P & { fallback: ReactNode; /** Wraps the fallback and any failure, for a part that is its own window. */ frame?: (content: ReactNode) => ReactNode; /** Offers Cancel beside a failure. */ onLeave?: () => void }) {
     const [Loaded, setLoaded] = useState<ComponentType<P> | undefined>(() => ready);
     const [attempt, setAttempt] = useState(0), [failed, setFailed] = useState(-1);
     useEffect(() => {
@@ -24,9 +24,9 @@ export function onDemand<P extends object>(load: () => Promise<ComponentType<P>>
       return () => { current = false; };
     }, [Loaded, attempt]);
     if (Loaded) return <Loaded {...part as unknown as P} />;
-    if (failed >= 0) return <div className="grid min-w-0 justify-items-start gap-2"><StatusNotice tone="error" retry={() => setAttempt(value => value + 1)} retrying={failed !== attempt}>{failure}</StatusNotice>
-      {onLeave && <button type="button" data-studio-cancel className={actionButtonClass("quiet")} onClick={onLeave}>Cancel</button>}</div>;
-    return fallback;
+    if (failed >= 0) return frame(<div className="grid min-w-0 justify-items-start gap-2"><StatusNotice tone="error" retry={() => setAttempt(value => value + 1)} retrying={failed !== attempt}>{failure}</StatusNotice>
+      {onLeave && <button type="button" data-studio-cancel className={actionButtonClass("quiet")} onClick={onLeave}>Cancel</button>}</div>);
+    return frame(fallback);
   }
   return { warm, Part };
 }
