@@ -10,6 +10,15 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 - **Past imports** lists your last 20, and each can be undone. Undo puts replaced wording back.
 - Needs migration `20261231132000`. Importing itself is still switched off.
 
+### Maps open sooner
+The Maps page now opens with the map and its first 16 places, and loads the rest behind them. If the rest cannot load, the page says so and offers Try again.
+
+### Clearer names for screen readers
+On phones, the full-screen commentary editor keeps its name for screen readers. A new check confirms that every verse action names its passage when several chapters are open.
+
+### Component comparison refreshed
+The list of designed components is compared again with the code of 1.0.22, with a map from the sheet's colors and shapes to the app's shared roles and a short list of duplicates to merge next. Independent QA matched all 137 current sheet IDs/names and regenerated the current component registry; the status table is not a new visual audit. Documentation only.
+
 ### Loading screens match their pages
 Settings, Notifications, Articles and Export now show their title at once and keep the same frame and columns while they load. Project pages no longer wait for a second membership check before drawing.
 
@@ -22,6 +31,8 @@ Version history can now compare any two saved versions of the same verse, commen
 ### User Guide matches the current screens
 The User Guide now names every tool in Resources, explains two and three panes in the editor, and says where Move up and Move down are for commentary and articles. Issue #586, AUS-345.
 
+
+
 ### Jewish history 225–1103 on the timeline (#695, AUS-237)
 Adds 58 sourced events: the Talmud academies, Roman and Visigothic laws, the Jews of Medina, the Geonim, and early Spain, France and Germany. Follows the Muslim empires batch. One ids-only migration, 20261231125000. No interface change.
 
@@ -30,6 +41,7 @@ Adds 73 sourced events, 1514–1911: the Ottomans, North Africa, Mughal India, E
 
 ### Jews of Poland and Russia on the timeline (#695, AUS-237)
 Adds 103 sourced events, 1113–1913, from Simon Dubnow's three-volume history: charters and expulsions, rabbis and books, Hasidism, the Pale of Settlement, the pogroms and early Zionism. Every date is in a quoted sentence. One ids-only migration, 20261231123000, must run with the release. No interface change.
+
 
 
 ### Project glossary notes and tags
