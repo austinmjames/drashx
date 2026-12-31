@@ -34,7 +34,7 @@ type Person = { name?: string; avatar?: Avatar };
 const pageLink = "inline-flex min-h-11 items-center gap-1 rounded-lg px-3 text-sm text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring";
 
 export default function NotificationsPage({ searchParams }: { searchParams: Search }) {
-  return <Suspense fallback={<PageLoading title="Notifications" shape="list" />}><Notifications searchParams={searchParams} /></Suspense>;
+  return <Suspense fallback={<PageLoading title="Notifications" shape="notifications" />}><Notifications searchParams={searchParams} /></Suspense>;
 }
 
 async function Notifications({ searchParams }: { searchParams: Search }) {
