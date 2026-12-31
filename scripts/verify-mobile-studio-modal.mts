@@ -7,7 +7,7 @@ import type { bindMobileStudioModal } from "../app/components/mobile-studio-moda
 const source = readFileSync("app/globals.css","utf8");
 const from = source.indexOf("@media (width < 768px) {\n  html[data-studio-reader-locked]");
 assert.ok(from >= 0);
-const css = source.slice(from, source.indexOf("/* The 30rem commentary drawer", from));
+const css = source.slice(from, source.indexOf("/* The phone panel", from));
 const browser = await chromium.launch({executablePath: process.env.CHROMIUM_PATH ?? "/usr/bin/chromium",args:["--no-sandbox"]});
 try {
   const page=await browser.newPage({viewport:{width:390,height:750}, isMobile:true, hasTouch:true});

@@ -64,4 +64,10 @@ assert(!displayHebrew(earth, { vowels: true, cantillation: false }).includes(met
 assert(displayHebrew(earth, { vowels: false, cantillation: false }).endsWith(sofPasuq), "sof pasuq stays on the earth");
 assert(displayHebrew(`עַל${maqaf}פְּנֵי`, { vowels: false, cantillation: false }).includes(maqaf), "maqaf stays between words");
 
+// Genesis 1:5 ends with the open paragraph sign, which never starts a line of its own (AUS-302).
+const shown = { vowels: true, cantillation: true };
+assert(displayHebrew("יוֹם אֶחָד׃ פ", shown) === "יוֹם אֶחָד׃\u00A0פ", "a paragraph sign stays with the verse");
+assert(displayHebrew("א ס ב", shown) === "א\u00A0ס ב", "also inside a verse");
+assert(displayHebrew("פרי עץ סוס", shown) === "פרי עץ סוס", "words that begin with the letter are left alone");
+
 console.log("Hebrew display checks passed.");

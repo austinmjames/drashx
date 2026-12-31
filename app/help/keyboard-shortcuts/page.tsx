@@ -31,6 +31,14 @@ const shortcutGroups = [
     ],
   },
   {
+    title: "Reader panel",
+    shortcuts: [
+      { keys: [["Ctrl", "."], ["Command", "."]], action: "Open or close the panel for the chosen verse." },
+      { keys: [["Left Arrow"], ["Right Arrow"]], action: "Switch between Commentary, Research and Notes when a tab is focused, or resize when a divider is focused." },
+      { keys: [["Esc"]], action: "Return from the large map or timeline to the text." },
+    ],
+  },
+  {
     title: "Open panels",
     shortcuts: [
       {
