@@ -4,6 +4,12 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Taps answer sooner (AUS-368, #446)
+- Opening a verse on a phone, and flipping any switch, no longer recalculates the look of the whole page. On a slowed test phone, opening a verse takes about 280 ms, down from about 380 ms.
+- **Edit avatar** opens its window straight away on a slow connection, with **Try again** if the download fails.
+- Removed **Live preview** from the profile form on phones and tablets. It jumped to the preview directly beneath it.
+- Two local checks: `scripts/tap-feedback-sweep.mjs` taps each kind of control with a 2-second network delay and lists any that show nothing; `scripts/overlay-focus-sweep.mjs` checks that Escape closes every menu and dialog and gives focus back.
+
 ### Loading screens match their pages
 Settings, Notifications, Articles and Export now show their title at once and keep the same frame and columns while they load. Project pages no longer wait for a second membership check before drawing.
 

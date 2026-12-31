@@ -12,7 +12,7 @@ import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
 import {loadPublicationCredit,loadProjectCreditSettings} from "@/lib/publication-credit-data";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Award, ChevronDown, Globe, Heart, Link2, LockKeyhole, PenLine, Pencil, Shield, Share2, LibraryBig } from "lucide-react";
+import { Award, ChevronDown, Eye, Globe, Heart, Link2, LockKeyhole, PenLine, Pencil, Shield, Share2, LibraryBig } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentPrivacyPublication } from "@/lib/privacy-publication";
