@@ -63,5 +63,5 @@ try{
  }
  religion="Islam";
  // It is only a starting point: all religions stay one choice away.
- {const {context,page}=await chosen("Islamic");await page.getByRole("button",{name:"Clear filters"}).click();await page.keyboard.press("Escape");await page.getByRole("heading",{name:"Fall of Samaria"}).first().waitFor();await context.close();console.log("the default can be cleared PASS");}
+ {const {context,page}=await chosen("Islamic");await page.getByRole("button",{name:"Clear filters"}).click();await page.keyboard.press("Escape");const lookup=page.getByRole("searchbox",{name:"Find an event or year"});await lookup.fill("Fall of Samaria");await lookup.press("Enter");await page.getByRole("heading",{name:"Fall of Samaria"}).first().waitFor();await context.close();console.log("the default can be cleared PASS");}
 }finally{await browser?.close();if(server?.exitCode===null){server.kill();await once(server,"exit").catch(()=>{});}fixture.close();}
