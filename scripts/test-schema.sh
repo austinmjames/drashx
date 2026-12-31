@@ -18,7 +18,7 @@ fi
 
 "${PSQL[@]}" -d postgres -c "drop database if exists ${DB};"
 # Roles outlive the database, so a second local run would stop where the migration creates these.
-"${PSQL[@]}" -d postgres -c "drop role if exists drashx_metrics_budget_owner, drashx_metrics_reserver;"
+"${PSQL[@]}" -d postgres -c "drop role if exists drashx_metrics_budget_owner, drashx_metrics_reserver, drashx_mcp_executor;"
 "${PSQL[@]}" -d postgres -c "create database ${DB};"
 # Open trusted SQL files as the runner before sudo changes the effective user.
 # psql keeps ON_ERROR_STOP and executes every fixture in the disposable DB.
@@ -90,6 +90,10 @@ bash "$ROOT/scripts/test-timeline-event-concurrency.sh"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_milestone_preferences.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/research_notebooks.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/guest_reader_import.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/mcp_private_drafts.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/mcp_oauth_codes.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/mcp_executor_connection_role.sql"
+bash "$ROOT/scripts/test-mcp-consent-concurrency.sh"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/work_import.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/start_from_translation.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_import_pro.sql"

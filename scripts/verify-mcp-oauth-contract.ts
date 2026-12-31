@@ -1,0 +1,27 @@
+import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {parseMcpAuthorizationIntent,verifyMcpPkce,mintMcpResourceToken,mcpProtectedResourceMetadata,safeMcpCallbackOrigin,MCP_SCOPES} from "../lib/mcp-oauth-contract";
+import {MCP_ENDPOINT} from "../lib/mcp-request-handler";
+const verifier="a".repeat(64);
+const challenge=createHash("sha256").update(verifier,"ascii").digest("base64url");
+const client={id:"00000000-0000-4000-8000-000000000001",displayName:"Synthetic",redirectUris:["https://client.example.invalid/callback"],scopes:["scripture:read","draft:commentary"] as const};
+const raw={response_type:"code",client_id:client.id,redirect_uri:client.redirectUris[0],state:"a".repeat(600),code_challenge:challenge,code_challenge_method:"S256",scope:"scripture:read draft:commentary",resource:MCP_ENDPOINT};
+const parsed=parseMcpAuthorizationIntent(new URLSearchParams(raw),[client]);assert(parsed);assert.equal(parsed.state,raw.state);
+for(const change of [{redirect_uri:"https://client.example.invalid/callback?next=evil"},{redirect_uri:"https://client.example.invalid@evil.example/callback"},{client_id:"unknown"},{resource:"https://evil.example/mcp"},{scope:"scripture:read draft:translation"},{scope:"scripture:read scripture:read"},{state:""},{state:"x".repeat(2049)},{code_challenge_method:"plain"},{code_challenge:"A".repeat(42)},{response_type:"token"},{resource:"https://www.drashx.com/api/mcp/"}])
+ assert.equal(parseMcpAuthorizationIntent(new URLSearchParams({...raw,...change}),[client]),null);
+const duplicated=new URLSearchParams(raw);duplicated.append("redirect_uri","https://evil.example/cb");assert.equal(parseMcpAuthorizationIntent(duplicated,[client]),null);
+assert.equal(parseMcpAuthorizationIntent(new URLSearchParams({...raw,next:"https://evil.example"}),[client]),null);
+assert.equal(parseMcpAuthorizationIntent(new URLSearchParams(raw),[client,client]),null);
+assert(verifyMcpPkce(verifier,challenge));assert(!verifyMcpPkce("b".repeat(64),challenge));assert(!verifyMcpPkce("bad",challenge));
+assert(!verifyMcpPkce(verifier,challenge.slice(0,-1)+"B"));
+const a=mintMcpResourceToken(),b=mintMcpResourceToken();assert.match(a.token,/^dxmcp_[A-Za-z0-9_-]{43}$/);assert.notEqual(a.token,b.token);
+assert.equal(a.tokenHash,"sha256:"+createHash("sha256").update(a.token).digest("hex"));
+assert(safeMcpCallbackOrigin("https://registered.example.invalid"));assert(safeMcpCallbackOrigin("https://registered.example.invalid:8443"));
+for(const bad of ["https://bad.example;script-src","https://*.example.invalid","https://registered.example.invalid/","https://registered.example.invalid?x","https://registered.example.invalid#","http://registered.example.invalid","https://[::1]"])assert(!safeMcpCallbackOrigin(bad),bad);
+const fragment="https://client.example.invalid/callback#";
+assert.equal(parseMcpAuthorizationIntent(new URLSearchParams({...raw,redirect_uri:fragment}),[{...client,redirectUris:[fragment]}]),null);
+const issuer="https://issuer.example.invalid/authorization";
+assert.deepEqual(mcpProtectedResourceMetadata(issuer,issuer),{resource:MCP_ENDPOINT,authorization_servers:[issuer],bearer_methods_supported:["header"],scopes_supported:[...MCP_SCOPES],resource_name:"DrashX"});
+assert.equal(mcpProtectedResourceMetadata("https://other.example.invalid/authorization",issuer),null);
+assert.equal(mcpProtectedResourceMetadata("http://issuer.example.invalid/", "http://issuer.example.invalid/"),null);
+console.log("MCP OAuth intent: exact registered redirect/audience/scope, long state, S256 constant-time verification, opaque token hash and pinned metadata PASS");

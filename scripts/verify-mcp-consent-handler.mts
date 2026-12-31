@@ -1,0 +1,31 @@
+import assert from "node:assert/strict";
+import {randomBytes} from "node:crypto";
+import {prepareMcpConsentReview,handleMcpConsentDecision,type McpConsentDependencies} from "../lib/mcp-consent-handler";
+import {hashMcpOpaque,mcpPkceChallenge} from "../lib/mcp-oauth-contract";
+const origin="https://www.drashx.com", actorId="00000000-0000-4000-8000-000000000002", sessionId="00000000-0000-4000-8000-000000000003", clientId="00000000-0000-4000-8000-000000000001";
+let session:{actorId:string;sessionId:string}|null={actorId,sessionId};let available=true;let registerAllowed=true;
+const receipts=new Set<string>(), codes:string[]=[];let registerCount=0;
+const deps:McpConsentDependencies={origin,issuer:origin+"/oauth",key:randomBytes(32),clients:[{id:clientId,displayName:"Test client",redirectUris:["https://example.invalid/cb"],scopes:["scripture:read","draft:translation"]}],
+ currentSession:async()=>session,reserve:async()=>available,register:async(h,_claims)=>{registerCount++;if(!registerAllowed||receipts.has(h))return false;receipts.add(h);return true;},
+ complete:async(h,c)=>{if(!receipts.delete(h))return false;codes.push(c);return true;},deny:async(h)=>receipts.delete(h),now:()=>1700000000000};
+const params=new URLSearchParams({response_type:"code",client_id:clientId,redirect_uri:"https://example.invalid/cb",state:"a".repeat(600),scope:"scripture:read draft:translation",code_challenge:mcpPkceChallenge("z".repeat(64))!,code_challenge_method:"S256",resource:origin+"/api/mcp"});
+const review=(await prepareMcpConsentReview(params,42,deps))!;assert(review);assert.equal(review.clientLabel,"Test client");
+const post=(token:string,decision:string,extra="",source=origin)=>new Request(origin+"/oauth/consent",{method:"POST",headers:{origin:source,"content-type":"application/x-www-form-urlencoded"},body:new URLSearchParams({intent:token,decision}).toString()+extra});
+assert.equal((await handleMcpConsentDecision(post(review.token,"approve","&projectId=55"),deps)).status,400);
+assert.equal((await handleMcpConsentDecision(post(review.token,"approve","&decision=deny"),deps)).status,400);
+assert.equal((await handleMcpConsentDecision(post(review.token,"approve","","https://evil.invalid"),deps)).status,403);
+session={actorId,sessionId:actorId};assert.equal((await handleMcpConsentDecision(post(review.token,"approve"),deps)).status,403);
+session={actorId,sessionId};available=false;assert.equal((await handleMcpConsentDecision(post(review.token,"approve"),deps)).status,429);
+available=true;const [one,two]=await Promise.all([handleMcpConsentDecision(post(review.token,"approve"),deps),handleMcpConsentDecision(post(review.token,"approve"),deps)]);
+assert.deepEqual([one.status,two.status].sort(),[303,403]);assert.equal(codes.length,1);
+const callback=new URL((one.status===303?one:two).headers.get("location")!);
+assert.equal(hashMcpOpaque("dxcode_",callback.searchParams.get("code")),codes[0]);assert.equal(callback.searchParams.get("state"),params.get("state"));
+const review2=(await prepareMcpConsentReview(params,43,deps))!;assert(review2);
+const deny=await handleMcpConsentDecision(post(review2.token,"deny"),deps);assert.equal(deny.status,303);assert.equal(new URL(deny.headers.get("location")!).searchParams.get("error"),"access_denied");
+assert.equal((await handleMcpConsentDecision(post(review2.token,"approve"),deps)).status,403);assert.equal(codes.length,1);
+registerAllowed=false;assert.equal(await prepareMcpConsentReview(params,42,deps),null);
+assert.equal(await prepareMcpConsentReview(params,null,deps),null);
+assert.equal(registerCount,3);
+assert.equal((await handleMcpConsentDecision(post("x".repeat(25000),"approve"),deps)).status,400);
+const bearer=new Request(origin+"/oauth/consent",{method:"POST",headers:{origin,"content-type":"application/x-www-form-urlencoded",authorization:"Bearer not-an-app-session"},body:"intent=x&decision=approve"});assert.equal((await handleMcpConsentDecision(bearer,deps)).status,400);
+console.log("Unmounted MCP consent review/decision adapter PASS: exact preview, bounded same-origin form, no forged fields or cross-session approval, denial no grant, concurrent replay one callback.");

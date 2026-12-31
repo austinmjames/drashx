@@ -94,12 +94,14 @@ const nextConfig: NextConfig = {
     "/read/[book]/[chapter]/[verse]": ["./data/texts/**/*"],
     "/share/[book]/[chapter]/[verse]/card.png": ["./data/texts/**/*"],
   },
-  // The card renderer's broad file tracing must not carry the search-only generated corpus.
+  // The card renderer's broad filesystem tracing must not carry the search-only
+  // generated corpus or the still-unmounted MCP connector source. Exclude only
+  // these unrelated files on the four PNG functions, not their fonts/assets.
   outputFileTracingExcludes: {
-    "/people/\\[handle\\]/card.png": ["./server-data/scripture-search-en-v1.json.gz"],
-    "/published-projects/\\[publicId\\]/card.png": ["./server-data/scripture-search-en-v1.json.gz"],
-    "/published-works/\\[publicId\\]/card.png": ["./server-data/scripture-search-en-v1.json.gz"],
-    "/shared-works/\\[publicId\\]/card.png": ["./server-data/scripture-search-en-v1.json.gz"],
+    "/people/\\[handle\\]/card.png": ["./server-data/scripture-search-en-v1.json.gz", "./lib/mcp-*.ts", "./lib/mcp-*.tsx", "./lib/mcp-*.mjs"],
+    "/published-projects/\\[publicId\\]/card.png": ["./server-data/scripture-search-en-v1.json.gz", "./lib/mcp-*.ts", "./lib/mcp-*.tsx", "./lib/mcp-*.mjs"],
+    "/published-works/\\[publicId\\]/card.png": ["./server-data/scripture-search-en-v1.json.gz", "./lib/mcp-*.ts", "./lib/mcp-*.tsx", "./lib/mcp-*.mjs"],
+    "/shared-works/\\[publicId\\]/card.png": ["./server-data/scripture-search-en-v1.json.gz", "./lib/mcp-*.ts", "./lib/mcp-*.tsx", "./lib/mcp-*.mjs"],
   },
   turbopack: {
     rules: {
