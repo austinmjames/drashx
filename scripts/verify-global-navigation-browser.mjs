@@ -41,7 +41,7 @@ let streamedRailDelays=0;
 const mobileProjectHeaderFixture=process.argv.includes("--mobile-project-header");
 const activeResearchFixture=process.argv.includes("--active-research-project");
 const wideReaderFixture=process.argv.includes("--wide-reader");
-const contextFixture=wideReaderFixture||activeResearchFixture||mobileProjectHeaderFixture||delayedFixture||focusFixture||process.argv.includes("--mobile-parity")||process.argv.includes("--mobile-avatar")||process.argv.includes("--sidebar-edge")||process.argv.includes("--resources-directory")||process.argv.includes("--project-resume");
+const contextFixture=wideReaderFixture||activeResearchFixture||mobileProjectHeaderFixture||delayedFixture||focusFixture||process.argv.includes("--mobile-parity")||process.argv.includes("--mobile-audit")||process.argv.includes("--mobile-avatar")||process.argv.includes("--sidebar-edge")||process.argv.includes("--resources-directory")||process.argv.includes("--project-resume");
 // Model the expanded profile schema while remaining compatible with the
 // legacy release candidate, which never requests these columns/RPCs.
 const profileSchemaDefaults=()=>({show_bio_public:false,show_status_public:false,
@@ -123,6 +123,9 @@ const api=createServer(async(req,res)=>{
     case "reply_thread_capability": case "review_filter_capability": return send(delayedFixture&&authorized);
     case "reply_branch_capability": return send(false);
     case "review_activity_summary": return send(delayedFixture?[{unresolved:0,activity:0,unread:0,attention:0}]:[]);
+    case "my_notifications": return process.argv.includes("--mobile-audit")&&authorized?send({waiting:3,waiting_project:3,waiting_social:0,waiting_elsewhere:0,status_available:false,people:[],projects:[{id:10,title:"Search fixture"}],
+      items:Array.from({length:12},(_,i)=>({key:"commentary:"+(i+1),kind:"commentary",project_id:10,project_slug:"search-fixture",project_title:"Search fixture",item_title:i%3?"The opening words":"A much longer commentary title that has to wrap on a narrow phone",book_title:"Bereishit",chapter_number:1,verse_number:i+1,
+        author_id:christian,snippet:i%2?"Agreed.":"Could this note mention how the older translations handle the same phrase? ראו גם רש״י",created_at:"2026-12-"+String(28-i).padStart(2,"0")+"T10:00:00Z",unread:i<3,resolved:false,mentioned:i===1,direct_reply:i===0}))}):send(null);
     case "review_filtered_authors": return send([]);
     case "review_filtered_page": return send([]);
     case "my_notifications": return send(delayedFixture&&authorized?{items:[],waiting:0,people:[],projects:[]}:null);
@@ -1069,7 +1072,7 @@ if(railStreamFixture){
   const more=p.getByRole("navigation",{name:"Profile navigation"});
   const openMore=async()=>{if(width<1280){await nav.getByRole("button",{name:"Profile",exact:true}).click();await more.waitFor();return more;}return nav;};
   const closeMore=async()=>{if(width<1280){await p.getByRole("button",{name:"Close navigation"}).click();await more.waitFor({state:"hidden"});}};
-  const names=async()=>{await nav.waitFor();const list=await nav.locator("a,button").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("aria-label")??el.textContent.trim()).map(x=>x.replace(/ unavailable$|, requires a project$/,"")));assert.deepEqual(list,width<1280?["Resources","Articles","Editor","Notifications","Profile"]:["Editor","Articles","Resources","Profile","Settings"]);assert.equal(await p.locator("[data-global-navigation]:visible").count(),1);assert.equal(await p.locator("[data-project-context]:visible").count(),1);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(width>=1280){const b=await nav.getByRole("link",{name:"Settings",exact:true}).boundingBox();assert(b&&Math.abs(b.y+b.height-height)<20,"Settings pinned to bottom");}else {const b=await nav.boundingBox();assert(b&&height-(b.y+b.height)>=7&&height-(b.y+b.height)<50&&b.height>=50&&b.height<=56&&b.width<=width-15,"stable floating bottom bar");}};
+  const names=async()=>{await nav.waitFor();const list=await nav.locator("a,button").evaluateAll(nodes=>nodes.map(el=>el.getAttribute("aria-label")??el.textContent.trim()).map(x=>x.replace(/ unavailable$|, requires a project$/,"")));assert.deepEqual(list,width<1280?["Resources","Articles","Editor","Notifications","Profile"]:["Editor","Articles","Resources","Review","Pin resources to sidebar","Profile","Settings"]);assert.equal(await p.locator("[data-global-navigation]:visible").count(),1);assert.equal(await p.locator("[data-project-context]:visible").count(),1);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(width>=1280){const b=await nav.getByRole("link",{name:"Settings",exact:true}).boundingBox();assert(b&&Math.abs(b.y+b.height-height)<20,"Settings pinned to bottom");}else {const b=await nav.boundingBox();assert(b&&height-(b.y+b.height)>=7&&height-(b.y+b.height)<50&&b.height>=50&&b.height<=56&&b.width<=width-15,"stable floating bottom bar");}};
   for(const path of ["/projects/search-fixture","/projects/search-fixture/commentary/genesis/1","/projects","/settings","/profile/view","/projects/new","/browse","/read/genesis/1"]){
     console.log(width,path);await p.goto(base+path);try{await names();}catch(e){if(!String(e.message).includes("Execution context was destroyed"))throw e;await p.waitForLoadState("domcontentloaded");await names();}
     await p.getByRole("button",{name:"Project menu, current: Search fixture",exact:true}).filter({visible:true}).waitFor();
@@ -1092,6 +1095,35 @@ if(railStreamFixture){
   assert(await nav.getByRole("button",{name:"Editor, requires a project",exact:true}).isEnabled());assert(await nav.getByRole("button",{name:"Articles, requires a project",exact:true}).isEnabled());
   assert.equal(await nav.locator('a[href^="/projects/"]').count(),0);if(width<1280){await p.locator("[data-project-context]:visible").getByRole("button",{name:"Project menu, no current project",exact:true}).click();const empty=p.getByRole("dialog",{name:"Projects",exact:true});await empty.waitFor();assert.equal(await empty.getByRole("link",{name:"Create new project",exact:true}).getAttribute("href"),"/projects/new");await p.keyboard.press("Escape");await empty.waitFor({state:"hidden"});}else assert.equal(await p.locator("[data-project-context]:visible").getByRole("link",{name:"Create project",exact:true}).getAttribute("href"),"/projects/new");assert.equal(await p.getByRole("button",{name:/Project menu, current:/}).count(),0);assert.deepEqual(faults,[]);console.log(width,colorScheme,"persistent bottom navigation, nested sheets, header overflow, project access, search and desktop PASS");await c.close();
  }
+} else if(process.argv.includes("--mobile-audit")){
+ // #390: on every phone page the header and bar fit, are easy to tap, and never cover the end of the page.
+ const routes=["/projects/search-fixture","/projects/search-fixture?tab=people","/projects/search-fixture?tab=settings","/projects/search-fixture/articles","/projects/search-fixture/commentary/genesis/1","/projects","/projects/new","/review","/browse","/research/resources","/settings","/profile/view","/read/genesis/1"];
+ const found=[];
+ for(const [width,height,colorScheme] of [[320,650,"dark"],[390,844,"light"],[844,390,"dark"]].filter(([width])=>!process.env.DRASHX_TEST_WIDTH||width===Number(process.env.DRASHX_TEST_WIDTH))){
+  const c=await browser.newContext({viewport:{width,height},isMobile:true,hasTouch:true,colorScheme,serviceWorkers:"block"});
+  await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue().catch(()=>{}):r.abort());await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+  const p=await c.newPage();p.setDefaultTimeout(15000);let place=null;
+  for(const path of routes){
+   await p.goto(base+path);const bar=p.locator("[data-mobile-workspace-bar]:visible");await bar.waitFor();await p.waitForTimeout(500);
+   assert.equal(await p.getByRole("heading",{name:"Page not found"}).filter({visible:true}).count(),0,path);
+   if(path==="/review")assert.equal(await p.locator('[id^="notification-commentary"]:visible').count(),12);
+   const say=text=>found.push(width+" "+path+": "+text);
+   const at=await bar.evaluate(el=>{const r=el.getBoundingClientRect();return [r.left,r.top,r.width,r.height].map(Math.round).join()});
+   if(place!==null&&place!==at)say("bar moved "+place+" to "+at);place=at;
+   if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth))say("page scrolls sideways");
+   for(const text of await p.evaluate(()=>[...document.querySelectorAll("[data-mobile-workspace-bar] :is(a,button),header :is(a,button,input,select)")].filter(el=>el.checkVisibility({visibilityProperty:true})&&!el.closest("main,[aria-hidden=true],[inert]")).flatMap(el=>{const r=el.getBoundingClientRect();return r.width>1&&r.height>1&&(r.width<43.5||r.height<43.5)?[(el.getAttribute("aria-label")||el.textContent||el.tagName).trim().slice(0,40)+" "+Math.round(r.width)+"x"+Math.round(r.height)]:[];})))say("small control "+text);
+   if(process.env.DRASHX_NAV_SHOTS&&width!==844)await p.screenshot({path:process.env.DRASHX_NAV_SHOTS+`/audit-${width}-${routes.indexOf(path)}.png`});
+   // The reader keeps loading chapters, so it has no last line to reach.
+   if(!/genesis/.test(path)){
+    await p.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight));await p.waitForTimeout(150);
+    const hidden=await p.evaluate(()=>{const top=[...document.querySelectorAll("[data-mobile-workspace-bar]")].find(el=>el.checkVisibility()).getBoundingClientRect().top;
+     return [...document.querySelectorAll("main :is(a,button,input,select,textarea,p,li,h2,h3,label),footer :is(a,button,p)")].filter(el=>el.checkVisibility({visibilityProperty:true})&&!el.closest("[data-mobile-workspace-bar],dialog,.sr-only")).map(el=>[el,el.getBoundingClientRect()]).filter(([,r])=>r.width>1&&r.height>1&&r.bottom>top+1).map(([el,r])=>(el.textContent||el.tagName).trim().slice(0,40)+" by "+Math.round(r.bottom-top)+"px").slice(0,3);});
+    if(hidden.length)say("covered at the end: "+hidden.join("; "));
+   }
+  }
+  await c.close();console.log(width+"px "+routes.length+" pages checked");
+ }
+ assert.deepEqual(found,[]);console.log("Phone pages: bar in one place, 44px targets, no sideways scroll, nothing hidden behind the bar PASS");
 } else if(process.argv.includes("--project-menus")){
   for(const width of [320,390,1280]){
     numbering="hebrew";fixtureEdition="standard";

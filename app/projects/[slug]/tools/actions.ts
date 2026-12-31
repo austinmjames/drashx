@@ -27,6 +27,7 @@ export async function saveDocument(project: number, kind: DocumentKind, key: str
   const { data, error } = await ctx.supabase.rpc("save_project_document", { p_project: project, p_kind: kind, p_key: key, p_revision: revision, p_body: checked.body });
   if (error?.code === "40001") return { error: "Someone else changed this list. Copy your changes, then reload the page." };
   if (error?.code === "42501") return { error: "Only project editors can make changes." };
+  if (error?.code === "22023") return { error: "This list is too large to save. Shorten some notes and try again." };
   if (error || typeof data !== "number") return { error: "Your changes were not saved. Try again." };
   return { revision: data, body: checked.body };
 }

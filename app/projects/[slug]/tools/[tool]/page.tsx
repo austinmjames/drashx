@@ -13,14 +13,16 @@ import { displayExportBook } from "@/lib/export-book-picker";
 import { loadAccountShell } from "@/lib/account-shell";
 import { loadExportProject } from "@/lib/project-export-data";
 import { projectTool, type DocumentKind } from "@/lib/project-tools";
-import { listChapterReviews, listRevisions, loadToolChapter, readProjectDocument } from "@/lib/project-tools-server";
+import { listChapterReviews, listRevisions, loadBookText, loadToolChapter, readProjectDocument } from "@/lib/project-tools-server";
 import { listProjectLanguages, readBackTranslations, readLanguageVerses } from "@/lib/project-languages";
 import { checkTranslationConsistency } from "@/lib/translation-consistency";
 import { checkTerms } from "@/lib/term-check";
+import { checkTranslationText } from "@/lib/translation-text-check";
 import { requireProjectTools } from "../access";
 import { AlignmentTool } from "../alignment-tool";
 import { ApprovalsTool } from "../approvals-tool";
-import { ChecksReport, type ChecksInput } from "../checks-report";
+import { ChecksReport, Section, type ChecksInput } from "../checks-report";
+import { TextChecks } from "../text-checks";
 import { DocumentList } from "../document-list";
 import { LanguageBar, LanguageChapter } from "../languages-tool";
 import { HistoryTool } from "../history-tool";
@@ -53,6 +55,13 @@ function HistoryScope({ slug, chapter }: { slug: string; chapter: boolean }) {
   return <nav aria-label="Show history for" className={`${segmentTrackClass} grid w-full max-w-sm grid-cols-2`}>
     <Link className={segmentClass} href={path} aria-current={chapter ? undefined : "page"}>Whole project</Link>
     <Link className={segmentClass} href={`${path}?book=genesis&chapter=1`} aria-current={chapter ? "page" : undefined}>One chapter</Link>
+  </nav>;
+}
+/** All checks for one chapter, or missing text across the whole book. */
+function ChecksScope({ path, book, whole = false }: { path: string; book: string; whole?: boolean }) {
+  return <nav aria-label="Check" className={`${segmentTrackClass} grid w-full max-w-sm grid-cols-2`}>
+    <Link className={segmentClass} href={`${path}?book=${book}`} aria-current={whole ? undefined : "page"}>One chapter</Link>
+    <Link className={segmentClass} href={`${path}?book=${book}&scope=book`} aria-current={whole ? "page" : undefined}>Whole book</Link>
   </nav>;
 }
 async function HistoryList({ slug, chapter = null }: { slug: string; chapter?: number | null }) {
@@ -105,6 +114,15 @@ async function ToolBody({ slug, tool, search }: { slug: string; tool: string; se
     return <><PassagePicker books={books} book={book.slug} /><ApprovalsTool key={book.slug} project={project.id} slug={slug} book={book.slug} chapters={chapters.data} initial={reviews} names={Object.fromEntries(memberNames(names.error ? null : names.data))} /></>;
   }
 
+  const checksPath = `/projects/${encodeURIComponent(slug)}/tools/checks`, bookTitle = displayExportBook(book, account.readerNaming);
+  const place = { slug, book: book.slug, title: bookTitle, chapterHref: (number: number) => `${checksPath}?book=${book.slug}&chapter=${number}` };
+  if (tool === "checks" && search.scope === "book") {
+    const text = await loadBookText(supabase, project.id, book).then(found => checkTranslationText(found.verses)).catch(() => null);
+    const problems = text?.issues.reduce((total, item) => total + item.places.length, 0) ?? 0;
+    return <><ChecksScope path={checksPath} book={book.slug} whole /><PassagePicker books={books} book={book.slug} keep={{ scope: "book" }} />
+      {text ? <Section title="Missing text" count={`${problems} ${problems === 1 ? "verse" : "verses"}`}><TextChecks check={text} place={place} whole /></Section> : unreadable}</>;
+  }
+
   const wanted = Number(search.chapter), chapter = asked && Number.isInteger(wanted) && wanted >= 1 && wanted <= book.chapterCount ? wanted : 1;
   const loaded = await loadToolChapter(supabase, project.id, book, chapter, tool === "checks").catch(() => null);
   if (!loaded) return <><PassagePicker books={books} book={book.slug} chapter={chapter} />{unreadable}</>;
@@ -126,7 +144,6 @@ async function ToolBody({ slug, tool, search }: { slug: string; tool: string; se
   }
   const [glossary, style, alignments] = await Promise.all([readProjectDocument(supabase, project.id, "glossary"), readProjectDocument(supabase, project.id, "style_guide"), supabase.rpc("list_project_alignments", { p_project: project.id })]);
   if (!glossary || !style || alignments.error) return <><PassagePicker books={books} book={book.slug} chapter={chapter} />{unreadable}</>;
-  const title = displayExportBook(book, account.readerNaming);
   const terms = checkTerms([
     ...glossary.body.map(entry => ({ term: entry.term, rendering: entry.translation, language: entry.locale, exact: entry.caseRule === "exact" })),
     ...style.body.map(entry => ({ term: entry.term, rendering: entry.rendering, language: entry.language })),
@@ -135,6 +152,7 @@ async function ToolBody({ slug, tool, search }: { slug: string; tool: string; se
   const occurrences = (alignments.data as { key: string; body: { source: string[]; target: string[]; links: { id: string; source: { start: number; end: number }[]; target: { start: number; end: number }[] }[] }[] }[])
     .flatMap(({ key, body }) => body.flatMap(item => item.links.map(link => ({ id: `${key}:${link.id}`, term: words(item.source, link.source), rendering: words(item.target, link.target), ref: key.replace(".", " ").replace(".", ":") }))));
   const consistency = checkTranslationConsistency(occurrences).findings.map(finding => ({ term: finding.term, renderings: finding.renderings.map(group => ({ form: group.form, refs: group.refs })) }));
-  const input: ChecksInput = { verses: loaded.verses.map(({ label, original, base, translation, edited }) => ({ label, original: Boolean(original.trim()), base, translation, edited })), terms, consistency, rules: glossary.body.length + style.body.length, language: loaded.language };
-  return <><PassagePicker books={books} book={book.slug} chapter={chapter} /><ChecksReport input={input} title={`${title} ${chapter}`} editorHref={`/projects/${encodeURIComponent(slug)}/commentary/${book.slug}/${chapter}`} /></>;
+  const text = checkTranslationText(loaded.verses.map(({ number, label, omitted, base, fromSelected, translation, edited }) => ({ chapter, number, label, omitted, base, fromSelected, ...(edited ? { own: translation } : {}) })));
+  const input: ChecksInput = { text, verses: loaded.verses.map(({ label, base, translation, edited }) => ({ label, base, translation, edited })), terms, consistency, rules: glossary.body.length + style.body.length, language: loaded.language };
+  return <><ChecksScope path={checksPath} book={book.slug} /><PassagePicker books={books} book={book.slug} chapter={chapter} /><ChecksReport input={input} place={place} title={`${bookTitle} ${chapter}`} editorHref={`/projects/${encodeURIComponent(slug)}/commentary/${book.slug}/${chapter}`} /></>;
 }

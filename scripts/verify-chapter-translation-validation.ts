@@ -1,4 +1,5 @@
 // Claude (#185): synthetic tests for the read-only single-chapter translation check.
+import "./verify-translation-text-check";
 import { checkChapterTranslations, loadChapterTranslationCheck, type ChapterCheckDb, type ChapterVerse, type TranslationRow } from "../lib/chapter-translation-validation";
 
 function assert(condition: boolean, message: string): asserts condition {

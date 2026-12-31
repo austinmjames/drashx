@@ -82,6 +82,7 @@ export function glossaryProblem(issue: GlossaryIssue): string {
   const messages: Partial<Record<GlossaryIssue["code"], string>> = {
     "invalid-term": "Enter a term of up to 200 characters.", "invalid-translation": "Enter a translation of up to 500 characters.",
     "invalid-context": "Shorten the context to 200 characters.", "invalid-locale": "Choose a language.", "too-many-entries": "This list is full.",
+    "invalid-note": "Shorten the note to 2,000 characters.", "invalid-tags": "Use up to 10 tags of up to 40 characters each.",
   };
   return messages[issue.code] ?? (/duplicate|conflict/u.test(issue.code) ? "This term is already in the glossary for that language and context." : "Check this term.");
 }

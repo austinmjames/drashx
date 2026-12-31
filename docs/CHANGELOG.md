@@ -4,6 +4,12 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Project glossary notes and tags
+Glossary terms can carry a note and tags, and search covers terms without vowel points, translations, notes and tags. Closing the form returns the keyboard to the button that opened it, in the glossary, style guide and sources. Readers see terms without edit controls. The tool stays behind the project tools switch (AUS-336, #184).
+
+### Missing text checks
+Translation checks now list verses saved with no text, verses with no translation, and places where a project does not line up with its base edition, for one chapter or a whole book. Each verse is a link straight to it in the editor. Checking never changes text, and the tool stays behind the project tools switch (AUS-335, #185).
+
 ### Article references and footnotes
 Articles can now link to another article in the project from the caret, with the same icon-only Insert article reference and Add footnote tools as commentary. Footnote numbers in an article lead to the note and back. Titles refresh on save, a deleted article is named before saving, and PDF, Word and EPUB keep the words without a private link. Needs migration `20261231121000_article_references.sql` after the article tables migration (AUS-334, #285).
 
