@@ -459,7 +459,8 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
             </div>
           </aside>
         )}
-        <dialog ref={sheet} aria-labelledby={title} onClose={event=>{if(event.target===event.currentTarget)onSheetClose();}} onCancel={event=>{if(event.target!==event.currentTarget)return;/* a menu inside the sheet closes only itself */event.preventDefault();if(study)setOpened(null);else void closeSheet();}}
+        {/* Named here: the full-screen editor hides the heading, which would take the name with it. */}
+        <dialog ref={sheet} aria-label={heading} onClose={event=>{if(event.target===event.currentTarget)onSheetClose();}} onCancel={event=>{if(event.target!==event.currentTarget)return;/* a menu inside the sheet closes only itself */event.preventDefault();if(study)setOpened(null);else void closeSheet();}}
           onClick={event=>{if(event.target===event.currentTarget)void closeSheet();}}
           className="studio-commentary-surface studio-commentary-sheet fixed inset-x-0 mx-auto my-0 max-h-none w-full max-w-160 overflow-y-auto overscroll-contain rounded-t-3xl bg-md-dialog p-0 text-fg-primary shadow-xl backdrop:bg-scrim/45 md:hidden" data-sheet-stop={stop} onFocus={event=>{if(event.target.matches("textarea,[contenteditable=true],input:not([type=checkbox],[type=radio])"))setWriting(true);}}>
           {mobile && <div className="grid min-h-full grid-cols-1 content-start gap-2">
