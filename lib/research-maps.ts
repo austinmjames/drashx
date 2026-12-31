@@ -4,6 +4,9 @@ export type ArchaeologyPhase={startYear:number;endYear:number;dateCertainty:stri
 export type ArchaeologyEvidence={coordinateSource:{license:string;url:string;statement:string};phases:ArchaeologyPhase[]};
 export type MapRegion={id:string;label:string;bounds:number[];width:number;height:number;paths:string[];lakes:string[];rivers:string[];waterNames:string[]};
 export type MapPlace={id:string;name:string;description:string|null;aliases:string[];referenceCount:number;locations:PlaceLocation[];associationCount:number;geographyId:string|null;geographySlug:string|null;supplemental:boolean; archaeology?:ArchaeologyEvidence};
+export type MapCatalog={places:MapPlace[];regions:MapRegion[]};
+/** Places on one page of the map list. */
+export const mapPageSize=16;
 export const naturalEarthSource={title:"Natural Earth 1:50m physical geography",version:"ca96624a56bd078437bca8184e78163e5039ad19",attribution:"Made with Natural Earth",license:"Public domain",rightsEvidence:"https://www.naturalearthdata.com/about/terms-of-use/",url:"https://github.com/nvkelso/natural-earth-vector/blob/ca96624a56bd078437bca8184e78163e5039ad19/geojson/ne_50m_land.geojson"};
 export const jerusalemCoordinateSource="https://www.wikidata.org/w/index.php?title=Q213274&oldid=2585320642";
 // OpenBible a15257a explicitly associates m66c5b8 (the Old City article).

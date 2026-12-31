@@ -2,9 +2,10 @@
 import { FormLock } from "@/app/components/form-lock";
 import { SearchField } from "@/app/components/search-field";
 import { IconAction } from "@/app/components/icon-action";
+import { infoPillClass } from "@/app/components/neutral-pill";
 import { inputClass as input, fieldClass } from "@/app/components/form-field";
 import { Copy, Pencil, Trash2 } from "lucide-react";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { AddAction, actionButtonClass } from "@/app/components/action-button";
 import { showActionToast } from "@/app/components/action-toast";
@@ -13,7 +14,7 @@ import { StatusNotice } from "@/app/components/status-notice";
 import { citationSearchKey } from "@/lib/citation-picker";
 import type { CitationStyle } from "@/lib/citation-formatting";
 import { CITATION_LIMITS, missingCitationFields, type CitationKind, type CitationRecord } from "@/lib/citation-records";
-import type { GlossaryEntry } from "@/lib/glossary-entries";
+import { GLOSSARY_NOTE_LIMIT, splitTags, type GlossaryEntry } from "@/lib/glossary-entries";
 import { languageName, normalizeDocument, TERM_LANGUAGES, textDirection, type DocumentBodies, type ProjectDocument } from "@/lib/project-tools";
 import { BIBLIOGRAPHY_STYLES, formatSources } from "@/lib/source-formatting";
 import type { StyleGuideEntry } from "@/lib/style-guide-entries";
@@ -47,6 +48,8 @@ function fieldsFor(kind: Kind, values: Values): Field[] {
     { key: "term", label: "Original term", max: 200, required: true },
     { key: "translation", label: "Translation", help: "Separate accepted alternatives with semicolons.", max: 500, required: true },
     { key: "context", label: "Context", help: "Where this meaning applies, if it has more than one.", max: 200 },
+    { key: "tags", label: "Tags", help: "Separate tags with commas.", max: 500 },
+    { key: "note", label: "Note", max: GLOSSARY_NOTE_LIMIT, long: true },
   ];
   return [
     { key: "term", label: "Term", max: 200, required: true }, { key: "rendering", label: "Rendering", help: "Separate accepted alternatives with semicolons.", max: 500, required: true },
@@ -55,15 +58,20 @@ function fieldsFor(kind: Kind, values: Values): Field[] {
 }
 function toValues(kind: Kind, entry: Entry | null): Values {
   if (!entry) return kind === "sources" ? { kind: "book" } : kind === "glossary" ? { locale: "he", caseRule: "ignore" } : { language: "he" };
-  return Object.fromEntries(Object.entries(entry).flatMap(([key, value]) => value === null || value === undefined ? [] : [[key, Array.isArray(value) ? value.join("\n") : String(value)]]));
+  return Object.fromEntries(Object.entries(entry).flatMap(([key, value]) => value === null || value === undefined ? [] : [[key, Array.isArray(value) ? value.join(key === "tags" ? ", " : "\n") : String(value)]]));
 }
 function toEntry(kind: Kind, values: Values, id: string): Record<string, unknown> {
   const kept = Object.fromEntries(fieldsFor(kind, values).flatMap(({ key }) => values[key]?.trim() ? [[key, values[key]]] : [])) as Record<string, unknown>;
   if (kind === "sources") return { ...kept, kind: values.kind, authors: (values.authors ?? "").split("\n").map(name => name.trim()).filter(Boolean) };
-  if (kind === "glossary") return { term: "", translation: "", ...kept, id, locale: values.locale, caseRule: values.caseRule };
+  if (kind === "glossary") return { term: "", translation: "", ...kept, id, locale: values.locale, caseRule: values.caseRule, tags: splitTags(values.tags ?? "") };
   return { term: "", rendering: "", ...kept, language: values.language };
 }
-const searchText = (entry: Entry) => citationSearchKey(Object.values(entry).flat().join("\n"));
+/** What a person can see, so a search never matches an id or a language code. */
+const searchText = (entry: Entry) => {
+  const { locale, language, ...rest } = entry as Record<string, unknown>;
+  const words = Object.entries(rest).flatMap(([key, value]) => key === "id" || key === "caseRule" ? [] : value);
+  return citationSearchKey([...words, ...[locale, language].flatMap(code => typeof code === "string" ? languageName(code) : [])].join("\n"));
+};
 
 export function DocumentList({ project, kind, initial }: { project: number; kind: Kind; initial: ProjectDocument<DocumentBodies[Kind]> }) {
   const [saved, setSaved] = useState({ body: initial.body as Entry[], revision: initial.revision });
@@ -71,7 +79,16 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
   const [query, setQuery] = useState(""), [style, setStyle] = useState<CitationStyle>("author-date");
   const [pending, setPending] = useState(false), [error, setError] = useState("");
   const { confirm, confirmationDialog } = useActionConfirmation();
-  const addButton = useRef<HTMLButtonElement>(null), words = labels[kind];
+  const addButton = useRef<HTMLButtonElement>(null), list = useRef<HTMLElement>(null), words = labels[kind];
+  // When the form closes, the keyboard goes back to the button that opened it.
+  const opener = useRef<number | null | undefined>(undefined);
+  useEffect(() => {
+    if (editing) { opener.current = editing.index; return; }
+    if (opener.current === undefined) return;
+    const edit = opener.current === null ? null : list.current?.querySelector<HTMLElement>(`[data-edit-item="${opener.current}"]`);
+    opener.current = undefined;
+    (edit ?? addButton.current)?.focus({ preventScroll: true });
+  }, [editing]);
   const formatted = useMemo(() => kind === "sources" ? formatSources(saved.body as CitationRecord[], style) : [], [kind, saved.body, style]);
   const order = kind === "sources" ? formatted.map(row => saved.body.indexOf(row.source)) : saved.body.map((_, i) => i);
   const wanted = citationSearchKey(query).split(" ").filter(Boolean);
@@ -93,7 +110,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
     const existing = editing.index === null ? null : saved.body[editing.index];
     const entry = toEntry(kind, editing.values, (existing as GlossaryEntry | null)?.id ?? crypto.randomUUID());
     const next = editing.index === null ? [...saved.body, entry] : saved.body.map((item, i) => i === editing.index ? entry : item);
-    if (await save(next, `${words.one[0].toUpperCase()}${words.one.slice(1)} saved.`)) { setEditing(null); requestAnimationFrame(() => addButton.current?.focus({ preventScroll: true })); }
+    if (await save(next, `${words.one[0].toUpperCase()}${words.one.slice(1)} saved.`)) setEditing(null);
   }
   async function remove(index: number, name: string) {
     if (await confirm({ title: `Delete this ${words.one}?`, description: name, action: `Delete ${words.one}`, destructive: true }) && await save(saved.body.filter((_, i) => i !== index), `${words.one[0].toUpperCase()}${words.one.slice(1)} deleted.`)) addButton.current?.focus({ preventScroll: true });
@@ -127,11 +144,11 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
   </form>;
 
   const actions = (index: number, name: string) => initial.canEdit && <div className="flex shrink-0">
-    <button type="button" className={actionButtonClass("quiet", true)} aria-label={`Edit ${name}`} title={`Edit ${words.one}`} disabled={pending} onClick={() => { setError(""); setEditing({ index, values: toValues(kind, saved.body[index]) }); }}><Pencil aria-hidden="true" className="size-4" /></button>
+    <button type="button" className={actionButtonClass("quiet", true)} data-edit-item={index} aria-label={`Edit ${name}`} title={`Edit ${words.one}`} disabled={pending} onClick={() => { setError(""); setEditing({ index, values: toValues(kind, saved.body[index]) }); }}><Pencil aria-hidden="true" className="size-4" /></button>
     <button type="button" className={actionButtonClass("quiet", true)} aria-label={`Delete ${name}`} title={`Delete ${words.one}`} disabled={pending} onClick={() => void remove(index, name)}><Trash2 aria-hidden="true" className="size-4" /></button>
   </div>;
 
-  return <section aria-label={`Project ${words.one}s`} className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
+  return <section ref={list} aria-label={`Project ${words.one}s`} className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
     {confirmationDialog}
     <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
       {kind === "sources" && saved.body.length > 0 ? <div className={`${fieldClass} w-52 max-w-full`}><span>Citation style</span><SelectMenu fullWidth label="Citation style" value={style} options={BIBLIOGRAPHY_STYLES} onChange={setStyle} /></div> : <p className="text-sm text-fg-secondary">{saved.body.length ? `${saved.body.length} ${words.one}${saved.body.length === 1 ? "" : "s"}` : words.empty}</p>}
@@ -139,7 +156,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
     </div>
     {editing?.index === null && form}
     {!editing && error && <StatusNotice tone="error">{error}</StatusNotice>}
-    {saved.body.length > 8 && <SearchField live label={words.search} value={query} onChange={event => setQuery(event.target.value)} />}
+    {saved.body.length > (kind === "glossary" ? 1 : 8) && <SearchField live label={words.search} value={query} onChange={event => setQuery(event.target.value)} />}
     {saved.body.length > 0 && !shown.length && <p role="status" className="text-sm text-fg-secondary">Nothing matches your search.</p>}
     {shown.length > 0 && <ul className="min-w-0 divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">
       {shown.map(index => {
@@ -153,11 +170,12 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
             <div className="ms-auto flex shrink-0"><button type="button" className={actionButtonClass("quiet", true)} aria-label={`Copy citation for ${row.source.title}`} title="Copy citation" onClick={() => void copy(row.inText, "Citation copied.")}><Copy aria-hidden="true" className="size-4" /></button>{actions(index, row.source.title)}</div>
           </li>;
         }
-        const term = saved.body[index] as GlossaryEntry | StyleGuideEntry, lang = "locale" in term ? term.locale : term.language, extra = "locale" in term ? [term.context, term.caseRule === "exact" && "Capital letters must match"] : [term.example, term.note];
+        const term = saved.body[index] as GlossaryEntry | StyleGuideEntry, lang = "locale" in term ? term.locale : term.language, tags = "locale" in term ? term.tags ?? [] : [], extra = "locale" in term ? [term.context, term.note, term.caseRule === "exact" && "Capital letters must match"] : [term.example, term.note];
         return <li key={index} className="flex min-w-0 items-start gap-2 px-4 py-2">
           <div className="min-w-0 flex-1 py-2 wrap-anywhere"><p><bdi lang={lang} dir={textDirection(lang)} className="font-semibold">{term.term}</bdi> <span className="text-xs text-fg-secondary">{languageName(lang)}</span></p>
             <p dir="auto">{"translation" in term ? term.translation : term.rendering}</p>
-            {extra.filter(Boolean).map(line => <p key={String(line)} dir="auto" className="text-sm whitespace-pre-wrap text-fg-secondary">{line}</p>)}</div>
+            {extra.filter(Boolean).map(line => <p key={String(line)} dir="auto" className="text-sm whitespace-pre-wrap text-fg-secondary">{line}</p>)}
+            {tags.length > 0 && <ul aria-label="Tags" className="mt-1 flex min-w-0 flex-wrap gap-1">{tags.map(tag => <li key={tag} className={infoPillClass}><bdi className="min-w-0 wrap-anywhere">{tag}</bdi></li>)}</ul>}</div>
           {actions(index, term.term)}
         </li>;
       })}

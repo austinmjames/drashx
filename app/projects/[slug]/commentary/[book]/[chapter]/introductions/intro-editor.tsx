@@ -23,6 +23,9 @@ import { numberedArticleEditorDocument } from "@/lib/manuscript-footnotes";
 import { FootnoteReference,replaceFootnoteDocument } from "@/app/components/manuscript-footnote-node";
 import { footnotePlainText } from "@/lib/footnote-format";
 import { CitationInsert, type ProjectSources } from "@/app/components/citation-insert";
+import { ArticleReferenceNode } from "@/app/components/article-reference-node";
+import { ArticleReferencePicker } from "../article-reference-picker";
+import type { findCommentaryArticles } from "../article-reference-actions";
 import { ManuscriptFootnoteControls } from "@/app/components/manuscript-footnote-controls";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import {commentaryDraftStorage} from "@/lib/commentary-draft";
@@ -36,10 +39,11 @@ const StyledNumbers = OrderedList.extend({
     } };
   },
 });
-const extensions = [StarterKit.configure({document:false, heading:{ levels:[2,3] }, orderedList:false, blockquote:false, code:false, codeBlock:false, link:false, strike:false, horizontalRule:false}), StyledNumbers, FootnoteReference, ArticleTables, ParagraphDirection];
+const extensions = [StarterKit.configure({document:false, heading:{ levels:[2,3] }, orderedList:false, blockquote:false, code:false, codeBlock:false, link:false, strike:false, horizontalRule:false}), StyledNumbers, FootnoteReference, ArticleReferenceNode, ArticleTables, ParagraphDirection];
 type Result = { error?: string; href?: string };
+export type SearchArticles = (query: string) => ReturnType<typeof findCommentaryArticles>;
 
-export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGACY_ARTICLE_LIMIT, savedCount=0, revision, draftScope, sources, cancelHref, save, onCancel, onSaved }: { title: string; hideTitle?: boolean; document?: IntroNode;planLimit?:number;savedCount?:number;revision?:string;sources?:ProjectSources;draftScope?:ArticleDraftScope;cancelHref?:string; save: (d:FormData)=>Promise<Result>; onCancel?:()=>void; onSaved?:()=>void }) {
+export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGACY_ARTICLE_LIMIT, savedCount=0, revision, draftScope, sources, searchArticles, cancelHref, save, onCancel, onSaved }: { title: string; hideTitle?: boolean; document?: IntroNode;planLimit?:number;savedCount?:number;revision?:string;sources?:ProjectSources;searchArticles?:SearchArticles;draftScope?:ArticleDraftScope;cancelHref?:string; save: (d:FormData)=>Promise<Result>; onCancel?:()=>void; onSaved?:()=>void }) {
   const router = useRouter();
   const label = useId();
   const [pending, transition] = useTransition();
@@ -49,6 +53,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
   const [localScope]=useState(draftScope);
   const [draftReady,setDraftReady]=useState(!localScope),[recovered,setRecovered]=useState<ArticleDraft|null>(null),[showOlder,setShowOlder]=useState(false);
   const [draftUnavailable,setDraftUnavailable]=useState(false),[mayHaveSaved,setMayHaveSaved]=useState(false);
+  const referenceSelection=useRef<{from:number;to:number}|null>(null);
   const closed=useRef(false),submitting=useRef(false),recovery=useRef<HTMLDivElement>(null);
   const {confirm,confirmationDialog}=useActionConfirmation();
   const [draftTitle,setDraftTitle]=useState(title);
@@ -167,6 +172,9 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
         {editor&&<ArticleTableMenu editor={editor} disabled={pending}/>}
         {button}
         {editor&&sources&&<CitationInsert editor={editor} sources={sources}/>}
+        {editor&&searchArticles&&<ArticleReferencePicker search={searchArticles}
+          prepare={()=>{const {from,to}=editor.state.selection;referenceSelection.current={from,to};}}
+          insert={reference=>{editor.chain().focus().insertContentAt(referenceSelection.current??editor.state.selection,[{type:"articleReference",attrs:reference},{type:"text",text:" "}]).run();}}/>}
       </EditorToolbar>
       <EditorContent editor={editor} className="min-w-0 w-full max-w-full"/>
       {list&&<div className="px-3 pb-3">{list}</div>}

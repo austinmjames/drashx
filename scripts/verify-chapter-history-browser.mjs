@@ -12,6 +12,7 @@ import { once } from "node:events";
 import { setTimeout as sleep } from "node:timers/promises";
 import bundled from "@sparticuz/chromium";
 import { chromium } from "playwright-core";
+import { readMenuValue, selectMenuValue } from "./select-menu-test-helper.mjs";
 
 const accounts={
   "10000000-0000-4000-8000-000000000001":"Judaism",
@@ -26,15 +27,16 @@ function session(id){
   return "base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:id,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user:makeUser(id)});
 }
 
-const lists=[],restores=[];let toolsOn=true;
+const lists=[],restores=[];let slow=0;let toolsOn=true;
 const doc=text=>({type:"doc",content:[{type:"paragraph",content:[{type:"text",text}]}]});
 const words=(body,extra={})=>({title:null,body,document:doc(body),style:"note",end:null,notes:[],...extra});
 // What each entry says now, and its earlier versions, newest first.
 const entry={commentary:words("The opening word is בְּרֵאשִׁית and the day of the LORD."),translation:{body:"I will pour out my spirit",edition:"standard",notes:[]},article:{title:"On the Day",body:"Essay text",document:doc("Essay text")}};
 const seen=kind=>createHash("md5").update(JSON.stringify(entry[kind])).digest("hex");
 const revisions=[];
-function add(kind,entityId,chapter,content,by,verse=null){revisions.unshift({id:revisions.length+1,kind,entityId,chapter,content,title:kind==="article"?entry.article.title:"",replacedAt:"2026-12-2"+Math.min(9,revisions.length)+"T10:00:00Z",replacedBy:by,canRestore:kind!=="translation",reference:{slug:"joel",title:"Joel",chapter,verse}});}
+function add(kind,entityId,chapter,content,by,verse=null){revisions.unshift({id:revisions.length+1,kind,entityId,chapter,content,title:kind==="article"?entry.article.title:"",replacedAt:"2026-12-2"+Math.min(9,revisions.length)+"T10:"+String(revisions.length%60).padStart(2,"0")+":00Z",replacedBy:by,canRestore:kind!=="translation",reference:{slug:"joel",title:"Joel",chapter,verse}});}
 for(let i=0;i<32;i++)add("translation",201,2,{body:"Older "+i,edition:"standard",notes:[]},christian,"1");
+add("translation",301,3,{body:"I shall pour out יְהוָה and λόγος",edition:"standard",notes:[]},christian,"1");
 add("article",18,3,{title:"The Day",body:"Essay text",document:doc("Essay text")},christian);
 add("translation",301,3,{body:"I will pour my spirit",edition:"standard",notes:[{sort_order:1,body:"Or: breath"}]},"99999999-0000-4000-8000-000000000001","1");
 add("commentary",22,3,words("The first word is רֵאשִׁית and the day of the LORD.",{notes:[{sort_order:1,body:"See Amos 5:18."}]}),christian,"1");
@@ -82,11 +84,11 @@ const api=createServer(async(req,res)=>{
     case "project_tools_available": return send(authorized&&toolsOn);
     case "studio_member_names": return send([{user_id:jewish,display_name:"Miriam Cohen"},{user_id:christian,display_name:"Daniel Price"}]);
     case "list_project_revisions": {
-      const {p_before,p_chapter}=await input();lists.push({id,p_chapter});
-      return send(role==="owner"?revisions.filter(x=>(!p_before||x.id<p_before)&&(p_chapter===null||x.chapter===p_chapter)).slice(0,30).map(({content:_c,chapter:_h,...item})=>item):null);
+      const {p_before,p_chapter=null,p_kind,p_entity}=await input();if(!p_kind)lists.push({id,p_chapter});
+      return send(role==="owner"?revisions.filter(x=>(!p_before||x.id<p_before)&&(p_chapter===null||x.chapter===p_chapter)&&(!p_kind||x.kind===p_kind&&x.entityId===p_entity)).slice(0,30).map(({content:_c,chapter:_h,...item})=>item):null);
     }
     case "read_project_revision": {
-      const {p_revision}=await input(),row=revisions.find(x=>x.id===p_revision);
+      const {p_revision}=await input();if(p_revision===slow)await sleep(900);const row=revisions.find(x=>x.id===p_revision);
       return send(role==="owner"&&row?{kind:row.kind,entityId:row.entityId,content:row.content,current:entry[row.kind],seen:seen(row.kind)}:null);
     }
     case "restore_commentary_wording": {
@@ -144,7 +146,27 @@ try{
   // A verse translation this person may not edit is readable but offers no restore.
   const verse=rows.filter({hasText:"Translation, changed"}).first();await verse.locator("summary").click();
   await verse.getByText("You can’t edit this, so you can’t restore it.").waitFor();assert.equal(await verse.getByRole("button",{name:"Restore version"}).count(),0);
-  const essay=rows.filter({hasText:"Article, changed"}).first();await essay.locator("summary").click();await essay.getByRole("heading",{name:"Title"}).waitFor();
+  // Two saved versions of the same verse, the earlier one first, whichever row is open.
+  const pick=verse.getByRole("combobox",{name:"Compare with"});assert.equal(await readMenuValue(pick),"current");assert((await pick.boundingBox()).height>=44);
+  const ids=revisions.filter(x=>x.entityId===301).map(x=>x.id);assert.equal(ids.length,2);
+  await selectMenuValue(pick,String(ids[1]));await verse.getByRole("heading",{name:/^What changed between Dec .* and Dec /}).waitFor();
+  const words2=()=>verse.locator("p[dir=auto]").first().evaluate(p=>({removed:[...p.querySelectorAll("del")].map(x=>x.textContent).join(" "),added:[...p.querySelectorAll("ins")].map(x=>x.textContent).join(" ")}));
+  let shown=await words2();assert.match(shown.removed,/\[removed\] .*shall/);assert.match(shown.removed,/λόγος/);assert.match(shown.added,/\[added\] .*spirit/);
+  assert.equal(await verse.getByRole("button",{name:"Restore version"}).count(),0);await fits(page);
+  if(shots)await verse.screenshot({path:`${shots}/history-versions-${width}.png`});
+  const twin=rows.filter({hasText:"Translation, changed"}).last();await twin.locator("summary").click();const second=twin.getByRole("combobox",{name:"Compare with"});await second.waitFor();
+  await selectMenuValue(second,String(ids[0]));await twin.getByRole("heading",{name:/^What changed between/}).waitFor();
+  assert.equal(await twin.locator("p[dir=auto]").first().innerText(),await verse.locator("p[dir=auto]").first().innerText(),"The same two versions read the same from either row");
+  await page.evaluate(()=>document.documentElement.dir="rtl");await page.waitForTimeout(200);await fits(page);await page.evaluate(()=>document.documentElement.removeAttribute("dir"));
+  // Choosing again before the first answer arrives shows only the last choice.
+  slow=ids[1];await selectMenuValue(pick,"current");await selectMenuValue(pick,String(ids[1]));await selectMenuValue(pick,"current");
+  await verse.getByRole("heading",{name:"What changed since this version"}).waitFor();await page.waitForTimeout(2200);slow=0;
+  assert.equal(await verse.getByRole("heading",{name:/between/}).count(),0);await verse.getByText("You can’t edit this, so you can’t restore it.").waitFor();
+  // A version removed meanwhile is reported, and the current wording can still be chosen.
+  const gone=revisions.splice(revisions.findIndex(x=>x.id===ids[1]),1)[0];await selectMenuValue(pick,String(ids[1]));await verse.getByText("One of these versions is no longer available.").waitFor();
+  await selectMenuValue(pick,"current");await verse.locator("ins").first().waitFor();
+  revisions.push(gone);revisions.sort((a,b)=>b.id-a.id);
+  const essay=rows.filter({hasText:"Article, changed"}).first();await essay.locator("summary").click();await essay.getByRole("heading",{name:"Title"}).waitFor();assert.equal(await essay.getByRole("combobox").count(),0,"Nothing else to compare with");
   await fits(page);
   if(shots)await page.screenshot({path:`${shots}/history-chapter-${width}.png`,fullPage:true});
   // Someone saves while the comparison is open: nothing is replaced, and the newer wording is shown.
@@ -190,4 +212,23 @@ try{
   const before=lists.length;await page.goto(history);assert.equal(lists.length,before);await c.close();
  }
  console.log("Viewers and switched-off projects have no history PASS");
+ // With several chapters on the page, every verse action says which passage it is for (#223).
+ toolsOn=true;
+ for(const width of [390,1280]){
+  const {c,page,errors}=await open(width,jewish);await page.goto(root+"/commentary/joel/3");
+  await page.locator('[data-reader-chapter][data-chapter="2"]').waitFor();await page.waitForTimeout(600);
+  const names=await page.evaluate(()=>[...document.querySelectorAll("main button,main a[href]")].filter(el=>el.checkVisibility()).map(el=>el.getAttribute("aria-label")??"").filter(name=>/verse|\d+:\d+|^(Open commentary|Edit translation|Permalink|Save passage)/i.test(name)));
+  for(const action of ["Open commentary for","Edit translation for"])for(const verse of ["Joel 2:1","Joel 3:1"])assert.equal(names.filter(name=>name===`${action} ${verse}`).length,1,`${action} ${verse}`);
+  assert.deepEqual(names.filter(name=>/^(Open commentary|Edit translation|Permalink|Save passage)/.test(name)&&!/Joel \d+:\d+/.test(name)),[],"no action without its passage");
+  assert.equal(new Set(names).size,names.length,"no two actions share a name");
+  await page.getByRole("button",{name:"Open commentary for Joel 3:2",exact:true}).click();
+  const panel=width<768?page.getByRole("dialog",{name:"Commentary",exact:true}):page.getByRole("complementary",{name:"Commentary panel"});await panel.waitFor();
+  await panel.getByRole("heading",{name:"Joel 3:2",exact:true}).waitFor();
+  await panel.getByRole("button",{name:/^Add commentary/}).first().click();
+  // The dialog keeps its name once the editor fills the phone, and the editor is described by its passage.
+  const editor=panel.getByRole("region",{name:"Add commentary editor"});await editor.waitFor();
+  assert.match(await editor.evaluate(el=>document.getElementById(el.getAttribute("aria-describedby")).textContent),/^Joel 3:2/);
+  assert.deepEqual(errors,[]);await c.close();
+ }
+ console.log("Verse actions and the commentary editor name their passage across chapters PASS");
 }finally{await browser?.close();app.kill();api.close();}

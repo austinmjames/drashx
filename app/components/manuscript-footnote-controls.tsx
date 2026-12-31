@@ -1,5 +1,6 @@
 "use client";
 
+import { actionButtonClass } from "@/app/components/action-button";
 import { StatusLine } from "@/app/components/status-line";
 import { EditorFooter, EditorToolbar, editorCardClass, editorTextClass, editorToolClass } from "./editor-chrome";
 import { semanticIcons } from "./semantic-icons";
@@ -19,7 +20,7 @@ import { footnoteEntries, newFootnoteKey } from "./manuscript-footnote-node";
 import { footnoteBodyLimit, footnoteLimit, footnoteNode, readFootnoteBody, removeConfirmedUnlinkedFootnote, type UnlinkedFootnote } from "@/lib/manuscript-footnotes";
 
 type Target = { insertAt: number } | { key: string } | { unlinked: number };
-const listIcon = "inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50";
+const listIcon = actionButtonClass("quiet", true);
 type Unlinked = UnlinkedFootnote;
 const footnoteExtensions = [StarterKit.configure({
   blockquote:false,bold:false,bulletList:false,code:false,codeBlock:false,heading:false,

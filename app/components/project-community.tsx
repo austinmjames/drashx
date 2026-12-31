@@ -47,7 +47,7 @@ export async function ProjectLatestUpdate({projectId,canManage,publicPath}:{proj
   <time dateTime={entry.updated_at} className="text-xs text-fg-secondary">{new Intl.DateTimeFormat('en',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(entry.updated_at))}</time>
   <p dir="auto" className="line-clamp-3 whitespace-pre-wrap wrap-anywhere text-sm text-fg-secondary">{entry.body}</p></>
   {managed&&<ProjectUpdateManagementLink/>}
-  {!managed&&approved&&entry&&publicPath&&<PendingRouteLink href={publicPath+"#announcement-"+entry.id} className={actionButtonClass("quiet")+" w-fit"}>Read update</PendingRouteLink>}
+  {!managed&&approved&&entry&&publicPath&&<PendingRouteLink href={publicPath+"#announcement-"+entry.id} className={actionButtonClass("quiet")+" -ms-4 w-fit"}>Read update</PendingRouteLink>}
  </aside>;
 }
 export async function ProjectAnnouncementManager({projectId,slug}:{projectId:number;slug:string}){

@@ -1,11 +1,12 @@
 import { ARTICLE_DOCUMENT_BYTES,PRO_ARTICLE_LIMIT,articleCharacterCount } from "./article-length";
 import { validTable } from "./article-table";
+import { parseArticleReference } from "./article-reference";
 import { footnoteLimit, footnoteNode, readFootnoteBody } from "./manuscript-footnotes";
 
 export type IntroNode = {
   type: string;
   text?: string;
-  attrs?: { number?: number; body?: string; level?: number; start?: number; listStyle?: "decimal" | "lower-alpha" | "upper-alpha" };
+  attrs?: { articleId?: number; label?: string; number?: number; body?: string; level?: number; start?: number; listStyle?: "decimal" | "lower-alpha" | "upper-alpha" };
   marks?: { type: string }[];
   content?: IntroNode[];
 };
@@ -15,7 +16,7 @@ const marks = new Set(["bold", "italic", "underline"]);
 
 export type IntroDocumentResult={ok:true;document:IntroNode;body:string;count:number}|{ok:false;reason:"payload"|"invalid"|"empty"|"length"};
 export function introDocumentText(n:IntroNode):string {
- return n.type==="text"?n.text??"":n.type==="hardBreak"?"\n":(n.content??[]).map(introDocumentText).join(n.type==="paragraph"||n.type==="heading"?"":"\n");
+ return n.type==="text"?n.text??"":n.type==="articleReference"?n.attrs?.label??"":n.type==="hardBreak"?"\n":(n.content??[]).map(introDocumentText).join(n.type==="paragraph"||n.type==="heading"?"":"\n");
 }
 function inspectIntroDocumentInternal(raw: string, allowDraft=false):IntroDocumentResult {
   if (raw.length > ARTICLE_DOCUMENT_BYTES||new TextEncoder().encode(raw).byteLength>ARTICLE_DOCUMENT_BYTES) return {ok:false,reason:"payload"};
@@ -30,12 +31,17 @@ function inspectIntroDocumentInternal(raw: string, allowDraft=false):IntroDocume
       : parent === "table" ? ["tableRow"]
       : parent === "tableRow" ? ["tableHeader", "tableCell"]
       : parent === "tableHeader" || parent === "tableCell" ? ["paragraph"]
-      : ["text", "hardBreak", footnoteNode];
+      : ["text", "hardBreak", footnoteNode, "articleReference"];
     if (!expected.includes(node.type)) throw new Error("Invalid block");
     if (node.type === footnoteNode) {
       const body = readFootnoteBody(node.attrs?.body);
       if (!body || ++noteNumber > footnoteLimit) throw new Error("Invalid article footnote");
       return { type:footnoteNode, attrs:{number:noteNumber,body} };
+    }
+    if (node.type === "articleReference") {
+      const attrs = parseArticleReference(node.attrs);
+      if (!attrs) throw new Error("Invalid article reference");
+      return { type: "articleReference", attrs };
     }
     if (node.type === "text") {
       if (typeof node.text !== "string" || !node.text) throw new Error("Invalid text");
