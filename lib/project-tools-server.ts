@@ -2,8 +2,9 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import {readProjectDxtBaseChapter} from "./project-dxt-base";
 import { bundledEdition } from "./bundled-translation-editions";
 import { parseDocument, readingLanguage, type DocumentBodies, type DocumentKind, type ProjectDocument } from "./project-tools";
-import { readProjectTranslationSettings, standardTranslationSlug, workingTranslation } from "./project-translation-base";
+import { type ProjectTranslationBase, readProjectTranslationSettings, standardTranslationSlug, workingTranslation } from "./project-translation-base";
 import { findCatalogBook } from "./scripture";
+import type { TextCheckVerse } from "./translation-text-check";
 
 type DB = SupabaseClient;
 /** The database decides. A missing migration, a switched-off feature and a nonmember all read as "off". */
@@ -17,9 +18,9 @@ export async function readProjectDocument<K extends DocumentKind>(db: DB, projec
   return error ? null : parseDocument(kind, data);
 }
 
-export type ToolVerse = { id: number; osis: string; label: string; original: string; base: string; translation: string; edited: boolean; lemmas: string[] };
-export type ToolChapter = { language: string; verses: ToolVerse[] };
-type Row = { id: number; osis_id: string; number: number; suffix: string; original_text: string; verse_translations: { translation_id: number; body: string }[] };
+export type ToolVerse = { id: number; osis: string; label: string; number: number; original: string; base: string; translation: string; edited: boolean; lemmas: string[]; omitted: boolean; fromSelected: boolean };
+export type ToolChapter = { language: string; edition: ProjectTranslationBase; verses: ToolVerse[] };
+type Row = { id: number; osis_id: string; number: number; suffix: string; omitted_in_base: boolean; original_text: string; verse_translations: { translation_id: number; body: string }[] };
 
 /** One chapter as the project shows it, beside the base text it started from. */
 export async function loadToolChapter(db: DB, project: number, book: { id: number; slug: string; language: string }, chapter: number, withLemmas: boolean): Promise<ToolChapter | null> {
@@ -27,7 +28,7 @@ export async function loadToolChapter(db: DB, project: number, book: { id: numbe
   if (found.error || !found.data) return null;
   const catalog = findCatalogBook(book.slug);
   const [verses, settings, standard] = await Promise.all([
-    db.from("verses").select("id,osis_id,number,suffix,original_text,verse_translations(translation_id,body)").eq("chapter_id", found.data.id).order("number").order("suffix"),
+    db.from("verses").select("id,osis_id,number,suffix,omitted_in_base,original_text,verse_translations(translation_id,body)").eq("chapter_id", found.data.id).order("number").order("suffix"),
     readProjectTranslationSettings(db, project),
     catalog ? db.from("translations").select("id").eq("slug", standardTranslationSlug(catalog.work)).maybeSingle() : null,
   ]);
@@ -45,12 +46,54 @@ export async function loadToolChapter(db: DB, project: number, book: { id: numbe
   const dxt=edition==="dxt-2026"?await readProjectDxtBaseChapter(db,project,found.data.id,rows):null;
   if(edition==="dxt-2026"&&!dxt)throw new Error("The selected DXT base could not be read.");
   const dxtMap=new Map(dxt?.verses.map(v=>[v.osisId,v.body])??[]);
-  return { language: readingLanguage(book.language), verses: rows.map(row => {
+  return { language: readingLanguage(book.language), edition, verses: rows.map(row => {
     const standardBody = row.verse_translations.find(item => item.translation_id === standard?.data?.id)?.body ?? "";
     const base = workingTranslation(edition, standardBody, edition==="dxt-2026"?dxtMap.get(row.osis_id):asv?.get(row.osis_id));
     const own = edited.get(row.id);
-    return { id: row.id, osis: row.osis_id, label: `${row.number}${row.suffix}`, original: row.original_text, base, translation: own ?? base, edited: own !== undefined, lemmas: lemmas.get(row.id) ?? [] };
+    return { id: row.id, osis: row.osis_id, label: `${row.number}${row.suffix}`, number: row.number, omitted: row.omitted_in_base, fromSelected: edition !== "asv-1901" || Boolean(asv?.get(row.osis_id)?.trim()), original: row.original_text, base, translation: own ?? base, edited: own !== undefined, lemmas: lemmas.get(row.id) ?? [] };
   }) };
+}
+
+type BookRow = Omit<Row, "original_text"> & { chapter_id: number };
+/** Every page of a read that can pass the 1,000-row limit. */
+async function allRows<T>(page: (from: number, to: number) => PromiseLike<{ data: unknown; error: unknown }>): Promise<T[]> {
+  const rows: T[] = [];
+  for (let from = 0; from < 20_000; from += 1000) {
+    const { data, error } = await page(from, from + 999);
+    if (error) throw new Error("The book could not be read.");
+    rows.push(...data as T[]);
+    if ((data as T[]).length < 1000) return rows;
+  }
+  throw new Error("The book is too long to check.");
+}
+/** The text of one whole book, only as far as checking it for gaps needs. */
+export async function loadBookText(db: DB, project: number, book: { id: number; slug: string }): Promise<{ edition: ProjectTranslationBase; verses: TextCheckVerse[] }> {
+  const catalog = findCatalogBook(book.slug);
+  const [chapters, settings, standard] = await Promise.all([
+    db.from("chapters").select("id,number").eq("book_id", book.id).order("number"),
+    readProjectTranslationSettings(db, project),
+    catalog ? db.from("translations").select("id").eq("slug", standardTranslationSlug(catalog.work)).maybeSingle() : null,
+  ]);
+  if (chapters.error || standard?.error) throw new Error("The book could not be read.");
+  const numbers = new Map((chapters.data as { id: number; number: number }[]).map(row => [row.id, row.number])), ids = [...numbers.keys()];
+  const [rows, edits] = await Promise.all([
+    allRows<BookRow>((from, to) => db.from("verses").select("id,chapter_id,osis_id,number,suffix,omitted_in_base,verse_translations(translation_id,body)")
+      .in("chapter_id", ids).eq("verse_translations.translation_id", standard?.data?.id ?? 0).order("id").range(from, to)),
+    allRows<{ verse_id: number; body: string }>((from, to) => db.from("project_verse_translations").select("verse_id,body,verses!inner(chapter_id)")
+      .eq("project_id", project).eq("is_edited", true).in("verses.chapter_id", ids).order("verse_id").range(from, to)),
+  ]);
+  const own = new Map(edits.map(row => [row.verse_id, row.body])), edition = settings?.edition ?? "standard";
+  const asv = catalog && edition === "asv-1901" ? bundledEdition(catalog)?.bodies : undefined, dxt = new Map<string, string>();
+  if (edition === "dxt-2026") for (let at = 0; at < ids.length; at += 8) {
+    const read = await Promise.all(ids.slice(at, at + 8).map(id => readProjectDxtBaseChapter(db, project, id, rows.filter(row => row.chapter_id === id))));
+    for (const chapter of read) { if (!chapter) throw new Error("The selected DXT base could not be read."); for (const verse of chapter.verses) dxt.set(verse.osisId, verse.body); }
+  }
+  const verses = rows.map(row => {
+    const standardBody = row.verse_translations.find(item => item.translation_id === standard?.data?.id)?.body ?? "", selected = edition === "dxt-2026" ? dxt.get(row.osis_id) : asv?.get(row.osis_id);
+    return { chapter: numbers.get(row.chapter_id)!, number: row.number, label: `${row.number}${row.suffix}`, omitted: row.omitted_in_base,
+      base: workingTranslation(edition, standardBody, selected), fromSelected: edition !== "asv-1901" || Boolean(selected?.trim()), own: own.get(row.id) };
+  }).sort((a, b) => a.chapter - b.chapter || a.number - b.number || a.label.localeCompare(b.label));
+  return { edition, verses };
 }
 
 export type RevisionItem = { id: number; kind: "commentary" | "translation" | "article"; title: string; replacedAt: string; replacedBy: string | null; canRestore: boolean; /** No verse for a chapter article; null for an article about a book or the whole project. */ reference: { slug: string; title: string; chapter: number; verse: string | null } | null };

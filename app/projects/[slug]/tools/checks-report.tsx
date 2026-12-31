@@ -2,28 +2,30 @@ import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
 import { actionButtonClass } from "@/app/components/action-button";
-import { StatusNotice } from "@/app/components/status-notice";
 import { textDirection } from "@/lib/project-tools";
 import type { TermFinding } from "@/lib/term-check";
+import type { TextCheck } from "@/lib/translation-text-check";
+import { TextChecks, type TextChecksPlace } from "./text-checks";
 import { WordingComparison } from "./wording-comparison";
 
 export type ChecksInput = {
   language: string; rules: number; terms: TermFinding[]; consistency: { term: string; renderings: { form: string; refs: string[] }[] }[];
-  verses: { label: string; original: boolean; base: string; translation: string; edited: boolean }[];
+  text: TextCheck;
+  verses: { label: string; base: string; translation: string; edited: boolean }[];
 };
 const card = "grid min-w-0 gap-2 rounded-2xl bg-md-surface-container p-4";
-function Section({ title, count, children }: { title: string; count: string; children: ReactNode }) {
+export function Section({ title, count, children }: { title: string; count: string; children: ReactNode }) {
   return <section className={card}><h2 className="flex flex-wrap items-baseline justify-between gap-2 text-lg font-semibold">{title}<span className="text-sm font-normal text-fg-secondary">{count}</span></h2>{children}</section>;
 }
 const note = "text-sm text-fg-secondary";
-export function ChecksReport({ input, title, editorHref }: { input: ChecksInput; title: string; editorHref: string }) {
+export function ChecksReport({ input, title, editorHref, place }: { input: ChecksInput; title: string; editorHref: string; place: TextChecksPlace }) {
   const { verses } = input, term = (text: string, language = input.language) => <bdi lang={language} dir={textDirection(language)} className="font-semibold">{text}</bdi>;
-  const missing = verses.filter(verse => verse.original && !verse.translation.trim()), untouched = verses.filter(verse => !verse.edited && verse.translation.trim()), edited = verses.filter(verse => verse.edited);
+  const problems = input.text.issues.reduce((total, item) => total + item.places.length, 0), untouched = verses.filter(verse => !verse.edited && verse.translation.trim()), edited = verses.filter(verse => verse.edited);
   const n = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
   return <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4">
     <div className="flex min-w-0 flex-wrap items-center justify-between gap-2"><p className={note}>Checks are advice. They never change your text.</p><Link className={actionButtonClass("tonal")} href={editorHref}>Open {title}</Link></div>
-    <Section title="Missing text" count={n(missing.length, "verse")}>
-      {missing.length ? <StatusNotice tone="warning">No translation in {missing.length === 1 ? "verse" : "verses"} {missing.map(verse => verse.label).join(", ")}.</StatusNotice> : <p className={note}>Every verse with original text has a translation.</p>}
+    <Section title="Missing text" count={n(problems, "verse")}>
+      <TextChecks check={input.text} place={place} />
       {untouched.length > 0 && <p className={note}>{edited.length ? `Still using the base translation: ${untouched.length === 1 ? "verse" : "verses"} ${untouched.map(verse => verse.label).join(", ")}.` : "This chapter uses the base translation throughout."}</p>}
     </Section>
     <Section title="Glossary and style guide" count={n(input.terms.length, "term")}>
