@@ -10,7 +10,9 @@ import {researchNameLabel,researchReferenceLabel} from "@/lib/research-display";
 import Link from "next/link";
 import {notFound} from "next/navigation";
 import {connection} from "next/server";
-import {ChevronLeft,ChevronRight,MapPin,ExternalLink} from "lucide-react";
+import {familyHref,hasFamily} from "@/lib/family-tree";
+import {familyTree} from "@/lib/family-tree-server";
+import {ChevronLeft,ChevronRight,MapPin,ExternalLink,Network} from "lucide-react";
 import {Skeleton} from "@/app/components/skeleton";
 import {readResearchEntity,researchCatalog} from "@/lib/research-entity-catalog";
 import {additionalJerusalemPoint,jerusalemCoordinateSource} from "@/lib/research-maps";
@@ -50,6 +52,7 @@ async function Content({params,searchParams}:Props){
  const refs=entity.references.slice((page-1)*size,page*size);
  return <main className={pageFrame()}>
   <PageHeader title={researchNameLabel(entity.name)} back={{href:"/research/people-places",label:"Back to Encyclopedia"}}><p className="text-sm text-fg-secondary">{entity.description||entity.region||entity.sourceType||(entity.kind==="place"?"Biblical place":"Biblical person/group")}</p></PageHeader>
+  {entity.kind==="person"&&hasFamily(familyTree(),entity.id.slice(7))&&<Link href={familyHref(entity.id.slice(7),[],familyTree().root)} prefetch={false} className={nav+" w-fit"}><Network className="size-4" aria-hidden="true"/>Family tree</Link>}
   {enrichment&&<EntryClaims entry={enrichment}/>}
   <section className="grid gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4" aria-label="Source names">
    {entity.aliases.length>0&&<div><h2 className="text-sm font-medium">Recorded names and variants</h2><p className="mt-1 text-sm [overflow-wrap:anywhere]">{entity.aliases.filter(alias=>alias!=="[ ]").map((alias,index)=><span key={alias+index}>{index>0?" · ":""}<bdi>{researchNameLabel(alias)}</bdi></span>)}</p></div>}

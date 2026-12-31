@@ -22,10 +22,13 @@ export function stripCantillation(text: string): string {
   return text.replace(CANTILLATION, "");
 }
 
-/** Maqaf (U+05BE), paseq (U+05C0), and sof pasuq (U+05C3) are always kept. */
+/** The open (פ) or closed (ס) paragraph sign, which the source text writes as a word of its own. */
+export const isParagraphSign = (word: string): boolean => word === "פ" || word === "ס";
+
+/** Maqaf (U+05BE), paseq (U+05C0), and sof pasuq (U+05C3) are always kept. A paragraph sign stays on the line of the word before it. */
 export function displayHebrew(text: string, options: HebrewDisplayOptions): string {
   let next = text;
   if (!options.vowels) next = stripVowels(next);
   if (!options.cantillation) next = stripCantillation(next);
-  return next;
+  return next.replace(/ (?=[פס](?: |$))/g, "\u00A0");
 }
