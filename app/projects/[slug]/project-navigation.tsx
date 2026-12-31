@@ -15,7 +15,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ExpandCollapse } from "@/app/components/expand-collapse";
 import { MobileWorkspaceNavigation } from "@/app/components/mobile-workspace-navigation";
-import { CustomizeSidebar, pinnedResourceIcons, usePinnedResources } from "@/app/components/pinned-resources";
+import { CustomizeSidebar, pinResourcesLabel, pinnedResourceIcons, usePinnedResources } from "@/app/components/pinned-resources";
 import { atResource } from "@/lib/pinned-resources";
 import { GuardedWorkspaceLink,useWorkspaceNavigation } from "@/app/components/guarded-workspace-link";
 import {useActionConfirmation} from "@/app/components/action-confirmation";
@@ -130,9 +130,9 @@ export function ProjectNavigation({ projects, emptyConfirmed=false, resumeSlug, 
         {pins.map(({id,label,href})=>{const Icon=pinnedResourceIcons[id];return <li key={id} className="min-w-0" {...tooltipEvents(label)}>
           <GuardedWorkspaceLink href={href} prefetch={false} aria-current={atResource(href,pathname)?"page":undefined} className={tile+active} onNavigate={()=>setTooltip(null)}><Icon className="size-5 shrink-0" aria-hidden="true"/><span className={text}>{label}</span></GuardedWorkspaceLink>
         </li>;})}
-        <li className="min-w-0"><CustomizeSidebar compact={iconsOnly} className={tile+active} labelClassName={text} buttonProps={tooltipEvents("Customize")}/></li>
       </ul>
-      <ul className="mt-auto grid shrink-0 gap-1 border-t border-border-subtle pt-1">
+      <div className="mt-auto shrink-0 py-1"><CustomizeSidebar compact={iconsOnly} className={tile+active} labelClassName={text} buttonProps={tooltipEvents(pinResourcesLabel)}/></div>
+      <ul className="grid shrink-0 gap-1 border-t border-border-subtle pt-1">
         <li className="min-w-0" {...tooltipEvents("Profile")}>
           <GuardedWorkspaceLink href="/profile/view" prefetch={false} aria-current={pathname.startsWith("/profile")||pathname===ownerPublicHref?"page":undefined} className={tile+active} onNavigate={()=>setTooltip(null)}>{visibleOwnerAvatar?<ProfileAvatar style={visibleOwnerAvatar} variant="navigation"/>:<semanticIcons.profile className="size-5" aria-hidden="true"/>}<span className={text}>Profile</span></GuardedWorkspaceLink>
         </li>
