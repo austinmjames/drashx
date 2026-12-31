@@ -6,7 +6,10 @@ import { writeFileSync } from "node:fs";
 import { chromium } from "playwright-core";
 
 const origin = process.env.DRASHX_TEST_URL ?? "http://127.0.0.1:3417", delay = 2000, look = 250;
+const local = new URL(origin);
+if (local.protocol !== "http:" || !["127.0.0.1","localhost"].includes(local.hostname) || local.username || local.password || local.pathname !== "/" || local.search || local.hash) throw new Error("Local HTTP fixture only");
 const routes = (process.env.DRASHX_SWEEP_ROUTES ?? "/").split(",");
+if (routes.some(path => !path.startsWith("/") || new URL(path, local).origin !== local.origin)) throw new Error("Local fixture routes only");
 const widths = (process.env.DRASHX_SWEEP_WIDTHS ?? "390,1280").split(",").map(Number);
 const [shard, shards] = (process.env.DRASHX_SWEEP_SHARD ?? "0/1").split("/").map(Number);
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ["--no-sandbox"] });
@@ -35,6 +38,7 @@ const list = (page, mark) => page.evaluate(mark => {
 
 async function open(width, route) {
   const context = await browser.newContext({ storageState: process.env.DRASHX_SWEEP_STORAGE, viewport: { width, height: 844 }, isMobile: width < 768, hasTouch: width < 768, serviceWorkers: "block", reducedMotion: "reduce" });
+  await context.route("**/*", handler => new URL(handler.request().url()).origin === local.origin && ["GET","HEAD"].includes(handler.request().method()) ? handler.continue() : handler.abort());
   const page = await context.newPage();
   page.setDefaultTimeout(6000);
   page.on("dialog", dialog => void dialog.dismiss().catch(() => {}));
@@ -59,7 +63,7 @@ for (const width of widths) for (const route of routes) {
       await page.route("**/*", async handler => {
         const request = handler.request();
         await new Promise(done => setTimeout(done, delay));
-        await (request.method() === "GET" ? handler.continue() : handler.abort()).catch(() => {});
+        await (new URL(request.url()).origin === local.origin && ["GET","HEAD"].includes(request.method()) ? handler.continue() : handler.abort()).catch(() => {});
       });
       let sent = 0;
       page.on("request", request => { if (!["GET", "HEAD"].includes(request.method())) sent++; });

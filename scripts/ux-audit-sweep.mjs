@@ -4,7 +4,8 @@
 import {readFile,writeFile,mkdir} from "node:fs/promises";
 import {chromium} from "playwright-core";
 const base=process.env.DRASHX_TEST_URL||"http://127.0.0.1:3000";
-if(!["127.0.0.1","localhost"].includes(new URL(base).hostname))throw new Error("Local sites only");
+const local=new URL(base);
+if(local.protocol!=="http:"||!["127.0.0.1","localhost"].includes(local.hostname)||local.username||local.password||local.pathname!=="/"||local.search||local.hash)throw new Error("Local HTTP fixture only");
 const storage=process.env.DRASHX_AUDIT_STORAGE,project=process.env.DRASHX_AUDIT_PROJECT,shots=process.env.DRASHX_SHOTS;
 const guest="/ /login /register /register/check-email /auth/recovery /features /pricing /changelog /for/authors /for/readers /for/translators /guides /help/user-guide /help/import-guide /help/keyboard-shortcuts /help/data-deletion /legal/terms /legal/privacy /browse /browse/judaism /read /read/genesis/1 /read/matthew/1 /read/genesis/1/1 /read/sections /search/concordance /research/resources /research/maps /research/timeline /research/family-tree /research/people-places /research/panels /research/passages /research/topics /research/words /research/translations /research/hadith".split(" ");
 const signed=storage?["/projects","/projects/new","/projects/import","/profile","/profile/view","/profile/credits","/profile/publications","/profile/shares","/settings","/account/notebooks","/account/details","/review","/review/project-updates","/messages","/messages/new","/research/saved-passages",...(project?["","/articles","/articles/import","/commentary/genesis/1","/export","/find-replace","/import","/link-share","/publication","/maps","/timelines","/tools","/tools/glossary","/tools/text-checks","/tools/templates","/tools/offline"].map(p=>`/projects/${project}${p}`):[])]:[];
@@ -14,8 +15,8 @@ const cells=[...guest.map(p=>[p,false]),...signed.map(p=>[p,true])].filter(([p])
 if(shots)await mkdir(shots,{recursive:true});
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:["--no-sandbox"]}),out=[];
 async function visit(cell){
- const c=await browser.newContext({viewport:{width:cell.width,height:850},hasTouch:cell.width<1024,colorScheme:cell.theme,storageState:cell.signedIn?storage:undefined}),page=await c.newPage(),errors=[];
- page.on("pageerror",e=>errors.push(e.message.slice(0,160)));await page.route("**/*",r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
+ const c=await browser.newContext({viewport:{width:cell.width,height:850},hasTouch:cell.width<1024,colorScheme:cell.theme,storageState:cell.signedIn?storage:undefined,serviceWorkers:"block"}),page=await c.newPage(),errors=[];
+ page.on("pageerror",e=>errors.push(e.message.slice(0,160)));await c.route("**/*",r=>new URL(r.request().url()).origin===local.origin&&["GET","HEAD"].includes(r.request().method())?r.continue():r.abort());
  try{
   const response=await page.goto(base+cell.path,{timeout:45000});await page.locator("main:visible h1, main:visible h2").first().waitFor({timeout:12000}).catch(()=>{});await page.waitForTimeout(500);
   await page.evaluate(axe);

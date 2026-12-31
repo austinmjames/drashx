@@ -3,6 +3,10 @@
 import { chromium } from "playwright-core";
 
 const origin = process.env.DRASHX_TEST_URL ?? "http://127.0.0.1:3417";
+const local = new URL(origin);
+if (local.protocol !== "http:" || !["127.0.0.1","localhost"].includes(local.hostname) || local.username || local.password || local.pathname !== "/" || local.search || local.hash) throw new Error("Local HTTP fixture only");
+const routes = (process.env.DRASHX_SWEEP_ROUTES ?? "/").split(",");
+if (routes.some(path => !path.startsWith("/") || new URL(path, local).origin !== local.origin)) throw new Error("Local fixture routes only");
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ["--no-sandbox"] });
 const totals = { checked: 0, closed: 0, returned: 0 };
 const mark = page => page.evaluate(() => {
@@ -19,15 +23,15 @@ const mark = page => page.evaluate(() => {
   return n;
 });
 async function open(width, route) {
-  const context = await browser.newContext({ storageState: process.env.DRASHX_SWEEP_STORAGE, viewport: { width, height: 844 }, isMobile: width < 768, hasTouch: width < 768, reducedMotion: "reduce" });
+  const context = await browser.newContext({ storageState: process.env.DRASHX_SWEEP_STORAGE, viewport: { width, height: 844 }, isMobile: width < 768, hasTouch: width < 768, serviceWorkers: "block", reducedMotion: "reduce" });
   const page = await context.newPage();
   page.setDefaultTimeout(5000);
-  await page.route("**/*", handler => ["GET", "HEAD"].includes(handler.request().method()) ? handler.continue() : handler.abort());
+  await context.route("**/*", handler => new URL(handler.request().url()).origin === local.origin && ["GET", "HEAD"].includes(handler.request().method()) ? handler.continue() : handler.abort());
   await page.goto(origin + route);
   await page.waitForTimeout(900);
   return { context, page, count: await mark(page) };
 }
-for (const width of (process.env.DRASHX_SWEEP_WIDTHS ?? "390,1280").split(",").map(Number)) for (const route of process.env.DRASHX_SWEEP_ROUTES.split(",")) {
+for (const width of (process.env.DRASHX_SWEEP_WIDTHS ?? "390,1280").split(",").map(Number)) for (const route of routes) {
   let view = await open(width, route);
   const { count } = view;
   for (let i = 0; i < count; i++) {
