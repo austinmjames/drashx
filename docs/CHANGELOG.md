@@ -4,6 +4,13 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Suggested edits to commentary (#154) — switched off
+- A project member who can reply, but not change someone else's commentary, can choose **Suggest an edit** and send new wording with an optional reason. The author or a project admin sees the changes marked and accepts or declines them. The note never changes until then.
+- Accepting is refused if the note changed in between. The replaced wording stays in version history.
+- A suggestion is accepted or declined as a whole, one waiting suggestion per person for each note. Articles and translations are not covered yet.
+- Version history no longer says formatting changed when only words did.
+- Needs `20261231131000_commentary_suggestions.sql`; follows the Project Tools switch.
+
 ### Loading screens match their pages
 Settings, Notifications, Articles and Export now show their title at once and keep the same frame and columns while they load. Project pages no longer wait for a second membership check before drawing.
 

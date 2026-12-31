@@ -8,8 +8,8 @@ select u.id,d.slug,d.version from auth.users u cross join
 insert into public.projects(slug,title,owner_id) values('suggest-fixture','Suggestions','15400000-0000-4000-8000-000000000001');
 create temp table ids as select (select id from public.projects where slug='suggest-fixture') p,(select min(id) from public.verses) v,null::bigint c,null::bigint r;
 grant all on ids to authenticated;
-insert into public.project_members(project_id,user_id,role,access_level) select p,u::uuid,r,a from ids,(values
- ('15400000-0000-4000-8000-000000000002','editor','full_editor'),('15400000-0000-4000-8000-000000000003','viewer','reply_only'),('15400000-0000-4000-8000-000000000004','viewer','read_only')) x(u,r,a);
+insert into public.project_members(project_id,user_id,role,access_level) select p,u::uuid,member_role,a from ids,(values
+ ('15400000-0000-4000-8000-000000000002','editor','full_editor'),('15400000-0000-4000-8000-000000000003','viewer','reply_only'),('15400000-0000-4000-8000-000000000004','viewer','read_only')) x(u,member_role,a);
 insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,title,body,body_doc) select p,v,'15400000-0000-4000-8000-000000000002',0,'note','Opening','In the beginning בְּרֵאשִׁית',
  '{"type":"doc","content":[{"type":"paragraph","content":[{"type":"text","text":"In the beginning בְּרֵאשִׁית"}]}]}' from ids;
 update ids set c=(select id from public.commentaries where project_id=p);

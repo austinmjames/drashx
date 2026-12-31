@@ -65,7 +65,7 @@ const api=createServer(async(req,res)=>{
       const high = Number(bounds.find(x=>x.startsWith("lte."))?.slice(4) ?? 4);
       return send([1,2,3,4].filter(number=>number>=low&&number<=high).map(number=>({id:number,number})));
     }
-    case "verses": return send(Array.from({length:[0,20,27,5,21][n]??1},(_,i)=>({id:n*100+i+1,number:i+1,suffix:"",osis_id:`Joel.${n}.${i+1}`,original_text:"בראשית",verse_translations:[{body:n===3&&i===0?"SPIRIT BOUNDARY TEXT":("Sample verse text "+(i+1)),translation_id:1}]})));
+    case "verses": return send(Array.from({length:[0,20,27,5,21][n]??1},(_,i)=>({id:n*100+i+1,number:i+1,suffix:"",osis_id:`Joel.${n}.${i+1}`,original_text:"בראשית",verse_translations:[{body:n===3&&i===0?"SPIRIT BOUNDARY TEXT":("Sample verse text "+(i+1)),translation_id:1}]})).filter(row=>!params.get("id")?.startsWith("eq.")||row.id===Number(params.get("id").slice(3))));
     case "work_base_translations": return send([{work_id:1,translation_id:1}]);
     case "translations": return send([{id:1,slug:"jps-1917",title:"JPS 1917"}]);
     case "commentaries": return send(authorized?[{id:22,verse_id:301,title:note.title,kind:note.style,body:note.body,body_doc:note.document,end_verse_id:note.end,sort_order:0,author_id:jewish,project_commentary_discussions:replies,commentary_footnotes:note.notes}]:[]);
@@ -79,6 +79,7 @@ const api=createServer(async(req,res)=>{
     case "search_public_profiles": return send([]);
     case "project_tools_available": return send(authorized&&toolsOn);
     case "studio_member_names": return send([{user_id:jewish,display_name:"Miriam Cohen"},{user_id:christian,display_name:"Daniel Price"}]);
+    case "project_reply_members": return send([jewish,christian].map(user_id=>({user_id})));
     case "commentary_suggestions": return send(toolsOn&&authorized?waiting.filter(x=>role==="owner"||x.author===id).map(x=>({...x,current:note,seen:md5(note),outdated:x.base!==md5(note),canDecide:role==="owner"})):null);
     case "read_commentary_for_suggestion": return send(toolsOn&&id===christian?{content:note,seen:md5(note)}:null);
     case "suggest_commentary_edit": {
@@ -129,7 +130,7 @@ try{
   const panel=width<768?page.getByRole("dialog",{name:"Commentary"}):page.getByRole("complementary",{name:"Commentary panel"});
   await panel.locator("#commentary-22").waitFor();return panel;
  }
- const act=async(page,panel,name)=>{await panel.getByRole("button",{name:"Commentary options"}).click();await page.getByRole("dialog",{name:"Commentary actions"}).getByRole("button",{name}).click();};
+ const act=async(page,panel,name)=>{await panel.locator("#commentary-22").hover();await panel.getByRole("button",{name:"Commentary options"}).click();await page.getByRole("dialog",{name:"Commentary actions"}).getByRole("button",{name}).click();};
  async function suggest(page,panel,text,reason=""){
   await act(page,panel,"Suggest an edit");
   const editor=panel.getByRole("region",{name:"Suggest an edit editor"}),box=editor.getByRole("textbox",{name:/^Commentary/});await box.waitFor();
@@ -152,7 +153,7 @@ try{
   refuse="";await editor.getByRole("button",{name:"Send suggestion"}).click();
   let card=panel.locator("[data-suggested-edit]");await card.waitFor();
   assert.equal(note,original,"the note changed before anyone accepted");
-  const last=sent.at(-1);assert.equal(last.p_reason,"Adds the source");assert.match(last.p_body,/^The first word is בְּרֵאשִׁית and the day of the LORD\. Joel says so\.$/u);assert.equal(last.p_seen,md5(original));
+  const last=sent.at(-1);assert.equal(last.p_reason,"Adds the source");assert.match(last.p_body,/^The first word is בְּרֵאשִׁית and the day of the LORD\. Joel says so\.$/u);assert.equal(last.p_seen,md5(original));assert.doesNotMatch(await panel.locator("[data-suggested-edit]").innerText(),/Formatting/,"only words changed");
   assert.equal(await card.getByRole("button",{name:"Accept edit"}).count(),0,"the member can accept their own suggestion");
   assert.match(await card.innerText(),/Waiting for/);await fits(page);
   if(shots)await page.screenshot({path:`${shots}/suggest-member-${width}.png`});
@@ -175,7 +176,7 @@ try{
   waiting=[{reply:900,entry:22,author:christian,createdAt:"2026-12-30T10:00:00Z",base:md5(note),content:words("Something else")}];replies=[{id:900,author_id:christian,body:"Suggested an edit.",created_at:"2026-12-30T10:00:00Z",resolved_at:null,reply_to_id:null,thread_root_id:null}];
   const kept=note;panel=await openNote(own.page,width);await card.getByRole("button",{name:"Decline"}).click();await card.waitFor({state:"detached"});assert.equal(note,kept);
   // The author edits their own note directly.
-  await panel.getByRole("button",{name:"Commentary options"}).click();assert.equal(await own.page.getByRole("button",{name:"Suggest an edit"}).count(),0);
+  await panel.locator("#commentary-22").hover();await panel.getByRole("button",{name:"Commentary options"}).click();assert.equal(await own.page.getByRole("button",{name:"Suggest an edit"}).count(),0);
   assert.deepEqual(own.errors,[]);await own.c.close();
   console.log(width+"px suggest, refuse, withdraw, compare, outdated, accept and decline PASS");
  }
@@ -183,7 +184,7 @@ try{
   toolsOn=false;waiting=[{reply:901,entry:22,author:christian,createdAt:"2026-12-30T10:00:00Z",base:md5(note),content:words("Hidden")}];
   const {c,page}=await open(1280,christian);const panel=await openNote(page,1280);
   assert.equal(await panel.locator("[data-suggested-edit]").count(),0);
-  if(await panel.getByRole("button",{name:"Commentary options"}).count()){await panel.getByRole("button",{name:"Commentary options"}).click();assert.equal(await page.getByRole("button",{name:"Suggest an edit"}).count(),0);}
+  if(await panel.getByRole("button",{name:"Commentary options"}).count()){await panel.locator("#commentary-22").hover();await panel.getByRole("button",{name:"Commentary options"}).click();assert.equal(await page.getByRole("button",{name:"Suggest an edit"}).count(),0);}
   await c.close();
  }
  console.log("Switched off leaves no trace PASS");

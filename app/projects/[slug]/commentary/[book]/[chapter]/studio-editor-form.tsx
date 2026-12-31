@@ -16,7 +16,7 @@ import { accountButtonClass,accountControlClass,accountSecondaryButtonClass } fr
 import { actionButtonClass } from "@/app/components/action-button";
 import { Skeleton } from "@/app/components/skeleton";
 import { dialogSurfaceClass } from "@/app/components/dialog-surface";
-import { Field,fieldClass } from "@/app/components/form-field";
+import { Field,inputClass } from "@/app/components/form-field";
 import { SelectMenu } from "@/app/components/select-menu";
 import { WritingWordCount } from "@/app/components/writing-word-count";
 import { commentaryWordCount } from "@/lib/writing-word-count";
@@ -538,7 +538,7 @@ export function StudioEditorForm({ suggestion, memoryProject, namedEdition, prop
         <fieldset disabled={pending || resetPending || Boolean(recovered)||translationBlocked} inert={Boolean(recovered)||translationBlocked||(!translation&&pending)} className="grid min-w-0 gap-3">
           <div className={editorCardClass}>
           <span id={commentaryLabel} className="sr-only">{translation ? "English translation" : "Commentary"}</span>
-          {!translation&&<WritingScopeNotice kind="manuscript" id={commentaryLabel+"-scope"} className="px-3 pt-2"/>}
+          {!translation&&<WritingScopeNotice kind={suggestion ? "suggestion" : "manuscript"} id={commentaryLabel+"-scope"} className="px-3 pt-2"/>}
           {!translation && <div className="flex min-w-0 items-center border-b border-border-subtle">
             <input ref={titleBox} name="title" aria-label="Title" spellCheck dir="auto" maxLength={200} value={draftTitle} onChange={event=>setDraftTitle(event.currentTarget.value)} required={noteType === "callout"}
               placeholder={noteType === "callout" ? "Title" : "Title (optional)"} className={editorTitleClass} />
@@ -560,8 +560,9 @@ export function StudioEditorForm({ suggestion, memoryProject, namedEdition, prop
           {editor ? <EditorContent editor={editor} className={`min-w-0 ${fullPanel && !translation ? "[&_.tiptap]:min-h-[44dvh]" : ""}`} /> : <Skeleton className="m-3 h-32" />}
           {list && <div className="px-3 pb-3">{list}</div>}
           {footnoteError && <div className="p-3"><StatusNotice tone="error">{footnoteError}</StatusNotice></div>}
+          {suggestion && <div className="border-t border-border-subtle p-3"><Field label="Reason (optional)"><textarea name="reason" rows={2} maxLength={1000} dir="auto" className={inputClass} /></Field></div>}
           <EditorFooter options={translation ? undefined : { label: "Editor options", open: optionsOpen, controls: `${commentaryLabel}-options`, onToggle: toggleOptions }}
-            save={{ label: translation ? "Save translation" : suggestion ? "Send suggestion" : "Save commentary", pending, disabled: positionNeedsChoice || !editor || Boolean(localDraftScope && !draftReady) }}
+            save={{ send: Boolean(suggestion), label: translation ? "Save translation" : suggestion ? "Send suggestion" : "Save commentary", pending, disabled: positionNeedsChoice || !editor || Boolean(localDraftScope && !draftReady) }}
             cancel={onCancel && { onClick: async event => {
               if (submitting.current) return;
               if(translationScope&&translationDirty&&!await confirmDiscard({title:"Discard unsaved translation changes?",description:"The saved project translation is unchanged. This removes the unsaved draft from this tab.",action:"Discard draft",destructive:true},event.currentTarget))return;
@@ -573,7 +574,6 @@ export function StudioEditorForm({ suggestion, memoryProject, namedEdition, prop
             } }}>
             {editor && !translation && <WritingWordCount count={wordCount} />}
           </EditorFooter>
-          {suggestion && <div className="border-t border-border-subtle p-3"><Field label="Reason (optional)"><textarea name="reason" rows={2} maxLength={1000} dir="auto" className={fieldClass} /></Field></div>}
           {!translation && <div id={`${commentaryLabel}-options`} ref={advanced} hidden={!optionsOpen} className="grid min-w-0 gap-3 border-t border-border-subtle p-3 sm:grid-cols-2">
             <div className="grid min-w-0 gap-1 text-sm font-medium"><span>Type</span>
               <SelectMenu fullWidth name="style" label="Type" value={noteType}
