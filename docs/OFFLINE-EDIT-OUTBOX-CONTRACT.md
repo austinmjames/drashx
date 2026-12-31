@@ -65,9 +65,14 @@ for server-side validation; do not parse/render unknown payload as HTML.
   and base revision; don't generate a new ID or overwrite an in-flight one.
   One request at a time per vault; cross-tab CAS before every state transition.
 - Only accept exact, committed, authenticated receipt bound to op ID, target,
-  expected base revision and SHA-256 payload digest, plus resulting revision.
+  expected base revision and SHA-256 payload digest, plus resulting revision and
+  actual commentary entry ID (must match existing ID; null for translation).
+  Only after exact receipt and durable CAS, refresh authorized server data;
+  do not create a new edit for a logical draft against a guessed entry ID.
   Do not clear on generic success, redirect, unparseable response or timeout.
-  Conflict and denied/blocked retain data and do not automatically retry.
+  Conflict and denied/blocked retain data and do not automatically retry. A
+  blocked response pauses the entire vault until explicit resolution; never
+  blindly continue transmitting other edits after a possible permission loss.
   Compare latest authorized server history side by side; explicit
   human-reviewed resolution creates a fresh operation with new baseline,
   never overwrites automatically. Blocked access does not bypass permissions.

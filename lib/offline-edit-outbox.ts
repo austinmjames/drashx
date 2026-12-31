@@ -11,7 +11,8 @@ export type OfflineEdit={
 };
 export type OfflineOutbox={version:1;scope:OutboxScope;operations:OfflineEdit[]};
 export type OutboxRefusal="invalid"|"scope"|"duplicate"|"busy"|"quota"|"state";
-export type OutboxChange={ok:true;outbox:OfflineOutbox}|{ok:false;reason:OutboxRefusal};
+export type AppliedOfflineReceipt={operationId:string;target:OfflineTarget;newRevision:string;resultEntryId:number|null};
+export type OutboxChange={ok:true;outbox:OfflineOutbox;receipt?:AppliedOfflineReceipt}|{ok:false;reason:OutboxRefusal};
 const obj=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==="object"&&!Array.isArray(v);
 const keys=(v:Record<string,unknown>,expected:string[])=>Object.keys(v).length===expected.length&&expected.every(k=>Object.hasOwn(v,k));
 export const offlineUuid=(v:unknown):v is string=>typeof v==="string"&&/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/u.test(v);
@@ -73,7 +74,8 @@ export function queueOfflineEdit(box:OfflineOutbox,scope:OutboxScope,edit:Offlin
  * sending and use the same immutable ID after a timeout/reload. No background
  * service worker or automatic auth token handling. */
 export function nextOfflineSend(box:OfflineOutbox,scope:OutboxScope,verifiedOnline:boolean):OfflineEdit|null{
- if(!verifiedOnline||!validOfflineOutbox(box)||!validOutboxScope(scope)||!sameOutboxScope(box.scope,scope))return null;
+ if(!verifiedOnline||!validOfflineOutbox(box)||!validOutboxScope(scope)||!sameOutboxScope(box.scope,scope)||
+  box.operations.some(x=>x.state==="blocked"))return null;
  return structuredClone(box.operations.find(x=>x.state==="inflight")??box.operations.find(x=>x.state==="queued")??null);
 }
 export function beginOfflineSend(box:OfflineOutbox,scope:OutboxScope,operationId:string,verifiedOnline:boolean):OutboxChange{
@@ -82,7 +84,7 @@ export function beginOfflineSend(box:OfflineOutbox,scope:OutboxScope,operationId
  return update(box,box.operations.map(x=>x.operationId===operationId?{...x,state:"inflight"}:x));
 }
 export type OfflineServerOutcome=
- |{operationId:string;target:OfflineTarget;status:"applied";baseRevision:string;newRevision:string;payloadDigest:string}
+ |{operationId:string;target:OfflineTarget;status:"applied";baseRevision:string;newRevision:string;payloadDigest:string;resultEntryId:number|null}
  |{operationId:string;target:OfflineTarget;status:"conflict"|"blocked";baseRevision:string;payloadDigest:string};
 export async function offlinePayloadDigest(payload:string):Promise<string>{
  if(!validText(payload))throw new Error("Invalid offline payload");
@@ -99,9 +101,13 @@ export async function applyOfflineOutcome(box:OfflineOutbox,scope:OutboxScope,ou
  const row=snapshot.operations.find(x=>x.operationId===receipt.operationId);
  if(!row||row.state!=="inflight"||offlineTargetKey(row.target)!==offlineTargetKey(receipt.target)||
   row.baseRevision!==receipt.baseRevision||await offlinePayloadDigest(row.payload)!==receipt.payloadDigest)return reject("state");
- if(receipt.status==="applied"&&!digest(receipt.newRevision))return reject("invalid");
- return update(snapshot,receipt.status==="applied"?snapshot.operations.filter(x=>x!==row):
-  snapshot.operations.map(x=>x===row?{...x,state:receipt.status as "conflict"|"blocked"}:x));
+ if(receipt.status==="applied"){
+  if(!digest(receipt.newRevision)||(row.target.kind==="commentary"? !positive(receipt.resultEntryId)||
+    (row.target.entryId!==null&&row.target.entryId!==receipt.resultEntryId):receipt.resultEntryId!==null))return reject("invalid");
+  const changed=update(snapshot,snapshot.operations.filter(x=>x!==row));
+  return changed.ok?{...changed,receipt:{operationId:row.operationId,target:row.target,newRevision:receipt.newRevision,resultEntryId:receipt.resultEntryId}}:changed;
+ }
+ return update(snapshot,snapshot.operations.map(x=>x===row?{...x,state:receipt.status as "conflict"|"blocked"}:x));
 }
 /** Conflict retry is a *new* operation only after human review of latest server
  * version. Never replace inflight or blocked entries silently. */
