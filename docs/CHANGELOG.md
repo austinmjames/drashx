@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Church history from 595 to 1282 on the timeline (#695)
+The timeline gains 91 events from church history, among them the exile of Pope Martin, the founding of Fulda and Corvey, the death of Cyril in Rome, Bishop Wazo's call for toleration, the first and only English pope, England's closed churches under King John and the letter to Prester John. Dates that sources disagree on are marked approximate.
+
 ### Islamic history from 1499 to 1881 on the timeline (#695)
 The timeline gains 77 events from Ottoman, North African, Mughal and Persian history, among them the fall of Rhodes, Cervantes in Algiers, the explosion at the Parthenon, Nadir Shah in India, the blinding of Shah Alam II and Morocco's treaty with the United States. Dates that sources disagree on are marked approximate.
 
