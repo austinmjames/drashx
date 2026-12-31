@@ -10,6 +10,8 @@ export type McpConsentDependencies={
  clients:readonly RegisteredMcpClient[];
  /** Optional unmounted synthetic request resolver; production bindings never supply one. */
  requestRegistry?:McpRequestLocalRegistry;
+ /** Trusted per-request boundary may pin the verified callback; never a browser field. */
+ bindVerifiedCallback?:(request:McpAuthorizationIntent)=>boolean;
  key:Uint8Array;
  origin:string;
  issuer:string;
@@ -85,6 +87,7 @@ export async function handleMcpConsentDecision(request:Request,deps:McpConsentDe
   const resolved=deps.requestRegistry?await deps.requestRegistry.consent(form.token,session,deps.key,()=>now(deps)):null;
   if(deps.requestRegistry&&(!resolved||!sameSession(session,await deps.currentSession())))return plain(403);
   const verified=verifyMcpConsentIntent(form.token,session,resolved?.clients??deps.clients,deps.key,now(deps));if(!verified)return plain(403);
+  if(deps.bindVerifiedCallback&&!deps.bindVerifiedCallback(verified.claims.request))return plain(403);
   // Validate the fixed callback/issuer before consuming the receipt.
   if(form.decision==="deny"){
    const response=mcpConsentRedirect(verified,{denied:true},deps.issuer,deps.origin+"/oauth");

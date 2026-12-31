@@ -3,7 +3,7 @@ import {parseMcpAuthorizationIntent,type McpAuthorizationIntent} from "./mcp-oau
 import {mintMcpProjectSelection,verifyMcpProjectSelection,validMcpConsentPost,mcpSelectionDeniedRedirect,type ConsentSession,type McpSelectionClaims} from "./mcp-consent-intent";
 import {readMcpBoundedForm,registerMcpReviewedRequest,type ConsentReview,type McpConsentDependencies} from "./mcp-consent-handler";
 
-type SelectionDependencies=McpConsentDependencies & {
+export type SelectionDependencies=McpConsentDependencies & {
  listProjects:(scopes:McpAuthorizationIntent["scopes"],after:number|null,limit:number)=>Promise<McpProjectPage|null>;
  readProject:(id:number,scopes:McpAuthorizationIntent["scopes"])=>Promise<McpProjectLabel|null>;
 };
@@ -38,6 +38,7 @@ export async function beginMcpAuthorization(params:URLSearchParams,deps:Selectio
   if(deps.requestRegistry&&(!resolved||!same(session,await deps.currentSession())))return null;
   const current={...deps,clients:resolved?.clients??deps.clients};
   const req=parseMcpAuthorizationIntent(pinned,current.clients,time(deps));if(!req)return null;
+  if(deps.bindVerifiedCallback&&!deps.bindVerifiedCallback(req))return null;
   if(req.scopes.every(s=>s==="scripture:read"))return await finalReview(req,session,null,current);
   const signed=mintMcpProjectSelection(req,session,current.clients,deps.key,time(deps));if(!signed)return null;
   const page=await deps.listProjects(req.scopes,null,pageSize);
@@ -69,6 +70,7 @@ export async function handleMcpProjectSelection(request:Request,deps:SelectionDe
   if(deps.requestRegistry&&(!resolved||!same(session,await deps.currentSession())))return refusal(403);
   const current={...deps,clients:resolved?.clients??deps.clients};
   const claims=verifyMcpProjectSelection(token,session,current.clients,deps.key,time(deps));if(!claims)return refusal(403);
+  if(deps.bindVerifiedCallback&&!deps.bindVerifiedCallback(claims.request))return refusal(403);
   if(decision==="cancel")return mcpSelectionDeniedRedirect(claims,deps.issuer,deps.origin+"/oauth")??refusal(403);
   if(decision==="first"){
    const page=await deps.listProjects(claims.request.scopes,null,pageSize);

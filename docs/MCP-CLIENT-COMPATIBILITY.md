@@ -117,9 +117,16 @@ expired, noncacheable, changed or unavailable response is refused without
 fallback, automatic policy mutation or issuance. Interactive handlers
 recheck session and intent at the point of use. The production bindings
 still explicitly refuse URL registry entries and never supply the resolver.
-This proves the synthetic request-local orchestration only; a per-request
-HTTP composition with exact callback guards, native concurrency and real
-provider behavior remains separate. Noncacheable document support remains held.
+The unmounted, synthetic-only HTTP composition creates a new callback
+guard inside every HTTP invocation (no global selection or mutable
+config). The verified handler binds only its exact registered URI, state
+and fixed issuer. The terminal 303 is rebuilt and compared byte-for-byte;
+other registered paths, reordered/injected query parameters or wrong
+state/issuer fail closed. The HTML CSP permits only the selected callback
+origin plus self, with no actual provider mount. Concurrent synthetic
+clients with different hosts, escaped callback queries, denial/approval
+and one-use receipt tests pass. Native concurrency and real provider
+behavior remain separate. Noncacheable metadata remains held.
 
 No current mounted OAuth runtime consumes this candidate or advertises
 `client_id_metadata_document_supported`. Before enabling:
