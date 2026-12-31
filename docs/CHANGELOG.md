@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Jewish history after the Second Temple on the timeline
+AUS-237 (#695): 90 events from the fixed calendar of 359 to 1873, such as the Babylonian Talmud, the Geonim, Rashi, Judah Halevi, Maimonides, the expulsions from England, France, Spain and Portugal, Safed, Shabbetai Zvi, Hasidism and emancipation. Each has two or three sentences, categories, event types and, where a place is known, its region. Dates come from Graetz, whose volumes 3, 4 and 5 are newly listed as sources; every quotation was found in the books, and dates that are only roughly known are marked approximate. Needs `20261231010000_timeline_later_jewish_history.sql`, which only adds these events to the registry.
+
 ### First-visit tips
 AUS-299: on the first visit, the reader, map, timeline and project editor each show two to four short steps in a small card that points at the control it describes, with "1 of 4" and Next. Guests see them too. Nothing is dimmed, blocked or moved, and using the control itself also moves on. The card can be closed, and "Hide all tips" turns off the rest. A step whose control is not on the page is left out. "Reset screen tips" is in Settings, under Help. A project that was just created keeps its own welcome instead. Kept on the device; no request or database change. Open: QA and release.
 

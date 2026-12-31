@@ -1,0 +1,2450 @@
+{
+ "sources": {
+  "graetz-1893": {
+   "title": "History of the Jews, Volume 2",
+   "author": "Heinrich Graetz",
+   "year": 1893,
+   "url": "https://www.gutenberg.org/ebooks/43057",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish academic history told as a narrative"
+  },
+  "graetz-1894": {
+   "title": "History of the Jews, Volume 3",
+   "author": "Heinrich Graetz",
+   "year": 1894,
+   "url": "https://www.gutenberg.org/ebooks/43337",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish academic history told as a narrative"
+  },
+  "graetz-1894-4": {
+   "title": "History of the Jews, Volume 4",
+   "author": "Heinrich Graetz",
+   "year": 1894,
+   "url": "https://www.gutenberg.org/ebooks/43900",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish academic history told as a narrative"
+  },
+  "graetz-1895": {
+   "title": "History of the Jews, Volume 5",
+   "author": "Heinrich Graetz",
+   "year": 1895,
+   "url": "https://www.gutenberg.org/ebooks/45085",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish academic history told as a narrative"
+  },
+  "graetz-1898": {
+   "title": "History of the Jews, Volume 6",
+   "author": "Heinrich Graetz",
+   "year": 1898,
+   "url": "https://www.gutenberg.org/ebooks/46752",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish academic history, summed up in a dated table"
+  }
+ },
+ "events": [
+  {
+   "id": "event:fixed-jewish-calendar",
+   "tradition": "jewish",
+   "title": "Hillel II fixes the calendar",
+   "startYear": 359,
+   "endYear": 359,
+   "dating": "traditional",
+   "place": "Tiberias",
+   "description": "The months and festivals follow set rules.",
+   "detail": "The dates of the festivals had been announced by the patriarch’s court. Hillel II published the rules, so that communities in the Roman and Persian empires could work out the dates themselves.",
+   "tags": [
+    "traditional date",
+    "religious",
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "Hillel II introduced a final and fixed calendar; that is to say he placed at every one's disposal the means of establishing the rules"
+    },
+    {
+     "source": "graetz-1898",
+     "text": "359. HILLEL II, PATRIARCH, INTRODUCES A FINAL, FIXED CALENDAR."
+    },
+    {
+     "source": "graetz-1893",
+     "text": "It was published in the 670th year of the Seleucidean era, the 359th of the common reckoning."
+    }
+   ]
+  },
+  {
+   "id": "event:julian-plans-a-temple",
+   "tradition": "jewish",
+   "title": "Julian plans to rebuild the Temple",
+   "startYear": 361,
+   "endYear": 363,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "The emperor orders work on the Temple site.",
+   "detail": "The Roman emperor Julian favored the Jews. He put his friend Alypius of Antioch in charge of the rebuilding, and workmen gathered to clear the ruins.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "Julian's reign, which lasted not quite two years (November, 361 to June, 363)"
+    },
+    {
+     "source": "graetz-1893",
+     "text": "For this purpose he appointed a special chief overseer in the person of his best friend, the learned and virtuous Alypius of Antioch"
+    },
+    {
+     "source": "graetz-1893",
+     "text": "workmen were assembled in great numbers for the purpose of clearing away the ruins"
+    }
+   ]
+  },
+  {
+   "id": "event:jews-driven-from-alexandria",
+   "tradition": "jewish",
+   "title": "Jews driven from Alexandria",
+   "startYear": 415,
+   "endYear": 415,
+   "dating": "recorded",
+   "place": "Alexandria",
+   "description": "Bishop Cyril and a crowd take the synagogues.",
+   "detail": "Cyril was the bishop of Alexandria. He led a crowd against the Jews, took the synagogues and drove the Jews out of the city.",
+   "tags": [
+    "military & conflict",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "415. Gamaliel VI deposed by Theodosius II. Cyril, bishop of Alexandria, drives the Jews from Alexandria."
+    },
+    {
+     "source": "graetz-1893",
+     "text": "Cyril, Bishop of Alexandria, notorious for his love of quarreling, his violence, and his impetuousness, was suffered to illtreat the Jews and to drive them out of that town."
+    }
+   ]
+  },
+  {
+   "id": "event:patriarchate-ends",
+   "tradition": "jewish",
+   "title": "The patriarchate ends",
+   "startYear": 425,
+   "endYear": 425,
+   "dating": "recorded",
+   "place": "Tiberias",
+   "description": "No patriarch follows Gamaliel VI.",
+   "detail": "The patriarchs had led the Jews of the Roman empire. Gamaliel was the last to hold the office, under Emperor Theodosius II.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "425. EXTINCTION OF THE PATRIARCHATE."
+    },
+    {
+     "source": "graetz-1893",
+     "text": "they are Gamaliel V, successor of Hillel II, his son Judah IV and Gamaliel, the last (370-425)"
+    },
+    {
+     "source": "graetz-1893",
+     "text": "It was under this emperor that the Patriarchate finally fell"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-ashi",
+   "tradition": "jewish",
+   "title": "Rav Ashi dies",
+   "startYear": 427,
+   "endYear": 427,
+   "dating": "recorded",
+   "place": "Sura",
+   "description": "He had put the teachings of the Talmud in order.",
+   "detail": "Ashi led the academy at Sura from his youth. He collected and arranged the explanations of the Mishnah that became the Babylonian Talmud.",
+   "tags": [
+    "death",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "427. DEATH OF ASHI, who, in the latter half of his life, collected and arranged the explanations, deductions, and amplifications of the Mishna"
+    },
+    {
+     "source": "graetz-1893",
+     "text": "Rabbana Ashi (born 352, died 427)"
+    },
+    {
+     "source": "graetz-1893",
+     "text": "while still a youth he restored the long-desolate Soranian academy to its former place of honor"
+    }
+   ]
+  },
+  {
+   "id": "event:babylonian-talmud-completed",
+   "tradition": "jewish",
+   "title": "The Babylonian Talmud is completed",
+   "startYear": 499,
+   "endYear": 550,
+   "dating": "approximate",
+   "place": "Babylonia",
+   "description": "The teachings of the academies reach a final form.",
+   "detail": "One date for its completion is the death of Rabina in 499. The scholars who came after him edited it until about 550.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "The definite completion of the Babylonian Talmud (called also the Gemara) occurred in the year of Rabina's death, just at the close of the fifth century (13th Kislev or 2nd December, 499)"
+    },
+    {
+     "source": "graetz-1898",
+     "text": "550(about). Final redaction of the Babylonian Talmud."
+    }
+   ]
+  },
+  {
+   "id": "event:mar-zutra-independent-state",
+   "tradition": "jewish",
+   "title": "Mar-Zutra’s independent state",
+   "startYear": 511,
+   "endYear": 511,
+   "dating": "approximate",
+   "place": "Babylonia",
+   "description": "A leader of the Jews breaks away from Persia.",
+   "detail": "Mar-Zutra II was the exilarch, the leader of the Jews of Babylonia. He set up an independent Jewish state under the Persian king Kobad.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "511. Mar-Zutra II, Prince of the Captivity (Exilarch), establishes an independent Jewish state in Babylonia under the Persian king Kobad."
+    }
+   ]
+  },
+  {
+   "id": "event:dhu-nuwas-defeated",
+   "tradition": "jewish",
+   "title": "Dhu Nuwas, Jewish king of Himyar, is defeated",
+   "startYear": 521,
+   "endYear": 530,
+   "dating": "approximate",
+   "place": "Yemen",
+   "description": "A Jewish king in Arabia loses his kingdom.",
+   "detail": "Dhu Nuwas ruled Himyar, in southern Arabia. He put Byzantine merchants to death in answer to the persecution of Jews, and his neighbors made war on him.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "When some Roman (Byzantine) merchants were traveling on business through Himyara, the king had them seized and put to death."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "He declared war against Dhu-Nowas and defeated him in battle (521)."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "530. Death of Zorah Yussuf Dhu-Nowas, last Jewish Himyarite king."
+    }
+   ]
+  },
+  {
+   "id": "event:justinian-rules-on-synagogue-reading",
+   "tradition": "jewish",
+   "title": "Justinian rules on reading in synagogues",
+   "startYear": 553,
+   "endYear": 553,
+   "dating": "recorded",
+   "place": "Roman Empire",
+   "description": "The Torah portion must also be read in translation.",
+   "detail": "Justinian I ordered the readings of the synagogue service to be given in translation. He also ordered lines he objected to be left out of the prayers.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "553. Justinian I decrees that the Scriptural portions in the Synagogue liturgy be read in translation, and orders the omission of alleged anti-Trinitarian sentences from the liturgy."
+    }
+   ]
+  },
+  {
+   "id": "event:sisebut-orders-baptism",
+   "tradition": "jewish",
+   "title": "Sisebut orders Jews to be baptized or leave",
+   "startYear": 612,
+   "endYear": 613,
+   "dating": "approximate",
+   "place": "Spain",
+   "description": "A Visigothic king gives the Jews of Spain a choice.",
+   "detail": "King Sisebut ordered all Jews to accept baptism or leave the kingdom. Some were baptized, and others moved to France or North Africa.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Within a certain period all the Jews of the land were either to receive baptism or to quit the territory of the Visigothic empire."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "emigrated to France or to the neighboring continent of Africa (612-613)"
+    }
+   ]
+  },
+  {
+   "id": "event:jews-join-persians-in-palestine",
+   "tradition": "jewish",
+   "title": "Jews join the Persians against Heraclius",
+   "startYear": 614,
+   "endYear": 614,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "They hope to win back Jerusalem.",
+   "detail": "The Persians invaded Palestine, which was under Byzantine rule. Jews fought beside them and hoped to be given Jerusalem and the land around it.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "614. The Jews of Palestine join the Persians in a war against Emperor Heraclius."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "The Jews seem to have deluded themselves with the hope that the Persians would grant them Jerusalem and the surrounding territory whereon to establish a commonwealth."
+    }
+   ]
+  },
+  {
+   "id": "event:geonim-begin",
+   "tradition": "jewish",
+   "title": "The Geonim lead the academies",
+   "startYear": 658,
+   "endYear": 658,
+   "dating": "approximate",
+   "place": "Sura",
+   "description": "The head of the academy at Sura takes the title Gaon.",
+   "detail": "Mar-Isaac led the academy at Sura in Babylonia. Its heads, called Geonim, held the title until 1038.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "658. BEGINNING OF THE GAONATE; Mar-Isaac, head of the Sora academy, takes the title GAON."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1038. The death of HAÏ, Gaon of Pumbeditha, marks the END OF THE GAONATE."
+    }
+   ]
+  },
+  {
+   "id": "event:khazar-king-accepts-judaism",
+   "tradition": "jewish",
+   "title": "A Khazar king accepts Judaism",
+   "startYear": 745,
+   "endYear": 745,
+   "dating": "approximate",
+   "place": "Khazaria",
+   "description": "King Bulan and his court turn to Judaism.",
+   "detail": "The Khazars were a people north of the Caucasus. A later ruler of theirs wrote that King Bulan gave up idols and looked for the right way to worship God.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "745(about). ELEAZAR BEN KALIR (KALIRI), poetan. The Chazars under Bulan accept Judaism."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "One of their later Chagans gives the following account of their conversion: The king Bulan conceived a horror of the foul idolatry of his ancestors"
+    }
+   ]
+  },
+  {
+   "id": "event:anan-and-the-karaites",
+   "tradition": "jewish",
+   "title": "Anan ben David and the Karaites",
+   "startYear": 761,
+   "endYear": 761,
+   "dating": "approximate",
+   "place": "Babylonia",
+   "description": "A movement that follows the Bible and not the Talmud.",
+   "detail": "Anan ben David held that some decisions of the Talmud had no religious authority. His followers became the Karaites.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "761. Dudaï principal of Pumbeditha. The Karaite schism led by Anan ben David."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "It is also certain that the son of the Exilarch held that certain decisions of the Talmud possessed no religious authority"
+    }
+   ]
+  },
+  {
+   "id": "event:isaac-goes-to-harun-al-rashid",
+   "tradition": "jewish",
+   "title": "Isaac travels to Harun al-Rashid",
+   "startYear": 797,
+   "endYear": 797,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "A Jewish envoy goes with Charlemagne’s embassy.",
+   "detail": "Charlemagne sent two nobles to the caliph Harun al-Rashid. Isaac went with them, and probably began as their interpreter.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Charlemagne's embassy to the powerful Caliph Haroun Alrashid, to which was attached a Jew named Isaac, is familiar to every student of history (797)."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Although at first probably Isaac accompanied the two nobles, Landfried and Sigismund, only in the character of interpreter"
+    }
+   ]
+  },
+  {
+   "id": "event:amram-order-of-prayers",
+   "tradition": "jewish",
+   "title": "Amram Gaon writes down the order of prayers",
+   "startYear": 869,
+   "endYear": 881,
+   "dating": "approximate",
+   "place": "Sura",
+   "description": "A community in Spain had asked for it.",
+   "detail": "Amram ben Sheshna led the academy at Sura. He collected what the Talmud and the custom of the academies said about prayer, and European Jews came to use his order.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Mar-Amram ben Sheshna (869-881), was the compiler of the liturgical order of prayers in use amongst European Jews. At the request of a Spanish community, preferred by their religious leader, Isaac ben Simeon, he collected everything that the Talmud and the custom of the schools had ratified concerning prayer and divine service (Siddur Rab Amram)."
+    }
+   ]
+  },
+  {
+   "id": "event:saadia-becomes-gaon",
+   "tradition": "jewish",
+   "title": "Saadia becomes Gaon of Sura",
+   "startYear": 928,
+   "endYear": 928,
+   "dating": "recorded",
+   "place": "Sura",
+   "description": "A scholar from Egypt is called to lead the academy.",
+   "detail": "Saadia ben Joseph had not studied in the academies of Babylonia. He translated the Bible into Arabic and argued against the Karaites.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "He was called from Egypt to Sora, and formally installed as Gaon (May, 928)."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "928. Saadiah installed as Gaon of Sora. His controversies with the Karaite Solomon ben Yerucham, and his translation of the Scriptures into Arabic."
+    }
+   ]
+  },
+  {
+   "id": "event:saadia-beliefs-and-opinions",
+   "tradition": "jewish",
+   "title": "Saadia writes Beliefs and Opinions",
+   "startYear": 934,
+   "endYear": 934,
+   "dating": "recorded",
+   "place": "Babylonia",
+   "description": "A work on faith and reason.",
+   "detail": "Its Hebrew name is Emunot ve-Deot. Saadia wrote it to correct unbelievers, and also those who thought it wrong to reason about religion.",
+   "tags": [
+    "cultural & social",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "He wrote his work on the philosophy of religion, Emunoth we-Deoth, in 934."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "on the one hand were the opinions of the unbelievers, who degraded it; and on the other, those of the ignorant people, who condemned all speculating on religious subjects as involving a denial of God"
+    }
+   ]
+  },
+  {
+   "id": "event:ben-asher-masoretes",
+   "tradition": "jewish",
+   "title": "The Ben Asher family fixes the Bible text",
+   "startYear": 940,
+   "endYear": 940,
+   "dating": "approximate",
+   "place": "Tiberias",
+   "description": "Moses and Aaron ben Asher are Masoretes.",
+   "detail": "Masoretes recorded exactly how the Hebrew Bible is written and read. Aaron ben Asher worked in Tiberias.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "940(about). MOSES AND AARON BEN ASHER, Massorets."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "the Massoret, Aaron ben Asher, of Tiberias"
+    }
+   ]
+  },
+  {
+   "id": "event:four-captive-scholars",
+   "tradition": "jewish",
+   "title": "Four scholars are taken captive",
+   "startYear": 945,
+   "endYear": 945,
+   "dating": "approximate",
+   "place": "Bari, Italy",
+   "description": "They found schools in Egypt, Africa, Spain and France.",
+   "detail": "The academy at Sura sent four men to collect money. A Moorish admiral captured them, and each started a school in the country where he was taken.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "945(about). Four scholars are sent from Sora to gather contributions for the academy"
+    },
+    {
+     "source": "graetz-1894",
+     "text": "They were captured at Bari, on the coast of Italy, by a Moorish-Spanish admiral, Ibn-Rumahis."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "had founded new schools in Egypt, Africa (Kairuan), Spain and France"
+    }
+   ]
+  },
+  {
+   "id": "event:hasdai-ibn-shaprut",
+   "tradition": "jewish",
+   "title": "Hasdai ibn Shaprut at the court of Cordoba",
+   "startYear": 946,
+   "endYear": 946,
+   "dating": "approximate",
+   "place": "Cordoba",
+   "description": "A Jewish diplomat supports poets and scholars.",
+   "detail": "Hasdai served the caliph Abd al-Rahman III. He encouraged Hebrew writers and founded a home for the study of the Talmud in Spain.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "946. Sabbataï Donnolo (913-970), physician in Italy. CHASDAÏ BEN ISAAC IBN-SHAPRUT (915-970), diplomat under Abdul-Rahman III, Nagid of the Jews of the Cordova Caliphate, patron of Jewish learning."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "so also he founded a home in Spain for the study of the Talmud"
+    }
+   ]
+  },
+  {
+   "id": "event:letter-of-sherira",
+   "tradition": "jewish",
+   "title": "Sherira writes his letter",
+   "startYear": 980,
+   "endYear": 980,
+   "dating": "approximate",
+   "place": "Babylonia",
+   "description": "It explains how the Mishnah and Talmud came about.",
+   "detail": "The community of Kairouan, in North Africa, asked how the Mishnah was written down. The reply of Sherira Gaon is a main source for the history of the Talmud.",
+   "tags": [
+    "cultural & social",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "980. SHERIRA (920-1000), Gaon of Pumbeditha; his “LETTER” a chronicle of Jewish events"
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Sherira is especially distinguished on account of his \"Letter,\" which is the main authority for the history of the Talmudical, post-Talmudical, and Gaonic periods of Jewish history."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "sent a letter of inquiry in the name of the community of Kairuan to Sherira"
+    }
+   ]
+  },
+  {
+   "id": "event:gershom-forbids-polygamy",
+   "tradition": "jewish",
+   "title": "Rabbenu Gershom forbids polygamy",
+   "startYear": 1000,
+   "endYear": 1000,
+   "dating": "approximate",
+   "place": "Mainz",
+   "description": "His rules guide the Jews of Germany and France.",
+   "detail": "Gershom ben Judah ruled that a man may have only one wife, except in extreme cases. He also ruled that a wife must agree to a divorce, and that no one may read another person’s letter.",
+   "tags": [
+    "law",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1000(about). GERSHOM BEN JEHUDA (960-1028), promoter of Talmud study at Mayence, INTERDICTS POLYGAMY."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Amongst other things he forbade polygamy, practiced even among European Jews, allowing it in extreme cases only. He decreed further that the consent of the wife was necessary for a divorce"
+    },
+    {
+     "source": "graetz-1894",
+     "text": "the bearer must not read a letter, even though it be not sealed"
+    }
+   ]
+  },
+  {
+   "id": "event:samuel-ha-nagid",
+   "tradition": "jewish",
+   "title": "Samuel ha-Nagid becomes minister in Granada",
+   "startYear": 1027,
+   "endYear": 1027,
+   "dating": "recorded",
+   "place": "Granada",
+   "description": "A shopkeeper from Malaga rises to high office.",
+   "detail": "Samuel ibn Naghrela was put in charge of the kingdom’s diplomacy and army by its Berber king. He also led the Jews and wrote on the Talmud.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The Berber king of Granada, who had fewer prejudices against the Jews than the Arab Mussulmans, raised Samuel Ibn-Nagrela to the dignity of minister (Katib), and put him in charge of the diplomatic and military affairs (1027). Thus the shopkeeper of Malaga lived in the king's palace"
+    },
+    {
+     "source": "graetz-1898",
+     "text": "Nagid of the Jews, patron of Jewish learning, and Talmudic author."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-hai-gaon",
+   "tradition": "jewish",
+   "title": "Hai Gaon dies",
+   "startYear": 1038,
+   "endYear": 1038,
+   "dating": "recorded",
+   "place": "Babylonia",
+   "description": "The age of the Geonim comes to an end.",
+   "detail": "Hai led the academy at Pumbedita after his father, Sherira. Jews everywhere mourned him, and the academy soon closed.",
+   "tags": [
+    "death",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "When Haï died, in 1038, mourned by all the Jews"
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1038. The death of HAÏ, Gaon of Pumbeditha, marks the END OF THE GAONATE."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "the time for the dissolution of the school of Pumbeditha had also come"
+    }
+   ]
+  },
+  {
+   "id": "event:ibn-gabirol",
+   "tradition": "jewish",
+   "title": "Solomon ibn Gabirol, poet and philosopher",
+   "startYear": 1045,
+   "endYear": 1045,
+   "dating": "approximate",
+   "place": "Spain",
+   "description": "He writes Keter Malkhut, a poem of praise.",
+   "detail": "Ibn Gabirol lost his parents early. He wrote Hebrew poems and a work of philosophy, Mekor Hayyim (Source of Life).",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1045. Solomon Ibn-Gebirol (Avicebron, 1021-1070), poet and philosopher, author of the “Kether Malkuth” and the “Mekor Chayim.”"
+    },
+    {
+     "source": "graetz-1894",
+     "text": "It appears that Ibn-Gebirol lost his parents early, and that they left him without means."
+    }
+   ]
+  },
+  {
+   "id": "event:granada-massacre",
+   "tradition": "jewish",
+   "title": "Massacre of the Jews of Granada",
+   "startYear": 1066,
+   "endYear": 1066,
+   "dating": "recorded",
+   "place": "Granada",
+   "description": "Joseph ibn Naghrela and many families are killed.",
+   "detail": "Joseph, the son of Samuel ha-Nagid, was the king’s minister. A crowd killed him and then attacked the Jews of the city.",
+   "tags": [
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The young minister met his sad end in the thirty-fifth year of his life (9 Tebet, 30 December, 1066)."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Over one thousand five hundred Jewish families were massacred on that day, and their houses destroyed."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-rashi",
+   "tradition": "jewish",
+   "title": "Rashi dies",
+   "startYear": 1105,
+   "endYear": 1105,
+   "dating": "recorded",
+   "place": "Troyes",
+   "description": "His commentaries explain the Bible and the Talmud.",
+   "detail": "Rabbi Solomon ben Isaac, called Rashi, lived in Troyes in France. He looked for the simple meaning of the text and wrote on most books of the Bible.",
+   "tags": [
+    "death",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Solomon Yizchaki, known under the name of Rashi, was born in 1040 (died in 1105), at Troyes, in Champagne"
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Rashi also wrote a commentary of equal originality on most of the books of Holy Writ. His tact and his love of truth led him to seize the true meaning of words and passages."
+    }
+   ]
+  },
+  {
+   "id": "event:judah-halevi-leaves-spain",
+   "tradition": "jewish",
+   "title": "Judah Halevi leaves for the Land of Israel",
+   "startYear": 1141,
+   "endYear": 1141,
+   "dating": "recorded",
+   "place": "Spain",
+   "description": "The poet of Zion sails for Egypt.",
+   "detail": "Judah Halevi wrote songs of longing for Zion and the Kuzari, a defense of Judaism. He hoped to be buried in the holy land.",
+   "tags": [
+    "cultural & social",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1141. Jehuda Halevi leaves Spain for Palestine."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "poet and philosopher, author of the Zion songs and of the Chozari."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "to find his grave in sanctified earth"
+    },
+    {
+     "source": "graetz-1894",
+     "text": "he took passage on board a vessel bound for Egypt"
+    }
+   ]
+  },
+  {
+   "id": "event:almohad-persecution",
+   "tradition": "jewish",
+   "title": "The Almohads force Jews to accept Islam",
+   "startYear": 1146,
+   "endYear": 1146,
+   "dating": "recorded",
+   "place": "North Africa",
+   "description": "Jews in North Africa and southern Spain flee or hide their faith.",
+   "detail": "The Almohads were a Muslim movement that took power in North Africa. Under their rule Jews fled or pretended to accept Islam.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1146. Beginning of the Almohade persecution in northern Africa and southern Spain. Jews flee, or pretend to accept Islam."
+    }
+   ]
+  },
+  {
+   "id": "event:first-rabbinical-synod",
+   "tradition": "jewish",
+   "title": "Jacob Tam calls a synod of rabbis",
+   "startYear": 1160,
+   "endYear": 1160,
+   "dating": "approximate",
+   "place": "France",
+   "description": "Rabbis agree on rules for all their communities.",
+   "detail": "Rashi’s grandsons Jacob Tam and Samuel led a meeting of 150 rabbis. They agreed that Jews should not take each other to the courts of the country unless both sides wanted it.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1160(about). Jacob Tam calls the first rabbinical synod."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "At a great synod, in which took part one hundred and fifty rabbis"
+    },
+    {
+     "source": "graetz-1894",
+     "text": "That no Jew should summon one of his co-religionists before the courts of the country unless both parties agreed to it"
+    }
+   ]
+  },
+  {
+   "id": "event:david-alroy",
+   "tradition": "jewish",
+   "title": "David Alroy claims to be sent by God",
+   "startYear": 1160,
+   "endYear": 1160,
+   "dating": "approximate",
+   "place": "Amadiya, Iraq",
+   "description": "He promises to lead the Jews to Jerusalem.",
+   "detail": "David Alroy came from Amadiya and knew the Bible, the Talmud and Arabic literature. He called on the Jews of the caliphate to follow him to Jerusalem.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1160(about). David Alrui pretends to be divinely appointed to lead the Jews of the Bagdad Caliphate to Jerusalem."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "This young man, an inhabitant of Amadia, of handsome appearance, clear mind and high courage, had attained to deep knowledge of the Bible and the Talmud, as well as of Arabic literature."
+    }
+   ]
+  },
+  {
+   "id": "event:benjamin-of-tudela-travels",
+   "tradition": "jewish",
+   "title": "Benjamin of Tudela begins his travels",
+   "startYear": 1165,
+   "endYear": 1165,
+   "dating": "recorded",
+   "place": "Spain",
+   "description": "A Jewish traveler sets out for the East.",
+   "detail": "Benjamin of Tudela came from northern Spain. His journeys in the East began in 1165.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1165. Benjamin of Tudela begins his travels in the East."
+    }
+   ]
+  },
+  {
+   "id": "event:maimonides-mishnah-commentary",
+   "tradition": "jewish",
+   "title": "Maimonides finishes his commentary on the Mishnah",
+   "startYear": 1168,
+   "endYear": 1168,
+   "dating": "recorded",
+   "place": "Egypt",
+   "description": "He writes it in Arabic.",
+   "detail": "Moses ben Maimon is called Maimonides or Rambam. He wrote this commentary in Arabic, before his law code and his Guide.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1168. Maimonides finishes his Arabic commentary on the Mishna."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1180. Maimonides finishes his MISHNE TORAH, or YAD HA-CHAZAKA."
+    }
+   ]
+  },
+  {
+   "id": "event:blois-blood-accusation",
+   "tradition": "jewish",
+   "title": "The Jews of Blois are burned",
+   "startYear": 1171,
+   "endYear": 1171,
+   "dating": "recorded",
+   "place": "Blois, France",
+   "description": "They die because of a false charge.",
+   "detail": "A servant who met a Jew by the river Loire invented a story of murder. The Jews of Blois were falsely accused of using Christian blood at Passover.",
+   "tags": [
+    "death",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1171. The Jews of Blois burnt ON THE CHARGE OF HAVING USED HUMAN BLOOD IN THE PASSOVER."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "It was a base intrigue which kindled the fire at the stake for the innocent. A Jew of Blois was riding at dusk towards the Loire in order to water his horse."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "the lying accusation"
+    }
+   ]
+  },
+  {
+   "id": "event:mishneh-torah-finished",
+   "tradition": "jewish",
+   "title": "Maimonides finishes the Mishneh Torah",
+   "startYear": 1180,
+   "endYear": 1180,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "All of Jewish law in one ordered work.",
+   "detail": "Maimonides wrote it in simple Hebrew so that everyone could understand it. A reader needed only the Bible and this work to know the law.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1180. Maimonides finishes his MISHNE TORAH, or YAD HA-CHAZAKA."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "in addition to Holy Writ had simply to refer to the Code of the Mishne-Torah, in order to acquire complete information"
+    },
+    {
+     "source": "graetz-1894",
+     "text": "For this reason he wrote it in the neo-Hebrew language (Mishna idiom), which was easily understood"
+    }
+   ]
+  },
+  {
+   "id": "event:saladin-lets-jews-return",
+   "tradition": "jewish",
+   "title": "Saladin lets Jews back into Jerusalem",
+   "startYear": 1187,
+   "endYear": 1187,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Jews may enter the city once more.",
+   "detail": "The crusaders had taken Jerusalem in 1099. Saladin permitted Jews to enter the city.",
+   "tags": [
+    "political",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1187. Saladin permits Jews to enter Jerusalem."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1099. The Jews of Jerusalem burnt in a synagogue by the crusaders under Godfrey of Bouillon."
+    }
+   ]
+  },
+  {
+   "id": "event:attack-on-london-jews",
+   "tradition": "jewish",
+   "title": "The Jews of London are attacked",
+   "startYear": 1189,
+   "endYear": 1189,
+   "dating": "recorded",
+   "place": "London",
+   "description": "Violence begins when Richard I is crowned.",
+   "detail": "A crowd attacked the Jews of London at the coronation. The violence spread to Lynn, Norwich, Stamford, York and Bury St Edmunds.",
+   "tags": [
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1189. Attack on the Jews of London at Richard I’s coronation. The excitement spreads to Lynn, Norwich, Stamford, York, and Bury St. Edmund’s."
+    }
+   ]
+  },
+  {
+   "id": "event:guide-of-the-perplexed",
+   "tradition": "jewish",
+   "title": "Maimonides writes the Guide of the Perplexed",
+   "startYear": 1190,
+   "endYear": 1190,
+   "dating": "approximate",
+   "place": "Cairo",
+   "description": "He brings faith and philosophy together.",
+   "detail": "Maimonides was also a busy physician. He wrote the Guide for people who trusted both the Torah and the philosophy of Aristotle.",
+   "tags": [
+    "cultural & social",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "he completed his religious philosophical work, \"Guide of the Perplexed\" (Moreh Nebuchim, Dalalat al Haïrin) in about 1190"
+    },
+    {
+     "source": "graetz-1894",
+     "text": "whose thinking, on the one hand, was Aristotelian, and whose feeling, on the other hand, was Jewish"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-maimonides",
+   "tradition": "jewish",
+   "title": "Maimonides dies",
+   "startYear": 1204,
+   "endYear": 1204,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "He wrote the Mishneh Torah and the Guide of the Perplexed.",
+   "detail": "Maimonides had been rabbi of Cairo since 1177. His son Abraham followed him as head of the Jews of Egypt and as a court physician.",
+   "tags": [
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1204. DEATH OF MAIMONIDES."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1177. Maimonides rabbi of Cairo."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "his high dignity as supreme head (Nagid) of the Egyptian Jews, and his position as court physician to Saladin's successors"
+    }
+   ]
+  },
+  {
+   "id": "event:rabbis-leave-for-palestine",
+   "tradition": "jewish",
+   "title": "French and English rabbis move to the Land of Israel",
+   "startYear": 1211,
+   "endYear": 1211,
+   "dating": "recorded",
+   "place": "France",
+   "description": "A group of scholars leaves Europe.",
+   "detail": "Rabbis from France and England emigrated together. Saladin had allowed Jews into Jerusalem in 1187.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1211. French and English rabbis emigrate to Palestine."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1187. Saladin permits Jews to enter Jerusalem."
+    }
+   ]
+  },
+  {
+   "id": "event:talmud-burned-in-paris",
+   "tradition": "jewish",
+   "title": "The Talmud is burned in Paris",
+   "startYear": 1242,
+   "endYear": 1242,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "Twenty-four cartloads of books are destroyed.",
+   "detail": "Two years before, rabbis led by Yechiel of Paris had defended the Talmud before King Louis IX. Meir of Rothenburg wrote a lament for the books.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Four-and-twenty cartloads of them were brought together in one spot in Paris, and committed to the flames (Friday, Tamuz--June, 1242)."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1240. Disputation before Louis IX of France between Nicholas-Donin and the Jews, represented by Yechiel of Paris"
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Meïr, of Rothenburg, wrote each an elegy upon this event"
+    }
+   ]
+  },
+  {
+   "id": "event:pope-rejects-blood-accusation",
+   "tradition": "jewish",
+   "title": "Pope Innocent IV rejects the blood accusation",
+   "startYear": 1247,
+   "endYear": 1247,
+   "dating": "recorded",
+   "place": "Lyons",
+   "description": "He writes that the charge against the Jews is false.",
+   "detail": "Jews in Germany and France asked the pope for protection. They told him the charge was a lie made up as a reason to kill and rob them.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1247. Pope Innocent IV issues a bull disproving the blood accusation against the Jews."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "was a lying invention, concocted solely for the purpose of seeking an occasion for murder and robbery"
+    }
+   ]
+  },
+  {
+   "id": "event:disputation-of-barcelona",
+   "tradition": "jewish",
+   "title": "Nahmanides at the Disputation of Barcelona",
+   "startYear": 1263,
+   "endYear": 1263,
+   "dating": "recorded",
+   "place": "Barcelona",
+   "description": "He defends Judaism before the king of Aragon.",
+   "detail": "King James called Moses ben Nahman, or Ramban, to a debate with Pablo Christiani. He did not want to take part, but spoke with dignity.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1263. MOSES BEN NACHMAN opposes Pablo Christiani AT THE DISPUTATION OF BARCELONA."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Nachmani made his appearance, and, contrary to his desire, was obliged to declare himself willing to take part in the disputation. However, he did it with dignity"
+    }
+   ]
+  },
+  {
+   "id": "event:meir-of-rothenburg-imprisoned",
+   "tradition": "jewish",
+   "title": "Meir of Rothenburg is imprisoned",
+   "startYear": 1286,
+   "endYear": 1286,
+   "dating": "recorded",
+   "place": "Germany",
+   "description": "The chief rabbi is stopped as he tries to leave.",
+   "detail": "Meir ben Baruch was the leading rabbi of Germany. He was arrested when he was about to emigrate, and he died in 1293.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1286. MEÏR BEN BARUCH OF ROTHENBURG (1220-1293), chief rabbi of Germany, imprisoned when about to emigrate."
+    }
+   ]
+  },
+  {
+   "id": "event:jews-expelled-from-england",
+   "tradition": "jewish",
+   "title": "England expels its Jews",
+   "startYear": 1290,
+   "endYear": 1290,
+   "dating": "recorded",
+   "place": "England",
+   "description": "All Jews must leave the country.",
+   "detail": "The Jews of England had been imprisoned in 1278 on a charge of false coining. In 1655 Manasseh ben Israel went to London to ask that Jews be let back in.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1290. THE JEWS BANISHED FROM ENGLAND."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1278. The Jews of England imprisoned on the charge of counterfeiting coin."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1655. MANASSEH BEN ISRAEL goes to London to obtain from Cromwell THE RE-ADMISSION OF THE JEWS INTO ENGLAND."
+    }
+   ]
+  },
+  {
+   "id": "event:zohar-appears",
+   "tradition": "jewish",
+   "title": "The Zohar appears",
+   "startYear": 1295,
+   "endYear": 1295,
+   "dating": "approximate",
+   "place": "Spain",
+   "description": "The central book of the Kabbalah.",
+   "detail": "Moses de Leon sent out copies, as the teaching of Simon bar Yochai. Some asked why no one had heard of so old a book.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1295(about). Publication of the Zohar by Moses de Leon; Kabbalistic studies flourish."
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "When the Zohar or Midrash of Simon bar Yochaï was published, it aroused the greatest wonder among the Kabbalists."
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "The question, whence all at once had come so comprehensive a work of an old teacher of the Mishna, not a trace of which had been known till then"
+    }
+   ]
+  },
+  {
+   "id": "event:ban-on-early-philosophy",
+   "tradition": "jewish",
+   "title": "Solomon ben Adret limits the study of philosophy",
+   "startYear": 1305,
+   "endYear": 1305,
+   "dating": "recorded",
+   "place": "Barcelona",
+   "description": "Young people must first learn the Bible and the Talmud.",
+   "detail": "Abba Mari asked for the ban, and Asher ben Yechiel supported it. The ibn Tibbon family and the poet Yedaya Bedersi opposed it.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1305. THE BAN AGAINST THE STUDY OF SCIENCE pronounced by Abba-Mari ben Moses; authorized by SOLOMON BEN ADRET; urged by ASHER BEN YECHIEL (Asheri); opposed by the Tibbonides"
+    }
+   ]
+  },
+  {
+   "id": "event:jews-expelled-from-france",
+   "tradition": "jewish",
+   "title": "France expels its Jews",
+   "startYear": 1306,
+   "endYear": 1306,
+   "dating": "recorded",
+   "place": "France",
+   "description": "King Philip IV takes their property.",
+   "detail": "Synagogues and houses were sold for the king. Louis X let Jews come back in 1315, and the last expulsion followed in 1394.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1306. The first expulsion of the Jews from France under Philip IV the Fair."
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "were sold to the highest bidder or given away"
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1315. Louis X of France recalls the Jews."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1394. Third and last expulsion of the Jews from France"
+    }
+   ]
+  },
+  {
+   "id": "event:casimir-protects-polish-jews",
+   "tradition": "jewish",
+   "title": "Casimir the Great protects the Jews of Poland",
+   "startYear": 1334,
+   "endYear": 1334,
+   "dating": "recorded",
+   "place": "Poland",
+   "description": "Old rights now hold in the whole kingdom.",
+   "detail": "Casimir confirmed laws that Boleslav of Kalisz had made almost a century before. They had covered only a part of Poland until then.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "the king, after his ascent upon the throne (October 9th, 1334) confirmed the laws enacted nearly a century before by Boleslav Pius, duke of Kalish"
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "Holding good only in the dukedom of Kalish and Great Poland, they were extended by Casimir to the whole of the Polish empire"
+    }
+   ]
+  },
+  {
+   "id": "event:arbaah-turim",
+   "tradition": "jewish",
+   "title": "Jacob ben Asher writes the Arba’ah Turim",
+   "startYear": 1340,
+   "endYear": 1340,
+   "dating": "approximate",
+   "place": "Spain",
+   "description": "A code of Jewish law.",
+   "detail": "Jacob was a son of Asher ben Yechiel, called the Rosh. Joseph Karo later wrote a commentary on his code.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1340. JACOB BEN ASHERI (Baal ha-Turim, 1280-1340) compiles his Talmudic code."
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "Jacob ben Asheri, son of Asher ben Yechiel, Talmudist, 87-90. his code commented upon by Karo"
+    }
+   ]
+  },
+  {
+   "id": "event:black-death-massacres",
+   "tradition": "jewish",
+   "title": "Jews are blamed for the Black Death",
+   "startYear": 1348,
+   "endYear": 1348,
+   "dating": "recorded",
+   "place": "Europe",
+   "description": "A false story about poisoned wells leads to killings.",
+   "detail": "The violence began in southern France and spread to Catalonia and Aragon. Pope Clement VI issued two letters to protect the Jews.",
+   "tags": [
+    "disasters & crisis",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "the poisoning of the brooks and wells by Jews first found credence in southern France, where the Black Death as early as the beginning of the year 1348 had obtained many victims"
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "From that place the slaughter spread to Catalonia and Aragon."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "Pope Clement VI issues two bulls protecting the Jews."
+    }
+   ]
+  },
+  {
+   "id": "event:massacres-of-1391",
+   "tradition": "jewish",
+   "title": "Massacres across Spain",
+   "startYear": 1391,
+   "endYear": 1391,
+   "dating": "recorded",
+   "place": "Spain",
+   "description": "Many Jews are killed and many are baptized.",
+   "detail": "Ferdinand Martinez preached against the Jews of Seville and stirred up a crowd. The attacks spread through Castile, Aragon and Majorca.",
+   "tags": [
+    "death",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1391. Ferdinand Martinez incites the mob against the Jews of Seville. THE MASSACRE AND PLUNDER OF THE JEWS SPREADS FROM CASTILE TO ARAGON, MAJORCA, AND OTHER PARTS OF SPAIN. Many Jews converted to Christianity"
+    }
+   ]
+  },
+  {
+   "id": "event:crescas-light-of-the-lord",
+   "tradition": "jewish",
+   "title": "Hasdai Crescas publishes his philosophy",
+   "startYear": 1410,
+   "endYear": 1410,
+   "dating": "recorded",
+   "place": "Saragossa",
+   "description": "His book appears in the last year of his life.",
+   "detail": "Crescas came from Barcelona and lived in Saragossa. He was a scholar of the Talmud, but was not ordained as a rabbi.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1410. Chasdaï Crescas publishes his religio-philosophic work."
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "Chasdaï ben Abraham Crescas (born 1340, died 1410), originally of Barcelona, and subsequently of Saragossa, where he ended his days, did not belong to the class of ordained rabbis"
+    }
+   ]
+  },
+  {
+   "id": "event:disputation-of-tortosa",
+   "tradition": "jewish",
+   "title": "The Disputation of Tortosa",
+   "startYear": 1413,
+   "endYear": 1413,
+   "dating": "recorded",
+   "place": "Tortosa",
+   "description": "A pope makes Jewish scholars defend their faith.",
+   "detail": "Pope Benedict XIII arranged the debate. Joseph Albo and others spoke for the Jews against a convert, Joshua Lorki.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1413. Religious disputation at Tortosa arranged by Pope Benedict XIII between Geronimo de Santa Fé (Joshua Lorqui), and Vidal ben Benveniste Ibn-Labi and Joseph Albo."
+    }
+   ]
+  },
+  {
+   "id": "event:albo-writes-ikkarim",
+   "tradition": "jewish",
+   "title": "Joseph Albo writes the Ikkarim",
+   "startYear": 1428,
+   "endYear": 1428,
+   "dating": "recorded",
+   "place": "Spain",
+   "description": "He asks which beliefs Judaism cannot do without.",
+   "detail": "Albo had spoken at the Disputation of Tortosa. His book separates the essential teachings of Judaism from the others.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1428. JOSEPH ALBO (1380-1444) publishes his philosophical work IKKARIM."
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "in which he attempted to separate the essential doctrines of Judaism from the non-essential"
+    }
+   ]
+  },
+  {
+   "id": "event:first-hebrew-concordance",
+   "tradition": "jewish",
+   "title": "The first Hebrew concordance",
+   "startYear": 1445,
+   "endYear": 1445,
+   "dating": "approximate",
+   "place": null,
+   "description": "A tool for finding words in the Hebrew Bible.",
+   "detail": "Isaac ben Kalonymos Nathan made it. A concordance lists each word with the verses where it is found.",
+   "tags": [
+    "cultural & social",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1445. The first Hebrew concordance by Isaac ben Kalonymos Nathan."
+    }
+   ]
+  },
+  {
+   "id": "event:expulsion-from-spain",
+   "tradition": "jewish",
+   "title": "Spain expels its Jews",
+   "startYear": 1492,
+   "endYear": 1492,
+   "dating": "recorded",
+   "place": "Granada",
+   "description": "Ferdinand and Isabella give them four months to leave.",
+   "detail": "The order came from the Alhambra palace on March 31. Isaac Abravanel, the king’s minister, offered a great sum to have it withdrawn.",
+   "tags": [
+    "law",
+    "political",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "a proclamation that, within four months, the Spanish Jews were to leave every portion of Castile, Aragon, Sicily and Sardinia under pain of death (March 31, 1492)"
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "He presented himself before the king and queen, and offered enormous sums in the name of the Jews if the edict were removed."
+    }
+   ]
+  },
+  {
+   "id": "event:forced-baptism-in-portugal",
+   "tradition": "jewish",
+   "title": "Portugal forces Jews to be baptized",
+   "startYear": 1497,
+   "endYear": 1497,
+   "dating": "recorded",
+   "place": "Portugal",
+   "description": "Children are taken from their parents.",
+   "detail": "King Manoel had ordered Jews to be baptized or leave. In April 1497 he had children up to the age of fourteen taken and baptized.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "From Evora he issued (beginning of April, 1497) a secret command that all Jewish children, boys and girls, up to the age of fourteen, should be taken from their parents by force on Easter Sunday, and carried to the church fonts to be baptized."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1496. Manoel of Portugal orders the Jews to accept baptism or leave the country."
+    }
+   ]
+  },
+  {
+   "id": "event:zacuto-sefer-yuhasin",
+   "tradition": "jewish",
+   "title": "Abraham Zacuto finishes his history",
+   "startYear": 1504,
+   "endYear": 1504,
+   "dating": "recorded",
+   "place": "Tunis",
+   "description": "His chronicle is called Sefer Yuhasin.",
+   "detail": "Zacuto was an astronomer who had lived in Spain and Portugal. His chronicle was finished after the expulsions.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1504. Abraham Zacuto finishes his chronicle, “Sefer Yochasin.”"
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "Spanish Jews in Portugal--The Jewish Astronomers, Abraham Zacuto and José Vecinho"
+    }
+   ]
+  },
+  {
+   "id": "event:venice-ghetto",
+   "tradition": "jewish",
+   "title": "Venice sets up the first ghetto",
+   "startYear": 1516,
+   "endYear": 1516,
+   "dating": "recorded",
+   "place": "Venice",
+   "description": "Jews must live in one part of the city.",
+   "detail": "Venice was the first Italian city to set apart a special quarter for Jews. It was called the Ghetto.",
+   "tags": [
+    "law",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "Venice was the first Italian city wherein Jews resided which set apart a special quarter as a Ghetto (March, 1516)."
+    }
+   ]
+  },
+  {
+   "id": "event:david-reubeni-in-rome",
+   "tradition": "jewish",
+   "title": "David Reubeni comes to Rome",
+   "startYear": 1524,
+   "endYear": 1524,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He says a Jewish king in Arabia sent him.",
+   "detail": "Reubeni said his brother ruled a Jewish kingdom with 300,000 soldiers. He asked the pope for weapons to fight the Turks.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1524. The Jews of Cairo threatened with destruction by Achmed Shaitan, viceroy of Egypt. João III of Portugal employs Henrique Nunes (Firme-Fé) as a spy upon the Marranos. David Reubeni in Rome under the protection of Pope Clement VII."
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "he had been sent by his brother, who commanded 300,000 chosen warriors, and by the seventy elders of the land of Chaibar, to the European princes, especially to the pope, to obtain firearms and cannon"
+    }
+   ]
+  },
+  {
+   "id": "event:molcho-burned",
+   "tradition": "jewish",
+   "title": "Solomon Molcho is burned in Mantua",
+   "startYear": 1532,
+   "endYear": 1532,
+   "dating": "recorded",
+   "place": "Mantua",
+   "description": "A former Christian who spoke of the Messiah.",
+   "detail": "Molcho was born a Christian in Portugal, as Diogo Pires, and turned to Judaism. He was put to death under Emperor Charles V.",
+   "tags": [
+    "death",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "SOLOMON MOLCHO (Diogo Pires, 1501-1532) begins his Messianic agitation."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "Molcho burnt by Emperor Charles V at Mantua."
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "astonishing knowledge of the Kabbala (though born a Christian)"
+    }
+   ]
+  },
+  {
+   "id": "event:ordination-renewed-in-safed",
+   "tradition": "jewish",
+   "title": "Jacob Berab renews the ordination of rabbis",
+   "startYear": 1538,
+   "endYear": 1538,
+   "dating": "recorded",
+   "place": "Safed",
+   "description": "An old practice returns for a short time.",
+   "detail": "Jacob Berab had fled from Spain as a young man. He brought back semikhah, the ordination of rabbis, but Levi ben Habib of Jerusalem opposed it.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1538. The ordination of rabbis (Semicha) re-introduced by Jacob Berab."
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "Jacob Berab proposes the Re-introduction of Rabbinical Ordination into Palestine-- Successful Opposition of Levi ben Chabib"
+    }
+   ]
+  },
+  {
+   "id": "event:talmud-burned-in-italy",
+   "tradition": "jewish",
+   "title": "The Talmud is seized in Italy",
+   "startYear": 1553,
+   "endYear": 1553,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Pope Julius III has copies taken away.",
+   "detail": "Copies were also burned at Cremona in 1559. In 1564 Pius IV let the Talmud be printed again, but censored and without its name.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1553. The Talmud confiscated under Julius III in Italy."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1559. The Talmud burnt at Cremona"
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1564. Pius IV permits the publication of the Talmud without its name, and after having been submitted to censorship."
+    }
+   ]
+  },
+  {
+   "id": "event:shulchan-arukh",
+   "tradition": "jewish",
+   "title": "Joseph Karo finishes the Shulchan Arukh",
+   "startYear": 1554,
+   "endYear": 1554,
+   "dating": "approximate",
+   "place": "Safed",
+   "description": "A code of law for daily Jewish life.",
+   "detail": "Karo was the chief rabbi of Safed. Moses Isserles of Poland later added notes, called the Mappah.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1554. Joseph Karo (1488-1575), Kabbalist and Talmudist, finishes his code, the Shulchan Aruch."
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "Joseph Karo, chief rabbi of the city of Safet, in Palestine, completed, after many years of toil, a new book of religious ordinances, the \"Shulchan Aruch.\""
+    },
+    {
+     "source": "graetz-1898",
+     "text": "author of the “MAPPA,” the continuation of the Shulchan Aruch, Polish Talmudists"
+    }
+   ]
+  },
+  {
+   "id": "event:joseph-nasi-duke-of-naxos",
+   "tradition": "jewish",
+   "title": "Joseph Nasi becomes Duke of Naxos",
+   "startYear": 1566,
+   "endYear": 1566,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "A Jewish adviser is honored by the sultan.",
+   "detail": "Joseph Nasi was a friend of Prince Selim. When Selim became sultan, he made Nasi a duke.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "Joseph Nassi (d. 1579) made Duke of Naxos by Sultan Selim II."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1566. Pius V enforces all the canonical restrictions against the Jews."
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "Joseph Nassi's Favor with Sultan Solyman--His Friendship for Prince Selim"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-isaac-luria",
+   "tradition": "jewish",
+   "title": "Isaac Luria dies in Safed",
+   "startYear": 1572,
+   "endYear": 1572,
+   "dating": "recorded",
+   "place": "Safed",
+   "description": "His teaching shapes the Kabbalah.",
+   "detail": "Luria was born in Jerusalem and grew up in Egypt. He moved to Safed with his family, and his student Hayyim Vital passed on his teaching.",
+   "tags": [
+    "death",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "Isaac Lurya Levi (born in Jerusalem in 1534, and died 1572)"
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "he migrated with his wife and child to Safet"
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "These were Isaac Lurya and his disciple Chayim Vital Calabrese."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-four-lands",
+   "tradition": "jewish",
+   "title": "The Council of Four Lands",
+   "startYear": 1586,
+   "endYear": 1586,
+   "dating": "approximate",
+   "place": "Poland",
+   "description": "Jewish communities in Poland govern themselves together.",
+   "detail": "Its meetings settled long quarrels between communities. It kept a sense of unity among them.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1586(about). The Jews of Poland establish the SYNOD OF THE FOUR COUNTRIES"
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "they prevented long-standing dissensions, averted or punished acts of injustice, kept alive a feeling of union amongst the communities"
+    }
+   ]
+  },
+  {
+   "id": "event:jews-settle-in-amsterdam",
+   "tradition": "jewish",
+   "title": "Jews from Portugal settle in Amsterdam",
+   "startYear": 1593,
+   "endYear": 1593,
+   "dating": "approximate",
+   "place": "Amsterdam",
+   "description": "Families who fled the Inquisition find a home.",
+   "detail": "Marranos were Jews who had been forced to live as Christians. A group led by Jacob Tirado reached Holland, and in 1619 they were allowed to practice their religion.",
+   "tags": [
+    "cultural & social",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1593. Isaac ben Abraham Troki (1533-1594), Karaite, publishes his “CHISUK EMUNAH.” Clement VIII expels the Jews from all the Papal States except Rome and Ancona. THE FIRST MARRANO SETTLEMENT MADE IN HOLLAND AT AMSTERDAM under Jacob Tirado."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1619. Permission accorded the Jews of Amsterdam to profess their religion."
+    }
+   ]
+  },
+  {
+   "id": "event:chmielnicki-massacres",
+   "tradition": "jewish",
+   "title": "The Chmielnicki massacres begin",
+   "startYear": 1648,
+   "endYear": 1648,
+   "dating": "recorded",
+   "place": "Poland",
+   "description": "Cossacks attack the Jews of Poland.",
+   "detail": "Bohdan Chmielnicki led the Cossacks. Jews who fled from Poland settled in many parts of Europe.",
+   "tags": [
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1648. Beginning of the COSSACK PERSECUTIONS OF THE JEWS IN POLAND UNDER CHMIELNICKI."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Jewish-Polish emigrants, baited by Chmielnicki's bands, brought a new middle age over European Judaism"
+    }
+   ]
+  },
+  {
+   "id": "event:jews-return-to-england",
+   "tradition": "jewish",
+   "title": "Jews begin to return to England",
+   "startYear": 1655,
+   "endYear": 1657,
+   "dating": "approximate",
+   "place": "London",
+   "description": "Manasseh ben Israel speaks with Cromwell.",
+   "detail": "Cromwell called a meeting at Whitehall in December 1655 to discuss it. In 1657 the Jews of London were allowed to open a burial ground.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Cromwell assembled a commission at Whitehall (December 4, 1655), to discuss every aspect of the matter"
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1657. Cromwell permits Sephardic Jews settled in London to open a burial ground."
+    }
+   ]
+  },
+  {
+   "id": "event:spinoza-excommunicated",
+   "tradition": "jewish",
+   "title": "Spinoza is put out of the community",
+   "startYear": 1656,
+   "endYear": 1656,
+   "dating": "recorded",
+   "place": "Amsterdam",
+   "description": "The synagogue bans him for his opinions.",
+   "detail": "The ban was read in Portuguese in the Amsterdam synagogue. Spinoza later wrote on religion and the state.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "pronounced the greater excommunication upon him, proclaiming it in the Portuguese language on a Thursday, Ab 6th (July 24th), 1656"
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1670. BARUCH SPINOZA (1632-1677) publishes his “Theologico-Political Treatise”"
+    }
+   ]
+  },
+  {
+   "id": "event:shabbetai-zvi",
+   "tradition": "jewish",
+   "title": "Shabbetai Zvi declares himself the Messiah",
+   "startYear": 1665,
+   "endYear": 1665,
+   "dating": "recorded",
+   "place": "Smyrna",
+   "description": "Many Jews believe him, until he becomes a Muslim.",
+   "detail": "He made his claim in the synagogue at Smyrna, to the sound of horns. He was imprisoned at Abydos and later turned to Islam.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Sabbataï Zevi declared himself publicly in the synagogue, with blowing of horns, as the expected Messiah (New Year, September, or October, 1665)"
+    },
+    {
+     "source": "graetz-1895",
+     "text": "he be taken to the castle of the Dardanelles at Abydos, where state-prisoners were wont to be kept in custody"
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Zevi's Apostasy to Islam and its Consequences"
+    }
+   ]
+  },
+  {
+   "id": "event:jews-expelled-from-vienna",
+   "tradition": "jewish",
+   "title": "Vienna expels its Jews",
+   "startYear": 1670,
+   "endYear": 1670,
+   "dating": "recorded",
+   "place": "Vienna",
+   "description": "Some are allowed to settle in Brandenburg.",
+   "detail": "Emperor Leopold I ordered the Jews to leave within a few months. The elector of Brandenburg let some of them settle in his land.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "With trumpet-sound it was made known in Vienna (February 14, 1670) that by the emperor's command the Jews were to quit the city within a few months on pain of death."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "The Jews permitted to settle in the Mark Brandenburg"
+    }
+   ]
+  },
+  {
+   "id": "event:baal-shem-tov",
+   "tradition": "jewish",
+   "title": "The Baal Shem Tov and Hasidism",
+   "startYear": 1750,
+   "endYear": 1750,
+   "dating": "approximate",
+   "place": "Ukraine",
+   "description": "A new religious movement begins.",
+   "detail": "Israel ben Eliezer was called the Baal Shem Tov, or Besht. After him Dov Ber of Mezeritch led the Hasidim, and Elijah of Vilna opposed them.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1750(about). Chassidism founded by ISRAEL BAALSHEM (1698-1759) and BEER OF MIZRICZ (1700-1772); ELIJAH WILNA GAON (1720-1797), its antagonist."
+    }
+   ]
+  },
+  {
+   "id": "event:jacob-frank",
+   "tradition": "jewish",
+   "title": "Jacob Frank leads a new sect",
+   "startYear": 1759,
+   "endYear": 1759,
+   "dating": "approximate",
+   "place": "Poland",
+   "description": "It grows out of the followers of Shabbetai Zvi.",
+   "detail": "Shabbetai Zvi had died in 1676, but some still believed in him. Jacob Frank led a group of them, called the Frankists.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1759(about). Jacob Frank, Sabbatian leader, founder of the Frankist sect."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1665. Sabbataï Zevi (1626-1676) publicly accepted as the Messiah"
+    }
+   ]
+  },
+  {
+   "id": "event:mendelssohn-translates-the-torah",
+   "tradition": "jewish",
+   "title": "Mendelssohn publishes his Torah translation",
+   "startYear": 1778,
+   "endYear": 1778,
+   "dating": "recorded",
+   "place": "Berlin",
+   "description": "German words in Hebrew letters.",
+   "detail": "Moses Mendelssohn wrote it for Jewish readers and added a Hebrew commentary. Rabbis of the old school spoke against it.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1778. Mendelssohn publishes the first part of his Pentateuch translation."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "he decided to publish his translation of the Pentateuch into German (in Jewish-German characters) for Jewish readers"
+    },
+    {
+     "source": "graetz-1895",
+     "text": "unless it were accompanied by a Hebrew exposition"
+    },
+    {
+     "source": "graetz-1895",
+     "text": "No sooner was a specimen of the translation published, than the rabbis of the old school"
+    }
+   ]
+  },
+  {
+   "id": "event:joseph-ii-tolerance",
+   "tradition": "jewish",
+   "title": "Joseph II lifts limits on the Jews of Austria",
+   "startYear": 1781,
+   "endYear": 1781,
+   "dating": "recorded",
+   "place": "Vienna",
+   "description": "The poll tax ends, but not all restrictions.",
+   "detail": "Joseph II ended the poll tax that Jews had to pay and gave them more rights. They still could not live in every city or have a public synagogue in Vienna.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1781. Christian William Dohm (1751-1820) publishes his work “Upon the Civil Amelioration of the Condition of the Jews.” JOSEPH II of Austria abolishes the Jewish poll-tax, and grants civil liberties to the Jews."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "they were still forbidden to reside in those cities whence Christian intolerance had hitherto banished them"
+    },
+    {
+     "source": "graetz-1895",
+     "text": "They were not suffered to have a single public synagogue in Vienna."
+    }
+   ]
+  },
+  {
+   "id": "event:france-grants-equal-rights",
+   "tradition": "jewish",
+   "title": "France gives Jews equal rights",
+   "startYear": 1791,
+   "endYear": 1791,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "They become full citizens.",
+   "detail": "The National Assembly had given citizenship to the Sephardic Jews of France in 1790. The next year it did the same for all Jews.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1791. The French National Assembly grants full civil rights to the Jews."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1790. The French National Assembly grants citizenship to the Sephardic Jews."
+    }
+   ]
+  },
+  {
+   "id": "event:napoleon-great-sanhedrin",
+   "tradition": "jewish",
+   "title": "Napoleon’s Great Sanhedrin",
+   "startYear": 1807,
+   "endYear": 1807,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "Rabbis and laymen answer twelve questions.",
+   "detail": "Napoleon had asked an Assembly of Jewish Notables twelve questions. The Great Sanhedrin, made up mostly of rabbis, then approved the answers.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Four days after the dissolution of the Assembly of Notables (Adar 9--February 9, 1807), the Great Synhedrion, very different in character, assembled. It consisted, as mentioned above, for the greater part of rabbis"
+    },
+    {
+     "source": "graetz-1895",
+     "text": "the ratification of the answers to the twelve questions according to the wishes of Napoleon was secured"
+    }
+   ]
+  },
+  {
+   "id": "event:hamburg-temple",
+   "tradition": "jewish",
+   "title": "The Hamburg Temple opens",
+   "startYear": 1818,
+   "endYear": 1818,
+   "dating": "recorded",
+   "place": "Hamburg",
+   "description": "An early Reform congregation.",
+   "detail": "The Hamburg Reform Temple Union opened it on October 18, 1818. Young women and young men sang hymns together, which gave great offense.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "the consecration of the Temple (October 18, 1818)"
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Young maidens sang hymns with the young men, in order to create the sensation which the cause itself could not awaken, and this gave great offense"
+    },
+    {
+     "source": "graetz-1898",
+     "text": "Consecration of the Temple of the HAMBURG REFORM UNION"
+    }
+   ]
+  },
+  {
+   "id": "event:hep-hep-riots",
+   "tradition": "jewish",
+   "title": "The Hep-Hep riots",
+   "startYear": 1819,
+   "endYear": 1819,
+   "dating": "recorded",
+   "place": "Germany",
+   "description": "Crowds attack Jews in German towns.",
+   "detail": "“Hep, hep!” was the cry of the attackers. In the same year Leopold Zunz and others formed a society for the scholarly study of Judaism.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1819. The beginning of the “Hep, hep!” persecutions. Formation of the Society for the Culture and Science of the Jews; Zunz, Gans, and Moser."
+    }
+   ]
+  },
+  {
+   "id": "event:zunz-history-of-the-sermon",
+   "tradition": "jewish",
+   "title": "Leopold Zunz writes the history of the sermon",
+   "startYear": 1832,
+   "endYear": 1832,
+   "dating": "recorded",
+   "place": "Berlin",
+   "description": "He uses modern methods to study Jewish history.",
+   "detail": "Zunz traced how preaching in the synagogue began, grew and declined. His book gave a new picture of the Jews of the Middle Ages.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Zunz, in his \"Homilies of the Jews in Divine Worship,\" reviewed them in their origin, their growth, their sublimity, and their degeneration (1832)."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "brought conclusive proofs that the Jews in the Middle Ages had not been a rough, half-savage horde"
+    }
+   ]
+  },
+  {
+   "id": "event:damascus-affair",
+   "tradition": "jewish",
+   "title": "The Damascus affair",
+   "startYear": 1840,
+   "endYear": 1840,
+   "dating": "recorded",
+   "place": "Damascus",
+   "description": "Jews are falsely accused, and leaders travel to help.",
+   "detail": "Moses Montefiore and Adolphe Crémieux set out for Egypt to help the accused. The sultan then declared that the Jews of Damascus were innocent.",
+   "tags": [
+    "political",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1840. THE DAMASCUS BLOOD ACCUSATION; Moses Montefiore"
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Montefiore and Crémieux, with their respective escorts, set out for Egypt"
+    },
+    {
+     "source": "graetz-1895",
+     "text": "a copy of the Sultan's Firman which testified the innocence of the Damascus Jews"
+    }
+   ]
+  },
+  {
+   "id": "event:brunswick-conference",
+   "tradition": "jewish",
+   "title": "Rabbis of Germany meet in Brunswick",
+   "startYear": 1844,
+   "endYear": 1844,
+   "dating": "recorded",
+   "place": "Brunswick",
+   "description": "The first conference on reform.",
+   "detail": "The delegates discussed changes to Jewish practice. Seventy-seven rabbis from Germany, Bohemia, Moravia and Hungary signed a protest against it.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1844. The first Rabbinical Conference at Brunswick"
+    },
+    {
+     "source": "graetz-1895",
+     "text": "the Brunswick conference of rabbis (June, 1844) produced but little effect"
+    },
+    {
+     "source": "graetz-1895",
+     "text": "the protest from seventy-seven rabbis of Germany, Bohemia, Moravia, and Hungary"
+    }
+   ]
+  },
+  {
+   "id": "event:breslau-seminary",
+   "tradition": "jewish",
+   "title": "A rabbinical seminary opens in Breslau",
+   "startYear": 1854,
+   "endYear": 1854,
+   "dating": "recorded",
+   "place": "Breslau",
+   "description": "A new home for Jewish scholarship.",
+   "detail": "Many of the older Talmud schools had closed for lack of support. Breslau became a home for the scholarly study of Judaism.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "A home for Jewish science was founded in Breslau (1854)."
+    },
+    {
+     "source": "graetz-1898",
+     "text": "1854. The Breslau Jewish Theological Seminary founded."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Talmudical schools, even in Russia and Hungary, had collapsed for want of support"
+    }
+   ]
+  },
+  {
+   "id": "event:mortara-case",
+   "tradition": "jewish",
+   "title": "The Mortara case",
+   "startYear": 1858,
+   "endYear": 1858,
+   "dating": "recorded",
+   "place": "Bologna",
+   "description": "A Jewish boy is taken from his parents.",
+   "detail": "A servant had secretly had the child baptized when he was sick. Papal officers took him at the age of six, and neither his father nor other governments could get him back.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "the boy Mortara, then six years old, was carried away from his parents, by the officers of the papacy, and placed in a monastery (1858)"
+    },
+    {
+     "source": "graetz-1895",
+     "text": "A Christian servant living at Bologna with a Jewish family named Mortara secretly took a sick child to be baptized."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Equally fruitless were the efforts of various governments"
+    }
+   ]
+  },
+  {
+   "id": "event:alliance-israelite-universelle",
+   "tradition": "jewish",
+   "title": "The Alliance Israélite Universelle is founded",
+   "startYear": 1860,
+   "endYear": 1860,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "Jews of many countries work together.",
+   "detail": "The Damascus affair of 1840 had first brought Jewish leaders of different countries together. The Alliance took up that work twenty years later.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1860. The ALLIANCE ISRAÉLITE UNIVERSELLE founded."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "The efforts were resumed on a larger scale twenty years later, under the name of \"the Universal Alliance of Israelites\""
+    }
+   ]
+  },
+  {
+   "id": "event:union-of-american-hebrew-congregations",
+   "tradition": "jewish",
+   "title": "American congregations form a union",
+   "startYear": 1873,
+   "endYear": 1873,
+   "dating": "recorded",
+   "place": "United States",
+   "description": "The Union of American Hebrew Congregations.",
+   "detail": "It was formed to help Jews in need and to serve the congregations. Five years later there were about 250,000 Jews in the country.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1898",
+     "text": "1873. The Union of American Hebrew Congregations established."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "In the year 1878 the Jewish-American population numbered about 250,000 souls"
+    },
+    {
+     "source": "graetz-1895",
+     "text": "for the protection of their less favored brethren"
+    }
+   ]
+  }
+ ]
+}
