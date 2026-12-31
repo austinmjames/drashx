@@ -40,6 +40,7 @@ done
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_progress.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/typed_reader_search.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_commentary_search.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_entry_tags.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_verse_numbering.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_access.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_translation_base.sql"
