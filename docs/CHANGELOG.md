@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Islamic history from 1499 to 1881 on the timeline (#695)
+The timeline gains 77 events from Ottoman, North African, Mughal and Persian history, among them the fall of Rhodes, Cervantes in Algiers, the explosion at the Parthenon, Nadir Shah in India, the blinding of Shah Alam II and Morocco's treaty with the United States. Dates that sources disagree on are marked approximate.
+
 ### Jewish history from 1621 to 1845 on the timeline (#695)
 The timeline gains 62 events, among them the Whitehall meeting on letting Jews live in England, the death of Spinoza, the opening of Amsterdam's Portuguese synagogue, the expulsion from Prague, Mendelssohn's Jerusalem and the first laws that gave Jews equal rights. Dates that sources disagree on are marked approximate.
 
