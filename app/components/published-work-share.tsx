@@ -3,18 +3,18 @@
 import {useEffect,useRef,useState} from "react";
 import {Copy,Share2,ExternalLink,RotateCcw,Download,Image as ImageIcon} from "lucide-react";
 import {accountSecondaryButtonClass,accountControlClass,accountButtonClass} from "./account-fields";
-import {composePublicWorkShare,nativePublicWorkShare,xPublicWorkShareUrl,type PublicShareData,type ShareVerseChoice,type ShareVerseText} from "@/lib/public-work-sharing";
-import {isPublicWorkId,isWorkKind,type WorkKind} from "@/lib/public-work-publication";
+import {composePublicWorkShare,isShareKind,nativePublicWorkShare,xPublicWorkShareUrl,type PublicShareData,type ShareKind,type ShareVerseChoice,type ShareVerseText} from "@/lib/public-work-sharing";
+import {isPublicWorkId} from "@/lib/public-work-publication";
 import {actionButtonClass} from "./action-button";
 import {ModalDialog} from "./modal-dialog";
 import {Skeleton} from "./skeleton";
 
 function shareId(url:string){
- try{const p=new URL(url);const match=p.pathname.match(/^\/(published-works|shared-works)\/([^/]+)$/);return ["http:","https:"].includes(p.protocol)&&match&&isPublicWorkId(match[2])&&!p.search&&!p.hash&&!p.username&&!p.password?{route:match[1],id:match[2]}:null;}catch{return null;}
+ try{const p=new URL(url);const match=p.pathname.match(/^\/(published-works|shared-works|published-research)\/([^/]+)$/);return ["http:","https:"].includes(p.protocol)&&match&&isPublicWorkId(match[2])&&!p.search&&!p.hash&&!p.username&&!p.password?{route:match[1],id:match[2]}:null;}catch{return null;}
 }
 function readShare(value:unknown,url:string):PublicShareData|null{
  if(!value||typeof value!=="object"||Array.isArray(value))return null;const r=value as Record<string,unknown>;
- if(r.url!==url||!isWorkKind(r.kind)||typeof r.title!=="string"||!r.title.trim()||typeof r.reference!=="string"||typeof r.excerpt!=="string"||!(r.projectTag===null||typeof r.projectTag==="string"&&/^#[\p{L}\p{N}\p{M}_]+$/u.test(r.projectTag)))return null;
+ if(r.url!==url||!isShareKind(r.kind)||typeof r.title!=="string"||!r.title.trim()||typeof r.reference!=="string"||typeof r.excerpt!=="string"||!(r.projectTag===null||typeof r.projectTag==="string"&&/^#[\p{L}\p{N}\p{M}_]+$/u.test(r.projectTag)))return null;
  const v=r.verseText;let verseText:ShareVerseText|null=null;
  if(v&&typeof v==="object"&&!Array.isArray(v)){const t=v as Record<string,unknown>;if((t.english===null||typeof t.english==="string"&&t.english.length<=1000)&&(t.original===null||typeof t.original==="string"&&t.original.length<=1000)&&typeof t.reference==="string"&&t.reference.length<=300&&typeof t.translationTitle==="string"&&t.translationTitle.length<=300)verseText={english:t.english as string|null,original:t.original as string|null,reference:t.reference,translationTitle:t.translationTitle};}
  return {url,title:r.title,kind:r.kind,reference:r.reference,excerpt:r.excerpt,verseText,projectTag:r.projectTag as string|null,religionTag:typeof r.religionTag==="string"&&/^[\p{L}\p{N}\p{M}_]+$/u.test(r.religionTag)?r.religionTag:null};
@@ -43,7 +43,7 @@ function cardHtml(card:Blob,url:string):Promise<Blob>{
   reader.readAsDataURL(card);
  });
 }
-export function PublishedWorkShareDialog({url,onClose,shareData,workKind}:{url:string;onClose:()=>void;shareData?:PublicShareData;workKind?:WorkKind}){
+export function PublishedWorkShareDialog({url,onClose,shareData,workKind}:{url:string;onClose:()=>void;shareData?:PublicShareData;workKind?:ShareKind}){
  const close=useRef<HTMLButtonElement>(null),link=useRef<HTMLInputElement>(null),draftRef=useRef<HTMLTextAreaElement>(null);
  const cardOperation=useRef<AbortController|null>(null);
  const [cardBusy,setCardBusy]=useState(false);
@@ -148,7 +148,7 @@ export function PublishedWorkShareDialog({url,onClose,shareData,workKind}:{url:s
   <p role="status" className="text-sm text-fg-secondary">{message}</p></div>
  </ModalDialog>;
 }
-export function PublishedWorkShareButton({url,shareData,workKind}:{url:string;shareData?:PublicShareData;workKind?:WorkKind}){
+export function PublishedWorkShareButton({url,shareData,workKind}:{url:string;shareData?:PublicShareData;workKind?:ShareKind}){
  const [open,setOpen]=useState(false),trigger=useRef<HTMLButtonElement>(null);
  return <><button ref={trigger} type="button" onClick={()=>setOpen(true)} className={accountSecondaryButtonClass} aria-label={"Share "+(shareData?.kind??workKind??"public work")}><Share2 aria-hidden="true" className="size-4"/> Share</button>
  {open&&<PublishedWorkShareDialog url={url} shareData={shareData} workKind={workKind} onClose={()=>{setOpen(false);requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}));}}/>}</>;
