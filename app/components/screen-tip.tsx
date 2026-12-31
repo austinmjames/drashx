@@ -5,7 +5,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { actionButtonClass } from "@/app/components/action-button";
 import { hideAllTips, markTipsSeen, tipsWanted, tipSteps, type TipScreen } from "@/lib/screen-tips";
 
-const usable = (node: Element) => node.getClientRects().length > 0 && !node.closest("[inert]");
+/** Not covered, and not behind an open dialog, where neither the control nor the tip could be pressed. */
+const usable = (node: Element) => node.getClientRects().length > 0 && !node.closest("[inert]") && [...document.querySelectorAll("dialog:modal")].every(open => open.contains(node));
 /** The page's top bar and, on a phone, its bottom bar are not free space. */
 function frame() {
   const top = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
@@ -72,7 +73,9 @@ export function ScreenTip({ screen }: { screen: TipScreen }) {
     size.observe(panel); size.observe(document.body);
     later();
     addEventListener("scroll", later, true); addEventListener("resize", later); document.addEventListener("click", used);
-    return () => { cancelAnimationFrame(waiting); size.disconnect(); removeEventListener("scroll", later, true); removeEventListener("resize", later); document.removeEventListener("click", used); };
+    // A press may cover the control or bring it back.
+    addEventListener("click", later); addEventListener("keyup", later);
+    return () => { cancelAnimationFrame(waiting); size.disconnect(); removeEventListener("scroll", later, true); removeEventListener("resize", later); document.removeEventListener("click", used); removeEventListener("click", later); removeEventListener("keyup", later); };
   }, [next, screen, step]);
 
   if (!run || !step) return null;

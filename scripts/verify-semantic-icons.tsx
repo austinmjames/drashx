@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import {readdirSync,readFileSync} from "node:fs";
-import {Bell,BookOpen,Compass,FileText,LibraryBig,MessageSquareCheck,SquarePen} from "lucide-react";
+import {Bell,BookOpen,FileText,LayoutGrid,LibraryBig,MessageSquareCheck,SquarePen} from "lucide-react";
 import {semanticIcons,projectDestinationIcons} from "../app/components/semantic-icons";
 assert.equal(semanticIcons.books,BookOpen);
 assert.equal(semanticIcons.library,LibraryBig);
-assert.equal(semanticIcons.resources,Compass);
+assert.equal(semanticIcons.resources,LayoutGrid);
 assert.equal(semanticIcons.articles,FileText);
 assert.equal(semanticIcons.editor,SquarePen);
 assert.equal(semanticIcons.notifications,Bell);

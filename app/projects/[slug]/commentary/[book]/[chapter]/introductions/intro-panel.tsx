@@ -1,14 +1,11 @@
 "use client";
-import { DisclosureSummary } from "@/app/components/disclosure-summary";
-
-
 import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
 import {semanticIcons} from "@/app/components/semantic-icons";
 import { AddActionLink } from "@/app/components/action-button";
 
 import Link from "next/link";
-import { ArrowDown, ArrowUp, Ellipsis, Pencil, Trash2 } from "lucide-react";
-import { useEffect, useId, useRef, useState, useTransition, type KeyboardEvent, type MouseEvent } from "react";
+import { ArrowDown, ArrowUp, ChevronDown, Ellipsis, Pencil, Trash2 } from "lucide-react";
+import { useEffect, useId, useRef, useState, useTransition, type KeyboardEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -21,8 +18,8 @@ const arrowClass="inline-flex size-11 items-center justify-center rounded-full f
 
 const menuItem="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-start text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:cursor-wait disabled:opacity-50";
 
-function ArticleOptions({title, href, pending, onNavigate, onDelete}: {
-  title:string; href:string; pending:boolean; onNavigate?:()=>void; onDelete:(trigger:HTMLButtonElement|null)=>void;
+function ArticleOptions({title, href, pending, onNavigate, onMove, first, last, onDelete}: {
+  title:string; href:string; pending:boolean; onNavigate?:()=>void; first:boolean; last:boolean; onMove:(direction:-1|1)=>void; onDelete:(trigger:HTMLButtonElement|null)=>void;
 }) {
   const id=useId();
   const [open,setOpen]=useState(false);
@@ -63,12 +60,38 @@ function ArticleOptions({title, href, pending, onNavigate, onDelete}: {
       <Link ref={edit} href={href+"?mode=edit"} onNavigate={()=>{setOpen(false);onNavigate?.();}} className={menuItem} aria-label={`Edit ${title}`}>
         <Pencil aria-hidden="true" className="size-4 shrink-0"/> Edit article
       </Link>
+      {([[-1,"up",ArrowUp,first],[1,"down",ArrowDown,last]] as const).map(([direction,word,Icon,end])=>!end&&<button key={word} type="button" className={menuItem} disabled={pending} aria-label={`Move ${title} ${word}`}
+        onClick={()=>{setOpen(false);trigger.current?.focus({preventScroll:true});onMove(direction);}}>
+        <Icon aria-hidden="true" className="size-4 shrink-0"/> Move {word}
+      </button>)}
       <button type="button" className={menuItem} disabled={pending} aria-label={`Delete ${title}`}
         onClick={()=>{setOpen(false);trigger.current?.focus();onDelete(trigger.current);}}>
         <Trash2 aria-hidden="true" className="size-4 shrink-0"/> Delete article
       </button>
     </div>}
   </div>;
+}
+
+/** One row: the title, its actions and a chevron. The preview opens under the row (AUS-303). */
+function ArticleRow({item,busy,options,onNavigate}:{item:{title:string;href:string;preview:string};busy:boolean;options?:ReactNode;onNavigate?:()=>void}) {
+  const id=useId();
+  const [open,setOpen]=useState(false);
+  return <li aria-busy={busy||undefined} className="min-w-0 rounded-xl bg-canvas px-2">
+    <div className="flex min-w-0 items-center gap-1">
+      <Link href={item.href} onNavigate={onNavigate} className="inline-flex min-h-11 min-w-0 flex-1 items-center rounded-lg px-1 text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="min-w-0 wrap-anywhere">{item.title}</span></Link>
+      <div className="flex shrink-0 items-center">
+        <button type="button" className={arrowClass} aria-expanded={open} aria-controls={id} aria-label={`Preview ${item.title}`} title={open?"Hide preview":"Show preview"} onClick={()=>setOpen(value=>!value)}>
+          <ChevronDown aria-hidden="true" className={`size-5 transition-transform duration-150 motion-reduce:transition-none ${open?"rotate-180":""}`}/>
+        </button>
+        {options}
+      </div>
+    </div>
+    <div id={id} hidden={!open} className="min-w-0 px-1 pb-2">
+      <p className="text-[13px] text-fg-secondary">Preview</p>
+      <p className="whitespace-pre-wrap break-words text-sm">{item.preview||"This article has no text yet."}</p>
+      <Link href={item.href} onNavigate={onNavigate} className="inline-flex min-h-11 items-center text-sm font-medium underline">Read article and notes</Link>
+    </div>
+  </li>;
 }
 
 export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move, remove }: {
@@ -78,7 +101,7 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
   const refs=useRef<Array<HTMLButtonElement|null>>([]);
   const router=useRouter();
   const [pending,start]=useTransition();
-  const [operation,setOperation]=useState<{id:number;kind:"move";direction:-1|1}|{id:number;kind:"delete"}|null>(null);
+  const [operation,setOperation]=useState<{id:number;kind:"move"|"delete"}|null>(null);
   const running=useRef(false);
   const {confirm,confirmationDialog}=useActionConfirmation();
   const [error,setError]=useState("");
@@ -93,13 +116,10 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
     if(next===null)return;
     e.preventDefault();select(next);refs.current[next]?.focus();
   }
-  function reorder(event:MouseEvent<HTMLButtonElement>,id:number,direction:-1|1){
+  function reorder(id:number,direction:-1|1){
     if(pending||running.current)return;
     running.current=true;
-    setOperation({id,kind:"move",direction});
-    // A boundary move can remove the pressed arrow after refresh. Keep keyboard
-    // focus on a stable control in the same keyed row.
-    if(event.detail===0)event.currentTarget.closest("li")?.querySelector("a")?.focus({preventScroll:true});
+    setOperation({id,kind:"move"});
     setError("");
     start(async()=>{
       try{const result=await move(id,direction,null);
@@ -144,21 +164,8 @@ export function IntroPanel({ tabs, current, onSelect, onNavigate, canEdit, move,
         </div>
         {group.articles.length===0?<p className="text-sm text-fg-secondary">No articles yet.</p>:
           <ol className="grid gap-1">
-            {group.articles.map((item,i)=><li key={item.id} aria-busy={operation?.kind==="delete"&&operation.id===item.id||undefined}
-              className="flex min-w-0 flex-wrap items-center gap-1 rounded-xl bg-canvas px-2">
-              <Link href={item.href} onNavigate={onNavigate} className="inline-flex min-h-11 min-w-0 flex-1 items-center rounded-lg px-1 text-sm font-medium hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="min-w-0 wrap-anywhere">{item.title}</span></Link>
-              {canEdit&&
-                <div className="flex shrink-0 items-center">
-                  {i>0&&<button type="button" className={arrowClass} disabled={pending} aria-busy={operation?.kind==="move"&&operation.id===item.id&&operation.direction===-1||undefined} title="Move up" aria-label={`Move ${item.title} up`} onClick={event=>reorder(event,item.id,-1)}><ArrowUp className="size-4" aria-hidden="true"/></button>}
-                  {i<group.articles.length-1&&<button type="button" className={arrowClass} disabled={pending} aria-busy={operation?.kind==="move"&&operation.id===item.id&&operation.direction===1||undefined} title="Move down" aria-label={`Move ${item.title} down`} onClick={event=>reorder(event,item.id,1)}><ArrowDown className="size-4" aria-hidden="true"/></button>}
-                  <ArticleOptions title={item.title} href={item.href} pending={pending} onNavigate={onNavigate} onDelete={trigger=>void erase(item.id,item.title,trigger)}/>
-                </div>}
-              <details className="w-full min-w-0 px-1 pb-2">
-                <DisclosureSummary>Preview</DisclosureSummary>
-                <p className="whitespace-pre-wrap break-words text-sm">{item.preview}</p>
-                <Link href={item.href} onNavigate={onNavigate} className="inline-flex min-h-11 items-center text-sm font-medium underline">Read article and notes</Link>
-              </details>
-            </li>)}
+            {group.articles.map((item,i)=><ArticleRow key={item.id} item={item} busy={operation?.id===item.id} onNavigate={onNavigate}
+              options={canEdit&&<ArticleOptions title={item.title} href={item.href} pending={pending} first={i===0} last={i===group.articles.length-1} onMove={direction=>reorder(item.id,direction)} onNavigate={onNavigate} onDelete={trigger=>void erase(item.id,item.title,trigger)}/>}/>)}
           </ol>}
       </section>)}
     </section>

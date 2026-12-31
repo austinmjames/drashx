@@ -1,0 +1,1468 @@
+{
+ "sources": {
+  "nicholson-1907": {
+   "title": "A Literary History of the Arabs",
+   "author": "Reynold A. Nicholson",
+   "year": 1907,
+   "url": "https://www.gutenberg.org/ebooks/37985",
+   "license": "Public domain in the United States",
+   "standpoint": "European academic history that quotes early Muslim accounts"
+  },
+  "muir-1883": {
+   "title": "Annals of the Early Caliphate",
+   "author": "William Muir",
+   "year": 1883,
+   "url": "https://www.gutenberg.org/ebooks/72386",
+   "license": "Public domain in the United States",
+   "standpoint": "British colonial-era history, critical of Islam, that draws on early Muslim accounts"
+  },
+  "lane-poole-1886": {
+   "title": "The Moors in Spain",
+   "author": "Stanley Lane-Poole",
+   "year": 1886,
+   "url": "https://www.gutenberg.org/ebooks/37223",
+   "license": "Public domain in the United States",
+   "standpoint": "British popular history"
+  },
+  "iranica-muqaffa": {
+   "title": "Kalila wa Demna iii. Illustrations",
+   "author": "Encyclopaedia Iranica",
+   "year": 2010,
+   "url": "https://www.iranicaonline.org/articles/kalila-wa-demna-iii/",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Source-specific scholarly or institutional historical context"
+  },
+  "why-translate-khalil": {
+   "title": "Why Translate Science? Arabic sources on translation",
+   "author": "Scholarly edition (NCBI Bookshelf)",
+   "year": 2022,
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK622612/?report=reader",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Source-specific scholarly or institutional historical context"
+  },
+  "mihna-study": {
+   "title": "Science Expanding Amid Political Challenges",
+   "author": "Religions",
+   "year": 2025,
+   "url": "https://www.mdpi.com/2077-1444/16/4/430",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Source-specific scholarly or institutional historical context"
+  },
+  "palermo-history": {
+   "title": "1071–1072: William of Apulia on the Norman conquest of Palermo",
+   "author": "Transmediterranean History",
+   "year": 2020,
+   "url": "https://doi.org/10.18148/tmh/2020.2.2.30",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Source-specific scholarly or institutional historical context"
+  },
+  "sep-kindi": {
+   "title": "Al-Kindi",
+   "author": "Stanford Encyclopedia of Philosophy",
+   "year": 2024,
+   "url": "https://plato.stanford.edu/entries/al-kindi/",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Source-specific scholarly or institutional historical context"
+  },
+  "iranica-harun": {
+   "title": "Hārūn al-Rashīd",
+   "author": "Encyclopaedia Iranica",
+   "year": 2003,
+   "url": "https://www.iranicaonline.org/articles/harun-al-rasid/",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Source-specific scholarly or institutional historical context"
+  }
+ },
+ "events": [
+  {
+   "id": "event:islam-arabia-reclaimed",
+   "tradition": "islamic",
+   "title": "Yamama and the wars of Abu Bakr",
+   "startYear": 633,
+   "endYear": 633,
+   "dating": "recorded",
+   "place": "Yamama, Arabia",
+   "description": "Tribes that had left Islam are defeated.",
+   "detail": "Many who knew the Quran by heart died at Yamama. This led to its first written collection.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Accordingly, after the battle of Yamáma (633 A.D.) ‘Umar b. al-Khaṭṭáb came to Abú Bakr"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-plague-of-amwas",
+   "tradition": "islamic",
+   "title": "Plague in Syria and Palestine",
+   "startYear": 639,
+   "endYear": 639,
+   "dating": "recorded",
+   "place": "Syria",
+   "description": "It kills many of the first Muslim leaders.",
+   "detail": "The general Abu Ubayda was among the dead. The caliph Umar then traveled to Syria to put things in order.",
+   "tags": [
+    "death",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "He led the Moslem army to the conquest of Syria, and died of the plague in 639 A.D."
+    }
+   ]
+  },
+  {
+   "id": "event:islam-battle-of-nihavand",
+   "tradition": "islamic",
+   "title": "Battle of Nihavand",
+   "startYear": 642,
+   "endYear": 642,
+   "dating": "recorded",
+   "place": "Persia",
+   "description": "A Muslim army breaks the last great Persian force.",
+   "detail": "Persian rule fell apart after it. The defeated king fled east and was killed some years later.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "muir-1883",
+     "text": "[Sidenote: Battle of Nehâvend. A.H. XXI. A.D. 642.]"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-cyprus-occupied",
+   "tradition": "islamic",
+   "title": "The first Muslim fleet sails to Cyprus",
+   "startYear": 649,
+   "endYear": 649,
+   "dating": "recorded",
+   "place": "Cyprus",
+   "description": "The island agrees to pay tribute.",
+   "detail": "The caliph Uthman allowed only volunteers to go. Mu‘awiya, then governor of Syria, had asked for the fleet for years.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "muir-1883",
+     "text": "[Sidenote: Cyprus occupied. A.H. XXVIII. A.D. 649.]"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-death-of-yazdegerd",
+   "tradition": "islamic",
+   "title": "The last Persian king is killed",
+   "startYear": 651,
+   "endYear": 651,
+   "dating": "recorded",
+   "place": "Merv, Persia",
+   "description": "Yazdegerd III dies in a miller’s hut.",
+   "detail": "He had fled from the Muslim armies for years. His dynasty had ruled Persia for four centuries.",
+   "tags": [
+    "death",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "muir-1883",
+     "text": "[Sidenote: Death of Yezdegird. A.H. XXXI. A.D. 651.]"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-battle-of-marj-rahit",
+   "tradition": "islamic",
+   "title": "Battle of Marj Rahit",
+   "startYear": 684,
+   "endYear": 684,
+   "dating": "recorded",
+   "place": "Syria",
+   "description": "It saves the rule of the Umayyad family.",
+   "detail": "Arab tribes fought on opposite sides, for Marwan and for Ibn al-Zubayr. The feud between them lasted for generations.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "fought on opposite sides at Marj Ráhiṭ (684), the former for Marwán and the latter for Ibn Zubayr"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-the-penitents",
+   "tradition": "islamic",
+   "title": "The Penitents",
+   "startYear": 684,
+   "endYear": 684,
+   "dating": "recorded",
+   "place": "Karbala",
+   "description": "Shi‘i men of Kufa mourn at Husayn’s grave.",
+   "detail": "They were ashamed that they had not helped him at Karbala. They then rode out to fight, and most of them died.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "When the 'Penitents' (al-Tawwábún) revolted in 684 they repaired thither and lifted their voices simultaneously in a loud wail"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-ibn-al-zubayr-falls",
+   "tradition": "islamic",
+   "title": "Ibn al-Zubayr falls at Mecca",
+   "startYear": 692,
+   "endYear": 692,
+   "dating": "recorded",
+   "place": "Mecca",
+   "description": "Abd al-Malik is now the only caliph.",
+   "detail": "Ibn al-Zubayr had been accepted as caliph in Mecca for about nine years. The winner then made Arabic the language of government.",
+   "tags": [
+    "death",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "When his most formidable rival, Ibn Zubayr, had fallen in battle (692)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-musa-in-north-africa",
+   "tradition": "islamic",
+   "title": "Musa rules North Africa",
+   "startYear": 709,
+   "endYear": 709,
+   "dating": "recorded",
+   "place": "North Africa",
+   "description": "Muslim rule there is now secure.",
+   "detail": "He had won over many Berbers. Two years later his general Tariq crossed to Spain.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "their position was always precarious, until in 709 Músá"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-hasan-of-basra",
+   "tradition": "islamic",
+   "title": "Death of Hasan of Basra",
+   "startYear": 728,
+   "endYear": 728,
+   "dating": "recorded",
+   "place": "Basra",
+   "description": "A preacher known for his simple life.",
+   "detail": "Later Sufis and theologians both looked back to him. He warned rulers and people alike about the Last Day.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "the famous divine and ascetic, Ḥasan of Baṣra (†728 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-battle-of-the-zab",
+   "tradition": "islamic",
+   "title": "Battle of the Zab",
+   "startYear": 750,
+   "endYear": 750,
+   "dating": "recorded",
+   "place": "Iraq",
+   "description": "The Umayyad caliphs lose their throne.",
+   "detail": "The last of them, Marwan II, fled to Egypt and was killed. The Abbasid family took power and soon moved the capital to Iraq.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "sustained a crushing defeat on the River Záb in Babylonia (January, A.D. 750)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-ibn-al-muqaffa",
+   "tradition": "islamic",
+   "title": "Death of Ibn al-Muqaffa",
+   "startYear": 757,
+   "endYear": 760,
+   "dating": "approximate",
+   "place": "Basra",
+   "description": "The translator of Kalila and Dimna dies.",
+   "detail": "His Arabic adaptation drew on a Middle Persian collection of animal fables with Indian roots. The translation survives in many later textual forms.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "which were translated from the Pehleví into Arabic by Ibnu ’l-Muqaffa‘ († circa 760 A.D.)"
+    },
+    {
+     "source": "iranica-muqaffa",
+     "text": "The translator Ibn al-Muqaffa died around 757; older accounts give a date around 760.",
+     "kind": "factual-summary",
+     "locator": "Opening discussion of the Arabic translation"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-arabic-dictionary",
+   "tradition": "islamic",
+   "title": "Death of Al-Khalil ibn Ahmad",
+   "startYear": 776,
+   "endYear": 791,
+   "dating": "approximate",
+   "place": "Basra",
+   "description": "The scholar laid the foundations of the first Arabic dictionary.",
+   "detail": "The Book of Ayn was compiled after his death, and its authorship is not solely his. He also contributed to the study of Arabic meter.",
+   "tags": [
+    "cultural & social",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Ahmad († 791 A.D.), to whom the idea is said to have occurred"
+    },
+    {
+     "source": "why-translate-khalil",
+     "text": "Al-Khalil’s death is dated between 776 and 791. His work laid the basis for the Kitab al-Ayn.",
+     "kind": "factual-summary",
+     "locator": "Note 308"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-aghlabids",
+   "tradition": "islamic",
+   "title": "The Aghlabids rule from Kairouan",
+   "startYear": 800,
+   "endYear": 800,
+   "dating": "recorded",
+   "place": "Kairouan, Tunisia",
+   "description": "Ibrahim ibn al-Aghlab takes authority in Ifriqiya, not all of North Africa.",
+   "detail": "The Abbasid caliph granted him regional autonomy in return for annual tribute. The Aghlabids later expanded into Sicily.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "when the Aghlabid governor established his authority at Qayrawán in A.D. 800"
+    },
+    {
+     "source": "iranica-harun",
+     "text": "In 800 the caliph delegated government of Ifriqiya to Ibrahim ibn al-Aghlab in return for annual tribute.",
+     "kind": "factual-summary",
+     "locator": "Reign and regional government"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-maruf-al-karkhi",
+   "tradition": "islamic",
+   "title": "Death of Ma‘ruf al-Karkhi",
+   "startYear": 815,
+   "endYear": 815,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "An early Sufi teacher.",
+   "detail": "Many Sufi orders trace their teaching through him. His tomb in Baghdad is still visited.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "the sayings of Ma‘rúf al-Karkhí († 815 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-the-mihna",
+   "tradition": "islamic",
+   "title": "A test of belief about the Quran",
+   "startYear": 833,
+   "endYear": 833,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "The caliph al-Ma’mun questions scholars.",
+   "detail": "They had to say that the Quran was created. Ahmad ibn Hanbal refused and was jailed and beaten.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "In 833 A.D., the year of his death, he promulgated a decree which bound all Moslems to accept the Mu‘tazilite doctrine"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-samarra",
+   "tradition": "islamic",
+   "title": "The court moves to Samarra",
+   "startYear": 836,
+   "endYear": 836,
+   "dating": "recorded",
+   "place": "Samarra",
+   "description": "A new capital north of Baghdad.",
+   "detail": "The caliph’s Turkish soldiers had quarreled with the people of Baghdad. The court returned there after fifty-six years.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "The court remained at Sámarrá for fifty-six years (836-892 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-mutawakkil-ends-the-test",
+   "tradition": "islamic",
+   "title": "The test of belief ends",
+   "startYear": 847,
+   "endYear": 849,
+   "dating": "approximate",
+   "place": "Samarra",
+   "description": "Al-Mutawakkil reverses the Abbasid policy of testing scholars on the Quran’s createdness.",
+   "detail": "The caliph came to power in 847. A decree in 849 ended the formal Mihna, although its consequences continued.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "The official recognition of Rationalism as the State religion came to an end on the accession of Mutawakkil in 847 A.D."
+    },
+    {
+     "source": "mihna-study",
+     "text": "Al-Mutawakkil succeeded in 847 and ended the formal Mihna by decree in 849.",
+     "kind": "factual-summary",
+     "locator": "Discussion of the Mihna during al-Mutawakkil’s reign"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-al-kindi",
+   "tradition": "islamic",
+   "title": "Death of Al-Kindi, the philosopher",
+   "startYear": 870,
+   "endYear": 870,
+   "dating": "approximate",
+   "place": "Baghdad",
+   "description": "The philosopher worked with translators of Greek philosophy and science into Arabic.",
+   "detail": "His writings included philosophy, medicine and mathematics. Modern research places his death around 870, rather than the earlier date in Nicholson.",
+   "tags": [
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "The philosopher al-Kindí († about 850 A.D.)"
+    },
+    {
+     "source": "sep-kindi",
+     "text": "Al-Kindi survived beyond 866, and his death is commonly placed around 870.",
+     "kind": "factual-summary",
+     "locator": "§1.1 Life"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-dhu-l-nun",
+   "tradition": "islamic",
+   "title": "Death of Dhu al-Nun the Egyptian",
+   "startYear": 860,
+   "endYear": 860,
+   "dating": "recorded",
+   "place": "Egypt",
+   "description": "Sufis see him as a founder of their teaching.",
+   "detail": "He spoke of knowing God through love and inner light. He had been arrested for his views and set free.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "We now come to Dhu ’l-Nún al-Misrí († 860 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-zanj-revolt",
+   "tradition": "islamic",
+   "title": "Enslaved Africans revolt near Basra",
+   "startYear": 869,
+   "endYear": 869,
+   "dating": "recorded",
+   "place": "Basra",
+   "description": "The war lasts fourteen years.",
+   "detail": "They had been forced to clear salt land in the marshes. They built a city of their own before they were defeated.",
+   "tags": [
+    "military & conflict",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "In 869 A.D. the negro slaves (Zanj) employed in the saltpetre industry"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-muslims-sahih",
+   "tradition": "islamic",
+   "title": "Death of Muslim ibn al-Hajjaj",
+   "startYear": 875,
+   "endYear": 875,
+   "dating": "recorded",
+   "place": "Nishapur, Persia",
+   "description": "The compiler of Sahih Muslim dies.",
+   "detail": "His collection is one of the central Sunni hadith collections alongside Sahih al-Bukhari. The year refers to his death, not the compilation date.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Muslim († 875 A.D.), authors of the collections"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-junayd",
+   "tradition": "islamic",
+   "title": "Death of Junayd of Baghdad",
+   "startYear": 910,
+   "endYear": 910,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "A Sufi teacher of the “path of sobriety.”",
+   "detail": "He held that inner experience must agree with religious law. Many Sufi orders count him among their teachers.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Junayd of Baghdád († 909-910 A.D.), one of the most celebrated Ṣúfí Shaykhs"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-hallaj-executed",
+   "tradition": "islamic",
+   "title": "Al-Hallaj is executed",
+   "startYear": 922,
+   "endYear": 922,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "A Sufi put to death after years in prison.",
+   "detail": "He is remembered for saying “I am the Truth” about himself. Some called it blasphemy, and others saw a man lost in the love of God.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "who was executed in the Caliphate of Muqtadir (922 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-edict-against-hanbalis",
+   "tradition": "islamic",
+   "title": "A caliph warns the Hanbalis of Baghdad",
+   "startYear": 935,
+   "endYear": 935,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "They had been raiding homes and shops.",
+   "detail": "They broke instruments and poured out wine. The edict also attacks how they pictured God.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Finally, in the year 935 A.D., the Caliph Ráḍí issued an edict denouncing them"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-sayf-al-dawla",
+   "tradition": "islamic",
+   "title": "Sayf al-Dawla takes Aleppo",
+   "startYear": 944,
+   "endYear": 944,
+   "dating": "recorded",
+   "place": "Aleppo, Syria",
+   "description": "His court draws poets and scholars.",
+   "detail": "The poet al-Mutanabbi and the philosopher al-Farabi both lived there. He fought the Byzantines almost every year.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "who in 944 A.D. made himself master of Aleppo, and founded an independent kingdom in Northern Syria"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-al-farabi",
+   "tradition": "islamic",
+   "title": "Death of al-Farabi",
+   "startYear": 950,
+   "endYear": 950,
+   "dating": "recorded",
+   "place": "Damascus",
+   "description": "A philosopher called “the second teacher.”",
+   "detail": "The first was Aristotle, whose works he explained. He also wrote on music and on the ideal city.",
+   "tags": [
+    "science & tech",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Abú Naṣr al-Fárábí († 950 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-al-masudi",
+   "tradition": "islamic",
+   "title": "Death of the historian al-Mas‘udi",
+   "startYear": 956,
+   "endYear": 956,
+   "dating": "recorded",
+   "place": "Egypt",
+   "description": "He traveled widely to write about the world.",
+   "detail": "He went as far as India and East Africa. His best-known book is “The Meadows of Gold,” a history of many peoples.",
+   "tags": [
+    "cultural & social",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Mas‘údí († 956 A.D.) speaks of it as a well-known book"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-al-mutanabbi",
+   "tradition": "islamic",
+   "title": "The poet al-Mutanabbi is killed",
+   "startYear": 965,
+   "endYear": 965,
+   "dating": "recorded",
+   "place": "Babylonia",
+   "description": "Robbers attack him on the road.",
+   "detail": "Many readers count him as the greatest Arabic poet. Lines from his poems are still used as proverbs.",
+   "tags": [
+    "cultural & social",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "he was attacked and slain by brigands in 965 A.D."
+    }
+   ]
+  },
+  {
+   "id": "event:islam-mahmud-of-ghazna",
+   "tradition": "islamic",
+   "title": "Mahmud becomes ruler of Ghazna",
+   "startYear": 998,
+   "endYear": 998,
+   "dating": "recorded",
+   "place": "Ghazna, Afghanistan",
+   "description": "He raids northern India many times.",
+   "detail": "He destroyed Hindu temples and carried off great wealth. Scholars such as al-Biruni worked at his court.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Maḥmúd, who succeeded to the throne of Ghazna in 998 A.D."
+    }
+   ]
+  },
+  {
+   "id": "event:islam-cordoba-sacked",
+   "tradition": "islamic",
+   "title": "Berber soldiers storm Cordoba",
+   "startYear": 1013,
+   "endYear": 1013,
+   "dating": "recorded",
+   "place": "Cordoba",
+   "description": "The caliph Hisham II disappears.",
+   "detail": "Nobody was sure whether he had died. Muslim Spain soon broke up into small kingdoms.",
+   "tags": [
+    "political",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "after escaping from Cordova when that city was stormed by the Berbers (1013 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-end-of-umayyads-in-spain",
+   "tradition": "islamic",
+   "title": "The caliphate in Spain ends",
+   "startYear": 1031,
+   "endYear": 1031,
+   "dating": "recorded",
+   "place": "Cordoba",
+   "description": "Small kingdoms take its place.",
+   "detail": "They fought each other, and many paid tribute to Christian kings. Poetry and learning still did well at their courts.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "amidst revolution and civil war the Umayyad dynasty passed away (1031 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-al-maarri",
+   "tradition": "islamic",
+   "title": "Death of al-Ma‘arri",
+   "startYear": 1057,
+   "endYear": 1057,
+   "dating": "recorded",
+   "place": "Ma‘arra, Syria",
+   "description": "A blind poet who questioned everything.",
+   "detail": "He ate no meat and wrote of kindness to animals. One of his books is a journey through heaven and hell.",
+   "tags": [
+    "cultural & social",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Abu ’l-‘Alá died in 1057 A.D., at the age of eighty-four"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-ibn-hazm",
+   "tradition": "islamic",
+   "title": "Death of Ibn Hazm",
+   "startYear": 1064,
+   "endYear": 1064,
+   "dating": "recorded",
+   "place": "Spain",
+   "description": "A scholar of law, love and religion.",
+   "detail": "He compared the religions and sects that he knew. He also wrote “The Ring of the Dove,” a book about love.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "by Ibn Ḥazm of Cordova († 1064 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-nizamiyya-college",
+   "tradition": "islamic",
+   "title": "The Nizamiyya college opens",
+   "startYear": 1067,
+   "endYear": 1067,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "Nizam al-Mulk founds schools of Sunni teaching.",
+   "detail": "Students got a room and an allowance. Al-Ghazali later taught in this one.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "the Niẓámiyya College, which he founded in Baghdád in the year 1067 A.D."
+    }
+   ]
+  },
+  {
+   "id": "event:islam-normans-in-sicily",
+   "tradition": "islamic",
+   "title": "The Normans take Palermo",
+   "startYear": 1071,
+   "endYear": 1072,
+   "dating": "approximate",
+   "place": "Sicily",
+   "description": "The conquest of Palermo is a major stage of the Norman conquest of Sicily.",
+   "detail": "The island’s conquest continued after Palermo fell. Muslim and Arabic cultural traditions remained important in the Norman kingdom.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "although the island fell into the hands of the Normans in 1071 A.D., the court of Palermo retained a semi-Oriental character"
+    },
+    {
+     "source": "palermo-history",
+     "text": "The conquest of Palermo occurred during 1071–1072; Norman control of the island was not yet complete.",
+     "kind": "factual-summary",
+     "locator": "Article abstract and historical discussion"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-toledo-falls",
+   "tradition": "islamic",
+   "title": "Toledo falls to Castile",
+   "startYear": 1085,
+   "endYear": 1085,
+   "dating": "recorded",
+   "place": "Toledo",
+   "description": "Muslim rulers in Spain turn to Africa for help.",
+   "detail": "It had been the capital before Muslim rule. It became a center for translating Arabic books into Latin.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "After capturing Toledo (May 29, 1085 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-ghazali-leaves-baghdad",
+   "tradition": "islamic",
+   "title": "Al-Ghazali gives up his post",
+   "startYear": 1095,
+   "endYear": 1095,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "A famous professor walks away to seek God.",
+   "detail": "He later wrote that he had lost his certainty and even his voice. He lived for years as a Sufi before he taught again.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "(November, 1095 A.D.), he left Baghdád and wandered forth to Syria"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-almohad-mahdi",
+   "tradition": "islamic",
+   "title": "Ibn Tumart says that he is the Mahdi",
+   "startYear": 1121,
+   "endYear": 1121,
+   "dating": "recorded",
+   "place": "Morocco",
+   "description": "This begins the Almohad movement.",
+   "detail": "He preached God’s absolute oneness in the Atlas Mountains. His followers later ruled Morocco and Muslim Spain.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "he finally proclaimed himself as the Mahdí (1121 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-al-hariri",
+   "tradition": "islamic",
+   "title": "Death of Al-Hariri of Basra",
+   "startYear": 1122,
+   "endYear": 1122,
+   "dating": "recorded",
+   "place": "Basra",
+   "description": "The author of the Maqamat dies.",
+   "detail": "His book tells tales of a clever wanderer in rhymed prose. Its literary style and illustrated manuscript tradition made it widely known.",
+   "tags": [
+    "cultural & social",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "[Sidenote: Ḥarírí (1054-1122 A.D.).]"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-almohads-in-spain",
+   "tradition": "islamic",
+   "title": "The Almohads take Seville and Malaga",
+   "startYear": 1146,
+   "endYear": 1146,
+   "dating": "recorded",
+   "place": "Seville",
+   "description": "A new power from Morocco rules southern Spain.",
+   "detail": "Jews and Christians had to convert or leave in many places. The family of Maimonides was among those who left.",
+   "tags": [
+    "political",
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1886",
+     "text": "in 1146 they occupied Seville and Malaga"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-al-idrisi",
+   "tradition": "islamic",
+   "title": "Al-Idrisi’s map of the world",
+   "startYear": 1154,
+   "endYear": 1154,
+   "dating": "recorded",
+   "place": "Palermo, Sicily",
+   "description": "A Muslim scholar works for a Christian king.",
+   "detail": "He made a large silver map and a book for Roger II of Sicily. The book was finished in 1154.",
+   "tags": [
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "The geographer Idrísí († 1154 A.D.) was born at Ceuta, studied at Cordova, and found a patron in the Sicilian monarch, Roger II"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-suhrawardi-executed",
+   "tradition": "islamic",
+   "title": "Suhrawardi is executed",
+   "startYear": 1191,
+   "endYear": 1191,
+   "dating": "recorded",
+   "place": "Aleppo, Syria",
+   "description": "A philosopher who taught that reality is light.",
+   "detail": "His “philosophy of illumination” joined Persian, Greek and Islamic ideas. He is still studied in Iran.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "was executed at Aleppo by order of Saladin's son, Malik al-Ẓáhir, in 1191 A.D."
+    }
+   ]
+  },
+  {
+   "id": "event:islam-battle-of-alarcos",
+   "tradition": "islamic",
+   "title": "Battle of Alarcos",
+   "startYear": 1195,
+   "endYear": 1195,
+   "dating": "recorded",
+   "place": "Spain",
+   "description": "The Almohads defeat Castile.",
+   "detail": "It was their last great victory in Spain. Christian kings joined forces and beat them in 1212.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1886",
+     "text": "They won a splendid victory over the Christians in 1195 at Alarcos"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-las-navas",
+   "tradition": "islamic",
+   "title": "Battle of Las Navas de Tolosa",
+   "startYear": 1212,
+   "endYear": 1212,
+   "dating": "recorded",
+   "place": "Spain",
+   "description": "Christian kings break Almohad power.",
+   "detail": "Most cities of southern Spain fell in the next forty years. Granada alone stayed under Muslim rule.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1886",
+     "text": "in 1212, the disastrous field of Las Navas decided the fate of the Almohades"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-nasrids-of-granada",
+   "tradition": "islamic",
+   "title": "A Muslim kingdom in Granada",
+   "startYear": 1232,
+   "endYear": 1232,
+   "dating": "recorded",
+   "place": "Granada",
+   "description": "Muhammad ibn al-Ahmar founds the Nasrid dynasty.",
+   "detail": "It lasted for two and a half centuries. Its kings built the Alhambra.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Here, in 1232 A.D., Muḥammad Ibnu ’l-Aḥmar assumed the proud title"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-ibn-al-athir",
+   "tradition": "islamic",
+   "title": "Death of Ibn al-Athir",
+   "startYear": 1234,
+   "endYear": 1234,
+   "dating": "recorded",
+   "place": "Mosul, Iraq",
+   "description": "He wrote a history of the whole world he knew.",
+   "detail": "He lived through the first Mongol attacks and described the horror. His “Complete History” is still a main source.",
+   "tags": [
+    "cultural & social",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Ibnu ’l-Athír († 1234 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-ibn-al-farid",
+   "tradition": "islamic",
+   "title": "Death of Ibn al-Farid",
+   "startYear": 1235,
+   "endYear": 1235,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "Egypt’s poet of the love of God.",
+   "detail": "He used the language of wine and love for the soul’s journey. His poems are still sung in Egypt.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "who was born in Cairo (1181 A.D.) and died there in 1235"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-ibn-al-baytar",
+   "tradition": "islamic",
+   "title": "Death of Ibn al-Baytar",
+   "startYear": 1248,
+   "endYear": 1248,
+   "dating": "recorded",
+   "place": "Damascus",
+   "description": "He described more than a thousand plants and drugs.",
+   "detail": "He was from Malaga in Spain. He traveled through Egypt, Greece and Asia Minor to study plants.",
+   "tags": [
+    "science & tech",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Ibnu ’l-Bayṭár of Malaga († 1248 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-mamluks-rule-egypt",
+   "tradition": "islamic",
+   "title": "The Mamluks rule Egypt",
+   "startYear": 1250,
+   "endYear": 1250,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "Soldiers who had been slaves take the throne.",
+   "detail": "They stopped the Mongols in 1260 and drove out the last crusaders. They ruled until the Ottomans came in 1517.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Sultans of Egypt was founded in 1250 A.D. by Aybak"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-ibn-khallikan",
+   "tradition": "islamic",
+   "title": "Ibn Khallikan finishes the first draft of his book of lives",
+   "startYear": 1256,
+   "endYear": 1256,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "He completes an early version of his biographical dictionary.",
+   "detail": "The judge and historian compiled biographies of notable figures. He revised and enlarged the work in later years.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "where he finished the first draft of his Biographical Dictionary in 1256"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-ibn-battuta",
+   "tradition": "islamic",
+   "title": "Death of Ibn Battuta",
+   "startYear": 1377,
+   "endYear": 1377,
+   "dating": "recorded",
+   "place": "Tangier, Morocco",
+   "description": "He traveled for almost thirty years.",
+   "detail": "He set out for Mecca at twenty-one. He then went on to East Africa, India and China.",
+   "tags": [
+    "cultural & social",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Ibn Baṭṭúṭa of Tangier († 1377)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-al-maqrizi",
+   "tradition": "islamic",
+   "title": "Death of al-Maqrizi",
+   "startYear": 1442,
+   "endYear": 1442,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "A historian who loved his city.",
+   "detail": "He described its streets, mosques and markets one by one. He also wrote about famine and prices.",
+   "tags": [
+    "cultural & social",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Taqiyyu ’l-Dín al-Maqrízí (1364-1442 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-forced-conversions-in-granada",
+   "tradition": "islamic",
+   "title": "Mass baptisms in Granada",
+   "startYear": 1499,
+   "endYear": 1499,
+   "dating": "recorded",
+   "place": "Granada",
+   "description": "Cardinal Jiménez pushes Muslims to convert.",
+   "detail": "The surrender terms had promised them their religion. Arabic books were burned, and a revolt broke out in the hills.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1886",
+     "text": "in 1499, when Cardinal Ximenes was sent by the queen to aid him in the work, it seemed as if the scenes which occurred at Jerusalem in the infancy of the Faith were about to be reenacted at Granada. In one day no less than 3,000 persons received baptism"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-al-suyuti",
+   "tradition": "islamic",
+   "title": "Death of al-Suyuti",
+   "startYear": 1505,
+   "endYear": 1505,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "He wrote hundreds of books.",
+   "detail": "One is a guide to the study of the Quran. Another is a short commentary that students still use.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "the Itqán of Suyúṭí († 1505 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-al-sharani",
+   "tradition": "islamic",
+   "title": "Death of al-Sha‘rani",
+   "startYear": 1565,
+   "endYear": 1565,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "A Sufi who wrote for ordinary people.",
+   "detail": "He came from a poor weaver’s family. He tried to bring the schools of Islamic law closer together.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "‘Abdu ’l-Wahháb al-Sha‘rání († 1565 A.D.)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-revolt-of-the-alpujarras",
+   "tradition": "islamic",
+   "title": "Moriscos revolt in the mountains",
+   "startYear": 1568,
+   "endYear": 1568,
+   "dating": "recorded",
+   "place": "Granada",
+   "description": "They had been told to give up their language and dress.",
+   "detail": "Moriscos were Muslims who had been made to convert, and their children. After the war they were scattered across Castile.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1886",
+     "text": "the whole of the Alpuxarras was in arms, and the second Morisco rebellion had begun (1568)"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-napoleon-in-egypt",
+   "tradition": "islamic",
+   "title": "Napoleon lands in Egypt",
+   "startYear": 1798,
+   "endYear": 1798,
+   "dating": "recorded",
+   "place": "Egypt",
+   "description": "European power reaches the heart of the Muslim world.",
+   "detail": "The French stayed only three years. Their scholars found the Rosetta Stone and described the country.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "Since Napoleon showed the way by his expedition to Egypt in 1798"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-karbala-sacked",
+   "tradition": "islamic",
+   "title": "Raiders sack Karbala",
+   "startYear": 1801,
+   "endYear": 1801,
+   "dating": "recorded",
+   "place": "Karbala",
+   "description": "Wahhabi fighters attack the shrine of Husayn.",
+   "detail": "They killed thousands of people and broke the dome. Shi‘i Muslims still remember it with grief.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "In 1801 they sacked Imám-Ḥusayn,[861] a town in the vicinity of Baghdád, massacred five thousand persons"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-diriyah-falls",
+   "tradition": "islamic",
+   "title": "The first Saudi state falls",
+   "startYear": 1818,
+   "endYear": 1818,
+   "dating": "recorded",
+   "place": "Arabia",
+   "description": "An army from Egypt takes its capital, Diriyah.",
+   "detail": "The Ottoman sultan had wanted Mecca and Medina back. The Saud family later returned to power in Riyadh.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "who in 1818 inflicted a severe defeat on the Wahhábís and took their capital"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-printing-press-in-egypt",
+   "tradition": "islamic",
+   "title": "A printing press in Egypt",
+   "startYear": 1821,
+   "endYear": 1821,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "Arabic classics are printed in large numbers.",
+   "detail": "The press at Bulaq belonged to the government. Cheap books helped to start a revival of Arabic writing.",
+   "tags": [
+    "cultural & social",
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "The introduction of the printing-press in 1821 was an epoch-making measure"
+    }
+   ]
+  },
+  {
+   "id": "event:islam-muhammad-abduh",
+   "tradition": "islamic",
+   "title": "Death of Muhammad Abduh",
+   "startYear": 1905,
+   "endYear": 1905,
+   "dating": "recorded",
+   "place": "Egypt",
+   "description": "He argued that Islam and reason agree.",
+   "detail": "He was the chief mufti of Egypt. He worked to renew the teaching at al-Azhar.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "nicholson-1907",
+     "text": "the great Egyptian divine, Muḥammad ‘Abduh (1842-1905)"
+    }
+   ]
+  }
+ ]
+}
