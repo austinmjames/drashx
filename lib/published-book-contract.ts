@@ -46,3 +46,31 @@ export function decodePublishedBookOwnerState(raw:unknown):PublishedBookOwnerSta
  if(!isCanonicalPublishedBookUrl(raw.url)||raw.revision===0||!raw.published||!text(raw.title,200)||!text(raw.author_name,160)||!text(raw.blurb,600,0))return null;
  return {enabled:raw.enabled,published:raw.published,revision:raw.revision,url:raw.url,title:raw.title,authorName:raw.author_name,blurb:raw.blurb,showcaseRequested:raw.showcase_requested,reviewed:raw.reviewed};
 }
+/** What a reviewer sees. The revision is the exact one their decision applies to. */
+export type PublishedBookReview=PublishedBookCard&{projectId:number;revision:number;showcaseRequested:boolean;workKey:string|null};
+export const PUBLISHED_BOOK_REVIEW_PAGE=50;
+const workKey=/^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+export const isPublishedBookWorkKey=(x:unknown):x is string=>typeof x==="string"&&x.length<=120&&workKey.test(x);
+/** A first suggestion only. The reviewer reuses one key for every edition of the same book. */
+export function suggestWorkKey(title:string,author:string):string{
+ return `${title} ${author}`.normalize("NFKD").toLowerCase().replace(/\p{M}/gu,"").replace(/[^a-z0-9]+/g,"-").slice(0,120).replace(/^-+|-+$/g,"");
+}
+export function decodePublishedBookReviews(raw:unknown):PublishedBookReview[]|null{
+ if(!Array.isArray(raw)||raw.length>PUBLISHED_BOOK_REVIEW_PAGE+1)return null;
+ const result:PublishedBookReview[]=[];
+ for(const item of raw){
+  const card=decodePublishedBookCard(item);if(!card)return null;
+  const {project_id:id,revision:at,showcase_requested:showcase,reviewed,work_key:key}=item as Record<string,unknown>;
+  if(!revision(id)||id<1||!revision(at)||at<1||typeof showcase!=="boolean"||typeof reviewed!=="boolean"||(reviewed?!isPublishedBookWorkKey(key):key!==null))return null;
+  result.push({...card,projectId:id,revision:at,showcaseRequested:showcase,workKey:reviewed?key as string:null});
+ }
+ return result;
+}
+export type PublishedBookInput={url:string;title:string;authorName:string;blurb:string;showcase:boolean};
+/** The exact values that will be saved, or null. The description is one paragraph. The database checks them again. */
+export function validatePublishedBookInput(raw:unknown):PublishedBookInput|null{
+ if(!record(raw)||typeof raw.showcase!=="boolean"||typeof raw.title!=="string"||typeof raw.authorName!=="string"||typeof raw.blurb!=="string")return null;
+ const url=normalizePublishedBookUrl(typeof raw.url==="string"?raw.url.trim():raw.url),title=raw.title.trim(),authorName=raw.authorName.trim(),blurb=raw.blurb.trim().replace(/\s*[\r\n]+\s*/g," ");
+ return url&&text(title,200)&&text(authorName,160)&&text(blurb,600,0)?{url,title,authorName,blurb,showcase:raw.showcase}:null;
+}
+export const sameBook=(state:PublishedBookOwnerState,book:PublishedBookInput)=>state.url===book.url&&state.title===book.title&&state.authorName===book.authorName&&state.blurb===book.blurb&&state.showcaseRequested===book.showcase;

@@ -12,6 +12,7 @@ import { actionButtonClass } from "@/app/components/action-button";
 import {ProjectResearchLinks} from "@/app/components/project-research-links";
 import {decodeScopeCatalog} from "@/lib/project-public-scope";
 import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
+import {PublishedBookRow} from "./published-book/published-book-row";
 import {ProjectSupportManager} from "@/app/components/project-support-manager";
 import {ProjectAnnouncementManager,ProjectLatestUpdate} from "@/app/components/project-community";
 import {memberBioMap} from "@/lib/project-member-bios";
@@ -317,6 +318,7 @@ async function ProjectDetail({
           <ProjectResearchLinks tools projectId={project.id} slug={slug}/>
           {hasComplimentaryProjectPro(user, project.owner_id, role)&&<ProFeaturePrompts complimentaryPro/>}
           {isAdmin&&<ProjectSupportManager projectId={project.id} slug={slug}/>}
+          {isOwner&&<Suspense fallback={null}><PublishedBookRow projectId={project.id} slug={slug}/></Suspense>}
           {backupAvailable&&<ProjectBackupDownload slug={slug}/>}
           {replaceAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/find-replace`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1">Find &amp; Replace</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
           {importPreviewAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/import`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Upload className="size-4 shrink-0" aria-hidden="true"/><span className="flex-1">Import commentary or translation</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}

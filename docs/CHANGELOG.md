@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Published books (off)
+AUS-284: a project owner can list one published book with a plain Amazon link, a site administrator reviews that exact version, and the reviewed book shows on the public project page. A Published books page and its footer link appear only once three reviewed books are public. Everything is off by default; an owner can still remove a listing while it is off. No affiliate tags, search indexing, export or billing changes.
+
 ### 1.0.19 combined candidate — local verification in progress
 AUS-237: 232 net new sourced dates, independent source review and duplicate exclusion, bounded chronological browsing, full-catalog search and year jumps, no unnecessary map payload on Timeline. Local response budget described in `docs/qa/aus-237-next-history-source-review.md`. AUS-300: notebook hierarchy with stale-editor safeguards across container rename/deletion and legacy citation preservation. AUS-271, AUS-302–305, AUS-308–311 and AUS-235 combined on the current public 1.0.18 base. No production activation or release yet.
 

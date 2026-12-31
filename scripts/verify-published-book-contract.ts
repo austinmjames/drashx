@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readdirSync,readFileSync} from "node:fs";
 import {join} from "node:path";
-import {normalizePublishedBookUrl,isCanonicalPublishedBookUrl,decodePublishedBookCard,decodePublishedBookShowcase,decodePublishedBookOwnerState} from "../lib/published-book-contract";
+import {normalizePublishedBookUrl,isCanonicalPublishedBookUrl,decodePublishedBookCard,decodePublishedBookShowcase,decodePublishedBookOwnerState,decodePublishedBookReviews,isPublishedBookWorkKey,suggestWorkKey,validatePublishedBookInput} from "../lib/published-book-contract";
 const url="https://www.amazon.com/dp/B0ABC12345";
 for(const value of [url,"https://amazon.com/dp/b0abc12345?tag=untrusted-20&ref=x","HTTPS://WWW.AMAZON.COM/Book-Title/dp/b0abc12345/#fragment","https://amazon.com/gp/product/B0ABC12345?redirect=https%3A%2F%2Fexample.invalid"]) assert.equal(normalizePublishedBookUrl(value),url);
 for(const value of [null,{}, "", "https://amazon.com.evil.invalid/dp/B0ABC12345","https://amazon.com@evil.invalid/dp/B0ABC12345","https://evil.invalid@amazon.com/dp/B0ABC12345","https://amazon.com:443/dp/B0ABC12345","http://amazon.com/dp/B0ABC12345","https://amzn.to/abcdef","https://amazon.co.uk/dp/B0ABC12345","https://amazon.com/%64p/B0ABC12345","https://%61mazon.com/dp/B0ABC12345","https://amazon.com/a/../dp/B0ABC12345","https://amazon.com\\evil.invalid/dp/B0ABC12345","https://amazon.com/dp/B0ABC12345/extra","https://amazon.com/dp/B0ABC12345\n","https://amazon.com/dp/B0ABC12345?x="+"x".repeat(1000),"https://amazon.com/s?k=book","https://amazon.com/dp/𐐷0ABC12345"])assert.equal(normalizePublishedBookUrl(value),null,String(value));
@@ -23,6 +23,17 @@ assert.equal(decodePublishedBookOwnerState({...state,published:false}),null);
 assert.equal(decodePublishedBookOwnerState({...state,revision:0}),null);
 assert.equal(decodePublishedBookOwnerState({...state,url:null}),null);
 assert.deepEqual(decodePublishedBookOwnerState({...state,url:null,title:null,author_name:null,blurb:null,showcase_requested:false,reviewed:false})?.url,null);
+const review={...card,project_id:4,revision:1,showcase_requested:true,reviewed:false,work_key:null};
+assert.deepEqual(decodePublishedBookReviews([review])?.[0],{publicId:card.public_id,url,title:card.title,authorName:"Author",blurb:"",projectId:4,revision:1,showcaseRequested:true,workKey:null});
+assert.equal(decodePublishedBookReviews([{...review,reviewed:true,work_key:"a-fixture-book"}])?.[0].workKey,"a-fixture-book");
+for(const bad of [{...review,revision:0},{...review,reviewed:true},{...review,work_key:"early"},{...review,url:url+"?tag=x"}])assert.equal(decodePublishedBookReviews([bad]),null);
+assert.equal(suggestWorkKey("L\u2019\u00c9toile: A Study","J. Doe"),"l-etoile-a-study-j-doe");
+assert.equal(suggestWorkKey("\u05d1\u05e8\u05d0\u05e9\u05d9\u05ea",""),"");
+assert.ok(isPublishedBookWorkKey(suggestWorkKey("x ".repeat(200),"y")));
+const input={url:" "+url+"?tag=untrusted-20 ",title:" Book ",authorName:"Author",blurb:"",showcase:false};
+assert.deepEqual(validatePublishedBookInput(input),{url,title:"Book",authorName:"Author",blurb:"",showcase:false});
+assert.equal(validatePublishedBookInput({...input,blurb:"two \r\n lines"})?.blurb,"two lines");
+for(const bad of [{...input,showcase:undefined},{...input,title:" "},{...input,blurb:"x".repeat(601)},{...input,blurb:"tab\tstop"},{...input,url:"https://amzn.to/abc"},null])assert.equal(validatePublishedBookInput(bad),null);
 console.log("Published book contract: normalized and untagged link, injection rejection, fail-closed public/owner decoding and 3-book gate PASS");
 
 // A source boundary regression check, not a claim about arbitrary author-written

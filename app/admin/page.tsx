@@ -12,6 +12,7 @@ import type { MessagePerson } from "@/lib/direct-messages";
 import { decodeMessageReports, decodeVipAccounts, REPORT_PAGE } from "@/lib/site-admin";
 import { readAdminAccess } from "@/lib/site-admin-server";
 import { currentUser } from "@/lib/supabase/server";
+import { publishedBooksEnabled } from "@/lib/published-books-server";
 import { VipAccounts } from "./vip-accounts";
 import { ReportStateButton } from "./report-actions";
 import { adminRange,adminCohort,decodeCohortOverview } from "@/lib/admin-overview";
@@ -38,6 +39,7 @@ async function Content({ searchParams }: Props) {
   const tabs=<nav aria-label="Admin sections" className={`${segmentTrackClass} flex w-fit max-w-full`}>
     <Link prefetch={false} href="/admin" aria-current={!reportsTab&&!vip?"page":undefined} className={link}>Overview</Link>
     <Link prefetch={false} href="/admin?tab=reports" aria-current={reportsTab?"page":undefined} className={link}>Message reports{access.openReports>0&&` · ${access.openReports}`}</Link>
+    {publishedBooksEnabled()&&<Link prefetch={false} href="/admin/published-books" className={link}>Books</Link>}
     <Link prefetch={false} href="/admin?show=vip" aria-current={vip?"page":undefined} className={link}>VIP</Link>
   </nav>;
   if(vip){

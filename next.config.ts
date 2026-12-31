@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
       {source:"/published-works/:rest*",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"}]},
       {source:"/published-works/:publicId/card.png",headers:[{key:"Referrer-Policy",value:"no-referrer"}]},
       {source:"/people/:rest*",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"}]},
+      {source:"/published",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"},{key:"X-Robots-Tag",value:"noindex, follow"}]},
       {source:"/published-projects/:rest*",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"}]},
       {source:"/shared-works/:rest*",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"},{key:"X-Robots-Tag",value:"noindex, nofollow"},{key:"Referrer-Policy",value:"no-referrer"}]},
       {source:"/api/shared-works/:rest*",headers:[{key:"Cache-Control",value:"private, no-store, max-age=0"},{key:"X-Robots-Tag",value:"noindex, nofollow"},{key:"Referrer-Policy",value:"no-referrer"}]},
