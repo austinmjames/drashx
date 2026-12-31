@@ -41,6 +41,7 @@ const nextConfig: NextConfig = {
     "/people/\\[handle\\]/card.png": ["./node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf","./node_modules/@fontsource/noto-serif/files/*-400-normal.woff","./node_modules/@fontsource/noto-serif-hebrew/files/*-400-normal.woff","./public/fonts/NotoNaskhArabic-Regular.ttf"],
     "/published-projects/\\[publicId\\]/card.png": ["./node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf","./node_modules/@fontsource/noto-serif/files/*-400-normal.woff","./node_modules/@fontsource/noto-serif-hebrew/files/*-400-normal.woff","./public/fonts/NotoNaskhArabic-Regular.ttf"],
     "/published-works/\\[publicId\\]/card.png": ["./node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf","./node_modules/@fontsource/noto-serif/files/*-400-normal.woff","./node_modules/@fontsource/noto-serif-hebrew/files/*-400-normal.woff","./public/fonts/NotoNaskhArabic-Regular.ttf"],
+    "/published-research/\\[publicId\\]/card.png": ["./node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf","./node_modules/@fontsource/noto-serif/files/*-400-normal.woff","./node_modules/@fontsource/noto-serif-hebrew/files/*-400-normal.woff","./public/fonts/NotoNaskhArabic-Regular.ttf","./data/research/entities.json.gz","./data/research/map-land.json"],
     "/shared-works/\\[publicId\\]/card.png": ["./node_modules/next/dist/compiled/@vercel/og/Geist-Regular.ttf","./node_modules/@fontsource/noto-serif/files/*-400-normal.woff","./node_modules/@fontsource/noto-serif-hebrew/files/*-400-normal.woff","./public/fonts/NotoNaskhArabic-Regular.ttf"],
     "/projects/\\[slug\\]/export/pdf": [
       "./data/texts/**/*", "./data/translation-editions/**/*",
@@ -75,6 +76,7 @@ const nextConfig: NextConfig = {
     "/api/offline/book/\\[slug\\]": ["./data/texts/**/*"],
     "/api/research/map-places": ["./data/research/entities.json.gz"],
     "/api/research/people-places": ["./data/research/entities.json.gz"],
+    "/api/published-research/\\[publicId\\]/share": ["./data/research/entities.json.gz","./data/research/map-land.json"],
     "/published-research/\\[publicId\\]": ["./data/research/entities.json.gz","./data/research/map-land.json"],
     "/published-projects/\\[publicId\\]": ["./data/research/entities.json.gz","./data/research/map-land.json"],
     "/projects/\\[slug\\]/research-publication/\\[kind\\]/\\[id\\]": ["./data/research/entities.json.gz","./data/research/map-land.json"],
@@ -100,6 +102,7 @@ const nextConfig: NextConfig = {
     "/people/\\[handle\\]/card.png": ["./server-data/scripture-search-en-v1.json.gz"],
     "/published-projects/\\[publicId\\]/card.png": ["./server-data/scripture-search-en-v1.json.gz"],
     "/published-works/\\[publicId\\]/card.png": ["./server-data/scripture-search-en-v1.json.gz"],
+    "/published-research/\\[publicId\\]/card.png": ["./server-data/scripture-search-en-v1.json.gz"],
     "/shared-works/\\[publicId\\]/card.png": ["./server-data/scripture-search-en-v1.json.gz"],
   },
   turbopack: {
