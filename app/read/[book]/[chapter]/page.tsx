@@ -11,6 +11,8 @@ import { JsonLd } from "@/app/components/json-ld";
 import { absoluteUrl, bookData, breadcrumbsData, chapterSeo, publicMetadata } from "@/lib/public-seo";
 import { readerFontClass } from "@/lib/reader-fonts";
 import { ReaderSkeleton } from "@/app/components/reader-skeleton";
+import { loadOpeningTradition } from "@/lib/timeline-religion-server";
+import { relatedTraditions, researchCollection } from "@/lib/related-passage-collection";
 import { StudioShell } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
 import { projectPassageHref } from "@/lib/project-passage";
 import { currentProjectResume, currentWorkspaceProject, projectResumeCookie, readerResumeCookie } from "@/lib/project-resume";
@@ -80,7 +82,7 @@ async function Chapter({
     }
     return <main data-dx-public-reader className={`flex flex-1 flex-col ${readerFontClass}`}><OpenInProject project={workspace.slug} book={seo.book.slug} chapter={number} /><ReaderSkeleton /></main>;
   }
-  const [loaded, account, { user, supabase }, projects, resume, requestHeaders] = await Promise.all([loadChapter(book, number),loadAccountShell(),currentUser(),currentReaderProjects(),currentProjectResume(),headers()]);
+  const [loaded, account, { user, supabase }, projects, resume, requestHeaders, tradition] = await Promise.all([loadChapter(book, number),loadAccountShell(),currentUser(),currentReaderProjects(),currentProjectResume(),headers(),loadOpeningTradition(relatedTraditions)]);
   if (!loaded) notFound();
   const study = chapterStudy(seo.book.slug, number);
   const targetVerse=openCommentary&&highlight?loaded.verses.find(item=>item.number===highlight.start):undefined;
@@ -97,7 +99,7 @@ async function Chapter({
       }} />
       <div className="w-full min-w-0 px-4 pt-1 md:px-6"><PublicBreadcrumbs trail={seo.crumbs} /></div>
       <ScreenTip screen="reader"/>
-      <StudioShell key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}-${openCommentary}`} initial={selection} autoOpenCommentary={Boolean(selection)} notebook={user&&!user.is_anonymous?user.id:undefined} publicContext={user ? {projects,activeSlug:workspace?.slug??null,resumeSlug:resume?.project.slug??null,resumeHref:resume?.href??null,storageKey:projectResumeCookie(user.id)+":rail",initialPath:requestHeaders.get("x-drashx-navigation-path")??"/read/"+loaded.slug+"/"+loaded.chapter} : undefined} reader={<Reader
+      <StudioShell researchScope={researchCollection(tradition)} key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}-${openCommentary}`} initial={selection} autoOpenCommentary={Boolean(selection)} notebook={user&&!user.is_anonymous?user.id:undefined} publicContext={user ? {projects,activeSlug:workspace?.slug??null,resumeSlug:resume?.project.slug??null,resumeHref:resume?.href??null,storageKey:projectResumeCookie(user.id)+":rail",initialPath:requestHeaders.get("x-drashx-navigation-path")??"/read/"+loaded.slug+"/"+loaded.chapter} : undefined} reader={<Reader
         key={`${loaded.slug}-${loaded.chapter}-${verse ?? ""}`}
         naming={account.readerNaming}
         initial={loaded}

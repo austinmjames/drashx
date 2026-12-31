@@ -7,6 +7,7 @@ const loader=Module as unknown as {_load:(...args:unknown[])=>unknown},load=load
 async function main(){
  const {verseResearch,chapterPlaces,eventsAround}=await import("../lib/verse-research-server");
  const {isPublicResearchRead}=await import("../lib/verse-research");
+ const {researchCollection}=await import("../lib/related-passage-collection"),{NT_BOOKS}=await import("./catalog");
  for(const path of ["/api/research/verse","/api/research/places","/api/research/events"]){assert(isPublicResearchRead(path,"GET",false));assert(isPublicResearchRead(path,"HEAD",false));assert(!isPublicResearchRead(path,"GET",true));assert(!isPublicResearchRead(path,"POST",false));assert(!isPublicResearchRead(path+"/private","GET",false));}
  assert(!isPublicResearchRead("/api/project-backup","GET",false));
  const samaria=verseResearch("2-kings",17,6)!;assert(samaria.entities.some(e=>e.name==="Halah"&&e.kind==="place"&&e.located));
@@ -17,7 +18,13 @@ async function main(){
  assert(verseResearch("genesis",12,4)!.events.some(e=>e.basis==="Traditional date · Jewish"));
  const baptism=verseResearch("mark",1,9)!;assert.deepEqual(baptism.passages.filter(p=>p.kind==="parallel").map(p=>p.slug),["matthew","luke"],"not the verse itself");
  assert(baptism.passages.every(p=>p.text&&!(p.slug==="mark"&&p.chapter===1&&p.verse<=9&&p.endVerse>=9)));assert(baptism.passages.some(p=>p.kind==="reference"));
- assert(verseResearch("isaiah",40,3)!.passages.some(p=>p.kind==="quotation"&&p.slug==="matthew"));
+ const isaiah=(collection?:Parameters<typeof verseResearch>[3])=>verseResearch("isaiah",40,3,collection)!.passages,nt=new Set(NT_BOOKS.map(b=>b.slug)),inNt=(p:{slug:string})=>nt.has(p.slug);
+ assert(isaiah("bible").some(p=>p.kind==="quotation"&&p.slug==="matthew"));
+ // A religion's own scriptures only (AUS-301): nothing leaks in, and a Tanakh verse alone never brings up the New Testament.
+ for(const only of ["tanakh",null,undefined] as const){const found=isaiah(only);assert(found.length&&!found.some(inNt),String(only));}
+ assert.deepEqual(isaiah("quran"),[]);assert(isaiah("latter-day-saint").some(inNt));
+ assert(verseResearch("matthew",3,3)!.passages.some(p=>p.slug==="isaiah"));assert(!verseResearch("matthew",3,3,"tanakh")!.passages.some(inNt));
+ assert.equal(researchCollection(""),undefined);assert.equal(researchCollection("Jewish"),"tanakh");assert.equal(researchCollection("Christian"),"bible");assert.equal(researchCollection("Islamic"),"quran");
  assert(verseResearch("1-nephi",2,4)!.events.some(e=>e.here),"works without place data still show their events");
  for(const [book,chapter,verse] of [["nowhere",1,1],["genesis",51,1],["genesis",1,0],["genesis",1,1.5],["genesis",1,32],["genesis",1,300],["genesis",1,301],["__proto__",1,1]] as const)assert.equal(verseResearch(book,chapter,verse),null);
  // The map over the text: this chapter's places with their verses and points (AUS-298).

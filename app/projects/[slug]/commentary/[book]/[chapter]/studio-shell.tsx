@@ -23,6 +23,7 @@ import { IntroPanel, type IntroPanelTab } from "./introductions/intro-panel";
 import { readProjectVersePanel } from "./chapter-batch";
 import {resolveCoverageColor,readerAttentionState,type ReaderCoveragePrefs,type VerseAttention} from "@/lib/reader-coverage";
 import { VerseResearchTab } from "./verse-research-tab";
+import type { RelatedCollection } from "@/lib/related-passage-collection";
 import { NotebookTab, useNoteDraft } from "./notebook-tab";
 import { holdVerse } from "@/lib/hold-verse";
 import { StudyView, type Study } from "./study-view";
@@ -53,9 +54,10 @@ const IntroNavigation = createContext<{
 const FreshCommentary = createContext<Readonly<Record<string,{count?:number;attention?:VerseAttention}>>>({});
 const Selection = createContext<{ selected: ReaderSelection | null; select: (passage: ReaderSelection) => void }>({ selected: null, select: () => {} });
 
-export function StudioShell({ initial = null, reader, panels, panelRevisions, project, projectIdentity, projectDirectory=[], resumeSlug=null, resumeHref=null, introductions, initialKey, focusCommentary, focusReply, reviewReturn, publicContext, autoOpenCommentary=false,receiptAccount, notebook }: {
+export function StudioShell({ initial = null, reader, panels, panelRevisions, project, projectIdentity, projectDirectory=[], resumeSlug=null, resumeHref=null, introductions, initialKey, focusCommentary, focusReply, reviewReturn, publicContext, autoOpenCommentary=false,receiptAccount, notebook, researchScope }: {
   receiptAccount?:string;
   /** The signed-in account, which has private notes. */ notebook?:string;
+  /** The scriptures of the project’s or the reader’s religion, for related passages. */ researchScope?:RelatedCollection;
   initial?: ReaderSelection | null; reader: ReactNode; panels?: Record<string, ReactNode>; panelRevisions?:Record<string,string>; project?: string;projectIdentity?:ReaderProject;projectDirectory?:readonly ReaderProject[];resumeSlug?:string|null;resumeHref?:string|null;
   focusCommentary?: string;focusReply?:number;reviewReturn?:string; publicContext?:ContextProps; autoOpenCommentary?:boolean;
   introductions?:IntroductionPanelData; initialKey?:string;
@@ -332,7 +334,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
   const titleContent = <><MessageSquare aria-hidden="true" className="size-4" /> {heading}</>;
   const panelTabs = <PanelTabs id={tabsId} tab={tab} notes={Boolean(notebook)} draft={noteDraft} apart={apart} onChange={next=>{if(mobile)setOpened(null);setAsked(null);keepTab(next);}} />;
   const contents = <><div hidden={Boolean(intro)||beside} data-dx-kept-editors={beside?"":undefined} {...(intro||apart&&!notebook?{}:{id:`${tabsId}-commentary`,role:"tabpanel","aria-labelledby":`${tabsId}-commentary-tab`})}>{panel}</div>
-    {!intro && <div data-writing-beside="" hidden={!research} id={`${tabsId}-research`} role="tabpanel" aria-labelledby={`${tabsId}-research-tab`}>{research && <VerseResearchTab passage={selected} onStudy={openStudy} onLeave={mobile ? () => sheet.current?.close() : undefined}/>}</div>}
+    {!intro && <div data-writing-beside="" hidden={!research} id={`${tabsId}-research`} role="tabpanel" aria-labelledby={`${tabsId}-research-tab`}>{research && <VerseResearchTab passage={selected} collection={researchScope} onStudy={openStudy} onLeave={mobile ? () => sheet.current?.close() : undefined}/>}</div>}
     {!intro && notebook && <div data-writing-beside="" hidden={!notes} id={`${tabsId}-notes`} role="tabpanel" aria-labelledby={`${tabsId}-notes-tab`}>{notes && <NotebookTab key={notebook} actor={notebook} passage={selected} onLeave={mobile ? () => sheet.current?.close() : undefined}/>}</div>}
     {intro && activeIntro && <IntroPanel tabs={activeIntro.tabs} current={intro.tab} onSelect={tab=>setIntro({chapter:intro.chapter,tab})} onNavigate={mobile ? () => sheet.current?.close() : undefined} canEdit={activeIntro.canEdit} move={activeIntro.move} remove={activeIntro.remove}/>}
   </>;
@@ -373,7 +375,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
                 <h2 className="flex min-h-11 items-center gap-2 text-sm font-semibold"><Compass aria-hidden="true" strokeWidth={1.5} className="size-5"/>Research</h2>
                 <button ref={columnButton} type="button" aria-label="Move research back to a tab" title="Move research back to a tab" onClick={()=>splitResearch(false)} className={actionButtonClass("quiet",true)}><PanelRightClose aria-hidden="true" strokeWidth={1.5} className="size-5"/></button>
               </div>
-              <div id={`${title}-research-pane`}><VerseResearchTab passage={selected} onStudy={openStudy}/></div>
+              <div id={`${title}-research-pane`}><VerseResearchTab passage={selected} collection={researchScope} onStudy={openStudy}/></div>
             </div>
           </aside>
         )}

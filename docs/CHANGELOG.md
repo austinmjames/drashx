@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Research tab: own religion, filter, credits with each entry
+AUS-301: related passages in the reader's Research tab stay within the scriptures of the project's religion, then the reader's own. Without a chosen religion a Hebrew Bible verse shows Hebrew Bible passages only, and a New Testament verse shows both. A filter on the right shows any of People, Places, Events and Related passages, and is kept on the device. The block of credits at the end is gone: each passage names its source and license, each person or place links to its sources, and the full credits stay on the Attributions page.
+
 ### First-visit tips
 AUS-299: on the first visit, the reader, map, timeline and project editor each show two to four short steps in a small card that points at the control it describes, with "1 of 4" and Next. Guests see them too. Nothing is dimmed, blocked or moved, and using the control itself also moves on. The card can be closed, and "Hide all tips" turns off the rest. A step whose control is not on the page is left out. "Reset screen tips" is in Settings, under Help. A project that was just created keeps its own welcome instead. Kept on the device; no request or database change. Open: QA and release.
 
