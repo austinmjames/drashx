@@ -13,6 +13,7 @@ import { StudioActionForm } from "./studio-action-form";
 import { ResolvedPill, unresolveConfirmation } from "@/app/components/reply-sections";
 import { MentionTextarea } from "./mention-textarea";
 import type { MentionTarget } from "@/lib/personal-review";
+import { ReplySlot } from "@/app/components/reply-slot";
 import { useReplyTarget } from "./reply-thread-composer";
 import type { StudioResult } from "./studio-actions";
 
@@ -84,6 +85,7 @@ export function CommentaryReply({ avatar, time, body, resolved, canEdit, canDele
         <button className={accountSecondaryButtonClass} type="button" onClick={closeEdit}><X aria-hidden="true" className="size-4" /> Cancel</button>
       </div>
     </StudioActionForm> : <p className="ms-10 whitespace-pre-wrap wrap-anywhere text-sm"><IdentityMentionText body={body} candidates={mentionCandidates} stored={mentionTargets}/></p>}
+    {thread&&canReply&&targetLabel&&<ReplySlot {...thread.place} active={thread.target?.id===reply} className={nested?"":"ms-4 border-s border-border-subtle ps-2"}/>}
     {open && <dialog ref={popup} id={popupId} aria-label="Reply actions"
       className={"fixed inset-auto m-0 w-44 max-w-[calc(100vw-1rem)] max-h-[calc(100dvh-1rem)] p-1.5 "+anchoredSurfaceClass}
       onCancel={event => { event.preventDefault(); closeMenu(true); }} onClick={event => { if (event.target === event.currentTarget) closeMenu(true); }}>

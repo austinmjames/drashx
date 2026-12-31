@@ -4,6 +4,7 @@ import {Bookmark,Highlighter,Link2,Trash2} from "lucide-react";
 import Link from "next/link";
 import {actionButtonClass} from "./action-button";
 import {ModalDialog} from "./modal-dialog";
+import {Skeleton} from "./skeleton";
 import {StatusNotice} from "./status-notice";
 import {MARK_COLORS,type Highlight,type MarkColor,type PersonalReadingMark} from "@/lib/personal-reading-marks";
 import type {ReaderChapter,ReaderVerse} from "@/lib/reader-types";
@@ -126,7 +127,7 @@ function MarkAction({scope,chapter,verse,label,permalink}:{scope:Scope;chapter:R
     {open&&<div data-verse-action><ModalDialog title={"Save "+reference} description="Private to your account. These marks are never published or exported with a project." closeLabel="Close saved passage" sheet busy={scope.busy} onClose={()=>setOpen(false)}>
       {scope.error&&<StatusNotice tone="error" retry={scope.reload}>{scope.error}</StatusNotice>}
       {localError&&<StatusNotice tone="error">{localError}</StatusNotice>}
-      {!scope.ready?<p role="status" className="my-3 text-sm text-fg-secondary">Loading saved marks…</p>:<div className="grid gap-3 py-2">
+      {!scope.ready?<div role="status" aria-label="Loading saved marks" className="my-3 grid gap-2">{[0,1,2].map(row=><Skeleton key={row} className="h-11 w-full"/>)}</div>:<div className="grid gap-3 py-2">
         <section className="grid gap-1" aria-label="Bookmark">
           <h3 className="font-medium flex gap-2 items-center"><Bookmark aria-hidden="true" className="size-4"/>Bookmark</h3>
           <label className="text-sm">Through verse<select value={end} disabled={scope.busy} className="ms-3 min-h-11 rounded-lg border border-border-control bg-surface px-2" onChange={e=>setEnd(e.target.value)}>{options.map(v=><option key={v.osisId} value={v.osisId}>{v.osisId.split(".").at(-1)}</option>)}</select></label>
