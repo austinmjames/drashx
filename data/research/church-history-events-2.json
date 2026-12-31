@@ -39,6 +39,30 @@
    "url": "https://www.ccel.org/ccel/schaff/hcc7",
    "license": "Public domain in the United States",
    "standpoint": "Protestant academic history"
+  },
+  "catechism-1992-491": {
+   "title": "Catechism of the Catholic Church",
+   "author": "Holy See",
+   "year": 1992,
+   "url": "https://www.vatican.va/content/catechism/en/part_one/section_two/chapter_two/artcile_3/paragraph_2_conceived_by_the_power_of_the_holy_spirit_and_born_of_the_virgin_mary.html",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Institutional, primary documentary or academic historical source; factual summary with specific locator"
+  },
+  "pastor-aeternus-1870": {
+   "title": "Pastor Aeternus",
+   "author": "First Vatican Council",
+   "year": 1870,
+   "url": "https://www.vatican.va/content/pius-ix/la/documents/constitutio-dogmatica-pastor-aeternus-18-iulii-1870.html",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Institutional, primary documentary or academic historical source; factual summary with specific locator"
+  },
+  "desan-2008": {
+   "title": "The French Revolution and religion, 1795–1815",
+   "author": "Suzanne Desan",
+   "year": 2008,
+   "url": "https://www.cambridge.org/core/books/abs/cambridge-history-of-christianity/french-revolution-and-religion-17951815/23080915D6DF1353015D048BF043A357",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Institutional, primary documentary or academic historical source; factual summary with specific locator"
   }
  },
  "events": [
@@ -76,8 +100,8 @@
    "endYear": 1605,
    "dating": "recorded",
    "place": "London",
-   "description": "A few Catholics plan to blow up Parliament.",
-   "detail": "The plot was found out in time. Laws against Catholics in England grew harsher.",
+   "description": "A conspiracy against Parliament is uncovered.",
+   "detail": "The plot was thwarted. English restrictions on Catholics subsequently became harsher.",
    "tags": [
     "religious",
     "political"
@@ -1159,13 +1183,13 @@
   {
    "id": "event:france-abolishes-christianity",
    "tradition": "christian",
-   "title": "France abolishes Christian worship",
+   "title": "Dechristianization intensifies in France",
    "startYear": 1793,
    "endYear": 1793,
    "dating": "recorded",
    "place": "Paris",
-   "description": "Notre-Dame becomes a Temple of Reason.",
-   "detail": "The new government also dropped the Christian calendar. Two thousand churches were wrecked.",
+   "description": "Revolutionaries turn Notre-Dame into a Temple of Reason.",
+   "detail": "Revolutionaries closed churches, displaced clergy and introduced new civic cults during the campaign against Christianity. Christianity itself did not cease to exist in France.",
    "tags": [
     "religious",
     "political"
@@ -1179,6 +1203,12 @@
     {
      "source": "kurtz-3",
      "text": "laid waste 2,000 churches and converted Notre Dame into a Temple de la Raison"
+    },
+    {
+     "source": "desan-2008",
+     "text": "By 1794, radical revolutionaries had sought to suppress Christianity through closures, pressure on clergy and replacement civic cults; Catholics subsequently restored religious practice.",
+     "kind": "factual-summary",
+     "locator": "Chapter 28, opening discussion of dechristianization"
     }
    ]
   },
@@ -1600,13 +1630,13 @@
   {
    "id": "event:immaculate-conception-defined",
    "tradition": "christian",
-   "title": "The Immaculate Conception becomes doctrine",
+   "title": "The Immaculate Conception is defined as Catholic dogma",
    "startYear": 1854,
    "endYear": 1854,
    "dating": "recorded",
    "place": "Rome",
-   "description": "The pope declares that Mary was born without original sin.",
-   "detail": "Catholics had debated the belief for centuries. Pius IX asked the bishops before he decided.",
+   "description": "Pius IX defines Mary’s preservation from original sin from conception.",
+   "detail": "The Catholic doctrine concerns Mary’s own conception, not the conception of Jesus. Pius IX formally defined it in 1854.",
    "tags": [
     "religious"
    ],
@@ -1615,6 +1645,12 @@
     {
      "source": "kurtz-3",
      "text": "on 8th December, 1854 (§ 104, 7), the pope read in the Sixtine chapel the bull Ineffabilis"
+    },
+    {
+     "source": "catechism-1992-491",
+     "text": "Catholic teaching states that Mary was preserved from original sin from the beginning of her conception; the dogma was defined in 1854.",
+     "kind": "factual-summary",
+     "locator": "Paragraphs 490–493, especially 491"
     }
    ]
   },
@@ -1751,13 +1787,13 @@
   {
    "id": "event:papal-infallibility",
    "tradition": "christian",
-   "title": "The Vatican Council on the pope’s authority",
+   "title": "The First Vatican Council defines papal infallibility",
    "startYear": 1870,
    "endYear": 1870,
    "dating": "recorded",
    "place": "Rome",
-   "description": "It says that his solemn rulings on doctrine cannot be wrong.",
-   "detail": "Many bishops who opposed the decision went home before the last vote. Italian troops took Rome two months later.",
+   "description": "Infallibility is defined for certain teachings on faith or morals.",
+   "detail": "It applies when the pope speaks ex cathedra to define doctrine on faith or morals for the whole Catholic Church. It does not extend to every papal statement.",
    "tags": [
     "religious"
    ],
@@ -1766,6 +1802,12 @@
     {
      "source": "kurtz-3",
      "text": "1870. Proclamation of Doctrine of Infallibility, July 18th"
+    },
+    {
+     "source": "pastor-aeternus-1870",
+     "text": "The council defined papal infallibility in 1870 when the pope definitively teaches faith or morals for the universal church.",
+     "kind": "factual-summary",
+     "locator": "Chapter IV, definition of ex cathedra teaching"
     }
    ]
   },

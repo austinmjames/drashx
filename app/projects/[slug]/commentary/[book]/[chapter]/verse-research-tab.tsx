@@ -11,26 +11,30 @@ import { useKeptFetch } from "@/lib/kept-fetch";
 import { spanLabel } from "@/lib/related-passages";
 import { entityHref } from "@/lib/research-entities";
 import { verseReaderHref } from "@/lib/verse-link";
-import { passageKinds, verseResearchHref, type VerseResearch } from "@/lib/verse-research";
+import { passageKinds, passageSources, verseResearchHref, type VerseResearch } from "@/lib/verse-research";
+import type { RelatedCollection } from "@/lib/related-passage-collection";
+import { ResearchHeading, useResearchKinds, type ResearchKind } from "./research-filter";
 import type { Study } from "./study-view";
 
 type Verse = { book: string; chapter: number; verse: number; title: string };
 const link = "underline underline-offset-4 wrap-anywhere focus-visible:outline-2 focus-visible:outline-focus-ring", note = "text-xs text-fg-secondary";
 
 /** Published research about the selected verse, beside the text (AUS-295). Rows open in place, so the reader keeps their verse. */
-export function VerseResearchTab({ passage, onLeave, onStudy }: { passage: Verse | null; onLeave?: () => void; /** Opens the map or timeline over the text (AUS-298). */ onStudy: (study: Study) => void }) {
-  const href = passage && verseResearchHref(passage.book, passage.chapter, passage.verse);
+export function VerseResearchTab({ passage, collection, onLeave, onStudy }: { passage: Verse | null; /** The scriptures of the reader’s own religion (AUS-301). Without one, those of the open text. */ collection?: RelatedCollection; onLeave?: () => void; /** Opens the map or timeline over the text (AUS-298). */ onStudy: (study: Study) => void }) {
+  const href = passage && verseResearchHref(passage.book, passage.chapter, passage.verse, collection), [kinds, setKinds] = useResearchKinds();
   const { found, failed, retry } = useKeptFetch<VerseResearch>(href);
   if (!passage || !href) return <p className="text-sm text-fg-secondary">Select a verse to see research.</p>;
-  const heading = <h3 className="font-display text-base font-semibold">{passage.title} {passage.chapter}:{passage.verse}</h3>;
+  const heading = <ResearchHeading title={`${passage.title} ${passage.chapter}:${passage.verse}`} value={kinds} onChange={setKinds} />, shows = (kind: ResearchKind) => !kinds.length || kinds.includes(kind);
   if (!found) return <div className="grid min-w-0 gap-3" aria-busy={!failed}>{heading}{failed
     ? <StatusNotice tone="error" retry={retry}>Research could not be loaded.</StatusNotice>
     : <><Skeleton className="h-11 w-full" /><Skeleton className="h-11 w-full" /><Skeleton className="h-11 w-full" /></>}</div>;
-  const { entities, events, passages } = found;
-  return <div key={href} className="grid min-w-0 gap-4">
+  const entities = found.entities.filter(entity => shows(entity.kind)), events = shows("event") ? found.events : [], passages = shows("passage") ? found.passages : [];
+  const people = shows("person"), places = shows("place");
+  return <div className="grid min-w-0 gap-3">
     {heading}
-    {!entities.length && !events.length && !passages.length && <p role="status" className="text-sm text-fg-secondary">Nothing is listed for this verse yet.</p>}
-    {entities.length > 0 && <Section title="People and places">{entities.map(entity => <Row key={entity.id} title={entity.name} note={entity.kind === "person" ? "Person" : "Place"}>
+    <div key={href} className="grid min-w-0 gap-4">
+    {!entities.length && !events.length && !passages.length && <p role="status" className="text-sm text-fg-secondary">{found.entities.length || found.events.length || found.passages.length ? "Nothing of this kind is listed for this verse." : "Nothing is listed for this verse yet."}</p>}
+    {entities.length > 0 && <Section title={people && places ? "People and places" : people ? "People" : "Places"}>{entities.map(entity => <Row key={entity.id} title={entity.name} note={entity.kind === "person" ? "Person" : "Place"}>
       {entity.description && <p>{entity.description}</p>}
       <p className="flex flex-wrap items-center gap-x-2"><GuardedWorkspaceLink prefetch={false} href={entityHref(entity.id)} onNavigate={onLeave} className={`${link} inline-flex min-h-11 items-center`}>All verses and sources</GuardedWorkspaceLink>
         {entity.located && <button type="button" onClick={() => onStudy({ kind: "map", id: entity.id })} aria-label={`Show ${entity.name} on the map`} title="Show on the map" className={actionButtonClass("quiet", true)}><MapPin aria-hidden="true" strokeWidth={1.5} className="size-5" /></button>}</p>
@@ -43,11 +47,9 @@ export function VerseResearchTab({ passage, onLeave, onStudy }: { passage: Verse
     {passages.length > 0 && <Section title="Related passages">{passages.map((at, index) => <Row key={index} title={spanLabel({ ...at, osis: at.slug }, at.title)} note={passageKinds[at.kind]}>
       <p>{at.text}{at.more && "…"}</p>
       <GuardedWorkspaceLink prefetch={false} href={verseReaderHref(at.slug, at.chapter, at.verse, at.endChapter === at.chapter ? at.endVerse : undefined)} onNavigate={onLeave} className={`${link} inline-flex min-h-11 items-center`}>Open passage</GuardedWorkspaceLink>
+      <p className={note}><a href={passageSources[at.kind].url} target="_blank" rel="noreferrer" className={`${link} inline-flex min-h-11 items-center gap-1`}>{passageSources[at.kind].label}<ExternalLink aria-hidden="true" className="size-3 shrink-0" /></a></p>
     </Row>)}</Section>}
-    {(entities.length > 0 || passages.length > 0) && <p className={note}>
-      {entities.length > 0 && <>People and places: <a className={link} href="https://github.com/STEPBible/STEPBible-Data" target="_blank" rel="noreferrer">STEPBible.org</a> (CC BY). </>}
-      {passages.length > 0 && <>Passages: <a className={link} href="https://www.openbible.info/labs/cross-references/" target="_blank" rel="noreferrer">OpenBible.info</a> (CC BY), World English Bible notes and Robertson’s 1922 harmony. They are study links, not proof that one text depends on another.</>}
-    </p>}
+    </div>
   </div>;
 }
 function Section({ title, children }: { title: string; children: ReactNode }) {

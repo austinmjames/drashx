@@ -39,6 +39,22 @@
    "url": "https://www.gutenberg.org/ebooks/46752",
    "license": "Public domain in the United States",
    "standpoint": "Jewish academic history, summed up in a dated table"
+  },
+  "je-mendelssohn": {
+   "title": "Mendelssohn",
+   "author": "Jewish Encyclopedia",
+   "year": 1906,
+   "url": "https://jewishencyclopedia.com/articles/10665",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Institutional, primary documentary or academic historical source; factual summary with specific locator"
+  },
+  "kjaer-2022-himyar": {
+   "title": "Rahman before Muhammad: A pre-history of the First Peace (Sulh) in Islam",
+   "author": "Sigrid K. Kjær",
+   "year": 2022,
+   "url": "https://www.cambridge.org/core/journals/modern-asian-studies/article/rahman-before-muhammad-a-prehistory-of-the-first-peace-sulh-in-islam/280B60BFF68749648057202B29C7C8F0",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Institutional, primary documentary or academic historical source; factual summary with specific locator"
   }
  },
  "events": [
@@ -82,7 +98,7 @@
    "dating": "approximate",
    "place": "Jerusalem",
    "description": "The emperor orders work on the Temple site.",
-   "detail": "The Roman emperor Julian favored the Jews. He put his friend Alypius of Antioch in charge of the rebuilding, and workmen gathered to clear the ruins.",
+   "detail": "The Roman emperor Julian authorized the rebuilding during his reign from 361 to 363. He appointed Alypius of Antioch to oversee work at the Temple site.",
    "tags": [
     "religious",
     "political"
@@ -240,12 +256,12 @@
    "id": "event:dhu-nuwas-defeated",
    "tradition": "jewish",
    "title": "Dhu Nuwas, Jewish king of Himyar, is defeated",
-   "startYear": 521,
-   "endYear": 530,
+   "startYear": 525,
+   "endYear": 525,
    "dating": "approximate",
    "place": "Yemen",
-   "description": "A Jewish king in Arabia loses his kingdom.",
-   "detail": "Dhu Nuwas ruled Himyar, in southern Arabia. He put Byzantine merchants to death in answer to the persecution of Jews, and his neighbors made war on him.",
+   "description": "Aksum’s campaign ends his rule in southern Arabia.",
+   "detail": "Joseph Dhu Nuwas ruled Himyar during religious and political conflict, including persecution of Christians at Najran. Inscriptions date the Aksumite campaign to 524 or 525; the circumstances of his death are uncertain.",
    "tags": [
     "political",
     "military & conflict"
@@ -263,6 +279,12 @@
     {
      "source": "graetz-1898",
      "text": "530. Death of Zorah Yussuf Dhu-Nowas, last Jewish Himyarite king."
+    },
+    {
+     "source": "kjaer-2022-himyar",
+     "text": "Inscriptions from the campaign date to 524 or 525 CE; Abyssinia conquered Himyar and the ruler’s death is not securely documented.",
+     "kind": "factual-summary",
+     "locator": "Inscriptions from the reign of the Jewish king Joseph dhu Nuwas"
     }
    ]
   },
@@ -2082,13 +2104,13 @@
   {
    "id": "event:mendelssohn-translates-the-torah",
    "tradition": "jewish",
-   "title": "Mendelssohn publishes his Torah translation",
+   "title": "Mendelssohn publishes a sample of his Torah translation",
    "startYear": 1778,
    "endYear": 1778,
    "dating": "recorded",
    "place": "Berlin",
-   "description": "German words in Hebrew letters.",
-   "detail": "Moses Mendelssohn wrote it for Jewish readers and added a Hebrew commentary. Rabbis of the old school spoke against it.",
+   "description": "A sample precedes the printed German Torah translation.",
+   "detail": "The 1778 specimen announced the translation and Hebrew commentary project. The first complete volume, Genesis, appeared in 1780.",
    "tags": [
     "religious",
     "cultural & social"
@@ -2110,6 +2132,12 @@
     {
      "source": "graetz-1895",
      "text": "No sooner was a specimen of the translation published, than the rabbis of the old school"
+    },
+    {
+     "source": "je-mendelssohn",
+     "text": "A sample appeared in 1778; publication of the Genesis volume followed in 1780.",
+     "kind": "factual-summary",
+     "locator": "Pentateuch translation and its publication"
     }
    ]
   },

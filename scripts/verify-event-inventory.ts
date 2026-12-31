@@ -63,9 +63,17 @@ for (const change of [
   (event: EventInventory["events"][number]) => { event.startYear = event.endYear = 571; }, event => { event.endYear = 575; }, event => { event.dating = "undated"; },
   event => { event.evidence = []; }, event => { event.evidence[0] = { source: "nobody", text: "570" }; }, event => { event.refs = ["S999.1.1"]; }, event => { event.id = inventory.events[1].id; }, event => { event.title = " "; },
 ] as ((event: EventInventory["events"][number]) => void)[]) assert.ok(spoil(change).length, change.toString());
+// Modern factual summaries are supplementary, source-located and never represented as copied quotations.
+const corrected = laterIslamic.events.find(e => e.id === "event:timur-rules-samarkand")!;
+assert.equal(corrected.dating, "approximate"); assert.deepEqual([corrected.startYear, corrected.endYear], [1369, 1370]);
+for (const corrupt of [(e: typeof corrected) => {e.evidence = e.evidence.filter(item => "source" in item && item.kind === "factual-summary");}, (e: typeof corrected) => {const item = e.evidence.find(x => "source" in x && x.kind === "factual-summary")!; if ("source" in item) item.locator = "";}, (e: typeof corrected) => {const item = e.evidence.find(x => "source" in x && x.kind === "factual-summary")!; if ("source" in item) delete item.kind;}]) {
+  const copy = structuredClone(laterIslamic); corrupt(copy.events.find(e => e.id === corrected.id)!); assert.ok(check(copy).length);
+}
+assert.equal(laterChurch.events.find(e => e.id === "event:immaculate-conception-defined")?.description.includes("from conception"), true);
+assert.equal(seventh.events.find(e => e.id === "event:mendelssohn-translates-the-torah")?.title.includes("sample"), true);
 const folder = process.argv[2];
 if (folder) for (const { sources, events } of [inventory, jewish, second, third, fourth, fifth, sixth, seventh, kings, prophets, christian, islamic, laterIslamic, laterChurch, saints, church]) for (const event of events) for (const item of [...event.evidence, ...(details[event.id]?.evidence ?? [])]) {
-  if (!("source" in item)) continue;
+  if (!("source" in item) || ("kind" in item && item.kind === "factual-summary")) continue;
   const text = readFileSync(join(folder, `${sources[item.source].url.split("/").at(-1)}.txt`), "utf8").replace(/\s+/g, " "), plain = (words: string) => words.replace(/[_=]/g, ""); // Gutenberg marks italics and bold with _ and =.
   assert.ok(plain(text).includes(plain(item.text)), `${event.id}: not in the source: ${item.text}`);
 }

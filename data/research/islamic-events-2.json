@@ -23,6 +23,38 @@
    "url": "https://www.gutenberg.org/ebooks/10163",
    "license": "Public domain in the United States",
    "standpoint": "Dutch colonial-era academic lectures"
+  },
+  "inalcik-2007": {
+   "title": "Osmanlı Beyliği’nin Kurucusu Osman Beg",
+   "author": "Halil İnalcık",
+   "year": 2007,
+   "url": "https://belleten.gov.tr/tam-metin/2716/tur",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Institutional, primary documentary or academic historical source; factual summary with specific locator"
+  },
+  "ayalon-2014": {
+   "title": "The Black Death and the Rise of the Ottomans",
+   "author": "Yaron Ayalon",
+   "year": 2014,
+   "url": "https://www.cambridge.org/core/books/natural-disasters-in-the-ottoman-empire/black-death-and-the-rise-of-the-ottomans/D83E412C0BB3C092E79683722AFFFC33",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Institutional, primary documentary or academic historical source; factual summary with specific locator"
+  },
+  "soucek-2000": {
+   "title": "Timur and the Timurids",
+   "author": "Svat Soucek",
+   "year": 2000,
+   "url": "https://www.cambridge.org/core/books/abs/history-of-inner-asia/timur-and-the-timurids/EDCB0CBC613DC35ED74785C0DD97EB62",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Institutional, primary documentary or academic historical source; factual summary with specific locator"
+  },
+  "rct-1648-candia": {
+   "title": "Siege of Candia, 1648",
+   "author": "Royal Collection Trust",
+   "year": 1648,
+   "url": "https://www.rct.uk/collection/723080/siege-of-candia-1648",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Institutional, primary documentary or academic historical source; factual summary with specific locator"
   }
  },
  "events": [
@@ -188,13 +220,13 @@
   {
    "id": "event:osman-defeats-the-byzantines",
    "tradition": "islamic",
-   "title": "Osman’s first battle with the Byzantines",
+   "title": "Battle of Bapheus",
    "startYear": 1301,
-   "endYear": 1301,
-   "dating": "recorded",
+   "endYear": 1302,
+   "dating": "approximate",
    "place": "Nicomedia",
-   "description": "He defeats them at Baphaeon.",
-   "detail": "The battle was fought near Nicomedia, not far from Constantinople. It brought the new Ottoman state into direct contact with the Byzantine empire.",
+   "description": "Osman defeats Byzantine forces near Nicomedia.",
+   "detail": "Gibbons places the encounter in 1301. Halil İnalcık’s chronology, based on Byzantine and Ottoman evidence, places it in 1302.",
    "tags": [
     "military & conflict"
    ],
@@ -207,6 +239,12 @@
     {
      "source": "gibbons-1916",
      "text": "In 1301, twelve years after Osman began to form his state, he fought his first battle"
+    },
+    {
+     "source": "inalcik-2007",
+     "text": "İnalcık dates the Bapheus encounter to 1302 CE.",
+     "kind": "factual-summary",
+     "locator": "Osman Gazi’nin İznik kuşatması ve Bapheus Savaşı"
     }
    ]
   },
@@ -315,11 +353,11 @@
    "tradition": "islamic",
    "title": "Nicaea surrenders to the Ottomans",
    "startYear": 1329,
-   "endYear": 1329,
+   "endYear": 1331,
    "dating": "approximate",
    "place": "Nicaea",
    "description": "The city of the first church council changes hands.",
-   "detail": "Orhan defeated a Byzantine army that came to help the city. Books differ on the year of the surrender, from 1329 to 1331.",
+   "detail": "Gibbons and Arnold put the surrender in 1329 or 1330. Modern accounts commonly distinguish the 1329 battle from the capture of Nicaea in 1331.",
    "tags": [
     "political",
     "military & conflict"
@@ -333,6 +371,12 @@
     {
      "source": "arnold-1913",
      "text": "Nicæa, which capitulated to Urkhān in 1330 under the most favourable terms"
+    },
+    {
+     "source": "ayalon-2014",
+     "text": "The Ottoman conquest of Nicaea (İznik) is dated to 1331.",
+     "kind": "factual-summary",
+     "locator": "Chapter 1, opening chronology of Ottoman conquests"
     }
    ]
   },
@@ -496,11 +540,11 @@
    "tradition": "islamic",
    "title": "Timur takes power in Samarkand",
    "startYear": 1369,
-   "endYear": 1369,
-   "dating": "recorded",
+   "endYear": 1370,
+   "dating": "approximate",
    "place": "Samarkand",
-   "description": "He conquers much of the Muslim world in thirty years.",
-   "detail": "Timur ruled from Samarkand while the Ottomans were taking the Balkans. His campaigns reached Syria and Asia Minor.",
+   "description": "Timur establishes his rule around Samarkand.",
+   "detail": "Gibbons dates the accession to 1369, while modern histories normally date Timur’s rule from 1370. Samarkand became the center of his empire.",
    "tags": [
     "political",
     "military & conflict"
@@ -514,6 +558,12 @@
     {
      "source": "gibbons-1916",
      "text": "Timur became master of the greater part of the Moslem world"
+    },
+    {
+     "source": "soucek-2000",
+     "text": "The Timurid period begins in 1370; Timur ruled until 1405.",
+     "kind": "factual-summary",
+     "locator": "Chapter 9, opening summary"
     }
    ]
   },
@@ -1135,13 +1185,13 @@
   {
    "id": "event:ottomans-take-crete",
    "tradition": "islamic",
-   "title": "The Ottomans take Crete",
+   "title": "Candia surrenders to the Ottomans",
    "startYear": 1669,
    "endYear": 1669,
    "dating": "recorded",
    "place": "Crete",
-   "description": "Candia falls after a siege of nearly three years.",
-   "detail": "Venice and the Ottomans had fought over the island for twenty-five years. It was the last large territory that the Ottomans won.",
+   "description": "The long contest for Crete comes to an end.",
+   "detail": "Candia was besieged from 1648 until 1669. Its surrender ended Venetian control of the city and brought most of Crete under Ottoman rule.",
    "tags": [
     "political",
     "military & conflict"
@@ -1151,6 +1201,12 @@
     {
      "source": "arnold-1913",
      "text": "the island of Crete, which in 1669 was wrested from the hands of the Venetian Republic by the capture of the city of Candia"
+    },
+    {
+     "source": "rct-1648-candia",
+     "text": "The catalogue dates the siege to 1648–1669 and the surrender to 1669.",
+     "kind": "factual-summary",
+     "locator": "Catalogue description for RCIN 723080"
     }
    ]
   },

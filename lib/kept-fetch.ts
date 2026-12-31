@@ -9,7 +9,8 @@ function remember(href: string, value: unknown) {
 /** Published data by address. What was read once shows again at once. */
 export function keptFetch<T>(href: string): Promise<T> {
   if (kept.has(href)) { const value = kept.get(href) as T; remember(href, value); return Promise.resolve(value); }
-  const open = requests.get(href) ?? fetch(href).then(async response => {
+  // Public research is address-only: do not send session cookies or private project referrers.
+  const open = requests.get(href) ?? fetch(href, { credentials: "omit", referrerPolicy: "no-referrer" }).then(async response => {
     if (!response.ok) throw new Error("unavailable");
     const found: unknown = await response.json();
     remember(href, found);
