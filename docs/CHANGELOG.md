@@ -7,6 +7,22 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Handwritten notes into a project (switched off)
 AUS-275 ([#889](https://github.com/austinmjames/drashx/pull/889)): from the import page, a person copies a prompt, gives it and a photo to an AI app they already use, and pastes the answer. Each note is shown beside its verse, can be corrected, and is added only when ticked. The paste is read on the device; only references are looked up. Saving reuses the Pro project import, so it has the same checks, one save per attempt and undo. A note starting with a Hebrew word is no longer read as part of its reference. Needs `DRASHX_PHOTO_NOTES_ENABLED` and both import switches. Verified with `scripts/verify-photo-notes-browser.mjs` at 320, 390, 768 and 1280.
 
+### Site-wide UX audit (AUS-371 to AUS-374, #426–#429)
+- The local audit checked 69 addresses at four sizes, 306 delayed taps and 115 menus/dialogs; findings, coverage and exclusions are documented in `docs/qa/ux-audit-2026-12-31.md`. The fixes are in AUS-368.
+- Sign-in browser test repaired; sweep script available at `scripts/ux-audit-sweep.mjs`.
+
+### Taps answer sooner (AUS-368, #446)
+- Opening a verse on a phone and flipping a switch reduce page-wide restyles. On a slowed test phone, opening a verse took about 280 ms, down from about 380 ms.
+- **Edit avatar** opens its window straight away on a slow connection, with **Try again** if the download fails.
+- Removed **Live preview** from the profile form on phones and tablets. It jumped to the preview directly beneath it.
+- Two local checks: `scripts/tap-feedback-sweep.mjs` and `scripts/overlay-focus-sweep.mjs` measure tap feedback and Escape/focus behavior.
+
+### Less work on signed-in pages
+Signed-in pages no longer fetch rarely followed pages in advance. Each of those fetches repeated the account checks.
+
+### Share cards for maps and timelines
+A published map or timeline now has its own preview picture, link details and Share button. The picture shows the places and routes, or the first events in date order. Removing public access also removes the picture and share details.
+
 ### Maps open sooner
 The Maps page now opens with the map and its first 16 places, and loads the rest behind them. If the rest cannot load, the page says so and offers Try again.
 
