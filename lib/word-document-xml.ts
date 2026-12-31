@@ -24,6 +24,20 @@ function picture({ id, widthEmu, heightEmu, alt }: { id: number; widthEmu: numbe
   return `<w:r><w:drawing><wp:inline xmlns:wp="${DRAWING}/wordprocessingDrawing" distT="0" distB="0" distL="0" distR="0"><wp:extent ${size}/><wp:docPr id="${id}" name="Picture ${id}" descr="${escapeXml(alt)}"/><a:graphic xmlns:a="${DRAWING}/main"><a:graphicData uri="${DRAWING}/picture"><pic:pic xmlns:pic="${DRAWING}/picture"><pic:nvPicPr><pic:cNvPr id="${id}" name="Picture ${id}"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" r:embed="rImage${id}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext ${size}/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
 }
 
+const BORDERS = ["top", "left", "bottom", "right", "insideH", "insideV"].map(side => `<w:${side} w:val="single" w:sz="4" w:space="0" w:color="auto"/>`).join("");
+/** A real Word table: headings repeat on each page and rows stay whole. The empty paragraph keeps two tables apart. */
+function tableXml(paragraphs: readonly WordParagraph[], written: readonly string[]) {
+  const { columns, rtl } = paragraphs[0].cell!, share = Math.floor(5000 / columns);
+  const rows: { heading: boolean; cells: string[] }[] = [];
+  paragraphs.forEach(({ cell }, index) => {
+    const row = rows[cell!.row] ??= { heading: cell!.heading, cells: [] };
+    row.cells[cell!.column] = (row.cells[cell!.column] ?? "") + written[index];
+  });
+  // Element order follows CT_TblPr.
+  return `<w:tbl><w:tblPr>${rtl ? "<w:bidiVisual/>" : ""}<w:tblW w:w="5000" w:type="pct"/><w:tblBorders>${BORDERS}</w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${'<w:gridCol w:w="1000"/>'.repeat(columns)}</w:tblGrid>${
+    rows.map(row => `<w:tr><w:trPr><w:cantSplit/>${row.heading ? "<w:tblHeader/>" : ""}</w:trPr>${row.cells.map(cell => `<w:tc><w:tcPr><w:tcW w:w="${share}" w:type="pct"/></w:tcPr>${cell}</w:tc>`).join("")}</w:tr>`).join("")}</w:tbl><w:p/>`;
+}
+
 export function writeWordDocumentXml(paragraphs: readonly WordParagraph[]): WordDocumentXml {
   const lists: WordListInstance[] = [];
   const numIds = new Map<number, number>();
@@ -62,7 +76,7 @@ export function writeWordDocumentXml(paragraphs: readonly WordParagraph[]): Word
     return `<w:r>${props ? `<w:rPr>${props}</w:rPr>` : ""}${body}</w:r>`;
   };
 
-  const body = paragraphs.map((paragraph, index) => {
+  const written = paragraphs.map((paragraph, index) => {
     const style = STYLES[paragraph.style];
     const list = paragraph.list;
     // Element order follows CT_PPr: pStyle, pageBreakBefore, numPr, bidi, ind.
@@ -75,7 +89,15 @@ export function writeWordDocumentXml(paragraphs: readonly WordParagraph[]): Word
       list?.continued ? `<w:ind w:${paragraph.direction === "rtl" ? "right" : "left"}="${720 * (list.level + 1)}"/>` : "",
     ].join("");
     return `<w:p>${props ? `<w:pPr>${props}</w:pPr>` : ""}${paragraph.runs.map(run).join("")}</w:p>`;
-  }).join("");
+  });
+  let body = "";
+  for (let at = 0; at < paragraphs.length;) {
+    const table = paragraphs[at].cell?.table;
+    if (table === undefined) { body += written[at++]; continue; }
+    const from = at;
+    while (paragraphs[at]?.cell?.table === table) at++;
+    body += tableXml(paragraphs.slice(from, at), written.slice(from, at));
+  }
 
   return { xml: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<w:document xmlns:w="${WORD_NAMESPACE}"><w:body>${body}</w:body></w:document>`, lists, droppedCharacters };
 }

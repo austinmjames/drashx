@@ -22,6 +22,9 @@ h1{font-size:1.6em;line-height:1.25}h2,h3{font-size:1.2em}h4{font-size:1em}
 .verse p{margin:.1em 0}.original{font-size:1.2em;line-height:1.8}
 .sidenote{border:1px solid;padding:.5em}
 blockquote{margin:0 1.5em}
+.article-table{width:100%;border-collapse:collapse;margin:0 0 1em}
+.article-table th,.article-table td{border:1px solid;padding:.3em .4em;vertical-align:top;text-align:start}
+.article-table p{margin:0 0 .3em}
 .inline-passage{margin:0;padding:.3em 0;font-size:1.12em}
 .inline-passage-start{border-top:1px solid;padding-top:.5em;margin-top:.8em}
 .inline-passage-end{border-bottom:1px solid;padding-bottom:.5em;margin-bottom:.8em}

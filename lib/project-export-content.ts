@@ -1,4 +1,4 @@
-import { nodeDirection, proseDirection } from "./prose-direction";
+import { nodeDirection, nodeTableDirection, proseDirection } from "./prose-direction";
 import { footnoteRuns } from "./footnote-format";
 import { exportCreditLabel } from "./export-credits";
 import { footnoteNode, readFootnoteBody } from "./manuscript-footnotes";
@@ -72,6 +72,15 @@ function richHtml(node: RichNode, text: (value: string) => string, notes: string
       if (tag) content = `<${tag}>${content}</${tag}>`;
     }
     return content;
+  }
+  if (node.type === "table") {
+    // Row groups let the paginator repeat the headings and let Word and EPUB readers name them.
+    const rows = (Array.isArray(node.content) ? node.content : []).map(row => {
+      const cells = Array.isArray(row?.content) ? row.content : [], headings = cells[0]?.type === "tableHeader", tag = headings ? "th" : "td";
+      return { headings, html: `<tr>${cells.map(cell => `<${tag}${headings ? ' scope="col"' : ""}>${richHtml({ ...cell, type: "cell" }, text, notes, depth + 2)}</${tag}>`).join("")}</tr>` };
+    });
+    const head = rows[0]?.headings ? rows.splice(0, 1).map(row => row.html).join("") : "";
+    return `<table class="article-table"${nodeTableDirection(node) === "rtl" ? ' dir="rtl"' : ""}>${head ? `<thead>${head}</thead>` : ""}${rows.length ? `<tbody>${rows.map(row => row.html).join("")}</tbody>` : ""}</table>`;
   }
   const children = (Array.isArray(node.content) ? node.content : []).map(child => richHtml(child, text, notes, depth + 1)).join("");
   const tag = node.type === "heading" ? "h3" : node.type && Object.hasOwn(tags, node.type) ? tags[node.type as keyof typeof tags] : undefined;
