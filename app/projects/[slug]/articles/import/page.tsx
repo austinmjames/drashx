@@ -16,7 +16,7 @@ import { WordImport } from "./word-import";
 export const metadata: Metadata = { title: "Import from Word · DrashX", robots: { index: false, follow: false } };
 type Props = { params: Promise<{ slug: string }> };
 export default function Page(props: Props) {
-  return <Suspense fallback={<PageLoading title="Import from Word" shape="list" />}><Content {...props} /></Suspense>;
+  return <Suspense fallback={<PageLoading title="Import from Word" back shape="list" />}><Content {...props} /></Suspense>;
 }
 async function Content({ params }: Props) {
   const { slug } = await params, ctx = await managerContext(slug);
