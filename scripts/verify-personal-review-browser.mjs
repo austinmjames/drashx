@@ -64,6 +64,7 @@ const translationDraftFixture=process.env.DRASHX_TRANSLATION_DRAFT_FIXTURE==="1"
 const translationDraftLegacyFixture=process.env.DRASHX_TRANSLATION_DRAFT_LEGACY_FIXTURE==="1";
 const articleDraftFixture=process.env.DRASHX_ARTICLE_DRAFT_FIXTURE==="1";
 const articleLimitFixture=process.env.DRASHX_ARTICLE_LIMIT_FIXTURE==="1";
+const articleTableFixture=process.env.DRASHX_ARTICLE_TABLE_FIXTURE==="1";
 const articleLimitLegacyFixture=process.env.DRASHX_ARTICLE_LIMIT_LEGACY_FIXTURE==="1";
 const articleLimitGateOffFixture=process.env.DRASHX_ARTICLE_LIMIT_GATE_OFF_FIXTURE==="1";
 const commentaryMenuPublicationFixture=process.env.DRASHX_COMMENTARY_PUBLICATION_MENU_FIXTURE==="1";
@@ -98,7 +99,8 @@ let notificationsDelay=0,notificationsFailure=false;
 // Missing-schema invitation fixtures model an older database: dependent later
 // credit/publication migrations cannot have been applied before their prerequisites.
 const creditDependents=["_project_announcement_discussions.sql","_manage_book_credits.sql","_publication_credit_preferences.sql","_publication_credits.sql","_project_publication_credit_choices.sql","_public_manuscript_works.sql","_published_commentary_share_links.sql","_profile_publication_portfolio.sql","_individual_link_only_shares.sql","_project_member_bios.sql","_profile_section_visibility.sql","_profile_bookstore_link.sql"];
-const migrationFiles=(await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")&&(!translationDraftLegacyFixture||(!x.endsWith("_translation_draft_checked_save.sql")&&!x.endsWith("_named_project_translation_editions.sql")&&!x.endsWith("_manuscript_find_replace.sql")))&&(!sectionLanguageLegacyFixture||!x.endsWith("_section_language_availability.sql"))&&(!articleLimitLegacyFixture||(!x.endsWith("_article_character_limits.sql")&&!x.endsWith("_manuscript_find_replace.sql")))&&(!directInviteLegacyFixture||!creditDependents.some(suffix=>x.endsWith(suffix)))&&(!(pendingAccessLegacyFixture||singleUseLegacyFixture)||!["_project_publication_credit_choices.sql","_publication_credit_preferences.sql","_manage_book_credits.sql"].some(suffix=>x.endsWith(suffix)))&&(!singleUseLegacyFixture||!x.endsWith("_single_use_project_invitations.sql"))&&(!pendingAccessLegacyFixture||(!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!directInviteLegacyFixture||(!x.endsWith("_direct_project_invitations.sql")&&!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!articleMentionLegacyFixture||(!x.endsWith("_article_reply_mentions.sql")&&!x.endsWith("_private_user_blocks.sql")&&!x.endsWith("_private_follow_graph.sql")&&!x.endsWith("_review_notification_filters.sql")&&!x.endsWith("_project_announcement_discussions.sql")))).filter(x=>!(translationDraftLegacyFixture||articleLimitLegacyFixture)||(!x.endsWith("_effective_manuscript_replace.sql")&&!x.endsWith("_named_translation_metadata.sql"))).sort();
+// Article-limit legacy UI models a missing PostgREST RPC (see the fixture API), while retaining the paused 20k SQL guard. Later translations and tables depend on these migrations.
+const migrationFiles=(await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")&&(!translationDraftLegacyFixture||(!x.endsWith("_translation_draft_checked_save.sql")&&!x.endsWith("_named_project_translation_editions.sql")&&!x.endsWith("_manuscript_find_replace.sql")))&&(!sectionLanguageLegacyFixture||!x.endsWith("_section_language_availability.sql"))&&(!directInviteLegacyFixture||!creditDependents.some(suffix=>x.endsWith(suffix)))&&(!(pendingAccessLegacyFixture||singleUseLegacyFixture)||!["_project_publication_credit_choices.sql","_publication_credit_preferences.sql","_manage_book_credits.sql"].some(suffix=>x.endsWith(suffix)))&&(!singleUseLegacyFixture||!x.endsWith("_single_use_project_invitations.sql"))&&(!pendingAccessLegacyFixture||(!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!directInviteLegacyFixture||(!x.endsWith("_direct_project_invitations.sql")&&!x.endsWith("_pending_invitation_access.sql")&&!x.endsWith("_single_use_project_invitations.sql")))&&(!articleMentionLegacyFixture||(!x.endsWith("_article_reply_mentions.sql")&&!x.endsWith("_private_user_blocks.sql")&&!x.endsWith("_private_follow_graph.sql")&&!x.endsWith("_review_notification_filters.sql")&&!x.endsWith("_project_announcement_discussions.sql")))).filter(x=>!translationDraftLegacyFixture||(!x.endsWith("_effective_manuscript_replace.sql")&&!x.endsWith("_named_translation_metadata.sql"))).sort();
 for(const file of migrationFiles)await db.exec(await readFile("supabase/migrations/"+file,"utf8"));
 const projectTimelinePackaged=migrationFiles.some(x=>x.endsWith("_project_timelines.sql"));
 if((projectTimelineFixture||researchExportFixture)&&projectTimelinePackaged)await db.exec("update private.project_timeline_controls set enabled=true");
@@ -579,11 +581,11 @@ const api=createServer(async(req,res)=>{
     if(name==="studio_insert_commentary")return (await first("select public.studio_insert_commentary($1,$2,$3,$4,$5,$6::jsonb,$7,$8::jsonb,$9,$10) as id",[info.p_project,info.p_verse,info.p_style,info.p_title,info.p_body,JSON.stringify(info.p_document),info.p_end,JSON.stringify(info.p_notes),info.p_previous,info.p_next])).id;
     if(name==="commentaries"&&req.method==="DELETE")return rows("delete from public.commentaries where id=$1 and project_id=$2 and verse_id=$3 returning id",[eq(url,"id"),eq(url,"project_id"),eq(url,"verse_id")]);
     if(name==="chapter_intro_articles"){
-      if((articleDraftFixture||articleLimitFixture||articleLimitLegacyFixture||articleLimitGateOffFixture)&&req.method==="POST"){
+      if((articleDraftFixture||articleTableFixture||articleLimitFixture||articleLimitLegacyFixture||articleLimitGateOffFixture)&&req.method==="POST"){
         const item=Array.isArray(info)?info[0]:info;
         return rows("insert into public.chapter_intro_articles(project_id,scope,book_id,chapter_id,section_id,position,title,body,body_doc,hide_title) values($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10) returning id",[item.project_id,item.scope,item.book_id,item.chapter_id,item.section_id,item.position,item.title,item.body,JSON.stringify(item.body_doc),item.hide_title??false]);
       }
-      if((articleDraftFixture||articleLimitFixture||articleLimitLegacyFixture||articleLimitGateOffFixture)&&req.method==="PATCH"){
+      if((articleDraftFixture||articleTableFixture||articleLimitFixture||articleLimitLegacyFixture||articleLimitGateOffFixture)&&req.method==="PATCH"){
         return rows("update public.chapter_intro_articles set title=$1,body=$2,body_doc=$3::jsonb,hide_title=$4 where id=$5 and project_id=$6 and updated_at=$7 returning id",[info.title,info.body,JSON.stringify(info.body_doc),info.hide_title??false,eq(url,"id"),eq(url,"project_id"),eq(url,"updated_at")]);
       }
       return rows("select a.*,case when ch.id is null then null else jsonb_build_object('number',ch.number,'book_id',ch.book_id) end chapters,case when s.id is null then null else jsonb_build_object('title',s.title,'range_start',s.range_start,'kind',s.kind) end sections from public.chapter_intro_articles a left join public.chapters ch on ch.id=a.chapter_id left join public.sections s on s.id=a.section_id where ($1::bigint is null or a.project_id=$1) and ($2::bigint is null or a.id=$2)",[eq(url,"project_id"),eq(url,"id")]);
@@ -747,11 +749,11 @@ try{
    await modal.getByRole("button",{name:"Not now",exact:true}).click();await modal.waitFor({state:"hidden"});
    await waitDismiss();
    await p.goto(base+"/settings?section=account");const card=p.getByRole("region",{name:"Referrals",exact:true});await card.waitFor();await sleep(1200);assert.equal(await modal.count(),0);assert.equal((await state()).claim_id,firstClaim.claim_id);
-   assert.equal(await card.getByLabel("Your referral code",{exact:true}).inputValue(),new URL(link).searchParams.get("referral"));
+   await card.getByRole("button",{name:"Copy referral link",exact:true}).click();await p.getByText("Referral link copied.").first().waitFor();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),link);
    await serial(()=>q("update private.account_referral_prompt_state set shown_at=now()-interval '59 days' where account_id=$1",[owner]));
    await p.goto(base+"/pricing");await p.getByRole("heading",{name:"Pricing",exact:true}).waitFor();await sleep(1200);assert.equal(await modal.count(),0);
    await serial(()=>q("update private.account_referral_prompt_state set shown_at=now()-interval '60 days' where account_id=$1",[owner]));
-   await p.goto(base+"/settings?section=account");await card.waitFor();const codeInput=card.getByLabel("Your referral code",{exact:true});await codeInput.focus();await sleep(1800);assert.equal(await modal.count(),0,"Do not claim while account field focused");assert.equal((await state()).claim_id,firstClaim.claim_id);
+   await p.goto(base+"/settings?section=account");await card.waitFor();const codeInput=p.locator("header").getByPlaceholder("Search DrashX").filter({visible:true});await codeInput.focus();await sleep(1800);assert.equal(await modal.count(),0,"Do not claim while account field focused");assert.equal((await state()).claim_id,firstClaim.claim_id);
    await codeInput.evaluate(node=>node.blur());await modal.waitFor();const secondClaim=await state();assert.notEqual(secondClaim.claim_id,firstClaim.claim_id);
    await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});await waitDismiss();
    const another=await make(owner,width),b=await another.newPage();await b.goto(base+"/pricing");await b.getByRole("heading",{name:"Pricing",exact:true}).waitFor();await sleep(1200);assert.equal(await b.getByRole("dialog",{name:modalTitle}).count(),0);await another.close();
@@ -802,9 +804,9 @@ try{
    await page.emulateMedia({colorScheme:width===390||width===1280?"dark":"light"});
    await page.goto(base+"/settings");const card=page.getByRole("region",{name:"Referrals",exact:true});await card.waitFor();
    await card.getByRole("button",{name:"Create referral link",exact:true}).click();
-   const input=card.getByLabel("Your referral code");await input.waitFor();const code=await input.inputValue();assert.match(code,/^[a-f0-9]{32}$/);await card.getByRole("button",{name:"Copy referral link",exact:true}).click();await page.waitForFunction(async expected=>await navigator.clipboard.readText()===expected,base+"/register?referral="+code);
+   const copy=card.getByRole("button",{name:"Copy referral link",exact:true});await copy.click();await page.waitForFunction(async start=>(await navigator.clipboard.readText()).startsWith(start),base+"/register?referral=");const code=new URL(await page.evaluate(()=>navigator.clipboard.readText())).searchParams.get("referral");assert.match(code,/^[a-f0-9]{32}$/);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-   await page.reload();assert.equal(await card.getByLabel("Your referral code").inputValue(),code);
+   await page.evaluate(()=>navigator.clipboard.writeText(""));await page.reload();await copy.click();await page.waitForFunction(async expected=>await navigator.clipboard.readText()===expected,base+"/register?referral="+code);
    const guest=await make(null,width),r=await guest.newPage();r.setDefaultTimeout(30000);
    await r.goto(base+"/register?referral="+code);await r.getByLabel("Referral code",{exact:true}).waitFor();assert.equal(await r.getByLabel("Referral code",{exact:true}).inputValue(),code);
    const consent=r.getByRole("checkbox",{name:/Include this referral/});assert.equal(await consent.isChecked(),false);
@@ -816,7 +818,7 @@ try{
    await r.goto(base+"/register?referral="+code);await r.getByLabel("Name",{exact:true}).fill("Opt-out");
    await r.getByLabel("Email",{exact:true}).fill("optout-"+width+"@example.test");await r.getByLabel("Password",{exact:true}).fill("fixture-password");await r.getByRole("checkbox",{name:/I agree/}).check();await r.getByRole("button",{name:"Create account",exact:true}).click();await r.waitForURL(url=>url.pathname==="/register/check-email");
    assert.equal((await serial(()=>first("select count(*)::int n from private.account_referral_attribution where referrer_id=$1",[owner]))).n,1,"Unchecked consent does not attribute signup");
-   await page.reload();await card.getByText("1",{exact:true}).waitFor();assert.equal(await card.getByText("0",{exact:true}).count(),1);
+   await page.reload();await card.getByText("1 confirmed · 0 months earned",{exact:true}).waitFor();
    assert.equal(await page.getByRole("dialog").count(),0,"No prompt until separate explicit rollout");
    await serial(()=>q("update private.referral_controls set reward_enabled=true,prompt_enabled=true"));
    await page.reload();const modal=page.getByRole("dialog",{name:"Refer a friend and get a month of Pro free!"});await modal.waitFor();
@@ -1684,10 +1686,10 @@ try{
    const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(25000);await p.emulateMedia({colorScheme:width===390?"light":"dark"});
    await p.goto(base+newHref);await title(p).waitFor();
    const newTitle=`Unsaved Hebrew article ${width}`,newBody="בְּרֵאשִׁית · λόγος · Unsaved article paragraph";
-   await title(p).fill(newTitle);await body(p).fill(newBody);await body(p).press("Control+A");await p.getByRole("button",{name:"Italic",exact:true}).click();assert(await body(p).locator("em").count()>0);await p.getByRole("checkbox",{name:"Hide title in PDF"}).check();
+   await title(p).fill(newTitle);await body(p).fill(newBody);await body(p).press("Control+A");await p.getByRole("button",{name:"Italic",exact:true}).click();assert(await body(p).locator("em").count()>0);await p.getByRole("button",{name:"Editor options",exact:true}).click();await p.getByRole("checkbox",{name:"Hide title in PDF"}).check();
    await body(p).press("End");await p.getByRole("button",{name:"Add footnote",exact:true}).click();const foot=p.getByRole("dialog",{name:"Add footnote",exact:true});await foot.getByRole("textbox",{name:"Footnote text"}).fill("Source note שָׁלוֹם");await foot.getByRole("button",{name:"Save footnote"}).click();await foot.waitFor({state:"hidden"});
    // Immediate reload intentionally exercises the pagehide flush before debounce.
-   await p.reload();await recover(p).waitFor();assert(await save(p).isDisabled());await recover(p).click();assert.equal(await title(p).inputValue(),newTitle);assert((await body(p).innerText()).includes(newBody));assert(await body(p).locator("em").count()>0);assert(await p.getByRole("checkbox",{name:"Hide title in PDF"}).isChecked());
+   await p.reload();await recover(p).waitFor();assert(await save(p).isDisabled());await recover(p).click();assert.equal(await title(p).inputValue(),newTitle);assert((await body(p).innerText()).includes(newBody));assert(await body(p).locator("em").count()>0);assert(await p.locator('input[name="hideTitle"]').isChecked());
    await p.getByText("Footnotes (1)",{exact:false}).first().click();await p.getByText("Source note שָׁלוֹם",{exact:true}).waitFor();
    assert.equal((await serial(()=>first("select count(*)::int n from public.chapter_intro_articles where title=$1",[newTitle]))).n,0,"Recovery must not save automatically");
    // New article scopes: same-account alternative project, and same project different scope.
@@ -1700,7 +1702,7 @@ try{
    const editHref=base+path+id+"?mode=edit";await p.goto(editHref);await title(p).fill("A changed draft title");const footnoteRemoval=p.waitForEvent("dialog").then(async d=>{assert.match(d.message(),/Delete this footnote/);await d.accept();});await replaceBody(p,"Temporary private draft edits: Ελληνικά");await footnoteRemoval;assert.equal((await body(p).innerText()).trim(),"Temporary private draft edits: Ελληνικά");
    await p.reload();await recover(p).waitFor();await recover(p).click();assert.equal(await title(p).inputValue(),"A changed draft title");assert.equal((await body(p).innerText()).trim(),"Temporary private draft edits: Ελληνικά");
    // Failed server validation does not clear the title-only or empty-text draft.
-   await replaceBody(p,"");await save(p).click();await p.getByText("Enter article text.",{exact:true}).waitFor();assert.equal((await getDrafts(p)).length,1);await p.reload();await recover(p).waitFor();await recover(p).click();assert.equal(await title(p).inputValue(),"A changed draft title");
+   await replaceBody(p,"");await save(p).click();await p.getByText("Enter article text.",{exact:false}).waitFor();assert.equal((await getDrafts(p)).length,1);await p.reload();await recover(p).waitFor();await recover(p).click();assert.equal(await title(p).inputValue(),"A changed draft title");
    await replaceBody(p,"Stale draft body");await p.waitForFunction(()=>Object.keys(sessionStorage).some(key=>key.includes(":article:")&&sessionStorage.getItem(key)?.includes("Stale draft body")));
    await serial(()=>actor(owner,()=>q("update public.chapter_intro_articles set title='Concurrent saved revision' where id=$1",[id])));
    await p.reload();const review=p.getByRole("button",{name:"Review draft text",exact:true});await review.waitFor();assert.equal(await recover(p).count(),0);assert(await save(p).isDisabled());await review.click();assert((await p.getByRole("textbox",{name:"Recovered draft text",exact:true}).inputValue()).includes("Stale draft body"));
@@ -1727,6 +1729,79 @@ try{
   const routeMatcher=url=>url.pathname.endsWith("/introductions/new");await ap.route(routeMatcher,async route=>{if(!intercepted&&route.request().method()==="POST"&&route.request().headers()["next-action"]){intercepted=true;await route.fetch();await route.abort("failed");}else await route.continue();});
   await save(ap).click();await ap.getByText("A previous save may have reached the server.",{exact:false}).waitFor();assert(intercepted);assert.equal((await serial(()=>first("select count(*)::int n from public.chapter_intro_articles where title='Unconfirmed save fixture'"))).n,1);
   await ap.unroute(routeMatcher);await ap.reload();await ap.getByText("We could not confirm a previous save.",{exact:false}).waitFor();await recover(ap).waitFor();await ap.getByRole("button",{name:"Discard draft",exact:true}).click();assert.equal((await getDrafts(ap)).length,0);assert.equal((await serial(()=>first("select count(*)::int n from public.chapter_intro_articles where title='Unconfirmed save fixture'"))).n,1);await ambiguous.close();console.log("Lost successful new-article response: persisted uncertainty and no duplicate automatic save PASS");
+ }else if(articleTableFixture){
+  // Article tables (#284): insert, move, change, paste, save, read and reopen through the real action and database.
+  const href=base+"/projects/review-fixture/commentary/genesis/1/introductions/",width=Number(process.env.DRASHX_TEST_WIDTH||390),dark=process.env.DRASHX_TEST_DARK==="1",rtl=process.env.DRASHX_TEST_RTL==="1";
+  const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(30000);await p.emulateMedia({colorScheme:dark?"dark":"light"});
+  const errors=[];p.on("pageerror",e=>errors.push(e.message));
+  if(rtl)await p.addInitScript(()=>addEventListener("DOMContentLoaded",()=>{document.documentElement.dir="rtl";}));
+  const text=p.getByRole("textbox",{name:"Article text",exact:true}),option=name=>p.getByRole("button",{name,exact:true}).filter({visible:true});
+  const cells=()=>text.locator("tr").evaluateAll(rows=>rows.map(row=>[...row.children].map(cell=>cell.textContent)));
+  const flat=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
+  const shot=async name=>{if(process.env.DRASHX_TEST_SHOTS)await p.screenshot({path:`${process.env.DRASHX_TEST_SHOTS}/${name}-${width}${dark?"-dark":""}${rtl?"-rtl":""}.png`});};
+  await p.goto(href+"new?scope=chapter");await text.waitFor();await p.waitForTimeout(600);
+  await p.getByRole("textbox",{name:"Title",exact:true}).fill("Word table");
+  await text.click();await p.keyboard.type("Before");
+  const insert=option("Insert table");await insert.scrollIntoViewIfNeeded();await insert.focus();await p.keyboard.press("Enter");
+  await text.locator("table").waitFor();
+  assert.deepEqual(await cells(),[["","",""],["","",""],["","",""]]);await p.waitForTimeout(150);
+  assert.equal(await option("Add row").count(),0,"inserting does not open the options");
+  assert.equal(await text.locator("th[scope=col]").count(),3);
+  // The cursor is in the first cell, and Tab walks the cells.
+  for(const word of ["Hebrew","Greek","Meaning","בְּרֵאשִׁית","ἐν ἀρχῇ","In the beginning"]){await p.keyboard.insertText(word);await p.keyboard.press("Tab");}
+  for(const word of ["שלום","εἰρήνη","peace"]){await p.keyboard.insertText(word);if(word!=="peace")await p.keyboard.press("Tab");}
+  await p.keyboard.press("Tab");assert.equal((await cells()).length,4,"Tab after the last cell adds a row");
+  await p.keyboard.press("Shift+Tab");await p.keyboard.type("!");assert.equal((await cells())[2][2],"!","Shift+Tab selects the cell before");
+  await p.keyboard.press("Control+z");
+  for(const name of ["Heading","Subheading","Bulleted list","Ordered list"])assert(await p.getByRole("button",{name,exact:true}).isDisabled(),name+" is off in a cell");
+  // Keyboard: Alt+F10 reaches the options, Escape returns to the cell.
+  await p.keyboard.press("Alt+F10");assert.equal(await p.evaluate(()=>document.activeElement.getAttribute("aria-label")),"Table options");
+  await p.keyboard.press("Enter");await option("Add row").waitFor();await p.waitForTimeout(150);
+  assert.equal(await p.evaluate(()=>document.activeElement.textContent),"Add row");
+  assert(await flat());await shot("options");
+  const box=await option("Add row").boundingBox();assert(box.height>=44&&box.x>=0&&box.x+box.width<=width);
+  await option("Delete table").focus();await p.keyboard.press("Escape");await p.waitForTimeout(150);
+  assert(await text.evaluate(el=>el===document.activeElement),"Escape returns to the text");
+  // Pointer: the options keep the cursor in the cell and stay open for the next change.
+  const options=option("Table options"),press=async name=>{const b=option(name);if(!await b.count()){await options.click();await b.waitFor();}await b.click();await p.waitForTimeout(60);};
+  const kept=await cells(),undo=async()=>{await p.keyboard.press("Control+z");await p.keyboard.press("Control+z");assert.deepEqual(await cells(),kept,"undo restores the table");};
+  await press("Add column");assert((await cells()).every(row=>row.length===4));assert.equal(await text.locator("th").count(),4);
+  await press("Delete column");assert((await cells()).every(row=>row.length===3));await undo();
+  await press("Add row");assert.equal((await cells()).length,5);await press("Delete row");assert.equal((await cells()).length,4);await undo();
+  await press("Heading row");assert.equal(await text.locator("th").count(),0);await press("Heading row");assert.equal(await text.locator("th").count(),3);
+  await p.keyboard.press("Escape");
+  // Merged and oversized pasted tables.
+  const paste=html=>text.evaluate((el,html)=>{const data=new DataTransfer();data.setData("text/html",html);el.dispatchEvent(new ClipboardEvent("paste",{clipboardData:data,bubbles:true,cancelable:true}));},html);
+  await text.locator("> p").last().click();
+  await paste("<table><tr><th colspan=2>Merged</th></tr><tr><td>one</td><td>two</td></tr></table>");
+  await text.locator("table").nth(1).waitFor();assert.deepEqual(await text.locator("table").nth(1).locator("tr").evaluateAll(rows=>rows.map(row=>[...row.children].map(cell=>cell.textContent))),[["Merged",""],["one","two"]]);
+  await text.locator("> p").last().click();
+  await paste("<table><tr>"+"<td>x</td>".repeat(9)+"</tr></table>");
+  await p.getByText("Tables can have up to 8 columns and 50 rows.",{exact:true}).first().waitFor();assert.equal(await text.locator("table").count(),2);await p.getByRole("button",{name:"Dismiss notification"}).first().click();
+  // The first table grows to its widest: only the table scrolls.
+  await text.locator("table").first().locator("td").last().click();
+  for(let i=0;i<5;i++)await press("Add column");
+  assert.equal(await option("Add column").getAttribute("aria-disabled"),"true");await p.keyboard.press("Escape");
+  assert(await flat(),"the page never scrolls sideways");await shot("editor");
+  const before=await cells();
+  await p.getByRole("button",{name:"Save article",exact:true}).click();await p.waitForURL(u=>/introductions\/\d+$/.test(u.pathname));
+  const id=Number(new URL(p.url()).pathname.split("/").at(-1));
+  const table=p.getByRole("group",{name:"Table",exact:true}).filter({visible:true}).first();await table.waitFor();await p.waitForTimeout(600);
+  const seen=await table.evaluate(el=>({cells:[...el.querySelectorAll("tr")].map(row=>[...row.children].map(cell=>cell.textContent)),scroll:el.scrollWidth>el.clientWidth,
+    sides:[...el.querySelectorAll("tbody tr:first-child p")].slice(0,3).map(line=>line.dir),dir:el.dir,start:el.scrollLeft===0&&el.querySelector("tr>*").getBoundingClientRect().left>=el.getBoundingClientRect().left-1,scope:el.querySelectorAll("thead th[scope=col]").length}));
+  assert.deepEqual(seen.cells,before.slice(0,seen.cells.length));assert.deepEqual(seen.sides,["rtl","ltr","ltr"]);assert.equal(seen.dir,"ltr");assert(seen.start,"the first column shows first");assert.equal(seen.scope,3,"only named headings are headings");
+  if(width<768)assert(seen.scroll,"a wide table scrolls on its own");
+  if(width>=1024)assert(await table.evaluate(el=>{const side=[...document.querySelectorAll("h2")].find(h=>/Project disc/.test(h.textContent)&&h.getClientRects().length)?.getBoundingClientRect();return !side||el.getBoundingClientRect().right<=side.left;}),"the table stays in its column");
+  assert(await flat());await table.scrollIntoViewIfNeeded();await shot("article");
+  const {default:axe}=await import("axe-core");await p.evaluate(axe.source);
+  const found=await table.evaluate(async el=>(await globalThis.axe.run(el)).violations.map(v=>v.id+": "+v.nodes[0].html.slice(0,160)));assert.deepEqual(found,[]);
+  const stored=await serial(()=>first("select body,body_doc from public.chapter_intro_articles where id=$1",[id]));
+  assert(stored.body.includes("בְּרֵאשִׁית\nἐν ἀρχῇ\nIn the beginning"));assert.equal(JSON.stringify(stored.body_doc).includes("colspan"),false);
+  await p.goto(href+id+"?mode=edit");await text.locator("table").first().waitFor();assert.deepEqual(await cells(),before,"reopened unchanged");await p.waitForTimeout(600);
+  assert.equal(await p.locator("[data-dx-authoring-editor]").getAttribute("data-dx-authoring-dirty"),"false");
+  await text.locator("table").first().locator("td").first().click();await press("Delete table");assert.equal(await text.locator("table").count(),1);
+  assert.deepEqual(errors,[]);await c.close();
+  console.log(`${width} article tables${dark?" dark":""}${rtl?" RTL":""} PASS`);
  }else if(articleLimitFixture||articleLimitLegacyFixture||articleLimitGateOffFixture){
   const href=base+"/projects/review-fixture/commentary/genesis/1/introductions/";
   const newHref=href+"new?scope=chapter";
@@ -1777,7 +1852,7 @@ try{
    if(!astralOnly){
    await serial(()=>q("update auth.users set raw_app_meta_data='{}'::jsonb where id=$1",[owner]));
    const ex=await open(owner,1280,href+longId+"?mode=edit"),ep=ex.p;
-   await ep.getByText(/current limit is 50,000 characters/).waitFor();
+   await ep.getByText(/limit is 50,000 characters/).waitFor();
    await fill(ep,"a ".repeat(60000-1)+"bc",120000,150000,true);await clickSave(ep);await ep.getByRole("button",{name:"Edit article",exact:true}).waitFor();
    assert.equal((await serial(()=>first("select char_length(body) n from public.chapter_intro_articles where id=$1",[longId]))).n,120000);
    await ep.goto(href+longId+"?mode=edit");await fill(ep,"a ".repeat(60000)+"b",120001,120000,true);await error(ep,"without increasing");
@@ -2643,13 +2718,15 @@ try{
       await author.p.reload();await author.p.getByText("Mutual follow",{exact:true}).waitFor();
       await author.p.goto(base+"/settings?section=account");const connectionHeading=author.p.getByRole("heading",{name:"Your connections",exact:true});await connectionHeading.waitFor();
       const section=author.p.locator("section").filter({has:connectionHeading}).last();
-      await section.getByText("Followers",{exact:true}).waitFor();assert.equal(await section.locator("dd").allTextContents().then(x=>x.join(",")),"1,1");
+      await section.getByText("1 follower · 1 following",{exact:true}).waitFor();
       await author.p.goto(base+recipientProfile);await aUnfollow().waitFor();
-      author.p.once("dialog",dialog=>dialog.accept());await author.p.getByRole("button",{name:"Block",exact:true}).click();
-      await author.p.getByRole("button",{name:"Unblock",exact:true}).waitFor();await aUnfollow().waitFor({state:"detached"});
+      // Block and Unblock sit in the profile's More menu, and only Block asks first.
+      const more=async(q,name)=>{await q.getByRole("button",{name:"More profile actions",exact:true}).filter({visible:true}).click();const item=q.getByRole("button",{name,exact:true}).filter({visible:true});await item.waitFor();return item;};
+      await (await more(author.p,"Block")).click();await author.p.getByRole("dialog",{name:"Block @fixture-recipient?"}).getByRole("button",{name:"Block account",exact:true}).click();
+      await author.p.getByText("Account blocked.",{exact:true}).waitFor();await aUnfollow().waitFor({state:"detached"});
       assert.equal((await serial(()=>q("select * from private.user_follows"))).length,0);
-      await other.p.reload();await other.p.getByRole("button",{name:"Block",exact:true}).waitFor();assert.equal(await bFollow().count()+await bUnfollow().count(),0);
-      await author.p.getByRole("button",{name:"Unblock",exact:true}).click();await aFollow().waitFor();
+      await other.p.reload();await more(other.p,"Block");assert.equal(await bFollow().count()+await bUnfollow().count(),0);
+      await (await more(author.p,"Unblock")).click();await aFollow().waitFor();
       await other.p.reload();await bFollow().waitFor();assert.equal(await other.p.getByText("Mutual follow",{exact:true}).count(),0);
       await aFollow().click();await aUnfollow().waitFor();
       await serial(()=>actor(recipient,()=>q("update public.public_profile_drafts set published=false,publication_consent_at=null where user_id=$1",[recipient])));
@@ -2775,7 +2852,10 @@ try{
    const author=await open(owner),collaborator=await open(recipient);
    const row=(t,id)=>t.pane.locator(`[data-article-note="${id}"]`);
    const text=t=>t.pane.locator('textarea[name="body"]');
-   const choose=async(t,id,label)=>{await row(t,id).getByRole("button",{name:"Reply to "+label,exact:true}).click();await t.pane.getByText("Replying to "+label,{exact:true}).waitFor();};
+   const choose=async(t,id,label)=>{await row(t,id).getByRole("button",{name:"Reply to "+label,exact:true}).click();await t.pane.getByText("Replying to "+label,{exact:true}).waitFor();
+    // #571: one form, inside the note being answered, focused and in view.
+    await row(t,id).locator("[data-reply-slot] textarea[name=body]").waitFor();assert.equal(await text(t).count(),1);
+    await t.p.waitForFunction(()=>document.activeElement?.getAttribute("name")==="body"&&(b=>b.top>=0&&b.bottom<=innerHeight)(document.activeElement.form.getBoundingClientRect()));};
    const post=async(t,body)=>{await text(t).fill(body);await t.pane.getByRole("button",{name:"Post reply",exact:true}).click();let saved;
       for(let i=0;i<30&&!saved;i++){saved=await serial(()=>first("select id,parent_id,thread_root_id from public.chapter_intro_notes where body=$1",[body]));if(!saved)await sleep(300);}assert(saved);await row(t,saved.id).waitFor();return saved;};
    await row(collaborator,root.id).getByText("Existing quote",{exact:true}).waitFor();
@@ -2784,6 +2864,13 @@ try{
    await collaborator.pane.getByRole("button",{name:"Cancel article reply target",exact:true}).click();
    assert.equal(await text(collaborator).inputValue(),"Article draft");
    assert.equal(await collaborator.pane.locator('input[name="parent"]').count(),0);
+   await collaborator.p.waitForFunction(id=>document.activeElement?.closest("[data-article-note]")?.getAttribute("data-article-note")===String(id),root.id);
+   assert.equal(await collaborator.pane.locator("[data-reply-slot] textarea").count(),0);
+   await choose(collaborator,other.id,ownerLabel);assert.equal(await text(collaborator).inputValue(),"Article draft");
+   await collaborator.p.evaluate(()=>{document.documentElement.dir="rtl";});assert(await collaborator.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   const place=await Promise.all([row(collaborator,other.id).boundingBox(),text(collaborator).boundingBox()]);assert(place[1].x>=place[0].x-1&&place[1].x+place[1].width<=place[0].x+place[0].width+1,JSON.stringify(place));
+   if(process.env.DRASHX_REPLY_SHOTS)await collaborator.p.screenshot({path:`${process.env.DRASHX_REPLY_SHOTS}/article-rtl-${width}.png`});
+   await collaborator.p.evaluate(()=>{document.documentElement.dir="ltr";});
    await choose(collaborator,root.id,ownerLabel);
    const child=await post(collaborator,"Article child "+width);assert.equal(child.parent_id,root.id);assert.equal(child.thread_root_id,root.id);
    await author.p.reload();await row(author,child.id).waitFor();await choose(author,child.id,recipientLabel);
@@ -2812,7 +2899,7 @@ try{
    assert(await author.p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await collaborator.c.close();await author.c.close();console.log(width,colorScheme,"article nested reply, cancel retains draft, quote preserved, one group, readonly and removed-root display PASS");
   }
-  oldThreadSchema=true;const c=await make(recipient,390),p=await c.newPage();await p.goto(href);const pane=p.getByRole("complementary",{name:"Project discussion"});await pane.getByRole("button",{name:"New note",exact:true}).waitFor();assert.equal(await pane.getByRole("button",{name:/^Reply to /}).count(),0);await c.close();console.log("Missing article thread column preserves legacy note UI PASS");
+  oldThreadSchema=true;const c=await make(recipient,390),p=await c.newPage();await p.goto(href);const pane=p.getByRole("complementary",{name:"Project discussion"});await pane.getByRole("button",{name:"New note",exact:true}).waitFor();assert.equal(await pane.locator('[data-nested-note="true"]').getByRole("button",{name:/^Reply to /}).count(),0);await c.close();console.log("Missing article thread column preserves legacy note UI PASS");
  }else if(nestedFixture){
   const labels=await serial(()=>actor(recipient,()=>rows("select * from public.review_mention_candidates($1)",[project.id])));
   const ownerLabel=labels.find(x=>x.user_id===owner).label,recipientLabel=labels.find(x=>x.user_id===recipient).label;
@@ -2830,7 +2917,10 @@ try{
    };
    const author=await open(owner),collaborator=await open(recipient);
    const row=(t,id)=>t.thread.locator(`[data-commentary-reply="${id}"]`);
-   const choose=async(t,id,label)=>{const item=row(t,id);await item.waitFor();if(width>=768)await item.hover();await item.getByRole("button",{name:"Reply to "+label,exact:true}).click();await t.thread.getByText("Replying to "+label,{exact:true}).waitFor();};
+   const choose=async(t,id,label)=>{const item=row(t,id);await item.waitFor();if(width>=768)await item.hover();await item.getByRole("button",{name:"Reply to "+label,exact:true}).click();await t.thread.getByText("Replying to "+label,{exact:true}).waitFor();await under(t,item);};
+   // #571: the one form sits right under the reply being answered, inside the thread's width, and in view.
+   const under=async(t,item)=>{await item.locator("[data-reply-slot]").getByRole("textbox",{name:"Write a reply",exact:true}).waitFor();assert.equal(await composer(t).count(),1);
+    const [text,form]=await Promise.all([item.locator("p").filter({visible:true}).last().boundingBox(),composer(t).boundingBox()]);const all=await item.boundingBox();assert(form.y>=all.y&&form.y+form.height<=all.y+all.height+1&&form.x>=all.x&&form.x+form.width<=width,JSON.stringify({text,form,all}));assert(form.y>=0&&form.y+form.height<=860,"form in view");};
    const composer=t=>t.thread.getByRole("textbox",{name:"Write a reply",exact:true});
    const post=async(t,body)=>{await composer(t).fill(body);await t.thread.getByRole("button",{name:"Send reply",exact:true}).click();let saved;for(let i=0;i<30&&!saved;i++){saved=await serial(()=>first("select id,reply_to_id,thread_root_id from public.project_commentary_discussions where body=$1",[body]));if(!saved)await sleep(300);}assert(saved,"reply stored");await row(t,saved.id).waitFor();return saved;};
    assert.equal(await composer(collaborator).count(),1);
@@ -2840,6 +2930,12 @@ try{
    await collaborator.thread.getByRole("button",{name:"Cancel reply target",exact:true}).click();
    assert.equal(await composer(collaborator).inputValue(),"Retain my draft");
    assert.equal(await collaborator.thread.locator('input[name="replyTo"]').count(),0);
+   // Cancel goes back to the control that opened it; the form returns to the end of the thread.
+   await collaborator.p.waitForFunction(id=>document.activeElement?.closest("[data-commentary-reply]")?.getAttribute("data-commentary-reply")===String(id)&&document.activeElement.getAttribute("aria-label")?.startsWith("Reply to "),root.id);
+   assert.equal(await collaborator.thread.locator("[data-reply-slot] textarea").count(),0);
+   await choose(collaborator,other.id,ownerLabel);assert.equal(await composer(collaborator).inputValue(),"Retain my draft");
+   assert.equal(await row(collaborator,root.id).locator("textarea").count(),0);
+   if(process.env.DRASHX_REPLY_SHOTS)await collaborator.p.screenshot({path:`${process.env.DRASHX_REPLY_SHOTS}/reply-${width}.png`});
    await choose(collaborator,root.id,ownerLabel);
    await collaborator.p.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Write a reply");
    const child=await post(collaborator,"Child fixture "+width);

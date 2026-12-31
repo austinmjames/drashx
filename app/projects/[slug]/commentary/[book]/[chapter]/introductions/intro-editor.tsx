@@ -4,6 +4,8 @@ import { WritingScopeNotice } from "@/app/components/writing-scope-notice";
 import { EditorFooter, EditorToolbar, editorCardClass, editorTitleClass } from "@/app/components/editor-chrome";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import { ParagraphDirection } from "@/app/components/paragraph-direction";
+import { ArticleTables } from "@/app/components/article-table";
+import { ArticleTableMenu } from "@/app/components/article-table-menu";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import OrderedList from "@tiptap/extension-ordered-list";
 import StarterKit from "@tiptap/starter-kit";
@@ -34,7 +36,7 @@ const StyledNumbers = OrderedList.extend({
     } };
   },
 });
-const extensions = [StarterKit.configure({heading:{ levels:[2,3] }, orderedList:false, blockquote:false, code:false, codeBlock:false, link:false, strike:false, horizontalRule:false}), StyledNumbers, FootnoteReference, ParagraphDirection];
+const extensions = [StarterKit.configure({document:false, heading:{ levels:[2,3] }, orderedList:false, blockquote:false, code:false, codeBlock:false, link:false, strike:false, horizontalRule:false}), StyledNumbers, FootnoteReference, ArticleTables, ParagraphDirection];
 type Result = { error?: string; href?: string };
 
 export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGACY_ARTICLE_LIMIT, savedCount=0, revision, draftScope, sources, cancelHref, save, onCancel, onSaved }: { title: string; hideTitle?: boolean; document?: IntroNode;planLimit?:number;savedCount?:number;revision?:string;sources?:ProjectSources;draftScope?:ArticleDraftScope;cancelHref?:string; save: (d:FormData)=>Promise<Result>; onCancel?:()=>void; onSaved?:()=>void }) {
@@ -56,7 +58,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
   const editor = useEditor({extensions, immediatelyRender:false, content:initialDocument,
     onCreate:({editor:created})=>setBaselineProse(created.state.doc),
     editorProps:{attributes:{role:"textbox","aria-labelledby":label,"aria-describedby":label+"-scope","aria-multiline":"true",spellcheck:"true",dir:"auto","data-editor-text":"",
-      class:"mx-auto w-full min-w-0 min-h-[50dvh] max-w-[76ch] px-3 py-4 leading-relaxed sm:px-4 sm:py-5 [overflow-wrap:anywhere] focus:outline-none [&_h2]:my-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:my-3 [&_h3]:text-xl [&_h3]:font-semibold [&_ul]:list-disc [&_ol]:list-decimal [&_ol]:ps-7 [&_ul]:ps-7 [&_p+p]:mt-3"}},
+      class:"mx-auto w-full min-w-0 min-h-[50dvh] max-w-[76ch] px-3 py-4 leading-relaxed sm:px-4 sm:py-5 [overflow-wrap:anywhere] focus:outline-none [&_h2]:my-3 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:my-3 [&_h3]:text-xl [&_h3]:font-semibold [&_ul]:list-disc [&_ol]:list-decimal [&_ol]:ps-7 [&_ul]:ps-7 [&_p+p]:mt-3 [&_td_p+p]:mt-2 [&_th_p+p]:mt-2"}},
   });
   const prose = useEditorState({ editor, selector: ({ editor }) => editor?.state.doc });
   // Compare normalized editor nodes, so initial document hydration and selection changes
@@ -111,16 +113,16 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
   const formats = useEditorState({editor, selector: ({editor:e}) => ({
     bold:e?.isActive("bold")??false, italic:e?.isActive("italic")??false, underline:e?.isActive("underline")??false,
     h2:e?.isActive("heading",{level:2})??false, h3:e?.isActive("heading",{level:3})??false,
-    bullet:e?.isActive("bulletList")??false, list:e?.isActive("orderedList")??false,
+    bullet:e?.isActive("bulletList")??false, list:e?.isActive("orderedList")??false, table:e?.isActive("table")??false,
   })});
   const tools = [
-    {label:"Heading",icon:Heading2,active:formats?.h2,toggle:()=>editor?.chain().focus().toggleHeading({level:2}).run()},
-    {label:"Subheading",icon:Heading3,active:formats?.h3,toggle:()=>editor?.chain().focus().toggleHeading({level:3}).run()},
+    {label:"Heading",icon:Heading2,unavailable:formats?.table,active:formats?.h2,toggle:()=>editor?.chain().focus().toggleHeading({level:2}).run()},
+    {label:"Subheading",icon:Heading3,unavailable:formats?.table,active:formats?.h3,toggle:()=>editor?.chain().focus().toggleHeading({level:3}).run()},
     {label:"Bold",icon:Bold,active:formats?.bold,toggle:()=>editor?.chain().focus().toggleBold().run()},
     {label:"Italic",icon:Italic,active:formats?.italic,toggle:()=>editor?.chain().focus().toggleItalic().run()},
     {label:"Underline",icon:Underline,active:formats?.underline,toggle:()=>editor?.chain().focus().toggleUnderline().run()},
-    {label:"Bulleted list",icon:List,active:formats?.bullet,toggle:()=>editor?.chain().focus().toggleBulletList().run()},
-    {label:"Ordered list",icon:ListOrdered,active:formats?.list,toggle:()=>editor?.chain().focus().toggleOrderedList().run()},
+    {label:"Bulleted list",icon:List,unavailable:formats?.table,active:formats?.bullet,toggle:()=>editor?.chain().focus().toggleBulletList().run()},
+    {label:"Ordered list",icon:ListOrdered,unavailable:formats?.table,active:formats?.list,toggle:()=>editor?.chain().focus().toggleOrderedList().run()},
   ];
   function submit(e:FormEvent<HTMLFormElement>) {
     e.preventDefault(); if (!editor||blocked||submitting.current) return;
@@ -162,6 +164,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
       <span id={label} className="sr-only">Article text</span>
       <WritingScopeNotice kind="manuscript" id={label+"-scope"} className="px-3 pt-2"/>
       <EditorToolbar tools={tools} disabled={!editor||pending} className="sticky top-[var(--site-header-height,5rem)] z-10">
+        {editor&&<ArticleTableMenu editor={editor} disabled={pending}/>}
         {button}
         {editor&&sources&&<CitationInsert editor={editor} sources={sources}/>}
       </EditorToolbar>
@@ -172,7 +175,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
         <EditorFooter options={{label:"Editor options",open:optionsOpen,controls:`${label}-options`,onToggle:()=>setOptionsOpen(open=>!open)}}
           save={{label:"Save article",pending,disabled:!editor}} cancel={onCancel||cancelHref?{disabled:pending||blocked,onClick:event=>void cancelEditor(event.currentTarget)}:undefined}>
           {editor&&<WritingWordCount count={wordCount}/>}
-          {editor&&count>allowed*0.8&&<span aria-label="Article character count" className={count>allowed?"font-medium text-status-error":undefined}>{articleCountLabel(count)} / {articleCountLabel(allowed)} characters</span>}
+          {editor&&(count>allowed*0.8||savedCount>planLimit)&&<span aria-label="Article character count" className={count>allowed?"font-medium text-status-error":undefined}>{articleCountLabel(count)} / {articleCountLabel(allowed)} characters</span>}
         </EditorFooter>
         <div id={`${label}-options`} hidden={!optionsOpen} className="border-t border-border-subtle px-3 py-1">
           <label className="flex min-h-11 w-fit items-center gap-2 text-sm">
