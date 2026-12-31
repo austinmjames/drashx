@@ -10,6 +10,8 @@ import {readProjectTranslationFamilies} from "@/lib/project-translation-families
 import {readNamedProjectTranslations} from "@/lib/named-project-translations-server";
 import { parseProjectTranslationBase } from "@/lib/project-translation-base";
 
+import { submittedTags } from "@/lib/entry-tags";
+import { saveEntryTags } from "@/lib/entry-tags-server";
 import { revalidatePath } from "next/cache";
 import { canChangeProjectPost, canEditVersePost, canDeleteProjectCommentary, canReorderProjectCommentary } from "@/lib/project-post-access";
 import { normalizeStudioDocument, studioFootnotes } from "@/lib/studio-document";
@@ -194,6 +196,8 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
         }
         if (note.author_id !== user.id && field("adminEditConfirmed") !== "1") return error("Confirm that you want to edit another author’s commentary.");
       } else if (!access.allows("add_commentary")) return error("You do not have access to add commentary.");
+      const tags = submittedTags(form.get("tags"));
+      if (tags === undefined) return error("Check the tags and try again.");
       let value = normalizeStudioDocument(field("document"));
       const style = field("style");
       const title = field("title");
@@ -231,7 +235,8 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
       };
       if (placement && !outcome.error && typeof outcome.data === "number" && Number.isSafeInteger(outcome.data)) commentaryId = outcome.data;
       failed = Boolean(outcome.error);
-      message = "Commentary saved.";
+      message = failed || await saveEntryTags(supabase, "commentary", entry ?? outcome.data, tags)
+        ? "Commentary saved." : "Commentary saved, but its tags were not. Add them again.";
     }
   } else return error("This editing action is not supported.");
   if (failed) return error("The change could not be saved. Check your access and try again.");

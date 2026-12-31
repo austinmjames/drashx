@@ -128,7 +128,7 @@ Every link fetched ahead of time goes through the sign-in and agreement checks, 
 ### Next, by size of gain
 
 1. Selecting a verse on a phone (#446): 528 ms to the first response.
-2. The agreement check reads the full legal documents (about 7 KB) on every page; a short shared cache of the published versions would remove one of its four reads.
+2. Done in #452: the agreement check read the full legal documents (about 7 KB) on every page. Each server now remembers them for a minute.
 3. `my_notifications` takes about 300 ms and is the slowest query on Review.
 4. Matthew 1 shifts by 0.086 at 1280 px, close to the 0.1 limit.
-5. The editor loads about 139 KB of writing tools before anyone writes.
+5. Done: the editor's writing tools (about 139 KB) now load at the first tap or key, not with the page.

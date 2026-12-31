@@ -42,6 +42,9 @@ export type ExportOptions = {
   numbering?: "project" | VerseNumbering;
   start: number;
   end: number;
+  /** In a chapter range, where to begin and stop. Absent means the whole chapter. */
+  startVerse?: number;
+  endVerse?: number;
   verseColumns: 1 | 2;
   verseLayout?: VerseLayout;
   commentaryColumns: 1 | 2;
@@ -73,6 +76,13 @@ export type ExportOptions = {
   /** Optional extra website credit for formatted PDF, independent of future plan branding. */
   drashxColophon?: boolean;
 };
+
+export type VerseRange = Pick<ExportOptions, "start" | "end" | "startVerse" | "endVerse">;
+const MAX_VERSE = 999;
+const validExportVerse = (value: unknown) => value === undefined || Number.isInteger(value) && (value as number) >= 1 && (value as number) <= MAX_VERSE;
+export function verseRangeInOrder({ start, end, startVerse, endVerse }: VerseRange): boolean {
+  return start < end || startVerse === undefined || endVerse === undefined || startVerse <= endVerse;
+}
 
 export function inlineAnnotatedScripture(options: Pick<ExportOptions,"original"|"translation"> & Partial<Pick<ExportOptions,"commentary"|"annotatedOnly">>): boolean {
   return Boolean(options.commentary && options.annotatedOnly && (options.original || options.translation));
@@ -120,6 +130,7 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
     const limit = book ? exportLastChapter(numbering === "project" ? projectNumbering : numbering, book.osis ?? "", book.chapterCount) : 0;
     if (!Number.isInteger(input.start) || !Number.isInteger(input.end) || (input.start as number) < 1 ||
         (input.end as number) > limit || (input.start as number) > (input.end as number)) return "Enter a valid first and last chapter.";
+    if (![input.startVerse, input.endVerse].every(validExportVerse) || !verseRangeInOrder(input as VerseRange)) return "Enter a valid first and last verse.";
   }
   if (["verseColumns", "commentaryColumns", "footnoteColumns"].some(key => input[key] !== 1 && input[key] !== 2)) return "Choose one or two columns.";
   const explicitLayout = VERSE_LAYOUTS.find(layout=>layout.value === input.verseLayout)?.value;
@@ -157,6 +168,8 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
     ...(bookNaming !== undefined ? {bookNaming} : {}),
     start: typeof input.start === "number" ? input.start : 1,
     end: typeof input.end === "number" ? input.end : 1,
+    ...(input.range === "chapters" && input.startVerse !== undefined ? {startVerse:input.startVerse as number} : {}),
+    ...(input.range === "chapters" && input.endVerse !== undefined ? {endVerse:input.endVerse as number} : {}),
     verseColumns: bothLanguages && (explicitLayout ? explicitLayout === "parallel" : input.verseColumns === 2) ? 2 : 1,
     ...(bothLanguages && explicitLayout ? {verseLayout:explicitLayout} : {}),
     commentaryColumns: input.commentaryColumns as 1 | 2, footnoteColumns: input.footnoteColumns as 1 | 2,
