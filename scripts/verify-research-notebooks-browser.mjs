@@ -174,4 +174,28 @@ try{
   await c.clearCookies();await page.goto(base+"/account/notebooks");await page.waitForURL(u=>u.pathname==="/login"&&u.searchParams.get("next")==="/account/notebooks");
   await c.close();console.log(width,"notebook Resources entry, create/reopen, Unicode, discard, download, delete, isolation/guest denial PASS");
  }
+ // An older client may leave a citation in the passage field even after a
+ // proper Source is saved. Keep both byte-for-byte while editing the body;
+ // a newly introduced invalid reference is still refused.
+ {
+  const id="81010000-0000-4000-8000-000000000099";
+  await asActor(member,"select public.save_my_research_note($1::uuid,0,null,'Legacy citation','Graetz, volume 6','Existing source','Old words') data",[id]);
+  const c=await browser.newContext({viewport:{width:390,height:900},serviceWorkers:"block"});
+  await c.addCookies([{name:"sb-127-auth-token",value:session(member),url:base}]);
+  await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());
+  const page=await c.newPage();await page.goto(base+"/account/notebooks");
+  await page.getByRole("button",{name:/Legacy citation/}).click();
+  await page.getByLabel("Research note",{exact:true}).fill("Revised words");
+  await page.getByRole("button",{name:"Save note",exact:true}).click();
+  await page.getByRole("button",{name:/Legacy citation/}).waitFor();
+  const updated=await asActor(member,"select public.my_research_notebook_note($1::uuid) data",[id]);
+  assert.deepEqual([updated.body,updated.reference,updated.source,updated.revision],["Revised words","Graetz, volume 6","Existing source",2]);
+  await page.getByRole("button",{name:/Legacy citation/}).click();
+  await page.getByLabel("Passages (optional)",{exact:true}).fill("Not a passage");
+  await page.getByRole("button",{name:"Save note",exact:true}).click();
+  await page.getByText(/Not a passage: Not a passage/).waitFor();
+  assert.equal((await asActor(member,"select public.my_research_notebook_note($1::uuid) data",[id])).revision,2);
+  await c.close();assert.equal(await asActor(member,"select public.delete_my_research_notebook_note($1::uuid,2) data",[id]),true);
+  console.log("Legacy mixed citation preserved; new invalid passage rejected PASS");
+ }
 }finally{await browser?.close();app.kill("SIGTERM");await new Promise(r=>api.close(r));await db.close();}

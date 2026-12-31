@@ -37,8 +37,18 @@ export async function readPersonalNote(actor:string,id:string){
 /** `unknown` lists what was written as a passage but is not one; nothing was saved then. */
 export async function savePersonalNote(actor:string,id:string,revision:number,values:NoteValues):Promise<{saved:NoteSummary}|{unknown:string[]}|null>{
  if(!noteId(id)||!validRevision(revision,true)||!validNote(values))return null;
- const unknown=notPassages(values.reference);if(unknown.length)return {unknown};
  const supabase=await authorized(actor);if(!supabase)return null;
+ const unknown=notPassages(values.reference);
+ if(unknown.length){
+  // Older screens allowed non-verse citations in this field. Keep an
+  // unchanged stored value editable without accepting new invalid passages.
+  // The owner-only read and exact note revision prevent stale/foreign bypass.
+  if(revision===0)return {unknown};
+  const {data,error}=await supabase.rpc("my_research_notebook_note",{p_id:id});
+  const previous=error?null:decodeNote(data);
+  if(!previous||previous.id!==id||previous.revision!==revision)return null;
+  if(previous.reference!==values.reference)return {unknown};
+ }
  const {data,error}=await supabase.rpc("save_my_research_note",{p_id:id,p_revision:revision,p_notebook:values.notebook_id,p_title:values.title,p_reference:values.reference,p_source:values.source,p_body:values.body});
  const saved=error?null:decodeNoteSummary(data);return saved&&{saved};
 }

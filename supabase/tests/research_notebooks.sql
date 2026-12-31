@@ -80,7 +80,20 @@ select pg_temp.act(1);
 do $$declare b uuid:='16100000-0000-4000-8000-00000000000b';r jsonb;begin
  if not public.delete_my_research_notebook(b) or public.delete_my_research_notebook(b) then raise exception 'notebook delete failed';end if;
  r:=public.my_research_notebook_note('16100000-0000-4000-8000-000000000103');
- if r->>'body'<>'Body' or r->>'notebook'<>'My notes' or r->>'notebook_id' is not null then raise exception 'deleting a notebook lost its note: %',r;end if;
+ if r->>'body'<>'Body' or r->>'notebook'<>'My notes' or r->>'notebook_id' is not null or r->>'revision'<>'5' or r->>'source'<>'Graetz, volume 6' then raise exception 'deleting a notebook lost its note: %',r;end if;
+ if public.save_my_research_notebook_note('16100000-0000-4000-8000-000000000103',4,'Ideas','Stale','Job 1:1','Body') is not null
+  or public.delete_my_research_notebook_note('16100000-0000-4000-8000-000000000103',4) then raise exception 'stale pre-delete editor accepted';end if;
+ if exists(select 1 from jsonb_array_elements(public.my_research_notebooks()->'notebooks') n where n->>'title'='Ideas') then raise exception 'stale save recreated a deleted notebook';end if;
+end $$;
+do $$declare a uuid:='16100000-0000-4000-8000-00000000000a';n uuid:='16100000-0000-4000-8000-000000000107';r jsonb;begin
+ if public.save_my_research_note(n,0,a,'Keep','Job 1:1','Original source','Original body') is null then raise exception 'rename fixture failed';end if;
+ if public.save_my_research_notebook(a,'Renamed','New description') is null then raise exception 'rename failed';end if;
+ r:=public.my_research_notebook_note(n);
+ if r->>'revision'<>'2' or r->>'notebook'<>'Renamed' or r->>'body'<>'Original body' or r->>'source'<>'Original source' then raise exception 'rename changed note content or failed to fence';end if;
+ if public.save_my_research_notebook_note(n,1,'Sources','Stale','Job 1:1','Old body') is not null then raise exception 'stale pre-rename editor accepted';end if;
+ if exists(select 1 from jsonb_array_elements(public.my_research_notebooks()->'notebooks') item where item->>'title'='Sources') then raise exception 'stale save recreated a renamed notebook';end if;
+ if public.save_my_research_notebook(a,'Renamed','Description only') is null or public.my_research_notebook_note(n)->>'revision'<>'2' then raise exception 'description-only change invalidated note';end if;
+ if public.save_my_research_note(n,2,a,'Keep','Job 1:1','Original source','Fresh body') is null then raise exception 'new revision could not save';end if;
 end $$;
 reset role;
 -- An account and everything in its notebooks go together.

@@ -42,7 +42,7 @@ $$;
 -- A client-made id makes a retry after a lost reply safe.
 create function public.save_my_research_notebook(p_id uuid,p_title text,p_description text)
 returns jsonb language plpgsql security definer set search_path='' as $$
-declare b private.research_notebooks%rowtype;name text:=btrim(p_title);
+declare b private.research_notebooks%rowtype;name text:=btrim(p_title);previous_name text;
 begin
  if not private.community_actor_allowed() or p_id is null or name is null or char_length(name) not between 1 and 80
  or p_description is null or char_length(p_description)>300 then return null;end if;
@@ -50,8 +50,14 @@ begin
  if name='My notes' or exists(select 1 from private.research_notebooks where user_id=auth.uid() and title=name and id<>p_id) then return jsonb_build_object('problem','taken');end if;
  if not exists(select 1 from private.research_notebooks where user_id=auth.uid() and id=p_id)
   and (select count(*) from private.research_notebooks where user_id=auth.uid())>=200 then return jsonb_build_object('problem','full');end if;
+ -- Lock the existing container before touching notes; a legacy editor
+ -- holds the old title, so renaming must invalidate its note revision.
+ select title into previous_name from private.research_notebooks where user_id=auth.uid() and id=p_id for update;
  insert into private.research_notebooks(user_id,id,title,description) values(auth.uid(),p_id,name,btrim(p_description))
  on conflict(user_id,id) do update set title=excluded.title,description=excluded.description,updated_at=now() returning * into b;
+ if previous_name is not null and previous_name is distinct from name then
+  update private.research_notebook_notes set revision=revision+1 where user_id=auth.uid() and notebook_id=p_id;
+ end if;
  return jsonb_build_object('id',b.id,'title',b.title,'description',b.description);
 end $$;
 -- Never deletes a note: what the notebook held goes to "My notes".
@@ -59,9 +65,12 @@ create function public.delete_my_research_notebook(p_id uuid)
 returns boolean language plpgsql security definer set search_path='' as $$
 begin
  if not private.community_actor_allowed() or p_id is null then return false;end if;
+ perform pg_advisory_xact_lock(hashtextextended('research-notebooks:'||auth.uid()::text,0));
  perform 1 from private.research_notebooks where user_id=auth.uid() and id=p_id for update;
  if not found then return false;end if;
- update private.research_notebook_notes set notebook_id=null where user_id=auth.uid() and notebook_id=p_id;
+ -- A stale note editor must not recreate the deleted container or erase
+ -- the deliberate move to My notes. Preserve the note's body and edit time.
+ update private.research_notebook_notes set notebook_id=null,revision=revision+1 where user_id=auth.uid() and notebook_id=p_id;
  delete from private.research_notebooks where user_id=auth.uid() and id=p_id;
  return true;
 end $$;
