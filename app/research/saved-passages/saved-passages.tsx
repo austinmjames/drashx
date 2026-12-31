@@ -3,6 +3,7 @@ import {useEffect,useState} from "react";
 import {Bookmark,Highlighter,Trash2} from "lucide-react";
 import Link from "next/link";
 import {actionButtonClass} from "@/app/components/action-button";
+import {Skeleton} from "@/app/components/skeleton";
 import {StatusNotice} from "@/app/components/status-notice";
 import {publicPassageHref} from "@/lib/project-passage";
 type Entry={id:string;kind:"bookmark"|"highlight";color:string|null;book:string;title:string;chapter:number;startNumber:number;endNumber:number;startLabel:string;endLabel:string};
@@ -27,7 +28,7 @@ export function SavedPassages(){
   return <section className="grid min-w-0 gap-3" aria-label="Personal bookmarks and highlights">
     <p className="text-sm text-fg-secondary">Your bookmarks and highlights are private. They never appear in project manuscripts or public pages.</p>
     {error&&<StatusNotice tone="error" retry={refresh}>{error}</StatusNotice>}
-    {busy?<p role="status" className="text-sm text-fg-secondary">Loading saved passages…</p>:!entries.length&&!error?<p className="rounded-2xl bg-md-surface-container p-4 text-sm text-fg-secondary">No saved passages on this page. Open a verse in the Reader to save it.</p>:<ul className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">
+    {busy?<div role="status" aria-label="Loading saved passages" className="grid gap-2">{[0,1,2].map(row=><Skeleton key={row} className="h-11 w-full"/>)}</div>:!entries.length&&!error?<p className="rounded-2xl bg-md-surface-container p-4 text-sm text-fg-secondary">No saved passages on this page. Open a verse in the Reader to save it.</p>:<ul className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">
       {entries.map(item=>{
         const Icon=item.kind==="bookmark"?Bookmark:Highlighter,label=item.title+" "+item.chapter+":"+item.startLabel+(item.endLabel!==item.startLabel?"–"+item.endLabel:"");
         return <li key={item.id} className="flex min-w-0 items-center gap-1">

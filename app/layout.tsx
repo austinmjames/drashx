@@ -58,7 +58,7 @@ async function FooterWithVerifiedMetrics() {
   const visitor=metrics.shown?await analyticsVisitor():null;
   const path=requestHeaders.get("x-drashx-navigation-path")??"/";
   const extra=publishedBooksEnabled()&&showWorkspaceFooter(path,Boolean(user))?<Suspense fallback={null}><PublishedBooksLink/></Suspense>:null;
-  return <><WorkspaceFooter signedIn={Boolean(user)} initialPath={path}><SiteFooter metrics={metrics.shown} metricsVerified={metrics.verified} extra={extra}/></WorkspaceFooter>{visitor && <AnalyticsConsent {...visitor} verified={metrics.verified} />}</>;
+  return <><WorkspaceFooter signedIn={Boolean(user)} initialPath={path}><SiteFooter metrics={metrics.shown} metricsVerified={metrics.verified} extra={extra}/></WorkspaceFooter>{visitor && <AnalyticsConsent {...visitor} verified={metrics.verified && visitor.known} />}</>;
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -85,7 +85,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
         <div className="flex min-w-0 flex-1 flex-col xl:flex-row">
           <Suspense fallback={<Suspense fallback={null}><GlobalNavigationPlaceholder /></Suspense>}><GlobalNavigation /></Suspense>
-          <div data-dx-route-content className="flex min-w-0 flex-1 flex-col">{children}</div>
+          <div data-dx-route-content className="in-[body:has([data-dx-route-skeleton])]:isolate flex min-w-0 flex-1 flex-col">{children}</div>
         </div>
         <Suspense fallback={null}><FooterWithVerifiedMetrics /></Suspense>
         </IdentityCardProvider></WorkspaceConfirmationProvider></RouteFeedbackProvider>

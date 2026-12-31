@@ -10,10 +10,8 @@ export default function SettingsLoading() {
           {Array.from({length:4},(_,i)=><Skeleton key={i} className="h-12 rounded-lg lg:h-11"/>)}
         </div>
         <div className="grid gap-3 rounded-2xl border border-border-subtle bg-md-surface-container p-3 sm:p-5">
-          <Skeleton className="h-6 w-28" />
-          <div className="flex items-center gap-3"><Skeleton className="size-10 shrink-0 rounded-full"/><Skeleton className="h-6 w-full max-w-sm"/></div>
-          <Skeleton className="h-5 w-28"/><Skeleton className="h-11 w-full max-w-lg"/>
-          <Skeleton className="h-5 w-28"/><Skeleton className="h-7 w-full max-w-xs"/>
+          <Skeleton className="h-5 w-20"/><Skeleton className="h-6 w-full max-w-48"/>
+          <Skeleton className="mt-3 h-5 w-24"/><Skeleton className="h-6 w-full max-w-64"/>
         </div>
       </div>
     </main>
