@@ -7,6 +7,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Voluntary feedback and reviews (off)
 AUS-278: Settings → Help → Send feedback takes one to five stars, an optional comment and what it is about. It is private unless the person ticks an empty box and types a display name; every save asks again. They can change it, stop sharing or erase it, also while feedback is closed. After a saved commentary or a finished export, a small card asks at most once in 45 days, with "Don’t ask again"; the time is kept on the device only and it never appears on page load or while writing. Admin → Feedback lists everything by date, account type and subject, and approves, hides with a reason or pins up to four. The homepage and /reviews show approved reviews only once there are five, and stay out of search results and structured data. Needs `20261231115700_voluntary_feedback.sql`, then `DRASHX_FEEDBACK_ENABLED=1` and `DRASHX_PUBLIC_REVIEWS_ENABLED=1` and both database switches; all are off. Pro 2.0; not run on staging.
 
+### Recommendations on public project pages
+A public project page now shows the same "Recommended for you" list as a public profile: up to four people and four other projects, beside the page on a wide screen and after it on a phone. Issue #576, AUS-350.
+
 ### Site-wide UX audit (AUS-371 to AUS-374, #426–#429)
 - The local audit checked 69 addresses at four sizes, 306 delayed taps and 115 menus/dialogs; findings, coverage and exclusions are documented in `docs/qa/ux-audit-2026-12-31.md`. The fixes are in AUS-368.
 - Sign-in browser test repaired; sweep script available at `scripts/ux-audit-sweep.mjs`.
