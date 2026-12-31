@@ -5,6 +5,7 @@ import { shownInventories } from "./research-events-server";
 import { researchCatalog } from "./research-entity-catalog";
 import type { ResearchEntity } from "./research-entities";
 import { additionalJerusalemPoint } from "./research-maps";
+import { matchesRelatedCollection, type RelatedCollection } from "./related-passage-collection";
 import { spansOverlap } from "./related-passages";
 import { passageText, relatedPassages } from "./related-passages-server";
 import { eventDate, inDateOrder, inventoryEvents, type TimelineEvent } from "./timeline-search";
@@ -53,12 +54,13 @@ export function eventsAround(id: string, side: "both" | "before" | "after"): Eve
   return { earlier: from > 0, later: to < dated.length, events: dated.slice(from, to).map(e => ({ id: e.id, title: e.title, date: eventDate(e, "common"), basis: basis(e), text: e.detail ?? e.description, refs: [...e.refs], sources: e.sources.map(({ label, url }) => ({ label, url })) })) };
 }
 
-/** Null when there is no such chapter or the verse is not a verse number. */
-export function verseResearch(bookParam: string, chapter: number, verse: number): VerseResearch | null {
+/** Null when there is no such chapter or the verse is not a verse number.
+ * Without a collection the related passages stay in the open text’s own scriptures, so a Tanakh verse never brings up the New Testament (AUS-301). */
+export function verseResearch(bookParam: string, chapter: number, verse: number, collection?: RelatedCollection | null): VerseResearch | null {
   const book = findCatalogBook(bookParam);
   if (!book || !book.chapters.includes(chapter) || !Number.isInteger(verse) || verse < 1 || verse > 300 || !publicReferenceVerse(book, chapter, verse)) return null;
   const osis = `${book.osis}.${chapter}.${verse}`, inChapter = eventIndex().get(`${book.osis}.${chapter}`) ?? [];
-  const own = { osis: book.osis, chapter, verse, endChapter: chapter, endVerse: verse }, { parallels, quotations, references } = relatedPassages(own);
+  const own = { osis: book.osis, chapter, verse, endChapter: chapter, endVerse: verse }, { parallels, quotations, references } = relatedPassages(own, collection ?? (matchesRelatedCollection(book.osis, "tanakh") ? "tanakh" : matchesRelatedCollection(book.osis, "nt") ? "bible" : "all"));
   const passages = ([["parallel", parallels], ["quotation", quotations], ["reference", references]] as const).flatMap(([kind, spans]) => spans.flatMap(at => {
     const text = spansOverlap(at, own) ? null : passageText(at, 8);
     return text?.verses.length ? [{ kind, slug: text.slug, title: text.title, chapter: at.chapter, verse: at.verse, endChapter: at.endChapter, endVerse: at.endVerse, text: text.verses.map(item => item.english).join(" "), more: text.more }] : [];
