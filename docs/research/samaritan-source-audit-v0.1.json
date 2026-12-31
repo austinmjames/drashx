@@ -1,0 +1,2592 @@
+{
+  "schemaVersion": "0.1",
+  "ticket": "AUS-138",
+  "purpose": "Source-located research candidates only. No publication or app import approval.",
+  "baseCommit": "fe58b16b068d56ceb4f067b47efba10efd973334",
+  "ingestApproved": false,
+  "sourceCatalog": {
+    "gall1918": {
+      "title": "Der hebräische Pentateuch der Samaritaner",
+      "editor": "August Freiherr von Gall",
+      "editionYear": 1918,
+      "publication": "Giessen: Alfred Töpelmann",
+      "archive": "McMaster University Libraries, McMaster Collection paper 163; Internet Archive mirror",
+      "url": "https://archive.org/details/vonGall_SamaritanPentateuch",
+      "download": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf",
+      "sha256": "9b9bd2fb2613fa455e140702fe69dec127c3d38f711081d1156553b8c05f2888",
+      "bytes": 33618863,
+      "pdfPages": 563,
+      "titlePdfPage": 4,
+      "errataPrintedPage": "XCIV",
+      "errataPdfPage": 109,
+      "sourceRights": "Underlying 1918 print edition U.S. public domain; territorial and scan terms review remains before worldwide distribution. No modern editorial text used.",
+      "editionType": "eclectic critical main text in square Hebrew script, not a diplomatic transcription of an individual manuscript"
+    },
+    "gall1914-genesis": {
+      "title": "Der hebräische Pentateuch der Samaritaner: Erster Teil, Prolegomena und Genesis",
+      "editor": "August Freiherr von Gall",
+      "editionYear": 1914,
+      "publication": "Giessen: Alfred Töpelmann",
+      "archive": "Harold B. Lee Library, Brigham Young University; Internet Archive",
+      "url": "https://archive.org/details/derhebrischepent01gall",
+      "download": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf",
+      "sha256": "544fa8360c8ad5ea64d17bdda4942edac6b4c97c49639f4ed810e459ea742170",
+      "bytes": 17305242,
+      "pdfPages": 204,
+      "titlePdfPage": 1,
+      "sourceRights": "Underlying 1914 print edition U.S. public domain; territorial/scan terms remain to review.",
+      "editionType": "same editor and Genesis printing in separately digitized physical copy; corroborates reading, not independent textual witness"
+    },
+    "mt": {
+      "title": "Open Scriptures Hebrew Bible / Westminster Leningrad Codex",
+      "sourceCommit": "fe58b16b068d56ceb4f067b47efba10efd973334",
+      "sourcePath": "data/texts/tanakh/{book}.json",
+      "url": "https://github.com/openscriptures/morphhb",
+      "license": "CC-BY-4.0",
+      "credit": "Original work of the Open Scriptures Hebrew Bible available at https://github.com/openscriptures/morphhb. Underlying WLC is public domain. Readable text uses qere when marked.",
+      "editionType": "existing DrashX MT reading text; consonantal fragments normalized for comparison only"
+    },
+    "heid1896": {
+      "title": "Der Commentar Marqah’s des Samaritaners, Bibliotheca Samaritana III (Heft 5/6)",
+      "editor": "M. Heidenheim",
+      "editionYear": 1896,
+      "publication": "Weimar: Emil Felber",
+      "archive": "Robarts Library, University of Toronto; Internet Archive",
+      "url": "https://archive.org/details/bibliothecasamar03heid",
+      "download": "https://archive.org/download/bibliothecasamar03heid/bibliothecasamar03heid.pdf",
+      "sha256": "5d5bdf217130510789c6210a5b82d13f868eb2328a3b6c56c1a73e71666633e4",
+      "bytes": 27270739,
+      "pdfPages": 388,
+      "titlePdfPage": 7,
+      "contentsPdfPage": 11,
+      "corrigendaPrintedPage": 212,
+      "corrigendaPdfPage": 382,
+      "sourceRights": "1896 print edition U.S. public domain; scan catalogue date 1884 is series-level, not this volume. Territory/scan terms remain to review.",
+      "editionType": "partial Aramaic in square Hebrew type, German translation and editor notes; does not constitute complete Memar Marqah"
+    },
+    "gall1914-exodus": {
+      "title": "Der hebräische Pentateuch der Samaritaner: Zweiter Teil, Exodus",
+      "editor": "August Freiherr von Gall",
+      "editionYear": 1914,
+      "publication": "Giessen: Alfred Töpelmann",
+      "archive": "Robarts Library, University of Toronto; Internet Archive",
+      "url": "https://archive.org/details/derhebris00gall",
+      "download": "https://archive.org/download/derhebris00gall/derhebris00gall.pdf",
+      "sha256": "5cbdd2eb84b24a6ecd7750735c28025c903c4274c5e6ff51c63fb9bf737eda0e",
+      "bytes": 10579504,
+      "pdfPages": 100,
+      "titlePdfPage": 100,
+      "sourceRights": "Underlying 1914 print edition U.S. public domain; scan terms and territorial review before worldwide distribution.",
+      "editionType": "separately scanned physical copy of the same editor’s text, not an independent textual witness"
+    },
+    "gall1915-leviticus": {
+      "title": "Der hebräische Pentateuch der Samaritaner: Dritter Teil, Leviticus",
+      "editor": "August Freiherr von Gall",
+      "editionYear": 1915,
+      "publication": "Giessen: Alfred Töpelmann",
+      "archive": "Robarts Library, University of Toronto; Internet Archive",
+      "url": "https://archive.org/details/derhebrische00gall",
+      "download": "https://archive.org/download/derhebrische00gall/derhebrische00gall.pdf",
+      "sha256": "8e605076a3bf2bed34f2d733b35118ec9438726bfc16199747b42048cfba0fdb",
+      "bytes": 7229682,
+      "pdfPages": 64,
+      "titlePdfPage": 64,
+      "sourceRights": "Underlying 1915 print edition U.S. public domain; scan terms and territorial review before worldwide distribution.",
+      "editionType": "separately scanned physical copy of the same editor’s text, not an independent textual witness"
+    },
+    "gall1916-numbers": {
+      "title": "Der hebräische Pentateuch der Samaritaner: Vierter Teil, Numeri",
+      "editor": "August Freiherr von Gall",
+      "editionYear": 1916,
+      "publication": "Giessen: Alfred Töpelmann",
+      "archive": "Robarts Library, University of Toronto; Internet Archive",
+      "url": "https://archive.org/details/derhebr00gall",
+      "download": "https://archive.org/download/derhebr00gall/derhebr00gall.pdf",
+      "sha256": "0857af85cbe52c33258d271275e72a72fd56b5af31fe91611f51d688bce9d729",
+      "bytes": 11094805,
+      "pdfPages": 100,
+      "titlePdfPage": 100,
+      "sourceRights": "Underlying 1916 print edition U.S. public domain; scan terms and territorial review before worldwide distribution.",
+      "editionType": "separately scanned physical copy of the same editor’s text, not an independent textual witness"
+    },
+    "gall1918-deuteronomy": {
+      "title": "Der hebräische Pentateuch der Samaritaner: Fünfter Teil, Deuteronomium nebst Nachträgen und Verbesserungen",
+      "editor": "August Freiherr von Gall",
+      "editionYear": 1918,
+      "publication": "Giessen: Alfred Töpelmann",
+      "archive": "Robarts Library, University of Toronto; Internet Archive",
+      "url": "https://archive.org/details/derhebrischep00gall",
+      "download": "https://archive.org/download/derhebrischep00gall/derhebrischep00gall.pdf",
+      "sha256": "91dcf573ba27757ea1baaa77c432535b8f9d1d351e165d522624ec6178c9bc37",
+      "bytes": 11176623,
+      "pdfPages": 126,
+      "titlePdfPage": 1,
+      "sourceRights": "Underlying 1918 print edition U.S. public domain; scan terms and territorial review before worldwide distribution.",
+      "editionType": "separately scanned physical copy of the same editor’s text, not an independent textual witness"
+    }
+  },
+  "excludedSources": [
+    {
+      "id": "dt-ucph-sp",
+      "url": "https://github.com/DT-UCPH/sp",
+      "reason": "CC BY-NC 4.0, modern manuscript transcription and annotations; not a commercial ingestion source."
+    },
+    {
+      "id": "tal-florentin-2024",
+      "url": "https://doi.org/10.11647/OBP.0415",
+      "reason": "CC BY-NC 4.0; not used for text, alignment or derivative rendering."
+    },
+    {
+      "id": "sword-sp",
+      "url": "https://www.crosswire.org/sword/modules/ModInfo.jsp?modName=SP",
+      "reason": "Author’s electronic edition copyrighted, free noncommercial distribution only."
+    },
+    {
+      "id": "sword-spvar",
+      "url": "https://www.crosswire.org/sword/modules/ModInfo.jsp?modName=SPVar",
+      "reason": "Author’s electronic variant edition copyrighted, free noncommercial distribution only."
+    },
+    {
+      "id": "tsedaka-sullivan-2013",
+      "reason": "Modern copyrighted English translation, not used."
+    },
+    {
+      "id": "macdonald-1963",
+      "reason": "Modern copyrighted English translation and edition, not used."
+    }
+  ],
+  "variantRecords": [
+    {
+      "id": "sp-gall-mt-gen-4-8-1",
+      "osisRef": "Gen.4.8",
+      "canonicalVersification": "DrashX MT",
+      "type": "addition",
+      "scope": "phrase",
+      "mtFragment": "ויאמר קין אל הבל אחיו ויהי בהיותם בשדה",
+      "gallFragment": "ויאמר קין אל הבל אחיו נלכה השדה ויהי בהיותם בשדה",
+      "description": "Cain’s speech includes an invitation to go to the field; the MT speech formula is followed immediately by the field scene.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 556,
+          "printedPage": 6,
+          "gallReference": "Gen.4.8",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=556"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 6,
+          "pdfPage": 197,
+          "gallReference": "Gen.4.8",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=197"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.4.8",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "b1ccf44a695ee62e1f8efdadfbfd585542ff2fd35d2c7d483dfbf12a3bb404ea"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-5-18-1",
+      "osisRef": "Gen.5.18",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "שתים וששים שנה ומאת שנה",
+      "gallFragment": "שתים וששים שנה",
+      "description": "Jared’s age when Enoch was born: the Masoretic reading gives 162 years, whereas von Gall’s main text gives 62 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 554,
+          "printedPage": 8,
+          "gallReference": "Gen.5.18",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=554"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 8,
+          "pdfPage": 195,
+          "gallReference": "Gen.5.18",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=195"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.5.18",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "2da51292b6e529558608472fde49e31652dc1e372fe32c62ce617c3bac91bdb6"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 162,
+        "gall": 62
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-5-19-1",
+      "osisRef": "Gen.5.19",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "שמנה מאות שנה",
+      "gallFragment": "חמש ושמנים שנה ושבע מאות שנה",
+      "description": "Jared’s remaining years: the Masoretic reading gives 800 years, whereas von Gall’s main text gives 785 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 554,
+          "printedPage": 8,
+          "gallReference": "Gen.5.19",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=554"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 8,
+          "pdfPage": 195,
+          "gallReference": "Gen.5.19",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=195"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.5.19",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "f1750292d59df3dffa1de89fefb04fe366e46e58672f7019ebac12742fe512a6"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 800,
+        "gall": 785
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-5-20-1",
+      "osisRef": "Gen.5.20",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "שתים וששים שנה ותשע מאות שנה",
+      "gallFragment": "שבע וארבעים שנה ושמנה מאות שנה",
+      "description": "Jared’s lifespan: the Masoretic reading gives 962 years, whereas von Gall’s main text gives 847 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 554,
+          "printedPage": 8,
+          "gallReference": "Gen.5.20",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=554"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 8,
+          "pdfPage": 195,
+          "gallReference": "Gen.5.20",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=195"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.5.20",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "670579ddf68025ed096f45573d3d006e19aec756bfc5896bfbb8c0107289d5fe"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 962,
+        "gall": 847
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-5-25-1",
+      "osisRef": "Gen.5.25",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "שבע ושמנים שנה ומאת שנה",
+      "gallFragment": "שבע וששים שנה",
+      "description": "Methuselah’s age when Lamech was born: the Masoretic reading gives 187 years, whereas von Gall’s main text gives 67 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 554,
+          "printedPage": 8,
+          "gallReference": "Gen.5.25",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=554"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 8,
+          "pdfPage": 195,
+          "gallReference": "Gen.5.25",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=195"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.5.25",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "84d625a9561d64d781859befae0daecb5a15aee4a5687448653bc4f1e46dc75d"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 187,
+        "gall": 67
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-5-26-1",
+      "osisRef": "Gen.5.26",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "שתים ושמונים שנה ושבע מאות שנה",
+      "gallFragment": "שלש וחמשים שנה ושש מאות שנה",
+      "description": "Methuselah’s remaining years: the Masoretic reading gives 782 years, whereas von Gall’s main text gives 653 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 554,
+          "printedPage": 8,
+          "gallReference": "Gen.5.26",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=554"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 8,
+          "pdfPage": 195,
+          "gallReference": "Gen.5.26",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=195"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.5.26",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "ccd7bcd5e1e5449bf5073d578fa9a779d5eb1ec9b9b7b9f7e7adc0e2898e3222"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 782,
+        "gall": 653
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-5-27-1",
+      "osisRef": "Gen.5.27",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "תשע וששים שנה ותשע מאות שנה",
+      "gallFragment": "עשרים שנה ושבע מאות שנה",
+      "description": "Methuselah’s lifespan: the Masoretic reading gives 969 years, whereas von Gall’s main text gives 720 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 554,
+          "printedPage": 8,
+          "gallReference": "Gen.5.27",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=554"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 8,
+          "pdfPage": 195,
+          "gallReference": "Gen.5.27",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=195"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.5.27",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "af260c2656bc8d9bd073f262302d87d06e71eaaf014c9452098fbac663016e84"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 969,
+        "gall": 720
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-5-28-1",
+      "osisRef": "Gen.5.28",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "שתים ושמנים שנה ומאת שנה",
+      "gallFragment": "שלש וחמשים שנה",
+      "description": "Lamech’s age when his son was born: the Masoretic reading gives 182 years, whereas von Gall’s main text gives 53 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 554,
+          "printedPage": 8,
+          "gallReference": "Gen.5.28",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=554"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 8,
+          "pdfPage": 195,
+          "gallReference": "Gen.5.28",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=195"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.5.28",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "197e55bbd82f69043ede5e4032a0e3170a4f3bd82c92f08c134769c440c6af68"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 182,
+        "gall": 53
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-5-30-1",
+      "osisRef": "Gen.5.30",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "חמש ותשעים שנה וחמש מאת שנה",
+      "gallFragment": "שש מאות שנה",
+      "description": "Lamech’s remaining years: the Masoretic reading gives 595 years, whereas von Gall’s main text gives 600 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 553,
+          "printedPage": 9,
+          "gallReference": "Gen.5.30",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=553"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 9,
+          "pdfPage": 194,
+          "gallReference": "Gen.5.30",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=194"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.5.30",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "3a1c98e87d73b44cfce25d0f39fcd9cb0e5e9e0a2827607c926d3511b5eebf4b"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 595,
+        "gall": 600
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-5-31-1",
+      "osisRef": "Gen.5.31",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "שבע ושבעים שנה ושבע מאות שנה",
+      "gallFragment": "שלש וחמשים שנה ושש מאות שנה",
+      "description": "Lamech’s lifespan: the Masoretic reading gives 777 years, whereas von Gall’s main text gives 653 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 553,
+          "printedPage": 9,
+          "gallReference": "Gen.5.31",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=553"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 9,
+          "pdfPage": 194,
+          "gallReference": "Gen.5.31",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=194"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.5.31",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "45cd7333c63079c831c1ec90489db634c70c7707347b530e1ccd70b89f67b05d"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 777,
+        "gall": 653
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-11-12-1",
+      "osisRef": "Gen.11.12",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "חמש ושלשים שנה",
+      "gallFragment": "חמש ושלשים ומאת שנה",
+      "description": "Arpachshad’s age when Shelah was born: the Masoretic reading gives 35 years, whereas von Gall’s main text gives 135 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 545,
+          "printedPage": 17,
+          "gallReference": "Gen.11.12",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=545"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 17,
+          "pdfPage": 186,
+          "gallReference": "Gen.11.12",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=186"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.11.12",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "344448303f3bc23892777267497814d92c6c9751427ccaf9f6577927c06793c4"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 35,
+        "gall": 135
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-11-13-1",
+      "osisRef": "Gen.11.13",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "שלש שנים וארבע מאות שנה",
+      "gallFragment": "שלש שנים ושלש מאות שנה",
+      "description": "Arpachshad’s remaining years: the Masoretic reading gives 403 years, whereas von Gall’s main text gives 303 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 545,
+          "printedPage": 17,
+          "gallReference": "Gen.11.13",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=545"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 17,
+          "pdfPage": 186,
+          "gallReference": "Gen.11.13",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=186"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.11.13",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "6a11407b0641c3945c7428ca43e61fdebd9db38865d8a341a168c1d03da80cd6"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 403,
+        "gall": 303
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-11-14-1",
+      "osisRef": "Gen.11.14",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "שלשים שנה",
+      "gallFragment": "שלשים שנה ומאת שנה",
+      "description": "Shelah’s age when Eber was born: the Masoretic reading gives 30 years, whereas von Gall’s main text gives 130 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 545,
+          "printedPage": 17,
+          "gallReference": "Gen.11.14",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=545"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 17,
+          "pdfPage": 186,
+          "gallReference": "Gen.11.14",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=186"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.11.14",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "1999902612b69346e700681e929e796271b729568bac4c10170dd228181ea429"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 30,
+        "gall": 130
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-11-15-1",
+      "osisRef": "Gen.11.15",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "שלש שנים וארבע מאות שנה",
+      "gallFragment": "שלש שנים ושלש מאות שנה",
+      "description": "Shelah’s remaining years: the Masoretic reading gives 403 years, whereas von Gall’s main text gives 303 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 545,
+          "printedPage": 17,
+          "gallReference": "Gen.11.15",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=545"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 17,
+          "pdfPage": 186,
+          "gallReference": "Gen.11.15",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=186"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.11.15",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "f3805658fcece446b3a2be0c05d59fb05c5bc025eb59c9be80d612395b175bc5"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 403,
+        "gall": 303
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-11-16-1",
+      "osisRef": "Gen.11.16",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "ארבע ושלשים שנה",
+      "gallFragment": "ארבע ושלשים ומאת שנה",
+      "description": "Eber’s age when Peleg was born: the Masoretic reading gives 34 years, whereas von Gall’s main text gives 134 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 545,
+          "printedPage": 17,
+          "gallReference": "Gen.11.16",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=545"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 17,
+          "pdfPage": 186,
+          "gallReference": "Gen.11.16",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=186"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.11.16",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "0726f7ae3c6738f015306edbf35b8cd4457934c2d6c29878f03994aaa5fcb739"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 34,
+        "gall": 134
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-11-17-1",
+      "osisRef": "Gen.11.17",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "שלשים שנה וארבע מאות שנה",
+      "gallFragment": "שבעים שנה ומאתים שנה",
+      "description": "Eber’s remaining years: the Masoretic reading gives 430 years, whereas von Gall’s main text gives 270 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 545,
+          "printedPage": 17,
+          "gallReference": "Gen.11.17",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=545"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 17,
+          "pdfPage": 186,
+          "gallReference": "Gen.11.17",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=186"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.11.17",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "3c5d938fa75aac351e9ffa1dac6d3b8ba014e0202baf5de994f1d104c27bbf43"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 430,
+        "gall": 270
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-11-18-1",
+      "osisRef": "Gen.11.18",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "שלשים שנה",
+      "gallFragment": "שלשים שנה ומאת שנה",
+      "description": "Peleg’s age when Reu was born: the Masoretic reading gives 30 years, whereas von Gall’s main text gives 130 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 545,
+          "printedPage": 17,
+          "gallReference": "Gen.11.18",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=545"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 17,
+          "pdfPage": 186,
+          "gallReference": "Gen.11.18",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=186"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.11.18",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "131a7592baf04ffe77abbd7db40a3e763841ba9a827dc587d1f72da8412c07ac"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 30,
+        "gall": 130
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-11-19-1",
+      "osisRef": "Gen.11.19",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "תשע שנים ומאתים שנה",
+      "gallFragment": "תשע שנים ומאת שנה",
+      "description": "Peleg’s remaining years: the Masoretic reading gives 209 years, whereas von Gall’s main text gives 109 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 545,
+          "printedPage": 17,
+          "gallReference": "Gen.11.19",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=545"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 17,
+          "pdfPage": 186,
+          "gallReference": "Gen.11.19",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=186"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.11.19",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "ca0cbc5b46643016bea04776876065dd13c4ba553332d4c8915687a9af6a0183"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 209,
+        "gall": 109
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-11-20-1",
+      "osisRef": "Gen.11.20",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "שתים ושלשים שנה",
+      "gallFragment": "שתים ושלשים ומאת שנה",
+      "description": "Reu’s age when Serug was born: the Masoretic reading gives 32 years, whereas von Gall’s main text gives 132 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 544,
+          "printedPage": 18,
+          "gallReference": "Gen.11.20",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=544"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 18,
+          "pdfPage": 185,
+          "gallReference": "Gen.11.20",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=185"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.11.20",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "d8a39a99c135fc635f16c3b5169e990b354ee672539ad849f6ddc6ae656b0b0f"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 32,
+        "gall": 132
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-11-21-1",
+      "osisRef": "Gen.11.21",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "שבע שנים ומאתים שנה",
+      "gallFragment": "שבע שנים ומאת שנה",
+      "description": "Reu’s remaining years: the Masoretic reading gives 207 years, whereas von Gall’s main text gives 107 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 544,
+          "printedPage": 18,
+          "gallReference": "Gen.11.21",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=544"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 18,
+          "pdfPage": 185,
+          "gallReference": "Gen.11.21",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=185"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.11.21",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "68f367b2af4d0ab5967e18e05d5fdb19767b4fa72e14bd3fe40cb749190d123e"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 207,
+        "gall": 107
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-11-22-1",
+      "osisRef": "Gen.11.22",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "שלשים שנה",
+      "gallFragment": "שלשים שנה ומאת שנה",
+      "description": "Serug’s age when Nahor was born: the Masoretic reading gives 30 years, whereas von Gall’s main text gives 130 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 544,
+          "printedPage": 18,
+          "gallReference": "Gen.11.22",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=544"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 18,
+          "pdfPage": 185,
+          "gallReference": "Gen.11.22",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=185"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.11.22",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "245d8e117f23a7cef5459b1058cf46118aec716d71845bf87919af1f457d6eb7"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 30,
+        "gall": 130
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-11-23-1",
+      "osisRef": "Gen.11.23",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "מאתים שנה",
+      "gallFragment": "מאת שנה",
+      "description": "Serug’s remaining years: the Masoretic reading gives 200 years, whereas von Gall’s main text gives 100 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 544,
+          "printedPage": 18,
+          "gallReference": "Gen.11.23",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=544"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 18,
+          "pdfPage": 185,
+          "gallReference": "Gen.11.23",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=185"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.11.23",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "5b48ff16abe9a1100d2ea691b39a7ae68ab0c6f5a0a0f33f49f75bd7910cf9cb"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 200,
+        "gall": 100
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-11-24-1",
+      "osisRef": "Gen.11.24",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "תשע ועשרים שנה",
+      "gallFragment": "תשע ושבעים שנה",
+      "description": "Nahor’s age when Terah was born: the Masoretic reading gives 29 years, whereas von Gall’s main text gives 79 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 544,
+          "printedPage": 18,
+          "gallReference": "Gen.11.24",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=544"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 18,
+          "pdfPage": 185,
+          "gallReference": "Gen.11.24",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=185"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.11.24",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "bf90bd4042dff3b7d9d61fe88e25ffeab8e44f275d8ce2b7dc41fb41f25e3442"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 29,
+        "gall": 79
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-11-25-1",
+      "osisRef": "Gen.11.25",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "תשע עשרה שנה ומאת שנה",
+      "gallFragment": "תשע שנים וששים שנה",
+      "description": "Nahor’s remaining years: the Masoretic reading gives 119 years, whereas von Gall’s main text gives 69 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 544,
+          "printedPage": 18,
+          "gallReference": "Gen.11.25",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=544"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 18,
+          "pdfPage": 185,
+          "gallReference": "Gen.11.25",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=185"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.11.25",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "872b6e18fc273e1c8523bfeeb9e1463d3c61db07ce1a75e54447f19e8a2e623f"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 119,
+        "gall": 69
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-11-32-1",
+      "osisRef": "Gen.11.32",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "חמש שנים ומאתים שנה",
+      "gallFragment": "חמש שנים וארבעים ומאת שנה",
+      "description": "Terah’s lifespan: the Masoretic reading gives 205 years, whereas von Gall’s main text gives 145 years. This is a textual chronology difference, not a verified historical date.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 544,
+          "printedPage": 18,
+          "gallReference": "Gen.11.32",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=544"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 18,
+          "pdfPage": 185,
+          "gallReference": "Gen.11.32",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=185"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.11.32",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "c3230c07de9ad7486394bfb9cd2550a54cee4f0c021dfd11456dfb17df0ef93a"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "numericComparison": {
+        "unit": "years",
+        "mt": 205,
+        "gall": 145
+      }
+    },
+    {
+      "id": "sp-gall-mt-gen-22-2-1",
+      "osisRef": "Gen.22.2",
+      "canonicalVersification": "DrashX MT",
+      "type": "spelling",
+      "scope": "phrase",
+      "mtFragment": "ארץ המריה",
+      "gallFragment": "ארץ המוראה",
+      "description": "The destination’s consonantal spelling differs. The fragment alone does not establish a historical geographical identification.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 526,
+          "printedPage": 36,
+          "gallReference": "Gen.22.2",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=526"
+        },
+        {
+          "sourceId": "gall1914-genesis",
+          "printedPage": 36,
+          "pdfPage": 167,
+          "gallReference": "Gen.22.2",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischepent01gall/derhebrischepent01gall.pdf#page=167"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Gen.22.2",
+          "sourcePath": "data/texts/tanakh/genesis.json",
+          "originalSha256": "2dbd1717c8368d2660acef476199255fb5c5e2853476adc9912559929c7f4834"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-exod-12-40-1",
+      "osisRef": "Exod.12.40",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "בני ישראל אשר ישבו במצרים",
+      "gallFragment": "בני ישראל ואבתם אשר ישבו בארץ כנען ובארץ מצרים",
+      "description": "Von Gall includes their ancestors and specifies residence in Canaan and in Egypt; the MT specifies Egypt. Both retain 430 years.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 422,
+          "printedPage": 140,
+          "gallReference": "Exod.12.40",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=422"
+        },
+        {
+          "sourceId": "gall1914-exodus",
+          "pdfPage": 30,
+          "printedPage": 140,
+          "gallReference": "Exod.12.40",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebris00gall/derhebris00gall.pdf#page=30"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Exod.12.40",
+          "sourcePath": "data/texts/tanakh/exodus.json",
+          "originalSha256": "85d6f636947eeba2e7ac298fd674ee30a989164ff55eb82a5bbdf149732f7dba"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-exod-20-8-1",
+      "osisRef": "Exod.20.8",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "זכור",
+      "gallFragment": "שמור",
+      "description": "The Sabbath command starts with “remember” in MT but “observe” in von Gall, as in Deut.5.12.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 405,
+          "printedPage": 157,
+          "gallReference": "Exod.20.8",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=405"
+        },
+        {
+          "sourceId": "gall1914-exodus",
+          "pdfPage": 47,
+          "printedPage": 157,
+          "gallReference": "Exod.20.8",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebris00gall/derhebris00gall.pdf#page=47"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Exod.20.8",
+          "sourcePath": "data/texts/tanakh/exodus.json",
+          "originalSha256": "e38d3e1c0db260d32c3a4bd91f236cef14eb7f5e031e272b3b04a5be76683563"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "relatedOsisRefs": [
+        "Deut.5.12"
+      ]
+    },
+    {
+      "id": "sp-gall-mt-exod-20-17-1",
+      "osisRef": "Exod.20.17",
+      "canonicalVersification": "DrashX MT",
+      "type": "addition",
+      "scope": "phrase",
+      "mtFragment": "אשת רעך ועבדו",
+      "gallFragment": "אשת רעך שדהו עבדו",
+      "description": "Von Gall’s coveting list adds the neighbor’s field and lacks the conjunction immediately before servant in this fragment.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 404,
+          "printedPage": 158,
+          "gallReference": "Exod.20.17a",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=404"
+        },
+        {
+          "sourceId": "gall1914-exodus",
+          "pdfPage": 48,
+          "printedPage": 158,
+          "gallReference": "Exod.20.17a",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebris00gall/derhebris00gall.pdf#page=48"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Exod.20.17",
+          "sourcePath": "data/texts/tanakh/exodus.json",
+          "originalSha256": "01d57dde826be4d90dd1d2f33f5bec96e69e28b69ea1482e7fafe6c6333f9438"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-exod-20-17-2",
+      "osisRef": "Exod.20.17",
+      "canonicalVersification": "DrashX MT",
+      "type": "addition",
+      "scope": "insertion-incipit-after-anchor",
+      "mtFragment": "וכל אשר לרעך",
+      "gallFragment": "והיה כי יביאך יהוה אלהיך",
+      "description": "After the coveting command, von Gall prints a separate extended instruction to erect stones and an altar on Mount Gerizim. The fragment is its opening, not a replacement of the MT anchor or a complete insertion transcription.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 404,
+          "printedPage": 158,
+          "gallReference": "Exod.20.17b",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=404"
+        },
+        {
+          "sourceId": "gall1914-exodus",
+          "pdfPage": 48,
+          "printedPage": 158,
+          "gallReference": "Exod.20.17b",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebris00gall/derhebris00gall.pdf#page=48"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Exod.20.17",
+          "sourcePath": "data/texts/tanakh/exodus.json",
+          "originalSha256": "01d57dde826be4d90dd1d2f33f5bec96e69e28b69ea1482e7fafe6c6333f9438"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "relatedOsisRefs": [
+        "Deut.27.2",
+        "Deut.27.4",
+        "Deut.27.5",
+        "Deut.27.6",
+        "Deut.27.7",
+        "Deut.11.30"
+      ]
+    },
+    {
+      "id": "sp-gall-mt-exod-20-18-1",
+      "osisRef": "Exod.20.18",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "ראים את הקולת",
+      "gallFragment": "שמע את הקולות",
+      "description": "The opening describes the people hearing the sounds, rather than seeing the sounds. This record is a phrase comparison; the surrounding verse also has differences.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 404,
+          "printedPage": 158,
+          "gallReference": "Exod.20.18",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=404"
+        },
+        {
+          "sourceId": "gall1914-exodus",
+          "pdfPage": 48,
+          "printedPage": 158,
+          "gallReference": "Exod.20.18",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebris00gall/derhebris00gall.pdf#page=48"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Exod.20.18",
+          "sourcePath": "data/texts/tanakh/exodus.json",
+          "originalSha256": "88ac70ef4086e0eedee780eddea0a10580f795c4af87a1092e16c1b9dd64a73d"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-exod-20-19-1",
+      "osisRef": "Exod.20.19",
+      "canonicalVersification": "DrashX MT",
+      "type": "addition",
+      "scope": "expanded-verse-excerpt",
+      "mtFragment": "ויאמרו אל משה",
+      "gallFragment": "בשר אשר שמע קול אלהים חיים",
+      "description": "The speech in Gall 20:19a begins on printed p.158 and continues on p.159, including language parallel to Deut.5.26. This is an incipit-like excerpt inside the expanded speech, not a complete insertion or replacement.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 403,
+          "printedPage": 159,
+          "gallReference": "Exod.20.19a",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=403"
+        },
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 404,
+          "printedPage": 158,
+          "gallReference": "Exod.20.19a",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=404",
+          "role": "opening page"
+        },
+        {
+          "sourceId": "gall1914-exodus",
+          "pdfPage": 49,
+          "printedPage": 159,
+          "gallReference": "Exod.20.19a",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebris00gall/derhebris00gall.pdf#page=49"
+        },
+        {
+          "sourceId": "gall1914-exodus",
+          "pdfPage": 48,
+          "printedPage": 158,
+          "gallReference": "Exod.20.19a",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebris00gall/derhebris00gall.pdf#page=48",
+          "role": "opening page"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Exod.20.19",
+          "sourcePath": "data/texts/tanakh/exodus.json",
+          "originalSha256": "e25271d8ea7ea82d3601eb12f6da34f375adc5876150d70a6eee483e1797c844"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "relatedOsisRefs": [
+        "Deut.5.24",
+        "Deut.5.25",
+        "Deut.5.26",
+        "Deut.5.27"
+      ]
+    },
+    {
+      "id": "sp-gall-mt-exod-20-21-1",
+      "osisRef": "Exod.20.21",
+      "canonicalVersification": "DrashX MT",
+      "type": "addition",
+      "scope": "insertion-incipit-after-anchor",
+      "mtFragment": "אשר שם האלהים",
+      "gallFragment": "וידבר יהוה אל משה לאמר שמעתי את קול דברי העם הזה",
+      "description": "After the narrative of Moses approaching darkness, Gall prints additional divine speech combining language parallel to Deuteronomy. Fragment shows the beginning only. This is not a complete insertion transcription.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 403,
+          "printedPage": 159,
+          "gallReference": "Exod.20.21b",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=403"
+        },
+        {
+          "sourceId": "gall1914-exodus",
+          "pdfPage": 49,
+          "printedPage": 159,
+          "gallReference": "Exod.20.21b",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebris00gall/derhebris00gall.pdf#page=49"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Exod.20.21",
+          "sourcePath": "data/texts/tanakh/exodus.json",
+          "originalSha256": "3cef468710c01c3d107daf20ca40170e44bb6e08d9b7bcd011d2ae036dccca24"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "relatedOsisRefs": [
+        "Deut.5.28",
+        "Deut.5.29",
+        "Deut.18.18",
+        "Deut.18.19",
+        "Deut.18.20",
+        "Deut.18.21",
+        "Deut.18.22"
+      ]
+    },
+    {
+      "id": "sp-gall-mt-lev-18-9-1",
+      "osisRef": "Lev.18.9",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "לא תגלה ערותן",
+      "gallFragment": "לא תגלה ערותה",
+      "description": "The kinship prohibition ends with a singular possessive suffix in von Gall, compared with the plural-form suffix in MT. No claim about a different legal rule.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 320,
+          "printedPage": 242,
+          "gallReference": "Lev.18.9",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=320"
+        },
+        {
+          "sourceId": "gall1915-leviticus",
+          "pdfPage": 38,
+          "printedPage": 242,
+          "gallReference": "Lev.18.9",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrische00gall/derhebrische00gall.pdf#page=38"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Lev.18.9",
+          "sourcePath": "data/texts/tanakh/leviticus.json",
+          "originalSha256": "a8effe9942007731f7c97c8df64ec9e89cee132e6a031033aa39d6aabfe52c9a"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-lev-18-14-1",
+      "osisRef": "Lev.18.14",
+      "canonicalVersification": "DrashX MT",
+      "type": "spelling",
+      "scope": "phrase",
+      "mtFragment": "דדתך הוא",
+      "gallFragment": "דדתך היא",
+      "description": "Consonantal spelling of the feminine pronoun differs. This is not necessarily a different vocalized reading or legal meaning.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 320,
+          "printedPage": 242,
+          "gallReference": "Lev.18.14",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=320"
+        },
+        {
+          "sourceId": "gall1915-leviticus",
+          "pdfPage": 38,
+          "printedPage": 242,
+          "gallReference": "Lev.18.14",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrische00gall/derhebrische00gall.pdf#page=38"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Lev.18.14",
+          "sourcePath": "data/texts/tanakh/leviticus.json",
+          "originalSha256": "5edbe61480c456acdab9c26813234b4d30ea695c0841a82590eadbc82a4b5adf"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-lev-19-20-1",
+      "osisRef": "Lev.19.20",
+      "canonicalVersification": "DrashX MT",
+      "type": "spelling",
+      "scope": "phrase",
+      "mtFragment": "והוא שפחה",
+      "gallFragment": "והיא שפחה",
+      "description": "Von Gall uses the explicit feminine consonantal pronoun spelling. MT vocalization must be considered before inferring semantic differences.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 318,
+          "printedPage": 244,
+          "gallReference": "Lev.19.20",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=318"
+        },
+        {
+          "sourceId": "gall1915-leviticus",
+          "pdfPage": 40,
+          "printedPage": 244,
+          "gallReference": "Lev.19.20",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrische00gall/derhebrische00gall.pdf#page=40"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Lev.19.20",
+          "sourcePath": "data/texts/tanakh/leviticus.json",
+          "originalSha256": "01435f1eca90f19d1f19802f44e7fcfa6c4974e43d67ea1f0e7223018cbe78e2"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-lev-19-20-2",
+      "osisRef": "Lev.19.20",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "לא יומתו",
+      "gallFragment": "לא יומת",
+      "description": "Von Gall has singular death-penalty verb form; the MT has plural. The text’s legal application is not inferred from morphology alone.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 318,
+          "printedPage": 244,
+          "gallReference": "Lev.19.20",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=318"
+        },
+        {
+          "sourceId": "gall1915-leviticus",
+          "pdfPage": 40,
+          "printedPage": 244,
+          "gallReference": "Lev.19.20",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrische00gall/derhebrische00gall.pdf#page=40"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Lev.19.20",
+          "sourcePath": "data/texts/tanakh/leviticus.json",
+          "originalSha256": "01435f1eca90f19d1f19802f44e7fcfa6c4974e43d67ea1f0e7223018cbe78e2"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-lev-22-11-1",
+      "osisRef": "Lev.22.11",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "ויליד ביתו",
+      "gallFragment": "וילידי ביתו",
+      "description": "The noun form for those born in the priest’s house is plural construct in von Gall; MT has singular construct.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 313,
+          "printedPage": 249,
+          "gallReference": "Lev.22.11",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=313"
+        },
+        {
+          "sourceId": "gall1915-leviticus",
+          "pdfPage": 45,
+          "printedPage": 249,
+          "gallReference": "Lev.22.11",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrische00gall/derhebrische00gall.pdf#page=45"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Lev.22.11",
+          "sourcePath": "data/texts/tanakh/leviticus.json",
+          "originalSha256": "4389ba079606ee67742cafd6ae8b2f9dc293b34401e81dee88b08073b40eea5d"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-num-4-2-1",
+      "osisRef": "Num.4.2",
+      "canonicalVersification": "DrashX MT",
+      "type": "addition",
+      "scope": "phrase",
+      "mtFragment": "את ראש בני קהת",
+      "gallFragment": "את ראש את בני קהת",
+      "description": "Von Gall repeats the direct-object marker before the sons of Kohath.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 289,
+          "printedPage": 273,
+          "gallReference": "Num.4.2",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=289"
+        },
+        {
+          "sourceId": "gall1916-numbers",
+          "pdfPage": 11,
+          "printedPage": 273,
+          "gallReference": "Num.4.2",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebr00gall/derhebr00gall.pdf#page=11"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Num.4.2",
+          "sourcePath": "data/texts/tanakh/numbers.json",
+          "originalSha256": "6b409902025a08c80ee5919f46e5488ac31d2d5b549a8b0bf3764d3f8979ffe0"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-num-4-22-1",
+      "osisRef": "Num.4.22",
+      "canonicalVersification": "DrashX MT",
+      "type": "addition",
+      "scope": "phrase",
+      "mtFragment": "את ראש בני גרשון",
+      "gallFragment": "את ראש את בני גרשון",
+      "description": "Von Gall repeats the direct-object marker before the sons of Gershon.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 288,
+          "printedPage": 274,
+          "gallReference": "Num.4.22",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=288"
+        },
+        {
+          "sourceId": "gall1916-numbers",
+          "pdfPage": 12,
+          "printedPage": 274,
+          "gallReference": "Num.4.22",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebr00gall/derhebr00gall.pdf#page=12"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Num.4.22",
+          "sourcePath": "data/texts/tanakh/numbers.json",
+          "originalSha256": "9d538ffd7b94c9bf94eada2dcaf0e829b7899dc96b3f37f4a7af0751ce005e1f"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-num-4-23-1",
+      "osisRef": "Num.4.23",
+      "canonicalVersification": "DrashX MT",
+      "type": "addition",
+      "scope": "phrase",
+      "mtFragment": "עד בן חמשים שנה",
+      "gallFragment": "ועד בן חמשים שנה",
+      "description": "The upper age limit has an added conjunction. Both readings retain the ages 30 to 50.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 288,
+          "printedPage": 274,
+          "gallReference": "Num.4.23",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=288"
+        },
+        {
+          "sourceId": "gall1916-numbers",
+          "pdfPage": 12,
+          "printedPage": 274,
+          "gallReference": "Num.4.23",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebr00gall/derhebr00gall.pdf#page=12"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Num.4.23",
+          "sourcePath": "data/texts/tanakh/numbers.json",
+          "originalSha256": "df6339e1155a961f05de56c7c69f5e0913035dfc54131b1cf4222d28f8105673"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-deut-5-21-1",
+      "osisRef": "Deut.5.21",
+      "canonicalVersification": "DrashX MT",
+      "type": "word_order",
+      "scope": "phrase",
+      "mtFragment": "ולא תחמד אשת רעך",
+      "gallFragment": "לא תחמד בית רעך ולא תחמד אשת רעך",
+      "description": "The coveting command in Gall’s verse 18a lists the house before the wife and uses the same coveting verb; the MT’s verse 21 starts with the wife. This is not a simple verse-number equivalence.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 187,
+          "printedPage": 375,
+          "gallReference": "Deut.5.18a",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=187"
+        },
+        {
+          "sourceId": "gall1918-deuteronomy",
+          "pdfPage": 108,
+          "printedPage": 375,
+          "gallReference": "Deut.5.18a",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischep00gall/derhebrischep00gall.pdf#page=108"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Deut.5.21",
+          "sourcePath": "data/texts/tanakh/deuteronomy.json",
+          "originalSha256": "f6eadf652432f073f2eaa4c45be8d74f4ce12249d73a754341cfca823eda2e7c"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-deut-5-21-2",
+      "osisRef": "Deut.5.21",
+      "canonicalVersification": "DrashX MT",
+      "type": "addition",
+      "scope": "insertion-incipit-after-anchor",
+      "mtFragment": "וכל אשר לרעך",
+      "gallFragment": "והיה כי יביאך יהוה אלהיך",
+      "description": "Gall’s verse 18b adds the Gerizim altar instruction after coveting; it begins on printed p.375 and continues on p.376 (PDF pages 187 then 186). Not a complete insertion transcription.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 187,
+          "printedPage": 375,
+          "gallReference": "Deut.5.18b",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=187"
+        },
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 186,
+          "printedPage": 376,
+          "gallReference": "Deut.5.18b",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=186",
+          "role": "continuation"
+        },
+        {
+          "sourceId": "gall1918-deuteronomy",
+          "pdfPage": 108,
+          "printedPage": 375,
+          "gallReference": "Deut.5.18b",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischep00gall/derhebrischep00gall.pdf#page=108"
+        },
+        {
+          "sourceId": "gall1918-deuteronomy",
+          "pdfPage": 107,
+          "printedPage": 376,
+          "gallReference": "Deut.5.18b",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischep00gall/derhebrischep00gall.pdf#page=107",
+          "role": "continuation"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Deut.5.21",
+          "sourcePath": "data/texts/tanakh/deuteronomy.json",
+          "originalSha256": "f6eadf652432f073f2eaa4c45be8d74f4ce12249d73a754341cfca823eda2e7c"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      },
+      "relatedOsisRefs": [
+        "Exod.20.17",
+        "Deut.27.2",
+        "Deut.27.4",
+        "Deut.27.5",
+        "Deut.27.6",
+        "Deut.27.7",
+        "Deut.11.30"
+      ]
+    },
+    {
+      "id": "sp-gall-mt-deut-12-5-1",
+      "osisRef": "Deut.12.5",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "אשר יבחר",
+      "gallFragment": "אשר בחר",
+      "description": "Von Gall uses the completed-action form (“has chosen”) instead of MT’s future/imperfect form (“will choose”) in the chosen-place formula.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 171,
+          "printedPage": 391,
+          "gallReference": "Deut.12.5",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=171"
+        },
+        {
+          "sourceId": "gall1918-deuteronomy",
+          "pdfPage": 92,
+          "printedPage": 391,
+          "gallReference": "Deut.12.5",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischep00gall/derhebrischep00gall.pdf#page=92"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Deut.12.5",
+          "sourcePath": "data/texts/tanakh/deuteronomy.json",
+          "originalSha256": "9a5962c3a6b9ee443c6cd1ed3f3a4011559e8c3b969b73b46e358f63d20f8140"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-deut-12-11-1",
+      "osisRef": "Deut.12.11",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "אשר יבחר",
+      "gallFragment": "אשר בחר",
+      "description": "Von Gall uses the completed-action form (“has chosen”) instead of MT’s future/imperfect form (“will choose”) in the chosen-place formula.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 171,
+          "printedPage": 391,
+          "gallReference": "Deut.12.11",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=171"
+        },
+        {
+          "sourceId": "gall1918-deuteronomy",
+          "pdfPage": 92,
+          "printedPage": 391,
+          "gallReference": "Deut.12.11",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischep00gall/derhebrischep00gall.pdf#page=92"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Deut.12.11",
+          "sourcePath": "data/texts/tanakh/deuteronomy.json",
+          "originalSha256": "077f1401cc98b5dc7fa5d9286ec3233a55a66f1760333c5b7491282f889d35a0"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-deut-12-14-1",
+      "osisRef": "Deut.12.14",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "אשר יבחר",
+      "gallFragment": "אשר בחר",
+      "description": "Von Gall uses the completed-action form (“has chosen”) instead of MT’s future/imperfect form (“will choose”) in the chosen-place formula.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 171,
+          "printedPage": 391,
+          "gallReference": "Deut.12.14",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=171"
+        },
+        {
+          "sourceId": "gall1918-deuteronomy",
+          "pdfPage": 92,
+          "printedPage": 391,
+          "gallReference": "Deut.12.14",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischep00gall/derhebrischep00gall.pdf#page=92"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Deut.12.14",
+          "sourcePath": "data/texts/tanakh/deuteronomy.json",
+          "originalSha256": "c368d58b45a096f5501dfeb42078ce28111cb96ab0a41e68cb9766054c94926a"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-deut-12-18-1",
+      "osisRef": "Deut.12.18",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "אשר יבחר",
+      "gallFragment": "אשר בחר",
+      "description": "Von Gall uses the completed-action form (“has chosen”) instead of MT’s future/imperfect form (“will choose”) in the chosen-place formula.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 170,
+          "printedPage": 392,
+          "gallReference": "Deut.12.18",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=170"
+        },
+        {
+          "sourceId": "gall1918-deuteronomy",
+          "pdfPage": 91,
+          "printedPage": 392,
+          "gallReference": "Deut.12.18",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischep00gall/derhebrischep00gall.pdf#page=91"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Deut.12.18",
+          "sourcePath": "data/texts/tanakh/deuteronomy.json",
+          "originalSha256": "e5e48e32d0472815eeb0f8e3dab1f08a939b2048449fcb23a3387fccbc9c9aee"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-deut-12-21-1",
+      "osisRef": "Deut.12.21",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "אשר יבחר",
+      "gallFragment": "אשר בחר",
+      "description": "Von Gall uses the completed-action form (“has chosen”) instead of MT’s future/imperfect form (“will choose”) in the chosen-place formula.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 170,
+          "printedPage": 392,
+          "gallReference": "Deut.12.21",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=170"
+        },
+        {
+          "sourceId": "gall1918-deuteronomy",
+          "pdfPage": 91,
+          "printedPage": 392,
+          "gallReference": "Deut.12.21",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischep00gall/derhebrischep00gall.pdf#page=91"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Deut.12.21",
+          "sourcePath": "data/texts/tanakh/deuteronomy.json",
+          "originalSha256": "e6b2af1461f55dbf8627fa98a2a027dea8bdfa246dfb33636018aff3386b1229"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-deut-12-26-1",
+      "osisRef": "Deut.12.26",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "אשר יבחר",
+      "gallFragment": "אשר בחר",
+      "description": "Von Gall uses the completed-action form (“has chosen”) instead of MT’s future/imperfect form (“will choose”) in the chosen-place formula.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 170,
+          "printedPage": 392,
+          "gallReference": "Deut.12.26",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=170"
+        },
+        {
+          "sourceId": "gall1918-deuteronomy",
+          "pdfPage": 91,
+          "printedPage": 392,
+          "gallReference": "Deut.12.26",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischep00gall/derhebrischep00gall.pdf#page=91"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Deut.12.26",
+          "sourcePath": "data/texts/tanakh/deuteronomy.json",
+          "originalSha256": "a74e6ab6935478cb6f20b9a7f217adf17e393028ff7e371e651584b5c397b481"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "sp-gall-mt-deut-27-4-1",
+      "osisRef": "Deut.27.4",
+      "canonicalVersification": "DrashX MT",
+      "type": "wording",
+      "scope": "phrase",
+      "mtFragment": "בהר עיבל",
+      "gallFragment": "בהר גריזים",
+      "description": "The mountain on which the stones are to be erected is Ebal in MT and Gerizim in von Gall. No inference is made here about which manuscript tradition is earlier.",
+      "sources": [
+        {
+          "sourceId": "gall1918",
+          "pdfPage": 146,
+          "printedPage": 416,
+          "gallReference": "Deut.27.4",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/vonGall_SamaritanPentateuch/Gall_PS.pdf#page=146"
+        },
+        {
+          "sourceId": "gall1918-deuteronomy",
+          "pdfPage": 67,
+          "printedPage": 416,
+          "gallReference": "Deut.27.4",
+          "layer": "main-text",
+          "locatorUrl": "https://archive.org/download/derhebrischep00gall/derhebrischep00gall.pdf#page=67"
+        },
+        {
+          "sourceId": "mt",
+          "osisRef": "Deut.27.4",
+          "sourcePath": "data/texts/tanakh/deuteronomy.json",
+          "originalSha256": "884f940885620e5df008ed7fdf30e810f9614265f248c0e2a016f7cd9288dfcd"
+        }
+      ],
+      "review": {
+        "mainTextVisualFirstPass": true,
+        "alternatePrintScanFirstPass": true,
+        "errataListChecked": true,
+        "independentReviewer": false,
+        "ingestApproved": false
+      }
+    }
+  ],
+  "marqahSourceCoverage": {
+    "titlePageSourceYear": 1896,
+    "nativeBookRanges": [
+      {
+        "book": "I",
+        "printedPages": [
+          1,
+          29
+        ],
+        "pdfPages": [
+          47,
+          75
+        ]
+      },
+      {
+        "book": "II",
+        "printedPages": [
+          30,
+          55
+        ],
+        "pdfPages": [
+          76,
+          101
+        ],
+        "note": "TOC appears to print 50–55, yet p.30 visibly begins the same Eden incipit as German p.44 and continues to p.55. Do not silently equate TOC typo with omitted pages."
+      },
+      {
+        "book": "IV",
+        "printedPages": [
+          56,
+          97
+        ],
+        "pdfPages": [
+          102,
+          143
+        ]
+      }
+    ],
+    "germanBookRanges": [
+      {
+        "book": "I",
+        "printedPages": [
+          1,
+          43
+        ],
+        "pdfPages": [
+          171,
+          213
+        ]
+      },
+      {
+        "book": "II",
+        "printedPages": [
+          44,
+          84
+        ],
+        "pdfPages": [
+          214,
+          254
+        ]
+      },
+      {
+        "book": "IV",
+        "printedPages": [
+          85,
+          153
+        ],
+        "pdfPages": [
+          255,
+          323
+        ]
+      }
+    ],
+    "appendices": "Native appendices begin p.98/PDF144; p.112/PDF158 is Beilage III, referencing Marqah V. Title describes extracts III and VI; additional material attribution and exact scope must be independently resolved, not assumed complete. German notes begin p.154/PDF324, corrigenda p.212/PDF382.",
+    "completeness": "partial edition; no claims of complete six-book work"
+  },
+  "marqahExcerpts": [
+    {
+      "id": "marqah-heid1896-I-opening",
+      "book": "I",
+      "kind": "curated-excerpt",
+      "title": "Divine sovereignty and knowledge",
+      "nativePrintedPages": [
+        1
+      ],
+      "nativePdfPages": [
+        47
+      ],
+      "germanPrintedPages": [
+        1
+      ],
+      "germanPdfPages": [
+        171
+      ],
+      "manuscriptLocator": "p.1 before p.1b margin",
+      "nativeIncipit": "רב חילה רבה",
+      "englishDraft": "Great is the power of his sovereignty. Let us put on reverence for him so that we are not destroyed. No secret is hidden from him, and everything is in his power. He knows what was, what is, and what will be. Self-sufficient, in need of no other, he knows all secrets without anyone making them known or revealing them to him. He does what he wills, and no king or ruler can hinder him. YHWH is God, and there is no other besides him. He is a lord who has no lord above him, and all dominion belongs to him.",
+      "sourceNote": "Independent English draft from the visually checked 1896 German intermediary; native opening located, not independently translated from Aramaic. German bracket gloss explaining fear/reverence is not imported as authorial text.",
+      "relatedOsisRefs": [],
+      "sourceId": "heid1896",
+      "translationMethod": "German intermediary (1896), not direct Aramaic translation",
+      "review": {
+        "parallelOpeningLocated": true,
+        "firstPassGermanVisual": true,
+        "independentAramaicReview": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "marqah-heid1896-II-opening",
+      "book": "II",
+      "kind": "curated-excerpt",
+      "title": "Eden’s spring and eternal life",
+      "nativePrintedPages": [
+        30
+      ],
+      "nativePdfPages": [
+        76
+      ],
+      "germanPrintedPages": [
+        44
+      ],
+      "germanPdfPages": [
+        214
+      ],
+      "manuscriptLocator": "book opening before first paragraph continuation",
+      "nativeIncipit": "על תחום מעין עדן חיי עולם",
+      "englishDraft": "We stand at the boundary of Eden’s spring, of eternal life, if we know how to drink its water. Indeed, great streams lie before us. Blessed is the God who brought forth all kinds of creatures for the sake of humanity.",
+      "sourceNote": "Independent English draft from Heidenheim’s 1896 German intermediary. Native and German opening pages visually matched; the following editorial explanation of the form of the heart is omitted.",
+      "relatedOsisRefs": [],
+      "sourceId": "heid1896",
+      "translationMethod": "German intermediary (1896), not direct Aramaic translation",
+      "review": {
+        "parallelOpeningLocated": true,
+        "firstPassGermanVisual": true,
+        "independentAramaicReview": false,
+        "ingestApproved": false
+      }
+    },
+    {
+      "id": "marqah-heid1896-IV-opening",
+      "book": "IV",
+      "kind": "curated-excerpt",
+      "title": "Moses addresses the whole assembly",
+      "nativePrintedPages": [
+        56
+      ],
+      "nativePdfPages": [
+        102
+      ],
+      "germanPrintedPages": [
+        85
+      ],
+      "germanPdfPages": [
+        255
+      ],
+      "manuscriptLocator": "p.129b",
+      "nativeIncipit": "וידבר משה באזני כל קהל ישראל",
+      "englishDraft": "Moses spoke in the hearing of the whole assembly of Israel. The great prophet Moses began and called, and all came to him, as had happened at Mount Sinai. They stood before him; he began and read aloud, and everyone heard him.",
+      "sourceNote": "Independent English draft from Heidenheim’s 1896 German intermediary, native incipit and manuscript margin p.129b checked. The opening citation corresponds to Deut.31.30.",
+      "relatedOsisRefs": [
+        "Deut.31.30"
+      ],
+      "sourceId": "heid1896",
+      "translationMethod": "German intermediary (1896), not direct Aramaic translation",
+      "review": {
+        "parallelOpeningLocated": true,
+        "firstPassGermanVisual": true,
+        "independentAramaicReview": false,
+        "ingestApproved": false
+      }
+    }
+  ],
+  "reviewHold": [
+    "Independent source specialist must verify every visual reading, segment/verse mapping, critical main text versus apparatus and editorial errata, including Hebrew/Aramaic and German translation alignment.",
+    "Numeric readings are textual data and not historical chronology claims; no inferred chronology dates.",
+    "Open Scriptures Hebrew Bible CC BY 4.0 attribution preserved; global rights and scan terms require review. No modern NC or copyrighted content imported.",
+    "No complete Samaritan Pentateuch or Memar Marqah edition imported. No reader/API/UI changes, no production/staging content."
+  ],
+  "sourceRightsReferences": [
+    "https://www.copyright.gov/circs/circ22.pdf",
+    "https://www.copyright.gov/circs/circ15a.pdf",
+    "https://commons.wikimedia.org/wiki/File:Von_Gall_Samaritanus_eclectic_edition_Genesis_1.pdf",
+    "https://www.bu.edu/sthlibrary/archives/james-d-purvis-collection-of-samaritana/series-1-6/"
+  ],
+  "reviewMethod": {
+    "method": "Visual transcription of selected short main-text phrases from pinned 1918 collected facsimile and a separately scanned physical copy of each of the five original fascicles (1914–1918). All 50 fragments checked in both copies; these are not independent manuscript witnesses. MT fragment and original hash validated against actual canonical data.",
+    "locators": "One-based PDF pages, printed page captured from the source. Gall 1918 Hebrew pages run in reverse order, printed page = 562 - PDF page for selected samples; Gall 1914 Genesis selected pages printed page = 203 - PDF page. The formulas only cover the reviewed pages. Selected alternate Exodus printed page = PDF + 110, Leviticus = PDF + 204, Numbers = PDF + 262, Deuteronomy = 483 - PDF. All used title/selected text pages read visually.",
+    "errata": "1918 final text correction list printed XCIV/PDF109 visually checked. Entries for pp157–158 are apparatus corrections, not the selected main text. The 1896 German translation has corrigenda p212/PDF382, to be independently checked before ingestion.",
+    "independentReview": "Not yet completed. Same-edition facsimile comparison is not manuscript-level independent witness verification."
+  }
+}
