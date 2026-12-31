@@ -11,6 +11,7 @@ import { once } from "node:events";
 import { setTimeout as sleep } from "node:timers/promises";
 import bundled from "@sparticuz/chromium";
 import { chromium } from "playwright-core";
+import { readMenuValue, selectMenuValue } from "./select-menu-test-helper.mjs";
 
 const accounts={
   "10000000-0000-4000-8000-000000000001":"Judaism",
@@ -27,7 +28,9 @@ function session(id){
 
 let toolsOn=true;const writes=[];
 // Matthew 17, 18 and 23. The ASV leaves out 17:21, 18:11 and 23:14.
-const counts={17:27,18:35,23:39},own=new Map([[1703,{body:" \n"}],[1705,{body:"זֶה בְּנִי Οὗτός ἐστιν"}],[2314,{body:"My own verse"}]]);
+const counts={17:27,18:35,23:39},own=new Map([[1703,{body:" \n"}],[1705,{body:"זֶה בְּנִי Οὗτός ἐστιν"}],[2314,{body:"My own verse"}],[1707,{body:"Jesus came  and touched the the men , saying"}],[1812,{body:"(What do you think"}]]);
+const link=(source,target)=>[{source:[source],target:[target],links:[{id:"w-0",source:[{start:0,end:0}],target:[{start:0,end:0}]}]}];
+const glossary=[{id:"g1",term:"λόγος",translation:"word; matter",locale:"grc",caseRule:"ignore"}],aligned=[{key:"Matt.17.2",body:link("φῶς","light")},{key:"Matt.18.4",body:link("φῶς","lamp")},{key:"Mark.9.3",body:link("φῶς","lamp")}];
 const verses=chapter=>Array.from({length:counts[chapter]??0},(_,i)=>i+1).filter(number=>chapter!==18||number!==20).map(number=>({id:chapter*100+number,chapter_id:chapter,number,suffix:"",osis_id:`Matt.${chapter}.${number}`,omitted_in_base:number===21&&chapter===17,original_text:number===21&&chapter===17?"":"λόγος",
   verse_translations:[1811,2314].includes(chapter*100+number)?[]:[{body:`Standard text ${chapter}:${number}`,translation_id:1}]}));
 const project={id:10,slug:"checks-fixture",title:"Checks fixture",owner_id:jewish,created_at:"2026-01-01"};
@@ -65,8 +68,8 @@ const api=createServer(async(req,res)=>{
     }
     case "project_translation_settings": return send([{edition:"asv-1901",locked_at:null}]);
     case "project_verse_translations": if(req.method!=="GET")writes.push(req.method);return send(authorized?[...own].map(([verse_id,row])=>({verse_id,project_id:10,is_edited:true,...row})):[]);
-    case "read_project_document": return send(authorized&&toolsOn?{canEdit:role==="owner",revision:0,body:[]}:null);
-    case "list_project_alignments": return send([]);
+    case "read_project_document": {const chunks=[];for await(const chunk of req)chunks.push(chunk);const {p_kind}=JSON.parse(Buffer.concat(chunks)||"{}");return send(authorized&&toolsOn?{canEdit:role==="owner",revision:0,body:p_kind==="glossary"?glossary:[]}:null);}
+    case "list_project_alignments": return send(authorized&&toolsOn?aligned:null);
     case "work_base_translations": return send([{work_id:1,translation_id:1}]);
     case "translations": return send([{id:1,slug:"web",title:"World English Bible"}]);
     case "accept_project_invite": return send(null);
@@ -111,6 +114,18 @@ try{
   for(const link of await main.getByRole("link",{name:/^Go to/}).all()){const box=await link.boundingBox();assert(box.width>=44&&box.height>=44,"44px");}
   if(shots)await page.screenshot({path:`${shots}/checks-chapter-${width}.png`});
   await page.evaluate(axe.source);assert.deepEqual(await main.evaluate(async el=>(await globalThis.axe.run(el)).violations.map(v=>v.id+": "+v.nodes[0].html.slice(0,160))),[]);
+  // Spacing and punctuation, in edited verses only, each a link.
+  for(const name of [/Extra space/,/Space before punctuation/,/Word repeated/])assert.deepEqual(await links(main,name),["Go to Matthew 17:7"]);
+  // Every glossary and linked-word finding opens its verse. A book outside the project has no page to open.
+  assert.equal((await links(main,/without the expected wording for λόγος/)).length,25);
+  assert.deepEqual(await links(main,"φῶς as lamp"),["Go to Matt 18:4"]);assert.match(await main.getByRole("list",{name:"φῶς as lamp"}).innerText(),/Mark 9:3/);
+  assert.equal(await main.getByRole("link",{name:"Go to Matt 18:4"}).getAttribute("href"),"/projects/checks-fixture/commentary/matthew/18?v=4#verse-number-4");
+  // One check at a time. The choice stays for the whole book.
+  const show=main.getByRole("combobox",{name:"Show"});assert.equal(await readMenuValue(show),"all");assert((await show.boundingBox()).height>=44);
+  await selectMenuValue(show,"punctuation");await main.getByRole("heading",{name:/^Missing text/}).waitFor({state:"detached"});
+  assert.deepEqual(await main.getByRole("heading",{level:2}).allInnerTexts().then(all=>all.map(x=>x.replace(/\s+/g," ").trim())),["Spacing and punctuation 3 issues"]);await fits(page);
+  if(shots)await page.screenshot({path:`${shots}/checks-filter-${width}.png`});
+  await selectMenuValue(show,"all");await main.getByRole("heading",{name:/^Missing text/}).waitFor();
   // The whole book, by keyboard, then straight to a verse in the editor.
   await main.getByRole("link",{name:"Whole book",exact:true}).focus();await page.keyboard.press("Enter");await page.waitForURL(u=>u.searchParams.get("scope")==="book");
   await main.getByText("Numbering gap in the available verse records: 18:20. Check the source before treating these as missing.").waitFor();
@@ -118,6 +133,7 @@ try{
   assert.deepEqual(await links(main,/^No translation|No translation/),["Go to Matthew 18:11"]);
   assert.deepEqual(await links(main,/Missing from your base edition/),["Go to Matthew 17:21"]);
   assert.deepEqual(await links(main,/base edition has no such verse/),["Go to Matthew 23:14"]);
+  assert.deepEqual(await links(main,/Bracket not opened or closed/),["Go to Matthew 18:12"]);
   assert.equal(await main.getByRole("link",{name:"Whole book",exact:true}).getAttribute("aria-current"),"page");await fits(page);
   if(shots)await page.screenshot({path:`${shots}/checks-book-${width}.png`});
   await main.getByRole("link",{name:"Go to Matthew 17:3"}).focus();await page.keyboard.press("Enter");

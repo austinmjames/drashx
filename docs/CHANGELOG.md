@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Translation checks find punctuation slips and link to every verse
+Translation checks now also look for extra spaces, missing or repeated punctuation, repeated words, unmatched brackets and mixed quotation marks in the verses a project has edited, for one chapter or a whole book. Every finding links to its verse, and one check can be shown at a time. Issue #183, AUS-358.
+
 ### Project glossary notes and tags
 Glossary terms can carry a note and tags, and search covers terms without vowel points, translations, notes and tags. Closing the form returns the keyboard to the button that opened it, in the glossary, style guide and sources. Readers see terms without edit controls. The tool stays behind the project tools switch (AUS-336, #184).
 
