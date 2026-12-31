@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Islamic history from 717 to 1269 on the timeline (#695)
+The timeline gains 58 events, among them the Nilometer on Rawda island, the first Muslim landing in Sicily, the taking of the Black Stone from Mecca, the public lessons in Cairo, the castle of Alamut, the truce of Saladin and Richard I, and the repairs made in Jerusalem by Baybars. Dates that sources disagree on are marked approximate.
+
 ### Jewish history from 640 to 1037 on the timeline (#695)
 The timeline gains 44 events, among them the move of the Kalonymos family to Mainz, Saadia's quarrel with the exilarch, the closing of the academy at Sura and the Khazar king's answer to Hasdai ibn Shaprut. Dates that sources disagree on are marked approximate.
 
