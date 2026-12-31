@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Admin keeps keyboard focus (#430)
+Marking an internal account or closing a message report no longer drops keyboard focus. Date ranges read 7, 30 and 90 days and 1 year, and long daily counts scroll in their own area.
+
 ### Site-wide UX audit (AUS-371 to AUS-374, #426–#429)
 - The local audit checked 69 addresses at four sizes, 306 delayed taps and 115 menus/dialogs; findings, coverage and exclusions are documented in `docs/qa/ux-audit-2026-12-31.md`. The fixes are in AUS-368.
 - Sign-in browser test repaired; sweep script available at `scripts/ux-audit-sweep.mjs`.
