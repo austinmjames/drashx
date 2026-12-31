@@ -37,7 +37,7 @@ const fixture=createServer(async(req,res)=>{
 });
 fixture.listen(Number(process.env.DRASHX_FIXTURE_API_PORT||4968),"127.0.0.1");await once(fixture,"listening");
 try{
- next=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p",String(port)],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",DRASHX_PROJECT_RESEARCH_PUBLICATION_ENABLED:"1",DRASHX_PROJECT_MAPS_ENABLED:"1",DRASHX_PROJECT_TIMELINES_ENABLED:"1",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:4968",NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture",NEXT_PUBLIC_SITE_URL:base},stdio:"inherit"});
+ next=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p",String(port)],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",DRASHX_PROJECT_RESEARCH_PUBLICATION_ENABLED:"1",DRASHX_PROJECT_MAPS_ENABLED:"1",DRASHX_PROJECT_TIMELINES_ENABLED:"1",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:"+(process.env.DRASHX_FIXTURE_API_PORT||4968),NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture",NEXT_PUBLIC_SITE_URL:base},stdio:"inherit"});
  for(let i=0;i<120;i++){try{if((await fetch(base+"/login")).ok)break;}catch{}await new Promise(r=>setTimeout(r,150));}
  browser=await chromium.launch({executablePath:process.env.DRASHX_CHROMIUM_PATH||"/tmp/chromium",args:["--no-sandbox","--disable-dev-shm-usage","--disable-gpu"]});
  const path="/published-research/"+pubMap;
