@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Compare two saved versions
+Version history can now compare any two saved versions of the same verse, commentary or article, as well as a saved version with the current wording. Issue #186, AUS-359.
+
 ### Project glossary notes and tags
 Glossary terms can carry a note and tags, and search covers terms without vowel points, translations, notes and tags. Closing the form returns the keyboard to the button that opened it, in the glossary, style guide and sources. Readers see terms without edit controls. The tool stays behind the project tools switch (AUS-336, #184).
 
