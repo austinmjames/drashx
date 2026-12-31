@@ -26,6 +26,7 @@ function session(id){
   return "base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:id,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user:makeUser(id)});
 }
 let numbering;
+let browseReligion=null; // [own religion, own denomination, project religion]
 let fixtureEdition="standard";
 let ownerPublished=false;
 let ownerBio="Synthetic private draft";
@@ -90,10 +91,10 @@ const api=createServer(async(req,res)=>{
         const row=JSON.parse(Buffer.concat(chunks));assert.equal(row.published,false);assert.equal(row.publication_consent_at,null);assert.equal(row.search_discoverable,false);
         profileWrites++;ownerBio=row.bio;ownerUpdatedAt=new Date(Date.parse(ownerUpdatedAt)+1000).toISOString();return send([{user_id:id}]);
       }
-      return send(accounts[id]?[{...profileSchemaDefaults(),avatar_look:railAvatar,show_bio_public:id===jewish,public_name:"Fixture Author",handle:id===jewish?"fixture-author":null,bio:id===jewish?ownerBio:"",status:"",religion:accounts[id],show_religion:false,denomination:"",show_denomination:false,interests:[],primary_language:"",published:id===jewish&&ownerPublished,publication_consent_at:id===jewish&&ownerPublished?"2026-01-01":null,author_url:"",organization_name:"",organization_url:"",project_titles:[],show_projects:false,image_data:null,search_discoverable:false,updated_at:ownerUpdatedAt}]:[]);
+      return send(accounts[id]?[{...profileSchemaDefaults(),avatar_look:railAvatar,show_bio_public:id===jewish,public_name:"Fixture Author",handle:id===jewish?"fixture-author":null,bio:id===jewish?ownerBio:"",status:"",religion:browseReligion?browseReligion[0]:accounts[id],show_religion:false,denomination:browseReligion?.[1]??"",show_denomination:false,interests:[],primary_language:"",published:id===jewish&&ownerPublished,publication_consent_at:id===jewish&&ownerPublished?"2026-01-01":null,author_url:"",organization_name:"",organization_url:"",project_titles:[],show_projects:false,image_data:null,search_discoverable:false,updated_at:ownerUpdatedAt}]:[]);
     }
     case "project_members": if(membershipLoadError&&id===Object.keys(accounts)[2])return send({code:"XX000",message:"Synthetic membership lookup failed"},400);return send(authorized?[{project_id:10,user_id:id,role},...(contextFixture?[{project_id:11,user_id:id,role}]:[]),...(activeResearchFixture&&id===jewish?createdFixtureProjects.map(p=>({project_id:p.id,user_id:id,role:"owner"})):[])].filter(p=>!params.has("project_id")||params.get("project_id")==="eq."+p.project_id):[]);
-    case "project_browse_traditions":return send(authorized&&activeResearchFixture?[{tradition:"judaism",projects:{slug:project.slug}},{tradition:"christianity",projects:{slug:secondProject.slug}}].filter(row=>!params.has("projects.slug")||params.get("projects.slug").includes(row.projects.slug)):authorized&&focusFixture?[{tradition:"christianity",projects:{slug:project.slug}}]:[]);
+    case "project_browse_traditions":return send(browseReligion?(browseReligion[2]?[{tradition:browseReligion[2],projects:{slug:project.slug}}]:[]):authorized&&activeResearchFixture?[{tradition:"judaism",projects:{slug:project.slug}},{tradition:"christianity",projects:{slug:secondProject.slug}}].filter(row=>!params.has("projects.slug")||params.get("projects.slug").includes(row.projects.slug)):authorized&&focusFixture?[{tradition:"christianity",projects:{slug:project.slug}}]:[]);
     case "project_maps_available": {if(!activeResearchFixture)return send(false);let raw="";for await(const chunk of req)raw+=chunk;const data=JSON.parse(raw||"{}");return send(authorized&&data.p_project!==11);}
     case "project_timelines_available":return send(activeResearchFixture&&authorized);
     case "projects": {
@@ -620,7 +621,7 @@ if(railStreamFixture){
   if(mobile)await action.tap();else{await action.focus();assert(await action.evaluate(el=>document.activeElement===el));await action.press("Enter");}
   await p.waitForURL(u=>u.pathname==="/read/sections");await p.getByRole("heading",{name:"Section reader",exact:true}).waitFor();
   await p.getByText("No section-based works are available yet.",{exact:true}).waitFor();
-  await p.getByRole("link",{name:"Back to Browse texts",exact:true}).click();await title.waitFor();
+  await p.getByRole("link",{name:"Back to Books",exact:true}).click();await title.waitFor();
   await p.goto(base+"/browse/tanakh/torah/genesis");await p.getByRole("heading",{name:"Genesis",exact:true}).waitFor();
   assert.equal(await p.getByRole("link",{name:"Works by section",exact:true}).count(),0);
   await p.getByRole("link",{name:"Genesis 1",exact:true}).waitFor();
@@ -639,6 +640,43 @@ if(railStreamFixture){
   await p.getByRole("link",{name:"Back to religions"}).click();await p.getByRole("list",{name:"Religions"}).waitFor();assert.equal(await p.getByRole("link",{name:"Verse of the day",exact:true}).filter({visible:true}).count(),0);await p.goto(base+"/research/resources");assert.equal(await p.getByRole("link",{name:/Verse of the day/}).count(),0);
   await p.goto(base+"/projects/search-fixture/commentary/genesis/1");await p.locator("[data-reader-sticky-header]").getByRole("button",{name:"Reader options",exact:true}).click();const readerOptions=p.getByRole("dialog",{name:"Reader options"});await readerOptions.waitFor();
   assert.equal(await readerOptions.getByRole("group",{name:"Layout",exact:true}).count(),width<1024?0:1);await p.keyboard.press("Escape");assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await c.close();console.log(width,"grouped project selector, authenticated header, project religion, valid layout controls PASS");
+ }
+}else if(process.argv.includes("--browse-religion")){
+ // Browse texts (#448): where it opens for each kind of reader, and that looking elsewhere is temporary.
+ const cases=[
+  [["Christianity","","judaism"],"Judaism","light","ltr",1280],
+  [["Judaism","",null],"Judaism","dark","ltr",390],
+  [["Christianity","Baptist",null],"Christianity","light","rtl",768],
+  [["Buddhism","",null],null,"dark","rtl",320],
+  [["","",null],null,"light","ltr",1280],
+  [null,null,"light","ltr",390],
+  [["Islam","Sunni",null],"Islam","light","ltr",320],[["Christianity","Latter-day Saint",null],"Latter Day Saints","dark","ltr",1280],
+ ];
+ for(const [who,opens,theme,dir,width] of cases){
+  browseReligion=who;const c=await browser.newContext({viewport:{width,height:860},hasTouch:width<1024,colorScheme:theme,reducedMotion:"reduce",serviceWorkers:"block"});
+  const writes=[];await c.route("**/*",r=>{const q=r.request();if(q.method()!=="GET"&&!q.url().includes("/_next/"))writes.push(q.method()+" "+new URL(q.url()).pathname);return new URL(q.url()).origin===base?r.continue():r.abort();});
+  if(who)await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
+  if(dir==="rtl")await c.addInitScript(()=>{document.addEventListener("DOMContentLoaded",()=>{document.documentElement.dir="rtl";});});
+  const p=await c.newPage();p.setDefaultTimeout(15000);const errors=[];p.on("pageerror",e=>errors.push(e.message));
+  const religions=p.getByRole("list",{name:"Religions"}).filter({visible:true}),collections=name=>p.getByRole("list",{name:name+" collections"}).filter({visible:true});
+  const plain=async()=>{assert.equal(await p.getByRole("navigation",{name:"Filter by religion"}).count(),0);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"no sideways scroll");};
+  const start=async()=>{if(opens){await p.getByRole("heading",{name:opens,exact:true}).filter({visible:true}).waitFor();await collections(opens).waitFor();assert.equal(await religions.count(),0);}else await religions.waitFor();await plain();};
+  await p.goto(base+"/browse");await start();await p.reload();await start();
+  if(process.env.DRASHX_NAV_SHOTS)await p.screenshot({path:`${process.env.DRASHX_NAV_SHOTS}/browse-${who?opens??"none":"guest"}-${width}.png`});
+  if(opens){
+   // One way back to the religions, then another religion, without changing any setting.
+   const back=p.getByRole("main").filter({visible:true}).getByRole("link",{name:/^Back to /}).filter({visible:true});assert.equal(await back.count(),1);assert.equal(await back.getAttribute("aria-label"),"Back to religions");const box=await back.boundingBox();assert(box.width>=44&&box.height>=44);
+   await back.click();await religions.waitFor();assert.equal(new URL(p.url()).search,"?tradition=all");await p.reload();await religions.waitFor();await p.waitForFunction(d=>(document.documentElement.dir||"ltr")===d,dir);
+   assert.deepEqual(await back.evaluateAll(all=>all.map(el=>el.getAttribute("aria-label"))),["Back to Resources"]);const now=await back.boundingBox();assert(Math.abs(now.x-box.x)<1&&Math.abs(now.y-box.y)<1,"the arrow stays in place");
+  }
+  const other=opens==="Judaism"?"Christianity":"Judaism";
+  await religions.getByRole("link",{name:other,exact:true}).click();await p.waitForURL(url=>url.pathname==="/browse/"+other.toLowerCase());await p.getByRole("heading",{name:other,exact:true}).filter({visible:true}).waitFor();await plain();
+  await p.goBack();await religions.waitFor();
+  // Direct links open what they name, at every level, for everyone.
+  for(const [path,heading] of [["/browse/judaism","Judaism"],["/browse/christianity","Christianity"],["/browse/tanakh/torah","Torah"],["/browse/tanakh/torah/genesis","Genesis"]]){await p.goto(base+path);await p.getByRole("heading",{level:1,name:heading}).filter({visible:true}).waitFor();await plain();}
+  await p.goto(base+"/browse");await start();
+  assert.deepEqual(writes.filter(w=>!w.includes("/api/")),[],"browsing changes no setting");assert.deepEqual(errors,[]);
+  await c.close();console.log(width,theme,dir,who?JSON.stringify(who):"guest","opens on",opens??"every religion","and back, refresh, direct links PASS");
  }
 }else if(process.argv.includes("--mobile-avatar")){
  const beard={...startingAvatar,hat:"fedora",beard:"bushy",mustache:"classic",glasses:"round",outfitColor:"red",background:"blue"};

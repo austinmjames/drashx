@@ -9,9 +9,6 @@ export const BROWSE_TRADITION_CHOICES = [
 export function parseBrowseTradition(value: unknown): TraditionId | null {
   return value === "judaism" || value === "christianity" ? value : null;
 }
-export function preferredBrowseTradition(projectTradition: unknown, userNaming: ReaderNaming): TraditionId | null {
-  return parseBrowseTradition(projectTradition) ?? (userNaming === "jewish" ? "judaism" : userNaming === "christian" ? "christianity" : null);
-}
 
 /** Book export inherits an explicitly chosen project religion before personal reader settings. */
 export function projectExportNaming(projectTradition: unknown, personal: ReaderNaming): ReaderNaming {

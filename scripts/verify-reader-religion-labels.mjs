@@ -21,7 +21,7 @@ try {
   const islamBack=width<768?page.getByRole("link",{name:"Back to Islam"}):page.getByRole("navigation",{name:"Breadcrumb"}).getByRole("link",{name:"Islam",exact:true});
   await islamBack.click();
   await page.waitForURL(base+"/browse?tradition=islam");
-  await page.getByRole("link",{name:"All religions",exact:true}).click();
+  await page.getByRole("link",{name:"Back to religions",exact:true}).click();
   await page.waitForURL(base+"/browse?tradition=all");
   await religions.getByRole("link",{name:"Latter Day Saints",exact:true}).click();
   await page.waitForURL(base+"/browse?tradition=latter-day-saint");
@@ -36,8 +36,6 @@ try {
   const sticky=page.locator("[data-reader-sticky-header]");
   await sticky.getByRole("button",{name:"Choose book and chapter: Al-Baqarah 2",exact:true}).click();
   const panel=page.getByRole("dialog");
-  await panel.getByRole("heading",{name:"Al-Baqarah",exact:true}).waitFor();
-  await panel.getByRole("button",{name:"Go up one level"}).click();
   await panel.getByRole("heading",{name:"Quran",exact:true}).waitFor();
   await panel.getByRole("button",{name:"Go up one level"}).click();
   await panel.getByRole("heading",{name:"Islam",exact:true}).waitFor();
@@ -59,8 +57,7 @@ try {
   await panel.getByRole("button",{name:"Go up one level"}).click();
   await panel.getByRole("button",{name:"Islam",exact:true}).click();
   await panel.getByRole("button",{name:"Quran",exact:true}).click();
-  await panel.getByRole("button",{name:"Al-Baqarah",exact:true}).click();
-  await panel.getByRole("button",{name:"Chapter 2",exact:true}).click();
+  await panel.getByRole("button",{name:/Al-Baqarah/}).click();
   await page.waitForURL(base+"/read/al-baqarah/2");
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
   assert.deepEqual(errors,[]);

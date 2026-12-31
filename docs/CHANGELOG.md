@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Browse opens on your religion, whichever it is
+(AUS-318, #448) Books already opened on the project's religion, then your own, with one way back to the others. It missed people who chose Islam, or Latter-day Saint, in their profile; it now uses the same rule as the Timeline. Looking at another religion changes no setting. No migration.
+
 ### Independent source audit for later timeline additions
 AUS-237: independently checked all 392 original book quotations for the 230 newly added events, corrected identified date and description discrepancies, and introduced separately located original factual summaries as supplementary evidence. See `docs/qa/aus-237-later-history-source-review.md`. Local only; release pending.
 
