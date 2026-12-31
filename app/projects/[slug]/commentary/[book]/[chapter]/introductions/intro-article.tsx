@@ -15,6 +15,7 @@ import { accountControlClass, accountSecondaryButtonClass } from "@/app/componen
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { StatusNotice } from "@/app/components/status-notice";
 import { showActionToast } from "@/app/components/action-toast";
+import { ReplyFormHome, ReplySlot } from "@/app/components/reply-slot";
 import { MentionTextarea } from "../mention-textarea";
 import {articleCharacterCount,LEGACY_ARTICLE_LIMIT} from "@/lib/article-length";
 import { IntroEditor } from "./intro-editor";
@@ -43,7 +44,7 @@ function NoteForm({save, parent, quote, done, targetLabel, onCancelTarget, onPen
       } catch {setError("The note could not be saved.");}
     });
   }
-  return <form onSubmit={submit} className="grid gap-2">
+  return <form onSubmit={submit} className="grid scroll-mt-20 scroll-mb-20 gap-2">
     {parent && <input type="hidden" name="parent" value={parent}/>}
     {targetLabel&&<div className="flex min-w-0 items-center gap-2 rounded-xl bg-md-surface-container px-2">
       <Reply aria-hidden="true" className="size-4 shrink-0 text-fg-secondary"/><p role="status" className="min-w-0 flex-1 wrap-anywhere text-xs text-fg-secondary">Replying to {targetLabel}</p>
@@ -74,6 +75,7 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
   const scopeId=useId();
   const [notePending,setNotePending]=useState(false);
   const notePane=useRef<HTMLElement>(null);
+  const formHome=useRef<HTMLDivElement>(null),formPlace=useRef<HTMLDivElement>(null),replyTrigger=useRef<HTMLElement|null>(null);
   const {confirm,confirmationDialog}=useActionConfirmation();
   const deleting=useRef(false);
   useEffect(()=>{
@@ -120,13 +122,14 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
   const alias=(note:Note)=>mentionAliases.find(x=>x.user_id===note.author_id)?.label??"Project member";
   const author=(note:Note)=>mentionAliases.find(x=>x.user_id===note.author_id)?.display_name??(note.author_id===me?"You":alias(note));
   const style=(note:Note)=>mentionAliases.find(x=>x.user_id===note.author_id)?.avatar_look;
-  function focusNoteComposer(){requestAnimationFrame(()=>notePane.current?.querySelector<HTMLElement>("textarea[name=body]")?.focus());}
-  function startReply(note:Note){
+  function focusNoteComposer(){requestAnimationFrame(()=>{const input=notePane.current?.querySelector<HTMLTextAreaElement>("textarea[name=body]");input?.focus({preventScroll:true});input?.form?.scrollIntoView({block:"nearest",behavior:"instant"});});}
+  function startReply(note:Note,trigger:HTMLElement){
     if(notePending||!replyAllowed(note))return;
-    setReplyTarget({id:note.id,label:alias(note)});setQuote("");setWriting(true);focusNoteComposer();
+    replyTrigger.current=trigger;setReplyTarget({id:note.id,label:alias(note)});setQuote("");setWriting(true);focusNoteComposer();
   }
-  function cancelTarget(){setReplyTarget(null);focusNoteComposer();}
-  function closeComposer(){setNotePending(false);setReplyTarget(null);setQuote("");setWriting(false);}
+  function focusReplyTrigger(){requestAnimationFrame(()=>{if(replyTrigger.current?.isConnected)replyTrigger.current.focus({preventScroll:true});});}
+  function cancelTarget(){setReplyTarget(null);focusReplyTrigger();}
+  function closeComposer(){if(replyTarget)focusReplyTrigger();setNotePending(false);setReplyTarget(null);setQuote("");setWriting(false);}
   function updateResolution(note:Note){if(!resolveNote||pending||notePending)return;const form=new FormData();form.set("note",String(note.id));form.set("resolution",note.resolved_at?"reopen":"resolve");setError("");start(async()=>{try{const result=await resolveNote(form);if(result.error)setError(result.error);else{showActionToast(note.resolved_at?"Marked as unresolved.":"Marked as resolved.");router.refresh();}}catch{setError("The resolution could not be saved.");}});}
   async function unresolve(note:Note,trigger:HTMLElement){if(await confirm(unresolveConfirmation,trigger))updateResolution(note);}
   const renderThreadNote=(note:Note,nested=false,inherited=false)=>{
@@ -139,13 +142,14 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
       <div className="flex min-w-0 items-center justify-between gap-2"><span className="min-w-0 wrap-anywhere text-xs font-medium text-fg-secondary"><ProfileAvatar style={style(note)} className="inline-flex size-6 me-2"/><IdentityCardTrigger username={alias(note)}>{author(note)}</IdentityCardTrigger></span>
         <div className="flex shrink-0 items-center">
 
-        {addNote&&!effectivelyResolved&&(threaded||note.parent_id===null)&&replyAllowed(note)&&<button type="button" aria-label={`Reply to ${alias(note)}`} title={`Reply to ${alias(note)}`} disabled={notePending} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" onClick={()=>startReply(note)}><Reply aria-hidden="true" className="size-4"/></button>}
+        {addNote&&!effectivelyResolved&&(threaded||note.parent_id===null)&&replyAllowed(note)&&<button type="button" aria-label={`Reply to ${alias(note)}`} title={`Reply to ${alias(note)}`} disabled={notePending} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" onClick={event=>startReply(note,event.currentTarget)}><Reply aria-hidden="true" className="size-4"/></button>}
         {note.resolved_at&&!inherited?<ResolvedPill button={Boolean(canResolve)} type="button" disabled={pending||notePending} onClick={event=>void unresolve(note,event.currentTarget)}/>
           :canResolve?<button type="button" aria-label="Resolve reply" title="Resolve reply" disabled={pending||notePending} className="inline-flex size-11 shrink-0 items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" onClick={()=>updateResolution(note)}><Check aria-hidden="true" className="size-4"/></button>:null}
         </div>
       </div>
       {nested&&<p className="text-xs wrap-anywhere text-fg-secondary">Reply to {parent?<IdentityCardTrigger inline username={alias(parent)}>{alias(parent)}</IdentityCardTrigger>:"unavailable reply"}</p>}
       <p className="whitespace-pre-wrap wrap-anywhere text-sm"><IdentityMentionText body={note.body} candidates={mentionAliases} stored={parseMentionTargets(note.mention_targets)??[]}/></p>
+      <ReplySlot home={formHome} form={formPlace} active={replyTarget?.id===note.id} className={nested?"":"ms-4 border-s border-border-subtle ps-3"}/>
     </div>;
   };
   return <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(17rem,0.55fr)]">
@@ -167,7 +171,7 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
       <h2 className="font-semibold">Project discussion</h2>
       <WritingScopeNotice kind="discussion" id={scopeId}/>{addNote&&<p className="text-xs text-fg-secondary">Select a passage to attach it to a note.</p>}
       {addNote && <AddAction label="New note" icon={MessageSquarePlus} className="w-fit" disabled={notePending} onPointerDown={()=>{pointerQuote.current=selectedQuote();}} onMouseDown={e=>e.preventDefault()} onClick={startNote}/>}
-      {addNote && writing && <NoteForm scopeId={scopeId} save={addNote} candidates={articleMentions?mentionAliases.filter(m=>m.user_id!==me):undefined} quote={replyTarget?undefined:quote} parent={replyTarget?.id} targetLabel={replyTarget?.label} onCancelTarget={cancelTarget} onPendingChange={setNotePending} done={closeComposer}/>}
+      {addNote && <ReplyFormHome home={formHome} form={formPlace}>{writing && <NoteForm scopeId={scopeId} save={addNote} candidates={articleMentions?mentionAliases.filter(m=>m.user_id!==me):undefined} quote={replyTarget?undefined:quote} parent={replyTarget?.id} targetLabel={replyTarget?.label} onCancelTarget={cancelTarget} onPendingChange={setNotePending} done={closeComposer}/>}</ReplyFormHome>}
       <ReplySections noun={["note","notes"]} count={notes.length-settled} resolvedCount={settled} open={<div className="grid gap-4 pt-2">{groups.map(group=><section key={group.rootId} data-article-thread-root={group.rootId} className="grid min-w-0 gap-2 rounded-xl bg-canvas p-3">
         {group.root?renderThreadNote(group.root):<p className="text-xs text-fg-secondary">Original note unavailable</p>}
         {group.replies.map(note=>renderThreadNote(note,true))}

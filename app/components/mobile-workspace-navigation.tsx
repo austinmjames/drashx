@@ -6,7 +6,7 @@ import type {Avatar} from "@/lib/avatar";
 import { ChevronRight, Ellipsis, House, LockKeyhole, LogIn, X, type LucideIcon } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { ReviewCountBadge } from "./review-count-badge";
-import { sheetSurfaceClass } from "./dialog-surface";
+import { sheetHeaderClass, sheetSurfaceClass } from "./dialog-surface";
 import { GuardedWorkspaceLink } from "./guarded-workspace-link";
 import { isResourcesPath, RESOURCES_HREF, isMarketingPath, type ProjectDestination, type ProjectNavigationGroup } from "@/lib/project-navigation";
 
@@ -56,8 +56,8 @@ export function MobileWorkspaceNavigation({primary,pathname,profileCurrent,setti
       {guest?<>{direct(reader)}{direct(research)}</>:<>{direct(research)}{direct(articles)}{direct(reader)}{direct(notifications)}</>}
       <button type="button" title={guest?"More":"Profile"} aria-label={guest?"More":"Profile"} className={tab} aria-current={moreCurrent?"page":undefined} aria-haspopup="dialog" aria-expanded={sheet==="more"} aria-controls={sheet==="more"?id:undefined} onClick={e=>open("more",e.currentTarget)}>{tabContent(guest?Ellipsis:semanticIcons.profile,guest?"More":"Profile",moreCurrent)}</button>
     </nav>
-    <dialog id={id} ref={dialog} aria-labelledby={`${id}-title`} className={sheetSurfaceClass+" max-h-[75dvh] px-3 pt-3"} onCancel={e=>{e.preventDefault();close();}} onClose={()=>setSheet(null)} onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)close();}}}>
-      <div className="flex items-center justify-between gap-2 px-2"><h2 ref={title} tabIndex={-1} id={`${id}-title`} className="text-lg font-semibold outline-none">{guest?"More":"Profile"}</h2><button type="button" aria-label="Close navigation" className="grid size-11 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" onClick={()=>close()}><X className="size-5" aria-hidden="true"/></button></div>
+    <dialog id={id} ref={dialog} aria-labelledby={`${id}-title`} className={sheetSurfaceClass+" max-h-[75dvh] px-3"} onCancel={e=>{e.preventDefault();close();}} onClose={()=>setSheet(null)} onClick={e=>{if(e.target===e.currentTarget){const r=e.currentTarget.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right)close();}}}>
+      <div className={sheetHeaderClass+" flex items-center justify-between gap-2 px-2"}><h2 ref={title} tabIndex={-1} id={`${id}-title`} className="text-lg font-semibold outline-none">{guest?"More":"Profile"}</h2><button type="button" aria-label="Close navigation" className="grid size-11 place-items-center rounded-full hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring" onClick={()=>close()}><X className="size-5" aria-hidden="true"/></button></div>
       <nav aria-label={guest?"More navigation":"Profile navigation"} className="grid gap-1">
         {sheet&&moreItems.map(({label,icon:Icon,href,current})=>href?<GuardedWorkspaceLink key={label} href={href} prefetch={false} className={row} aria-current={current?"page":undefined} onNavigate={()=>close(false)}>{label==="View profile"&&ownerAvatar?<ProfileAvatar style={ownerAvatar} className="size-7"/>:<Icon className="size-5 shrink-0" aria-hidden="true"/>}<span className="min-w-0 flex-1">{label}</span><ChevronRight className="size-4 shrink-0 text-fg-secondary rtl:rotate-180" aria-hidden="true"/></GuardedWorkspaceLink>:<button key={label} type="button" disabled aria-disabled="true" aria-label={`${label} unavailable`} className={row+" opacity-60"}><Icon className="size-5 shrink-0" aria-hidden="true"/><span className="flex-1">{label}</span><LockKeyhole className="size-4" aria-hidden="true"/></button>)}
       </nav>

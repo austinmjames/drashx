@@ -88,7 +88,7 @@ function signUp(now: boolean) {
 }
 
 /** `verified`: the published policy was confirmed for this page. Without that nothing is asked and Google is never reached. */
-export function AnalyticsConsent({ signal, member, saved, verified }: AnalyticsVisitor & { verified: boolean }) {
+export function AnalyticsConsent({ signal, member, saved, verified }: Omit<AnalyticsVisitor, "known"> & { verified: boolean }) {
   const pathname = usePathname();
   rememberPrivacySignal(signal);
   rememberAccountChoice(saved);

@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
 import { once } from "node:events";
+import { readFileSync } from "node:fs";
 import bundled from "@sparticuz/chromium";
 import { chromium } from "playwright-core";
 
@@ -18,6 +19,16 @@ const newPassword = "Fixture-replacement-761!";
 let fullName, revision, credentialChecks, passwordUpdates, nameUpdates;
 const reset = () => { fullName = "Private Reader"; revision = "2026-01-01T00:00:00.000Z"; credentialChecks = []; passwordUpdates = 0; nameUpdates = 0; };
 reset();
+// Every optional section switched on, as an administrator with connections, a block and a referral link sees it.
+const axeSource = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
+const full = process.env.DRASHX_SETTINGS_SECTIONS_ONLY === "1", person = n => "00000000-0000-4000-8000-00000000020" + n;
+const fullReplies = {
+  my_follow_management_available: true, my_follow_counts: [{ followers: 3, following: 2 }],
+  my_following_profiles: [{ followed_id: person(1), followed_at: "2026-12-01", handle: "miriam-reads", public_name: "Miriam of the Long Study Name", mutual: true }, { followed_id: person(2), followed_at: "2026-12-02", handle: null, public_name: null, mutual: false }],
+  my_account_referrals: { code: "0123456789abcdef0123456789abcdef", confirmed_referrals: 2, earned_months: 1, prompt_enabled: false },
+  my_message_settings: { audience: "followers", unread: 0 }, my_admin_access: { openReports: 2 },
+  block_management_available: true, my_blocked_profiles: [{ blocked_id: person(3), blocked_at: "2026-12-03", handle: "blocked-reader", public_name: "Blocked Reader" }],
+};
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const expires = Math.floor(Date.now() / 1000) + 3600;
 const encode = data => Buffer.from(JSON.stringify(data)).toString("base64url");
@@ -72,6 +83,7 @@ const fixture = createServer(async (req, res) => {
     if (path === "/rest/v1/legal_acceptances") {
       return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? notice.version : "2026-12-14.2" })));
     }
+    if (full && fullReplies[path.split("/rpc/")[1]] !== undefined) return send(fullReplies[path.split("/rpc/")[1]]);
     return send([]);
   } catch (error) {
     console.error(error);
@@ -103,7 +115,56 @@ try {
     executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()),
     args: bundled.args,
   });
-  for (const width of [320, 390, 1280]) {
+  if (full) for (const [width, dark, rtl] of [[320, false, false], [390, true, false], [390, false, true], [768, false, false], [1280, true, false], [1280, false, false]]) {
+    const page = await browser.newPage({ viewport: { width, height: 850 }, isMobile: width < 768, hasTouch: width < 768, colorScheme: dark ? "dark" : "light" });
+    await page.context().addCookies([{ url: base, name: "sb-127-auth-token", value: `base64-${encode(session(false))}` }]);
+    if (rtl) await page.addInitScript(() => document.addEventListener("DOMContentLoaded", () => { document.documentElement.dir = "rtl"; }));
+    const name = `${width}${dark ? "-dark" : ""}${rtl ? "-rtl" : ""}`, shots = process.env.DRASHX_NAV_SHOTS;
+    const check = async what => {
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, `${what} fits at ${name}`);
+      await page.evaluate(axeSource);
+      const found = await page.evaluate(() => window.axe.run(document.querySelector("main"), { runOnly: ["wcag2a", "wcag2aa"] }));
+      assert.deepEqual(found.violations.map(item => item.id + " " + item.nodes[0].html), [], `${what} at ${name}`);
+      if (shots) await page.screenshot({ path: `${shots}/${what}-${name}.png`, fullPage: true });
+    };
+    await page.goto(base + "/settings?section=account&saved=1#account");
+    const tabs = page.getByRole("tablist", { name: "Settings sections" }), panel = title => page.getByRole("tabpanel", { name: title, exact: true });
+    const logOut = page.getByRole("main").getByRole("button", { name: "Log out", exact: true });
+    await panel("Account").getByText("3 followers · 2 following").waitFor();
+    await panel("Account").getByText("2 confirmed · 1 month earned").waitFor();
+    await panel("Account").getByRole("link", { name: /^Admin\s*2 open reports$/ }).waitFor();
+    assert.equal(await panel("Account").getByText("0123456789abcdef0123456789abcdef").count(), 0);
+    assert.equal(await panel("Account").getByRole("textbox").count(), 0);
+    await panel("Account").getByRole("button", { name: "Copy referral link", exact: true }).waitFor();
+    assert.equal(await panel("Account").getByRole("button", { name: /^Unfollow / }).count(), 2);
+    await page.waitForTimeout(800);
+    await check("account");
+    const signOutAt = width >= 1024 ? (await logOut.boundingBox()).y : null;
+    for (const [title, id, row] of [["Security", "security", "Blocked accounts"], ["Help", "help", "Keyboard shortcuts"], ["Legal", "legal", "Request account deletion"]]) {
+      // By keyboard once, by pointer otherwise.
+      if (id === "security") { await tabs.getByRole("tab", { name: "Account" }).focus(); await page.keyboard.press(width >= 1024 ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight"); }
+      else await tabs.getByRole("tab", { name: title }).click();
+      await panel(title).getByText(row, { exact: true }).waitFor();
+      const address = new URL(page.url());
+      assert.equal(address.search + address.hash, `?section=${id}`);
+      if (signOutAt !== null) assert.ok(Math.abs((await logOut.boundingBox()).y - signOutAt) < 1, `Log out stays in place on ${title}`);
+      await check(id);
+      await page.reload();
+      await panel(title).getByText(row, { exact: true }).waitFor();
+      assert.equal(await tabs.getByRole("tab", { name: title }).getAttribute("aria-selected"), "true");
+      await page.waitForTimeout(600);
+    }
+    await panel("Legal").getByRole("link", { name: "Request account deletion", exact: true }).click();
+    await page.getByRole("heading", { name: "Request account and data deletion", level: 1 }).waitFor();
+    await page.goBack();
+    await panel("Legal").getByText("Request account deletion", { exact: true }).waitFor();
+    if (!rtl) for (const path of ["/help/user-guide", "/help/keyboard-shortcuts", "/help/data-deletion", "/legal/terms"]) {
+      await page.goto(base + path); await page.waitForTimeout(500); await check(path.slice(1).replace("/", "-"));
+    }
+    await page.close();
+    console.log(`Settings sections, addresses, reload, steady Log out and subpages passed at ${name}.`);
+  }
+  if (!full) for (const width of [320, 390, 1280]) {
     reset();
     const page = await browser.newPage({ viewport: { width, height: 850 }, isMobile: width < 768, hasTouch: width < 768 });
     await page.context().addCookies([{ url: base, name: "sb-127-auth-token", value: `base64-${encode(session(false))}` }]);

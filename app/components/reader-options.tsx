@@ -156,7 +156,7 @@ function ReaderOptions({ chapter, project,section,inline=false,active=true }: { 
       )}
       {open && !phone && (
         <div ref={panelRef} id={panelId} role="dialog" aria-modal="true" aria-labelledby={titleId} data-reader-options
-          className="absolute end-0 z-40 mt-2 flex max-h-[min(40rem,calc(100dvh-9rem))] w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl bg-md-dialog text-fg-primary shadow-lg ring-1 ring-border-subtle">
+          className="absolute end-0 z-40 mt-2 flex max-h-[min(40rem,calc(100dvh-12.5rem))] w-[min(22rem,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl bg-md-dialog text-fg-primary shadow-lg ring-1 ring-border-subtle">
           <div className="flex shrink-0 items-center gap-2 px-4 pt-2">
             <h2 ref={titleRef} id={titleId} tabIndex={-1} className="min-w-0 flex-1 text-lg font-semibold outline-none">Reader options</h2>
             <button type="button" className={`${control} -me-2`} aria-label="Close options" title="Close options" onClick={close}>
