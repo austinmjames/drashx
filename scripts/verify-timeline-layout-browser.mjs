@@ -71,7 +71,7 @@ try{
   // Dates are separate from calendar. Counts concern the complete filtered
   // inventory, not just the mounted page. Named events remain searchable.
   const traditional=line.locator("#event-birth-of-david"),historical=line.locator("#event-birth-of-david-historical");
-  const lookup=line.getByRole("searchbox",{name:"Find an event or year"}),ask=async text=>{await lookup.fill(text);await lookup.press("Enter");};
+  const lookup=line.getByRole("searchbox",{name:"Find an event or year"}),ask=async text=>{await lookup.fill(text);await lookup.press("Enter");await page.waitForFunction(()=>!document.querySelector("section[aria-label='Biblical timeline'][aria-busy]"));};
   const total=async()=>Number((await line.locator(":scope > p[role=status]").innerText()).split(" ")[0]);
   const chooseDates=async value=>{await filter.click();await filterDialog.waitFor();await selectMenuValue(filterDialog.getByRole("combobox",{name:"Dates",exact:true}),value);await page.keyboard.press("Escape");await filterDialog.waitFor({state:"detached"});};
   const bothCount=await total();assert(bothCount>1000);
@@ -147,6 +147,7 @@ try{
   await search.fill("Saladin takes Jerusalem");await search.press("Enter");
   const saladin=line.locator("#event-saladin-takes-jerusalem");await saladin.waitFor();
   await saladin.getByRole("button",{name:"Saladin takes Jerusalem",exact:true}).click();
+  await saladin.getByRole("button",{name:"Sources for Saladin takes Jerusalem"}).waitFor();
   assert.equal(await saladin.locator("[data-timeline-long-description]").count(),0,"unsubstantiated longer details remain withheld");
   await search.fill("70 CE");await search.press("Enter");await line.getByText("Closest to 70 CE: Destruction of the Second Temple, 70 CE",{exact:true}).waitFor();
   await page.waitForFunction(()=>document.activeElement?.matches("li[aria-current]"));assert.equal(await ordered.locator(":scope > li").count(),64);
