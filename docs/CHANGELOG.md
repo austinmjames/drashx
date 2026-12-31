@@ -4,6 +4,12 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Replace your own edits from an import, and undo earlier imports (#444)
+- When a row in an imported translation differs from one you saved yourself, the review shows the two side by side. Select **Replace my edit**, or replace all of them. Other people's translations and any with footnotes are never replaced.
+- A corrected file can keep its source IDs.
+- **Past imports** lists your last 20, and each can be undone. Undo puts replaced wording back.
+- Needs migration `20261231132000`. Importing itself is still switched off.
+
 ### Loading screens match their pages
 Settings, Notifications, Articles and Export now show their title at once and keep the same frame and columns while they load. Project pages no longer wait for a second membership check before drawing.
 
