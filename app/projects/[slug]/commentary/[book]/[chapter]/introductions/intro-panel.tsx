@@ -1,4 +1,5 @@
 "use client";
+import { actionButtonClass } from "@/app/components/action-button";
 import { segmentClass, segmentTrackClass } from "@/app/components/segment-class";
 import {semanticIcons} from "@/app/components/semantic-icons";
 import { AddActionLink } from "@/app/components/action-button";
@@ -14,7 +15,7 @@ import type { IntroductionTab } from "@/lib/introduction-scope";
 
 export type IntroPanelTab = IntroductionTab & { entries:{key:string; title:string; add:string; articles:{id:number; title:string; href:string; preview:string}[]}[] };
 type Move = (id:number, delta:-1|1|null,target:number|null)=>Promise<{error?:string}>;
-const arrowClass="inline-flex size-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-focus-ring hover:bg-md-surface-high disabled:cursor-wait disabled:opacity-50";
+const arrowClass=actionButtonClass("quiet", true);
 
 const menuItem="inline-flex min-h-11 items-center gap-2 rounded-xl px-3 text-start text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:cursor-wait disabled:opacity-50";
 

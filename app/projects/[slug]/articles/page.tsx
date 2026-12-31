@@ -1,9 +1,7 @@
-import { DisclosureSummary } from "@/app/components/disclosure-summary";
 import { pageFrame } from "@/app/components/page-frame";
 import { pageTitleClass, PageHeader } from "@/app/components/page-header";
 import { PageLoading } from "@/app/components/page-loading";
 import { actionButtonClass, AddActionLink } from "@/app/components/action-button";
-import { FootnoteText } from "@/app/components/footnote-text";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { FilePlus2, FileUp, Pencil } from "lucide-react";
@@ -13,6 +11,7 @@ import { PageBackChevron, pageBackControlClass, pageBackTitleRowClass } from "@/
 import { managerArticleId, articleScopeLabel, projectArticlesHref } from "@/lib/article-manager";
 import { introFootnotes, type IntroNode } from "@/lib/chapter-intro-document";
 import { commentaryDocument } from "@/lib/commentary-document";
+import { ArticleFootnotes } from "../commentary/[book]/[chapter]/introductions/article-footnotes";
 import { ArticleProse } from "../commentary/[book]/[chapter]/introductions/article-prose";
 import { introHref, type Article } from "../commentary/[book]/[chapter]/introductions/data";
 import { managerContext, managerList, managerEditorHref } from "./manager-data";
@@ -74,8 +73,8 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
               <p className="mb-3 text-xs text-fg-secondary">{articleScopeLabel(selected,listing.books)}</p>
               {detail?.error||!doc?<StatusNotice tone="warning">This article could not be previewed.</StatusNotice>:
                 <article className="min-w-0 space-y-3 leading-relaxed [overflow-wrap:anywhere]">
-                  <ArticleProse node={doc}/>
-                  {footnotes.length>0&&<details><DisclosureSummary>Footnotes ({footnotes.length})</DisclosureSummary><ol className="mt-2 grid gap-2">{footnotes.map(note=><li key={note.number} className="whitespace-pre-wrap text-sm"><span className="me-2 font-mono">{`{${note.number}}`}</span><FootnoteText body={note.body}/></li>)}</ol></details>}
+                  <ArticleProse node={doc} project={slug} notes/>
+                  <ArticleFootnotes notes={footnotes}/>
                 </article>}
             </>}
         </section>
@@ -84,5 +83,5 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
 }
 
 export default function Page(props:Parameters<typeof ArticleManager>[0]){
-  return <Suspense fallback={<PageLoading title="Articles" shape="split" />}><ArticleManager {...props}/></Suspense>;
+  return <Suspense fallback={<PageLoading title="Articles" shape="articles" />}><ArticleManager {...props}/></Suspense>;
 }

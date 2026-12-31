@@ -8,11 +8,11 @@ export const GLOSSARY_CASE_RULES = ["exact", "ignore", "match-source"] as const;
 // exact: the term matches only in this exact case. ignore: case-insensitive match, translation as
 // written. match-source: case-insensitive match, translation capitalization follows the source.
 export type GlossaryCaseRule = (typeof GLOSSARY_CASE_RULES)[number];
-export type GlossaryEntryInput = { id: string; term: string; translation: string; locale?: string; context?: string; caseRule?: GlossaryCaseRule };
-export type GlossaryEntry = { id: string; term: string; translation: string; locale: string; context: string | null; caseRule: GlossaryCaseRule };
+export type GlossaryEntryInput = { id: string; term: string; translation: string; locale?: string; context?: string; caseRule?: GlossaryCaseRule; note?: string; tags?: string[] };
+export type GlossaryEntry = { id: string; term: string; translation: string; locale: string; context: string | null; caseRule: GlossaryCaseRule; /** Left out when empty. */ note?: string; tags?: string[] };
 export type GlossaryIssueCode =
   | "invalid-entry" | "invalid-id" | "duplicate-id" | "invalid-term" | "invalid-translation" | "invalid-locale" | "invalid-context"
-  | "invalid-case-rule" | "duplicate-entry" | "conflicting-entry" | "too-many-entries";
+  | "invalid-note" | "invalid-tags" | "invalid-case-rule" | "duplicate-entry" | "conflicting-entry" | "too-many-entries";
 export type GlossaryIssue = { index: number; code: GlossaryIssueCode };
 export type GlossaryValidation = { entries: GlossaryEntry[]; issues: GlossaryIssue[] };
 
@@ -22,6 +22,8 @@ const MAX_TERM = 200;
 const MAX_TRANSLATION = 500;
 const MAX_CONTEXT = 200;
 const MAX_LOCALE = 35;
+export const GLOSSARY_NOTE_LIMIT = 2000;
+export const GLOSSARY_TAG_LIMITS = { count: 10, length: 40 } as const;
 // C0/C1 controls (tab, newline and carriage return count as whitespace), line/paragraph separators, bidi embeddings, overrides and isolates, BOM.
 const FORBIDDEN = /[\u0000-\u0008\u000B\u000c\u000e-\u001f\u007F-\u009f\u2028\u2029\u202A-\u202E\u2066-\u2069\uFEFF]/u;
 const ID = /^[a-z0-9][a-z0-9-]{0,63}$/u;
@@ -33,6 +35,28 @@ function text(value: unknown, max: number): string | null {
   // An empty result is returned as "" and refused by the caller, like any other falsy value.
   return Array.from(clean).length > max ? null : clean;
 }
+
+// A note keeps its line breaks and is otherwise stored as written.
+function noteText(value: unknown): string | null {
+  if (value === undefined || value === null) return "";
+  if (typeof value !== "string" || FORBIDDEN.test(value)) return null;
+  const clean = value.normalize("NFC").replace(/\r\n?/gu, "\n").trim();
+  return Array.from(clean).length > GLOSSARY_NOTE_LIMIT ? null : clean;
+}
+// Tags are short labels. The same tag in other capitals is one tag, and the first spelling stays.
+function tagList(value: unknown): string[] | null {
+  if (value === undefined || value === null) return [];
+  if (!Array.isArray(value) || value.length > 100) return null;
+  const tags = new Map<string, string>();
+  for (const item of value) {
+    const tag = text(item, GLOSSARY_TAG_LIMITS.length);
+    if (tag === null) return null;
+    if (tag && !tags.has(tag.toLowerCase())) tags.set(tag.toLowerCase(), tag);
+  }
+  return tags.size > GLOSSARY_TAG_LIMITS.count ? null : [...tags.values()];
+}
+/** Tags as a person types them, in any script's comma. */
+export const splitTags = (typed: string) => typed.split(/[,،、\n]/u).map(tag => tag.trim()).filter(Boolean);
 
 function locale(value: unknown): string | null {
   if (value === undefined || value === null) return NEUTRAL_LOCALE;
@@ -74,9 +98,12 @@ export function validateGlossaryEntries(input: unknown): GlossaryValidation {
     if (r.context !== undefined && r.context !== null && !context) bad("invalid-context");
     const caseRule = r.caseRule === undefined ? "ignore" : r.caseRule;
     if (typeof caseRule !== "string" || !caseRules.has(caseRule)) bad("invalid-case-rule");
+    const note = noteText(r.note), tags = tagList(r.tags);
+    if (note === null) bad("invalid-note");
+    if (tags === null) bad("invalid-tags");
     if (issues.length > before) return;
 
-    const entry: GlossaryEntry = { id: id!, term: term!, translation: translation!, locale: loc!, context, caseRule: caseRule as GlossaryCaseRule };
+    const entry: GlossaryEntry = { id: id!, term: term!, translation: translation!, locale: loc!, context, caseRule: caseRule as GlossaryCaseRule, ...(note ? { note } : {}), ...(tags?.length ? { tags } : {}) };
     const existing = seen.get(identity(entry));
     if (existing) { bad(existing.translation === entry.translation ? "duplicate-entry" : "conflicting-entry"); return; }
     seen.set(identity(entry), entry); ids.add(entry.id); entries.push(entry);

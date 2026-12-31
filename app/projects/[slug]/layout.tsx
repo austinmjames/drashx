@@ -1,26 +1,8 @@
 import { Suspense, type ReactNode } from "react";
 import { FeedbackPrompt } from "@/app/components/feedback-prompt";
-import { Skeleton } from "@/app/components/skeleton";
-import { currentUser } from "@/lib/supabase/server";
-import { loadProjectMembership } from "@/lib/project-membership";
 
-export default function ProjectLayout({ params, children }: {
-  params:Promise<{slug:string}>; children:ReactNode;
-}) {
-  return <Suspense fallback={<div aria-busy="true" className="mx-auto grid min-w-0 w-full max-w-6xl gap-4 p-5"><Skeleton className="h-11 w-48"/><Skeleton className="h-44 w-full"/></div>}>
-    <AuthorizedProjectNavigation params={params}>{children}</AuthorizedProjectNavigation>
-  </Suspense>;
-}
-
-async function AuthorizedProjectNavigation({params,children}:{
-  params:Promise<{slug:string}>; children:ReactNode;
-}) {
-  const [{slug},{supabase,user}] = await Promise.all([params,currentUser()]);
-  const bare = () => <div className="flex min-w-0 flex-1 flex-col">{children}</div>;
-  if (!supabase || !user) return bare();
-  const {data:project} = await supabase.from("projects").select("id,slug").eq("slug",slug).maybeSingle();
-  if (!project) return bare();
-  const {membership} = await loadProjectMembership(supabase,project.id,user.id);
-  if (!membership) return bare();
-  return <div className="dx-project-layout flex w-full min-w-0 flex-1 flex-col">{children}<Suspense fallback={null}><FeedbackPrompt/></Suspense></div>;
+/** Every page checks its own access and draws its own loading state, so nothing here waits.
+ * The attribute keeps the side rail's place in globals.css until the rail arrives. */
+export default function ProjectLayout({ children }: { children:ReactNode }) {
+  return <div data-dx-project-page className="flex w-full min-w-0 flex-1 flex-col">{children}<Suspense fallback={null}><FeedbackPrompt/></Suspense></div>;
 }

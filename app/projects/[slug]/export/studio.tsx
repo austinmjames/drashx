@@ -19,7 +19,7 @@ import type { BookChoiceNode } from "@/app/projects/new/project-book-taxonomy";
 import { ExportArticleSelection } from "./article-selection";
 import type { ExportArticle } from "@/lib/export-article-selection";
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowDown, BookOpen, ChevronDown, Download, Eye, FileText, Languages, LibraryBig, ListTree, PanelsTopLeft, Check, UsersRound, type LucideIcon } from "lucide-react";
+import { ArrowDown, BookOpen, ChevronDown, Download, ExternalLink, Eye, FileText, Languages, LibraryBig, ListTree, PanelsTopLeft, Check, UsersRound, type LucideIcon } from "lucide-react";
 import { accountButtonClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { ParagraphStyles } from "./paragraph-styles";
 import { Segmented } from "@/app/components/segmented";
@@ -414,7 +414,11 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           {preview.notices.map(notice=><p key={notice} className="text-fg-secondary">{notice}</p>)}
           <ExportOutline endpoint={endpoint} settings={preview.settings}/>
           {preview.url && <>
-            <a className={`${button} w-fit`} href={preview.url} onClick={workFinished} download={preview.filename ?? (preview.warning ? "drashx-print.pdf" : "drashx-kdp-hardcover.pdf")}><Download size={16} aria-hidden/>{preview.warning ? "Download standard PDF" : "Download KDP hardcover PDF"}</a>
+            <div className="flex flex-wrap gap-2">
+              <a className={`${button} w-fit`} href={preview.url} onClick={workFinished} download={preview.filename ?? (preview.warning ? "drashx-print.pdf" : "drashx-kdp-hardcover.pdf")}><Download size={16} aria-hidden/>{preview.warning ? "Download standard PDF" : "Download KDP hardcover PDF"}</a>
+              {/* Phones have no inline preview: the same finished file opens in the browser's own viewer. */}
+              <a className={`${button} w-fit md:hidden`} href={preview.url} target="_blank" rel="noopener"><ExternalLink size={16} aria-hidden/>Open PDF</a>
+            </div>
             <iframe src={preview.url} className="hidden h-[62vh] w-full rounded-xl border border-border-control md:block" title={preview.warning ? "Standard PDF preview" : "KDP hardcover print preview"}/>
           </>}
         </div>}

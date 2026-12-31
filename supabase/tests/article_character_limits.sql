@@ -82,4 +82,22 @@ begin
  exception when sqlstate '22023' then null;end;
 end$$;
 reset role;
+-- #285 references: their words are the article's words, and nothing else gets in.
+do $$declare ref jsonb; doc jsonb;begin
+ ref:='{"type":"articleReference","attrs":{"articleId":7,"label":"Creation overview"}}';
+ doc:=jsonb_build_object('type','doc','content',jsonb_build_array(jsonb_build_object('type','paragraph','content',jsonb_build_array('{"type":"text","text":"See "}'::jsonb,ref))));
+ if private.article_doc_text(doc,'',0)<>'See Creation overview' then raise exception 'reference text';end if;
+ if private.article_text_trim(private.article_doc_text(private.portable_doc(doc),'',0))<>'See Creation overview' then raise exception 'copied reference text';end if;
+ if private.article_doc_text(jsonb_set(ref,'{attrs,articleId}','9007199254740991'::jsonb),'paragraph',0)<>'Creation overview' then raise exception 'safe ID rejected';end if;
+ for ref in select v from (values
+  ('{"type":"articleReference","attrs":{"articleId":9007199254740992,"label":"a"}}'::jsonb),
+  ('{"type":"articleReference"}'::jsonb),('{"type":"articleReference","attrs":{"articleId":"7","label":"a"}}'),('{"type":"articleReference","attrs":{"articleId":0,"label":"a"}}'),
+  ('{"type":"articleReference","attrs":{"articleId":1.5,"label":"a"}}'),('{"type":"articleReference","attrs":{"articleId":7,"label":" "}}'),('{"type":"articleReference","attrs":{"articleId":7}}'),
+  (jsonb_build_object('type','articleReference','attrs',jsonb_build_object('articleId',7,'label',repeat('a',201)))),
+  ('{"type":"articleReference","attrs":{"articleId":7,"label":"a"},"content":[]}')) x(v) loop
+  begin
+   perform private.article_doc_text(ref,'paragraph',0);raise exception 'reference accepted %',ref using errcode='P0001';
+  exception when sqlstate '22023' then null;end;
+ end loop;
+end$$;
 rollback;

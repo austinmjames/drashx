@@ -1,3 +1,4 @@
+import { readdirSync, readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import {createElement} from "react";
 import {renderToStaticMarkup} from "react-dom/server";
@@ -26,4 +27,11 @@ assert(!actionButtonClass("tonal").split(" ").some(name=>/^(?:before:)?bg-md-sec
 assert.match(actionButtonClass("primary"),/before:bg-md-primary text-md-on-primary/);
 assert.equal(accountButtonClass,actionButtonClass("primary"));assert.equal(accountSecondaryButtonClass,actionButtonClass("tonal"));
 assert(authenticationButtonClass.includes("min-h-12")&&!authenticationButtonClass.includes("min-h-11"));
+// Secondary buttons take their fill, hover and focus from the shared class (#565). The gray fill marks a chosen state only.
+for(const file of readdirSync("app",{recursive:true,encoding:"utf8"}).filter(name=>name.endsWith(".tsx"))){
+ for(const [text] of readFileSync(`app/${file}`,"utf8").matchAll(/"[^"\n]*"|'[^'\n]*'|`[^`]*`/gu)){
+  if(/(?<!\S)hover:bg-md-secondary-container/u.test(text))assert.fail(`${file}: use actionButtonClass for this hover`);
+  if(/min-h-11/u.test(text)&&/rounded-full/u.test(text))assert.ok(!/(?<!\S)bg-md-secondary-container/u.test(text),`${file}: a secondary button uses actionButtonClass`);
+ }
+}
 console.log("Shared AddAction button/link semantics, explicit icon names, disabled/focus targets, four semantic variants and 48px auth exception PASS");

@@ -1,8 +1,7 @@
 "use server";
 import { nestedRepliesAvailable } from "@/lib/reply-thread-feature";
 import { parseMentionTargets, mentionsInBody, validReviewId } from "@/lib/personal-review";
-import { parseArticleReference } from "@/lib/article-reference";
-import type { CommentaryNode } from "@/lib/commentary-document";
+import { refreshArticleReferences } from "@/lib/article-reference-check";
 import { definiteCommentaryRejection } from "@/lib/commentary-save-outcome";
 import { parseCommentaryPlacement } from "@/lib/commentary-placement";
 import {translationDraftAvailable} from "@/lib/translation-draft-feature";
@@ -201,27 +200,10 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
       if (!value || !["lemma", "note", "callout"].includes(style) || (style === "callout" && !title) || title.length > 200) {
         return error("Enter commentary text. Callouts also need a title.");
       }
-      const references: NonNullable<CommentaryNode["attrs"]>[] = [];
-      function collect(node: CommentaryNode) {
-        if (node.type === "articleReference" && node.attrs) references.push(node.attrs);
-        node.content?.forEach(collect);
-      }
-      collect(value.document);
-      if (references.length) {
-        const ids = [...new Set(references.map(item => item.articleId))];
-        if (ids.length > 50 || references.length > 100) return error("Use no more than 50 different article references in one note.");
-        const { data: validArticles, error: lookupError } = await supabase.from("chapter_intro_articles").select("id,title")
-          .eq("project_id", project.id).in("id", ids);
-        if (lookupError || validArticles?.length !== ids.length) return error("An article reference is no longer available in this project. Remove it and try again.");
-        const names = new Map(validArticles.map(row => [row.id, row.title?.trim() || "Untitled article"]));
-        for (const reference of references) {
-          const checked = parseArticleReference({ articleId: reference.articleId, label: names.get(reference.articleId) });
-          if (!checked) return error("Choose a valid project article.");
-          reference.label = checked.label;
-        }
-        value = normalizeStudioDocument(JSON.stringify(value.document));
-        if (!value) return error("Check the article references in this note.");
-      }
+      const wrongReference = await refreshArticleReferences(supabase, project.id, value.document, "note");
+      if (wrongReference) return error(wrongReference);
+      value = normalizeStudioDocument(JSON.stringify(value.document));
+      if (!value) return error("Check the article references in this note.");
       let end: number | null = null;
       if (field("end")) {
         const endNumber = Number(field("end"));

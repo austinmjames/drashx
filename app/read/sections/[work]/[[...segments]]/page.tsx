@@ -1,3 +1,4 @@
+import { actionButtonClass } from "@/app/components/action-button";
 import { pageFrame } from "@/app/components/page-frame";
 import { publicMetadata, unavailablePublicMetadata } from "@/lib/public-page-metadata";
 import { readSectionMetadata } from "@/lib/section-reader";
@@ -91,7 +92,7 @@ async function WorkSection({params,searchParams}: {params: Promise<Params>; sear
           })}
         </article>
       ) : result.node && !result.children.length ? <p>No text has been added to this section yet.</p> : null}
-      {canTranslate&&<div className="flex flex-wrap items-center gap-2">{active?.project.canTranslate&&<Link href={sectionProjectHref(active.project.slug,work,segments)} className="inline-flex min-h-11 w-fit items-center rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container">Translate in {active.project.title}</Link>}<Link href={sectionProjectCreationHref(work,segments)} className="inline-flex min-h-11 w-fit items-center rounded-full bg-md-secondary-container px-4 text-sm font-medium text-md-on-secondary-container">Start a translation project</Link></div>}
+      {canTranslate&&<div className="flex flex-wrap items-center gap-2">{active?.project.canTranslate&&<Link href={sectionProjectHref(active.project.slug,work,segments)} className={actionButtonClass("tonal")}>Translate in {active.project.title}</Link>}<Link href={sectionProjectCreationHref(work,segments)} className={actionButtonClass("tonal")}>Start a translation project</Link></div>}
       {result.children.length > 0 && (
         <section aria-labelledby="nested-sections">
           <h2 id="nested-sections" className="mb-2 text-xl font-semibold">{isQuran?(result.childTexts?"Ayahs":"Surahs"):"Sections"}</h2>
