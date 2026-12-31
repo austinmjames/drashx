@@ -3,7 +3,7 @@
 import { measureSkeletonPlace, RouteSkeleton, type SkeletonPlace } from "./route-skeleton";
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useRef, useState, useTransition, type ReactNode } from "react";
-import { showActionToast } from "./action-toast";
+import { showActionToast, withdrawActionToast } from "./action-toast";
 import { onNavigationStart } from "@/lib/navigation-start";
 
 type RouteOptions = { replace?: boolean; scroll?: boolean; inlineFeedback?: boolean; /** The pressed control, so only the part it changes is drawn as loading. */ trigger?: Element | null };
@@ -35,6 +35,31 @@ export function RouteFeedbackProvider({children}:{children:ReactNode}) {
   const [transitionPending,start]=useTransition();
   const requested=useRef<RouteIntent|null>(null);
   const [intent,setIntent]=useState<RouteIntent|null>(null);
+  // The one opening that ran out of time, and the notice offering it again. It
+  // belongs to the page it was asked from: once the reader goes anywhere else,
+  // goes back, or the page arrives late, the offer is withdrawn.
+  const stuck=useRef<{intent:RouteIntent;at:string;notice:number|null;watch?:ReturnType<typeof setInterval>}|null>(null);
+  const forgetStuck=useCallback(()=>{
+    const old=stuck.current;if(!old)return;
+    stuck.current=null;clearInterval(old.watch);withdrawActionToast(old.notice);
+  },[]);
+  const offerAgain=useCallback((failed:RouteIntent)=>{
+    forgetStuck();
+    const offer:NonNullable<typeof stuck.current>={intent:failed,at:location.href,notice:null};
+    stuck.current=offer;
+    // A full page load: asking the same waiting router again would only wait again.
+    offer.notice=showActionToast("This page is taking longer than expected.","error",{action:{label:"Try again",onClick:()=>{
+      const current=stuck.current===offer&&location.href===offer.at&&!requested.current;
+      if(stuck.current===offer)forgetStuck();
+      if(!current)return;
+      if(offer.at===failed.href)location.reload();else location.assign(failed.href);
+    }}});
+    offer.watch=setInterval(()=>{if(location.href!==offer.at||offer.at===failed.href&&destinationContentReady())forgetStuck();},200);
+  },[forgetStuck]);
+  useEffect(()=>{
+    window.addEventListener("popstate",forgetStuck);
+    return()=>{window.removeEventListener("popstate",forgetStuck);forgetStuck();};
+  },[forgetStuck]);
   const [skeleton,setSkeleton]=useState<{intent:RouteIntent;place:SkeletonPlace}|null>(null);
   // A short operation needs no placeholder. Delay only presentation, never the
   // router request or the immediate selected/pending affordance. A newer
@@ -52,8 +77,7 @@ export function RouteFeedbackProvider({children}:{children:ReactNode}) {
       const now=performance.now();
       if(now-intent.started>(intent.plain?longestPlainWaitMs:longestWaitMs)){
         requested.current=null;setIntent(null);
-        // A full page load: asking the same waiting router again would only wait again.
-        if(!intent.plain)showActionToast("This page is taking longer than expected.","error",{action:{label:"Try again",onClick:()=>{if(location.href===intent.href)location.reload();else location.assign(intent.href);}}});
+        if(!intent.plain)offerAgain(intent);
         return;
       }
       // A URL commit by itself is not completion: the reader or project page
@@ -72,19 +96,21 @@ export function RouteFeedbackProvider({children}:{children:ReactNode}) {
     const cancel=()=>{if(requested.current===intent){requested.current=null;setIntent(null);}};
     window.addEventListener("popstate",cancel);
     return()=>{clearTimeout(timer);window.removeEventListener("popstate",cancel);};
-  },[intent,transitionPending]);
+  },[intent,transitionPending,offerAgain]);
   useEffect(()=>onNavigationStart(url=>{
     const target=new URL(url,location.href);
     // Links that report here themselves are already under way, and a change within the page has its own feedback.
     if(target.origin!==location.origin||target.pathname===location.pathname||requested.current?.href===target.href)return;
+    forgetStuck();
     const next={target:target.pathname+target.search+target.hash,href:target.href,origin:location.href,started:performance.now(),trigger:null,plain:true};
     requested.current=next;setIntent(next);
-  }),[]);
+  }),[forgetStuck]);
   const navigate=useCallback((href:string, options:RouteOptions={})=>{
     const target=new URL(href,location.href);
     if(target.origin!==location.origin)return false;
     const path=target.pathname+target.search+target.hash;
     if(requested.current?.href===target.href)return false;
+    forgetStuck();
     // Same-document anchors have no asynchronous page transition.
     if(target.pathname===location.pathname&&target.search===location.search){
       try{router[options.replace?"replace":"push"](path,{scroll:options.scroll});return true;}
@@ -100,7 +126,7 @@ export function RouteFeedbackProvider({children}:{children:ReactNode}) {
       }
     });
     return true;
-  },[router]);
+  },[router,forgetStuck]);
   const wait=skeleton&&skeleton.intent===intent?skeleton:null;
   return <RouteFeedbackContext.Provider value={{navigate,pending:!!intent,target:intent?.target??null}}>
     {children}
