@@ -8,6 +8,7 @@ insert into auth.users(id,email,email_confirmed_at) values
  ('28400000-0000-4000-8000-000000000003','published-fixture-outsider@example.invalid',now());
 insert into public.legal_acceptances(user_id,slug,version) select u.id,d.slug,d.version from auth.users u cross join
  (select distinct on(slug) slug,version from public.legal_documents where requires_acceptance order by slug,published_at desc,version desc)d where u.id::text like '28400000-%';
+insert into private.site_admins(user_id) values('28400000-0000-4000-8000-000000000002');
 insert into public.projects(slug,title,description,owner_id,created_at)
  select 'book-contract-fixture-'||i,'Book fixture '||i,'Fixture only','28400000-0000-4000-8000-000000000001','2026-12-15T12:00:00Z'::timestamptz from generate_series(1,6)i;
 select set_config('drashx.book.p'||i,(select id::text from public.projects where slug='book-contract-fixture-'||i),true) from generate_series(1,6)i;
@@ -33,8 +34,8 @@ do $$begin
  or has_table_privilege('authenticated','private.published_book_controls','UPDATE')
  or has_function_privilege('anon','public.my_published_book(bigint)','EXECUTE')
  or has_function_privilege('anon','public.set_my_published_book(bigint,bigint,boolean,text,text,text,text,boolean)','EXECUTE')
- or has_function_privilege('authenticated','private.review_published_book(bigint,bigint,boolean,text)','EXECUTE')
- or has_function_privilege('service_role','private.review_published_book(bigint,bigint,boolean,text)','EXECUTE')
+ or has_function_privilege('authenticated','private.review_published_book(bigint,bigint,text,text,jsonb,text,uuid)','EXECUTE')
+ or has_function_privilege('service_role','private.review_published_book(bigint,bigint,text,text,jsonb,text,uuid)','EXECUTE')
  then raise exception 'default state/canonical SQL URL/ACL';end if;
 end $$;
 set local role authenticated;
@@ -72,7 +73,7 @@ do $$begin
 end $$;
 reset role;
 do $$declare p bigint:=current_setting('drashx.book.p1')::bigint;begin
- if private.review_published_book(p,2,true,'work-one') or not private.review_published_book(p,1,true,'work-one') then raise exception 'review exact revision';end if;
+ if private.review_published_book(p,2,'approve','work-one','{"product":true,"title_author":true,"owner_authority":true,"project_match":true,"same_work":true,"note":"Synthetic fixture evidence only."}'::jsonb,null,'28400000-0000-4000-8000-000000000002') or not private.review_published_book(p,1,'approve','work-one','{"product":true,"title_author":true,"owner_authority":true,"project_match":true,"same_work":true,"note":"Synthetic fixture evidence only."}'::jsonb,null,'28400000-0000-4000-8000-000000000002') then raise exception 'review exact revision';end if;
 end $$;
 set local role anon;
 do $$declare pid uuid:=current_setting('drashx.book.id1')::uuid;card jsonb;begin
@@ -94,10 +95,10 @@ do $$begin
 end $$;
 reset role;
 do $$begin
- if not private.review_published_book(current_setting('drashx.book.p2')::bigint,1,true,'work-one')
- or not private.review_published_book(current_setting('drashx.book.p3')::bigint,1,true,'work-one')
- or not private.review_published_book(current_setting('drashx.book.p4')::bigint,1,true,'work-two')
- or not private.review_published_book(current_setting('drashx.book.p5')::bigint,1,true,'work-three')
+ if not private.review_published_book(current_setting('drashx.book.p2')::bigint,1,'approve','work-one','{"product":true,"title_author":true,"owner_authority":true,"project_match":true,"same_work":true,"note":"Synthetic fixture evidence only."}'::jsonb,null,'28400000-0000-4000-8000-000000000002')
+ or not private.review_published_book(current_setting('drashx.book.p3')::bigint,1,'approve','work-one','{"product":true,"title_author":true,"owner_authority":true,"project_match":true,"same_work":true,"note":"Synthetic fixture evidence only."}'::jsonb,null,'28400000-0000-4000-8000-000000000002')
+ or not private.review_published_book(current_setting('drashx.book.p4')::bigint,1,'approve','work-two','{"product":true,"title_author":true,"owner_authority":true,"project_match":true,"same_work":true,"note":"Synthetic fixture evidence only."}'::jsonb,null,'28400000-0000-4000-8000-000000000002')
+ or not private.review_published_book(current_setting('drashx.book.p5')::bigint,1,'approve','work-three','{"product":true,"title_author":true,"owner_authority":true,"project_match":true,"same_work":true,"note":"Synthetic fixture evidence only."}'::jsonb,null,'28400000-0000-4000-8000-000000000002')
  then raise exception 'fixture reviews';end if;
  if public.list_public_published_books() is not null then raise exception 'duplicate editions/URL and non-opted showcase counted';end if;
 end $$;
@@ -109,7 +110,7 @@ do $$declare p bigint:=current_setting('drashx.book.p5')::bigint;begin
 end $$;
 reset role;
 do $$begin
- if not private.review_published_book(current_setting('drashx.book.p5')::bigint,3,true,'work-three') then raise exception 'updated review';end if;
+ if not private.review_published_book(current_setting('drashx.book.p5')::bigint,3,'approve','work-three','{"product":true,"title_author":true,"owner_authority":true,"project_match":true,"same_work":true,"note":"Synthetic fixture evidence only."}'::jsonb,null,'28400000-0000-4000-8000-000000000002') then raise exception 'updated review';end if;
 end $$;
 set local role anon;
 select set_config('request.jwt.claim.sub','',true);

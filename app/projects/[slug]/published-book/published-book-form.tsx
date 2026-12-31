@@ -20,7 +20,7 @@ export function PublishedBookForm({projectId,path,projectTitle,state}:{projectId
  const router=useRouter(),[pending,start]=useTransition(),{confirm,confirmationDialog}=useActionConfirmation();
  const [draft,setDraft]=useState<PublishedBookInput|null>(null),[left,setLeft]=useState(false),[result,setResult]=useState<Exclude<PublishedBookResult,"ok">|null>(null);
  const listed=state.url!==null,form=state.enabled&&state.published?draft??(listed?null:empty(projectTitle)):null;
- const input=form&&validatePublishedBookInput(form),link=form&&normalizePublishedBookUrl(form.url.trim()),unchanged=!!input&&sameBook(state,input),badLink=left&&!!form?.url.trim()&&!link;
+ const input=form&&validatePublishedBookInput(form),link=form&&normalizePublishedBookUrl(form.url.trim()),unchanged=!!input&&sameBook(state,input)&&state.declinedReason===null,badLink=left&&!!form?.url.trim()&&!link;
  const change=(part:Partial<PublishedBookInput>)=>{if(form)setDraft({...form,...part});};
  function run(book:PublishedBookInput|null,message:string){
   if(pending)return;setResult(null);
@@ -46,7 +46,8 @@ export function PublishedBookForm({projectId,path,projectTitle,state}:{projectId
      <button type="button" aria-label="Remove book" title="Remove book" disabled={pending} className={actionButtonClass("quiet",true)} onClick={()=>void remove()}><Trash2 aria-hidden="true" strokeWidth={1.5} className="size-5"/></button></div></div>
    {state.blurb&&<p dir="auto" className="text-sm leading-relaxed wrap-anywhere">{state.blurb}</p>}
    <p dir="ltr" className="text-sm wrap-anywhere">{state.url}</p>
-   <div className="flex flex-wrap gap-2"><span className={infoPillClass}>{!state.enabled?"Paused, not shown":state.reviewed?"Public":"In review"}</span>{state.showcaseRequested&&<span className={infoPillClass}>Published books page</span>}</div>
+   <div className="flex flex-wrap gap-2"><span className={infoPillClass}>{!state.enabled?"Paused, not shown":state.reviewed?"Public":state.declinedReason?"Changes requested":"In review"}</span>{state.showcaseRequested&&<span className={infoPillClass}>Published books page</span>}</div>
+   {state.declinedReason&&<StatusNotice tone="error"><span>Review feedback: {state.declinedReason}</span></StatusNotice>}
   </section>}
   {state.enabled&&!state.published&&<p className="rounded-2xl bg-md-surface-container p-4 text-sm">Your project needs a public page before you can add its book. <Link href={`${path}#project-publication`} className="text-md-primary underline underline-offset-4">Open project visibility</Link></p>}
   {form&&<form className="grid min-w-0 gap-4" onSubmit={event=>{event.preventDefault();void send();}}><FormLock pending={pending}>

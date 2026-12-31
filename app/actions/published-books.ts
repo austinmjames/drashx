@@ -2,7 +2,7 @@
 import {revalidatePath} from "next/cache";
 import {currentUser} from "@/lib/supabase/server";
 import {publishedBooksEnabled} from "@/lib/published-books-server";
-import {decodePublishedBookOwnerState,isPublishedBookWorkKey,sameBook,validatePublishedBookInput} from "@/lib/published-book-contract";
+import {decodePublishedBookOwnerState,validatePublishedBookDecision,sameBook,validatePublishedBookInput} from "@/lib/published-book-contract";
 
 /** `changed`: another tab, or the review, was first. The person looks again; nothing is sent twice for them. */
 export type PublishedBookResult="ok"|"changed"|"failed";
@@ -21,14 +21,17 @@ export async function setPublishedBook(projectId:number,revision:number,book:unk
  const now=await supabase.rpc("my_published_book",{p_project:projectId}),state=now.error?null:decodePublishedBookOwnerState(now.data);
  if(!state)return "failed";
  // The first answer may have been lost on the way back. What was asked for is already there.
- if(input?sameBook(state,input):state.url===null){refresh();return "ok";}
+ if(input?sameBook(state,input)&&state.declinedReason===null:state.url===null){refresh();return "ok";}
  return state.revision!==revision?"changed":"failed";
 }
 /** Approves this exact revision under one work key, or takes the approval back. The database refuses anyone who is not a site administrator. */
-export async function reviewPublishedBook(projectId:number,revision:number,workKey:string|null):Promise<PublishedBookResult>{
- if(!whole(projectId,1)||!whole(revision,1)||workKey!==null&&!isPublishedBookWorkKey(workKey))return "failed";
+export async function reviewPublishedBook(projectId:number,revision:number,input:unknown):Promise<PublishedBookResult>{
+ const decision=validatePublishedBookDecision(input);
+ if(!whole(projectId,1)||!whole(revision,1)||!decision||decision.action==="approve"&&!publishedBooksEnabled())return "failed";
  const {supabase,user}=await currentUser();if(!supabase||!user)return "failed";
- const {data,error}=await supabase.rpc("admin_review_published_book",{p_project:projectId,p_revision:revision,p_approve:workKey!==null,p_work_key:workKey});
+ const {data,error}=await supabase.rpc("admin_review_published_book",{p_project:projectId,p_revision:revision,p_decision:decision.action,
+  p_work_key:decision.action==="approve"?decision.workKey:null,p_evidence:decision.action==="approve"?decision.evidence:null,
+  p_reason:decision.action==="decline"?decision.reason:null});
  if(error)return "failed";
  if(data!==true)return "changed";
  refresh();revalidatePath("/admin/published-books");return "ok";
