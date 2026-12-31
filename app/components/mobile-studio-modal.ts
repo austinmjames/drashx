@@ -2,11 +2,8 @@
 // resizing the layout viewport. Keep the native dialog in the visible area
 // and freeze the reader itself while the sheet is open.
 export function bindMobileStudioModal(dialog: HTMLDialogElement, anchor: { url: string; x: number; y: number }) {
-  const root = document.documentElement;
+  const root = document.documentElement, body = document.body;
   const viewport = window.visualViewport;
-  root.style.setProperty("--studio-reader-locked-y", `${-anchor.y}px`);
-  root.style.setProperty("--studio-reader-locked-x", `${-anchor.x}px`);
-  root.setAttribute("data-studio-reader-locked", "");
   const updateViewport = () => {
     // Don't counteract pinch zoom. Only follow normal-scale viewport changes
     // such as the keyboard or browser chrome.
@@ -18,7 +15,12 @@ export function bindMobileStudioModal(dialog: HTMLDialogElement, anchor: { url: 
       dialog.style.removeProperty("--studio-sheet-top");
     }
   };
+  // Reads the screen first: after the writes below it would lay the page out twice.
   updateViewport();
+  // On the body, which is what moves: a value on the root would restyle every element in the passage.
+  body.style.setProperty("--studio-reader-locked-y", `${-anchor.y}px`);
+  body.style.setProperty("--studio-reader-locked-x", `${-anchor.x}px`);
+  root.setAttribute("data-studio-reader-locked", "");
   viewport?.addEventListener("resize", updateViewport);
   viewport?.addEventListener("scroll", updateViewport);
   let released = false;
@@ -30,8 +32,8 @@ export function bindMobileStudioModal(dialog: HTMLDialogElement, anchor: { url: 
     dialog.style.removeProperty("--studio-sheet-height");
     dialog.style.removeProperty("--studio-sheet-top");
     root.removeAttribute("data-studio-reader-locked");
-    root.style.removeProperty("--studio-reader-locked-y");
-    root.style.removeProperty("--studio-reader-locked-x");
+    body.style.removeProperty("--studio-reader-locked-y");
+    body.style.removeProperty("--studio-reader-locked-x");
     if (window.location.href === anchor.url) {
       window.scrollTo({ left: anchor.x, top: anchor.y, behavior: "instant" });
     }
