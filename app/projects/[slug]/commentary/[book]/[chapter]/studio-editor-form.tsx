@@ -16,6 +16,7 @@ import { accountButtonClass,accountControlClass,accountSecondaryButtonClass } fr
 import { actionButtonClass } from "@/app/components/action-button";
 import { Skeleton } from "@/app/components/skeleton";
 import { dialogSurfaceClass } from "@/app/components/dialog-surface";
+import { Field,fieldClass } from "@/app/components/form-field";
 import { SelectMenu } from "@/app/components/select-menu";
 import { WritingWordCount } from "@/app/components/writing-word-count";
 import { commentaryWordCount } from "@/lib/writing-word-count";
@@ -57,7 +58,7 @@ const extensions = [StarterKit.configure({
 }), FootnoteReference, ArticleReferenceNode, ParagraphDirection];
 
 /** The writing form itself. It brings the rich-text editor with it, so `StudioEditor` loads it on demand. */
-export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslationName, proposedTranslationMetadata, proposedFamilyChoice, action, adminEditConfirmed, searchArticles, sources, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, translationDraftScope, translationRevision, toggleFullPanel, onResult, onCancel }:
+export function StudioEditorForm({ suggestion, memoryProject, namedEdition, proposedTranslationName, proposedTranslationMetadata, proposedFamilyChoice, action, adminEditConfirmed, searchArticles, sources, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, translationDraftScope, translationRevision, toggleFullPanel, onResult, onCancel }:
   EditorProps & { fullPanel: boolean; toggleFullPanel: () => void; onResult: (result: StudioResult) => void; onCancel?: () => void }) {
   const translation = op === "translation";
   const refreshCommentary = useCommentaryRefresh();
@@ -401,7 +402,8 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
     let submittedCommentary:CommentaryDraft|null=null;
     if (adminEditConfirmed) data.set("adminEditConfirmed", "1");
     if(submitting.current || positionNeedsChoice || recovered || (localDraftScope && !draftReady) || (translation&&(translationBlocked||resetPending))) return;
-    data.set("op", op);
+    data.set("op", suggestion ? "suggest" : op);
+    if (suggestion) data.set("seen", suggestion.seen);
     if (placement && !translation && entry == null) {
       data.set("placement","anchored");
       data.set("previous",placement.previous?.toString() ?? "");
@@ -559,7 +561,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
           {list && <div className="px-3 pb-3">{list}</div>}
           {footnoteError && <div className="p-3"><StatusNotice tone="error">{footnoteError}</StatusNotice></div>}
           <EditorFooter options={translation ? undefined : { label: "Editor options", open: optionsOpen, controls: `${commentaryLabel}-options`, onToggle: toggleOptions }}
-            save={{ label: translation ? "Save translation" : "Save commentary", pending, disabled: positionNeedsChoice || !editor || Boolean(localDraftScope && !draftReady) }}
+            save={{ label: translation ? "Save translation" : suggestion ? "Send suggestion" : "Save commentary", pending, disabled: positionNeedsChoice || !editor || Boolean(localDraftScope && !draftReady) }}
             cancel={onCancel && { onClick: async event => {
               if (submitting.current) return;
               if(translationScope&&translationDirty&&!await confirmDiscard({title:"Discard unsaved translation changes?",description:"The saved project translation is unchanged. This removes the unsaved draft from this tab.",action:"Discard draft",destructive:true},event.currentTarget))return;
@@ -571,6 +573,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
             } }}>
             {editor && !translation && <WritingWordCount count={wordCount} />}
           </EditorFooter>
+          {suggestion && <div className="border-t border-border-subtle p-3"><Field label="Reason (optional)"><textarea name="reason" rows={2} maxLength={1000} dir="auto" className={fieldClass} /></Field></div>}
           {!translation && <div id={`${commentaryLabel}-options`} ref={advanced} hidden={!optionsOpen} className="grid min-w-0 gap-3 border-t border-border-subtle p-3 sm:grid-cols-2">
             <div className="grid min-w-0 gap-1 text-sm font-medium"><span>Type</span>
               <SelectMenu fullWidth name="style" label="Type" value={noteType}
@@ -590,7 +593,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
         </fieldset>
         {translation && memoryProject && <TranslationMemory project={memoryProject} verse={verse} disabled={!editor || pending || resetPending || translationBlocked} onUse={applyMemory} />}
       </form>
-      {!translation && pending && <p role="status" className="sr-only">Saving commentary…</p>}
+      {!translation && pending && <p role="status" className="sr-only">{suggestion ? "Sending suggestion…" : "Saving commentary…"}</p>}
       {translation && edited && !translationBlocked && !pending && <StudioActionForm action={action} confirm={translationDirty?"Reset this verse to the base English translation and discard unsaved changes?":"Reset this verse to the base English translation?"} className="mt-2" onPendingChange={setResetPending} onSaved={translationScope?()=>{translationClosed.current=true;clearTranslation();onCancel?.();}:undefined}>
         <input type="hidden" name="op" value="reset-translation" />
         {translationBase && <input type="hidden" name="translationBase" value={translationBase} /> }
