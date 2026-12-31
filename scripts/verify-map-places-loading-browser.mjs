@@ -24,7 +24,7 @@ try{
   assert(await page.locator('[aria-label="Map place list"] ol li').count()>=1);
   await page.waitForFunction(()=>Number(document.querySelector("svg[data-zoom]").dataset.zoom)>1);
   await find("");await page.waitForFunction(text=>document.querySelector('[aria-label="Map place list"] [role=status]').textContent===text,before);
-  await page.getByRole("button",{name:"Next",exact:true}).click();assert.equal(await page.locator('[aria-label="Map place list"] ol li').count(),16);
+  await page.getByRole("navigation",{name:"Map result pages"}).getByRole("button",{name:"Next"}).click();assert.equal(await page.locator('[aria-label="Map place list"] ol li').count(),16);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(errors,[]);await c.close();
  }
  console.log("PASS first places at once, search while the rest load, paging");
