@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### One rule for every text you can translate
+Find & Replace and starting a project from your own translation now follow the same list of open texts as the editor, instead of naming the Tanakh and New Testament themselves. Those two are still the only texts open, and an edition whose license forbids changes still cannot be opened. Run migration `20261231122000_start_from_open_collections.sql` before the app (AUS-339, #502).
+
 ### Skeletons instead of the "Opening page…" pill
 AUS-312: when a page or a tab takes longer than 150 ms, its shape is drawn in place of the old content. The pill at the top and the small spinner inside tabs are gone. It covers every link and script that changes page, through Next's `instrumentation-client.ts` navigation hook. The header, rail and bottom bar stay in use, the old page stays underneath (drafts and scroll position survive), and a quick page shows nothing extra. Saved marks, saved passages and word references also show rows instead of "Loading…" text. No migration or flag.
 

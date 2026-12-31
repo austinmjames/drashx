@@ -76,6 +76,37 @@ do $$ begin if pg_temp.start('qa-s4',3,(select d from kept)) is not null or not 
 -- An editor who does not own the project cannot use it, even for their own verses.
 select pg_temp.act(2);
 do $$ begin if public.my_start_translations()<>'[]'::jsonb or pg_temp.start('qa-s2',3,(select d from kept)) is not null then raise exception 'editor';end if;end $$;
+-- #502: another text can be a start only while it is switched on, and keeps its own base edition.
+reset role;
+insert into public.works(slug,title,language_code,direction,license,source_url,attribution,sort_order) values('book-of-mormon','Book of Mormon','en','ltr','public-domain','https://example.com','Test',90) on conflict do nothing;
+insert into public.translations(slug,title,language_code,license,source_url,attribution) values('bom-1920','1920 edition','en','cc-by-4.0','https://example.com','Test') on conflict do nothing;
+insert into public.books(work_id,slug,title,abbreviation,osis_code,sort_order) select id,'qa-start-nephi','QA Nephi','QN','QaStartNe',9996 from public.works where slug='book-of-mormon';
+insert into public.chapters(book_id,number) select id,1 from public.books where slug='qa-start-nephi';
+insert into public.verses(chapter_id,number,osis_id,original_text) select c.id,1,'QaStartNe.1.1','1830 wording' from public.chapters c join public.books b on b.id=c.book_id where b.slug='qa-start-nephi';
+insert into public.projects(slug,title,owner_id) values('qa-start-c','Collection source',pg_temp.u(1));
+insert into public.project_translation_settings(project_id,edition) select id,'standard' from public.projects where slug='qa-start-c' on conflict do nothing;
+insert into private.project_named_translation_editions(project_id,work_id,display_name,base_edition) select p.id,w.id,'My Nephi','standard' from public.projects p,public.works w where p.slug='qa-start-c' and w.slug='book-of-mormon';
+update private.editable_translations set enabled=true where work_slug='book-of-mormon';
+insert into public.project_verse_translations(project_id,verse_id,body,is_edited,updated_by,base_edition,base_translation_id) select p.id,v.id,'My wording',true,pg_temp.u(1),'standard',t.id from public.projects p,public.verses v,public.translations t where p.slug='qa-start-c' and v.osis_id='QaStartNe.1.1' and t.slug='bom-1920';
+update private.editable_translations set enabled=false where work_slug='book-of-mormon';
+create function pg_temp.collection() returns jsonb language sql as $$ select x from jsonb_array_elements(public.my_start_translations()) x where x->>'project'='Collection source' $$;
+set local role authenticated;select pg_temp.act(1);
+do $$ begin if pg_temp.collection() is not null then raise exception 'a closed text was offered';end if;end $$;
+reset role;create temporary table ce as select e.id,(select digest from private.start_translations(pg_temp.u(1)) where edition=e.id) digest from private.project_named_translation_editions e where display_name='My Nephi';grant select on ce to authenticated;
+do $$ begin if (select digest from ce) is not null then raise exception 'a closed text was read';end if;end $$;
+update private.editable_translations set enabled=true where work_slug='book-of-mormon';set local role authenticated;
+do $$ declare c jsonb:=pg_temp.collection();begin
+ if c is null or c->>'name'<>'My Nephi' or c->>'work'<>'Book of Mormon' or c->>'verses'<>'1' then raise exception 'collection start %',c;end if;
+ if public.create_project_from_translation('qa-c1','Copy','',(select id from ce),(c->>'revision')::bigint,c->>'digest') is distinct from 'qa-c1' then raise exception 'collection copy';end if;
+ if (select string_agg(t.body||'|'||b.slug,',') from public.project_verse_translations t join public.projects q on q.id=t.project_id join public.translations b on b.id=t.base_translation_id where q.slug='qa-c1') is distinct from 'My wording|bom-1920' then raise exception 'collection copied from the wrong base';end if;
+ perform set_config('dx.start.c',c::text,true);
+end $$;
+-- Switched off again: the same choice creates nothing, and the first copy stays.
+reset role;update private.editable_translations set enabled=false where work_slug='book-of-mormon';set local role authenticated;
+do $$ declare c jsonb:=current_setting('dx.start.c')::jsonb;begin
+ if pg_temp.collection() is not null or public.create_project_from_translation('qa-c2','Copy','',(select id from ce),(c->>'revision')::bigint,c->>'digest') is not null or exists(select 1 from public.projects where slug='qa-c2') then raise exception 'a closed text was copied';end if;
+ if not exists(select 1 from public.project_verse_translations t join public.projects q on q.id=t.project_id where q.slug='qa-c1') then raise exception 'closing lost work';end if;
+end $$;
 -- Free, or lapsed: nothing is offered and nothing is created.
 reset role;update auth.users set raw_app_meta_data='{"drashx_author_pro_until":"2020-01-01T00:00:00Z"}' where id=pg_temp.u(1);set local role authenticated;select pg_temp.act(1);
 do $$ begin if public.my_start_translations() is not null then raise exception 'free';end if;perform pg_temp.fails('select pg_temp.start(''qa-s3'',3,''x'')','42501');end $$;
