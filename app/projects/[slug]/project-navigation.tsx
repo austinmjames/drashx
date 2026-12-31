@@ -134,7 +134,7 @@ export function ProjectNavigation({ projects, emptyConfirmed=false, resumeSlug, 
       <div className="mt-auto shrink-0 py-1"><CustomizeSidebar compact={iconsOnly} className={tile+active} labelClassName={text} buttonProps={tooltipEvents(pinResourcesLabel)}/></div>
       <ul className="grid shrink-0 gap-1 border-t border-border-subtle pt-1">
         <li className="min-w-0" {...tooltipEvents("Profile")}>
-          <GuardedWorkspaceLink href="/profile/view" prefetch={false} aria-current={pathname.startsWith("/profile")||pathname===ownerPublicHref?"page":undefined} className={tile+active} onNavigate={()=>setTooltip(null)}>{visibleOwnerAvatar?<ProfileAvatar style={visibleOwnerAvatar} variant="navigation"/>:<semanticIcons.profile className="size-5" aria-hidden="true"/>}<span className={text}>Profile</span></GuardedWorkspaceLink>
+          <GuardedWorkspaceLink href="/profile/view" prefetch={false} aria-current={pathname.startsWith("/profile")||pathname===ownerPublicHref?"page":undefined} className={tile+active} onNavigate={()=>setTooltip(null)}>{visibleOwnerAvatar?<ProfileAvatar style={visibleOwnerAvatar} variant="navigation" className="size-5"/>:<semanticIcons.profile className="size-5" aria-hidden="true"/>}<span className={text}>Profile</span></GuardedWorkspaceLink>
         </li>
         <li className="min-w-0" {...tooltipEvents("Settings")}><GuardedWorkspaceLink href="/settings" prefetch={false} aria-current={pathname.startsWith("/settings")?"page":undefined} className={tile+active} onNavigate={()=>setTooltip(null)}><semanticIcons.settings className="size-5" aria-hidden="true"/><span className={text}>Settings</span></GuardedWorkspaceLink></li>
       </ul>
