@@ -65,6 +65,9 @@ try {
     assert.match(await visible(page.getByRole("navigation", { name: "From Adam to Abraham" })).innerText(), /hidden by filter/); await shot("filter"); await wide();
     await go(visible(page.getByRole("navigation", { name: "Named in" })).getByRole("link", { name: "All texts" })); await page.waitForURL(url => !url.search.includes("in="));
 
+    // A brother and sister stand without an invented father (AUS-271).
+    await page.goto(`${base}${route}?q=martha`); await go(visible(page.getByRole("region", { name: "People found" })).getByRole("link", { name: /^Martha/ })); await at("Martha"); assert.equal(await row("Parents").count(), 0); assert.equal(await tree().getByText("No family is written for this person.").count(), 0);
+    await tree().getByText("Brothers and sisters · 2").click(); await tree().getByRole("link", { name: /^Lazarus/ }).waitFor(); await go(tree().getByRole("button", { name: "Sources for Martha" })); const kin = page.getByRole("dialog", { name: "Martha" }); await kin.getByText("Mary, sister of Martha", { exact: true }).waitFor(); await wide(); await page.keyboard.press("Escape"); await kin.waitFor({ state: "detached" });
     // Unnamed generations stay unnamed.
     await page.goto(`${base}${route}?person=lehi`); await at("Lehi"); assert.match(await row("Parents").getByRole("link", { name: /^Manasseh/ }).innerText(), /ancestor/); await visible(page.getByText("unnamed generations")).waitFor(); await shot("lehi"); await wide();
     // The timeline puts people in the source's periods, outlines one line, and keeps the unlinked apart.

@@ -106,7 +106,19 @@
   ["Salmon@Rut.4.20-Luk", "Rahab@Jos.2.1-Jas", "Matt.1.5", ""],
   ["lehi", "sariah", "1Ne.5.6", ""]
 ],
-"alternatives": [
+"siblings": [
+    ["Martha@Luk.10.38-Jhn", "Mary@Luk.10.39-Jhn", "Luke.10.38-Luke.10.39", ""],
+    ["Martha@Luk.10.38-Jhn", "Lazarus@Jhn.11.1-", "John.11.1-John.11.2", ""],
+    ["Mary@Luk.10.39-Jhn", "Lazarus@Jhn.11.1-", "John.11.2", ""],
+    ["Mamre@Gen.14.13", "Eshcol@Gen.14.13-", "Gen.14.13", ""],
+    ["Mamre@Gen.14.13", "Aner@Gen.14.13-", "Gen.14.13", ""],
+    ["Eshcol@Gen.14.13-", "Aner@Gen.14.13-", "Gen.14.13", "?"],
+    ["Joel@1Ch.11.38", "Nathan@2Sa.23.36-1Ch", "1Chr.11.38", ""],
+    ["Conaniah@2Ch.31.12-", "Shimei@2Ch.31.12-", "2Chr.31.12", ""],
+    ["Hodiah@1Ch.4.19", "Naham@1Ch.4.19", "1Chr.4.19", ""],
+    ["Tahpenes@1Ki.11.19-", "sister_of_Tahpenes@1Ki.11.19", "1Kgs.11.19", ""]
+  ],
+  "alternatives": [
   {"child": "Abraham@Gen.11.26-1Pe", "parent": "azar", "ref": "S006.6.74", "text": "The Quran names Abraham’s father Azar. Genesis names him Terah."},
   {"child": "Joseph@Mat.1.16-Jhn", "parent": "Heli@Luk.3.23", "ref": "Luke.3.23", "text": "Luke names Heli before Joseph. Matthew names Jacob."},
   {"child": "Shelah@Gen.10.24-Luk", "parent": "Cainan@Luk.3.36", "ref": "Luke.3.35-Luke.3.36", "text": "Luke names Cainan between Arphaxad and Shelah. Genesis does not."},

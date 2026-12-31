@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
 import additionsFile from "../data/research/family-tree-additions.json";
+import readingFile from "../data/research/family-links-reading.json";
 import linksFile from "../data/research/family-links.json";
 import { buildFamilyTree, familyByEra, familyEras, familyHref, familyIdPattern, hasFamily, inSources, kinLabel, lineTo, readFamily, readFamilySources, searchFamily, type FamilyAdditions, type FamilyLinksFile } from "../lib/family-tree";
 import type { ResearchCatalog } from "../lib/research-entities";
@@ -24,6 +25,26 @@ assert.equal(new Set([...links.parents, ...more.parents, ...more.alternatives.ma
 for (const [from, to, at, note] of [...links.parents, ...links.partners]) { assert.ok(tree.people.has(from) && tree.people.has(to), `${from} ${to}`); assert.ok(["", "?", "d"].includes(note)); passage(at); }
 assert.ok(links.held.length > 0 && links.held.every(row => !links.parents.some(link => row[0] === "parent" && link[0] === row[1] && link[1] === row[2])), "held links stay out of the tree");
 assert.ok([...tree.people.keys()].every(id => familyIdPattern.test(id)));
+
+// The gate (AUS-271): a recorded reading quotes its passage, and every link of an unnamed person or a group has one.
+const sourceOf = new Map(catalog.entities.map(entity => [entity.id.slice(7), entity])), reading = readingFile as unknown as { parents: Record<string, string[]>; partners: Record<string, string[]>; read: Record<string, string[]>; couples: Record<string, string[]> };
+for (const kind of ["parents", "partners"] as const) {
+  const kept = new Map(links[kind].map(([from, to, at, note]) => [`${sourceOf.get(from)!.sourceKey}>${sourceOf.get(to)!.sourceKey}`, [at, note]]));
+  for (const [pair, [at, verdict, words]] of Object.entries(reading[kind])) {
+    if (verdict === "hold") assert.ok(!kept.has(pair), `${pair} is held`); else { assert.equal(kept.get(pair)?.[0], at, pair); if (verdict === "?") assert.equal(kept.get(pair)![1], "?", `${pair} is marked`); }
+    if (words) assert.ok(passage(at).includes(words), `${pair}: ${words} at ${at}`);
+  }
+  for (const pair of kept.keys()) { const [from] = pair.split(">"); if (/(^|>)([a-z]|[^>@]*_)/.test(pair) || kind === "parents" && catalog.entities.find(entity => entity.sourceKey === from)!.sourceType === "Group") assert.ok(reading[kind][pair]?.[2], `${pair} quotes its passage`); }
+}
+const starts = (value: string) => [...byKey].find(([source]) => source.startsWith(value))?.[1] ?? "", hasLink = (from: string, to: string) => (tree.up.get(starts(to)) ?? []).some(link => link.from === starts(from));
+for (const [from, to] of [["father_of_Lazarus@", "Martha@"], ["father_of_Eunice@", "Eunice@"], ["husband_of_Mary@", "Mark@"], ["Jerusalem_wives@", "Eliada@2Sa"], ["husband_of_Zeruiah@", "Joab@1Sa"], ["a_wife_of_Simeon@", "Jamin@Gen"], ["Caleb@1Ch.2.9", "Regem@"], ["Ashhur@", "Koz@1Ch"]]) assert.ok(starts(from) && starts(to) && !hasLink(from, to), `${from} > ${to} is not shown`);
+for (const gone of ["father_of_Lazarus@", "Jerusalem_wives@", "husband_of_Mary@"]) assert.ok(!tree.people.has(starts(gone)), `${gone} is not listed`);
+assert.ok(hasLink("daughter_of_Putiel@", "Phinehas@Exo"), "a person the passage mentions stays");
+for (const id of tree.people.keys()) { const steps = lineTo(tree, id); assert.ok(steps.slice(0, -1).every(step => !step.person.unnamed), `the line to ${id} runs through named people`); }
+// Brothers and sisters a passage names as such, without a parent. An uncertain parent makes them uncertain.
+const martha = readFamily(tree, starts("Martha@"))!; assert.equal(martha.parents.length, 0); assert.deepEqual(martha.siblings.map(item => item.person.name).sort(), ["Lazarus", "Mary"]); assert.ok(martha.stated.every(item => passage(item.at)));
+for (const [a, b, at] of more.siblings) assert.ok(passage(at) && [a, b].some(name => passage(at).includes(name.split("@")[0])) && /brother|sister/.test(passage(at)), `${a} and ${b}`);
+const eleasah = readFamily(tree, starts("Eleasah@1Ch.8.37"))!; assert.ok(eleasah.siblings.length > 0 && eleasah.siblings.every(item => item.note === "?"));
 
 // Added people and links are written in the texts we hold.
 const nameOf = (id: string) => more.people.find(item => item.id === id)?.name;

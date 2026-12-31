@@ -55,27 +55,28 @@ function Row({ label, items, chosen, root, fold = false, above = false }: { labe
 const Stem = () => <span aria-hidden="true" className="mx-auto h-5 w-px bg-border-control" />;
 
 function Accounts({ family }: { family: Family }) {
-  const line = (item: Relative, words: string): ReactNode => <li key={words + item.person.id} className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 py-1"><p className="min-w-0 text-sm">{item.text ?? words}{item.note === "?" ? " The source marks this link uncertain." : item.note === "d" ? " Generations between them are not named." : ""}</p><VerseLink at={item.at} /></li>;
+  const line = (item: Relative, words: string): ReactNode => <li key={words + item.person.id} className="flex min-w-0 flex-wrap items-center justify-between gap-x-4 py-1"><p className="min-w-0 text-sm">{item.text ?? words}{item.note === "?" ? " This link is inferred or uncertain." : item.note === "d" ? " Generations between them are not named." : ""}</p><VerseLink at={item.at} /></li>;
   const { person } = family;
   return <div className="grid gap-3 pb-2 text-start text-sm">
     {(family.others.length > 0 || family.notes.length > 0) && <section><h3 className="text-sm font-semibold">Other accounts</h3><ul className="divide-y divide-border-subtle">{family.others.map(item => line(item, ""))}{family.notes.map(note => <li key={note.text} className="py-1"><p className="text-sm">{note.text}</p><div className="flex flex-wrap gap-x-4">{note.refs.map(ref => <VerseLink key={ref} at={ref} />)}</div></li>)}</ul></section>}
-    {family.parents.length + family.partners.length + family.children.length > 0 && <section><h3 className="text-sm font-semibold">Where it is written</h3><ul className="divide-y divide-border-subtle">
+    {family.parents.length + family.partners.length + family.children.length + family.stated.length > 0 && <section><h3 className="text-sm font-semibold">Where it is written</h3><ul className="divide-y divide-border-subtle">
       {family.parents.map(item => line(item, `${item.person.name}, ${item.note === "d" ? "ancestor" : item.person.female ? "mother" : "father"} of ${person.name}`))}
       {family.partners.map(item => line(item, `${person.name} and ${item.person.name}`))}
-      {family.children.map(item => line(item, `${item.person.name}, ${item.note === "d" ? "descendant" : "child"} of ${person.name}`))}</ul></section>}
+      {family.children.map(item => line(item, `${item.person.name}, ${item.note === "d" ? "descendant" : "child"} of ${person.name}`))}
+      {family.stated.map(item => line(item, `${item.person.name}, ${item.person.female ? "sister" : "brother"} of ${person.name}`))}</ul></section>}
   </div>;
 }
 
 function Tree({ tree, family, chosen }: { tree: FamilyTree; family: Family; chosen: readonly FamilySource[] }) {
   const { person } = family, root = tree.root, start = family.line[0].person;
   return <div className="grid min-w-0 gap-3">
-    {family.line.length > 1 && <FamilyLine key={person.id} label={`From ${start.name} to ${person.name}`} steps={family.line.map(step => ({ id: step.person.id, name: step.person.name, href: familyHref(step.person.id, chosen, root), hidden: !inSources(step.person, chosen), gap: step.note === "d" }))} />}
+    {family.line.length > 1 && <FamilyLine key={person.id} label={`From ${start.name} to ${person.name}`} steps={family.line.map(step => ({ id: step.person.id, name: step.person.name, href: familyHref(step.person.id, chosen, root), hidden: !inSources(step.person, chosen), gap: step.note === "d", unsure: step.note === "?" }))} />}
     <div data-family-tree className="grid min-w-0 gap-1 rounded-2xl bg-md-surface-container p-3 sm:p-4">
       <Row above label="Parents" items={[...family.parents, ...family.others]} chosen={chosen} root={root} />
       {family.parents.length + family.others.length > 0 && <Stem />}
       <section aria-label={person.name} className="mx-auto grid w-full max-w-sm min-w-0 justify-items-center gap-1 rounded-2xl border-2 border-fg-primary bg-surface p-3 text-center">
         <div className="grid w-full grid-cols-[2.75rem_minmax(0,1fr)_2.75rem] items-center"><span /><h2 className="text-lg font-semibold wrap-anywhere">{person.name}</h2>
-          {family.parents.length + family.others.length + family.partners.length + family.children.length + family.notes.length > 0 && <AccountsButton key={person.id} name={person.name}><Accounts family={family} /></AccountsButton>}</div>
+          {family.parents.length + family.others.length + family.partners.length + family.children.length + family.stated.length + family.notes.length > 0 && <AccountsButton key={person.id} name={person.name}><Accounts family={family} /></AccountsButton>}</div>
         {person.about && <p className="text-sm text-fg-secondary">{person.about}</p>}
         <SourceBadges sources={person.sources} />
         {(family.others.length > 0 || family.notes.length > 0) && <p className="text-xs text-fg-secondary">The accounts differ. See the sources.</p>}
@@ -85,7 +86,7 @@ function Tree({ tree, family, chosen }: { tree: FamilyTree; family: Family; chos
       {family.children.length > 0 && <><Stem /><Row label="Children" items={family.children} chosen={chosen} root={root} /></>}
       <Row label="Brothers and sisters" items={family.siblings} chosen={chosen} root={root} fold />
     </div>
-    {!family.fromRoot && family.line.length < 2 && !family.children.length && !family.partners.length && <p className="text-sm text-fg-secondary">No family is written for this person.</p>}
+    {!family.fromRoot && family.line.length < 2 && !family.children.length && !family.partners.length && !family.siblings.length && <p className="text-sm text-fg-secondary">No family is written for this person.</p>}
     {!family.fromRoot && family.line.length + family.children.length + family.partners.length > 1 && <p className="text-sm text-fg-secondary">No line from Adam is written for {start.name}.</p>}
   </div>;
 }
@@ -147,7 +148,7 @@ async function Content({ searchParams }: Props) {
       {!items.length ? <EmptyState>No one by that name is here{chosen.length ? " in the chosen texts" : ""}.</EmptyState> : <ul className="divide-y divide-border-subtle rounded-2xl bg-md-surface-container p-1">{items.map(person => <li key={person.id}><Link href={familyHref(person.id, chosen, tree.root, timeline ? { view: "timeline" } : {})} prefetch={false} className="flex min-h-11 min-w-0 items-center gap-3 rounded-xl px-3 py-2 hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">
         <span className="grid min-w-0 flex-1"><span className="font-medium wrap-anywhere">{person.name}</span><span className="text-sm text-fg-secondary wrap-anywhere">{kinLabel(tree, person)}</span></span><SourceBadges sources={person.sources} /><ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary rtl:rotate-180" /></Link></li>)}</ul>}
     </section> : family && timeline ? <Timeline tree={tree} family={family} chosen={chosen} era={era} page={page} /> : family ? <Tree tree={tree} family={family} chosen={chosen} /> : <StatusNotice tone="warning">This person is not in the family tree. <Link href="/research/family-tree" className={actionButtonClass("quiet")}>Start with Adam</Link></StatusNotice>}
-    <p className="text-xs text-fg-secondary">A link is shown only when a passage names both people. Family links adapted from <a href={sources.step.url} target="_blank" rel="noreferrer" className="text-md-primary underline">STEPBible TIPNR</a>, {sources.step.attribution}, CC BY 4.0. Quran and Book of Mormon families added by DrashX.</p>
+    <p className="text-xs text-fg-secondary">Each link gives the passage it rests on. Dashed links are inferred, uncertain or from another account. Family links adapted from <a href={sources.step.url} target="_blank" rel="noreferrer" className="text-md-primary underline">STEPBible TIPNR</a>, {sources.step.attribution}, CC BY 4.0. Quran and Book of Mormon families added by DrashX.</p>
   </main>;
 }
 

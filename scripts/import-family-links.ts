@@ -1,7 +1,7 @@
 /** Family links from the pinned STEPBible TIPNR file, the same file as `import-research-entities.ts` (AUS-271).
  * Offline and deterministic: `npx tsx scripts/import-family-links.ts /path/to/pinned-source-files`.
- * A link is kept only when a passage in the bundled texts names both people and uses a family word. The rest are listed as
- * held, with the reason, and are never shown. The raw file is not copied into the repository. */
+ * A link is kept only when the wording of a passage in the bundled texts plainly states it, or when a person read the passage
+ * and recorded what it says in `data/research/family-links-reading.json`. The rest are listed as held, with the reason, and never shown. The raw file is not copied into the repository. */
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -31,14 +31,25 @@ function states(text: string, a: string, b: string): boolean {
   const [x, y] = [a, b].map(name => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   return new RegExp(`\\b(sons?|daughters?|children) of ${x}\\b[^.;]*\\b${y}\\b|\\b${x}\\b[^.;]*\\b(begot|begat|bore|bare|father of|father to|mother of)\\b[^.;]*\\b${y}\\b|\\b${y}\\b,? (the |a )?(son|daughter)s? of ${x}\\b|\\b${x}\\b[^.;]*\\b${y},? (his|her|thy) (son|daughter|first)|\\b(his|her) (sons?|daughter),? ${y}\\b`, "i").test(text);
 }
-/** Links the file infers rather than quotes, read by hand. "hold" keeps one out, "?" shows it as uncertain, and a passage names a better one. */
-const read: Record<string, string> = {
-  "David@>Adonijah@": "1Chr.3.1-1Chr.3.2",
-  "Nahash@2Sa.17.25>David@": "hold", "Ephrathah@>Ram@": "hold",
-  "Ahinoam@1Sa.14.50>": "?", "Ahab@>Joash@": "?", "Ahaz@>Maaseiah@": "?", "Hacaliah@>Hanani@": "?", "Rapha@>": "?", "Philip@Mat.14.3>": "?", "a_wife_of_Lot@>": "?", "a_wife_of_Eliphaz@>": "?",
-  ...Object.fromEntries(["Azarel", "Gilalai", "Hanani", "Shemaiah", "Milalai", "Maai", "Nethanel", "Judah"].map(name => [`Jonathan@Neh.12.35>${name}@`, "?"])),
-};
-const reading = (a: string, b: string) => { for (const [key, verdict] of Object.entries(read)) { const [from, to] = key.split(">"); if (a.startsWith(from) && b.startsWith(to)) return verdict; } return a.startsWith("Unnamed") || b.startsWith("Unnamed") ? "hold" : ""; };
+/** What a person found in each passage (`family-links-reading.json`): "hold" keeps a link out, "?" shows it as uncertain. An entry
+ * may name a better passage and the words in it that say so. `read` and `couples` list the pairs whose passage states the link in
+ * its own way, such as "all these were the sons of Joktan". A pair that is in neither, and not plainly worded, is held. */
+type Verdict = [at: string, note: string, words?: string];
+const reading = JSON.parse(readFileSync("data/research/family-links-reading.json", "utf8")) as { parents: Record<string, Verdict>; partners: Record<string, Verdict>; read: Record<string, string[]>; couples: Record<string, string[]> };
+const escaped = (name: string) => name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+/** The person's name in the source, or another name the source gives them, as this passage spells it. */
+const spelledIn = (text: string, key: string) => [plain(key), people.get(key)!.name, ...people.get(key)!.aliases].map(name => name.replace(/\s*\(.*/, "")).find(name => new RegExp(`(^|[^A-Za-z])${escaped(name)}([^A-Za-z]|$)`, "i").test(text));
+/** Wording that leaves no doubt: "B the son of A", "the sons of A: … B" and "A begot B", with no other family word in between. */
+function plainly(text: string, a: string, b: string): boolean {
+  const found = [a, b].map(key => spelledIn(text, key)); if (!found[0] || !found[1]) return false;
+  const [x, y] = found.map(name => escaped(name!)), which = "(?:the |a |an |his |her |my |eldest |only |younger |youngest )*";
+  const between = "(?:(?!\\b(?:sons?|daughters?|children|father|mother|brothers?|sisters?|wife|begot|begat|bore|she|dwelt|slew)\\b)[^.;])*?";
+  return [`\\b${y},? ${which}(?:son|daughter|sons|first-born|firstborn)(?: also)? of ${x}\\b`, `\\b(?:sons|son|children|daughters) of ${x}(?: were| was|:|,)(?: these)?[:,]? ?${between}\\b${y}\\b`,
+    `\\b${x},? (?:begot|begat|became the father of|bore|the father of|the mother of|was the father of) ${between}\\b${y}\\b`, `\\bunto ${x} (?:was|were) born ${between}\\b${y}\\b`].some(pattern => new RegExp(pattern, "i").test(text));
+}
+/** Someone the source names only by a relative ("father_of_Eunice"), or a group filed as a person. */
+const unnamed = (key: string) => /_|^[a-z]/.test(plain(key)) || key.startsWith("Unnamed"), group = (key: string) => people.get(key)!.sourceType === "Group";
+const wordsAt = (at: string) => { const [first, last = first] = at.split("-"), from = order.get(first), to = order.get(last); if (from === undefined || to === undefined || to < from) throw Error(`Unknown passage ${at}`); return verseList.slice(from, to + 1).map(osis => texts.get(osis)).join(" "); };
 
 function passage(a: string, b: string, words: RegExp): string | null {
   const verses = (key: string) => people.get(key)!.references.map(([, osis]) => osis), second = new Set(verses(b));
@@ -68,16 +79,27 @@ for (const line of raw.slice(0, end).split(/\r?\n/)) {
 }
 const id = (key: string) => people.get(key)!.id.slice("person:".length);
 const links: [string, string, string, string][] = [], couples: [string, string, string, string][] = [], held: [string, string, string, string][] = [];
-/** "" stated, "?" the source marks it uncertain, "d" descendants with unnamed generations between. */
+/** "" stated, "?" uncertain, "d" descendants with unnamed generations between. */
 const note = (marks: string) => /[da]/.test(marks) ? "d" : marks.includes("?") ? "?" : "";
-for (const { a, b, marks } of parents.values()) {
-  const verdict = reading(a, b), at = marks.includes("f") || verdict === "hold" ? null : passage(a, b, kin.parent), better = verdict.includes(".");
-  if (at) links.push([id(a), id(b), better ? verdict : at, note(marks) || (better ? "" : verdict) || (!better && !at.includes("-") && !child.test(texts.get(at)!) ? "?" : "")]); else held.push(["parent", id(a), id(b), marks.includes("f") ? "founder of a place" : verdict === "hold" ? "read by hand: the passage does not say so" : "no passage names both with a family word"]);
+const used = new Set<string>();
+for (const [kind, found, kept] of [["parent", parents, links], ["partner", partners, couples]] as const) for (const { a, b, marks } of found.values()) {
+  const hold = (why: string) => { held.push([kind, id(a), id(b), why]); }, pair = `${a}>${b}`, verdict = reading[`${kind}s`][pair];
+  if (verdict) used.add(kind + pair);
+  if (marks.includes("f")) { hold("founder of a place"); continue; }
+  if (verdict?.[1] === "hold") { hold("read by hand: the passage does not say so"); continue; }
+  if (verdict) {
+    if (verdict[2] && !wordsAt(verdict[0]).includes(verdict[2])) throw Error(`${pair}: "${verdict[2]}" is not at ${verdict[0]}`);
+    wordsAt(verdict[0]); kept.push([id(a), id(b), verdict[0], verdict[1] === "d" || note(marks) === "d" && !group(b) ? "d" : verdict[1]]); continue;
+  }
+  if (unnamed(a) || unnamed(b)) { hold("a person the passage does not mention"); continue; }
+  if (kind === "parent" && group(a)) { hold("a group, not a person"); continue; }
+  const at = passage(a, b, kin[kind]);
+  if (!at) { hold("no passage has both with a family word"); continue; }
+  const listed = (kind === "parent" ? reading.read : reading.couples)[at]?.includes(pair); if (listed) used.add(kind + pair);
+  if (!listed && !(kind === "parent" && plainly(wordsAt(at), a, b))) { hold("not plainly worded, and not read yet"); continue; }
+  kept.push([id(a), id(b), at, note(marks)]);
 }
-for (const { a, b, marks } of partners.values()) {
-  const at = passage(a, b, kin.partner);
-  if (at) couples.push([id(a), id(b), at, note(marks)]); else held.push(["partner", id(a), id(b), "no passage names both with a family word"]);
-}
+for (const [kind, lists] of [["parent", [Object.keys(reading.parents), ...Object.values(reading.read)]], ["partner", [Object.keys(reading.partners), ...Object.values(reading.couples)]]] as const) for (const pair of lists.flat()) if (!used.has(kind + pair)) throw Error(`Nothing uses the reading of ${kind} ${pair}`);
 const line = (rows: unknown[]) => rows.map(row => "  " + JSON.stringify(row)).join(",\n");
 writeFileSync("data/research/family-links.json", `{"source":"step","version":${JSON.stringify(catalog.sources.step.version)},\n"parents":[\n${line(links)}\n],\n"partners":[\n${line(couples)}\n],\n"held":[\n${line(held)}\n]}\n`);
 console.log(`${links.length} parent links, ${couples.length} couples, ${held.length} held`);
