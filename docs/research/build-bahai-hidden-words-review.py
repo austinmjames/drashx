@@ -191,9 +191,33 @@ def verify(packet):
         assert row["nativeReviewPages"][0] == f'native-{row["cairo1921"]["printPage"]:02}'
         assert row["englishReviewPages"][0] == start["pageKey"]
         assert row["englishReviewPages"][0] == f'en-{row["english1929"]["printPage"]:02}'
+    assert len({(r["englishOCRStartCandidate"]["pageKey"],
+                 r["englishOCRStartCandidate"]["lineId"]) for r in packet["units"]}) == 153
     assert len({(r["part"], r["number1929"]) for r in packet["units"]}) == 153
     assert len({(r["part"], r["cairo1921"]["logicalSequence"]) for r in packet["units"]}) == 153
     print("PASS: 98 source-page OCR candidates, 153 English start candidates, 153 native physical page windows; 0 verified or ingest-ready texts.")
+
+
+def verify_worksheet(packet, path):
+    with path.open(encoding="utf-8", newline="") as f:
+        worksheet = list(csv.DictReader(f))
+    assert len(worksheet) == 153
+    for row, unit in zip(worksheet, packet["units"]):
+        assert row["part"] == unit["part"]
+        assert int(row["number1929"]) == unit["number1929"]
+        assert row["originalLanguage"] == unit["originalLanguage"]
+        assert row["englishCandidatePages"].split(";") == unit["englishReviewPages"]
+        assert row["nativeCandidatePages"].split(";") == unit["nativeReviewPages"]
+        assert row["englishOCRStartLine"] == unit["englishOCRStartCandidate"]["lineId"]
+        assert int(row["englishOCRStartYPixels"]) == unit["englishOCRStartCandidate"]["yPixels"]
+        assert int(row["cairo1921LogicalSequence"]) == unit["cairo1921"]["logicalSequence"]
+        assert int(row["cairo1921PrintedNumber"]) == unit["cairo1921"]["printedNumber"]
+        for field in ("verifiedEnglishTranscription", "verifiedNativeTranscription",
+                      "englishEndLocator", "nativeEndLocator", "semanticAlignment",
+                      "rightsReview", "reviewer"):
+            assert not row[field], (row["part"], row["number1929"], field)
+        assert row["status"] == "unverified"
+    print("PASS: all 153 worksheet rows match the review packet; review fields remain blank.")
 
 
 if __name__ == "__main__":
@@ -205,4 +229,7 @@ if __name__ == "__main__":
         data = build(args.source_dir)
         verify(data)
         args.packet.write_bytes(gzip.compress(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode(), mtime=0))
-    verify(json.loads(gzip.decompress(args.packet.read_bytes())))
+    packet = json.loads(gzip.decompress(args.packet.read_bytes()))
+    verify(packet)
+    if args.packet == HERE / "bahai-hidden-words-ocr-review-v0.1.json.gz":
+        verify_worksheet(packet, HERE / "bahai-hidden-words-manual-review-v0.1.csv")
