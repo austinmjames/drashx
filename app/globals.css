@@ -513,6 +513,13 @@ svg.lucide * { vector-effect: non-scaling-stroke; }
   }
 }
 
+/* Each is read only by the element it is set on, so changing one does not restyle the whole page. */
+@property --studio-reader-locked-y { syntax: "*"; inherits: false; }
+@property --studio-reader-locked-x { syntax: "*"; inherits: false; }
+@property --studio-sheet-top { syntax: "*"; inherits: false; }
+@property --studio-sheet-height { syntax: "*"; inherits: false; }
+@property --studio-sheet-down { syntax: "*"; inherits: false; }
+
 @media (width < 768px) {
   html[data-studio-reader-locked] {
     overflow: hidden;
