@@ -24,7 +24,10 @@ fi
 # psql keeps ON_ERROR_STOP and executes every fixture in the disposable DB.
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/auth_stub.sql"
 for migration in "$ROOT"/supabase/migrations/*.sql; do
+  # AUS-300: notes written before notebooks had a table must all come through the change.
+  case "$migration" in *_notebook_containers.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/notebook_containers_before.sql" ;; esac
   "${PSQL[@]}" -d "$DB" -f - < "$migration"
+  case "$migration" in *_notebook_containers.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/notebook_containers_after.sql" ;; esac
 done
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/public_book_translation_availability.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/rls_smoke.sql"
