@@ -27,7 +27,7 @@ import { ExportStudio, type ExportTools } from "./studio";
 export const metadata: Metadata = { title:"PDF export · DrashX", robots:{index:false,follow:false} };
 
 export default function ProjectExportPage({ params,searchParams }: { params: Promise<{slug: string}>;searchParams:Promise<{mode?:string}> }) {
-  return <Suspense fallback={<PageLoading title="Export" shape="split" back />}>
+  return <Suspense fallback={<PageLoading title="Export" shape="export" back />}>
     <ProjectExport params={params} searchParams={searchParams}/>
   </Suspense>;
 }
