@@ -7,6 +7,15 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Retired notification functions
 Fifteen old database functions that the notifications page replaced are removed, with three helpers only they used.
 
+### Translation checks find punctuation slips and link to every verse
+Translation checks now also look for extra spaces, missing or repeated punctuation, repeated words, unmatched brackets and mixed quotation marks in the verses a project has edited, for one chapter or a whole book. Every finding links to its verse, and one check can be shown at a time. Issue #183, AUS-358.
+
+### Compare two saved versions
+Version history can now compare any two saved versions of the same verse, commentary or article, as well as a saved version with the current wording. Issue #186, AUS-359.
+
+### User Guide matches the current screens
+The User Guide now names every tool in Resources, explains two and three panes in the editor, and says where Move up and Move down are for commentary and articles. Issue #586, AUS-345.
+
 ### Jewish history 225–1103 on the timeline (#695, AUS-237)
 Adds 58 sourced events: the Talmud academies, Roman and Visigothic laws, the Jews of Medina, the Geonim, and early Spain, France and Germany. Follows the Muslim empires batch. One ids-only migration, 20261231125000. No interface change.
 
