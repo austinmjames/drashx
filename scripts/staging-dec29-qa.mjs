@@ -71,7 +71,7 @@ export async function verifyNotebooks(page,origin,width,title){
  try{
   await page.goto(origin+"/research/resources");const link=page.getByRole("main").getByRole("link",{name:/Private notebooks/});await see(link,"Private notebooks in Resources");await link.first().click();
   await see(page.getByRole("heading",{name:"Private notebooks",exact:true}),"Private notebooks");await page.getByRole("button",{name:"New note",exact:true}).click();
-  await page.getByLabel("Notebook",{exact:true}).fill("QA");await page.getByLabel("Title",{exact:true}).fill(title);await page.getByLabel("Passage or source (optional)",{exact:true}).fill("Job 1:1");await field.fill(body);await fits("the note form");
+  await page.getByLabel("Title",{exact:true}).fill(title);await page.getByLabel("Passages (optional)",{exact:true}).fill("Job 1:1");await field.fill(body);await fits("the note form");
   await page.getByRole("button",{name:"Cancel",exact:true}).click();await see(page.getByRole("dialog",{name:"Discard unsaved changes?"}),"the warning before losing a note");
   await dialog.getByRole("button",{name:"Cancel",exact:true}).click();assert(await field.inputValue()===body,"the unsaved note was lost");
   const save=page.getByRole("button",{name:"Save note",exact:true});await touch(save,"Save note");made=true;await save.click();await see(row,"the saved note");

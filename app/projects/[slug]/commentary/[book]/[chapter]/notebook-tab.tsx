@@ -4,15 +4,16 @@ import { ChevronRight, Lock } from "lucide-react";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { linkedPersonalNotes, readPersonalNote } from "@/app/actions/research-notebook";
 import { NoteEditor } from "@/app/account/notebooks/note-editor";
+import { Facts } from "@/app/account/notebooks/note-facts";
 import { AddAction } from "@/app/components/action-button";
 import { GuardedWorkspaceLink } from "@/app/components/guarded-workspace-link";
 import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
 import { GuestImportEntry, notesChangedEvent } from "./guest-import";
-import { newNote, noteChanged, noteNearness, openedNote, type LinkedNote, type NoteDraft } from "@/lib/research-notebook";
+import { lastNotebook, newNote, noteChanged, noteNearness, openedNote, type LinkedNote, type Notebook, type NoteDraft } from "@/lib/research-notebook";
 
 type Verse = { book: string; chapter: number; verse: number; title: string };
-type Desk = { actor: string; draft: NoteDraft | null; found: { notes: LinkedNote[]; more: boolean } | null };
+type Desk = { actor: string; draft: NoteDraft | null; found: { notes: LinkedNote[]; more: boolean; notebooks: Notebook[] } | null };
 /** Held for the whole visit, so changing the tab, verse, chapter or panel never loses a note in progress. */
 let desk: Desk = { actor: "", draft: null, found: null };
 const listeners = new Set<() => void>();
@@ -66,7 +67,7 @@ export function NotebookTab({ actor, passage, importProject, onLeave }: { actor:
   }
   const label = passage && `${passage.title} ${passage.chapter}:${passage.verse}`;
   if (draft) return <div ref={top} tabIndex={-1} className="grid min-w-0 gap-3 outline-none">
-    <NoteEditor key={draft.id} beside actor={actor} draft={draft} heading={<h3 className="min-w-0 font-display text-base font-semibold wrap-anywhere"><bdi>{draft.original.reference || "Private note"}</bdi></h3>}
+    <NoteEditor key={draft.id} beside actor={actor} draft={draft} notebooks={found?.notebooks ?? []} onNotebook={notebook => { if (desk.actor === actor) { const known = desk.found ?? { notes: [], more: true, notebooks: [] }; put(actor, { found: { ...known, notebooks: [...known.notebooks, notebook] } }); } }} heading={<h3 className="min-w-0 font-display text-base font-semibold wrap-anywhere"><bdi>{draft.original.reference || "Private note"}</bdi></h3>}
       onEdit={values => { if (desk.actor === actor && desk.draft?.id === draft.id) put(actor, { draft: { ...desk.draft, values } }); }} onClose={() => { if (desk.actor === actor && desk.draft?.id === draft.id) { put(actor, { draft: null }); focus(); } }} onSaved={(_, sent) => settle(sent)} onDeleted={() => settle()} />
   </div>;
   if (!passage || !label) return <p className="text-sm text-fg-secondary">Select a verse to see your notes.</p>;
@@ -74,7 +75,7 @@ export function NotebookTab({ actor, passage, importProject, onLeave }: { actor:
   const here = near(2), chapter = near(1);
   return <div ref={top} tabIndex={-1} className="grid min-w-0 gap-3 outline-none">
     <div className="flex min-w-0 items-center justify-between gap-2"><h3 className="font-display text-base font-semibold wrap-anywhere">{label}</h3>
-      <AddAction label="New note" onClick={() => { setError(""); put(actor, { draft: newNote({ reference: label }) }); }} /></div>
+      <AddAction label="New note" disabled={!found && !failed} onClick={() => { setError(""); put(actor, { draft: newNote({ reference: label, notebook_id: lastNotebook(found?.notebooks ?? []) }) }); }} /></div>
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
     {failed && <StatusNotice tone="error" retry={() => { setFailed(false); refresh(); }}>Your notes could not be loaded.</StatusNotice>}
     {!found ? !failed && <div className="grid gap-2" aria-busy="true"><Skeleton className="h-11 w-full" /><Skeleton className="h-11 w-full" /></div> : <>
@@ -90,5 +91,5 @@ function Notes({ title, notes, opening, onOpen }: { title: string; notes: Linked
   if (!notes.length) return null;
   return <section aria-label={title} className="grid min-w-0 gap-1"><h4 className="text-sm font-medium text-fg-secondary">{title}</h4><ul className="min-w-0 divide-y divide-border-subtle">{notes.map(note => <li key={note.id}>
     <button type="button" disabled={opening !== null} aria-busy={opening === note.id} onClick={() => onOpen(note.id)} className="flex min-h-11 w-full min-w-0 cursor-pointer items-center gap-2 rounded-lg py-1.5 text-start hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:cursor-not-allowed">
-      <span className="grid min-w-0 flex-1"><bdi className="text-sm font-medium wrap-anywhere">{note.title}</bdi><span className={`${small} wrap-anywhere`}><bdi>{note.reference}</bdi> · <bdi>{note.notebook}</bdi></span></span><ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary rtl:rotate-180" /></button></li>)}</ul></section>;
+      <span className="grid min-w-0 flex-1"><bdi className="text-sm font-medium wrap-anywhere">{note.title}</bdi><Facts facts={[note.reference, note.source, note.notebook]} /></span><ChevronRight aria-hidden="true" className="size-4 shrink-0 text-fg-secondary rtl:rotate-180" /></button></li>)}</ul></section>;
 }
