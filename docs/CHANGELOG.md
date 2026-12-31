@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Christian history from 1049 to 1514 on the timeline (#695)
+The timeline gains 74 events of medieval Christian history, among them the start of Cambridge University, the friars sent to the Mongols, the first archbishop of Beijing, the English law against the Lollards, the Compacts of Basel and the printing of the Complutensian New Testament. Each one quotes its source, and dates that sources disagree on are marked approximate.
+
 ### Jewish history, 1140–1511, on the timeline
 Adds 51 sourced events to the timeline: scholars from Abraham ibn Ezra to Abravanel, charters and expulsions, the Paris disputation, the plague years, and the Reuchlin dispute over Hebrew books. Issue #695.
 
