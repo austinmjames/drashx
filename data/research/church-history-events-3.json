@@ -71,6 +71,30 @@
    "url": "https://www.ccel.org/ccel/schaff/hcc8",
    "license": "Public domain in the United States",
    "standpoint": "Protestant academic history"
+  },
+  "iranica-afrid": {
+   "title": "Āfrīd",
+   "author": "Encyclopaedia Iranica",
+   "year": 1984,
+   "url": "https://www.iranicaonline.org/articles/afrid-5th-cent-christian-bishop-of-sagastan/",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Source-specific scholarly or institutional historical context"
+  },
+  "iranica-afrahat": {
+   "title": "Afrahāṭ",
+   "author": "Encyclopaedia Iranica",
+   "year": 1984,
+   "url": "https://www.iranicaonline.org/articles/afrahat-name-attested-in-syriac-frht-of-a-number-of-iranian-christian-churchmen/",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Source-specific scholarly or institutional historical context"
+  },
+  "lithuania-unesco-charter": {
+   "title": "Recording History: Memory of the World",
+   "author": "Lithuanian National Commission for UNESCO",
+   "year": 2022,
+   "url": "https://unesco.lt/images/UNESCO_Recording_history_catalog_EN_FINAL.pdf#page=13",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Source-specific scholarly or institutional historical context"
   }
  },
  "events": [
@@ -556,13 +580,13 @@
   {
    "id": "event:church-of-the-east-stands-apart",
    "tradition": "christian",
-   "title": "The church in Persia stands apart",
-   "startYear": 498,
-   "endYear": 498,
-   "dating": "recorded",
+   "title": "The Church of the East develops independently",
+   "startYear": 424,
+   "endYear": 497,
+   "dating": "approximate",
    "place": "Persia",
-   "description": "It breaks its ties with the Roman church.",
-   "detail": "This church is now called the Church of the East. Its missionaries later went as far as China.",
+   "description": "Persian church councils establish self-governance and a distinct theological tradition.",
+   "detail": "The synod of 424 ruled out appeals to Western church authorities. Later synods, including those of 486 and 497, widened the theological separation from Constantinople.",
    "tags": [
     "religious"
    ],
@@ -571,6 +595,18 @@
     {
      "source": "schaff-3",
      "text": "At the council of Seleucia (498) they renounced all connection with the orthodox church of the empire"
+    },
+    {
+     "source": "iranica-afrid",
+     "text": "In 424 the church rejected appeals to Western authorities.",
+     "kind": "factual-summary",
+     "locator": "Synod of Dadisho"
+    },
+    {
+     "source": "iranica-afrahat",
+     "text": "Synods under Acacius in 486 and Babai in 497 expressed opposition to Constantinople’s anti-Nestorian position.",
+     "kind": "factual-summary",
+     "locator": "Entries on bishops at the synods"
     }
    ]
   },
@@ -1895,11 +1931,11 @@
    "tradition": "christian",
    "title": "Lithuania accepts Christianity",
    "startYear": 1386,
-   "endYear": 1386,
+   "endYear": 1387,
    "dating": "approximate",
    "place": "Lithuania",
-   "description": "Its ruler marries the queen of Poland.",
-   "detail": "Jogaila was baptized to marry Queen Jadwiga. Lithuania was among the last lands in Europe to become Christian.",
+   "description": "Jogaila’s baptism and marriage precede the official Christianization of Lithuania.",
+   "detail": "Jogaila married Queen Jadwiga in 1386. His charter to the Vilnius cathedral in 1387 established and endowed the Catholic diocese.",
    "tags": [
     "religious",
     "political"
@@ -1909,6 +1945,12 @@
     {
      "source": "kurtz-2",
      "text": "made at last an end to heathenism in Lithuania in A.D. 1386"
+    },
+    {
+     "source": "lithuania-unesco-charter",
+     "text": "The charter establishes the Lithuanian diocese in 1387 as part of the introduction of Christianity.",
+     "kind": "factual-summary",
+     "locator": "Royal charter to Vilnius cathedral, 17 February 1387"
     }
    ]
   },

@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {historicalEvents} from "../lib/research-timelines";
 import {eventInventoryIssues,type EventInventory} from "../lib/event-inventory";
 import {readTimelineAddress,writeTimelineAddress} from "../lib/timeline-filter-address";
-import {eventDate,everyEvent,filtersOn,findEvents,linkDates,hebrewYears,inDateOrder,inventoryEvents,nearestEvent,parseYear,timelineTimes,timelineAvailableRegions,timelineAvailableTypes,timelineAvailableTraditions,worldHistory,timelineLongDetail,timelineDateBases,type TimelineEvent} from "../lib/timeline-search";
+import {eventDate,everyEvent,filtersOn,findEvents,linkDates,hebrewYears,inDateOrder,inventoryEvents,nearestEvent,parseYear,timelineTimes,timelineAvailableRegions,timelineAvailableTypes,timelineAvailableTraditions,worldHistory,timelineLongDetail,timelineDateBases,timelineDatePage,timelineDateWindow,timelinePageSize,isDatedEvent,type TimelineEvent} from "../lib/timeline-search";
 import {regionNames,timelineEventTypes,timelineFacets,timelineRegions,type TimelineEventType,type TimelineFacetData,type TimelineRegion} from "../lib/timeline-facets";
 import {timelineEventKind,timelineEventKindLabels} from "../lib/timeline-event-kind";
 import {openingTradition} from "../lib/timeline-religion";
@@ -137,3 +137,17 @@ for(const fixture of [[known],[{...known,differs:["missing"]}],[{...known,theolo
 }
 console.log(`Timeline dates: ${bases.size} explicitly paired cards, Both and both choices, unrelated/single/undated/belief, search and filters PASS`);
 console.log("Timeline search: words, years in both calendars, no year 0, undated last PASS");
+
+// Every chronological card is reachable without mounting the full catalog.
+const orderedDates=current.filter(isDatedEvent);
+const allWindows=Array.from({length:Math.ceil(orderedDates.length/timelinePageSize)},(_,i)=>timelineDateWindow(orderedDates,i));
+assert(allWindows.every(w=>w.items.length<=timelinePageSize));
+assert.deepEqual(allWindows.flatMap(w=>w.items.map(e=>e.id)),orderedDates.map(e=>e.id));
+const distant=nearestEvent(orderedDates,parseYear("1899 CE","common")!)!;
+const distantPage=timelineDatePage(orderedDates,distant.id);
+assert(distantPage>0&&timelineDateWindow(orderedDates,distantPage).items.some(e=>e.id===distant.id));
+assert.equal(timelineDatePage(orderedDates,"missing"),0);
+assert.deepEqual(timelineDateWindow([],99),{page:0,pages:1,start:0,end:0,items:[]});
+assert.equal(timelineDateWindow(orderedDates,Infinity).page,0);
+assert.equal(timelineDateWindow(orderedDates,99999).page,allWindows.length-1);
+console.log("Timeline complete bounded windows, far jumps and edge clamps PASS");

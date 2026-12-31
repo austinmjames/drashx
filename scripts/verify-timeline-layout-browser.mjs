@@ -5,6 +5,7 @@ import {spawn} from "node:child_process";
 import {once} from "node:events";
 import {setTimeout as sleep} from "node:timers/promises";
 import {join} from "node:path";
+import {gzipSync} from "node:zlib";
 import {selectMenuValue} from "./select-menu-test-helper.mjs";
 import bundled from "@sparticuz/chromium";
 import {chromium} from "playwright-core";
@@ -17,6 +18,12 @@ const server=spawn(process.execPath,["node_modules/next/dist/bin/next","start","
 let browser;
 try{
  let ready=false;for(let i=0;i<100&&!ready;i++){try{ready=(await fetch(base+"/login",{signal:AbortSignal.timeout(3000)})).ok;}catch{}if(!ready)await sleep(120);}assert(ready);
+ // Budget the actual server HTML including serialized RSC payload. More
+ // inventory batches must not silently grow it back into a multi-MB page.
+ const html=await (await fetch(base+"/research/timeline")).text(),raw=Buffer.byteLength(html),gzip=gzipSync(html).length;
+ assert(raw<=1750000&&gzip<=235000,`timeline payload budget: ${raw} raw, ${gzip} gzip`);
+ assert((html.match(/data-timeline-card/g)||[]).length<=80,"bounded initial cards, including before/undated events");
+ console.log("Timeline initial response:",raw,"raw,",gzip,"gzip PASS");
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
  for(const [width,theme] of [[320,"light"],[390,"dark"],[768,"light"],[1280,"light"]]){
   const context=await browser.newContext({viewport:{width,height:850},hasTouch:width<768,isMobile:width<640,colorScheme:theme,reducedMotion:"reduce",serviceWorkers:"block"});
@@ -28,7 +35,7 @@ try{
   assert.equal(await line.getByText("Selected dates, not a full chronology.").count(),0);
   assert.equal(await line.getByRole("button",{name:"Scripture sequence",exact:true}).count(),0);
   const ordered=line.getByRole("list",{name:"Events by date"}),years=await ordered.locator(":scope > li").evaluateAll(items=>items.map(el=>Number(el.dataset.startYear)));
-  assert(years.length>250&&years.every((year,i)=>Number.isFinite(year)&&(i===0||year>=years[i-1])),"dates in chronological order");
+  assert(years.length===64&&years.every((year,i)=>Number.isFinite(year)&&(i===0||year>=years[i-1])),"dates in chronological order");
   const target=line.locator("li[data-timeline-event]").filter({has:page.getByRole("heading",{name:"Birth of Enoch",exact:true})});await target.waitFor();
   const layout=async(rtl=false)=>{
    const d=await target.locator("[data-timeline-date]").boundingBox(),m=await target.locator("[data-event-kind]").boundingBox(),c=await target.locator("[data-timeline-card]").boundingBox();
@@ -61,22 +68,34 @@ try{
    await line.locator("[data-timeline-event]").first().waitFor();assert.equal(await line.locator("[data-timeline-event]").count(),1);
    await lookup.fill("");await lookup.press("Enter");
   }
-  // Dates are separate from calendar and only remove cards with a linked alternative.
+  // Dates are separate from calendar. Counts concern the complete filtered
+  // inventory, not just the mounted page. Named events remain searchable.
   const traditional=line.locator("#event-birth-of-david"),historical=line.locator("#event-birth-of-david-historical");
-  assert.equal(await traditional.locator("[data-timeline-qualifications]").innerText(),"Jewish tradition");
-  assert.equal(await historical.locator("[data-timeline-qualifications]").innerText(),"Historical");
-  const single=line.locator("#event-the-exodus"),unknown=line.locator("#event-bava-ben-buta-and-herod"),beliefGroup=line.getByRole("region",{name:"Before creation"});
+  const lookup=line.getByRole("searchbox",{name:"Find an event or year"}),ask=async text=>{await lookup.fill(text);await lookup.press("Enter");};
+  const total=async()=>Number((await line.locator(":scope > p[role=status]").innerText()).split(" ")[0]);
   const chooseDates=async value=>{await filter.click();await filterDialog.waitFor();await selectMenuValue(filterDialog.getByRole("combobox",{name:"Dates",exact:true}),value);await page.keyboard.press("Escape");await filterDialog.waitFor({state:"detached"});};
-  const bothCount=await line.locator("[data-timeline-event]").count(),jewishCount=await line.locator("[data-date-basis=jewish]").count(),historicalCount=await line.locator("[data-date-basis=historical]").count();
-  assert(jewishCount>=18&&historicalCount>=18);
-  await chooseDates("jewish");assert.equal(await historical.count(),0);assert.equal(await traditional.count(),1);assert.equal(await line.locator("[data-timeline-event]").count(),bothCount-historicalCount);assert.equal(await single.count(),1);assert.equal(await unknown.count(),1);assert.equal(await beliefGroup.count(),1);
+  const bothCount=await total();assert(bothCount>1000);
+  await chooseDates("jewish");assert.equal(await total(),bothCount-21);
+  await ask("Birth of David");assert.equal(await historical.count(),0);assert.equal(await traditional.count(),1);assert.equal(await traditional.locator("[data-timeline-qualifications]").innerText(),"Jewish tradition");
   assert.equal(await filter.getAttribute("aria-label"),"Filter timeline, 1 on");
   await traditional.getByRole("button",{name:"Birth of David",exact:true}).click();
   await traditional.getByRole("button",{name:/Another date:/}).click();
   await page.waitForFunction(()=>document.activeElement?.id==="event-birth-of-david-historical");
-  assert.equal(await historical.count(),1);assert.equal(await filter.getAttribute("aria-label"),"Filter timeline");
-  await chooseDates("historical");assert.equal(await traditional.count(),0);assert.equal(await historical.count(),1);assert.equal(await line.locator("[data-timeline-event]").count(),bothCount-jewishCount);assert.equal(await single.count(),1);assert.equal(await beliefGroup.count(),1);
-  await chooseDates("both");assert.equal(await line.locator("[data-timeline-event]").count(),bothCount);
+  assert.equal(await historical.count(),1);assert.equal(await historical.locator("[data-timeline-qualifications]").innerText(),"Historical");assert.equal(await filter.getAttribute("aria-label"),"Filter timeline");
+  await chooseDates("historical");assert.equal(await total(),bothCount-21);
+  await ask("Birth of David");assert.equal(await traditional.count(),0);assert.equal(await historical.count(),1);
+  await ask("The Exodus");assert.equal(await line.locator("#event-the-exodus").count(),1);
+  await ask("Bava ben Buta and Herod");assert.equal(await line.locator("#event-bava-ben-buta-and-herod").count(),1);
+  await ask("");await chooseDates("both");assert.equal(await total(),bothCount);assert.equal(await line.getByRole("region",{name:"Before creation"}).count(),1);
+  // Paging keeps a bounded card tree, exact order and keyboard focus.
+  const range=line.locator("[data-timeline-range=top]"),initialIds=await ordered.locator(":scope > li").evaluateAll(els=>els.map(e=>e.id));
+  await line.getByRole("navigation",{name:"Timeline dates",exact:true}).getByRole("button",{name:"Later"}).click();
+  await page.waitForFunction(()=>document.activeElement?.matches("li[data-timeline-event]"));
+  assert.match(await range.innerText(),/^Dates 65–128 of /);
+  assert.equal(await ordered.locator(":scope > li").count(),64);
+  assert(!(await ordered.locator(":scope > li").evaluateAll(els=>els.map(e=>e.id))).some(id=>initialIds.includes(id)));
+  await line.getByRole("navigation",{name:"Timeline dates",exact:true}).getByRole("button",{name:"Earlier"}).click();
+  assert.deepEqual(await ordered.locator(":scope > li").evaluateAll(els=>els.map(e=>e.id)),initialIds);
   await page.evaluate(()=>scrollTo(0,document.documentElement.scrollHeight/3));await page.waitForTimeout(150);
   const sticky=await page.evaluate(()=>{
    const bar=document.querySelector("[data-timeline-bar]"),r=bar.getBoundingClientRect(),track=document.querySelector("ol[data-timeline-track]"),left=track.getBoundingClientRect().left,
@@ -130,8 +149,21 @@ try{
   await saladin.getByRole("button",{name:"Saladin takes Jerusalem",exact:true}).click();
   assert.equal(await saladin.locator("[data-timeline-long-description]").count(),0,"unsubstantiated longer details remain withheld");
   await search.fill("70 CE");await search.press("Enter");await line.getByText("Closest to 70 CE: Destruction of the Second Temple, 70 CE",{exact:true}).waitFor();
-  await page.waitForFunction(()=>document.activeElement?.matches("li[aria-current]"));assert(await line.getByRole("heading",{name:"Fall of Samaria"}).count());
-  await search.fill("");await search.press("Enter");await target.scrollIntoViewIfNeeded();
+  await page.waitForFunction(()=>document.activeElement?.matches("li[aria-current]"));assert.equal(await ordered.locator(":scope > li").count(),64);
+  await page.goto(base+"/research/timeline#event-lds-smoot-hearings-end");
+  await page.waitForFunction(()=>document.activeElement?.id==="event-lds-smoot-hearings-end");
+  assert(await line.locator("#event-lds-smoot-hearings-end").getByRole("button",{name:"Senator Smoot keeps his seat"}).count());
+  assert((await ordered.locator(":scope > li").count())<=64);
+  // The old shared hash must not re-jump or erase a newer search when
+  // switching from the timeline to the map and back.
+  if(width===390){
+   await page.goto(base+"/research/maps-timelines?view=timeline#event-lds-smoot-hearings-end");
+   await page.waitForFunction(()=>document.activeElement?.id==="event-lds-smoot-hearings-end");
+   await ask("Fall of Samaria");await line.getByRole("heading",{name:"Fall of Samaria"}).waitFor();
+   await page.getByRole("button",{name:"Maps",exact:true}).click();await page.getByRole("button",{name:"Timelines",exact:true}).click();
+   assert.equal(await lookup.inputValue(),"Fall of Samaria");await line.getByRole("heading",{name:"Fall of Samaria"}).waitFor();
+  }
+  await page.goto(base+"/research/timeline");await page.reload();await target.scrollIntoViewIfNeeded();
   await page.screenshot({path:join(output,`timeline-${width}.png`)});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.deepEqual(faults,[]);
   await context.close();console.log(width,theme,"chronological ordering, distinct date/marker/card, one-line summary, RTL, adjacent beliefs, sticky coverage, sources and add flow PASS");

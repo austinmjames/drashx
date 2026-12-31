@@ -23,31 +23,57 @@
    "url": "https://www.gutenberg.org/ebooks/37223",
    "license": "Public domain in the United States",
    "standpoint": "British popular history"
+  },
+  "iranica-muqaffa": {
+   "title": "Kalila wa Demna iii. Illustrations",
+   "author": "Encyclopaedia Iranica",
+   "year": 2010,
+   "url": "https://www.iranicaonline.org/articles/kalila-wa-demna-iii/",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Source-specific scholarly or institutional historical context"
+  },
+  "why-translate-khalil": {
+   "title": "Why Translate Science? Arabic sources on translation",
+   "author": "Scholarly edition (NCBI Bookshelf)",
+   "year": 2022,
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK622612/?report=reader",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Source-specific scholarly or institutional historical context"
+  },
+  "mihna-study": {
+   "title": "Science Expanding Amid Political Challenges",
+   "author": "Religions",
+   "year": 2025,
+   "url": "https://www.mdpi.com/2077-1444/16/4/430",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Source-specific scholarly or institutional historical context"
+  },
+  "palermo-history": {
+   "title": "1071–1072: William of Apulia on the Norman conquest of Palermo",
+   "author": "Transmediterranean History",
+   "year": 2020,
+   "url": "https://doi.org/10.18148/tmh/2020.2.2.30",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Source-specific scholarly or institutional historical context"
+  },
+  "sep-kindi": {
+   "title": "Al-Kindi",
+   "author": "Stanford Encyclopedia of Philosophy",
+   "year": 2024,
+   "url": "https://plato.stanford.edu/entries/al-kindi/",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Source-specific scholarly or institutional historical context"
+  },
+  "iranica-harun": {
+   "title": "Hārūn al-Rashīd",
+   "author": "Encyclopaedia Iranica",
+   "year": 2003,
+   "url": "https://www.iranicaonline.org/articles/harun-al-rasid/",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Source-specific scholarly or institutional historical context"
   }
  },
  "events": [
-  {
-   "id": "event:islam-battle-of-uhud",
-   "tradition": "islamic",
-   "title": "Battle of Uhud",
-   "startYear": 625,
-   "endYear": 625,
-   "dating": "recorded",
-   "place": "Medina",
-   "description": "The Quraysh of Mecca defeat the Muslims.",
-   "detail": "It came a year after the Muslim victory at Badr. Muhammad was wounded, and his uncle Hamza was killed.",
-   "tags": [
-    "religious",
-    "military & conflict"
-   ],
-   "refs": [],
-   "evidence": [
-    {
-     "source": "nicholson-1907",
-     "text": "[Sidenote: Battle of Uḥud, 625 A.D.]"
-    }
-   ]
-  },
   {
    "id": "event:islam-arabia-reclaimed",
    "tradition": "islamic",
@@ -293,13 +319,13 @@
   {
    "id": "event:islam-ibn-al-muqaffa",
    "tradition": "islamic",
-   "title": "Kalila and Dimna in Arabic",
-   "startYear": 760,
+   "title": "Death of Ibn al-Muqaffa",
+   "startYear": 757,
    "endYear": 760,
    "dating": "approximate",
    "place": "Basra",
-   "description": "Ibn al-Muqaffa translates animal tales from Persian.",
-   "detail": "The stories came from India. His version is one of the oldest works of Arabic prose.",
+   "description": "The translator of Kalila and Dimna dies.",
+   "detail": "His Arabic adaptation drew on a Middle Persian collection of animal fables with Indian roots. The translation survives in many later textual forms.",
    "tags": [
     "cultural & social"
    ],
@@ -308,19 +334,25 @@
     {
      "source": "nicholson-1907",
      "text": "which were translated from the Pehleví into Arabic by Ibnu ’l-Muqaffa‘ († circa 760 A.D.)"
+    },
+    {
+     "source": "iranica-muqaffa",
+     "text": "The translator Ibn al-Muqaffa died around 757; older accounts give a date around 760.",
+     "kind": "factual-summary",
+     "locator": "Opening discussion of the Arabic translation"
     }
    ]
   },
   {
    "id": "event:islam-arabic-dictionary",
    "tradition": "islamic",
-   "title": "The first Arabic dictionary",
-   "startYear": 791,
+   "title": "Death of Al-Khalil ibn Ahmad",
+   "startYear": 776,
    "endYear": 791,
-   "dating": "recorded",
+   "dating": "approximate",
    "place": "Basra",
-   "description": "Al-Khalil ibn Ahmad begins it.",
-   "detail": "He also worked out the rules of Arabic verse. A story says that a coppersmith’s hammer gave him the idea.",
+   "description": "The scholar laid the foundations of the first Arabic dictionary.",
+   "detail": "The Book of Ayn was compiled after his death, and its authorship is not solely his. He also contributed to the study of Arabic meter.",
    "tags": [
     "cultural & social",
     "death"
@@ -330,6 +362,12 @@
     {
      "source": "nicholson-1907",
      "text": "Ahmad († 791 A.D.), to whom the idea is said to have occurred"
+    },
+    {
+     "source": "why-translate-khalil",
+     "text": "Al-Khalil’s death is dated between 776 and 791. His work laid the basis for the Kitab al-Ayn.",
+     "kind": "factual-summary",
+     "locator": "Note 308"
     }
    ]
   },
@@ -341,8 +379,8 @@
    "endYear": 800,
    "dating": "recorded",
    "place": "Kairouan, Tunisia",
-   "description": "North Africa slips away from the caliphs in Baghdad.",
-   "detail": "They paid tribute but ruled for themselves. Later they took Sicily from the Byzantines.",
+   "description": "Ibrahim ibn al-Aghlab takes authority in Ifriqiya, not all of North Africa.",
+   "detail": "The Abbasid caliph granted him regional autonomy in return for annual tribute. The Aghlabids later expanded into Sicily.",
    "tags": [
     "political"
    ],
@@ -351,6 +389,12 @@
     {
      "source": "nicholson-1907",
      "text": "when the Aghlabid governor established his authority at Qayrawán in A.D. 800"
+    },
+    {
+     "source": "iranica-harun",
+     "text": "In 800 the caliph delegated government of Ifriqiya to Ibrahim ibn al-Aghlab in return for annual tribute.",
+     "kind": "factual-summary",
+     "locator": "Reign and regional government"
     }
    ]
   },
@@ -424,11 +468,11 @@
    "tradition": "islamic",
    "title": "The test of belief ends",
    "startYear": 847,
-   "endYear": 847,
-   "dating": "recorded",
+   "endYear": 849,
+   "dating": "approximate",
    "place": "Samarra",
-   "description": "Al-Mutawakkil goes back to the older teaching.",
-   "detail": "Most Sunni Muslims hold that the Quran was not created. The new caliph was harsh toward Shi‘i Muslims, Jews and Christians.",
+   "description": "Al-Mutawakkil reverses the Abbasid policy of testing scholars on the Quran’s createdness.",
+   "detail": "The caliph came to power in 847. A decree in 849 ended the formal Mihna, although its consequences continued.",
    "tags": [
     "religious",
     "political"
@@ -438,19 +482,25 @@
     {
      "source": "nicholson-1907",
      "text": "The official recognition of Rationalism as the State religion came to an end on the accession of Mutawakkil in 847 A.D."
+    },
+    {
+     "source": "mihna-study",
+     "text": "Al-Mutawakkil succeeded in 847 and ended the formal Mihna by decree in 849.",
+     "kind": "factual-summary",
+     "locator": "Discussion of the Mihna during al-Mutawakkil’s reign"
     }
    ]
   },
   {
    "id": "event:islam-al-kindi",
    "tradition": "islamic",
-   "title": "Al-Kindi, “philosopher of the Arabs”",
-   "startYear": 850,
-   "endYear": 850,
+   "title": "Death of Al-Kindi, the philosopher",
+   "startYear": 870,
+   "endYear": 870,
    "dating": "approximate",
    "place": "Baghdad",
-   "description": "He brings Greek philosophy into Arabic thought.",
-   "detail": "He also wrote on medicine, music and mathematics. He argued that truth is welcome wherever it comes from.",
+   "description": "The philosopher worked with translators of Greek philosophy and science into Arabic.",
+   "detail": "His writings included philosophy, medicine and mathematics. Modern research places his death around 870, rather than the earlier date in Nicholson.",
    "tags": [
     "science & tech"
    ],
@@ -459,6 +509,12 @@
     {
      "source": "nicholson-1907",
      "text": "The philosopher al-Kindí († about 850 A.D.)"
+    },
+    {
+     "source": "sep-kindi",
+     "text": "Al-Kindi survived beyond 866, and his death is commonly placed around 870.",
+     "kind": "factual-summary",
+     "locator": "§1.1 Life"
     }
    ]
   },
@@ -509,13 +565,13 @@
   {
    "id": "event:islam-muslims-sahih",
    "tradition": "islamic",
-   "title": "Muslim’s collection of hadith",
+   "title": "Death of Muslim ibn al-Hajjaj",
    "startYear": 875,
    "endYear": 875,
    "dating": "recorded",
    "place": "Nishapur, Persia",
-   "description": "It stands beside al-Bukhari’s in Sunni Islam.",
-   "detail": "He traveled to Iraq, Syria and Egypt to collect sayings of the Prophet. This is the year of his death.",
+   "description": "The compiler of Sahih Muslim dies.",
+   "detail": "His collection is one of the central Sunni hadith collections alongside Sahih al-Bukhari. The year refers to his death, not the compilation date.",
    "tags": [
     "religious"
    ],
@@ -815,13 +871,13 @@
   {
    "id": "event:islam-normans-in-sicily",
    "tradition": "islamic",
-   "title": "Muslim rule in Sicily breaks",
+   "title": "The Normans take Palermo",
    "startYear": 1071,
-   "endYear": 1071,
-   "dating": "recorded",
+   "endYear": 1072,
+   "dating": "approximate",
    "place": "Sicily",
-   "description": "The Normans take most of the island.",
-   "detail": "The new kings kept Muslim officials and scholars. Arabic was used at the court in Palermo for a century.",
+   "description": "The conquest of Palermo is a major stage of the Norman conquest of Sicily.",
+   "detail": "The island’s conquest continued after Palermo fell. Muslim and Arabic cultural traditions remained important in the Norman kingdom.",
    "tags": [
     "political",
     "military & conflict"
@@ -831,6 +887,12 @@
     {
      "source": "nicholson-1907",
      "text": "although the island fell into the hands of the Normans in 1071 A.D., the court of Palermo retained a semi-Oriental character"
+    },
+    {
+     "source": "palermo-history",
+     "text": "The conquest of Palermo occurred during 1071–1072; Norman control of the island was not yet complete.",
+     "kind": "factual-summary",
+     "locator": "Article abstract and historical discussion"
     }
    ]
   },
@@ -902,13 +964,13 @@
   {
    "id": "event:islam-al-hariri",
    "tradition": "islamic",
-   "title": "Al-Hariri and his Maqamat",
+   "title": "Death of Al-Hariri of Basra",
    "startYear": 1122,
    "endYear": 1122,
    "dating": "recorded",
    "place": "Basra",
-   "description": "Tales of a clever wanderer in rhymed prose.",
-   "detail": "Artists loved to illustrate the book. It was read next to the Quran as a model of Arabic. This is the year he died.",
+   "description": "The author of the Maqamat dies.",
+   "detail": "His book tells tales of a clever wanderer in rhymed prose. Its literary style and illustrated manuscript tradition made it widely known.",
    "tags": [
     "cultural & social",
     "death"
@@ -1142,13 +1204,13 @@
   {
    "id": "event:islam-ibn-khallikan",
    "tradition": "islamic",
-   "title": "Ibn Khallikan’s book of lives",
+   "title": "Ibn Khallikan finishes the first draft of his book of lives",
    "startYear": 1256,
    "endYear": 1256,
    "dating": "recorded",
    "place": "Cairo",
-   "description": "A dictionary of more than 800 famous people.",
-   "detail": "He was a judge who checked his dates with care. He kept adding to the book for years.",
+   "description": "He completes an early version of his biographical dictionary.",
+   "detail": "The judge and historian compiled biographies of notable figures. He revised and enlarged the work in later years.",
    "tags": [
     "cultural & social"
    ],

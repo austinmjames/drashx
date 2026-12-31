@@ -1,6 +1,5 @@
--- #695: 63 approved events. Islamic history, 625-1905. The registry holds exactly the events shown on the timeline.
+-- #695: 62 source-reviewed additions. Islamic history, 633-1905. The registry holds exactly the events shown on the timeline.
 insert into private.timeline_event_registry(id) values
- ('event:islam-battle-of-uhud'),
  ('event:islam-arabia-reclaimed'),
  ('event:islam-plague-of-amwas'),
  ('event:islam-battle-of-nihavand'),

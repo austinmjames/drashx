@@ -15,6 +15,14 @@
    "url": "https://www.gutenberg.org/ebooks/2443",
    "license": "Public domain in the United States",
    "standpoint": "Critical history by an outside journalist"
+  },
+  "lds-history-zion": {
+   "title": "The Place for the City of Zion",
+   "author": "Church History Department, The Church of Jesus Christ of Latter-day Saints",
+   "year": 2018,
+   "url": "https://www.churchofjesuschrist.org/study/manual/latter-day-saint-history-1815-1846-teacher-material/lesson-8?lang=eng",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Source-specific scholarly or institutional historical context"
   }
  },
  "events": [
@@ -47,9 +55,9 @@
    "startYear": 1831,
    "endYear": 1831,
    "dating": "recorded",
-   "place": "Independence, Missouri",
-   "description": "Joseph Smith names the place as Zion.",
-   "detail": "He and others dedicated a site for a temple near the court house. The temple he planned there has not been built.",
+   "place": "Kaw Township, Missouri",
+   "description": "Joseph Smith presides at the first Missouri conference on August 4.",
+   "detail": "The conference took place in Kaw Township, not Independence. The temple site in Independence had been dedicated the previous day.",
    "tags": [
     "religious"
    ],
@@ -58,6 +66,12 @@
     {
      "source": "smith-1922",
      "text": "On the 4th day of August (1831) the first conference in that land was held at the home of Joshua Lewis, in Kaw township"
+    },
+    {
+     "source": "lds-history-zion",
+     "text": "The church dedicated land in Kaw Township on August 2, 1831, and the Independence temple site on August 3.",
+     "kind": "factual-summary",
+     "locator": "Lesson 8, events of August 1831"
     }
    ]
   },
