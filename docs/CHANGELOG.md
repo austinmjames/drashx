@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### One search in the header
+AUS-328, #578: the separate Browse books button beside the desktop search is gone, with the book browser it opened there. Library and the chapter picker in the reader lead to the books, and typing a chapter still opens it.
+
 ### 1.0.19 combined candidate — local verification in progress
 AUS-237: 232 net new sourced dates, independent source review and duplicate exclusion, bounded chronological browsing, full-catalog search and year jumps, no unnecessary map payload on Timeline. Local response budget described in `docs/qa/aus-237-next-history-source-review.md`. AUS-300: notebook hierarchy with stale-editor safeguards across container rename/deletion and legacy citation preservation. AUS-271, AUS-302–305, AUS-308–311 and AUS-235 combined on the current public 1.0.18 base. No production activation or release yet.
 
