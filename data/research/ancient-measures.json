@@ -55,9 +55,9 @@
    ],
    "notes": [
     {
-     "source": "The Times of Israel",
-     "url": "https://www.timesofisrael.com/straight-from-the-bible-tiny-first-temple-stone-weight-unearthed-in-jerusalem/",
-     "text": "Israeli archaeologists put the First Temple period shekel at 11.33 grams, from stone weights found in digs."
+     "source": "Israel Antiquities Authority",
+     "url": "https://www.friendsofiaa.org/news/2020/10/14/an-ancient-two-shekalim-weight-discovered-adjacent-to-the-western-wall-in-jerusalem",
+     "text": "A First Temple period stone marked as two shekels weighs 23 grams. The excavators put a single shekel at about 11.5 grams."
     }
    ]
   },
@@ -163,9 +163,9 @@
    ],
    "notes": [
     {
-     "source": "The Times of Israel",
-     "url": "https://www.timesofisrael.com/straight-from-the-bible-tiny-first-temple-stone-weight-unearthed-in-jerusalem/",
-     "text": "Israeli archaeologists put the First Temple period shekel at 11.33 grams, from stone weights found in digs."
+     "source": "Israel Antiquities Authority",
+     "url": "https://www.friendsofiaa.org/news/2020/10/14/an-ancient-two-shekalim-weight-discovered-adjacent-to-the-western-wall-in-jerusalem",
+     "text": "A First Temple period stone marked as two shekels weighs 23 grams. The excavators put a single shekel at about 11.5 grams."
     }
    ]
   },
@@ -520,14 +520,14 @@
    "period": "Roman period",
    "region": "Roman empire",
    "basis": "approximate",
-   "size": "About 3.7–3.9 g of silver",
+   "size": "About 3.7–3.8 g of silver",
    "range": {
-    "low": 3.7,
-    "high": 3.9,
+    "low": 3.66,
+    "high": 3.8,
     "unit": "g"
    },
    "relation": null,
-   "text": "The usual Roman silver coin. In the parable of the vineyard it is a day’s pay, which says more about its worth than any modern price.",
+   "text": "The usual Roman silver coin. Surviving coins vary in weight, so the size here comes from museum examples. In the parable of the vineyard it is a day’s pay, which says more about its worth than any modern price.",
    "refs": [
     "Matt.20.2",
     "Matt.22.19",
@@ -543,14 +543,14 @@
    ],
    "notes": [
     {
-     "source": "British Museum",
-     "url": "https://www.britishmuseum.org/collection/object/C_1860-0330-25",
-     "text": "A denarius of Tiberius in the museum weighs 3.87 grams."
+     "source": "Museums Victoria",
+     "url": "https://collections.museumsvictoria.com.au/items/54875",
+     "text": "A denarius of Tiberius in the collection weighs 3.776 grams."
     },
     {
-     "source": "Fitzwilliam Museum",
-     "url": "https://data.fitzmuseum.cam.ac.uk/id/object/146542",
-     "text": "A denarius of Tiberius in the museum weighs 3.74 grams."
+     "source": "Vassar College",
+     "url": "https://emuseum.vassar.edu/objects/16067/denarius-roman-empire-tiberius-1437-ce",
+     "text": "A denarius of Tiberius in the collection weighs 3.66 grams."
     }
    ]
   },
@@ -1016,7 +1016,7 @@
     {
      "source": "Bible Odyssey",
      "url": "https://www.bibleodyssey.org/articles/the-siloam-inscription-and-hezekiahs-tunnel/",
-     "text": "The Siloam inscription gives the length of Hezekiah’s tunnel in Jerusalem as 1,200 cubits. The tunnel is about 533 meters long, or 44 cm a cubit."
+     "text": "The Siloam inscription gives the length of Hezekiah’s tunnel in Jerusalem as 1,200 cubits. Measured today it is about 533 meters. If the 1,200 is not a round number, that makes a cubit about 44 cm."
     }
    ]
   },
@@ -2781,10 +2781,10 @@
    "period": "The Torah to today",
    "region": "Jewish and Samaritan communities",
    "basis": "calendar",
-   "size": "14–21 Nisan",
+   "size": "14 Nisan, then 15–21 Nisan",
    "range": null,
    "relation": null,
-   "text": "Recalls the exodus from Egypt. Rabbinic custom adds an eighth day outside Israel, which many Reform communities do not keep. Samaritans still offer a sacrifice on Mount Gerizim.",
+   "text": "Recalls the exodus from Egypt. The sacrifice was on 14 Nisan and Unleavened Bread runs from 15 to 21 Nisan. Some communities outside Israel keep 22 Nisan too; many Reform communities do not. Samaritans still offer a sacrifice on Mount Gerizim.",
    "refs": [
     "Exod.12.14",
     "Lev.23.5",
@@ -2826,7 +2826,7 @@
    "size": "50th day of the count",
    "range": null,
    "relation": "7 weeks and 1 day",
-   "text": "Leviticus counts from “the morrow after the day of rest”. Rabbinic Jews start on the second day of Passover; Karaite Jews start on the Sunday. Christians mark Pentecost fifty days into Easter for the gift of the Spirit.",
+   "text": "Leviticus counts from “the morrow after the day of rest”. Rabbinic Jews start on the second day of Passover; Karaite Jews start on the Sunday. Christians mark Pentecost, the gift of the Spirit, on the fiftieth day, counting Easter Sunday as the first.",
    "refs": [
     "Lev.23.15-16",
     "Exod.34.22",
@@ -2841,8 +2841,8 @@
    ],
    "notes": [
     {
-     "source": "The Karaite Korner",
-     "url": "https://karaite-korner.org/shavuot.shtml",
+     "source": "Nehemia’s Wall",
+     "url": "https://www.nehemiaswall.com/truth-shavuot",
      "text": "Karaite Jews count from the Sunday during Passover, so their Shavuot always falls on a Sunday."
     }
    ]
@@ -2978,7 +2978,7 @@
    "size": "25 Kislev, 8 days",
    "range": null,
    "relation": null,
-   "text": "Marks the rededication of the Temple under Judah Maccabee. It is told in Maccabees, which is not in the Jewish Bible. John mentions it. Karaite Jews do not keep it.",
+   "text": "Marks the rededication of the Temple under Judah Maccabee. It is told in Maccabees, which is not in the Jewish Bible. John mentions it. Karaite tradition does not keep it, though the practice of Karaite families today varies.",
    "refs": [
     "John.10.22"
    ],
@@ -2991,9 +2991,9 @@
    ],
    "notes": [
     {
-     "source": "Sefaria, source sheet on Karaites",
-     "url": "https://www.sefaria.org/sheets/232768",
-     "text": "Hanukkah is later than the Bible, so Karaites did not celebrate it."
+     "source": "A Blue Thread, a Karaite writer’s blog",
+     "url": "https://abluethread.com/2015/12/14/are-the-historical-karaite-jewish-objections-to-hanukkah-still-relevant-today/",
+     "text": "Karaites historically kept only the holidays in the Tanakh. The writer describes family practice changing after arrival in the United States."
     }
    ]
   },
