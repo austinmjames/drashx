@@ -7,7 +7,8 @@ import type {WorkKind} from "@/lib/public-work-publication";
 
 // Match the neutral, branded identity cards. A link-only snapshot is not a
 // license to transmit text to another service: only local fonts and glyphs.
-const ink="#20252d",muted="#555d66",canvas="#f7f8f9",line="#d1d5da";
+export const cardColors={ink:"#20252d",muted:"#555d66",canvas:"#f7f8f9",line:"#d1d5da"};
+const {ink,muted,canvas,line}=cardColors;
 export const publicWorkCardHeaders={"Cache-Control":"private, no-store, max-age=0","X-Robots-Tag":"noindex, nofollow","Referrer-Policy":"no-referrer"};
 const graphemes=new Intl.Segmenter(undefined,{granularity:"grapheme"});
 
@@ -17,7 +18,7 @@ const graphemes=new Intl.Segmenter(undefined,{granularity:"grapheme"});
 function shapedArabic(text:string){
  return text.replace(/\p{Script=Arabic}[\p{Script=Arabic}\p{M}]*(?: +\p{Script=Arabic}[\p{Script=Arabic}\p{M}]*)*/gu,run=>Array.from(graphemes.segment(run),part=>part.segment).reverse().join(""));
 }
-function textBlock(value:string,max:number,perLine:number,maxLines:number,size:number,color:string,weight:number){
+export function textBlock(value:string,max:number,perLine:number,maxLines:number,size:number,color:string,weight:number,width=1000){
  const logical=rasterShareText(clipShareText(value,max));
  if(!logical)return null;
  const model=shareImageTitleLines(logical,perLine);
@@ -26,7 +27,7 @@ function textBlock(value:string,max:number,perLine:number,maxLines:number,size:n
  // Bound worst-case rendered width (including all-wide Latin, CJK replacement,
  // numbers and RTL glyphs). Keep a margin even for font fallback metrics.
  const widest=Math.max(1,...lines.map(part=>Array.from(graphemes.segment(part),({segment})=>/\s/u.test(segment)?.35:/[MW@ＷＭ�]/u.test(segment)?1:/[A-Z\p{Script=Hebrew}\p{Script=Arabic}\p{Script=Greek}]/u.test(segment)?.85:.67).reduce((a,b)=>a+b,0)));
- const fontSize=Math.min(size,Math.floor(1000/widest));
+ const fontSize=Math.min(size,Math.floor(width/widest));
  return <div style={{display:"flex",flexDirection:"column",alignItems:model.rtl?"flex-end":"flex-start",fontSize,lineHeight:1.14,fontWeight:weight,color,width:"100%"}}>{lines.map((part,i)=><div key={i} style={{display:"flex",whiteSpace:"nowrap"}}>{shapedArabic(part)}</div>)}</div>;
 }
 
