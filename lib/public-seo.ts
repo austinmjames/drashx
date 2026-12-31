@@ -2,7 +2,6 @@ import { publicBookIntros } from "@/data/public-book-intros";
 import { siteSocials } from "./site-socials";
 import { bookRefs, browsePath, categoryChain, categoryBySlug, readPath, type BrowseTarget } from "@/lib/library";
 import { findCatalogBook, publicBooks, publicOpeningVerse, publicReferenceVerse } from "@/lib/scripture";
-import { siteUrl } from "@/lib/site-url";
 import { traditionPathForBook, traditions, traditionView, type TraditionView } from "@/lib/tradition-browse";
 import { readerBookName } from "@/lib/reader-names";
 import { scriptureOriginalLabel, scriptureTranslationLabel } from "@/data/scripture-collections";
