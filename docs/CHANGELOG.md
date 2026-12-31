@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Christian history, 107–583, on the timeline
+Adds 46 sourced events to the timeline, from Ignatius of Antioch to Gregory of Tours: early writers and martyrs, church councils, monastic life, and the end of Roman rule in the West. Issue #695.
+
 ### Christian history, 604–999, on the timeline
 Adds 42 sourced events to the timeline: the English mission from Bede's own history, the image and Eucharist debates, and Christianity among the Slavs and in Scandinavia. Issue #695.
 
