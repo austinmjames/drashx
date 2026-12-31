@@ -48,7 +48,7 @@ function asActor(id,sql,params=[],write=false){
 const legacy=documentBySlug("privacy"),privacy={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(s=>s.heading==="Cookies and analytics"?{...s,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:s)};
 const legal=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(privacy),requires_acceptance:true}];
 const verse=async osis=>Number((await db.query("select id from public.verses where osis_id=$1",[osis])).rows[0].id),V1=await verse("Gen.1.1");
-let chain=Promise.resolve(),lose=false,block=false;const applied=[],calls={};
+let chain=Promise.resolve(),lose=false,block=false,holdRefresh=null,failRefresh=false;const applied=[],calls={};
 const rpcs={project_tools_available:["p_project"],project_import_pro:["p_project"],named_project_translations_available:[],my_project_named_translations:["p_project","p_work"],offline_edit_snapshot:["p_project","p_kind","p_verse","p_entry","p_edition","p_draft"],offline_edit_snapshots:["p_project","p_targets"],apply_offline_edit:["p_project","p_operation","p_kind","p_verse","p_entry","p_edition","p_draft","p_base","p_payload"]};
 const embeds={books:"to_jsonb(t)||jsonb_build_object('works',(select to_jsonb(w) from public.works w where w.id=t.work_id),'chapters',(select coalesce(jsonb_agg(jsonb_build_object('number',c.number)),'[]') from public.chapters c where c.book_id=t.id))",
  verses:"to_jsonb(t)||jsonb_build_object('verse_translations',(select coalesce(jsonb_agg(to_jsonb(x)),'[]') from public.verse_translations x where x.verse_id=t.id),'chapters',(select jsonb_build_object('number',c.number,'books',jsonb_build_object('title',b.title)) from public.chapters c join public.books b on b.id=c.book_id where c.id=t.chapter_id))"};
@@ -67,6 +67,9 @@ const api=createServer(async(req,res)=>{
    return send(await asActor(actor,`select coalesce(jsonb_agg(${embeds[name]??"to_jsonb(t)"} order by ${name==="verses"||name==="chapters"?"t.number":"1"}),'[]') data from public.${name} t${where.length?" where "+where.join(" and "):""}`,params));
   }
   if(rpcs[name]){calls[name]=(calls[name]??0)+1;const write=name==="apply_offline_edit";
+   if(name==="offline_edit_snapshots"&&holdRefresh){const pending=holdRefresh;holdRefresh=null;pending.entered();await pending.release;}
+   if(name==="offline_edit_snapshots"&&failRefresh){failRefresh=false;return send({code:"XX000",message:"Synthetic refresh failure"},500);}
+
    const data=await asActor(actor,`select to_jsonb(public.${name}(${rpcs[name].map((key,i)=>`${key}=>$${i+1}`).join(",")})) data`,rpcs[name].map(key=>key==="p_targets"?JSON.stringify(p[key]):p[key]??null),write);
    if(write){applied.push(p.p_operation);if(lose){lose=false;return send({code:"XX000",message:"Reply lost"},500);}}return send(data);}
   return send([]);
@@ -134,7 +137,13 @@ try{
 
   // Access lost: everything waits. After it returns, the person checks and continues.
   await c.setOffline(true);await write(button("Edit note on Genesis 1:1"),"Without access");await pro(false);await back();await button("Review").click();await dialog.getByText("This cannot be added from here now.",{exact:false}).waitFor();assert.equal(await dialog.getByRole("button",{name:"Use mine"}).count(),0);
-  await p.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});assert.equal(await text(mine),"Mine from the train");await pro(true);await button("Review").click();await dialog.getByRole("button",{name:"Use mine"}).click();await status("Synced");assert.equal(await text(mine),"Without access");
+  await p.keyboard.press("Escape");await dialog.waitFor({state:"hidden"});assert.equal(await text(mine),"Mine from the train");await pro(true);await button("Review").click();let releaseRefresh,markRefreshEntered;const refreshEntered=new Promise((resolve,reject)=>{const timeout=setTimeout(()=>reject(Error("The post-commit refresh did not begin")),8000);markRefreshEntered=()=>{clearTimeout(timeout);resolve();};});holdRefresh={release:new Promise(resolve=>{releaseRefresh=resolve;}),entered:markRefreshEntered};
+  await dialog.getByRole("button",{name:"Use mine"}).click();
+  await refreshEntered;await status("Refreshing chapter");
+  assert(await button("Edit note on Genesis 1:1").isDisabled(),"stale CAS snapshot is disabled until refreshed");
+  assert.equal(await text(mine),"Without access","save already reached DB");
+  releaseRefresh();await status("Synced");
+  await main.getByText("Without access",{exact:true}).waitFor();assert.equal(await text(mine),"Without access");
 
   // Closed and reopened with an edit waiting, a wrong passphrase, and a second tab.
   block=true;await write(button("Edit note on Genesis 1:1"),"Before restart");await status("1 edit waiting");await p.reload();await button("Unlock").waitFor();
@@ -144,13 +153,20 @@ try{
   // The first tab still shows the older words. Its own change is worked out on the newest copy.
   await write(main.getByRole("button",{name:/^Edit waiting change/}),"First tab again");await status("1 edit waiting");await second.close();block=false;await button("Sync now").click();await status("Synced");assert.equal(await text(mine),"First tab again");
 
+  // A failed refresh after commit must never leave a stale chapter editable.
+  await button("Open chapter").click();await button("Edit note on Genesis 1:1").waitFor();
+  await c.setOffline(true);await write(button("Edit note on Genesis 1:1"),"Refresh failure fixture");failRefresh=true;await back();
+  await status("Synced");await main.getByText("A saved edit’s chapter could not be refreshed.",{exact:false}).waitFor();
+  assert.equal(await text(mine),"Refresh failure fixture");assert.equal(await button("Edit note on Genesis 1:1").count(),0);
+  await button("Open chapter").click();await main.getByText("Refresh failure fixture",{exact:true}).waitFor();
+
   // Someone else signs in on this device: locked, not sent.
-  await button("Open chapter").click();await button("Edit note on Genesis 1:1").waitFor();await c.setOffline(true);await write(button("Edit note on Genesis 1:1"),"Not for the other account");const sent=applied.length;await signIn(c,reader);await back();
-  await main.getByText("Another account is signed in",{exact:false}).waitFor();await button("Unlock").waitFor();assert.equal(applied.length,sent);assert.equal(await text(mine),"First tab again");assert.equal(await main.getByText("Not for the other account").count(),0);
+  await button("Edit note on Genesis 1:1").waitFor();await c.setOffline(true);await write(button("Edit note on Genesis 1:1"),"Not for the other account");const sent=applied.length;await signIn(c,reader);await back();
+  await main.getByText("Another account is signed in",{exact:false}).waitFor();await button("Unlock").waitFor();assert.equal(applied.length,sent);assert.equal(await text(mine),"Refresh failure fixture");assert.equal(await main.getByText("Not for the other account").count(),0);
   await p.reload();await main.getByRole("link",{name:"See Pro"}).waitFor();assert.equal(await button("Unlock").count(),0,"nothing of the first account is offered");await signIn(c,owner);await p.reload();await button("Unlock").waitFor();
 
   // Forgotten passphrase: removed after a warning. The project is untouched.
-  await button("Remove from this device").click();await dialog.getByText("Any edits still waiting will be deleted",{exact:false}).waitFor();await dialog.getByRole("button",{name:"Remove"}).click();await button("Turn on for this device").waitFor();assert.equal(await text(mine),"First tab again");
+  await button("Remove from this device").click();await dialog.getByText("Any edits still waiting will be deleted",{exact:false}).waitFor();await dialog.getByRole("button",{name:"Remove"}).click();await button("Turn on for this device").waitFor();assert.equal(await text(mine),"Refresh failure fixture");
   assert.deepEqual(await p.evaluate(()=>Object.keys(localStorage).filter(key=>key.includes("vault"))),[]);assert.deepEqual(errors,[]);await c.close();
   console.log(width,"opt-in, encryption, offline notes and translation, lost reply, conflict, lost access, restart, two tabs, account switch and removal PASS");
  }

@@ -1,6 +1,6 @@
 "use client";
 import {CloudCheck,CloudUpload,Download,Lock,Pencil,Plus,RefreshCw,Trash2} from "lucide-react";
-import {useEffect,useEffectEvent,useState} from "react";
+import {useEffect,useEffectEvent,useRef,useState} from "react";
 import {useActionConfirmation} from "@/app/components/action-confirmation";
 import {actionButtonClass} from "@/app/components/action-button";
 import {showActionToast} from "@/app/components/action-toast";
@@ -30,6 +30,8 @@ export function OfflineEdits({pro,accountId,projectId,projectTitle,path,books}:{
  const [box,setBox]=useState<OfflineOutbox|null>(null),[session]=useState(()=>new OfflineEditSession({accountId,projectId},setBox));
  const [device,setDevice]=useState<Exclude<DeviceState,"open">|null>(null),[notice,setNotice]=useState(""),[syncing,setSyncing]=useState(false);
  const [chapters,setChapters]=useState<Chapters>({}),[places,setPlaces]=useState<Record<string,string>>({}),[book,setBook]=useState(books[0]?.slug??""),[chapter,setChapter]=useState("1"),[loading,setLoading]=useState(false),[chapterProblem,setChapterProblem]=useState("");
+ const chapterState=useRef<Chapters>({}),loadVersions=useRef(new Map<string,number>()),loadSequence=useRef(0),loadingKey=useRef<string|null>(null);
+ const syncTask=useRef<Promise<SyncResult>|null>(null);
  const [draft,setDraft]=useState<Draft|null>(null),[saving,setSaving]=useState(false),[problem,setProblem]=useState(""),[review,setReview]=useState<{edit:OfflineEdit;latest:Latest}|null>(null);
  const {confirm,confirmationDialog}=useActionConfirmation(),dirty=!!draft&&draftChanged(draft),here=`${book}/${chapter}`,shown=chapters[here];
 
@@ -37,28 +39,56 @@ export function OfflineEdits({pro,accountId,projectId,projectTitle,path,books}:{
   try{const response=await fetch(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...body,accountId,projectId}),cache:"no-store"});return response.ok?await response.json() as Reply:null;}catch{return null;}
  }
  const same=(reply:Reply)=>reply.accountId===accountId&&reply.projectId===projectId;
- function forget(){setChapters({});setPlaces({});setDraft(null);setReview(null);setProblem("");}
+ function replaceChapters(next:Chapters){chapterState.current=next;setChapters(next);}
+ function forget(){loadVersions.current.clear();loadingKey.current=null;setLoading(false);replaceChapters({});setPlaces({});setDraft(null);setReview(null);setProblem("");}
  function lock(){session.lock();forget();}
  function stranger(){lock();setNotice("Another account is signed in, or you are signed out. Waiting edits are locked and were not sent.");}
- async function load(key:string,quiet=false){
-  const [slug,number]=key.split("/");if(!quiet){setLoading(true);setChapterProblem("");}
-  const reply=await send({action:"chapter",book:slug,chapter:Number(number)});if(!quiet)setLoading(false);
-  if(!session.outbox)return;
-  if(reply&&!same(reply)){stranger();return;}
-  if(reply?.chapter){const found=reply.chapter;setChapters(now=>({...now,[key]:found}));setPlaces(now=>({...now,...Object.fromEntries(found.verses.map(verse=>[verse.id,`${found.place}:${verse.label}`]))}));}
-  else if(!quiet)setChapterProblem(reply?.denied?"Offline edits need a private project where you can add and edit notes.":navigator.onLine?"This chapter could not be loaded. Try again.":"You are offline. Only chapters you opened while online can be used.");
+ /** Only the newest request for this chapter may update its authorized
+  * revision. A failed post-sync refresh invalidates the old editable snapshot. */
+ async function load(key:string,quiet=false):Promise<boolean>{
+  const [slug,number]=key.split("/"),version=++loadSequence.current;
+  loadVersions.current.set(key,version);
+  if(!quiet){loadingKey.current=key;setLoading(true);setChapterProblem("");}
+  const reply=await send({action:"chapter",book:slug,chapter:Number(number)});
+  if(loadVersions.current.get(key)!==version||!session.outbox)return false;
+  if(loadingKey.current===key){loadingKey.current=null;setLoading(false);}
+  if(reply&&!same(reply)){stranger();return false;}
+  if(reply?.chapter){
+   const found=reply.chapter;
+   replaceChapters({...chapterState.current,[key]:found});
+   setPlaces(now=>({...now,...Object.fromEntries(found.verses.map(verse=>[verse.id,`${found.place}:${verse.label}`]))}));
+   return true;
+  }
+  if(quiet){
+   const next={...chapterState.current};delete next[key];replaceChapters(next);
+  }else setChapterProblem(reply?.denied?"Offline edits need a private project where you can add and edit notes.":navigator.onLine?"This chapter could not be loaded. Try again.":"You are offline. Only chapters you opened while online can be used.");
+  return false;
  }
- async function sync():Promise<SyncResult>{
-  if(!session.outbox)return "locked";
-  const before=session.outbox.operations.map(edit=>edit.operationId);setSyncing(true);
-  const result=await session.sync(send);setSyncing(false);
-  if(result==="account"){stranger();return result;}
-  const left=session.outbox?.operations??[];
-  setNotice(result==="unsure"?"The last edit could not be confirmed. It is still on this device and will be checked again, not added twice.":"");
-  if(before.some(id=>!left.some(edit=>edit.operationId===id)))for(const key of Object.keys(chapters))await load(key,true);
-  const unnamed=left.map(edit=>edit.target.verseId).filter(id=>!places[id]);
-  if(result!=="offline"&&unnamed.length){const reply=await send({action:"check",verses:unnamed});if(reply&&same(reply)&&reply.places)setPlaces(now=>({...reply.places,...now}));}
-  return result;
+ /** A settled write is not ready for another edit until any loaded chapter
+  * carrying its previous revision has been refreshed. Coalesce the whole
+  * UI operation (including reload), not just the outbox RPC promise. */
+ function sync():Promise<SyncResult>{
+  if(syncTask.current)return syncTask.current;
+  if(!session.outbox)return Promise.resolve("locked");
+  const before=session.outbox.operations.slice(),changed=new Set<number>();
+  setSyncing(true);
+  const task=(async()=>{
+   const result=await session.sync(send,receipt=>changed.add(receipt.target.verseId));
+   if(result==="account"){stranger();return result;}
+   if(!session.outbox)return result;
+   const left=session.outbox.operations;
+   for(const edit of before)if(!left.some(current=>current.operationId===edit.operationId))changed.add(edit.target.verseId);
+   let refreshFailed=false;
+   const affected=Object.entries(chapterState.current).filter(([,found])=>found.verses.some(verse=>changed.has(verse.id))).map(([key])=>key);
+   // A user-started chapter request may also have read before that commit.
+   if(changed.size&&loadingKey.current)affected.push(loadingKey.current);
+   for(const key of new Set(affected))if(!await load(key,true)){refreshFailed=true;if(!session.outbox)return result;}
+   setNotice(result==="unsure"?"The last edit could not be confirmed. It is still on this device and will be checked again, not added twice.":refreshFailed?"A saved edit’s chapter could not be refreshed. Reopen it while online before editing it again.":"");
+   const unnamed=left.map(edit=>edit.target.verseId).filter(id=>!places[id]);
+   if(result!=="offline"&&unnamed.length){const reply=await send({action:"check",verses:unnamed});if(reply&&same(reply)&&reply.places)setPlaces(now=>({...reply.places,...now}));}
+   return result;
+  })().finally(()=>{if(syncTask.current===task){syncTask.current=null;setSyncing(false);}});
+  syncTask.current=task;return task;
  }
  async function save():Promise<boolean>{
   if(!draft||saving)return false;
@@ -131,13 +161,13 @@ export function OfflineEdits({pro,accountId,projectId,projectTitle,path,books}:{
    return result==="full"?`There is not enough room on this device, or it already keeps edits for ${OFFLINE_DEVICE_PROJECTS} projects.`:"This browser cannot keep edits. Private windows often block it.";}}/></div>;
   if(device==="locked")return <div className="grid gap-4">{said}<UnlockDevice onRemove={()=>void remove()} onUnlock={async phrase=>{
    const result=await session.unlock(phrase);if(result!=="open")return result==="wrong"?"That passphrase did not open the edits for this account and project.":"The saved edits could not be read. Try again.";
-   const kept=await session.recall() as {chapters:Chapters;places:Record<string,string>}|null;if(kept){setChapters(kept.chapters);setPlaces(kept.places);}
+   const kept=await session.recall() as {chapters:Chapters;places:Record<string,string>}|null;if(kept){replaceChapters(kept.chapters);setPlaces(kept.places);}
    setNotice("");void sync();return "";}}/>{confirmationDialog}</div>;
   return <div className="grid justify-items-start gap-3"><StatusNotice tone="error">{device==="gone"?"The edits kept on this device are gone. The browser or someone using it cleared them.":device==="corrupt"?"The edits kept on this device are damaged and cannot be opened.":"This browser cannot open saved edits right now. Close other DrashX tabs and reload."}</StatusNotice>
    {device!=="unavailable"&&<button type="button" className={actionButtonClass("tonal")} onClick={()=>void remove()}>Start again</button>}{confirmationDialog}</div>;
  }
  const waiting=new Map(box.operations.map(edit=>[offlineTargetKey(edit.target),edit])),count=box.operations.length,stuck=box.operations.filter(edit=>edit.state==="conflict"||edit.state==="blocked").length;
- const edit=(place:string,snapshot:Pick<OfflineSnapshot,"target"|"baseRevision"|"content">)=>{setProblem("");setDraft(draftFrom(snapshot.target,snapshot.baseRevision,place,snapshot.content));};
+ const edit=(place:string,snapshot:Pick<OfflineSnapshot,"target"|"baseRevision"|"content">)=>{if(syncTask.current||loading)return;setProblem("");setDraft(draftFrom(snapshot.target,snapshot.baseRevision,place,snapshot.content));};
  const editWaiting=(item:OfflineEdit)=>edit(places[item.target.verseId]??"Waiting edit",{target:item.target,baseRevision:item.baseRevision,content:contentOf(item)});
  const verseRow=(found:OfflineChapter,verse:OfflineVerse)=>{
   const place=`${found.place}:${verse.label}`,mine=found.snapshots.filter(item=>item.target.verseId===verse.id),fresh=mine.find(item=>item.target.draftId&&!waiting.has(offlineTargetKey(item.target))),translation=mine.find(item=>item.target.kind==="translation"),changed=translation&&waiting.get(offlineTargetKey(translation.target));
@@ -147,34 +177,34 @@ export function OfflineEdits({pro,accountId,projectId,projectTitle,path,books}:{
    <div className="flex min-w-0 items-start gap-1"><div className="grid min-w-0 flex-1 gap-1"><p className="text-[13px] text-fg-secondary tabular-nums">{verse.label}</p>
      {/[\u0590-\u05FF]/u.test(verse.original)?<p lang="he" dir="rtl" className="font-hebrew text-xl leading-loose">{verse.original}</p>:verse.original&&<p lang="grc" dir="ltr" className="font-greek text-lg leading-relaxed">{verse.original}</p>}
      <p dir="auto" className="wrap-anywhere">{changed?contentOf(changed).body.replace(/\{\{fn:(\d+)\}\}/g,"{$1}"):verse.english.replace(/\{\{fn:(\d+)\}\}/g,"{$1}")}</p></div>
-    {translation&&(!changed||changed.state==="queued")&&<button type="button" title="Edit translation" aria-label={`Edit translation of ${place}`} className={actionButtonClass("quiet",true)} onClick={()=>changed?editWaiting(changed):edit(place,translation)}><Pencil aria-hidden="true" className="size-5"/></button>}
-    {fresh&&<button type="button" title="Add note" aria-label={`Add note on ${place}`} className={actionButtonClass("quiet",true)} onClick={()=>edit(place,fresh)}><Plus aria-hidden="true" className="size-5"/></button>}</div>
+    {translation&&(!changed||changed.state==="queued")&&<button type="button" disabled={syncing||loading} title="Edit translation" aria-label={`Edit translation of ${place}`} className={actionButtonClass("quiet",true)} onClick={()=>changed?editWaiting(changed):edit(place,translation)}><Pencil aria-hidden="true" className="size-5"/></button>}
+    {fresh&&<button type="button" disabled={syncing||loading} title="Add note" aria-label={`Add note on ${place}`} className={actionButtonClass("quiet",true)} onClick={()=>edit(place,fresh)}><Plus aria-hidden="true" className="size-5"/></button>}</div>
    {written.map(({key,content,item,edit:pending})=><div key={key} className="flex min-w-0 items-start gap-1 rounded-xl bg-md-surface-container ps-3"><p dir="auto" className="min-w-0 flex-1 py-3 text-sm whitespace-pre-wrap wrap-anywhere">{plainText(pending?contentOf(pending):content)}</p>
-    {(!pending||pending.state==="queued")&&<button type="button" title="Edit note" aria-label={`Edit note on ${place}`} className={actionButtonClass("quiet",true)} onClick={()=>pending?editWaiting(pending):item&&edit(place,item)}><Pencil aria-hidden="true" className="size-5"/></button>}</div>)}
+    {(!pending||pending.state==="queued")&&<button type="button" disabled={syncing||loading} title="Edit note" aria-label={`Edit note on ${place}`} className={actionButtonClass("quiet",true)} onClick={()=>pending?editWaiting(pending):item&&edit(place,item)}><Pencil aria-hidden="true" className="size-5"/></button>}</div>)}
   </li>;
  };
  return <div className="grid min-w-0 gap-6">
   <div className="grid gap-3">
-   <div className="flex min-w-0 flex-wrap items-center gap-2"><p role="status" className="flex min-h-11 min-w-0 flex-1 items-center gap-2 text-sm font-medium">{count?<CloudUpload aria-hidden="true" className="size-5 shrink-0"/>:<CloudCheck aria-hidden="true" className="size-5 shrink-0"/>}<span>{count?`${count} ${count===1?"edit":"edits"} waiting`:"Synced"}{stuck?`, ${stuck} to check`:""}</span></p>
+   <div className="flex min-w-0 flex-wrap items-center gap-2"><p role="status" className="flex min-h-11 min-w-0 flex-1 items-center gap-2 text-sm font-medium">{count?<CloudUpload aria-hidden="true" className="size-5 shrink-0"/>:<CloudCheck aria-hidden="true" className="size-5 shrink-0"/>}<span>{count?`${count} ${count===1?"edit":"edits"} waiting`:syncing?"Refreshing chapter…":"Synced"}{stuck?`, ${stuck} to check`:""}</span></p>
     {count>0&&<><button type="button" title="Download a copy" aria-label="Download a copy of waiting edits" className={actionButtonClass("quiet",true)} onClick={download}><Download aria-hidden="true" className="size-5"/></button>
      <button type="button" title="Sync now" aria-label="Sync now" disabled={syncing} aria-busy={syncing} className={actionButtonClass("quiet",true)} onClick={()=>void sync().then(result=>{if(result==="offline")showActionToast("No connection. Edits are safe on this device.");})}><ButtonProgress pending={syncing}><RefreshCw aria-hidden="true" className="size-5"/></ButtonProgress></button></>}
     <button type="button" title="Lock" aria-label="Lock offline edits" className={actionButtonClass("quiet",true)} onClick={()=>{lock();setNotice("");}}><Lock aria-hidden="true" className="size-5"/></button></div>
    {said}
    {count>0&&<ul aria-label="Waiting edits" className="min-w-0 divide-y divide-border-subtle rounded-2xl bg-md-surface-container px-4">{box.operations.map(item=><li key={item.operationId} className="flex min-w-0 flex-wrap items-center gap-1 py-1"><div className="min-w-0 flex-1 basis-32 py-2"><p className="text-sm font-medium">{places[item.target.verseId]??(item.target.kind==="translation"?"Translation":"Note")}</p><p className="truncate text-[13px] text-fg-secondary"><span>{states[item.state]}</span> · <bdi>{contentOf(item).body.replace(/\{\{fn:(\d+)\}\}/g,"{$1}")}</bdi></p></div>
-     {item.state==="queued"&&<><button type="button" title="Edit" aria-label={`Edit waiting change to ${places[item.target.verseId]??"a verse"}`} className={actionButtonClass("quiet",true)} onClick={()=>editWaiting(item)}><Pencil aria-hidden="true" className="size-5"/></button><button type="button" title="Discard" aria-label={`Discard waiting change to ${places[item.target.verseId]??"a verse"}`} className={actionButtonClass("quiet",true)} onClick={()=>void discard(item)}><Trash2 aria-hidden="true" className="size-5"/></button></>}
-     {(item.state==="conflict"||item.state==="blocked")&&<button type="button" className={actionButtonClass("tonal")} onClick={()=>void look(item)}>Review</button>}</li>)}</ul>}
+     {item.state==="queued"&&<><button type="button" disabled={syncing||loading} title="Edit" aria-label={`Edit waiting change to ${places[item.target.verseId]??"a verse"}`} className={actionButtonClass("quiet",true)} onClick={()=>editWaiting(item)}><Pencil aria-hidden="true" className="size-5"/></button><button type="button" disabled={syncing} title="Discard" aria-label={`Discard waiting change to ${places[item.target.verseId]??"a verse"}`} className={actionButtonClass("quiet",true)} onClick={()=>void discard(item)}><Trash2 aria-hidden="true" className="size-5"/></button></>}
+     {(item.state==="conflict"||item.state==="blocked")&&<button type="button" disabled={syncing} className={actionButtonClass("tonal")} onClick={()=>void look(item)}>Review</button>}</li>)}</ul>}
   </div>
   <section aria-label="Chapter" className="grid min-w-0 gap-3">
    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_6rem] items-end gap-3 sm:grid-cols-[minmax(0,1fr)_7rem_auto]"><SelectMenu fullWidth label="Book" value={book} disabled={loading} options={books.map(item=>({value:item.slug,label:item.title}))} onChange={next=>{setBook(next);setChapter("1");setChapterProblem("");}}/>
     <SelectMenu fullWidth label="Chapter" value={chapter} disabled={loading} options={Array.from({length:books.find(item=>item.slug===book)?.chapters??1},(_,index)=>({value:String(index+1),label:String(index+1)}))} onChange={next=>{setChapter(next);setChapterProblem("");}}/>
-    <button type="button" disabled={loading||!book} aria-busy={loading} className={actionButtonClass(shown?"tonal":"primary")+" col-span-2 justify-self-end sm:col-span-1"} onClick={()=>void load(here)}><ButtonProgress pending={loading}>{shown?"Refresh chapter":"Open chapter"}</ButtonProgress></button></div>
+    <button type="button" disabled={syncing||loading||!book} aria-busy={loading} className={actionButtonClass(shown?"tonal":"primary")+" col-span-2 justify-self-end sm:col-span-1"} onClick={()=>void load(here)}><ButtonProgress pending={loading}>{shown?"Refresh chapter":"Open chapter"}</ButtonProgress></button></div>
    {chapterProblem&&<StatusNotice tone="error">{chapterProblem}</StatusNotice>}
    {shown?<><p className="text-sm text-fg-secondary">Ready for offline use while this page stays open.{shown.held>0&&` ${shown.held===1?"1 of your notes":`${shown.held} of your notes`} can only be changed online.`}</p><ol className="min-w-0 divide-y divide-border-subtle">{shown.verses.map(verse=>verseRow(shown,verse))}</ol></>
     :!loading&&!chapterProblem&&<p className="text-sm text-fg-secondary">Open each chapter you need in <bdi>{projectTitle}</bdi> before you go offline.</p>}
   </section>
-  <button type="button" className={actionButtonClass("quiet")+" w-fit"} onClick={()=>void remove()}><Trash2 aria-hidden="true" className="size-4"/>Remove from this device</button>
-  {draft&&<EditDialog draft={draft} saving={saving} problem={problem} onChange={setDraft} onClose={()=>void close()} onSave={()=>void save().then(kept=>{if(kept)void sync();})}/>}
-  {review&&<ReviewDialog edit={review.edit} place={places[review.edit.target.verseId]??"Waiting edit"} latest={review.latest} busy={saving} problem={problem} onClose={()=>setReview(null)} onRetry={()=>void look(review.edit)} onSaved={()=>void settle(()=>session.discard(review.edit.operationId))} onMine={latest=>void settle(()=>session.keepMine(review.edit,latest.baseRevision))}/>}
+  <button type="button" disabled={syncing} className={actionButtonClass("quiet")+" w-fit"} onClick={()=>void remove()}><Trash2 aria-hidden="true" className="size-4"/>Remove from this device</button>
+  {draft&&<EditDialog draft={draft} saving={saving||syncing} problem={problem} onChange={setDraft} onClose={()=>void close()} onSave={()=>void save().then(kept=>{if(kept)void sync();})}/>}
+  {review&&<ReviewDialog edit={review.edit} place={places[review.edit.target.verseId]??"Waiting edit"} latest={review.latest} busy={saving||syncing} problem={problem} onClose={()=>setReview(null)} onRetry={()=>void look(review.edit)} onSaved={()=>void settle(()=>session.discard(review.edit.operationId))} onMine={latest=>void settle(()=>session.keepMine(review.edit,latest.baseRevision))}/>}
   {confirmationDialog}
  </div>;
 }

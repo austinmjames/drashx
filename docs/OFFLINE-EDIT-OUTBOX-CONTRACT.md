@@ -141,3 +141,5 @@ fresh restart and wrong passphrase, and confirm worker/network/cache never
 contain decrypted private data. Keep 2.0 disabled until approved.
 
 Chapter preparation uses ordered batches of up to 10 snapshots after one initial access probe. Each result is the same guarded per-target revision or an explicit denial, never truncated content; oversized snapshots stay online. The sync POST bounds UTF-8 request bytes while streaming and rejects malformed or oversized input before project lookups.
+
+When a committed receipt changes a cached verse, the UI stays in the refresh state and cannot open an edit on the old server revision. Only the latest same-chapter response updates the snapshot, and failed post-commit refresh removes that chapter from editable memory until the reader opens it online. The outbox and confirmed server write are retained; no automatic overwrite or rebase.

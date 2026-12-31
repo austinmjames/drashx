@@ -109,8 +109,8 @@ export class OfflineEditSession{
    return without.ok?queueOfflineEdit(without.outbox,this.scope,reviewed):without;
   });
  }
- sync(send:Send):Promise<SyncResult>{return this.syncing??=this.run(send).finally(()=>{this.syncing=null;});}
- private async run(send:Send):Promise<SyncResult>{
+ sync(send:Send,onApplied:(receipt:AppliedOfflineReceipt)=>void=()=>{}):Promise<SyncResult>{return this.syncing??=this.run(send,onApplied).finally(()=>{this.syncing=null;});}
+ private async run(send:Send,onApplied:(receipt:AppliedOfflineReceipt)=>void):Promise<SyncResult>{
   // Who is signed in now, asked before the first edit leaves this device.
   const mine=(reply:SyncReply)=>reply.accountId===this.scope.accountId&&reply.projectId===this.scope.projectId;
   if(!this.opened)return "locked";
@@ -131,6 +131,7 @@ export class OfflineEditSession{
    const outcome=await decodeOfflineReceipt(reply.receipt,next)??await offlineDeniedReceipt(reply.code,next);if(!outcome)return "unsure";
    const settled=await this.change(current=>applyOfflineOutcome(current,this.scope,outcome));
    if(!settled.ok&&settled.reason!=="state")return settled.reason==="locked"?"locked":"unsure";
+   if(settled.ok&&settled.receipt)onApplied(settled.receipt);
   }
   return "unsure";
  }
