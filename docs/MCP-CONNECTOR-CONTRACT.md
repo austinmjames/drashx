@@ -214,3 +214,6 @@ to trigger CI. Before an authorized isolated protected trial:
    Production configuration, actual client registration, activation and
    release remain separate owner-approved scopes. If native/browser/CI proof
    is unavailable, retain draft and no deployment.
+
+### Build isolation while unmounted
+Four public PNG card functions have broad filesystem traces. Exclude only unmounted MCP source files from those traces (do not exclude rendering fonts or the reader corpus), and fail the optimized build if MCP source/SDK appears in any application trace, a route is mounted, or private connector identifiers enter a compiled browser or server chunk. Revisit the trace allowlist only for the explicitly reviewed future MCP endpoint.
