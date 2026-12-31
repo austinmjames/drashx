@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### User Guide matches the current screens
+The User Guide now names every tool in Resources, explains two and three panes in the editor, and says where Move up and Move down are for commentary and articles. Issue #586, AUS-345.
+
 ### Project glossary notes and tags
 Glossary terms can carry a note and tags, and search covers terms without vowel points, translations, notes and tags. Closing the form returns the keyboard to the button that opened it, in the glossary, style guide and sources. Readers see terms without edit controls. The tool stays behind the project tools switch (AUS-336, #184).
 
