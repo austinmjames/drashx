@@ -73,6 +73,7 @@ const nextConfig: NextConfig = {
     "/api/search/concordance": ["./data/texts/**/*"],
     "/api/offline/catalog": ["./data/texts/**/*"],
     "/api/offline/book/\\[slug\\]": ["./data/texts/**/*"],
+    "/api/research/map-places": ["./data/research/entities.json.gz"],
     "/api/research/people-places": ["./data/research/entities.json.gz"],
     "/published-research/\\[publicId\\]": ["./data/research/entities.json.gz","./data/research/map-land.json"],
     "/published-projects/\\[publicId\\]": ["./data/research/entities.json.gz","./data/research/map-land.json"],

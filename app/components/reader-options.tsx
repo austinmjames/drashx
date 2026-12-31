@@ -57,11 +57,11 @@ export function ReaderHeaderOptions() {
   return !location && section ? <ReaderOptions key={path} chapter={null} section={section}/> : null;
 }
 
-export function ReaderPaneOptions({chapter,project,active}: {chapter: ReaderChapter; project?: string; active:boolean}) {
-  return <ReaderOptions chapter={chapterDisplayOptions(chapter)} project={project} inline active={active} />;
+export function ReaderPaneOptions({chapter,project}: {chapter: ReaderChapter; project?: string}) {
+  return <ReaderOptions chapter={chapterDisplayOptions(chapter)} project={project} inline />;
 }
 
-function ReaderOptions({ chapter, project,section,inline=false,active=true }: { project?: string; chapter: ChapterDisplayOptions | null;section?:SectionDisplayOptions;inline?:boolean;active?:boolean }) {
+function ReaderOptions({ chapter, project,section,inline=false }: { project?: string; chapter: ChapterDisplayOptions | null;section?:SectionDisplayOptions;inline?:boolean }) {
   const phone = useMedia(SHEET);
   const [open, setOpen] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
