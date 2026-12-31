@@ -27,7 +27,7 @@ function Demo() {
     {open && <ModalDialog sheet title="Rename this item" description="A synthetic sheet with a long body." initialFocus={first} onClose={() => setOpen(false)} footer={<><button type="button" className={actionButtonClass("quiet")} onClick={() => setOpen(false)}>Cancel</button><button type="button" className={actionButtonClass("primary")}>Save name</button></>}>
       <div className="mt-3 grid gap-3"><Field label="Name"><input ref={first} className={inputClass} /></Field>{Array.from({ length: 14 }, (_, i) => <p key={i} className="text-sm">Line {i + 1}: long content scrolls between the title and the buttons.</p>)}</div>
     </ModalDialog>}
-    <PageLoading title="Publications" shape="list" back /><PageLoading title="Articles" shape="split" />
+    <PageLoading title="Publications" shape="list" back /><PageLoading title="Articles" shape="articles" />
   </div>;
 }
 createRoot(document.getElementById("root")!).render(<Demo />);
