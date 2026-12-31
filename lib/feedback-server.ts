@@ -9,13 +9,17 @@ export const feedbackEnabled=()=>process.env.DRASHX_FEEDBACK_ENABLED==="1";
 export const publicReviewsEnabled=()=>feedbackEnabled()&&process.env.DRASHX_PUBLIC_REVIEWS_ENABLED==="1";
 
 /** This account's own feedback, with its id for the choice kept on this device. */
-export const readMyFeedback=cache(async()=>{
- if(!feedbackEnabled())return null;
+export const readMyFeedback=cache(async(allowPausedOwner=false)=>{
+ const enabled=feedbackEnabled();
+ // Only Settings and the owner-management route request paused access. No
+ // writing/export prompt or ordinary signed-out surface makes this query.
+ if(!enabled&&!allowPausedOwner)return null;
  const {supabase,user}=await currentUser();
  if(!supabase||!user||user.is_anonymous)return null;
  const {data,error}=await supabase.rpc("my_feedback");
  const feedback=error?null:decodeFeedbackOwner(data);
- return feedback&&{account:user.id,feedback};
+ if(!feedback||!enabled&&feedback.revision===0)return null;
+ return {account:user.id,feedback:{...feedback,canSubmit:enabled&&feedback.canSubmit}};
 });
 /** Never cached: a withdrawn review is gone from the next page. Null hides the reviews. */
 export async function readPublicReviews(offset:number,limit:number){

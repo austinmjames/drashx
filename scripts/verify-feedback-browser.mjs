@@ -61,12 +61,14 @@ const api=createServer(async(req,res)=>{
 });
 api.listen(4567,"127.0.0.1");await once(api,"listening");
 const port="4568",base="http://127.0.0.1:"+port,app=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p",port],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",DRASHX_PUBLIC_METRICS_ENABLED:"0",DRASHX_FEEDBACK_ENABLED:"1",DRASHX_PUBLIC_REVIEWS_ENABLED:"1",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:4567",NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture"},stdio:"inherit"});
+const pausedPort="4569",pausedBase="http://127.0.0.1:"+pausedPort,pausedApp=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p",pausedPort],{env:{...process.env,NEXT_TELEMETRY_DISABLED:"1",DRASHX_PUBLIC_METRICS_ENABLED:"0",DRASHX_FEEDBACK_ENABLED:"0",DRASHX_PUBLIC_REVIEWS_ENABLED:"0",NEXT_PUBLIC_SUPABASE_URL:"http://127.0.0.1:4567",NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY:"fixture"},stdio:"inherit"});
 const shots=process.env.DRASHX_SHOTS;if(shots)mkdirSync(shots,{recursive:true});
 const axe=readFileSync("node_modules/axe-core/axe.min.js","utf8");
 const mine=async()=>(await db.query("select * from private.user_feedback where user_id=$1",[member])).rows[0];
 let browser;
 try{
  let ready=false;for(let i=0;i<80&&!ready;i++){try{ready=(await fetch(base+"/pricing")).ok;}catch{}await sleep(100);}assert(ready);
+ let pausedReady=false;for(let i=0;i<80&&!pausedReady;i++){try{pausedReady=(await fetch(pausedBase+"/pricing")).ok;}catch{}await sleep(100);}assert(pausedReady);
  browser=await chromium.launch({executablePath:process.env.DRASHX_CHROMIUM_PATH??await bundled.executablePath(),args:[...bundled.args.filter(a=>!/^--(?:in-process-gpu|use-gl=|use-angle=|enable-unsafe-swiftshader)/.test(a)),"--disable-gpu","--disable-software-rasterizer"]});
  const widths=process.argv.slice(2).map(Number);
  for(const width of widths.length?widths:[320,390,768,1280]){
@@ -139,6 +141,21 @@ try{
   await main(p).getByRole("button",{name:"Stop sharing"}).click();await main(p).getByText("Private. Only DrashX can read it.").waitFor();row=await mine();assert.equal(row.public_opt_in,false);assert.equal(row.display_name,null);
   await main(p).getByRole("button",{name:"Delete feedback"}).click();await p.getByRole("dialog").getByRole("button",{name:"Delete feedback"}).click();await toast(p,"Feedback deleted.");
   row=await mine();assert.equal(row.rating,null);assert.equal(row.comment,null);
+  // The separate app-level off switch must not erase the owner's privacy path.
+  // DB submission is deliberately on, proving the app alone denies edits and prompts.
+  await db.exec("update private.feedback_controls set enabled=true,public_enabled=true");
+  await asActor(member,"select public.save_my_feedback($1,gen_random_uuid(),3,'Paused app review',true,'Paused author','other') data",[row.revision],true);
+  const pausedContext=async actor=>{const c=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,serviceWorkers:"block"});await c.route("**/*",r=>new URL(r.request().url()).origin===pausedBase?r.continue():r.abort());if(actor)await c.addCookies([{name:"sb-127-auth-token",value:session(actor),url:pausedBase}]);const page=await c.newPage();page.setDefaultTimeout(15000);page.on("pageerror",error=>errors.push(String(error)));return page;};
+  const offOwner=await pausedContext(member),offNew=await pausedContext(admin);
+  await offNew.goto(pausedBase+"/settings/feedback");await offNew.getByRole("heading",{name:"Page not found"}).waitFor();
+  await offNew.goto(pausedBase+"/settings?section=help");await main(offNew).getByRole("button",{name:"Reset screen tips"}).waitFor();await sleep(250);assert.equal(await main(offNew).getByRole("link",{name:"Send feedback"}).count(),0);
+  await offOwner.goto(pausedBase+"/settings?section=help");await main(offOwner).getByRole("link",{name:"Your feedback",exact:true}).click();await offOwner.waitForURL("**/settings/feedback");
+  await main(offOwner).getByText("Changes are closed for now.").waitFor();await main(offOwner).getByRole("region",{name:"Your submitted feedback"}).getByText("Paused app review",{exact:true}).waitFor();assert.equal(await main(offOwner).getByRole("button",{name:"Save feedback"}).count(),0);assert.equal(await main(offOwner).getByRole("textbox",{name:"Comment (optional)"}).count(),0);
+  await main(offOwner).getByRole("button",{name:"Stop sharing"}).click();await main(offOwner).getByText("Private. Only DrashX can read it.").waitFor();assert.equal((await mine()).public_opt_in,false);
+  await main(offOwner).getByRole("button",{name:"Delete feedback"}).click();await offOwner.getByRole("dialog").getByRole("button",{name:"Delete feedback"}).click();await toast(offOwner,"Feedback deleted.");
+  assert.equal((await mine()).rating,null);assert.equal((await mine()).comment,null);await main(offOwner).getByText("Feedback is closed for now, or your email address is not confirmed yet.").waitFor();assert.equal(await main(offOwner).getByRole("button",{name:"Delete feedback"}).count(),0);await offOwner.goto(pausedBase+"/settings?section=help");await main(offOwner).getByRole("button",{name:"Reset screen tips"}).waitFor();await sleep(250);assert.equal(await main(offOwner).getByRole("link",{name:"Your feedback"}).count(),0);
+  await Promise.all([offOwner,offNew].map(page=>page.context().close()));
+
 
   // The prompt: only after finished work, once in 45 days, never while writing.
   await db.exec("delete from private.user_feedback;update private.feedback_controls set enabled=true");
@@ -157,4 +174,4 @@ try{
   assert.deepEqual(errors,[]);await Promise.all([g,p,ad].map(page=>page.context().close()));
   console.log(width,"off, private, one save after a lost reply, sharing, review, five-review rule, filters, stale edit, withdrawal, erasing and prompt PASS");
  }
-}finally{await browser?.close();app.kill();api.closeAllConnections();api.close();await db.close();}
+}finally{await browser?.close();app.kill();pausedApp.kill();api.closeAllConnections();api.close();await db.close();}

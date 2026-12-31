@@ -15,9 +15,10 @@ type Search=Promise<{about?:string|string[]}>;
 export const metadata:Metadata={title:"Feedback · DrashX",robots:{index:false,follow:false}};
 async function Content({searchParams}:{searchParams:Search}){
  await connection();
- if(!feedbackEnabled())notFound();
- const [{user},{about},mine]=await Promise.all([currentUser(),searchParams,readMyFeedback()]);
- if(!user)redirect("/login?next=/settings/feedback");
+ const enabled=feedbackEnabled();
+ const [{user},{about},mine]=await Promise.all([currentUser(),searchParams,readMyFeedback(true)]);
+ if(!user){if(!enabled)notFound();redirect("/login?next=/settings/feedback");}
+ if(!enabled&&!mine)notFound();
  const surface=feedbackSurfaces.find(one=>one===about)??"other" satisfies FeedbackSurface;
  return <main className={pageFrame()}><PageHeader title="Feedback" back={{href:"/settings?section=help",label:"Back to Settings"}}/>
   {mine?<FeedbackForm key={mine.feedback.revision} feedback={mine.feedback} about={surface}/>:<StatusNotice tone="error" retry>Your feedback could not be loaded.</StatusNotice>}

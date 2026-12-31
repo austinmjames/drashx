@@ -20,7 +20,8 @@ export async function saveFeedback(value:unknown):Promise<FeedbackResult>{
 }
 /** Stops sharing it, or erases it. */
 export async function removeFeedback(at:number,request:string,erase:boolean):Promise<FeedbackResult>{
- if(!revision(at)||typeof request!=="string"||!uuid.test(request)||typeof erase!=="boolean"||!feedbackEnabled())return "failed";
+ // Privacy withdrawal and deletion must work even when the entire feature is paused.
+ if(!revision(at)||typeof request!=="string"||!uuid.test(request)||typeof erase!=="boolean")return "failed";
  const {supabase,user}=await currentUser();
  if(!supabase||!user)return "failed";
  const {error}=await supabase.rpc("remove_my_feedback",{p_revision:at,p_request:request,p_delete:erase});

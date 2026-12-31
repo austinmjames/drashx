@@ -4,7 +4,7 @@ This slice adds **no UI, telemetry, provider, billing or production activation**
 Both singleton controls in `private.feedback_controls` are false by default:
 `enabled` allows new/edited feedback; `public_enabled` additionally allows the
 public read projection. The owner's read and explicit removal remain available
-when both flags are disabled. Do not put this under an analytics preference
+when both database flags or the app-level submission switch are disabled. No new reader entry or prompts appear while the app is paused; the existing owner can still manage/erase from Settings. Do not put this under an analytics preference
 or infer consent from a rating; it is a distinct voluntary submission.
 
 ## App integration
