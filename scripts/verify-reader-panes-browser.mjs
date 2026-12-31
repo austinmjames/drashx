@@ -79,15 +79,29 @@ try {
       assert.deepEqual(await page.evaluate(() => axe.run(document.querySelector("dialog[open]") ?? document.querySelector("[data-reader-workspace]"), { runOnly: ["wcag2a", "wcag2aa"] }).then(found => found.violations.map(one => one.id + ": " + one.nodes.map(node => node.target.join(" ")).join(", ")))), [], name);
       if (shots) await page.screenshot({ path: `${shots}/${name}-${width}.png` });
     };
+    // Bring the actual verse row clear of the sticky header and the
+    // optional welcome tip, as a person scrolling the reader would do.
+    const clickVerse = async id => {
+      const control = page.locator(`[id="${id}-commentary-trigger"]`);
+      await control.evaluate(el=>el.closest("[data-studio-verse-card]")?.scrollIntoView({block:"center"}));
+      // A first-visit walkthrough may have its own action buttons over
+      // adjacent text. Dismiss it by its real control, never force-click.
+      if(!await control.click({trial:true,timeout:1200}).then(()=>true,()=>false)){
+        const dismiss=page.getByRole("button",{name:"Dismiss tips",exact:true}).filter({visible:true});
+        if(await dismiss.count())await dismiss.first().click();
+        await control.evaluate(el=>el.closest("[data-studio-verse-card]")?.scrollIntoView({block:"center"}));
+      }
+      await control.click();
+    };
     const editorBox = panel.locator("[contenteditable=true]").filter({ visible: true }), compose = async () => { if (!await editorBox.count()) await panel.getByRole("button", { name: /^(Add|New) (commentary|note)/ }).filter({ visible: true }).first().click(); await editorBox.waitFor(); };
     if (width >= 1440) {
       // In the project reader: the chapter on the left, another chapter in the middle, one commentary panel on the right.
       await page.goto(base + "/projects/reader-fixture/commentary/genesis/1?v=1"); await panel.waitFor();
       await page.getByRole("button", { name: "View", exact: true }).click(); await page.getByRole("group", { name: "View", exact: true }).getByRole("button", { name: "Second passage" }).click();
       const middle = page.getByRole("complementary", { name: "Middle pane: Second passage" }), box = middle.getByRole("textbox", { name: "Second passage" }); await box.fill("Genesis 2"); await box.press("Enter"); await middle.getByRole("button", { name: /^Open commentary for .+ 2:3$/ }).waitFor();
-      await page.locator('[id="Gen.1.2-commentary-trigger"]').click(); await compose(); await editorBox.fill("Unfinished on 1:2");
+      await clickVerse("Gen.1.2"); await compose(); await editorBox.fill("Unfinished on 1:2");
       const third = middle.getByRole("button", { name: /^Open commentary for .+ 2:3$/ }); await third.click(); await panel.getByText("Kept on another chapter").waitFor(); assert.equal(await third.getAttribute("aria-pressed"), "true"); assert.equal(new URL(page.url()).pathname, "/projects/reader-fixture/commentary/genesis/1");
-      await check("second-passage"); await page.locator('[id="Gen.1.2-commentary-trigger"]').click(); await editorBox.waitFor(); assert.equal(await editorBox.innerText(), "Unfinished on 1:2", "a draft waits on its verse");
+      await check("second-passage"); await clickVerse("Gen.1.2"); await editorBox.waitFor(); assert.equal(await editorBox.innerText(), "Unfinished on 1:2", "a draft waits on its verse");
     }
     if (!phone) {
       // The layout survives a reload and is there from the first paint (AUS-235).
@@ -100,7 +114,7 @@ try {
       assert.equal(await size(), closed, "a closed panel stays closed"); const moved = await page.evaluate(() => window.shifts); assert(moved < 0.05, `the closed layout does not jump in: ${moved}`);
       if (shots) await page.screenshot({ path: `${shots}/kept-closed-${width}.png` });
       // Choosing a verse opens it, at the width kept before.
-      await page.locator('[id="Gen.1.2-commentary-trigger"]').click(); await page.getByRole("button", { name: "Collapse commentary" }).waitFor(); assert.equal(await divider.getAttribute("aria-valuenow"), share); assert.equal(await size(), open);
+      await clickVerse("Gen.1.2"); await page.getByRole("button", { name: "Collapse commentary" }).waitFor(); assert.equal(await divider.getAttribute("aria-valuenow"), share); assert.equal(await size(), open);
       await page.goto(address); await page.getByRole("button", { name: "Collapse commentary" }).waitFor(); assert.equal(await size(), open, "an open one opens again");
       if (wide) {
         // Under 1440px three panes become two, and return with the room.

@@ -66,3 +66,9 @@ longer serializes timeline data, and dedicated Timeline no longer serializes
 map geometry or full place records. The local browser budget is 1.75 MB
 uncompressed / 235 KB gzip, and 80 first-render cards, so future expansion
 requires measuring again and further reducing the serialized data if needed.
+
+Combined 1.0.19 production-mode local build, same fixture settings: 1,418,302
+raw bytes / 198,192 gzip, below the budget. The four-width timeline layout
+test exercises initial 64-date limit, Earlier/Later focus, full search,
+alternative date filters, source dialog and late-event hash navigation,
+including keeping a newer search after switching to the map and back.

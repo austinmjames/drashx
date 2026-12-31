@@ -159,9 +159,9 @@ try{
   if(width===390){
    await page.goto(base+"/research/maps-timelines?view=timeline#event-lds-smoot-hearings-end");
    await page.waitForFunction(()=>document.activeElement?.id==="event-lds-smoot-hearings-end");
-   await ask("Fall of Samaria");await line.getByRole("heading",{name:"Fall of Samaria"}).waitFor();
+   await ask("Fall of Samaria");await line.locator("#timeline-samaria").getByRole("heading",{name:"Fall of Samaria"}).waitFor();
    await page.getByRole("button",{name:"Maps",exact:true}).click();await page.getByRole("button",{name:"Timelines",exact:true}).click();
-   assert.equal(await lookup.inputValue(),"Fall of Samaria");await line.getByRole("heading",{name:"Fall of Samaria"}).waitFor();
+   assert.equal(await lookup.inputValue(),"Fall of Samaria");await line.locator("#timeline-samaria").getByRole("heading",{name:"Fall of Samaria"}).waitFor();
   }
   await page.goto(base+"/research/timeline");await page.reload();await target.scrollIntoViewIfNeeded();
   await page.screenshot({path:join(output,`timeline-${width}.png`)});
