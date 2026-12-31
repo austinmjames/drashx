@@ -7,6 +7,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Find & Replace searches the original ASV text (#677)
 Projects based on the American Standard Version can now find and replace in verses they have not edited, as JPS and WEB projects can. Verses the ASV lacks are counted, never filled from another edition. Run migration `20261231133000_find_replace_asv_source.sql` first; until then the search covers saved wording only and says so.
 
+### Recommendations on public project pages
+A public project page now shows the same "Recommended for you" list as a public profile: up to four people and four other projects, beside the page on a wide screen and after it on a phone. Issue #576, AUS-350.
+
 ### Site-wide UX audit (AUS-371 to AUS-374, #426–#429)
 - The local audit checked 69 addresses at four sizes, 306 delayed taps and 115 menus/dialogs; findings, coverage and exclusions are documented in `docs/qa/ux-audit-2026-12-31.md`. The fixes are in AUS-368.
 - Sign-in browser test repaired; sweep script available at `scripts/ux-audit-sweep.mjs`.
