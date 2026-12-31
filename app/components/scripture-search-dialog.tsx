@@ -1,5 +1,6 @@
 "use client";
 
+import { actionButtonClass } from "@/app/components/action-button";
 import { StatusNotice } from "@/app/components/status-notice";
 import { SearchField } from "./search-field";
 import { BookOpen, ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -15,7 +16,7 @@ import { type ChapterIndex } from "@/lib/reader-navigation";
 import { SelectMenu } from "./select-menu";
 import { Skeleton } from "./skeleton";
 
-const button = "inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50 aria-disabled:opacity-50";
+const button = actionButtonClass("quiet");
 const hebrewBooks = new Set(TANAKH_BOOKS.map(book=>book.slug));
 type Result = {results:SearchHit[];total:number;page:number};
 export function ScriptureSearchDialog({initialQuery,project,naming,chapters,onClose,onNavigate}:{initialQuery:string;project?:string;naming:ReaderNaming;chapters:ChapterIndex;onClose:()=>void;onNavigate:()=>void}) {

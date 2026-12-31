@@ -25,7 +25,7 @@ const sections = [
     icon: BookOpen,
     steps: [
       "Use the single search field at the top. Choose All, Verse, Article, Commentary, Resources, or Users. Try Genesis 1:1 or a phrase from a verse. Articles and commentary are searched in the current project.",
-      "Choose Resources to find people and places, maps, historical events, Strong’s concordance, or the offline library. Try Jerusalem, map Jerusalem, or Fall of Samaria. Exact verse references remain first in All; the Resources filter searches public reference tools, not private project writing. Open Resources directly from the navigation to browse the available tools. Maps and Timeline are separate resources: find and save places in Maps, or search historical events and add them to a project timeline. Related passages and Topics have a collection filter: the current project’s religion is the default, then your own preference, then all collections. Choose another collection to broaden the results.",
+      "In search, the Resources filter covers public reference tools, not private project writing. Try Jerusalem, map Jerusalem, or Fall of Samaria. Exact verse references remain first in All. Open Resources from the navigation to browse the tools: Books, Two passages, Compare translations, Related passages, Topics, Encyclopedia, Maps, Timeline, Strong’s concordance, and Offline reading. Encyclopedia covers people, places, objects and events. Related passages and Topics have a collection filter: the current project’s religion is the default, then your own preference, then all collections. Choose another collection to broaden the results.",
       "When signed in, choose Resources, then Private notebooks when available, for your own research. Make notebooks to sort your notes; a note without one is in My notes. Each note has a title, text, and its own passages and source. Deleting a notebook moves its notes to My notes. Find or reopen notes, edit or download a text copy. Unlike project discussion, private notebooks are only accessible to your account and never included in project exports or public shares.",
       "The Scripture library includes the Hebrew Bible, New Testament, Book of Mormon and Quran. Books groups them by religious tradition and collection. Choose Sections (Works by section on larger screens) for reference works organized by section rather than chapter and verse.",
       "Outside the reader, open Resources from the navigation, then choose Books. The Books page and other research tools have a Back to Resources action. The book browser starts with the active project’s preferred religion, or your profile’s religion when the project has no preference. Use Back through the collections to reach All religions and see the other paths. In the reader, select the current book and chapter together to browse. Each path opens the same shared book and keeps your project active. You do not need an account to read.",
@@ -36,7 +36,7 @@ const sections = [
     icon: ScanText,
     steps: [
       "Read original text alongside an available English edition: Hebrew, Greek, Arabic, or the English original of the Book of Mormon. Shared Bible passages use the same verse links even when tradition-specific labels differ (for example, Bereishit or Genesis). The Quran and Book of Mormon are Scripture collections, not reference-only resources.",
-      "Scroll to keep reading. The current book and chapter (or surah) stay at the top of the reading pane until the next chapter reaches it. Select the combined book and chapter heading to choose a chapter. Use Back to browse books, collections, and then all religions. The global search field remains available for new searches.",
+      "On a tablet or computer, choose View in the editor to work in two or three panes, with notes, a map, a timeline or a second passage in the middle. Scroll to keep reading. The current book and chapter (or surah) stay at the top of the reading pane until the next chapter reaches it. Select the combined book and chapter heading to choose a chapter. Use Back to browse books, collections, and then all religions. The global search field remains available for new searches.",
       "Open Reader options on the right of the sticky book and chapter header. Choose languages, available editions, text sizes and layout. Hebrew-specific controls appear for the Hebrew original. Compare available English editions without replacing saved project edits. Some texts have fewer editions or word-study features.",
       "Where original-language study data is available, tap a word to see transliteration, grammar and definitions. Open References for indexed matches, switch between Original and Translation when offered, or choose a verse without leaving your project. Reference snippets use the public translation. Open Strong’s concordance from Resources to search by H/G number, English definition, transliteration or Hebrew/Greek spelling (such as H7225, beginning, reshit or רֵאשִׁית). Choose a matching lexical entry to see its indexed Scripture occurrences. Not every word form is mapped.",
     ],
@@ -55,7 +55,7 @@ const sections = [
     steps: [
       "Open the project menu and choose the … next to a project to view its details. Under Manage, choose Project manager to see the full project list or Create new project to start another.",
       "Under project Settings, owners can set Bible verse numbering to Hebrew Bible or Standard English Bible numbering where applicable. Reader labels, search and chapter selection use that choice; saved links and notes still point to the same verses.",
-      "Details contains the project icon, name, About, start date, collaborator count and progress. Use the pencil to edit a field when permitted. Choose Canon for book order or Progress for the most-covered books. Use View public page to preview the public-facing project page; a private project stays private until you choose to publish details.",
+      "Details contains the project icon, name, About, start date, member count and progress. Use the pencil to edit a field when permitted. Choose Canon for book order or Progress for the most-covered books. Use View public page to preview the public-facing project page; a private project stays private until you choose to publish details.",
     ],
   },
   {
@@ -71,10 +71,10 @@ const sections = [
     title: "Write and discuss commentary",
     icon: SquarePen,
     steps: [
-      "Tap or click a verse to open commentary on the right, or in a slide-over on a phone. Choose Add commentary beside the verse heading, or a + between notes to insert one at that spot. Use the … menu to edit, or the up and down arrows to move a card within its verse. Long notes start with a short preview; choose View more to read the full note and its footnotes.",
+      "Tap or click a verse to open commentary on the right, or in a slide-over on a phone. Choose Add commentary beside the verse heading, or a + between notes to insert one at that spot. Use the … menu to edit a card. Move it within its verse with the up and down arrows, or with Move up and Move down in the … menu. Long notes start with a short preview; choose View more to read the full note and its footnotes.",
       "After you move a note, the order is saved for the project. Collaborators with that verse open see the new order when their connection receives the update.",
       "Use Expand commentary editor for more writing room. Formatting and footnotes stay at the top, and spelling suggestions follow your browser or keyboard settings. In the editor options you can pick a style or set an ending verse. Callouts need a title.",
-      "Use Reference article while writing commentary to find an article in the current project and link to it without copying its text.",
+      "Use Insert article reference while writing commentary or an article to find another article in the project and link to it without copying its text.",
       "Commentary is manuscript text and may appear in selected book exports. Saving it does not publish it online. Use Reply below a note for project discussion, or reply to a specific person in the thread. Discussion is visible to project members and never included in book exports or public shares. Resolved replies stay read-only until an authorized user confirms reopening them. Resolved threads are excluded from active review where applicable. Editors and Consultants manage their own eligible posts; authors and Admins can resolve discussions where permitted.",
     ],
   },
@@ -84,14 +84,14 @@ const sections = [
     steps: [
       "Open Articles from the desktop sidebar or the bottom navigation on a phone to manage your project’s articles. From the reader, open the chapter’s Articles panel to work in Project, Book, Chapter, or Parshah sections where applicable.",
       "Word manuscript import is a Pro tool. When available to your account, it lets you preview .docx content before importing it as articles. Pro is coming soon; you can write and manage articles without it.",
-      "Editors can add articles and reorder them using the up and down arrows. Use the … button to edit or delete an article. Articles have required titles and a full-page editor for headings, lists, and other formatting. Select a passage to attach it to a discussion note. Notes and replies are visible to project members and never appear in the PDF, Word or EPUB book export. Select Hide title to leave the title out of the PDF without removing it from the project.",
+      "Editors can add articles and use the … button to edit, reorder or delete them. Articles have required titles and a full-page editor for headings, lists, and other formatting. Select a passage to attach it to a discussion note. Notes and replies are visible to project members and never appear in the PDF, Word or EPUB book export. Select Hide title to leave the title out of the PDF without removing it from the project.",
     ],
   },
   {
     title: "Review notifications",
     icon: MessageSquareCheck,
     steps: [
-      "Open Review from the desktop sidebar, or Notifications (the bell) on a phone. The Project tab shows replies and mentions for your current project; turn off Current project only to see all projects. The Social tab shows project updates and comments, plus public status updates from people you follow.",
+      "Open Review from the desktop sidebar, or Notifications (the bell) in the bottom navigation on a phone. The Project tab shows replies and mentions for your current project; turn off Current project only to see all projects. The Social tab shows project updates and comments, plus public status updates from people you follow.",
       "Turn on Needs attention to see only replies that are not resolved yet.",
       "Select an item to go to it. Reply or resolve it when you have permission, then return to Notifications. Open Filter to narrow the list by person, project or type where available; in Project, choose Needs attention or Unread only. Social has an Unread only switch.",
     ],

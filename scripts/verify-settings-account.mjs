@@ -21,7 +21,9 @@ const reset = () => { fullName = "Private Reader"; revision = "2026-01-01T00:00:
 reset();
 // Every optional section switched on, as an administrator with connections, a block and a referral link sees it.
 const axeSource = readFileSync("node_modules/axe-core/axe.min.js", "utf8");
-const full = process.env.DRASHX_SETTINGS_SECTIONS_ONLY === "1", person = n => "00000000-0000-4000-8000-00000000020" + n;
+const relationshipRetries=process.env.DRASHX_RELATIONSHIP_RETRY_QA==="1";
+const full = relationshipRetries || process.env.DRASHX_SETTINGS_SECTIONS_ONLY === "1", person = n => "00000000-0000-4000-8000-00000000020" + n;
+let retryCalls={follow:0,block:0};
 const fullReplies = {
   my_follow_management_available: true, my_follow_counts: [{ followers: 3, following: 2 }],
   my_following_profiles: [{ followed_id: person(1), followed_at: "2026-12-01", handle: "miriam-reads", public_name: "Miriam of the Long Study Name", mutual: true }, { followed_id: person(2), followed_at: "2026-12-02", handle: null, public_name: null, mutual: false }],
@@ -83,6 +85,12 @@ const fixture = createServer(async (req, res) => {
     if (path === "/rest/v1/legal_acceptances") {
       return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? notice.version : "2026-12-14.2" })));
     }
+    if(relationshipRetries){
+      if(path.endsWith("/rpc/unfollow_my_profile_user")){assert.equal(body.p_user,person(1));return send(true);}
+      if(path.endsWith("/rpc/unblock_my_profile_user")){assert.equal(body.p_user,person(3));return send(true);}
+      if(path.endsWith("/rpc/set_profile_follow")){assert.deepEqual(body,{p_handle:"miriam-reads",p_following:true});retryCalls.follow++;return send({message:"Synthetic failure"},500);}
+      if(path.endsWith("/rpc/set_profile_block")){assert.deepEqual(body,{p_handle:"blocked-reader",p_blocked:true});retryCalls.block++;return send({message:"Synthetic failure"},500);}
+    }
     if (full && fullReplies[path.split("/rpc/")[1]] !== undefined) return send(fullReplies[path.split("/rpc/")[1]]);
     return send([]);
   } catch (error) {
@@ -115,7 +123,23 @@ try {
     executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()),
     args: bundled.args,
   });
-  if (full) for (const [width, dark, rtl] of [[320, false, false], [390, true, false], [390, false, true], [768, false, false], [1280, true, false], [1280, false, false]]) {
+  if(relationshipRetries) for(const width of [390,1280]){
+    retryCalls={follow:0,block:0};
+    const page=await browser.newPage({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768});
+    await page.context().addCookies([{url:base,name:"sb-127-auth-token",value:`base64-${encode(session(false))}`}]);
+    for(const [section,remove,handle,key,message] of [["account","Unfollow @miriam-reads","miriam-reads","follow","Could not follow this account again."],["security","Unblock @blocked-reader","blocked-reader","block","This account is still unblocked."]]){
+      await page.goto(base+"/settings?section="+section);
+      await page.getByRole("button",{name:remove,exact:true}).click();
+      await page.getByRole("button",{name:"Undo",exact:true}).click();
+      await page.getByText(message,{exact:true}).waitFor();
+      assert.equal(retryCalls[key],1);
+      const open=page.getByRole("button",{name:"Open profile",exact:true});
+      await open.click();await page.waitForURL(u=>u.pathname==="/people/"+handle);
+      assert.equal(retryCalls[key],1,"persistent action never repeats a relationship mutation");
+    }
+    await page.close();console.log(width,"persistent failed follow/block Undo opens profile, no second mutation PASS");
+  }
+  if (full && !relationshipRetries) for (const [width, dark, rtl] of [[320, false, false], [390, true, false], [390, false, true], [768, false, false], [1280, true, false], [1280, false, false]]) {
     const page = await browser.newPage({ viewport: { width, height: 850 }, isMobile: width < 768, hasTouch: width < 768, colorScheme: dark ? "dark" : "light" });
     await page.context().addCookies([{ url: base, name: "sb-127-auth-token", value: `base64-${encode(session(false))}` }]);
     if (rtl) await page.addInitScript(() => document.addEventListener("DOMContentLoaded", () => { document.documentElement.dir = "rtl"; }));
@@ -238,10 +262,15 @@ try {
     };
     await submitPassword(oldPassword, newPassword, "Fixture-mismatch-491!");
     await security.getByText(/The new passwords don’t match\.$/).waitFor();
-    await page.locator("[data-action-toast][role=alert]").getByText(/The new passwords don’t match\.$/).waitFor();
+    const mismatch = page.locator("main:visible [role=alert]").getByText("The new passwords don’t match.");
+    await mismatch.waitFor(); assert.equal(await page.locator("[data-action-toast]").count(), 0, "one message only");
+    for(const label of ["New password","Confirm new password"]){const field=security.getByLabel(label,{exact:true});assert.equal(await field.getAttribute("aria-invalid"),"true");assert.equal(await field.getAttribute("aria-describedby"),"account-password-error");}
+    assert.equal(await security.getByLabel("Current password",{exact:true}).getAttribute("aria-invalid"),null);
     assert.deepEqual(credentialChecks, []);
     await submitPassword("not-the-password", newPassword, newPassword);
     await security.getByText(/Your current password could not be verified/).waitFor();
+    assert.equal(await security.getByLabel("Current password",{exact:true}).getAttribute("aria-invalid"),"true");
+    assert.equal(await security.getByLabel("New password",{exact:true}).getAttribute("aria-invalid"),null);
     assert.deepEqual(credentialChecks, ["not-the-password"]);
     assert.equal(passwordUpdates, 0);
     await submitPassword(oldPassword, newPassword, newPassword);

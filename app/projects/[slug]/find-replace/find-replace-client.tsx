@@ -68,7 +68,7 @@ export function FindReplaceClient({slug,projectTitle,canEditTranslation,editions
   <fieldset disabled={busy} className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4"><legend className="sr-only">Find and replace</legend>
    <div className="grid min-w-0 gap-3 sm:grid-cols-2">
     <Field label="Find"><input className={inputClass} dir="auto" autoComplete="off" maxLength={500} value={query} onChange={e=>{setQuery(e.target.value);reset();}}/></Field>
-    <Field label="Replace with" help="Leave empty to remove it." helpId="replace-help"><input className={inputClass} dir="auto" autoComplete="off" maxLength={500} aria-describedby="replace-help" value={replacement} onChange={e=>{setReplacement(e.target.value);reset();}}/></Field>
+    <Field label="Replace with" help="Leave empty to remove it."><input className={inputClass} dir="auto" autoComplete="off" maxLength={500} value={replacement} onChange={e=>{setReplacement(e.target.value);reset();}}/></Field>
    </div>
    <div className="grid min-w-0 gap-3 sm:grid-cols-3">
     <div className={fieldClass}><span>Translation</span><SelectMenu fullWidth label="Translation" placeholder="Choose a translation" disabled={busy} value={workId?String(workId):""} options={possible.map(e=>({value:String(e.workId),label:`${e.workTitle} · ${e.name?fullNamedTranslationLabel(e):originalNamedTranslationLabel(e)+" (new)"}`,compactLabel:e.name&&(e.abbreviation||e.editionYear)?`${e.workTitle} · ${compactNamedTranslationLabel(e)}`:undefined}))} onChange={value=>{setWorkId(Number(value));setBookId(null);setScope(canEditTranslation?"translation":"commentary");setNewName(defaultName(possible.find(e=>e.workId===Number(value))));setAbbreviation("");setEditionYear("");reset();}}/></div>

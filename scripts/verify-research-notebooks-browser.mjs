@@ -62,6 +62,10 @@ try{
  // a browser includes one. Check against the actual app with the fixture auth API.
  const started=authReads, response=await fetch(base+"/api/research/verse?book=genesis&chapter=1&verse=1",{headers:{cookie:"sb-127-auth-token="+session(member)}});
  assert.equal(response.status,200);assert.equal(authReads,started);assert.match(response.headers.get("cache-control")??"",/^public,/);assert.equal(response.headers.get("set-cookie"),null);
+ const mapCatalog=await fetch(base+"/api/research/map-places",{headers:{cookie:"sb-127-auth-token="+session(member)}});
+ assert.equal(mapCatalog.status,200);assert.equal(authReads,started,"public maps never refresh or write auth cookies");assert.match(mapCatalog.headers.get("cache-control")??"",/^public,/);assert.equal(mapCatalog.headers.get("set-cookie"),null);
+ const publicMap=await mapCatalog.json();assert.deepEqual(Object.keys(publicMap).sort(),["places","regions"]);assert(publicMap.places.length>100&&publicMap.regions.length>0);
+ const guestMap=await fetch(base+"/api/research/map-places");assert.equal(guestMap.status,200);assert.deepEqual(await guestMap.json(),publicMap,"signed and guest public catalog data is identical");assert.equal(authReads,started);assert.equal(guestMap.headers.get("set-cookie"),null);
  browser=await chromium.launch({executablePath:await bundled.executablePath(),args:bundled.args});
  for(const width of [320,390,768,1280].filter(w=>!process.env.DRASHX_TEST_WIDTH||Number(process.env.DRASHX_TEST_WIDTH)===w)){
   const c=await browser.newContext({viewport:{width,height:900},hasTouch:width<768,colorScheme:width===390?"dark":"light",serviceWorkers:"block",acceptDownloads:true});

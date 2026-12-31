@@ -19,11 +19,11 @@ export function CitationInsert({ editor, sources, full = false, disabled }: { ed
   async function open() {
     if (pending) return;
     setPending(true);
-    const result = await sources.load().catch(() => ({ error: "Your sources couldn’t be loaded. Try again." } as { error: string; records?: undefined }));
+    const result = await sources.load().catch(() => ({ error: "Your sources couldn’t be loaded." } as { error: string; records?: undefined }));
     setPending(false);
     if (!button.current?.isConnected) return;
     if (result.records) { button.current.focus({ preventScroll: true }); setRecords(result.records); }
-    else showActionToast(result.error ?? "Your sources couldn’t be loaded. Try again.", "error");
+    else showActionToast(result.error ?? "Your sources couldn’t be loaded.", "error", { action: { label: "Try again", onClick: () => { if (button.current?.isConnected) void open(); } } });
   }
   function insert(id: string) {
     const made = formatSources(records ?? [], "author-date").find(row => row.source.id === id);

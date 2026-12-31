@@ -81,7 +81,50 @@ try {
   assert.ok(ready);
   browser = await chromium.launch({ executablePath: process.env.DRASHX_CHROMIUM_PATH || await bundled.executablePath(), args: process.env.DRASHX_CHROMIUM_PATH ? ["--no-sandbox"] : bundled.args });
   const url = base + "/projects/" + project.slug + "/export";
-  for (const [width, id, theme] of [[390, editor, "light"], [768, viewer, "dark"], [1280, editor, "light"]]) {
+  // --open-pdf: phones open the finished PDF itself, without a second build (#435).
+  if (process.argv.includes("--open-pdf")) await Promise.all([[320, "dark"], [390, "light"], [430, "dark"], [768, "light"], [1280, "dark"]].map(async ([width, theme]) => {
+    const context = await browser.newContext({ viewport: { width, height: 860 }, deviceScaleFactor: shots ? 2 : 1, hasTouch: width < 1024, isMobile: width < 768, colorScheme: theme, serviceWorkers: "block", acceptDownloads: true });
+    await context.addCookies([{ name: "sb-127-auth-token", value: session(editor), url: base }]);
+    let builds = 0, hold = null, fail = false;
+    const pdf = n => Buffer.from(`%PDF-1.4\n% synthetic ${n}\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj 3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>`);
+    await context.route("**/*", async r => {
+      const address = r.request().url();
+      if (address === url + "/pdf") {
+        builds++; await hold;
+        if (fail) return r.fulfill({ status: 500, contentType: "application/json", body: '{"error":"Synthetic failure."}' });
+        return r.fulfill({ status: 200, contentType: "application/pdf", body: pdf(builds), headers: { "X-DrashX-Pages": "3", "X-DrashX-KDP-Warning": encodeURIComponent("3 pages: a hardcover needs at least 75.") } });
+      }
+      return new URL(address).origin === base || address.startsWith("blob:") ? r.continue() : r.abort();
+    });
+    await context.addInitScript(() => { window.revoked = []; const revoke = URL.revokeObjectURL.bind(URL); URL.revokeObjectURL = value => { window.revoked.push(value); revoke(value); }; });
+    const page = await context.newPage(); page.setDefaultTimeout(15_000);
+    const errors = []; page.on("pageerror", error => errors.push(error.message));
+    await page.goto(url); await sleep(700);
+    const build = page.getByRole("button", { name: "Build preview", exact: true }), openPdf = page.getByRole("link", { name: "Open PDF", exact: true }), save = page.getByRole("link", { name: "Download standard PDF", exact: true });
+    assert.equal(await page.getByText("Open PDF", { exact: true }).count(), 0, "nothing to open before a build");
+    await build.click(); await save.waitFor();
+    const address = await save.getAttribute("href"), text = href => page.evaluate(async value => (await fetch(value)).text(), href);
+    assert.equal(await page.getByText("3 pages: a hardcover needs at least 75.").isVisible(), true);
+    if (width < 768) {
+      assert.equal(await openPdf.getAttribute("href"), address, "the same finished file"); assert.equal(await openPdf.getAttribute("target"), "_blank"); assert.match(await openPdf.getAttribute("rel"), /noopener/);
+      const [one, two] = await Promise.all([openPdf.boundingBox(), save.boundingBox()]); assert.ok(one.height >= 44 && two.height >= 44 && one.x + one.width <= width);
+      if (shots) { await openPdf.scrollIntoViewIfNeeded(); await page.screenshot({ path: `${shots}/open-pdf-${width}.png` }); }
+      await save.focus(); await page.keyboard.press("Tab"); assert.equal(await openPdf.evaluate(node => node === document.activeElement), true, "keyboard order");
+      const [opened] = await Promise.all([context.waitForEvent("page"), openPdf.click()]); await opened.close().catch(() => {});
+      assert.equal(builds, 1, "opening must not build again"); assert.equal(await text(address).then(value => value.includes("synthetic 1")), true, "still downloadable after opening");
+    } else { assert.equal(await openPdf.count(), 0); assert.equal(await page.locator("iframe[title='Standard PDF preview']").isVisible(), true); }
+    // Rebuilding drops the old file at once; a failed rebuild leaves nothing to open.
+    let release; hold = new Promise(done => { release = done; }); fail = true;
+    await build.click(); await page.waitForFunction(value => window.revoked.includes(value), address); assert.equal(await page.getByText("Open PDF", { exact: true }).count(), 0, "no stale file while building");
+    release(); await page.getByText("Synthetic failure.").waitFor(); assert.equal(await page.getByText("Open PDF", { exact: true }).count(), 0);
+    hold = null; fail = false; await build.click(); await save.waitFor(); assert.notEqual(await save.getAttribute("href"), address);
+    await page.getByRole("button", { name: /^Book Layout/ }).click(); const margins = page.getByRole("combobox", { name: "No-bleed margins", exact: true });
+    await selectMenuValue(margins, /minimal/i.test(await margins.evaluate(node => node.selectedOptions?.[0]?.text ?? node.textContent)) ? "standard" : "minimal");
+    await page.getByText(/^Settings changed/).waitFor(); assert.equal(await page.getByText("Open PDF", { exact: true }).count(), 0, "changed settings hide the old file");
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); assert.deepEqual(errors, []);
+    await context.close(); console.log(`${width}px ${theme}: finished PDF ${width < 768 ? "opens without a new build" : "shown in the page"}, stale files removed PASS`);
+  }));
+  else for (const [width, id, theme] of [[390, editor, "light"], [768, viewer, "dark"], [1280, editor, "light"]]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: shots ? 2 : 1, hasTouch: width < 1024, isMobile: width < 768, colorScheme: theme, serviceWorkers: "block" });
     await context.addCookies([{ name: "sb-127-auth-token", value: session(id), url: base }]);
     await context.route("**/*", r => new URL(r.request().url()).origin === base || r.request().url().startsWith("blob:") ? r.continue() : r.abort());
