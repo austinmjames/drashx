@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Article references and footnotes
+Articles can now link to another article in the project from the caret, with the same icon-only Insert article reference and Add footnote tools as commentary. Footnote numbers in an article lead to the note and back. Titles refresh on save, a deleted article is named before saving, and PDF, Word and EPUB keep the words without a private link. Needs migration `20261231121000_article_references.sql` after the article tables migration (AUS-334, #285).
+
 ### Skeletons instead of the "Opening page…" pill
 AUS-312: when a page or a tab takes longer than 150 ms, its shape is drawn in place of the old content. The pill at the top and the small spinner inside tabs are gone. It covers every link and script that changes page, through Next's `instrumentation-client.ts` navigation hook. The header, rail and bottom bar stay in use, the old page stays underneath (drafts and scroll position survive), and a quick page shows nothing extra. Saved marks, saved passages and word references also show rows instead of "Loading…" text. No migration or flag.
 

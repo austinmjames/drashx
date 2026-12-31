@@ -588,7 +588,7 @@ const api=createServer(async(req,res)=>{
       if((articleDraftFixture||articleTableFixture||articleLimitFixture||articleLimitLegacyFixture||articleLimitGateOffFixture)&&req.method==="PATCH"){
         return rows("update public.chapter_intro_articles set title=$1,body=$2,body_doc=$3::jsonb,hide_title=$4 where id=$5 and project_id=$6 and updated_at=$7 returning id",[info.title,info.body,JSON.stringify(info.body_doc),info.hide_title??false,eq(url,"id"),eq(url,"project_id"),eq(url,"updated_at")]);
       }
-      return rows("select a.*,case when ch.id is null then null else jsonb_build_object('number',ch.number,'book_id',ch.book_id) end chapters,case when s.id is null then null else jsonb_build_object('title',s.title,'range_start',s.range_start,'kind',s.kind) end sections from public.chapter_intro_articles a left join public.chapters ch on ch.id=a.chapter_id left join public.sections s on s.id=a.section_id where ($1::bigint is null or a.project_id=$1) and ($2::bigint is null or a.id=$2)",[eq(url,"project_id"),eq(url,"id")]);
+      return rows("select a.*,case when ch.id is null then null else jsonb_build_object('number',ch.number,'book_id',ch.book_id) end chapters,case when s.id is null then null else jsonb_build_object('title',s.title,'range_start',s.range_start,'kind',s.kind) end sections from public.chapter_intro_articles a left join public.chapters ch on ch.id=a.chapter_id left join public.sections s on s.id=a.section_id where ($1::bigint is null or a.project_id=$1) and ($2::bigint is null or a.id=$2) and ($3::bigint[] is null or a.id=any($3)) and ($4::text is null or a.title ilike $4) order by a.id",[eq(url,"project_id"),eq(url,"id"),url.searchParams.get("id")?.match(/^in\.\(([\d,]+)\)$/)?.[1].split(",").map(Number)??null,url.searchParams.get("title")?.match(/^ilike\.(.+)$/)?.[1]??null]);
     }
     if(name==="chapter_intro_notes"){
       if(req.method==="PATCH"&&Object.hasOwn(info,"resolved_at"))return rows("update public.chapter_intro_notes set resolved_at=$1 where id=$2 and article_id=$3 returning id",[info.resolved_at,eq(url,"id"),eq(url,"article_id")]);
@@ -1729,6 +1729,86 @@ try{
   const routeMatcher=url=>url.pathname.endsWith("/introductions/new");await ap.route(routeMatcher,async route=>{if(!intercepted&&route.request().method()==="POST"&&route.request().headers()["next-action"]){intercepted=true;await route.fetch();await route.abort("failed");}else await route.continue();});
   await save(ap).click();await ap.getByText("A previous save may have reached the server.",{exact:false}).waitFor();assert(intercepted);assert.equal((await serial(()=>first("select count(*)::int n from public.chapter_intro_articles where title='Unconfirmed save fixture'"))).n,1);
   await ap.unroute(routeMatcher);await ap.reload();await ap.getByText("We could not confirm a previous save.",{exact:false}).waitFor();await recover(ap).waitFor();await ap.getByRole("button",{name:"Discard draft",exact:true}).click();assert.equal((await getDrafts(ap)).length,0);assert.equal((await serial(()=>first("select count(*)::int n from public.chapter_intro_articles where title='Unconfirmed save fixture'"))).n,1);await ambiguous.close();console.log("Lost successful new-article response: persisted uncertainty and no duplicate automatic save PASS");
+ }else if(articleTableFixture&&process.env.DRASHX_ARTICLE_REFERENCES==="1"){
+  // Article references and footnotes (#285): insert at the caret, save, follow, reopen, rename and delete the target.
+  const href=base+"/projects/review-fixture/commentary/genesis/1/introductions/",width=Number(process.env.DRASHX_TEST_WIDTH||390),dark=process.env.DRASHX_TEST_DARK==="1",rtl=process.env.DRASHX_TEST_RTL==="1";
+  const project=await serial(()=>first("select id from public.projects where slug='review-fixture'")),chapter=await serial(()=>first("select ch.id from public.chapters ch join public.books b on b.id=ch.book_id where b.slug='genesis' and ch.number=1"));
+  const add=(title,body)=>serial(()=>first("insert into public.chapter_intro_articles(project_id,scope,chapter_id,title,body) values($1,'chapter',$2,$3,$4) returning id",[project.id,chapter.id,title,body]));
+  const target=await add("Creation overview","Target text"),other=await add("בראשית essay","Other text");
+  const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(30000);await p.emulateMedia({colorScheme:dark?"dark":"light"});
+  const errors=[];p.on("pageerror",e=>errors.push(e.message));
+  if(rtl)await p.addInitScript(()=>addEventListener("DOMContentLoaded",()=>{document.documentElement.dir="rtl";}));
+  const main=p.locator("main:visible"),text=p.getByRole("textbox",{name:"Article text",exact:true}),tool=name=>p.getByRole("button",{name,exact:true}).filter({visible:true});
+  const flat=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
+  const shot=async name=>{if(process.env.DRASHX_TEST_SHOTS)await p.screenshot({path:`${process.env.DRASHX_TEST_SHOTS}/${name}-${width}${dark?"-dark":""}${rtl?"-rtl":""}.png`});};
+  await p.goto(href+"new?scope=chapter");await text.waitFor();await p.waitForTimeout(600);
+  await p.getByRole("textbox",{name:"Title",exact:true}).fill("Citing article");
+  await text.click();await p.keyboard.type("See for more.");
+  for(let i=0;i<" for more.".length;i++)await p.keyboard.press("ArrowLeft");
+  await p.keyboard.type(" ");
+  // Icon only, named, and a full touch target.
+  for(const name of ["Insert article reference","Add footnote"]){
+    const button=tool(name);await button.scrollIntoViewIfNeeded();const box=await button.boundingBox();
+    assert(box.height>=44&&(width>=1024||box.width>=44),name+" target "+JSON.stringify(box));
+    assert.equal((await button.innerText()).trim(),"");assert.equal(await button.getAttribute("title"),name);assert.equal(await button.locator("svg").count(),1);
+  }
+  // Keyboard only: open, search, choose; the cursor goes on after the reference.
+  await tool("Insert article reference").focus();await p.keyboard.press("Enter");
+  const find=p.getByRole("combobox",{name:"Find an article in this project"});await find.waitFor();
+  await p.getByRole("option",{name:/Creation overview/}).waitFor();assert.equal(await p.getByRole("option").count(),2);
+  await p.keyboard.press("Escape");assert.equal(await p.evaluate(()=>document.activeElement.getAttribute("aria-label")),"Insert article reference");
+  await p.keyboard.press("Enter");await find.waitFor();await p.keyboard.type("creation");
+  await p.waitForFunction(()=>document.querySelectorAll('[role="option"]').length===1);assert(await flat());await shot("picker");
+  await p.keyboard.press("Enter");await p.waitForTimeout(150);
+  assert(await text.evaluate(el=>el===document.activeElement),"choosing returns to the text");
+  await p.keyboard.press("Backspace");
+  assert.equal(await text.locator("> p").first().innerText(),"See Creation overview for more.","inserted at the caret");
+  await p.keyboard.press("Control+End");
+  await tool("Add footnote").scrollIntoViewIfNeeded();await tool("Add footnote").focus();await p.keyboard.press("Enter");
+  await p.getByRole("textbox",{name:"Footnote text"}).waitFor();await p.waitForTimeout(150);await p.keyboard.insertText("First note שלום");
+  await p.keyboard.press("Tab");await p.getByRole("dialog").getByRole("button",{name:/Add footnote|Save footnote/}).click();await p.waitForTimeout(200);
+  assert(await flat());await shot("reference-editor");
+  await tool("Save article").click();await p.waitForURL(u=>/introductions\/\d+$/.test(u.pathname));
+  const id=Number(new URL(p.url()).pathname.split("/").at(-1)),stored=()=>serial(()=>first("select body,body_doc from public.chapter_intro_articles where id=$1",[id]));
+  assert.equal((await stored()).body,"See Creation overview for more.");
+  // Reader: a link to the article, and numbers that lead to the note and back.
+  const link=main.getByRole("link",{name:"Creation overview",exact:true}),marker=main.getByRole("link",{name:"Footnote 1",exact:true});
+  await link.waitFor();assert.equal(await link.getAttribute("href"),"/projects/review-fixture/articles/"+target.id);await p.waitForTimeout(600);
+  await marker.focus();await p.keyboard.press("Enter");const back=main.getByRole("link",{name:"Back to footnote 1 in the text"});await back.waitFor({state:"visible"});
+  assert.match(await main.locator("#article-footnote-1").innerText(),/First note שלום/);assert(await flat());await shot("reference-reader");
+  const {default:axe}=await import("axe-core");await p.evaluate(axe.source);
+  assert.deepEqual(await main.evaluate(async el=>(await globalThis.axe.run(el,{rules:{"target-size":{enabled:false}}})).violations.map(v=>v.id+": "+v.nodes[0].html.slice(0,160))),[]);
+  await back.click();assert.equal(new URL(p.url()).hash,"#article-footnote-1-text");
+  await p.goto(base+"/projects/review-fixture/articles/"+target.id);await main.getByText("Target text").first().waitFor();
+  // Reopen, edit the note, and pick up the target's new title.
+  await serial(()=>q("update public.chapter_intro_articles set title='Creation renamed' where id=$1",[target.id]));
+  await p.goto(href+id+"?mode=edit");await text.getByText("Creation overview").waitFor();await p.waitForTimeout(600);
+  const list=main.getByText(/^Footnotes \(1\)$/);if(await list.count()&&!await tool("Edit footnote 1").count())await list.first().click();
+  await tool("Edit footnote 1").click();await p.getByRole("textbox",{name:"Footnote text"}).waitFor();await p.waitForTimeout(150);await p.keyboard.press("Control+End");await p.keyboard.insertText(" edited");
+  await p.getByRole("dialog").getByRole("button",{name:/Save|Update/}).click();await p.waitForTimeout(150);
+  await tool("Save article").click();await main.getByRole("link",{name:"Creation renamed",exact:true}).waitFor();
+  assert.equal((await stored()).body,"See Creation renamed for more.");assert.match(JSON.stringify((await stored()).body_doc),/First note שלום edited/);
+  // A deleted target keeps its words, opens nothing, and must be removed before the next save.
+  await serial(()=>q("delete from public.chapter_intro_articles where id=$1",[target.id]));
+  const gone=await p.request.get(base+"/projects/review-fixture/articles/"+target.id);assert.equal(gone.status(),404);assert.doesNotMatch(await gone.text(),/Creation|Target/);
+  await p.goto(href+id+"?mode=edit");await text.getByText("Creation renamed").waitFor();await p.waitForTimeout(600);await text.click();await p.keyboard.press("Control+End");await p.keyboard.type("!");
+  await tool("Save article").click();await p.getByText("“Creation renamed” is no longer available in this project.",{exact:false}).first().waitFor();
+  assert.equal((await stored()).body,"See Creation renamed for more.","nothing is saved");assert(await flat());await shot("reference-deleted");
+  // Commentary uses the same tools and the same check.
+  if(width>=1024){
+    await p.goto(base+"/projects/review-fixture/commentary/genesis/1");await p.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true}).waitFor();await p.waitForTimeout(800);
+    await p.getByRole("button",{name:"Open commentary for Genesis 1:1",exact:true}).click();
+    await p.getByRole("button",{name:/^Add commentary/}).filter({visible:true}).first().click();
+    const pane=p.getByRole("region",{name:"Add commentary editor"}),note=pane.getByRole("textbox",{name:"Commentary",exact:true});await note.click();await p.keyboard.type("Compare ");
+    for(const name of ["Insert article reference","Add footnote"]){const button=pane.getByRole("button",{name,exact:true});assert.equal((await button.innerText()).trim(),"");assert.equal(await button.getAttribute("title"),name);}
+    await pane.getByRole("button",{name:"Insert article reference",exact:true}).click();await p.getByRole("option",{name:/essay/}).click();
+    await serial(()=>q("update public.chapter_intro_articles set title='Essay renamed' where id=$1",[other.id]));
+    await pane.getByRole("button",{name:"Save commentary",exact:true}).click();await p.getByRole("link",{name:"Essay renamed",exact:true}).filter({visible:true}).first().waitFor();
+    const saved=await serial(()=>first("select body,body_doc from public.commentaries where project_id=$1 order by id desc limit 1",[project.id]));
+    assert.equal(saved.body,"Compare Essay renamed");assert(JSON.stringify(saved.body_doc).includes(`"articleId":${other.id}`)||JSON.stringify(saved.body_doc).includes(`"articleId": ${other.id}`));
+  }
+  assert.deepEqual(errors,[]);await c.close();
+  console.log(`${width} article references${dark?" dark":""}${rtl?" RTL":""} PASS`);
  }else if(articleTableFixture){
   // Article tables (#284): insert, move, change, paste, save, read and reopen through the real action and database.
   const href=base+"/projects/review-fixture/commentary/genesis/1/introductions/",width=Number(process.env.DRASHX_TEST_WIDTH||390),dark=process.env.DRASHX_TEST_DARK==="1",rtl=process.env.DRASHX_TEST_RTL==="1";

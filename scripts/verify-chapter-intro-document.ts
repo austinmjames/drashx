@@ -1,3 +1,5 @@
+import "./verify-article-reference-check";
+import "./verify-article-reference-print";
 import assert from "node:assert/strict";
 import { inspectIntroDocument, normalizeIntroDocument } from "../lib/chapter-intro-document";
 const input = {type:"doc",content:[
@@ -27,4 +29,11 @@ assert(normalizeIntroDocument(table(...Array.from({length:50},()=>row("tableCell
 for(const bad of [table(),table({type:"tableRow"}),table(row("tableCell","a","b"),row("tableCell","c")),table(row("tableCell",..."abcdefghi")),table(...Array.from({length:51},()=>row("tableCell","a"))),
   table({type:"tableRow",content:[{type:"tableCell",content:[{type:"bulletList",content:[{type:"listItem",content:[{type:"paragraph"}]}]}]}]}),
   JSON.stringify({type:"doc",content:[{type:"bulletList",content:[{type:"listItem",content:[{type:"paragraph"},JSON.parse(table(row("tableCell","a"))).content[0]]}]}]})])assert.equal(normalizeIntroDocument(bad),null);
+// #285: a reference to another article counts as the words it shows, and carries nothing else.
+const cites=(attrs:unknown,extra={})=>JSON.stringify({type:"doc",content:[{type:"paragraph",content:[{type:"text",text:"See "},{type:"articleReference",attrs,...extra}]}]});
+const cited=inspectIntroDocument(cites({articleId:7,label:" Creation overview ",href:"https://example.org"}));
+assert(cited.ok);assert.equal(cited.body,"See Creation overview");
+assert.deepEqual(cited.document.content![0].content![1],{type:"articleReference",attrs:{articleId:7,label:"Creation overview"}});
+assert.deepEqual(normalizeIntroDocument(JSON.stringify(cited.document))!.document,cited.document);
+for(const bad of [undefined,{},{articleId:"7",label:"a"},{articleId:0,label:"a"},{articleId:7,label:" "}])assert.equal(normalizeIntroDocument(cites(bad)),null);
 console.log("Verified chapter article headings, marks, lettered lists and validation.");
