@@ -1,0 +1,942 @@
+{
+  "schemaVersion": "0.1.0",
+  "ticket": "AUS-145",
+  "work": "Ginza Rabba / Ginzā",
+  "edition": {
+    "translator": "Mark Lidzbarski",
+    "title": "Ginzā: Der Schatz oder das grosse Buch der Mandäer",
+    "publicationYear": 1925,
+    "publishers": "Göttingen: Vandenhoeck & Ruprecht; Leipzig: J. C. Hinrichs’sche Buchhandlung",
+    "language": "de",
+    "sourceTitlePage": {
+      "scanA": 6,
+      "verifiedPrintedYear": 1925
+    },
+    "editionRightsAssessment": "Pre-1931 historical edition; US public-domain assessment based on 1925 publication. Territorial and digitization-source terms still need review.",
+    "sources": [
+      {
+        "id": "scanA",
+        "url": "https://archive.org/download/MN41563ucmf_2/MN41563ucmf_2.pdf",
+        "sha256": "efb60244341d8b715108c2a1684a5b402941ad95faf5d6f42a83933ba769fdeb",
+        "pdfPages": 655,
+        "role": "University of Chicago microform scan; title page inspected",
+        "sha1": "b94a91de78df03b79bb92fd0220a5c1acd9b0504",
+        "bytes": 19926385,
+        "publicDomainMarkEvidence": "https://commons.wikimedia.org/wiki/File:LidzbarskiGinza.pdf",
+        "publicDomainMarkMatch": "Commons SHA-1, page count and length match exactly."
+      },
+      {
+        "id": "scanB",
+        "url": "https://archive.org/download/ginza.-der-schatz-der-mandaer/Ginza.%20Der%20Schatz%20der%20Mand%C3%A4er.pdf",
+        "sha256": "b9846639255b49e1896973e7fecea462b12bb04f90c070b9082d410faaa98f09",
+        "pdfPages": 635,
+        "role": "Different physical copy (Claremont Theological Library markings), same printed text/layout; title page absent; used only for visual checking against scan A. Missing printed p23; not a standalone complete source.",
+        "bytes": 39126947
+      }
+    ],
+    "historicalSourceContext": {
+      "locator": {
+        "printedRomanPage": "XIV–XV",
+        "scanA": [
+          17,
+          18
+        ],
+        "scanB": [
+          12,
+          13
+        ]
+      },
+      "note": "Lidzbarski reports that Petermann's 1867 edition reproduced Paris manuscript 1 in the main volume and other manuscript variants in an apparatus. Lidzbarski made his translation in 1916–17, published 1925, primarily using the Paris manuscripts with Leiden readings and Nöldeke's annotated material. These are his editorial claims, not direct native verification."
+    }
+  },
+  "scope": {
+    "rightBooks": 18,
+    "leftBooks": 3,
+    "excerptCount": 21,
+    "fullTextComplete": false,
+    "nativeTextComplete": false,
+    "canonicalVerseMappingComplete": false,
+    "sourceComparison": "Two scans of same edition; not two manuscript witnesses or independent semantic reviews.",
+    "pageConvention": "One-based PDF page ordinal. Unnumbered opening leaves infer printed pagination from adjacent sequence; scan B omits printed p23; scan A repeats p584–587 at ordinals 609–612 and p604–605 at 633–634 after an intervening pair of unprinted leaves. Never use a single PDF-to-printed offset.",
+    "pageMapFile": "ginza-lidzbarski-1925-page-map.json",
+    "pageMapCount": 591,
+    "pageMapPairedCount": 590,
+    "pageMapComparisons": "OCR word-set overlap for all 590 paired pages, minimum 0.5631, median 0.9268. This provides page correspondence only, not textual or semantic accuracy.",
+    "visualAnomalies": [
+      {
+        "printedPage": 23,
+        "scanA": 44,
+        "scanB": null,
+        "verified": "A43=p22 / A44=p23 / A45=p24; B38=p22 / B39=p24; missing p23 in B"
+      },
+      {
+        "printedRange": [
+          584,
+          587
+        ],
+        "scanAFirst": [
+          605,
+          608
+        ],
+        "scanADuplicate": [
+          609,
+          612
+        ],
+        "verified": "visual repeated page headers; do not ingest duplicates; p588 at A613"
+      },
+      {
+        "printedRange": [
+          604,
+          605
+        ],
+        "scanAFirst": [
+          629,
+          630
+        ],
+        "scanADuplicate": [
+          633,
+          634
+        ],
+        "verified": "register, not body; p606 at A635"
+      }
+    ],
+    "sectionMapFile": "ginza-lidzbarski-1925-section-map.json",
+    "sectionMapCount": 145,
+    "sectionMapNote": "145 explicit numbered Stück headings in ten visibly subdivided books, every heading read in both scans. Heading-only, not a translation or canonical verse scheme. Coordinates in PDF points for the matching OCR heading, not exact text crop boundaries. Editorial opening commentary and translated body still require individual segmentation."
+  },
+  "rightsHolds": [
+    {
+      "source": "Petermann 1867 native Dextra facsimile (MDZ)",
+      "url": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10622506/manifest",
+      "status": "metadata-only; explicit NoC-NC-1.0 statement; no native text derived from scan; find permissible alternate scan or obtain appropriate review"
+    },
+    {
+      "source": "modern Mandaean English translations/reprints",
+      "status": "excluded; no text sourced from modern translations"
+    },
+    {
+      "source": "Petermann 1867 native Sinistra, Austrian National Library via Kulturpool",
+      "url": "https://kulturpool.at/objekte/53c86141-8a63-463d-ab80-24d93ec59760",
+      "status": "metadata-only; NoC-NC usage statement (138 pp); not a permitted commercial source"
+    },
+    {
+      "source": "Petermann 1867 Harvard/Princeton Google Books text volume",
+      "url": "https://books.google.com/books?id=iGQVAAAAYAAJ",
+      "status": "catalog/full-view lead; observed direct public download attempt returned HTTP 429, stopped; no scan or native text obtained"
+    },
+    {
+      "source": "Comprehensive Aramaic Lexicon",
+      "url": "https://cal.huc.edu/automated-access.html",
+      "status": "automated-access and republication restrictions; no copied corpus data, no permission request sent"
+    },
+    {
+      "source": "Norberg 1815–16",
+      "status": "historical transcription/Latin translation lead only; Lidzbarski's introduction criticizes Syriac normalization, not a substitute for a native witness"
+    }
+  ],
+  "records": [
+    {
+      "id": "ginza-lidzbarski-1925:R01:p5:l24-27",
+      "part": "right",
+      "book": 1,
+      "bookHeading": {
+        "printedPage": 3,
+        "scanA": 24,
+        "scanB": 19,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 5,
+        "scanA": 26,
+        "scanB": 21,
+        "printedGermanLines": [
+          24,
+          27
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Wer auf ihn vertraut, kommt nicht in Schande, wer seinen Namen aufrichtig preist, kommt nicht zu Falle, wer im Vertrauen auf ihn dasteht, wird nicht erniedrigt.",
+      "englishDraft": "Whoever trusts in him will not come to shame; whoever sincerely praises his name will not fall; whoever stands trusting in him will not be brought low.",
+      "editorialNote": "numbered paragraph 4; the printed note 12 attached to 'aufrichtig' discusses Kušṭā.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 5,
+        "scanA": 26,
+        "scanB": 21,
+        "printedGermanLineApprox": 1,
+        "includesInvocationWherePresent": true
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:R02:p31:l23-31",
+      "part": "right",
+      "book": 2,
+      "bookHeading": {
+        "printedPage": 31,
+        "scanA": 52,
+        "scanB": 46,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 31,
+        "scanA": 52,
+        "scanB": 46,
+        "printedGermanLines": [
+          23,
+          31
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Der Herr aller Könige sprach mit hoher Macht und gewaltiger Rede, da entstanden die Engel des Lichtes aus reinem Glanz und großem Licht, das nicht vergeht. Engel der Lobpreisung kamen empor und wurden ins Leben gerufen, für die es nicht Ende, Zahl oder Vergehen gibt. Sie sind alle voll Lobpreises und stehen da und preisen den hohen Lichtkönig, dessen Glanz reicher ist, als daß man ihn mit dem Munde schildern, und dessen Licht größer ist, als daß man es mit den Lippen aussprechen könnte. Sein Licht leuchtet und sein Glanz strahlt über alle Welten.",
+      "englishDraft": "The Lord of all kings spoke with high power and mighty speech, and the angels of light came into being from pure radiance and great light that does not pass away. Angels of praise rose up and were called into life; for them there is no end, number, or passing away. All are full of praise, standing and praising the exalted King of Light, whose radiance is too abundant to describe with the mouth and whose light is too great to express with the lips. His light shines, and his radiance gleams over all worlds.",
+      "editorialNote": "first section, numbered paragraph 4; editor's parenthetical cross-reference (6.40) excluded.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 31,
+        "scanA": 52,
+        "scanB": 46,
+        "printedGermanLineApprox": 1,
+        "includesInvocationWherePresent": true
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:R03:p65:l24-27",
+      "part": "right",
+      "book": 3,
+      "bookHeading": {
+        "printedPage": 63,
+        "scanA": 84,
+        "scanB": 78,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 65,
+        "scanA": 86,
+        "scanB": 80,
+        "printedGermanLines": [
+          24,
+          27
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Im Namen des großen, fremden Lebens aus den Lichtwelten, des erhabenen, das über allen Werken steht. Dies ist das Mysterium und das erste Buch der lebendigen, ersten Lehre, die von jeher war.",
+      "englishDraft": "In the name of the great, otherworldly Life from the worlds of light, the exalted one who stands above all works. This is the mystery and the first book of the living, first teaching that has existed from of old.",
+      "editorialNote": "body after invocation and editor's introduction; internal 'first book' is not a new external book number.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 65,
+        "scanA": 86,
+        "scanB": 80,
+        "printedGermanLineApprox": 21,
+        "includesInvocationWherePresent": true
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:R04:p142:l17-22",
+      "part": "right",
+      "book": 4,
+      "bookHeading": {
+        "printedPage": 142,
+        "scanA": 163,
+        "scanB": 157,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 142,
+        "scanA": 163,
+        "scanB": 157,
+        "printedGermanLines": [
+          17,
+          22
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Als das erste Leben nachsann und Mandā dHaijē schuf und Mandā dHaijē Hibil-Ziwā schuf, da stand dieser tausend mal tausend Jahre vor dem Herrn der Größe und war in ihrer Mitte verborgen. Hibil-Uthra wird dereinst zu Krūn, dem großen Fleischberge, gehen und zu den drei Welten der Finsternis, den uralten, die das Schwert nicht wegrafft, das Feuer nicht verzehrt, die in den Wasserfluten nicht untergehen.",
+      "englishDraft": "When the first Life reflected and created Mandā dHaijē, and Mandā dHaijē created Hibil-Ziwā, the latter stood for a thousand times a thousand years before the Lord of Greatness and was hidden in their midst. Hibil-Uthra will one day go to Krūn, the great mountain of flesh, and to the three primordial worlds of darkness, which the sword does not sweep away, fire does not consume, and the floods do not swallow.",
+      "editorialNote": "notes 4–6 excluded from body; mythic duration, not a historical date.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 142,
+        "scanA": 163,
+        "scanB": 157,
+        "printedGermanLineApprox": 9,
+        "includesInvocationWherePresent": true
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:R05:p150:l30-36",
+      "part": "right",
+      "book": 5,
+      "bookHeading": {
+        "printedPage": 149,
+        "scanA": 170,
+        "scanB": 164,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 150,
+        "scanA": 171,
+        "scanB": 165,
+        "printedGermanLines": [
+          30,
+          36
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Dies ist das Mysterium, das Buch und das geheime Gebet. Denn das Leben hielt verborgen die Rede des Mandā dHaijē, als er vor dem Mānā und seinem Abbilde und vor dem Leben die Offenbarung äußerte, daß ein Dēw aus Siniawis, der unteren Erde der Finsternis, emporstrebte. Als Mandā dHaijē dies sagte, sprach das Leben und der Mānā und sein Abbild zu ihm: „Warum sitzest du da, du Schatzhalter und unser ältester Sohn? Auf, steig hinab, geh hin und tue, was du wünschest.“",
+      "englishDraft": "This is the mystery, the book, and the secret prayer. For Life kept hidden the speech of Mandā dHaijē when, before the Mānā and his image and before Life, he revealed that a Dēw was striving upward from Siniawis, the lower earth of darkness. When Mandā dHaijē said this, Life, the Mānā, and his image said to him: 'Why do you sit there, you keeper of the treasure and our eldest son? Rise, descend, go forth, and do what you wish.'",
+      "editorialNote": "first section; note 1 proposes 'secret teaching' instead of prayer; notes 2–3 excluded. Preserve ambiguity.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 149,
+        "scanA": 170,
+        "scanB": 164,
+        "printedGermanLineApprox": 1,
+        "includesInvocationWherePresent": true,
+        "note": "Book-level invocation on p149; actual first section translated body after editorial introduction on p150 (A171/B165)."
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:R06:p206:l14-18",
+      "part": "right",
+      "book": 6,
+      "bookHeading": {
+        "printedPage": 205,
+        "scanA": 226,
+        "scanB": 220,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 206,
+        "scanA": 227,
+        "scanB": 221,
+        "printedGermanLines": [
+          14,
+          18
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Diese meine Bücher liegen auf meinen Händen und mein Gedenkbuch auf meinen beiden Armen. Ich studiere in meinen neuen Büchern und suche Belehrung in den alten. Ich sinne, erkenne und belehre mich über Vergangenes, Gegenwärtiges und Zukünftiges.",
+      "englishDraft": "These books of mine lie on my hands, and my book of remembrance on both my arms. I study my new books and seek instruction in the old ones. I reflect, understand, and instruct myself about things past, present, and future.",
+      "editorialNote": "Dinānūkht speaker; notes 1 and 2 excluded.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 206,
+        "scanA": 227,
+        "scanB": 221,
+        "printedGermanLineApprox": 9,
+        "includesInvocationWherePresent": true
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:R07:p213:l13-15",
+      "part": "right",
+      "book": 7,
+      "bookHeading": {
+        "printedPage": 213,
+        "scanA": 234,
+        "scanB": 228,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 213,
+        "scanA": 234,
+        "scanB": 228,
+        "printedGermanLines": [
+          13,
+          15
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Dies ist die Weisheit und die Belehrungen, die Jahjā, der Sohn des Zakhriā, den wahrhaften und gläubigen Nāṣōrāern kundtat, offenbarte und mitteilte.",
+      "englishDraft": "This is the wisdom and the teachings that Jahjā, the son of Zakhriā, made known, revealed, and imparted to the truthful and faithful Nāṣōrāeans.",
+      "editorialNote": "Attribution within the text, not an assertion of historical authorship.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 213,
+        "scanA": 234,
+        "scanB": 228,
+        "printedGermanLineApprox": 11,
+        "includesInvocationWherePresent": true
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:R08:p220:l10-12",
+      "part": "right",
+      "book": 8,
+      "bookHeading": {
+        "printedPage": 220,
+        "scanA": 241,
+        "scanB": 235,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 220,
+        "scanA": 241,
+        "scanB": 235,
+        "printedGermanLines": [
+          10,
+          12
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Dies ist das Mysterium, die Schrift und die Belehrung, womit Mandā dHaijē die Männer von erprobter Gerechtigkeit und alle Stämme Adams belehrte.",
+      "englishDraft": "This is the mystery, the writing, and the teaching with which Mandā dHaijē instructed the men of proven righteousness and all the tribes of Adam.",
+      "editorialNote": "Body following prayer and separator.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 220,
+        "scanA": 241,
+        "scanB": 235,
+        "printedGermanLineApprox": 4,
+        "includesInvocationWherePresent": true
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:R09:p223:l17-20",
+      "part": "right",
+      "book": 9,
+      "bookHeading": {
+        "printedPage": 223,
+        "scanA": 244,
+        "scanB": 238,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 223,
+        "scanA": 244,
+        "scanB": 238,
+        "printedGermanLines": [
+          17,
+          20
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Dies ist das Mysterium und die Schrift und „der Umsturz der sieben Sterne“, die Mandā dHaijē auf der Erde Tibil offenbarte und lehrte. Er gab sie Hibil, Šitil und Anōš, und Hibil, Šitil und Anōš gaben sie denen, die ihren Namen lieben.",
+      "englishDraft": "This is the mystery and the writing, 'The Overthrow of the Seven Stars,' which Mandā dHaijē revealed and taught on the earth Tibil. He gave it to Hibil, Šitil, and Anōš, and Hibil, Šitil, and Anōš gave it to those who love their name.",
+      "editorialNote": "first section, note 1 gives possible alternative title construction; historical polemic in surrounding content is not presented as fact.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 223,
+        "scanA": 244,
+        "scanB": 238,
+        "printedGermanLineApprox": 1,
+        "includesInvocationWherePresent": true
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:R10:p239:l27-29",
+      "part": "right",
+      "book": 10,
+      "bookHeading": {
+        "printedPage": 239,
+        "scanA": 260,
+        "scanB": 254,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 239,
+        "scanA": 260,
+        "scanB": 254,
+        "printedGermanLines": [
+          27,
+          29
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Dies ist das Mysterium und das Buch vom Glanze, der im Pihtā lodert, das in seinem eigenen Glanze leuchtete und in seinem Lichte groß war. Jener erste Mānā weilte, schuf und wohnte darin.",
+      "englishDraft": "This is the mystery and the book of the radiance that blazes in the Pihtā, which shone with its own radiance and was great in its light. That first Mānā remained, created, and dwelt within it.",
+      "editorialNote": "editor's note 2 gives variant 'in seinem reichen Glanze'; keep body reading, retain Pihtā untranslated pending specialist review.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 239,
+        "scanA": 260,
+        "scanB": 254,
+        "printedGermanLineApprox": 20,
+        "includesInvocationWherePresent": true
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:R11:p251:l10-13",
+      "part": "right",
+      "book": 11,
+      "bookHeading": {
+        "printedPage": 250,
+        "scanA": 271,
+        "scanB": 265,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 251,
+        "scanA": 272,
+        "scanB": 266,
+        "printedGermanLines": [
+          10,
+          13
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Das Leben schuf eine Škīnā, und Glanz ging im hehren Äther auf. Dies ist das Mysterium und das Buch des großen Anōš, des Sohnes des großen Šitil, des Sohnes des großen Adam, des Sohnes der gewaltigen Uthras der Herrlichkeit.",
+      "englishDraft": "Life created a Škīnā, and radiance rose in the sublime ether. This is the mystery and book of the great Anōš, son of the great Šitil, son of the great Adam, son of the mighty Uthras of glory.",
+      "editorialNote": "note 1 suggests final relationship refers to Anōš rather than Adam; syntax not silently resolved.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 251,
+        "scanA": 272,
+        "scanB": 266,
+        "printedGermanLineApprox": 6,
+        "includesInvocationWherePresent": true
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:R12:p269:l12-16",
+      "part": "right",
+      "book": 12,
+      "bookHeading": {
+        "printedPage": 269,
+        "scanA": 290,
+        "scanB": 284,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 269,
+        "scanA": 290,
+        "scanB": 284,
+        "printedGermanLines": [
+          12,
+          16
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Am Orte reichen Glanzes sitze ich. Ich stelle Betrachtungen an und spreche, ich schaue und sehe diese Welt, den Himmel und die Erde, die Sonne, den Mond und die Sterne des Hochstehens und des Niederganges des Himmels, das Licht, in dem ich stehe, und die Kraft, in der sie stehen. Mit wessen Kraft stehen sie da, mit wessen Licht leuchten sie?",
+      "englishDraft": "I sit in a place of abundant radiance. I reflect and speak; I look and see this world, heaven and earth, the sun, the moon, and the stars of the height and descent of heaven, the light in which I stand, and the power in which they stand. By whose power do they stand there, and with whose light do they shine?",
+      "editorialNote": "first section; no cosmological harmonization or scientific claims.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 269,
+        "scanA": 290,
+        "scanB": 284,
+        "printedGermanLineApprox": 1,
+        "includesInvocationWherePresent": true
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:R13:p283:l4-5",
+      "part": "right",
+      "book": 13,
+      "bookHeading": {
+        "printedPage": 283,
+        "scanA": 304,
+        "scanB": 298,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 283,
+        "scanA": 304,
+        "scanB": 298,
+        "printedGermanLines": [
+          4,
+          5
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Im Namen des großen Lebens werde mein Name NN und der meiner Gattin NN jenseits am großen Orte im Hause der Vollendung aufgerichtet.",
+      "englishDraft": "In the name of the great Life, may my name, NN, and that of my wife, NN, be established beyond, at the great place in the house of perfection.",
+      "editorialNote": "opening invocation; NN is a literal placeholder, not a supplied name.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 283,
+        "scanA": 304,
+        "scanB": 298,
+        "printedGermanLineApprox": 4,
+        "includesInvocationWherePresent": true
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:R14:p288:l16-19",
+      "part": "right",
+      "book": 14,
+      "bookHeading": {
+        "printedPage": 288,
+        "scanA": 309,
+        "scanB": 303,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 288,
+        "scanA": 309,
+        "scanB": 303,
+        "printedGermanLines": [
+          16,
+          19
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Dies ist das Mysterium und das Buch vom großen Nbaṭ, der hervorkam, aufleuchtete, aufblühte und gewaltig wurde. Vor ihm kamen Uthras hervor. Bei der ersten Hervorrufung sprach und rief er hervor achthundert Uthras mit einer Hervorrufung.",
+      "englishDraft": "This is the mystery and the book of the great Nbaṭ, who came forth, shone, blossomed, and became mighty. Before him Uthras came forth. At the first calling-forth, he spoke and called forth eight hundred Uthras in one calling-forth.",
+      "editorialNote": "'Vor ihm' not disambiguated as temporal or spatial; number as printed.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 288,
+        "scanA": 309,
+        "scanB": 303,
+        "printedGermanLineApprox": 15,
+        "includesInvocationWherePresent": true
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:R15:p295:l15-24",
+      "part": "right",
+      "book": 15,
+      "bookHeading": {
+        "printedPage": 295,
+        "scanA": 316,
+        "scanB": 310,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 295,
+        "scanA": 316,
+        "scanB": 310,
+        "printedGermanLines": [
+          15,
+          24
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Ich bin ein Wort, ein Sohn von Worten,\nder ich im Namen des Jāwar hierher gekommen bin.\nDas große (Leben) rief, beauftragte und rüstete mich,\nmich Anōš, den großen Uthra, den Sohn Gewaltiger.\nEs rief, beauftragte und rüstete mich,\nes schuf mir Helfer.\nDie Helfer, die es mir schuf,\nwaren sanfte, feste Uthras.\nEs sandte mich aus, das Zeitalter zu behüten,\ndie Schlummernden aus ihrem Schlafe aufzurütteln und aufzurichten.",
+      "englishDraft": "I am a word, a son of words,\nwho has come here in the name of Jāwar.\nThe great (Life) called, commissioned, and equipped me,\nme, Anōš, the great Uthra, son of mighty ones.\nIt called, commissioned, and equipped me;\nit created helpers for me.\nThe helpers it created for me\nwere gentle, steadfast Uthras.\nIt sent me out to guard the age,\nto rouse those who slumber from their sleep and raise them up.",
+      "editorialNote": "first section; editor's parenthetical Life retained; notes 1 and 2 separately located; broken typographic line at 'aufzurichten' joined.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 295,
+        "scanA": 316,
+        "scanB": 310,
+        "printedGermanLineApprox": 13,
+        "includesInvocationWherePresent": true
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:R16:p380:l16-23",
+      "part": "right",
+      "book": 16,
+      "bookHeading": {
+        "printedPage": 380,
+        "scanA": 401,
+        "scanB": 395,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 380,
+        "scanA": 401,
+        "scanB": 395,
+        "printedGermanLines": [
+          16,
+          23
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Der Hüter des reinen Tarwān bin ich,\nder Sohn des großen Nbaṭ.\nIch bin der Sohn des großen Nbaṭ,\naus den beiden reinen Bergen kam ich.\nMan bekleidete mich mit reinen Gewändern,\ndie aus den 360 oberen Jordanen der Lichterde geschaffen wurden.\nMeine Gestalt ist die Gestalt des Jāwar-Ziwā,\ndie aus dem verborgenen Orte geschaffen wurde.",
+      "englishDraft": "I am the guardian of pure Tarwān,\nthe son of the great Nbaṭ.\nI am the son of the great Nbaṭ;\nfrom the two pure mountains I came.\nThey clothed me in pure garments\nthat were created from the 360 upper Jordans of the earth of light.\nMy form is the form of Jāwar-Ziwā,\nwhich was created from the hidden place.",
+      "editorialNote": "first section; poetic repetition and 360 preserved; not geographical Jordan river count.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 380,
+        "scanA": 401,
+        "scanB": 395,
+        "printedGermanLineApprox": 16,
+        "includesInvocationWherePresent": true
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:R17:p399:l14-20",
+      "part": "right",
+      "book": 17,
+      "bookHeading": {
+        "printedPage": 399,
+        "scanA": 420,
+        "scanB": 414,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 399,
+        "scanA": 420,
+        "scanB": 414,
+        "printedGermanLines": [
+          14,
+          20
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Jenseits, jenseits stehe ich da\nmit den Worten des großen, gewaltigen Mānā,\naus dem sieben Leuchten entstanden.\n\nJenseits, jenseits stehe ich da,\nich und die Helfer, die mit mir entstanden sind.\nIch glänze im Gewande des großen (Lebens),\nich leuchte in der Macht des gewaltigen (Lebens).",
+      "englishDraft": "Beyond, beyond I stand there\nwith the words of the great, mighty Mānā,\nfrom whom seven lights came into being.\n\nBeyond, beyond I stand there,\nI and the helpers who came into being with me.\nI gleam in the robe of the great (Life),\nI shine in the power of the mighty (Life).",
+      "editorialNote": "first section; retain supplied parenthetical Life; note 1 excluded.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 399,
+        "scanA": 420,
+        "scanB": 414,
+        "printedGermanLineApprox": 13,
+        "includesInvocationWherePresent": true
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:R18:p408:l7-8",
+      "part": "right",
+      "book": 18,
+      "bookHeading": {
+        "printedPage": 407,
+        "scanA": 428,
+        "scanB": 422,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 408,
+        "scanA": 429,
+        "scanB": 423,
+        "printedGermanLines": [
+          7,
+          8
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Alsdann wurden Maß und Zahl dieser Welt verliehen. Von dem Tage, da Adam geschaffen wurde, bis zum Ende der Welten sind es 480000 Jahre.",
+      "englishDraft": "Then measure and number were bestowed on this world. From the day when Adam was created until the end of the worlds there are 480,000 years.",
+      "editorialNote": "mythic world-duration as asserted by the text, never calendar conversion or historical timeline data.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 407,
+        "scanA": 428,
+        "scanB": 422,
+        "printedGermanLineApprox": 25,
+        "includesInvocationWherePresent": true
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:L01:p424:l1-8",
+      "part": "left",
+      "book": 1,
+      "bookHeading": {
+        "printedPage": 423,
+        "scanA": 444,
+        "scanB": 438,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 424,
+        "scanA": 445,
+        "scanB": 439,
+        "printedGermanLines": [
+          1,
+          8
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Wer sind die Berge, die nicht wanken,\nund die Wasserhöhen, die sich nicht verändern,\ndie nicht bebten, nicht erbebten,\nund deren Körper nicht in seinem Gewande erbebte?\nDas große Leben ist Berge, die nicht wanken,\nund Wasserhöhen, die sich nicht verändern,\ndas nicht bebte, nicht erbebte,\nund dessen Körper nicht in seinem Gewande erbebte.",
+      "englishDraft": "Who are the mountains that do not sway,\nand the heights of water that do not change,\nthat did not shake or tremble,\nand whose body did not tremble in its garment?\nThe great Life is mountains that do not sway,\nand heights of water that do not change,\nwhich did not shake or tremble,\nand whose body did not tremble in its garment.",
+      "editorialNote": "first section; literal 'heights of water' needs specialist review; note 1 explains living water.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 423,
+        "scanA": 444,
+        "scanB": 438,
+        "printedGermanLineApprox": 13,
+        "includesInvocationWherePresent": true,
+        "note": "Book-level invocation p423; first section body begins p424 after a separate editorial synopsis."
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:L02:p454:l12-19",
+      "part": "left",
+      "book": 2,
+      "bookHeading": {
+        "printedPage": 453,
+        "scanA": 474,
+        "scanB": 468,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 454,
+        "scanA": 475,
+        "scanB": 469,
+        "printedGermanLines": [
+          12,
+          19
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Ein Mānā bin ich des großen Lebens,\nein Mānā bin ich des gewaltigen Lebens,\nein Mānā bin ich des großen Lebens.\nWer hat mich in der Tibil wohnen lassen?\nIn der Tibil hat wer mich wohnen lassen,\nwer mich in den körperlichen Rumpf geworfen?\nWer hat in den körperlichen Rumpf mich geworfen,\nder ohne Hände und Füße ist?",
+      "englishDraft": "I am a Mānā of the great Life,\nI am a Mānā of the mighty Life,\nI am a Mānā of the great Life.\nWho has made me dwell in Tibil?\nWho has made me dwell in Tibil,\nwho cast me into the bodily trunk?\nWho cast me into the bodily trunk\nthat has no hands or feet?",
+      "editorialNote": "first section; refrain repeated as printed; 'bodily trunk' intentionally not collapsed into soul.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 453,
+        "scanA": 474,
+        "scanB": 468,
+        "printedGermanLineApprox": 29,
+        "includesInvocationWherePresent": true,
+        "note": "Book-level invocation p453 continued p454; first section body on p454."
+      }
+    },
+    {
+      "id": "ginza-lidzbarski-1925:L03:p506:l7-16",
+      "part": "left",
+      "book": 3,
+      "bookHeading": {
+        "printedPage": 505,
+        "scanA": 526,
+        "scanB": 520,
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "excerptLocator": {
+        "printedPage": 506,
+        "scanA": 527,
+        "scanB": 521,
+        "printedGermanLines": [
+          7,
+          16
+        ],
+        "pageNumberKind": "printed_number_or_inferred_unnumbered_opening"
+      },
+      "germanExcerpt": "Wegen des Körpers Adams\nkam die Seele aus dem Hause des großen Lebens.\nAus dem Hause des großen Lebens kam die Seele,\nund die drei Uthras kamen mit ihr.\nMit ihr kamen die drei Uthras\nund stellten sie außerhalb des Körpers hin.\nAußerhalb des Körpers stellten sie sie hin;\nsie wollen sie in den Körper einführen, doch sie tritt nicht ein.\nSie wollen sie in den Körper einführen, doch sie tritt nicht ein,\nsie weint, jammert und ergießt sich (in Tränen):",
+      "englishDraft": "For the sake of Adam's body\nthe soul came from the house of the great Life.\nFrom the house of the great Life came the soul,\nand the three Uthras came with her.\nWith her came the three Uthras\nand placed her outside the body.\nOutside the body they placed her;\nthey wish to bring her into the body, but she does not enter.\nThey wish to bring her into the body, but she does not enter;\nshe weeps, laments, and pours herself out (in tears):",
+      "editorialNote": "first section; excerpt ends at colon before speech (not a lacuna); parenthetical 'in tears' is editor's supplied wording.",
+      "nativeText": null,
+      "translationMethod": "independent English rendering of 1925 German intermediary",
+      "textKind": "translated_text_or_invocation",
+      "bothScansVisuallyChecked": true,
+      "independentReviewComplete": false,
+      "ingestApproved": false,
+      "verseNumber": null,
+      "firstTranslatedText": {
+        "printedPage": 505,
+        "scanA": 526,
+        "scanB": 520,
+        "printedGermanLineApprox": 12,
+        "includesInvocationWherePresent": true,
+        "note": "Book-level invocation and refrain p505; first section starts p505 and continues p506."
+      }
+    }
+  ],
+  "ingestApproved": false
+}
