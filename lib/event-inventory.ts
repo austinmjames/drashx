@@ -39,7 +39,9 @@ export function eventInventoryIssues({ sources, events }: EventInventory, verse:
     seen.add(event.id);
     if ((event.tradition !== null && !EVENT_TRADITIONS.includes(event.tradition)) || !EVENT_DATINGS.includes(event.dating)) say("unknown tradition or dating");
     if (event.tradition === null && (!event.id.startsWith("event:world-") || event.dating === "traditional" || event.theology || event.beforeCreation || event.hebrewYear !== undefined || event.reckoning || event.refs.length || !event.evidence.every(item => "source" in item && item.kind === "factual-summary" && filled(item.locator)))) say("world history requires neutral, source-located factual evidence");
-    if (event.tradition !== null && event.evidence.some(item => "source" in item && item.kind === "factual-summary")) say("faith inventory requires original quoted evidence");
+    // Supplement older editions with independently located, original factual summaries. A faith event must still cite original quoted evidence.
+    if (event.tradition !== null && !event.evidence.some(item => "verse" in item || item.kind !== "factual-summary")) say("faith inventory requires original quoted evidence");
+    if (event.evidence.some(item => "source" in item && (item.kind === "factual-summary" ? !filled(item.locator) || sources[item.source]?.license !== "Original DrashX factual summary; linked source not reproduced" : item.kind !== undefined || sources[item.source]?.license === "Original DrashX factual summary; linked source not reproduced"))) say("invalid factual summary provenance");
     if (!filled(event.title) || !filled(event.description) || (event.place !== null && !filled(event.place))) say("missing text");
     if (event.detail !== undefined && !fuller(event.detail)) say("needs two or three sentences");
     if (event.tags !== undefined) {

@@ -72,7 +72,7 @@ try{
   await page.getByRole("heading",{name:"Private notebooks",exact:true}).waitFor();
   await page.getByText("Only you can access these notes in DrashX.",{exact:false}).waitFor();
   // A notebook is named and nothing else (AUS-300).
-  const box="Historical research "+width,dialog=page.getByRole("dialog"),shelf=page.getByRole("list",{name:"Notebooks",exact:true}),choose=async(where,name)=>{await where.getByRole("combobox",{name:"Notebook",exact:true}).click();await where.page().getByRole("option",{name,exact:true}).click();};
+  const box="Historical research "+width,dialog=page.getByRole("dialog"),shelf=page.getByRole("list",{name:"Notebooks",exact:true}),choose=async(where,name)=>{await where.getByRole("combobox",{name:"Notebook",exact:true}).click();await page.getByRole("option",{name,exact:true}).click();};
   await page.getByRole("button",{name:"New notebook",exact:true}).click();assert.deepEqual(await dialog.locator("label").allInnerTexts(),["Name","Description (optional)"]);
   await dialog.getByLabel("Name",{exact:true}).fill("My notes");await dialog.getByRole("button",{name:"Create notebook"}).click();await dialog.getByText("You already have a notebook with this name.").waitFor();
   await dialog.getByLabel("Name",{exact:true}).fill(box);await page.keyboard.press("Enter");await shelf.getByRole("link",{name:new RegExp(box+".*0 notes")}).waitFor();
