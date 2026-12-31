@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Skeletons instead of the "Opening page…" pill
+AUS-312: when a page or a tab takes longer than 150 ms, its shape is drawn in place of the old content. The pill at the top and the small spinner inside tabs are gone. It covers every link and script that changes page, through Next's `instrumentation-client.ts` navigation hook. The header, rail and bottom bar stay in use, the old page stays underneath (drafts and scroll position survive), and a quick page shows nothing extra. Saved marks, saved passages and word references also show rows instead of "Loading…" text. No migration or flag.
+
 ### Independent source audit for later timeline additions
 AUS-237: independently checked all 392 original book quotations for the 230 newly added events, corrected identified date and description discrepancies, and introduced separately located original factual summaries as supplementary evidence. See `docs/qa/aus-237-later-history-source-review.md`. Local only; release pending.
 

@@ -526,9 +526,9 @@ if(railStreamFixture){
    const target=document.querySelector(selector);if(!target)throw Error("missing target "+selector);
    const measure=()=>{
     const el=document.querySelector(selector);if(!el||window.__probe.start===null)return;
-    const globalPill=document.querySelector('[data-dx-route-feedback] [role=status]')?.textContent?.includes('Opening page…');
+    const globalPill=!!document.querySelector('[data-dx-route-skeleton=page]');
     if(globalPill)window.__probe.globalPill=true;
-    if(el.querySelector("[data-dx-inline-route-feedback]")&&window.__probe.spinner===null)window.__probe.spinner=performance.now()-window.__probe.start;
+    if(document.querySelector('[data-dx-route-skeleton=panel]')&&window.__probe.spinner===null)window.__probe.spinner=performance.now()-window.__probe.start;
     const visible=kind==="route"?el.getAttribute("aria-busy")==="true":el.closest('[aria-busy="true"]');
     if(visible&&window.__probe.feedback===null){
       window.__probe.feedback=performance.now()-window.__probe.start;
@@ -540,48 +540,75 @@ if(railStreamFixture){
    setTimeout(()=>mo.disconnect(),8000);
   },{selector,kind});
   const results=[];
+  // Every control of the header, the rail and the bottom bar stays on top of a placeholder, edge to edge.
+  const clear=async()=>assert.deepEqual(await p.evaluate(()=>[...document.querySelectorAll("header.sticky a,header.sticky button,[data-global-navigation] a,[data-global-navigation] button,[data-mobile-workspace-bar] a,[data-mobile-workspace-bar] button")].filter(el=>{
+   const r=el.getBoundingClientRect();return r.width&&r.height&&r.top>=0&&r.bottom<=innerHeight&&[r.left+2,r.right-2].some(x=>document.elementFromPoint(x,r.top+r.height/2)?.closest("[data-dx-route-skeleton]"));}).map(el=>el.getAttribute("aria-label")||el.textContent)),[]);
+  // The part a tab changes is drawn as loading: below the tabs, as wide as they are allowed to be, without covering them.
+  const tabSkeleton=async tabs=>{
+   const cover=p.locator("[data-dx-route-skeleton=panel]");await cover.waitFor();
+   const [box,row]=await Promise.all([cover.boundingBox(),tabs.boundingBox()]);
+   assert(box&&row&&box.y>=row.y+row.height-1&&box.y-row.y-row.height<4&&box.x>=0&&box.x+box.width<=width,JSON.stringify({box,row}));
+   assert.equal(await cover.locator(".animate-spin").count(),0);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await clear();
+   if(process.env.DRASHX_NAV_SHOTS)await p.screenshot({path:`${process.env.DRASHX_NAV_SHOTS}/panel-skeleton-${width}-${theme}.png`});
+  };
   await p.goto(base+"/projects/search-fixture?tab=people");const nav=p.getByRole("navigation",{name:"Project details sections"});await nav.waitFor();
   const tab=nav.getByRole("link",{name:"Settings",exact:true});
   const tabSelector='nav[aria-label="Project details sections"] a[href$="tab=settings"]';
-  await p.route("**/projects/search-fixture?tab=settings*",async r=>{if(delay)await sleep(delay);await r.continue();});
+  await p.route("**/projects/search-fixture?tab=settings*",async r=>{if(delay)await sleep(delay);await r.continue().catch(()=>{});});
   await setProbe(tabSelector,"route");const start=Date.now();
   if(mobile)await tab.tap();else{await tab.focus();await tab.press("Enter");}
   if(delay){
-   await tab.locator("[data-dx-inline-route-feedback]").waitFor();assert.equal(await tab.getAttribute("aria-busy"),"true");assert.equal(await tab.getAttribute("aria-disabled"),"true");
+   await tabSkeleton(nav);assert.equal(await tab.getAttribute("aria-busy"),"true");assert.equal(await tab.getAttribute("aria-disabled"),"true");
    assert.equal(await p.locator(".route-pending-indicator").count(),0);
    const old=nav.getByRole("link",{name:"People",exact:true});assert.equal(await old.getAttribute("aria-current"),"page");
    assert.notEqual(await tab.getAttribute("aria-current"),"page");
   }
-  await p.waitForURL(u=>u.searchParams.get("tab")==="settings");await nav.getByRole("link",{name:"Settings",exact:true}).waitFor();await p.locator("[data-dx-route-feedback]").getByText("Opening page…",{exact:true}).waitFor({state:"hidden"});
+  await p.waitForURL(u=>u.searchParams.get("tab")==="settings");await nav.getByRole("link",{name:"Settings",exact:true}).waitFor();await p.locator("[data-dx-route-skeleton]").waitFor({state:"detached"});
   const routeProbe=await p.evaluate(()=>window.__probe);
-  results.push({kind:"Project tab",feedbackMs:routeProbe.feedback,spinnerMs:routeProbe.spinner,completionMs:Date.now()-start});assert(!routeProbe.globalPill,"same-page tab never shows global page pill");if(delay){assert(routeProbe.feedback!==null&&routeProbe.feedback<=100,"Delayed project tab feedback exceeds 100ms");assert(routeProbe.spinner!==null&&routeProbe.spinner>=275,"spinner flashed before delay");assert(Date.now()-start>=1800,"Delay fixture did not exercise a slow route");}else if(routeProbe.spinner!==null)assert(routeProbe.spinner>=275);
+  results.push({kind:"Project tab",feedbackMs:routeProbe.feedback,spinnerMs:routeProbe.spinner,completionMs:Date.now()-start});assert(!routeProbe.globalPill,"same-page tab never covers the whole page");if(delay){assert(routeProbe.feedback!==null&&routeProbe.feedback<=100,"Delayed project tab feedback exceeds 100ms");assert(routeProbe.spinner!==null&&routeProbe.spinner>=140,"skeleton flashed before delay");assert(Date.now()-start>=1800,"Delay fixture did not exercise a slow route");}else if(routeProbe.spinner!==null)assert(routeProbe.spinner>=140);
   await p.unroute("**/projects/search-fixture?tab=settings*");
   await p.goto(base+"/review?project=search-fixture");
-  const modes=p.getByRole("navigation",{name:"Notification projects"}),mention=modes.getByRole("link",{name:/This project/});await mention.waitFor();
-  const href=await mention.getAttribute("href"),modeSelector='nav[aria-label="Notification projects"] a[href="'+href+'"]';
-  await p.route("**"+href+"*",async r=>{if(delay)await sleep(delay);await r.continue();});
+  const modes=p.getByRole("navigation",{name:"Notification type"}),mention=modes.getByRole("link",{name:/^Social/});await mention.waitFor();
+  const href=await mention.getAttribute("href"),modeSelector='nav[aria-label="Notification type"] a[href="'+href+'"]';
+  await p.route("**"+href+"*",async r=>{if(delay)await sleep(delay);await r.continue().catch(()=>{});});
   await setProbe(modeSelector,"route");const startMode=Date.now();
   if(mobile)await mention.tap();else{await mention.focus();await mention.press("Enter");}
-  if(delay){await mention.locator("[data-dx-inline-route-feedback]").waitFor();assert.equal(await mention.getAttribute("aria-busy"),"true");assert.notEqual(await mention.getAttribute("aria-current"),"page");}
-  await p.waitForURL(u=>u.pathname==="/review"&&u.searchParams.has("scope"));await mention.waitFor();await p.waitForFunction(()=>document.querySelector('nav[aria-label="Notification projects"] a[aria-current="page"]')?.textContent?.includes("This project"));
-  await mention.locator("[data-dx-inline-route-feedback]").waitFor({state:"hidden"});
-  const modeProbe=await p.evaluate(()=>window.__probe);assert(!modeProbe.globalPill,"Review segmented filter never shows global page pill");if(delay){assert(modeProbe.feedback!==null&&modeProbe.feedback<=100);assert(modeProbe.spinner!==null&&modeProbe.spinner>=275);}else if(modeProbe.spinner!==null)assert(modeProbe.spinner>=275);
+  if(delay){await tabSkeleton(modes);assert.equal(await mention.getAttribute("aria-busy"),"true");assert.notEqual(await mention.getAttribute("aria-current"),"page");}
+  await p.waitForURL(u=>u.pathname==="/review"&&u.searchParams.get("tab")==="social");await mention.waitFor();await p.waitForFunction(()=>document.querySelector('nav[aria-label="Notification type"] a[aria-current="page"]')?.textContent?.includes("Social"));
+  await p.locator("[data-dx-route-skeleton]").waitFor({state:"detached"});
+  const modeProbe=await p.evaluate(()=>window.__probe);assert(!modeProbe.globalPill,"Review segmented filter never covers the whole page");if(delay){assert(modeProbe.feedback!==null&&modeProbe.feedback<=100);assert(modeProbe.spinner!==null&&modeProbe.spinner>=140);}else if(modeProbe.spinner!==null)assert(modeProbe.spinner>=140);
   results.push({kind:"Review segment",feedbackMs:modeProbe.feedback,spinnerMs:modeProbe.spinner,completionMs:Date.now()-startMode});await p.unroute("**"+href+"*");
+  // A page whose own placeholder has not arrived yet: its shape is drawn over the old page, below the header and beside the rail.
+  if(delay){
+   await p.route(/\/projects(\?|$)/,async r=>{await sleep(delay);await r.continue().catch(()=>{});});
+   await p.goto(base+"/projects/search-fixture?tab=people");const back=p.getByRole("link",{name:"Back to projects"}).filter({visible:true}).first();await back.waitFor();
+   const pressed=Date.now();if(mobile)await back.tap();else await back.click();
+   const cover=p.locator("[data-dx-route-skeleton=page]");await cover.waitFor({timeout:1500});const [box,head]=await Promise.all([cover.boundingBox(),p.locator("header.sticky:visible").first().boundingBox()]);
+   assert(Math.abs(box.y-head.y-head.height)<2&&box.x>=0&&box.x+box.width<=width,JSON.stringify({box,head}));if(width===1280)assert(box.x>=56,"the rail stays in view");
+   const bar=p.locator("[data-mobile-workspace-bar]").filter({visible:true});if(await bar.count())assert(box.y+box.height<=(await bar.boundingBox()).y+1,"the bottom bar stays in view");
+   assert.equal(await cover.locator("main").count(),0);assert.equal(await p.locator("[data-dx-route-feedback] [role=status]").textContent(),"Opening page…");assert.equal(await p.locator("[data-dx-route-feedback] .animate-spin").count(),0);
+   assert(await cover.locator(".skeleton-slot").first().evaluate(el=>getComputedStyle(el).opacity==="1"),"no blank moment before the bars");
+   await clear();
+   if(process.env.DRASHX_NAV_SHOTS)await p.screenshot({path:`${process.env.DRASHX_NAV_SHOTS}/page-skeleton-${width}-${theme}.png`});
+   await p.waitForURL(u=>u.pathname==="/projects");await p.getByRole("heading",{name:"Projects",exact:true}).filter({visible:true}).waitFor();await cover.waitFor({state:"detached"});
+   results.push({kind:"New page",completionMs:Date.now()-pressed});await p.unroute(/\/projects(\?|$)/);
+  }
   await p.goto(base+"/review?project=search-fixture");
-  const sw=p.getByRole("switch",{name:"Needs attention",exact:true});
-  await sw.waitFor();assert.equal(await sw.isChecked(),false);
-  const description=p.getByText("No notifications yet.",{exact:true});const before=await description.boundingBox();assert(before);
-  await p.route("**/review?project=search-fixture&attention=1*",async r=>{if(delay)await sleep(delay);await r.continue();});
+  const sw=p.getByRole("switch",{name:"Current project only",exact:true});
+  await sw.waitFor();const was=await sw.isChecked();
+  const description=p.locator("main:visible > :last-child");const before=await description.boundingBox();assert(before);
+  await p.route(/\/review\?.*_rsc/,async r=>{if(delay)await sleep(delay);await r.continue().catch(()=>{});});
   await setProbe('[role="switch"]',"filter");const startFilter=Date.now();
   if(mobile)await sw.tap();else{await sw.focus();await sw.press("Space");}
   if(delay){
    await p.waitForFunction(()=>document.querySelector('[role="switch"]')?.closest("[aria-busy=true]"));
-   assert.equal(await sw.isChecked(),true);assert.equal(await sw.isDisabled(),false);
+   assert.equal(await sw.isChecked(),!was);assert.equal(await sw.isDisabled(),false);
    assert.equal(await p.getByRole("status").filter({hasText:"Updating notifications…"}).count(),1);
    const mid=await description.boundingBox();assert(mid);
    results.push({kind:"Review filter layout",deltaY:mid.y-before.y});assert(Math.abs(mid.y-before.y)<=1,"Pending filter feedback must not move the Review list");
   }
-  await p.waitForURL(u=>u.searchParams.get("attention")==="1");await p.waitForFunction(()=>document.querySelector('[role="switch"]')?.checked===true);
+  await p.waitForURL(u=>u.search!=="?project=search-fixture");await p.waitForFunction(was=>document.querySelector('[role="switch"]')?.checked===!was,was);
   const filterProbe=await p.evaluate(()=>window.__probe);
   results.push({kind:"Review filter",feedbackMs:filterProbe.feedback,completionMs:Date.now()-startFilter});if(delay){assert(filterProbe.feedback!==null&&filterProbe.feedback<=100,"Delayed Review filter feedback exceeds 100ms");assert(Date.now()-startFilter>=1800,"Delay fixture did not exercise a slow filter");}
   console.log(JSON.stringify({width,theme,delay,results}));
