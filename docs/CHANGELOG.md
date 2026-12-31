@@ -5,7 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## Not yet released
 
 ### A shorter profile editor
-AUS-239 (#574): the profile editor has fewer sections. Language, religion and interests are together under "About you". Everything that decides what others see is now one list in Privacy, "Show on my profile", including religion, bookstore and project titles, which used to be in other sections. Project names to choose from open only when project titles are on. Nothing about saved choices changes. No migration. Open: QA and release.
+AUS-239 (#574): the profile editor has fewer sections. Language, religion and interests are together under "About you". Everything that decides what others see is now one list in Privacy, "Show on my profile", including religion, bookstore and project titles, which used to be in other sections. Project names to choose from open only when project titles are on. Clearing a religion or tradition also ends its public choice, so one added later stays private until it is shown again; other saved choices do not change. No migration. Open: QA and release.
 
 ### Independent source audit for later timeline additions
 AUS-237: independently checked all 392 original book quotations for the 230 newly added events, corrected identified date and description discrepancies, and introduced separately located original factual summaries as supplementary evidence. See `docs/qa/aus-237-later-history-source-review.md`. Local only; release pending.

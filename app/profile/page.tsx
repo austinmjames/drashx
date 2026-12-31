@@ -143,8 +143,9 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
                 {profileSectionVisibilityFields.filter(([key])=>key!=="show_photo_public").map(([key,title])=><Switch key={key} name={key} label={title} defaultChecked={sectionVisibility[key]} grouped/>)}
               </>:bioVisibility&&<Switch name="show_bio_public" label="Bio" defaultChecked={bioVisibility.publicVisible} grouped/>}
               {bookstoreAvailable&&<Switch name="show_bookstore_public" label="Bookstore" defaultChecked={d.show_bookstore_public===true} grouped/>}
-              <Switch name="show_religion" label="Religion" defaultChecked={d.show_religion} grouped/>
-              <Switch name="show_denomination" label="Denomination or tradition" defaultChecked={d.show_denomination} grouped/>
+              <Switch name="show_religion" label="Religion" defaultChecked={!!d.religion&&d.show_religion} grouped/>
+              <Switch name="show_denomination" label="Denomination or tradition" defaultChecked={!!d.denomination&&d.show_denomination} grouped/>
+              <p className="px-2 text-xs text-fg-secondary">Clearing a religion or tradition also turns off its public visibility when you save.</p>
               {profileProjectList.length>0?<div className="group/projects grid min-w-0"><Switch name="show_projects" label="Project titles" defaultChecked={d.show_projects} grouped/>
                 <fieldset className="hidden min-w-0 px-2 ps-5 group-has-[[role=switch]:checked]/projects:grid"><legend className="text-xs text-fg-secondary">Choose up to six. Only titles are shown.</legend>
                   {profileProjectList.map(project=><label key={project.id} className={check}><input className="shrink-0" type="checkbox" name="project" value={project.id} defaultChecked={d.project_titles.includes(project.title)}/><span className="min-w-0 wrap-anywhere">{project.title}</span></label>)}
