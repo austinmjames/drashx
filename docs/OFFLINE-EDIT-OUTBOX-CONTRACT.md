@@ -113,6 +113,22 @@ for server-side validation; do not parse/render unknown payload as HTML.
   eviction: check aggregate device capacity and per-device vault count in UI,
   since browsers enforce overall storage limits.
 
+## Page
+
+`app/projects/[slug]/tools/offline` with `lib/offline-edit-session.ts` (device) and
+`lib/offline-edit-server.ts` (server). Decisions to review:
+- The page itself is private and never cached, so it must stay open while offline.
+  After a restart, waiting edits are still on the device but need a connection to
+  load the page before unlocking.
+- A device finds its vault by a SHA-256 of account and project in localStorage.
+- After 30 idle minutes, text being written is stored, the key is dropped, and open
+  chapters stay in memory only, sealed with the dropped key.
+- A refused edit pauses the vault. The person checks it against the current version
+  and either discards it or queues it again as a new operation.
+- Only 42501 counts as a refusal. An edit the database rejects for another definite
+  reason (22023, 40001) stays in flight and is retried; it can be downloaded or
+  removed with the device copy. The page validates first so this should not happen.
+
 ## Required next QA
 
 Pure queue and encryption tests plus actual Chromium IndexedDB CAS, stale

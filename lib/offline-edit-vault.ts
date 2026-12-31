@@ -70,3 +70,14 @@ export async function resealOfflineVault(open:OpenOfflineVault,scope:OutboxScope
   return await seal(boundScope,key,prior.vaultId,prior.salt,snapshot);
  }finally{clear?.fill(0);}
 }
+/** The same vault after another tab changed it: opened with the key already in memory. */
+export async function reopenOfflineVault(open:OpenOfflineVault,scope:OutboxScope,envelope:OfflineVaultEnvelope):Promise<OpenOfflineVault|null>{
+ if(!open||!keyOk(open.key)||!validOutboxScope(scope)||!validOfflineVaultEnvelope(envelope)||envelope.vaultId!==open.envelope.vaultId)return null;
+ const snapshot=structuredClone(envelope),boundScope={...scope};
+ let clear:Uint8Array|null=null;
+ try{
+  clear=new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:snapshot.iv,additionalData:aad(boundScope,snapshot.vaultId,snapshot.tag),tagLength:128},open.key,snapshot.ciphertext));
+  const box:unknown=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(clear));
+  return validOfflineOutbox(box)&&sameOutboxScope(boundScope,box.scope)?{envelope:snapshot,key:open.key,outbox:box}:null;
+ }catch{return null;}finally{clear?.fill(0);}
+}

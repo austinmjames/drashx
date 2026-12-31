@@ -72,3 +72,19 @@ export function removeOfflineVaultStorage(db:IDBDatabase,vaultId:string,expected
   }catch{resolve("unavailable");}
  });
 }
+/** Recovery for a damaged copy only: it has no version to compare, and nothing in it can be opened. */
+export function purgeCorruptOfflineVaultStorage(db:IDBDatabase,vaultId:string,confirmed:boolean):Promise<VaultStorageResult>{
+ if(!confirmed||!offlineUuid(vaultId))return Promise.resolve("invalid");
+ return new Promise(resolve=>{
+  try{
+   const tx=db.transaction(STORE,"readwrite"),store=tx.objectStore(STORE),request=store.get(vaultId);
+   let result:VaultStorageResult="stale";
+   request.onsuccess=()=>{
+    const prior:unknown=request.result;
+    if(prior===undefined||validOfflineVaultEnvelope(prior)&&prior.vaultId===vaultId)return;
+    try{store.delete(vaultId);result="removed";}catch{result="unavailable";}
+   };
+   tx.oncomplete=()=>resolve(result);tx.onabort=()=>resolve("unavailable");tx.onerror=()=>resolve("unavailable");
+  }catch{resolve("unavailable");}
+ });
+}
