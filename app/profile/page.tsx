@@ -12,7 +12,7 @@ import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
 import {loadPublicationCredit,loadProjectCreditSettings} from "@/lib/publication-credit-data";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Award, ChevronDown, Eye, Globe, Heart, Link2, LockKeyhole, PenLine, Pencil, Shield, Share2, LibraryBig } from "lucide-react";
+import { Award, ChevronDown, Globe, Heart, Link2, LockKeyhole, PenLine, Pencil, Shield, Share2, LibraryBig } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentPrivacyPublication } from "@/lib/privacy-publication";
@@ -32,7 +32,6 @@ import { TraditionFields } from "./tradition-fields";
 import { ProfileForm } from "./profile-form";
 import { siteUrl } from "@/lib/site-url";
 import { ProfileLanguageField } from "./profile-language-field";
-import { ProfilePreviewJump } from "./profile-preview-jump";
 import { profileEditorSnapshot } from "@/lib/profile-editor-revision";
 import { profileColumnUnavailable } from "@/lib/profile-publication-intent.mjs";
 
@@ -208,7 +207,6 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
             </fieldset>
           </details>
           </div>
-          <ProfilePreviewJump className={actionButtonClass("quiet")+" justify-self-start lg:hidden"}><Eye aria-hidden="true" className="size-4"/> Live preview</ProfilePreviewJump>
       </ProfileForm>}
     </main>;
 }
