@@ -4,7 +4,7 @@ import { currentUser } from "@/lib/supabase/server";
 import { normalizeStudioDocument, studioFootnotes } from "@/lib/studio-document";
 import { normalizeDocument, type DocumentKind } from "@/lib/project-tools";
 import type { CitationRecord } from "@/lib/citation-records";
-import { listRevisions, listVerseReviews, projectToolsAvailable, readProjectDocument, type ChapterReview, type RevisionItem, type VerseReview, type VerseReviews } from "@/lib/project-tools-server";
+import { listEntryRevisions, listRevisions, listVerseReviews, projectToolsAvailable, readProjectDocument, type ChapterReview, type RevisionItem, type VerseReview, type VerseReviews } from "@/lib/project-tools-server";
 import { revisionChanges, type EntryContent, type RevisionChanges } from "@/lib/revision-changes";
 import { createEditionSnapshot } from "@/lib/edition-snapshot";
 
@@ -77,15 +77,30 @@ export async function earlierRevisions(project: number, before: number, chapter:
 }
 
 type StoredRevision = { kind: RevisionItem["kind"]; entityId: number; content: EntryContent; current: EntryContent | null; seen: string | null };
+/** The other saved versions this one can be compared with. */
+export type SavedVersion = { id: number; replacedAt: string };
 /** Compares one earlier version with the current wording. `seen` names the current wording, so a restore replaces only what was shown. */
-export async function compareRevision(project: number, revision: number): Promise<{ changes?: RevisionChanges; seen?: string; error?: string }> {
+export async function compareRevision(project: number, revision: number): Promise<{ changes?: RevisionChanges; seen?: string; versions?: SavedVersion[]; error?: string }> {
   const ctx = id(revision) ? await session(project) : null;
   if (!ctx) return { error: unavailable };
   const { data, error } = await ctx.supabase.rpc("read_project_revision", { p_project: project, p_revision: revision });
   if (error) return { error: "This version could not be loaded." };
   const row = data as StoredRevision | null;
   if (!row?.current || !row.seen) return { error: "This version is no longer available." };
-  return { changes: revisionChanges(row.content, row.current), seen: row.seen };
+  // Without the list, comparing with the current wording still works.
+  const versions = (await listEntryRevisions(ctx.supabase, project, row.kind, row.entityId) ?? []).map(({ id: version, replacedAt }) => ({ id: version, replacedAt }));
+  return { changes: revisionChanges(row.content, row.current), seen: row.seen, versions };
+}
+
+/** Compares two saved versions of the same entry, the earlier one first. */
+export async function compareSavedRevisions(project: number, one: number, two: number): Promise<{ changes?: RevisionChanges; error?: string }> {
+  const ctx = id(one) && id(two) && one !== two ? await session(project) : null;
+  if (!ctx) return { error: unavailable };
+  const [earlier, later] = await Promise.all([Math.min(one, two), Math.max(one, two)].map(revision => ctx.supabase.rpc("read_project_revision", { p_project: project, p_revision: revision })));
+  if (earlier.error || later.error) return { error: "These versions could not be compared." };
+  const before = earlier.data as StoredRevision | null, after = later.data as StoredRevision | null;
+  if (!before || !after || before.kind !== after.kind || before.entityId !== after.entityId) return { error: "One of these versions is no longer available." };
+  return { changes: revisionChanges(before.content, after.content) };
 }
 
 const asDocument = (kept: EntryContent) => normalizeStudioDocument(JSON.stringify(kept.document ?? { type: "doc", content: (kept.body ?? "").split(/\n+/u).map(text => ({ type: "paragraph", ...(text ? { content: [{ type: "text", text }] } : {}) })) }));
