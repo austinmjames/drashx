@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Clearer names for screen readers
+On phones, the full-screen commentary editor keeps its name for screen readers. A new check confirms that every verse action names its passage when several chapters are open.
+
 ### Jewish history 225–1103 on the timeline (#695, AUS-237)
 Adds 58 sourced events: the Talmud academies, Roman and Visigothic laws, the Jews of Medina, the Geonim, and early Spain, France and Germany. Follows the Muslim empires batch. One ids-only migration, 20261231125000. No interface change.
 

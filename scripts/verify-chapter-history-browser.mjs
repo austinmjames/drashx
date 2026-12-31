@@ -190,4 +190,23 @@ try{
   const before=lists.length;await page.goto(history);assert.equal(lists.length,before);await c.close();
  }
  console.log("Viewers and switched-off projects have no history PASS");
+ // With several chapters on the page, every verse action says which passage it is for (#223).
+ toolsOn=true;
+ for(const width of [390,1280]){
+  const {c,page,errors}=await open(width,jewish);await page.goto(root+"/commentary/joel/3");
+  await page.locator('[data-reader-chapter][data-chapter="2"]').waitFor();await page.waitForTimeout(600);
+  const names=await page.evaluate(()=>[...document.querySelectorAll("main button,main a[href]")].filter(el=>el.checkVisibility()).map(el=>el.getAttribute("aria-label")??"").filter(name=>/verse|\d+:\d+|^(Open commentary|Edit translation|Permalink|Save passage)/i.test(name)));
+  for(const action of ["Open commentary for","Edit translation for"])for(const verse of ["Joel 2:1","Joel 3:1"])assert.equal(names.filter(name=>name===`${action} ${verse}`).length,1,`${action} ${verse}`);
+  assert.deepEqual(names.filter(name=>/^(Open commentary|Edit translation|Permalink|Save passage)/.test(name)&&!/Joel \d+:\d+/.test(name)),[],"no action without its passage");
+  assert.equal(new Set(names).size,names.length,"no two actions share a name");
+  await page.getByRole("button",{name:"Open commentary for Joel 3:2",exact:true}).click();
+  const panel=width<768?page.getByRole("dialog",{name:"Commentary",exact:true}):page.getByRole("complementary",{name:"Commentary panel"});await panel.waitFor();
+  await panel.getByRole("heading",{name:"Joel 3:2",exact:true}).waitFor();
+  await panel.getByRole("button",{name:/^Add commentary/}).first().click();
+  // The dialog keeps its name once the editor fills the phone, and the editor is described by its passage.
+  const editor=panel.getByRole("region",{name:"Add commentary editor"});await editor.waitFor();
+  assert.match(await editor.evaluate(el=>document.getElementById(el.getAttribute("aria-describedby")).textContent),/^Joel 3:2/);
+  assert.deepEqual(errors,[]);await c.close();
+ }
+ console.log("Verse actions and the commentary editor name their passage across chapters PASS");
 }finally{await browser?.close();app.kill();api.close();}
