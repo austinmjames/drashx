@@ -1,4 +1,5 @@
 import {mintMcpAuthorizationCode, parseMcpAuthorizationIntent, type RegisteredMcpClient,type McpAuthorizationIntent} from "./mcp-oauth-contract";
+import type {McpRequestLocalRegistry} from "./mcp-cimd-request-registry";
 import {mintMcpConsentIntent,verifyMcpConsentIntent,validMcpConsentPost,mcpConsentRedirect,type ConsentSession,type McpConsentClaims} from "./mcp-consent-intent";
 
 /** Unmounted adapters; production wiring must verify getUser/getClaims and
@@ -7,6 +8,8 @@ import {mintMcpConsentIntent,verifyMcpConsentIntent,validMcpConsentPost,mcpConse
  * No cookie, provider, route, database credential or signing key is configured. */
 export type McpConsentDependencies={
  clients:readonly RegisteredMcpClient[];
+ /** Optional unmounted synthetic request resolver; production bindings never supply one. */
+ requestRegistry?:McpRequestLocalRegistry;
  key:Uint8Array;
  origin:string;
  issuer:string;
@@ -21,6 +24,7 @@ export type ConsentReview={token:string;clientLabel:string;clientHostname?:strin
 const maxForm=24_576;
 const plain=(status:number)=>new Response(null,{status,headers:{"Cache-Control":"no-store","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff"}});
 const now=(deps:McpConsentDependencies)=>deps.now?.()??Date.now();
+const sameSession=(a:ConsentSession,b:ConsentSession|null)=>!!b&&a.actorId===b.actorId&&a.sessionId===b.sessionId;
 
 /** The trusted web entry point must render this preview for an already
  * verified authenticated user and an explicit selected project, with an
@@ -29,6 +33,11 @@ export async function prepareMcpConsentReview(params:URLSearchParams,projectId:n
  try{
   if(!await deps.reserve("authorize"))return null;
   const session=await deps.currentSession();if(!session)return null;
+  if(deps.requestRegistry){
+   const resolved=await deps.requestRegistry.authorization(params,()=>now(deps));
+   if(!resolved||!sameSession(session,await deps.currentSession()))return null;
+   return await registerMcpReviewedRequest(resolved.request,projectId,session,{...deps,clients:resolved.clients});
+  }
   const request=parseMcpAuthorizationIntent(params,deps.clients,now(deps));if(!request)return null;
   return await registerMcpReviewedRequest(request,projectId,session,deps);
  }catch{return null;}
@@ -73,7 +82,9 @@ export async function handleMcpConsentDecision(request:Request,deps:McpConsentDe
   if(!await deps.reserve("consent"))return plain(429);
   const form=await readDecision(request);if(!form)return plain(400);
   const session=await deps.currentSession();if(!session)return plain(403);
-  const verified=verifyMcpConsentIntent(form.token,session,deps.clients,deps.key,now(deps));if(!verified)return plain(403);
+  const resolved=deps.requestRegistry?await deps.requestRegistry.consent(form.token,session,deps.key,()=>now(deps)):null;
+  if(deps.requestRegistry&&(!resolved||!sameSession(session,await deps.currentSession())))return plain(403);
+  const verified=verifyMcpConsentIntent(form.token,session,resolved?.clients??deps.clients,deps.key,now(deps));if(!verified)return plain(403);
   // Validate the fixed callback/issuer before consuming the receipt.
   if(form.decision==="deny"){
    const response=mcpConsentRedirect(verified,{denied:true},deps.issuer,deps.origin+"/oauth");

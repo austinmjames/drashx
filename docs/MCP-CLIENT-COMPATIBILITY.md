@@ -104,6 +104,23 @@ client hostname. Any byte change is a conservative operator review hold,
 not automatic registry mutation. The transport is not connected to the
 production composition; no route handles actual metadata clients.
 
+The synthetic-only request registry now resolves one exact reviewed URL
+per request, through an explicitly injected transport with no default network
+implementation. Local policy is preflight only: authorize validates the
+callback/scope/PKCE shape and verified session, selection/consent validates
+the original session-bound domain-separated HMAC and expiry, and token
+exchange/rotation validates the bounded form, audience and opaque/PKCE
+syntax before any transport. Each endpoint reserves its existing budget
+first. Only the selected client remains in the resulting per-request registry.
+A fresh matching digest is required after transport; a cached,
+expired, noncacheable, changed or unavailable response is refused without
+fallback, automatic policy mutation or issuance. Interactive handlers
+recheck session and intent at the point of use. The production bindings
+still explicitly refuse URL registry entries and never supply the resolver.
+This proves the synthetic request-local orchestration only; a per-request
+HTTP composition with exact callback guards, native concurrency and real
+provider behavior remains separate. Noncacheable document support remains held.
+
 No current mounted OAuth runtime consumes this candidate or advertises
 `client_id_metadata_document_supported`. Before enabling:
 

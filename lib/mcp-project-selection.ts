@@ -31,13 +31,17 @@ async function finalReview(request:McpAuthorizationIntent,session:ConsentSession
 export async function beginMcpAuthorization(params:URLSearchParams,deps:SelectionDependencies):Promise<AuthorizationStep|null>{
  try{
   if(!await deps.reserve("authorize"))return null;
-  const req=parseMcpAuthorizationIntent(params,deps.clients,time(deps));
-  if(!req)return null;
+  const pinned=new URLSearchParams(params);
+  if(!(deps.requestRegistry?deps.requestRegistry.preflightAuthorization(pinned,time(deps)):parseMcpAuthorizationIntent(pinned,deps.clients,time(deps))))return null;
   const session=await deps.currentSession();if(!session)return null;
-  if(req.scopes.every(s=>s==="scripture:read"))return await finalReview(req,session,null,deps);
-  const signed=mintMcpProjectSelection(req,session,deps.clients,deps.key,time(deps));if(!signed)return null;
+  const resolved=deps.requestRegistry?await deps.requestRegistry.authorization(pinned,()=>time(deps)):null;
+  if(deps.requestRegistry&&(!resolved||!same(session,await deps.currentSession())))return null;
+  const current={...deps,clients:resolved?.clients??deps.clients};
+  const req=parseMcpAuthorizationIntent(pinned,current.clients,time(deps));if(!req)return null;
+  if(req.scopes.every(s=>s==="scripture:read"))return await finalReview(req,session,null,current);
+  const signed=mintMcpProjectSelection(req,session,current.clients,deps.key,time(deps));if(!signed)return null;
   const page=await deps.listProjects(req.scopes,null,pageSize);
-  return page?selection(signed.token,signed.claims,page):null;
+  return page&&same(session,await deps.currentSession())&&verifyMcpProjectSelection(signed.token,session,current.clients,deps.key,time(deps))?selection(signed.token,signed.claims,page):null;
  }catch{return null;}
 }
 function positive(value:string|null):number|null{
@@ -58,20 +62,25 @@ export async function handleMcpProjectSelection(request:Request,deps:SelectionDe
   if(!token||!(decision==="continue"||decision==="more"||decision==="cancel"||decision==="first"))return refusal(400);
   const allowed=decision==="continue"?["selection","decision","project"]:decision==="more"?["selection","decision","after"]:["selection","decision"];
   if([...form.keys()].length!==allowed.length||allowed.some(k=>form.getAll(k).length!==1))return refusal(400);
+  const id=decision==="continue"||decision==="more"?positive(form.get(decision==="continue"?"project":"after")):null;
+  if((decision==="continue"||decision==="more")&&id===null)return refusal(400);
   const session=await deps.currentSession();if(!session)return refusal(403);
-  const claims=verifyMcpProjectSelection(token,session,deps.clients,deps.key,time(deps));if(!claims)return refusal(403);
+  const resolved=deps.requestRegistry?await deps.requestRegistry.selection(token,session,deps.key,()=>time(deps)):null;
+  if(deps.requestRegistry&&(!resolved||!same(session,await deps.currentSession())))return refusal(403);
+  const current={...deps,clients:resolved?.clients??deps.clients};
+  const claims=verifyMcpProjectSelection(token,session,current.clients,deps.key,time(deps));if(!claims)return refusal(403);
   if(decision==="cancel")return mcpSelectionDeniedRedirect(claims,deps.issuer,deps.origin+"/oauth")??refusal(403);
   if(decision==="first"){
    const page=await deps.listProjects(claims.request.scopes,null,pageSize);
-   return page?selection(token,claims,page):refusal(403);
+   return page&&same(session,await deps.currentSession())&&verifyMcpProjectSelection(token,session,current.clients,deps.key,time(deps))?selection(token,claims,page):refusal(403);
   }
-  const id=positive(form.get(decision==="continue"?"project":"after"));if(id===null)return refusal(400);
+  if(id===null)return refusal(400);
   if(decision==="more"){
    const page=await deps.listProjects(claims.request.scopes,id,pageSize);
-   return page?selection(token,claims,page,id):refusal(403);
+   return page&&same(session,await deps.currentSession())&&verifyMcpProjectSelection(token,session,current.clients,deps.key,time(deps))?selection(token,claims,page,id):refusal(403);
   }
   const project=await deps.readProject(id,claims.request.scopes);
   if(!project||project.id!==id)return refusal(403);
-  return await finalReview(claims.request,session,project,deps)??refusal(403);
+  return await finalReview(claims.request,session,project,current)??refusal(403);
  }catch{return refusal(503);}
 }

@@ -1,3 +1,4 @@
+import type {McpRequestLocalRegistry} from "./mcp-cimd-request-registry";
 import { hashMcpOpaque, mcpPkceChallenge, mintMcpRefreshToken, mintMcpResourceToken, MCP_SCOPES, resolveMcpRegistryClient,mcpIdentity,type McpClientIdentity,type RegisteredMcpClient } from "./mcp-oauth-contract";
 import { MCP_ENDPOINT } from "./mcp-request-handler";
 
@@ -7,6 +8,7 @@ export type TokenRotation=McpClientIdentity & {refreshHash:string;resource:strin
 export type McpTokenDependencies={
  origin:string;
  clients:readonly RegisteredMcpClient[];
+ requestRegistry?:McpRequestLocalRegistry;
  now?:()=>number;
  reserve:()=>Promise<boolean>;
  exchange:(input:TokenExchange)=>Promise<unknown>;
@@ -53,19 +55,27 @@ export async function handleMcpTokenRequest(request:Request,deps:McpTokenDepende
    grant==="refresh_token"?["grant_type","client_id","refresh_token","resource"]:null;
   if(!required)return error("unsupported_grant_type");
   if([...p.keys()].length!==required.length||required.some(k=>p.getAll(k).length!==1))return error("invalid_request");
-  const client=resolveMcpRegistryClient(p.get("client_id")!,deps.clients,deps.now?.()??Date.now()),resource=p.get("resource")!;
-  if(!client)return error("invalid_client",401);
+  const id=p.get("client_id")!,resource=p.get("resource")!,clock=()=>deps.now?.()??Date.now();
+  // Reject malformed opaque credentials and wrong audience before any CIMD
+  // resolution. The resolver checks the exact locally reviewed callback.
+  const codeGrant=grant==="authorization_code";
+  const codeHash=codeGrant?hashMcpOpaque("dxcode_",p.get("code")):null;
+  const redirectUri=codeGrant?p.get("redirect_uri")!:null;
+  const verifiedChallenge=codeGrant?mcpPkceChallenge(p.get("code_verifier")):null;
+  const refreshHash=!codeGrant?hashMcpOpaque("dxrefresh_",p.get("refresh_token")):null;
+  const staticClient=deps.requestRegistry?null:resolveMcpRegistryClient(id,deps.clients,clock());
+  if(!deps.requestRegistry&&!staticClient)return error("invalid_client",401);
   if(resource!==MCP_ENDPOINT)return error("invalid_target");
-  const identity=mcpIdentity(client), access=mintMcpResourceToken(),refresh=mintMcpRefreshToken();
+  if(codeGrant?(!codeHash||!verifiedChallenge):!refreshHash)return error("invalid_grant");
+  const client=deps.requestRegistry?await deps.requestRegistry.tokenClient(id,redirectUri,clock):staticClient;
+  if(!client||client.verifiedUntil!==undefined&&client.verifiedUntil<=clock())return error("invalid_client",401);
+  if(redirectUri!==null&&!client.redirectUris.includes(redirectUri))return error("invalid_grant");
+  const identity=mcpIdentity(client),access=mintMcpResourceToken(),refresh=mintMcpRefreshToken();
   let result:unknown;
-  if(grant==="authorization_code"){
-   const codeHash=hashMcpOpaque("dxcode_",p.get("code")),redirectUri=p.get("redirect_uri")!,verifiedChallenge=mcpPkceChallenge(p.get("code_verifier"));
-   if(!codeHash||!verifiedChallenge||!client.redirectUris.includes(redirectUri))return error("invalid_grant");
-   result=await deps.exchange({codeHash,...identity,redirectUri,resource,verifiedChallenge,accessHash:access.tokenHash,refreshHash:refresh.tokenHash});
+  if(codeGrant){
+   result=await deps.exchange({codeHash:codeHash!,...identity,redirectUri:redirectUri!,resource,verifiedChallenge:verifiedChallenge!,accessHash:access.tokenHash,refreshHash:refresh.tokenHash});
   }else{
-   const refreshHash=hashMcpOpaque("dxrefresh_",p.get("refresh_token"));
-   if(!refreshHash)return error("invalid_grant");
-   result=await deps.rotate({refreshHash,...identity,resource,newAccessHash:access.tokenHash,newRefreshHash:refresh.tokenHash});
+   result=await deps.rotate({refreshHash:refreshHash!,...identity,resource,newAccessHash:access.tokenHash,newRefreshHash:refresh.tokenHash});
   }
   if(isInvalidGrant(result))return error("invalid_grant");
   const success=issued(result,client);
