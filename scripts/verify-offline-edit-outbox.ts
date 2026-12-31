@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {emptyOfflineOutbox,queueOfflineEdit,nextOfflineSend,beginOfflineSend,offlinePayloadDigest,applyOfflineOutcome,resolveOfflineConflict,validOfflineOutbox,type OutboxChange,type OfflineEdit} from "../lib/offline-edit-outbox";
+import {emptyOfflineOutbox,queueOfflineEdit,nextOfflineSend,beginOfflineSend,offlinePayloadDigest,applyOfflineOutcome,resolveOfflineConflict,discardOfflineEdit,validOfflineOutbox,type OutboxChange,type OfflineEdit} from "../lib/offline-edit-outbox";
 import {createOfflineVault,unlockOfflineVault,resealOfflineVault,validOfflineVaultEnvelope} from "../lib/offline-edit-vault";
 async function main(){
 const scope={accountId:"27200000-0000-4000-8000-000000000001",projectId:101};
@@ -29,6 +29,7 @@ queue=unwrap(beginOfflineSend(queue,scope,id(3),true));
 assert.equal(queue.operations[0].state,"inflight");
 assert.equal(queueOfflineEdit(queue,scope,{...replacement,operationId:id(5),payload:"unsafe change"}).ok,false);
 assert.equal(beginOfflineSend(queue,scope,id(4),true).ok,false);
+assert.equal(discardOfflineEdit(queue,scope,id(3),true).ok,false);
 assert.equal(nextOfflineSend(queue,scope,true)?.operationId,id(3)); // timeout/reload retries same ID and bytes
 const hash=await offlinePayloadDigest(replacement.payload);
 const receipt={operationId:id(3),target:e.target,baseRevision:base,payloadDigest:hash,status:"conflict" as const};
@@ -52,6 +53,8 @@ queue=unwrap(beginOfflineSend(queue,scope,id(4),true));
 queue=unwrap(await applyOfflineOutcome(queue,scope,{operationId:id(4),target:second.target,baseRevision:base,payloadDigest:await offlinePayloadDigest(second.payload),status:"blocked"}));
 assert.equal(queue.operations[0].state,"blocked");assert.equal(nextOfflineSend(queue,scope,true),null);
 const paused=unwrap(queueOfflineEdit(queue,scope,{...e,operationId:id(8),target:{...e.target,draftId:id(25)}}));assert.equal(nextOfflineSend(paused,scope,true),null);
+assert.equal(discardOfflineEdit(paused,scope,id(4),false).ok,false);
+assert.equal(nextOfflineSend(unwrap(discardOfflineEdit(paused,scope,id(4),true)),scope,true)?.operationId,id(8));
 assert(!validOfflineOutbox({...queue,authToken:"not allowed"}));
 const passphrase="local synthetic vault practice phrase";
 const opened=await createOfflineVault(scope,passphrase,queue);

@@ -1,0 +1,33 @@
+import assert from "node:assert/strict";
+import {offlineApplyArgs,offlineSnapshotArgs,decodeOfflineSnapshot,decodeOfflineReceipt,offlineDeniedReceipt,decodeOfflinePayload} from "../lib/offline-edit-rpc";
+import {offlinePayloadDigest,type OfflineEdit} from "../lib/offline-edit-outbox";
+async function main(){
+ const scope={accountId:"27200000-0000-4000-8000-000000000001",projectId:10};
+ const target={kind:"commentary" as const,verseId:20,entryId:null,editionId:null,draftId:"27200000-0000-4000-8000-000000000003"};
+ const body={body:"בְּרֵאשִׁית {{fn:1}}",notes:[{sort_order:1,body:"λόγος"}],style:"note",title:"",end:null};
+ const edit:OfflineEdit={operationId:"27200000-0000-4000-8000-000000000002",target,baseRevision:"sha256:"+"a".repeat(64),payload:JSON.stringify(body),state:"inflight",createdAt:1};
+ assert.equal(offlineSnapshotArgs(scope,target)?.p_verse,20);
+ const args=offlineApplyArgs(scope,edit);assert.equal(args?.p_payload,edit.payload);assert.equal(args?.p_project,10);assert(!Object.hasOwn(args!,"accountId"));
+ assert.equal(offlineApplyArgs(scope,{...edit,state:"queued"}),null);
+ assert.equal(offlineApplyArgs(scope,{...edit,payload:JSON.stringify({...body,document:{type:"html"}})}),null);
+ assert.equal(decodeOfflinePayload("commentary",{...body,notes:[]}),null);
+ assert.equal(decodeOfflinePayload("commentary",{...body,notes:[{sort_order:1,body:"one"},{sort_order:1,body:"duplicate"}]}),null);
+ assert.equal(decodeOfflinePayload("commentary",{...body,title:" x "}),null);
+ assert.equal(decodeOfflinePayload("translation",{body:"Text",notes:[],extra:1}),null);
+ assert.deepEqual(decodeOfflineSnapshot({target,baseRevision:edit.baseRevision,content:null},target),{target,baseRevision:edit.baseRevision,content:null});
+ assert.equal(decodeOfflineSnapshot({target:{...target,verseId:21},baseRevision:edit.baseRevision,content:null},target),null);
+ const existing={...target,draftId:null,entryId:100};
+ const rich={body:"abc",notes:[],style:"note",title:null,end:null,document:{type:"doc",content:[{type:"paragraph",content:[{type:"text",text:"abc",marks:[{type:"bold"}]}]}]}};
+ assert.equal(decodeOfflineSnapshot({target:existing,baseRevision:edit.baseRevision,content:rich},existing),null);
+ const plain={...rich,document:{type:"doc",content:[{type:"paragraph",content:[{type:"text",text:"abc"}]}]}};
+ assert(decodeOfflineSnapshot({target:existing,baseRevision:edit.baseRevision,content:plain},existing));
+ const applied={operationId:edit.operationId,target,status:"applied",baseRevision:edit.baseRevision,payloadDigest:await offlinePayloadDigest(edit.payload),newRevision:"sha256:"+"b".repeat(64),resultEntryId:100};
+ assert.deepEqual(await decodeOfflineReceipt(applied,edit),applied);
+ assert.equal(await decodeOfflineReceipt({...applied,resultEntryId:null},edit),null);
+ assert.equal(await decodeOfflineReceipt({...applied,payloadDigest:edit.baseRevision},edit),null);
+ assert.equal(await decodeOfflineReceipt({...applied,target:{...target,verseId:22}},edit),null);
+ assert.equal(await offlineDeniedReceipt("NETWORK",edit),null);
+ assert.equal((await offlineDeniedReceipt("42501",edit))?.status,"blocked");
+ console.log("Offline RPC: explicit scoped arguments, exact byte digest, strict payload/receipt and denied-state handling PASS");
+}
+main().catch(error=>{console.error(error);process.exitCode=1;});

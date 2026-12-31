@@ -120,3 +120,12 @@ export function resolveOfflineConflict(box:OfflineOutbox,scope:OutboxScope,prior
   box.operations.some(x=>x.operationId===reviewed.operationId))return reject("state");
  return update(box,box.operations.map(x=>x===prior?structuredClone(reviewed):x));
 }
+
+/** Explicit user discard of a known unsent/blocked/conflicted edit. An
+ * inflight request might already have committed; resolve its receipt first. */
+export function discardOfflineEdit(box:OfflineOutbox,scope:OutboxScope,operationId:string,confirmed:boolean):OutboxChange{
+ if(!confirmed||!validOfflineOutbox(box)||!validOutboxScope(scope)||!sameOutboxScope(box.scope,scope)||!offlineUuid(operationId))return reject("invalid");
+ const prior=box.operations.find(x=>x.operationId===operationId);
+ if(!prior||prior.state==="inflight")return reject("state");
+ return update(box,box.operations.filter(x=>x!==prior));
+}

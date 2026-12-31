@@ -1,10 +1,7 @@
 # AUS-272 Phase 2 — local encrypted outbox foundation
 
 Phase 1 public offline reading already exists and remains untouched. This
-2.0 backlog slice adds local primitives only, no UI, feature activation,
-network write, database migration, background sync, provider or billing
-change. Do not wire it into production until its server protocol and UX are
-reviewed and all independent QA passes.
+2.0 backlog slice adds local primitives and a default-off, scoped server CAS/receipt migration. No UI, feature activation, hosted SQL, background sync, provider or billing change. Do not wire it into production until protected QA and owner approval. Initial support is deliberately narrower than the full future editor: private projects, an author's own plain-text commentary (including new notes and full footnote edits) and existing named standard-base translations with editable source rights. Rich commentary, editing another author, public projects, first translation edits, alternate editions, articles and expanded offline pack download remain held, not silently converted.
 
 ## Trusted-device opt-in and threat model
 
@@ -76,16 +73,36 @@ for server-side validation; do not parse/render unknown payload as HTML.
   Compare latest authorized server history side by side; explicit
   human-reviewed resolution creates a fresh operation with new baseline,
   never overwrites automatically. Blocked access does not bypass permissions.
-- The existing checked-translation save and chapter history logic can be
-  building blocks, but **there is no server outbox receipt/CAS API yet**.
-  Next slice must add a private immutable op receipt with actor/project/
-  target/base/digest uniqueness, lock/recheck current authorization and
-  atomic checked save+receipt. Repeat exact request returns exact receipt;
-  changed payload/target fails; conflict and permission denial cannot
-  overwrite or leak server data. Ensure atomicity under concurrent saves,
-  membership removal and publication changes. Do not expose service keys
-  or automate writes from the worker. Use same-origin authenticated endpoint,
-  bounded request, and explicit approved sync feature switch.
+- **Server adapter:** migration `20261231050000_offline_edit_receipts.sql`
+  adds private RLS-protected controls/receipts and public invoker wrappers
+  `offline_edit_snapshot(p_project,p_kind,p_verse,p_entry,p_edition,p_draft)`
+  and `apply_offline_edit(p_project,p_operation,p_kind,p_verse,p_entry,p_edition,p_draft,p_base,p_payload)`.
+  Snapshot returns the exact checked content+base token for an authorized
+  target, not an arbitrary client revision. For commentary, content is null
+  for a new logical draft; payload accepts only `body,notes,style,title,end`
+  (server builds exact plain text document, end canonical ID or null).
+  For existing standard named translation, payload accepts `body,notes`;
+  snapshot verifies existing named/work/edition/family settings and live
+  source rights/revision. Notes are exact `{sort_order,body}` list; no unresolved
+  footnote tokens or markup interpretation. `lib/offline-edit-rpc.ts` provides
+  strict argument/response decoders that preserve raw payload bytes.
+  Accounts must be confirmed, nonanonymous, legal current, current
+  server-derived Pro author or true owned-project grant, and actual current
+  permission. Project must be private, project-history and offline switches
+  must both be enabled. Own commentary only, add/edit permissions for new,
+  active share/other author/rich document refused. Project/membership/auth
+  locks, parent/child footnote locks, source and named edition locks,
+  current revision SHA-256 comparison and exact historical prior wording
+  precede the checked save and immutable receipt in one transaction.
+  Receipt stores only target + hashes and resulting identity (not raw payload).
+  Exact retry checks current rights and returns original receipt; altered
+  ID/payload/target or reuse of logical draft fails. Stale content returns
+  a bound conflict without writing; 42501 is confirmed permission denial
+  and pauses the vault; ambiguous errors retain inflight bytes. Preserve
+  original source and author; no publication or translation naming changes.
+  Same-origin authenticated RPC, no service key, no background worker or
+  automatic retry until app has verified current online identity and
+  persisted inflight CAS. Never treat a generic response as a commitment.
 - `lib/offline-edit-storage.ts` opens separate private IndexedDB only on
   explicit opt-in, stores ciphertext envelopes only and uses transactional
   compare-and-swap by random snapshot tag. No overwrite or deletion after a
@@ -100,8 +117,7 @@ for server-side validation; do not parse/render unknown payload as HTML.
 
 Pure queue and encryption tests plus actual Chromium IndexedDB CAS, stale
 deletion, scope isolation and cleanup. These are primitives; not a substitute
-for end-to-end protected app QA. Before UI handoff, finish server exact
-checked-save/receipt contract and synthetic rollback/concurrency tests.
+for end-to-end protected app QA. Server adapter has rollback ACL/scope/history, footnote/source/family change, exact receipt, revocation and real PG concurrent duplicate/child/stale tests. Before UI release, run full independent protected QA on the final UI candidate, including corpus and alternate-scope refusal; never claim full offline editing from this conservative initial adapter.
 Then test 320/390/1280, Safari/iOS storage and offline install/reconnect,
 sign-out and account switching, stale revision conflict/history and resolution,
 network response lost after commit, membership revoked, quota/corruption,
