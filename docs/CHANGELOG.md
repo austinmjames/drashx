@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### The chosen verse across the panes
+AUS-235, first part: with a map or timeline beside the text, choosing a verse fills every pin the verse names and marks the events that cite it, without a page change or a jump in the text. A timeline already open moves to the verse's event and is not loaded again. Pressing a place or event marks its verses in the text with a soft gray and a dot, and says so to screen readers; closing it takes the marks back. Archaeology and textual variants are not included, because no published data lists them by verse. No migration. Checked with `verify-verse-research-browser.mjs`; `docs/qa/aus-235-synced-selection.webp`.
+
 ### View menu, three panes, and commentary from two passages
 AUS-304, AUS-302: a "View" button in the reader chooses 2 panes or 3. The middle pane shows Research, Notes, Map, Timeline, a second passage or Resources, can be resized and closed, and is kept on the device; commentary always stays on the right. It needs a window of 1440 px or more; below that the menu says so and the tabs stay. A verse chosen on the map, timeline or second passage opens its commentary without moving the text. On Two passages, any verse on either side opens the open project's commentary, research and notes, as a sheet on phones; a draft waits on its verse. The paragraph signs פ and ס stay on the line of the word before them. Text typed in a passage box while a chapter loads is no longer lost. No migration. Checked with `verify-reader-panes-browser.mjs`, `verify-verse-research-browser.mjs` and `verify-hebrew-display.ts`; `docs/qa/aus-304-view-menu.webp`.
 

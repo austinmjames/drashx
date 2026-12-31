@@ -9,18 +9,24 @@ import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
 import { keptFetch, useKeptFetch } from "@/lib/kept-fetch";
 import { eventsAroundHref, type EventsAround } from "@/lib/verse-research";
-import { StudyVerses, type StudyPart } from "./study-view";
+import { StudyVerses, useStudyLink, type StudyPart } from "./study-view";
 
 /** What happened before and after one event (AUS-298). */
 export function StudyTimeline(props: StudyPart) {
-  const { found, failed, retry } = useKeptFetch<EventsAround>(eventsAroundHref(props.id));
-  if (!found) return failed ? <StatusNotice tone="error" retry={retry}>The timeline could not be loaded.</StatusNotice> : <Skeleton className="h-full w-full" />;
-  return <Events {...props} first={found} />;
+  const [anchor, setAnchor] = useState(props.id), [more, setMore] = useState<EventsAround | null>(null);
+  const { found, failed, retry } = useKeptFetch<EventsAround>(eventsAroundHref(anchor)), line = more ?? found;
+  // Beside the text, another verse moves within the events already here; only a far one loads its own.
+  if (anchor !== props.id && line && !line.events.some(event => event.id === props.id)) { setAnchor(props.id); setMore(null); }
+  if (!line) return failed ? <StatusNotice tone="error" retry={retry}>The timeline could not be loaded.</StatusNotice> : <Skeleton className="h-full w-full" />;
+  return <Events key={anchor} {...props} line={line} setLine={setMore} />;
 }
-function Events({ id, passage, shown, show, beside, first }: StudyPart & { first: EventsAround }) {
-  const [line, setLine] = useState(first), [busy, setBusy] = useState(false), box = useRef<HTMLDivElement>(null), here = useRef<HTMLLIElement>(null), added = useRef(0);
+function Events({ id, passage, shown, show, beside, onLink, line, setLine }: StudyPart & { line: EventsAround; setLine: (line: EventsAround) => void }) {
+  const [opened, setOpened] = useState<string | null>(null), [busy, setBusy] = useState(false), box = useRef<HTMLDivElement>(null), here = useRef<HTMLLIElement>(null), added = useRef(0);
   const start = passage.id.slice(0, passage.id.lastIndexOf(".") + 1);
-  useLayoutEffect(() => { if (box.current && here.current) box.current.scrollTop = here.current.offsetTop - box.current.clientHeight / 4; }, []);
+  const cited = (refs: readonly string[]) => [...new Set(refs.flatMap(ref => ref.startsWith(start) ? [Number(ref.slice(start.length))] : []))].sort((a, b) => a - b);
+  const open = line.events.find(event => event.id === opened);
+  useStudyLink(beside && open ? { name: open.title, verses: cited(open.refs) } : null, onLink);
+  useLayoutEffect(() => { if (box.current && here.current) box.current.scrollTop = here.current.offsetTop - box.current.clientHeight / 4; }, [id]);
   // Earlier events arrive above; what was being read stays put.
   useLayoutEffect(() => { if (box.current && added.current) { box.current.scrollTop += box.current.scrollHeight - added.current; added.current = 0; } }, [line]);
   async function more(side: "before" | "after") {
@@ -35,10 +41,10 @@ function Events({ id, passage, shown, show, beside, first }: StudyPart & { first
   return <div ref={box} tabIndex={0} aria-label="Events by date" role="group" className="dx-scroll relative grid h-full min-w-0 content-start gap-1 overflow-y-auto overscroll-contain focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring">
     {line.earlier && button("before", "Show earlier events")}
     <ol className="grid min-w-0 divide-y divide-border-subtle">{line.events.map(event => {
-      const verses = [...new Set(event.refs.flatMap(ref => ref.startsWith(start) ? [Number(ref.slice(start.length))] : []))].sort((a, b) => a - b), current = event.id === id;
-      return <li key={event.id} ref={current ? here : undefined} aria-current={current || undefined} className={`min-w-0 px-2 ${current ? "rounded-2xl bg-md-surface-container" : ""}`}>
-        <details open={current || undefined} className="min-w-0" onToggle={toggled => { if (!beside && toggled.currentTarget.open && verses.length && !verses.includes(shown)) show(verses[0]); }}>
-          <DisclosureSummary><span className="grid min-w-0 py-1"><span className="text-xs font-normal text-fg-secondary wrap-anywhere">{[event.date, event.basis, verses.length && !current ? "This chapter" : ""].filter(Boolean).join(" · ")}</span><span className="font-medium wrap-anywhere">{event.title}</span></span></DisclosureSummary>
+      const verses = cited(event.refs), current = event.id === id, named = verses.includes(shown);
+      return <li key={event.id} ref={current ? here : undefined} aria-current={current || undefined} className={`min-w-0 px-2 ${named ? "rounded-2xl bg-highlight-selection" : current ? "rounded-2xl bg-md-surface-container" : ""}`}>
+        <details open={current || undefined} className="min-w-0" onClick={click => { if (click.target instanceof Element && click.target.closest("summary")) setOpened(click.currentTarget.open ? null : event.id); }} onToggle={toggled => { if (!beside && toggled.currentTarget.open && verses.length && !verses.includes(shown)) show(verses[0]); }}>
+          <DisclosureSummary><span className="grid min-w-0 py-1"><span className="text-xs font-normal text-fg-secondary wrap-anywhere">{[event.date, event.basis, named ? "This verse" : verses.length && !current ? "This chapter" : ""].filter(Boolean).join(" · ")}</span><span className="font-medium wrap-anywhere">{event.title}</span></span></DisclosureSummary>
           <div className="grid min-w-0 gap-1 pb-2 text-sm leading-6 wrap-anywhere"><p>{event.text}</p>
             <StudyVerses chapter={passage.chapter} verses={verses} shown={shown} show={show} />
             {event.sources.length > 0 && <ul aria-label="Sources" className="text-xs text-fg-secondary">{event.sources.map(source => <li key={source.url + source.label}><a href={source.url} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring">{source.label}<ExternalLink aria-hidden="true" className="size-3 shrink-0" /></a></li>)}</ul>}

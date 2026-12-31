@@ -11,7 +11,9 @@ import { Skeleton } from "@/app/components/skeleton";
 /** The map or the timeline in the reader's main pane (AUS-298), opened on one place or event. */
 export type Study = { kind: "map" | "timeline"; id: string };
 export type StudyVerse = { id: string; book: string; chapter: number; verse: number; title: string };
-export type StudyPart = { id: string; passage: StudyVerse; /** In the pane beside the text, where `show` chooses the verse itself, so only a press on a verse calls it. */ beside?: boolean; /** The verse under the map or timeline. */ shown: number; show: (verse: number) => void };
+/** The verses of this chapter that belong to a place or event the reader opened. */
+export type StudyLink = { name: string; verses: readonly number[] };
+export type StudyPart = { /** Marks those verses in the text beside it. */ onLink?: (link: StudyLink | null) => void; id: string; passage: StudyVerse; /** In the pane beside the text, where `show` chooses the verse itself, so only a press on a verse calls it. */ beside?: boolean; /** The verse under the map or timeline. */ shown: number; show: (verse: number) => void };
 export const studyMap = onDemand<StudyPart>(() => import("./study-map").then(part => part.StudyMap), "The map could not be loaded.");
 export const studyTimeline = onDemand<StudyPart>(() => import("./study-timeline").then(part => part.StudyTimeline), "The timeline could not be loaded.");
 
@@ -61,6 +63,12 @@ export function StudyView({ study, passage, sheet = false, onClose }: { study: S
 /** Verses of this chapter that name a place or belong to an event; one press shows the text below. */
 export function StudyVerses({ chapter, verses, shown, show }: { chapter: number; verses: readonly number[]; shown: number; show: (verse: number) => void }) {
   return verses.length > 0 && <div role="group" aria-label="Verses" className="flex flex-wrap gap-x-1">{verses.map(verse => <button key={verse} type="button" aria-pressed={shown === verse} onClick={() => show(verse)} className={studyChipClass}>{chapter}:{verse}</button>)}</div>;
+}
+/** Tells the text which verses belong to what was opened, and takes it back when that closes. */
+export function useStudyLink(link: StudyLink | null, onLink: StudyPart["onLink"]) {
+  const tell = useEffectEvent((next: StudyLink | null) => onLink?.(next)), key = link ? `${link.name}/${link.verses.join()}` : "";
+  const send = useEffectEvent(() => tell(link));
+  useEffect(() => { if (!key) return; send(); return () => tell(null); }, [key]);
 }
 /** A 32px pill in a 44px target; gray when chosen. */
 export const studyChipClass = "relative isolate inline-flex min-h-11 min-w-11 items-center justify-center px-3 text-sm before:absolute before:inset-x-0 before:inset-y-1.5 before:-z-10 before:rounded-full before:bg-md-surface-container before:content-[''] hover:before:bg-md-surface-high aria-pressed:font-semibold aria-pressed:before:bg-fg-primary/15 focus-visible:outline-none focus-visible:before:outline-2 focus-visible:before:outline-focus-ring";

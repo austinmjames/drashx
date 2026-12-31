@@ -1,7 +1,7 @@
 "use client";
 
 import { ExternalLink, X } from "lucide-react";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { actionButtonClass } from "@/app/components/action-button";
 import { onDemand } from "@/app/components/on-demand";
 import { SelectMenu } from "@/app/components/select-menu";
@@ -14,7 +14,7 @@ import { relatedPassagesHref } from "@/lib/related-passages";
 import { chapterPlacesHref, verseResearchHref, type ChapterPlaces, type VerseResearch } from "@/lib/verse-research";
 import type { MiddleKind } from "./panel-tabs";
 import type { SecondPassageProps } from "./second-passage";
-import { studyMap, studyTimeline, type Study } from "./study-view";
+import { studyMap, studyTimeline, type Study, type StudyLink } from "./study-view";
 import type { ReaderSelection } from "./studio-shell";
 import { VerseResearchTab } from "./verse-research-tab";
 import { middleViews } from "./view-menu";
@@ -23,9 +23,9 @@ const second = onDemand<SecondPassageProps>(() => import("./second-passage").the
 const full = <Skeleton className="h-full w-full" />;
 
 /** The pane between the text and the commentary (AUS-304). It follows the chosen verse, and a verse chosen in it becomes the chosen one. */
-export function MiddlePane({ id, kind, passage, collection, notes, naming, target, onKind, onStudy, onVerse, onClose }: {
+export function MiddlePane({ id, kind, passage, collection, notes, naming, target, onKind, onStudy, onVerse, onLink, onClose }: {
   id: string; kind: MiddleKind; passage: ReaderSelection | null; collection?: RelatedCollection; /** The private notes, for those who keep them. */ notes?: ReactNode; naming: ReaderNaming;
-  /** The place or event asked for in Research. */ target: Study | null; onKind: (kind: MiddleKind) => void; onStudy: (study: Study) => void; onVerse: (passage: ReaderSelection) => void; onClose: () => void;
+  /** The place or event asked for in Research. */ target: Study | null; onKind: (kind: MiddleKind) => void; onStudy: (study: Study) => void; onVerse: (passage: ReaderSelection) => void; /** Verses that belong to the place or event opened here. */ onLink: (link: StudyLink | null) => void; onClose: () => void;
 }) {
   const label = middleViews.find(one => one.kind === kind)!.label, tall = kind === "map" || kind === "timeline" || kind === "passage";
   // A verse named on the map or timeline is also brought into view in the text.
@@ -46,26 +46,30 @@ export function MiddlePane({ id, kind, passage, collection, notes, naming, targe
     <div id={id} className={`min-h-0 min-w-0 ${tall ? "" : "dx-scroll overflow-y-auto overscroll-contain"}`}>
       {kind === "research" ? <VerseResearchTab passage={passage} collection={collection} onStudy={onStudy} />
         : kind === "notes" ? notes
-        : kind === "map" ? passage ? <MapPart passage={passage} target={target?.kind === "map" ? target.id : null} show={sibling} /> : choose
-        : kind === "timeline" ? passage ? <TimelinePart passage={passage} collection={collection} target={target?.kind === "timeline" ? target.id : null} show={sibling} /> : choose
+        : kind === "map" ? passage ? <MapPart passage={passage} target={target?.kind === "map" ? target.id : null} show={sibling} onLink={onLink} /> : choose
+        : kind === "timeline" ? passage ? <TimelinePart passage={passage} collection={collection} target={target?.kind === "timeline" ? target.id : null} show={sibling} onLink={onLink} /> : choose
         : kind === "passage" ? <second.Part naming={naming} start={passage} chosen={passage?.id} onVerse={onVerse} fallback={full} />
         : <ResourceLinks passage={passage} />}
     </div>
   </aside>;
 }
-type PartProps = { passage: ReaderSelection; target: string | null; show: (verse: number) => void };
-function MapPart({ passage, target, show }: PartProps) {
+type PartProps = { passage: ReaderSelection; target: string | null; show: (verse: number) => void; onLink: (link: StudyLink | null) => void };
+function MapPart({ passage, target, show, onLink }: PartProps) {
   const { found, failed, retry } = useKeptFetch<ChapterPlaces>(chapterPlacesHref(passage.book, passage.chapter));
   if (!found) return failed ? <StatusNotice tone="error" retry={retry}>The map could not be loaded.</StatusNotice> : full;
   if (!found.places.length) return <p className="text-sm text-fg-secondary">No places are mapped for this chapter.</p>;
-  return <studyMap.Part key={`${passage.book}/${passage.chapter}`} beside id={target ?? found.places.find(place => place.verses.includes(passage.verse))?.id ?? ""} passage={passage} shown={passage.verse} show={show} fallback={full} />;
+  return <studyMap.Part key={`${passage.book}/${passage.chapter}`} beside id={target ?? found.places.find(place => place.verses.includes(passage.verse))?.id ?? ""} passage={passage} shown={passage.verse} show={show} onLink={onLink} fallback={full} />;
 }
-function TimelinePart({ passage, collection, target, show }: PartProps & { collection?: RelatedCollection }) {
+function TimelinePart({ passage, collection, target, show, onLink }: PartProps & { collection?: RelatedCollection }) {
   const { found, failed, retry } = useKeptFetch<VerseResearch>(target ? null : verseResearchHref(passage.book, passage.chapter, passage.verse, collection));
-  if (!target && !found) return failed ? <StatusNotice tone="error" retry={retry}>The timeline could not be loaded.</StatusNotice> : full;
-  const dated = found?.events.filter(event => event.dated) ?? [], id = target ?? (dated.find(event => event.here) ?? dated[0])?.id;
+  const [last, setLast] = useState<string | undefined>(undefined);
+  const dated = found?.events.filter(event => event.dated) ?? [], next = target ?? (dated.find(event => event.here) ?? dated[0])?.id;
+  if (next && next !== last) setLast(next);
+  // While the next verse loads, the timeline stays as it is.
+  if (!target && !found && (failed || !last)) return failed ? <StatusNotice tone="error" retry={retry}>The timeline could not be loaded.</StatusNotice> : full;
+  const id = next ?? (found ? undefined : last);
   if (!id) return <p className="text-sm text-fg-secondary">No dated events are listed for this chapter.</p>;
-  return <studyTimeline.Part key={id} beside id={id} passage={passage} shown={passage.verse} show={show} fallback={full} />;
+  return <studyTimeline.Part key={`${passage.book}/${passage.chapter}`} beside id={id} passage={passage} shown={passage.verse} show={show} onLink={onLink} fallback={full} />;
 }
 /** Other tools for the chosen verse. They open in a new tab, so the text and any writing stay here. */
 function ResourceLinks({ passage }: { passage: ReaderSelection | null }) {

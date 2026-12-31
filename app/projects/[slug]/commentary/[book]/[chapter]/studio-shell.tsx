@@ -28,7 +28,7 @@ import { GuestWriting, useGuestUnsaved } from "./guest-writing";
 import type { RelatedCollection } from "@/lib/related-passage-collection";
 import { NotebookTab, useNoteDraft } from "./notebook-tab";
 import { holdVerse } from "@/lib/hold-verse";
-import { StudyView, type Study } from "./study-view";
+import { StudyView, type Study, type StudyLink } from "./study-view";
 import { PanelTabs, usePanelTab, usePanes, type MiddleKind, type PanelTab } from "./panel-tabs";
 import { MiddlePane } from "./middle-pane";
 import { ReaderViewContext, type ReaderView } from "./view-menu";
@@ -60,6 +60,8 @@ const IntroNavigation = createContext<{
 }>({ open: () => {}, chapterActions: () => ({ available: false }) });
 const FreshCommentary = createContext<Readonly<Record<string,{count?:number;attention?:VerseAttention}>>>({});
 const Selection = createContext<{ selected: ReaderSelection | null; select: (passage: ReaderSelection) => void }>({ selected: null, select: () => {} });
+/** Verses that belong to the place or event opened in the middle pane, by their full address. */
+const Linked = createContext<{ name: string; ids: ReadonlySet<string> } | null>(null);
 /** The verse whose commentary is open, for passages shown outside the reader (AUS-302). */
 export const useReaderSelection = () => useContext(Selection);
 
@@ -334,6 +336,8 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
   const [opened, setOpened] = useState<{ study: Study; verse: string; mobile: boolean } | null>(null), study = opened && opened.verse === selected?.id && opened.mobile === mobile ? opened.study : null;
   const studyReturn = useRef<{ focus: Element | null; verse: string; top?: number; y: number; sheetY: number } | null>(null);
   const [askedStudy, setAskedStudy] = useState<{ study: Study; verse: string } | null>(null);
+  const [link, setLink] = useState<StudyLink | null>(null), chapterStart = selected?.id.slice(0, selected.id.lastIndexOf(".") + 1) ?? "";
+  const linked = useMemo(() => link && { name: link.name, ids: new Set(link.verses.map(verse => chapterStart + verse)) }, [link, chapterStart]);
   function openStudy(next: Study) {
     if (apart && selected) { setAskedStudy({ study: next, verse: selected.id }); setKind(next.kind); return; }
     const card = selected && document.getElementById(selected.id);
@@ -397,14 +401,14 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
   }
 
   return (
-    <StudioProjectTitle.Provider value={projectIdentity?{selected:projectIdentity,projects:projectDirectory,resumeSlug,resumeHref}:undefined}><RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={{ open: openIntro, chapterActions }}><Selection.Provider value={{ selected, select: pair ? selectElsewhere : select }}><ReaderViewContext.Provider value={pair ? null : view}><ReaderReceipts key={(project??"guest")+":"+(receiptAccount??"guest")}>
+    <StudioProjectTitle.Provider value={projectIdentity?{selected:projectIdentity,projects:projectDirectory,resumeSlug,resumeHref}:undefined}><RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={{ open: openIntro, chapterActions }}><Selection.Provider value={{ selected, select: pair ? selectElsewhere : select }}><Linked.Provider value={linked}><ReaderViewContext.Provider value={pair ? null : view}><ReaderReceipts key={(project??"guest")+":"+(receiptAccount??"guest")}>
       <div ref={readerShell} data-reader-workspace data-studio-middle={pair?undefined:""} data-opened-path={project && initialKey ? projectPassageHref(project, initialKey.split(":")[0], Number(initialKey.split(":")[1])) : undefined} data-studio-columns={project || selected ? desktopOpen ? "open" : "collapsed" : undefined} data-project-panel-open={project && desktopOpen ? "true" : undefined} className={`relative grid w-full min-w-0 grid-cols-1 items-start md:gap-3 lg:gap-5 ${project || selected ? (desktopOpen ? "md:grid-cols-[minmax(0,1fr)_minmax(18rem,var(--studio-pane,38%))]" : "md:grid-cols-[minmax(0,1fr)_3.75rem]") : ""}`}>
         <section aria-label="Scripture reader" className="relative min-w-0"><div inert={covering} className={covering?"invisible":undefined}><FreshCommentary.Provider value={freshCommentary}>{reader}</FreshCommentary.Provider></div>{covering&&study&&selected&&<StudyView key={study.kind+study.id} study={study} passage={selected} onClose={()=>setOpened(null)}/>}</section>
         {!mobile && desktopOpen && (project || selected) && <PaneDivider key={apart?"split":"panel"} pane={apart?"split":"panel"} controls={`${title}-desktop-pane`} label="Resize panel" />}
         {!mobile && apart && (project || selected) && <PaneDivider key={desktopOpen?"middle":"alone"} pane={desktopOpen?"middle":"alone"} controls={`${title}-middle-pane`} label="Resize middle pane" />}
         {!mobile && apart && (project || selected) && <MiddlePane id={`${title}-middle-pane`} kind={middleShown} passage={selected} collection={researchScope} naming={naming} target={askedStudy && askedStudy.verse===selected?.id ? askedStudy.study : null}
           notes={notebook?<NotebookTab key={notebook} actor={notebook} passage={selected} importProject={guestDrafts?importProject:undefined}/>:guest?<GuestWriting kind="note" passage={selected}/>:undefined}
-          onKind={kind=>{setAskedStudy(null);setKind(kind);}} onStudy={openStudy} onVerse={selectElsewhere} onClose={()=>{changeView(false);requestAnimationFrame(viewTrigger);}}/>}
+          onKind={kind=>{setAskedStudy(null);setKind(kind);}} onStudy={openStudy} onVerse={selectElsewhere} onLink={setLink} onClose={()=>{changeView(false);requestAnimationFrame(viewTrigger);}}/>}
         {!mobile && (project || selected) && (
           <aside data-studio-panel aria-label={`${heading} panel`} className={`studio-commentary-surface hidden min-w-0 self-start md:sticky md:top-[calc(var(--site-header-height,5rem)+1rem)] md:me-4 md:block md:max-h-[calc(100dvh-var(--site-header-height,5rem)-2rem)] md:overflow-y-auto md:overscroll-contain ${desktopOpen ? "rounded-3xl bg-md-surface-container" : ""}`}>
             <div className={desktopOpen ? "grid gap-2 p-3 lg:p-4" : ""}>
@@ -431,7 +435,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
           </div>}
         </dialog>
       </div>
-    </ReaderReceipts></ReaderViewContext.Provider></Selection.Provider></IntroNavigation.Provider></RegisterChapter.Provider></StudioProjectTitle.Provider>
+    </ReaderReceipts></ReaderViewContext.Provider></Linked.Provider></Selection.Provider></IntroNavigation.Provider></RegisterChapter.Provider></StudioProjectTitle.Provider>
   );
 }
 
@@ -454,15 +458,15 @@ export function ChapterArticleActions({ chapter, label }: { chapter: string; lab
 
 export function VerseCard({ passage, marked, children, displayLabel, permalink, resumeAnchor, coverage, commentaryCount=0, translated=false, readingMarksAction, attention }: { attention?:VerseAttention; coverage?:ReaderCoveragePrefs; commentaryCount?:number; translated?:boolean; resumeAnchor?: string; passage: ReaderSelection; displayLabel?: string; permalink?: string; marked: boolean; children: ReactNode; readingMarksAction?:ReactNode }) {
   const selection = useContext(Selection);
-  const active = selection.selected?.id === passage.id;
+  const active = selection.selected?.id === passage.id, linked = useContext(Linked), belongs = !active && linked?.ids.has(passage.id);
   const fresh=useContext(FreshCommentary)[passage.id];
   const hasCommentary = (fresh?.count ?? commentaryCount) > 0;
   const confirmed=useConfirmedCommentaryReads();
   const status=readerAttentionState(coverage?(fresh?fresh.attention:attention):undefined,confirmed);
   const actionLabel=`Open commentary for ${passage.title} ${displayLabel ?? `${passage.chapter}:${passage.verse}`}`;
   const trigger = useRef<HTMLButtonElement>(null);
-  return <article id={passage.id} data-studio-verse-card aria-labelledby={`${passage.id}-commentary-trigger`}
-    className={`relative scroll-mt-[calc(var(--site-header-height,7.5625rem)+4.5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+4.5rem)] cursor-pointer py-4 ${active || (marked && !selection.selected) ? "bg-highlight-selection" : ""}`}
+  return <article id={passage.id} data-studio-verse-card data-linked={belongs || undefined} aria-labelledby={`${passage.id}-commentary-trigger`}
+    className={`relative scroll-mt-[calc(var(--site-header-height,7.5625rem)+4.5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+4.5rem)] cursor-pointer py-4 ${active || (marked && !selection.selected) ? "bg-highlight-selection" : belongs ? "bg-md-surface-container" : ""}`}
     onClick={event => {
       const target = event.target;
       if (!(target instanceof Element) || target.closest("a, button, input, select, textarea, label, summary, form, [role=button], [contenteditable], [data-verse-action]")) return;
@@ -475,10 +479,10 @@ export function VerseCard({ passage, marked, children, displayLabel, permalink, 
     <span id={resumeAnchor} aria-hidden="true" className="relative -top-4 block h-0 scroll-mt-[calc(var(--site-header-height,7.5625rem)+4.5rem)] md:scroll-mt-[calc(var(--site-header-height,4.3125rem)+4.5rem)]" />
     <div className="relative">
       <button ref={trigger} id={`${passage.id}-commentary-trigger`} type="button" aria-pressed={active}
-        aria-label={status.label?actionLabel+", "+status.label:actionLabel} title={status.label||undefined}
+        aria-label={[actionLabel,status.label,belongs?`belongs to ${linked!.name}`:""].filter(Boolean).join(", ")} title={status.label||undefined}
         className="verse-commentary-trigger absolute start-0 top-0 inline-flex min-h-11 w-12 items-start justify-start gap-1 rounded-xl pt-1 ps-1 text-start font-mono text-[11px] leading-[1.2] text-fg-secondary"
         onClick={() => selection.select(passage)}>
-        <span className="min-w-0 wrap-anywhere">{displayLabel ?? passage.verse}</span>
+        <span className="min-w-0 wrap-anywhere">{displayLabel ?? passage.verse}</span>{belongs && <span aria-hidden="true" title={linked!.name} className="mt-0.5 size-1.5 shrink-0 rounded-full bg-md-primary"/>}
         {status.marker&&<span aria-hidden="true" data-verse-attention={status.marker} className="dx-verse-attention">{status.marker==="review"?"!":null}</span>}
       </button>
       {readingMarksAction??(permalink && <Link href={permalink} prefetch={false}
