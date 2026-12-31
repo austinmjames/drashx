@@ -1,0 +1,346 @@
+{
+  "schemaVersion": "0.1.0",
+  "ticket": "AUS-142",
+  "status": "historical-excerpt-comparison-only",
+  "work": "Kitáb-i-Aqdas",
+  "witness": {
+    "id": "aqdas-ar-mahdi-cairo-1903-excerpts",
+    "bookTitle": "Miftāḥ Bāb al-Abwāb",
+    "editorOrQuotingAuthor": "Mīrzā Muḥammad Mahdī Khān (Zaʿīm al-Dawla)",
+    "edition": "First edition, Cairo, Maṭbaʿat Majallat al-Manār al-Islāmīyah, first Rajab 1321 AH (1903)",
+    "catalog": "https://aco.dlib.nyu.edu/book/aub_aco000380/1",
+    "provider": "American University of Beirut via NYU Arabic Collections Online",
+    "rightsEvidence": "https://aco.dlib.nyu.edu/about",
+    "pdf": "https://mc.dlib.nyu.edu/files/books/aub_aco000380/aub_aco000380_lo.pdf",
+    "bytes": 42257577,
+    "sha256": "63bdd9773adcc9eda58035e55b7f12d000cbd8a1d8d303d8472efa68abdcf2e6",
+    "pdfPages": 460,
+    "titlePdfPage": 15,
+    "subsetPrintedPages": [
+      387,
+      432
+    ],
+    "subsetPdfPages": [
+      401,
+      446
+    ],
+    "scope": "Quoted selections of Aqdas with authorial introduction, headings, comments and closing; not a complete standalone base edition."
+  },
+  "pageLocators": [
+    {
+      "printedPage": 387,
+      "pdfPage": 401,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 388,
+      "pdfPage": 402,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 389,
+      "pdfPage": 403,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 390,
+      "pdfPage": 404,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 391,
+      "pdfPage": 405,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 392,
+      "pdfPage": 406,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 393,
+      "pdfPage": 407,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 394,
+      "pdfPage": 408,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 395,
+      "pdfPage": 409,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 396,
+      "pdfPage": 410,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 397,
+      "pdfPage": 411,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 398,
+      "pdfPage": 412,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 399,
+      "pdfPage": 413,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 400,
+      "pdfPage": 414,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 401,
+      "pdfPage": 415,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 402,
+      "pdfPage": 416,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 403,
+      "pdfPage": 417,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 404,
+      "pdfPage": 418,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 405,
+      "pdfPage": 419,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 406,
+      "pdfPage": 420,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 407,
+      "pdfPage": 421,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 408,
+      "pdfPage": 422,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 409,
+      "pdfPage": 423,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 410,
+      "pdfPage": 424,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 411,
+      "pdfPage": 425,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 412,
+      "pdfPage": 426,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 413,
+      "pdfPage": 427,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 414,
+      "pdfPage": 428,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 415,
+      "pdfPage": 429,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 416,
+      "pdfPage": 430,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 417,
+      "pdfPage": 431,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 418,
+      "pdfPage": 432,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 419,
+      "pdfPage": 433,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 420,
+      "pdfPage": 434,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 421,
+      "pdfPage": 435,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 422,
+      "pdfPage": 436,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 423,
+      "pdfPage": 437,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 424,
+      "pdfPage": 438,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 425,
+      "pdfPage": 439,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 426,
+      "pdfPage": 440,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 427,
+      "pdfPage": 441,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 428,
+      "pdfPage": 442,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 429,
+      "pdfPage": 443,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 430,
+      "pdfPage": 444,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 431,
+      "pdfPage": 445,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    },
+    {
+      "printedPage": 432,
+      "pdfPage": 446,
+      "printedNumberVisuallyVerified": true,
+      "contentStatus": "mixed-excerpts-and-editorial-material"
+    }
+  ],
+  "directComparisonAnchors": [
+    {
+      "id": "opening-invocation",
+      "tumanskiiPrintedPage": 1,
+      "tumanskiiHistoricalUnitRange": [
+        1,
+        1
+      ],
+      "cairoPrintedPage": 387,
+      "cairoPdfPage": 401,
+      "evidence": "Both show the opening invocation and opening clause, but the Cairo invocation visibly omits the preposition present in the 1899 print (على), and the first clause lacks the introductory particle (إن). These are edition/quotation differences, not OCR replacements."
+    },
+    {
+      "id": "closing-quoted-section",
+      "tumanskiiPrintedPage": 29,
+      "tumanskiiHistoricalUnitRange": [
+        472,
+        472
+      ],
+      "cairoPrintedPage": 432,
+      "cairoPdfPage": 446,
+      "evidence": "Both share the final exhortation, while the Cairo source adds an explicit closure and then its own conclusion heading and commentary. Cairo's author explicitly describes the preceding material as selected passages relating to law."
+    }
+  ],
+  "warnings": [
+    "The historical Cairo publication is a polemical/historical book quoting selections, not a verified complete independent text. Parenthetical headings and the author's interleaved editorial commentary must never be ingested as scripture.",
+    "A 46-page physical range does not prove a 472-label correspondence. Do not take Cairo omission or alternate phrasing as a correction to Tumanskii.",
+    "NYU ACO states it has evaluated copyright in countries of publication and believes its digitized materials public domain; the original 1903 title sheet also contains the original copyright notice. Current global and commercial scan/derivative rights remain a separate gate.",
+    "The 1992 English and 1943 Arabic editions were not downloaded or compared."
+  ],
+  "reviewGates": {
+    "readyForIngest": false,
+    "independentNativeReview": false,
+    "semanticAlignmentVerified": false,
+    "rightsCleared": false,
+    "exactNativeUnitSpansVerified": false,
+    "completeWitness": false,
+    "modernParagraphCrosswalkVerified": false
+  }
+}
