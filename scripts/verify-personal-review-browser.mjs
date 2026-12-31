@@ -747,11 +747,11 @@ try{
    await modal.getByRole("button",{name:"Not now",exact:true}).click();await modal.waitFor({state:"hidden"});
    await waitDismiss();
    await p.goto(base+"/settings?section=account");const card=p.getByRole("region",{name:"Referrals",exact:true});await card.waitFor();await sleep(1200);assert.equal(await modal.count(),0);assert.equal((await state()).claim_id,firstClaim.claim_id);
-   assert.equal(await card.getByLabel("Your referral code",{exact:true}).inputValue(),new URL(link).searchParams.get("referral"));
+   await card.getByRole("button",{name:"Copy referral link",exact:true}).click();await p.getByText("Referral link copied.").first().waitFor();assert.equal(await p.evaluate(()=>navigator.clipboard.readText()),link);
    await serial(()=>q("update private.account_referral_prompt_state set shown_at=now()-interval '59 days' where account_id=$1",[owner]));
    await p.goto(base+"/pricing");await p.getByRole("heading",{name:"Pricing",exact:true}).waitFor();await sleep(1200);assert.equal(await modal.count(),0);
    await serial(()=>q("update private.account_referral_prompt_state set shown_at=now()-interval '60 days' where account_id=$1",[owner]));
-   await p.goto(base+"/settings?section=account");await card.waitFor();const codeInput=card.getByLabel("Your referral code",{exact:true});await codeInput.focus();await sleep(1800);assert.equal(await modal.count(),0,"Do not claim while account field focused");assert.equal((await state()).claim_id,firstClaim.claim_id);
+   await p.goto(base+"/settings?section=account");await card.waitFor();const codeInput=p.locator("header").getByPlaceholder("Search DrashX").filter({visible:true});await codeInput.focus();await sleep(1800);assert.equal(await modal.count(),0,"Do not claim while account field focused");assert.equal((await state()).claim_id,firstClaim.claim_id);
    await codeInput.evaluate(node=>node.blur());await modal.waitFor();const secondClaim=await state();assert.notEqual(secondClaim.claim_id,firstClaim.claim_id);
    await p.keyboard.press("Escape");await modal.waitFor({state:"hidden"});await waitDismiss();
    const another=await make(owner,width),b=await another.newPage();await b.goto(base+"/pricing");await b.getByRole("heading",{name:"Pricing",exact:true}).waitFor();await sleep(1200);assert.equal(await b.getByRole("dialog",{name:modalTitle}).count(),0);await another.close();
@@ -802,9 +802,9 @@ try{
    await page.emulateMedia({colorScheme:width===390||width===1280?"dark":"light"});
    await page.goto(base+"/settings");const card=page.getByRole("region",{name:"Referrals",exact:true});await card.waitFor();
    await card.getByRole("button",{name:"Create referral link",exact:true}).click();
-   const input=card.getByLabel("Your referral code");await input.waitFor();const code=await input.inputValue();assert.match(code,/^[a-f0-9]{32}$/);await card.getByRole("button",{name:"Copy referral link",exact:true}).click();await page.waitForFunction(async expected=>await navigator.clipboard.readText()===expected,base+"/register?referral="+code);
+   const copy=card.getByRole("button",{name:"Copy referral link",exact:true});await copy.click();await page.waitForFunction(async start=>(await navigator.clipboard.readText()).startsWith(start),base+"/register?referral=");const code=new URL(await page.evaluate(()=>navigator.clipboard.readText())).searchParams.get("referral");assert.match(code,/^[a-f0-9]{32}$/);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
-   await page.reload();assert.equal(await card.getByLabel("Your referral code").inputValue(),code);
+   await page.evaluate(()=>navigator.clipboard.writeText(""));await page.reload();await copy.click();await page.waitForFunction(async expected=>await navigator.clipboard.readText()===expected,base+"/register?referral="+code);
    const guest=await make(null,width),r=await guest.newPage();r.setDefaultTimeout(30000);
    await r.goto(base+"/register?referral="+code);await r.getByLabel("Referral code",{exact:true}).waitFor();assert.equal(await r.getByLabel("Referral code",{exact:true}).inputValue(),code);
    const consent=r.getByRole("checkbox",{name:/Include this referral/});assert.equal(await consent.isChecked(),false);
@@ -816,7 +816,7 @@ try{
    await r.goto(base+"/register?referral="+code);await r.getByLabel("Name",{exact:true}).fill("Opt-out");
    await r.getByLabel("Email",{exact:true}).fill("optout-"+width+"@example.test");await r.getByLabel("Password",{exact:true}).fill("fixture-password");await r.getByRole("checkbox",{name:/I agree/}).check();await r.getByRole("button",{name:"Create account",exact:true}).click();await r.waitForURL(url=>url.pathname==="/register/check-email");
    assert.equal((await serial(()=>first("select count(*)::int n from private.account_referral_attribution where referrer_id=$1",[owner]))).n,1,"Unchecked consent does not attribute signup");
-   await page.reload();await card.getByText("1",{exact:true}).waitFor();assert.equal(await card.getByText("0",{exact:true}).count(),1);
+   await page.reload();await card.getByText("1 confirmed · 0 months earned",{exact:true}).waitFor();
    assert.equal(await page.getByRole("dialog").count(),0,"No prompt until separate explicit rollout");
    await serial(()=>q("update private.referral_controls set reward_enabled=true,prompt_enabled=true"));
    await page.reload();const modal=page.getByRole("dialog",{name:"Refer a friend and get a month of Pro free!"});await modal.waitFor();
@@ -2643,13 +2643,15 @@ try{
       await author.p.reload();await author.p.getByText("Mutual follow",{exact:true}).waitFor();
       await author.p.goto(base+"/settings?section=account");const connectionHeading=author.p.getByRole("heading",{name:"Your connections",exact:true});await connectionHeading.waitFor();
       const section=author.p.locator("section").filter({has:connectionHeading}).last();
-      await section.getByText("Followers",{exact:true}).waitFor();assert.equal(await section.locator("dd").allTextContents().then(x=>x.join(",")),"1,1");
+      await section.getByText("1 follower · 1 following",{exact:true}).waitFor();
       await author.p.goto(base+recipientProfile);await aUnfollow().waitFor();
-      author.p.once("dialog",dialog=>dialog.accept());await author.p.getByRole("button",{name:"Block",exact:true}).click();
-      await author.p.getByRole("button",{name:"Unblock",exact:true}).waitFor();await aUnfollow().waitFor({state:"detached"});
+      // Block and Unblock sit in the profile's More menu, and only Block asks first.
+      const more=async(q,name)=>{await q.getByRole("button",{name:"More profile actions",exact:true}).filter({visible:true}).click();const item=q.getByRole("button",{name,exact:true}).filter({visible:true});await item.waitFor();return item;};
+      await (await more(author.p,"Block")).click();await author.p.getByRole("dialog",{name:"Block @fixture-recipient?"}).getByRole("button",{name:"Block account",exact:true}).click();
+      await author.p.getByText("Account blocked.",{exact:true}).waitFor();await aUnfollow().waitFor({state:"detached"});
       assert.equal((await serial(()=>q("select * from private.user_follows"))).length,0);
-      await other.p.reload();await other.p.getByRole("button",{name:"Block",exact:true}).waitFor();assert.equal(await bFollow().count()+await bUnfollow().count(),0);
-      await author.p.getByRole("button",{name:"Unblock",exact:true}).click();await aFollow().waitFor();
+      await other.p.reload();await more(other.p,"Block");assert.equal(await bFollow().count()+await bUnfollow().count(),0);
+      await (await more(author.p,"Unblock")).click();await aFollow().waitFor();
       await other.p.reload();await bFollow().waitFor();assert.equal(await other.p.getByText("Mutual follow",{exact:true}).count(),0);
       await aFollow().click();await aUnfollow().waitFor();
       await serial(()=>actor(recipient,()=>q("update public.public_profile_drafts set published=false,publication_consent_at=null where user_id=$1",[recipient])));
