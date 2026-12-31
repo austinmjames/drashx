@@ -1,0 +1,77 @@
+-- Local synthetic code/refresh hashes; no real client or token issued.
+begin;
+alter table auth.users add column if not exists email text,add column if not exists email_confirmed_at timestamptz,add column if not exists is_anonymous boolean default false;
+create function pg_temp.u(n int) returns uuid language sql immutable as $$select ('27600000-0000-4000-8000-'||lpad((n+600)::text,12,'0'))::uuid$$;
+create function pg_temp.hash(n int) returns text language sql immutable as $$select 'sha256:'||lpad(to_hex(n+600),64,'0')$$;
+create function pg_temp.act(n int) returns void language sql as $$select set_config('request.jwt.claim.sub',pg_temp.u(n)::text,true)$$;
+create function pg_temp.ok(v boolean,msg text) returns void language plpgsql as $$begin if not coalesce(v,false) then raise exception 'Failure %',msg;end if;end$$;
+create function pg_temp.no(command text,wanted text) returns void language plpgsql as $$begin begin execute command;exception when others then if sqlstate<>wanted then raise exception 'Wrong error % % %',wanted,sqlstate,sqlerrm;end if;return;end;raise exception 'Allowed %',command;end$$;
+create function pg_temp.challenge() returns text language sql immutable as $$select translate(trim(trailing '=' from encode(sha256(convert_to(repeat('a',64),'UTF8')),'base64')),'+/','-_')$$;
+insert into auth.users(id,email,email_confirmed_at,is_anonymous) values(pg_temp.u(1),'oauth-fixture@example.invalid',now(),false),(pg_temp.u(2),'oauth-viewer@example.invalid',now(),false),(pg_temp.u(3),'oauth-unconfirmed@example.invalid',null,false);
+insert into public.legal_acceptances(user_id,slug,version) select pg_temp.u(n),d.slug,d.version from generate_series(1,3)n cross join
+(select distinct on(slug) slug,version from public.legal_documents where requires_acceptance order by slug,published_at desc,version desc)d;
+insert into public.projects(slug,title,owner_id) values('mcp-oauth-fixture','OAuth private QA',pg_temp.u(1));
+insert into public.project_members(project_id,user_id,role,access_level,permissions) select id,pg_temp.u(n),'viewer','read_only','{}'::text[] from public.projects cross join generate_series(2,3)n where slug='mcp-oauth-fixture';
+select set_config('oauth.p',(select id::text from public.projects where slug='mcp-oauth-fixture'),true);
+insert into private.mcp_clients(id,display_label,redirect_uris,enabled) values
+ (pg_temp.u(10),'Synthetic Client A',array['https://a.example.invalid/callback'],true),
+ (pg_temp.u(11),'Synthetic Client B',array['https://b.example.invalid/callback'],true);
+create function pg_temp.consent(code int,confirmed boolean default true) returns uuid language sql as $$
+ select public.mcp_authorize_code(pg_temp.u(10),'https://a.example.invalid/callback','https://www.drashx.com/api/mcp',current_setting('oauth.p')::bigint,true,true,false,pg_temp.challenge(),pg_temp.hash(code),confirmed)
+$$;
+create function pg_temp.exchange(code int,access int,refresh int,challenge text default pg_temp.challenge()) returns jsonb language sql as $$
+ select public.mcp_exchange_code(pg_temp.hash(code),pg_temp.u(10),'https://a.example.invalid/callback','https://www.drashx.com/api/mcp',challenge,pg_temp.hash(access),pg_temp.hash(refresh))
+$$;
+create function pg_temp.rotate(old_refresh int,access int,refresh int) returns jsonb language sql as $$
+ select public.mcp_rotate_refresh(pg_temp.hash(old_refresh),pg_temp.u(10),'https://www.drashx.com/api/mcp',pg_temp.hash(access),pg_temp.hash(refresh))
+$$;
+set local role authenticated;select pg_temp.act(1);
+select pg_temp.no('select pg_temp.consent(20)','42501');
+select pg_temp.no('select pg_temp.exchange(20,21,22)','42501');
+reset role;
+update private.mcp_controls set enabled=true,drafts_enabled=true;
+set local role authenticated;select pg_temp.act(1);
+select pg_temp.no('select pg_temp.consent(20,false)','42501');
+select pg_temp.no('select public.mcp_authorize_code(pg_temp.u(10),''https://evil.example/callback'',''https://www.drashx.com/api/mcp'',null,true,false,false,pg_temp.challenge(),pg_temp.hash(20),true)','42501');
+select pg_temp.no('select public.mcp_authorize_code(pg_temp.u(10),''https://a.example.invalid/callback'',''https://evil.example/mcp'',null,true,false,false,pg_temp.challenge(),pg_temp.hash(20),true)','42501');
+select pg_temp.act(2);select pg_temp.no('select pg_temp.consent(20)','42501');
+select pg_temp.act(3);select pg_temp.no('select pg_temp.consent(20)','42501');
+select pg_temp.act(1);
+select set_config('oauth.grant1',pg_temp.consent(20)::text,true);
+select pg_temp.ok(jsonb_array_length(public.my_mcp_grants())=1,'explicit grant');
+reset role;set local role service_role;
+select pg_temp.no('select pg_temp.consent(99)','42501');
+select pg_temp.no('select * from private.mcp_oauth_codes','42501');
+select pg_temp.no('select * from private.mcp_refresh_tokens','42501');
+select pg_temp.ok(pg_temp.exchange(20,21,22,'invalid-challenge')->>'status'='invalid_grant','wrong verifier');
+select pg_temp.ok(public.mcp_exchange_code(pg_temp.hash(20),pg_temp.u(11),'https://b.example.invalid/callback','https://www.drashx.com/api/mcp',pg_temp.challenge(),pg_temp.hash(21),pg_temp.hash(22))->>'status'='invalid_grant','wrong client/redirect');
+select pg_temp.ok(public.mcp_exchange_code(pg_temp.hash(20),pg_temp.u(10),'https://a.example.invalid/callback','https://wrong.example/mcp',pg_temp.challenge(),pg_temp.hash(21),pg_temp.hash(22))->>'status'='invalid_grant','wrong audience');
+select pg_temp.ok(pg_temp.exchange(20,21,22)->>'scope'='scripture:read draft:commentary','code exchange exact');
+select pg_temp.ok(public.mcp_resource_scope(pg_temp.hash(21))->>'canCommentary'='true','purpose access token');
+select pg_temp.ok(public.mcp_resource_scope(pg_temp.hash(22)) is null,'refresh token cannot access resource');
+select pg_temp.ok(pg_temp.exchange(20,23,24)->>'status'='invalid_grant','code replay');
+select pg_temp.ok(public.mcp_resource_scope(pg_temp.hash(21)) is null,'code replay revoked grant');
+reset role;set local role authenticated;select pg_temp.act(1);
+select set_config('oauth.grant2',pg_temp.consent(30)::text,true);
+reset role;set local role service_role;
+select pg_temp.ok(pg_temp.exchange(30,31,32)->>'status'='issued','second grant');
+select pg_temp.ok(pg_temp.rotate(32,33,34)->>'status'='issued','refresh rotation');
+select pg_temp.ok(public.mcp_resource_scope(pg_temp.hash(33))->>'canRead'='true','rotated token');
+select pg_temp.ok(public.mcp_rotate_refresh(pg_temp.hash(34),pg_temp.u(11),'https://www.drashx.com/api/mcp',pg_temp.hash(35),pg_temp.hash(36))->>'status'='invalid_grant','cross-client refresh refused');
+select pg_temp.ok(pg_temp.rotate(32,35,36)->>'status'='invalid_grant','refresh replay refused');
+select pg_temp.ok(public.mcp_resource_scope(pg_temp.hash(31)) is null and public.mcp_resource_scope(pg_temp.hash(33)) is null,'family revoked on reuse');
+reset role;set local role authenticated;select pg_temp.act(1);
+select set_config('oauth.grant3',pg_temp.consent(40)::text,true);
+reset role;update private.mcp_oauth_codes set issued_at=now()-interval '6 minutes',expires_at=now()-interval '1 minute' where code_hash=pg_temp.hash(40);
+set local role service_role;
+select pg_temp.ok(pg_temp.exchange(40,41,42)->>'status'='invalid_grant','expired code');
+reset role;set local role authenticated;select pg_temp.act(1);
+select set_config('oauth.grant4',pg_temp.consent(50)::text,true);
+select pg_temp.ok(public.revoke_my_mcp_grant(current_setting('oauth.grant4')::uuid),'revoke before exchange');
+reset role;set local role service_role;
+select pg_temp.ok(pg_temp.exchange(50,51,52)->>'status'='invalid_grant','revoked grant cannot exchange');
+reset role;
+select pg_temp.ok((select count(*) from private.mcp_resource_tokens where grant_id in(select id from private.mcp_grants where actor_id=pg_temp.u(1)))=3,'only exact exchanges minted tokens');
+select pg_temp.ok((select count(*) from private.mcp_refresh_tokens where grant_id in(select id from private.mcp_grants where actor_id=pg_temp.u(1)))=3,'only exact rotations');
+select pg_temp.ok(not exists(select 1 from private.mcp_draft_inbox where actor_id=pg_temp.u(1)),'OAuth never writes draft by itself');
+rollback;
