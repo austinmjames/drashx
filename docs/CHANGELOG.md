@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Jewish history from 640 to 1037 on the timeline (#695)
+The timeline gains 44 events, among them the move of the Kalonymos family to Mainz, Saadia's quarrel with the exilarch, the closing of the academy at Sura and the Khazar king's answer to Hasdai ibn Shaprut. Dates that sources disagree on are marked approximate.
+
 ### Christian history from 1049 to 1514 on the timeline (#695)
 The timeline gains 74 events of medieval Christian history, among them the start of Cambridge University, the friars sent to the Mongols, the first archbishop of Beijing, the English law against the Lollards, the Compacts of Basel and the printing of the Complutensian New Testament. Each one quotes its source, and dates that sources disagree on are marked approximate.
 
