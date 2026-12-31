@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Share cards for maps and timelines
+A published map or timeline now has its own preview picture, link details and Share button. The picture shows the places and routes, or the first events in date order. Removing public access also removes the picture and share details.
+
 ### Jewish history 225–1103 on the timeline (#695, AUS-237)
 Adds 58 sourced events: the Talmud academies, Roman and Visigothic laws, the Jews of Medina, the Geonim, and early Spain, France and Germany. Follows the Muslim empires batch. One ids-only migration, 20261231125000. No interface change.
 

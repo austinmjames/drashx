@@ -48,8 +48,35 @@ try{
   await page.goto(base+"/published-research/"+pubTimeline);await page.getByRole("heading",{name:eventSnapshot.title}).waitFor();assert(await page.getByText(/490 BCE/).isVisible());assert(await page.getByText(/proleptic estimate/).isVisible());assert(await page.getByRole("link",{name:"Source reference"}).isVisible());assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));assert.equal(errors.length,0,errors.join("; "));
   await c.close();console.log("PASS public map and timeline width",width);
  }
+ // Link previews and the Share button (AUS-363).
+ for(const [kind,id,title] of [["map",pubMap,snapshot.title],["timeline",pubTimeline,eventSnapshot.title]]){
+  const clean="/published-research/"+id,html=await (await fetch(base+clean,{headers:{"user-agent":"Twitterbot/1.0"}})).text();
+  const tag=name=>html.match(new RegExp(`<meta (?:property|name)="${name}" content="([^"]*)"`))?.[1]??"";
+  assert.match(tag("og:image"),new RegExp(clean+"/card\\.png$"));assert.match(tag("twitter:image"),new RegExp(clean+"/card\\.png$"));
+  assert.equal(tag("twitter:card"),"summary_large_image");assert.equal(tag("og:image:width"),"1200");assert.equal(tag("og:title"),title+" · DrashX");
+  assert(html.match(/<link rel="canonical" href="([^"]*)"/)?.[1].endsWith(clean));assert.match(tag("robots"),/noindex/);
+  const card=await fetch(base+clean+"/card.png"),bytes=Buffer.from(await card.arrayBuffer());
+  assert.equal(card.status,200);assert.match(card.headers.get("cache-control"),/no-store/);assert.equal(bytes.readUInt32BE(16),1200);assert.equal(bytes.readUInt32BE(20),630);
+  const share=await (await fetch(base+"/api"+clean+"/share")).json();assert.equal(share.kind,kind);assert.equal(share.title,title);assert(!JSON.stringify(share).includes("Hidden project"));
+ }
+ for(const url of ["/published-research/"+projectPublicId+"/card.png","/api/published-research/"+projectPublicId+"/share","/published-research/not-an-id/card.png"])assert.equal((await fetch(base+url)).status,404,url);
+ for(const width of [390,1280]){
+  const c=await browser.newContext({viewport:{width,height:844},hasTouch:width<768,permissions:["clipboard-read","clipboard-write"]}),page=await c.newPage();
+  await page.goto(base+path);const button=page.getByRole("button",{name:"Share map"});await button.click();
+  const dialog=page.getByRole("dialog",{name:"Share public map"});await dialog.getByLabel("Share text").waitFor();
+  assert.match(await dialog.getByLabel("Share text").inputValue(),/^Fictional public map\n\n\d+ places/);
+  await dialog.getByRole("button",{name:"Copy image + link"}).click();await dialog.getByText(/Image and clean link copied/).waitFor();
+  const types=await page.evaluate(async()=>(await navigator.clipboard.read())[0].types);assert(types.includes("image/png")&&types.includes("text/html"));
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  if(process.env.DRASHX_SHOTS)await page.screenshot({path:`${process.env.DRASHX_SHOTS}/share-${width}.png`});
+  await dialog.getByRole("button",{name:"Close share options"}).click();await dialog.waitFor({state:"hidden"});
+  assert(await button.evaluate(node=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(node===document.activeElement))))),"focus returns to Share");
+  await c.close();
+ }
+ console.log("PASS link previews, share cards and share dialog");
  const c=await browser.newContext({viewport:{width:390,height:844},hasTouch:true});await c.addCookies([{name:"sb-127-auth-token",value:session(),url:base}]);const page=await c.newPage();
  await page.goto(base+"/projects/research-fixture/research-publication/map/"+map);await page.getByRole("heading",{name:"Publish map",exact:true}).waitFor();await page.getByRole("button",{name:"Remove public access"}).click();await page.getByText("Public access removed.").waitFor();
- const hidden=await (await fetch(base+path)).text();assert(!hidden.includes(snapshot.title));assert(hidden.includes("This research is private or unavailable."));
+ for(const url of [path+"/card.png","/api"+path+"/share"])assert.equal((await fetch(base+url)).status,404,"withdrawn "+url);
+ const hidden=await (await fetch(base+path)).text();assert(!hidden.includes("/card.png"));assert(!hidden.includes(snapshot.title));assert(hidden.includes("This research is private or unavailable."));
  await page.getByRole("button",{name:"Publish reviewed snapshot"}).click();await page.getByText("Public snapshot saved.").waitFor();assert((await (await fetch(base+path)).text()).includes(snapshot.title));console.log("PASS explicit owner publication, withdrawal, and no stale public response");
 }finally{await browser?.close();if(next&&next.exitCode===null){next.kill();await once(next,"exit").catch(()=>{});}fixture.closeAllConnections();fixture.close();}

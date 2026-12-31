@@ -8,6 +8,8 @@ import {currentUser} from "@/lib/supabase/server";
 import {ProjectLoading} from "@/app/components/project-loading";
 import {ResearchPublicationView} from "@/app/components/research-publication-view";
 import {decodeResearchSnapshot,researchIdPattern,researchKind} from "@/lib/public-research";
+import {publicResearchPath} from "@/lib/public-research-share";
+import {PublishedWorkShareButton} from "@/app/components/published-work-share";
 import {siteUrl} from "@/lib/site-url";
 import {ResearchPublishButton} from "./publish-button";
 export const metadata={title:"Publish research · DrashX",robots:{index:false,follow:false}};
@@ -42,7 +44,7 @@ async function Content({params,searchParams}:Props){
  }
  return <main className={pageFrame()}><PageHeader title={`Publish ${kind}`} back={{href:back,label:"Back to research"}}/>
  {result&&(result==="failed"?<StatusNotice tone="error" retry>Could not update publication. Reload and review the latest version.</StatusNotice>:<StatusNotice tone="success">{result==="published"?"Public snapshot saved.":"Public access removed."}</StatusNotice>)}
- <section className="grid gap-3 rounded-2xl bg-md-surface-container p-4"><h2 className="font-semibold">{publicId?"Publication":"Private research"}</h2>{publicId&&<><Link prefetch={false} className="min-h-11 wrap-anywhere underline text-fg-primary" href={`/published-research/${publicId}`}>{siteUrl()}/published-research/{publicId}</Link>{published&&preview&&published.sourceRevision!==preview.sourceRevision&&<p className="text-sm">The public snapshot is an earlier version. Review and publish again to update it.</p>}<form action={publish}><ResearchPublishButton mode="withdraw" label="Remove public access"/></form></>}
+ <section className="grid gap-3 rounded-2xl bg-md-surface-container p-4"><h2 className="font-semibold">{publicId?"Publication":"Private research"}</h2>{publicId&&<><Link prefetch={false} className="min-h-11 wrap-anywhere underline text-fg-primary" href={`/published-research/${publicId}`}>{siteUrl()}/published-research/{publicId}</Link>{published&&preview&&published.sourceRevision!==preview.sourceRevision&&<p className="text-sm">The public snapshot is an earlier version. Review and publish again to update it.</p>}{published&&appEnabled&&<div><PublishedWorkShareButton url={siteUrl()+publicResearchPath(publicId)} workKind={kind}/></div>}<form action={publish}><ResearchPublishButton mode="withdraw" label="Remove public access"/></form></>}
  {!canPublish&&<p className="text-sm text-fg-secondary">Publishing is unavailable until the feature and public project page are enabled and the source evidence is valid.</p>}</section>
  {preview&&<><p className="text-sm text-fg-secondary">Preview exactly what anyone with the link can see. Private notes, private source links and collaborator details are excluded.</p><ResearchPublicationView snapshot={preview}/></>}
  {canPublish&&<form className="grid gap-3 rounded-2xl bg-md-surface-container p-4" action={publish}><p className="text-sm">Publishing confirms that you reviewed these exact fields and have permission to make them public. The project must remain public. You can remove access later, but previously shared copies may remain.</p><ResearchPublishButton mode="publish" label={publicId?"Publish reviewed update":"Publish reviewed snapshot"}/></form>}
