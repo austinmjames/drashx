@@ -290,7 +290,7 @@ async function ProjectDetail({
         </dl>
         <div data-project-context-actions className="flex min-w-0 flex-wrap items-center gap-2">
           <ProjectPublicPageLink href={publicPageHref}/>
-          <PendingRouteLink href={`/projects/${encodeURIComponent(slug)}/export`} className={actionButtonClass("outlined")+" shrink-0"}>
+          <PendingRouteLink prefetch={false} href={`/projects/${encodeURIComponent(slug)}/export`} className={actionButtonClass("outlined")+" shrink-0"}>
             <Download aria-hidden="true" className="size-4 shrink-0" /> {typeof progress?.commentaries==="number"&&progress.commentaries>0?"Preview & export":"Export"}
           </PendingRouteLink>
         </div>
@@ -304,8 +304,8 @@ async function ProjectDetail({
                 {isAdmin&&<ProjectAnnouncementManager projectId={project.id} slug={project.slug}/>}
         {publication&&<ProjectPublication slug={project.slug} value={publication} scope={publicScope}/>}
         {(canManageShareLinks||canManagePublicWorks)&&<section aria-label="Project publishing tools" className="divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">
-          {canManageShareLinks&&<PendingRouteLink className="flex min-h-11 min-w-0 items-center gap-2 px-3 py-2 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring" href={"/projects/"+encodeURIComponent(project.slug)+"/link-share"}><span className="min-w-0 flex-1">Manage share links</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></PendingRouteLink>}
-          {canManagePublicWorks&&<PendingRouteLink className="flex min-h-11 min-w-0 items-center gap-2 px-3 py-2 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring" href={"/projects/"+encodeURIComponent(project.slug)+"/publication"}><span className="min-w-0 flex-1">Manage public works</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></PendingRouteLink>}
+          {canManageShareLinks&&<PendingRouteLink prefetch={false} className="flex min-h-11 min-w-0 items-center gap-2 px-3 py-2 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring" href={"/projects/"+encodeURIComponent(project.slug)+"/link-share"}><span className="min-w-0 flex-1">Manage share links</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></PendingRouteLink>}
+          {canManagePublicWorks&&<PendingRouteLink prefetch={false} className="flex min-h-11 min-w-0 items-center gap-2 px-3 py-2 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring" href={"/projects/"+encodeURIComponent(project.slug)+"/publication"}><span className="min-w-0 flex-1">Manage public works</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></PendingRouteLink>}
         </section>}
       </div>}
       </div>
@@ -320,8 +320,8 @@ async function ProjectDetail({
           {isAdmin&&<ProjectSupportManager projectId={project.id} slug={slug}/>}
           {isOwner&&<Suspense fallback={null}><PublishedBookRow projectId={project.id} slug={slug}/></Suspense>}
           {backupAvailable&&<ProjectBackupDownload slug={slug}/>}
-          {replaceAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/find-replace`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1">Find &amp; Replace</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
-          {importPreviewAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/import`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Upload className="size-4 shrink-0" aria-hidden="true"/><span className="flex-1">Import commentary or translation</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
+          {replaceAvailable&&<Link prefetch={false} href={`/projects/${encodeURIComponent(slug)}/find-replace`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1">Find &amp; Replace</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
+          {importPreviewAvailable&&<Link prefetch={false} href={`/projects/${encodeURIComponent(slug)}/import`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Upload className="size-4 shrink-0" aria-hidden="true"/><span className="flex-1">Import commentary or translation</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
           <div className="rounded-2xl bg-md-surface-container p-4">
           <div className="grid min-w-0 gap-5 sm:grid-cols-2">
             {translationSettings && <TranslationSettings slug={slug} settings={translationSettings} owner={isOwner} result={query.translation} named={namedTranslations}/> }
