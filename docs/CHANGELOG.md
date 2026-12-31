@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Church history from 1600 to 1881 on the timeline
+AUS-237 (#695): 82 events from Giordano Bruno to the start of Christian Endeavor, such as the King James Bible, the Thirty Years' War, Dort, Westminster, the Quakers, Pietism, the Old Believers, Methodism, missions to India, China, Uganda and Greenland, the church in America, Lourdes and the First Vatican Council. Dates come from Kurtz, Bacon, Arnold and Schaff; Kurtz and Bacon are newly listed as sources, with the view each writer held. Every quotation was found in the books. Codex Sinaiticus notes that the monastery calls it a loan and not a gift. Migration `20261231030000_timeline_later_church_history.sql` registers the ids.
+
 ### Later Islamic history on the timeline
 AUS-237 (#695): 58 events from the founding of Timbuktu to 1898, such as the first Mongol ruler to become Muslim, the start and growth of the Ottoman state, Islam in China, Java, Sulu, Kashmir and Hausaland, and the Sanusi order. Dates come from Arnold, Gibbons and Snouck Hurgronje; the last two are newly listed as sources. Every quotation was found in the books, and dates that are rough, traditional or disputed are marked approximate. Needs `20261231020000_timeline_later_islamic_history.sql`, which only adds these events to the registry.
 
