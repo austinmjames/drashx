@@ -41,6 +41,9 @@ const publicId="00000000-0000-4000-8000-000000000401";
 const publicUpdate={id:"00000000-0000-4000-8000-000000000402",title:"Approved milestone",body:"The public sees only this approved update.",updated_at:"2026-12-20T12:00:00Z"};
 const hiddenUpdate={id:"00000000-0000-4000-8000-000000000403",title:"Hidden newer draft",body:"Private administrative update not approved for other members.",updated_at:"2026-12-21T12:00:00Z"};
 const pending = [];
+let inviteScenario = "normal";
+// The shape the app accepts: 64 hexadecimal characters.
+const fixtureToken = id => String(id).repeat(64);
 const writes = { title: 0, description: 0, invite: 0, revoke: 0 };
 let badgeRow=null,badgeSchemaReady=true;let badgeWrites=0;
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -136,6 +139,12 @@ const fixture = createServer(async (req, res) => {
       if(req.method==="DELETE"){const deleted=badgeRow;badgeRow=null;badgeWrites++;return send(deleted?[{project_id:deleted.project_id}]:[]);}
       return send({message:"Unsupported fixture badge action"},405);
     }
+    // The page lists invites through this call; the table is only written to.
+    if (entity === "my_project_email_invites") {
+      if(role==="owner" && inviteScenario==="error") return send({code:"XX000",message:"Synthetic failure"},500);
+      if(role==="owner" && inviteScenario==="past")return send([{id:71,email:"past@example.test",role:"viewer",access_level:"read_only",token:null,expires_at:"2026-12-25T00:00:00Z",state:"expired"}]);
+      return send(role === "owner" ? pending.map(({ id, email, role, access_level, token, expires_at }) => ({ id, email, role, access_level, token, expires_at, state: "pending" })) : []);
+    }
     if (entity === "project_invites") {
       assert.equal(role, "owner");
       if (req.method === "POST") {
@@ -145,7 +154,7 @@ const fixture = createServer(async (req, res) => {
         await wait(750);
         if (pending.some(invite => invite.email === input.email)) return send({ code: "23505", message: "Duplicate invite" }, 409);
         const id = pending.length + 1;
-        pending.push({ ...input, id, token: `fixture-token-${id}`, expires_at: "2027-01-01T00:00:00Z" });
+        pending.push({ ...input, id, token: fixtureToken(id), expires_at: "2027-01-01T00:00:00Z" });
         return send([{ id }]);
       }
       if (req.method === "DELETE") {
@@ -258,15 +267,15 @@ try {
       assert.equal(await publication.locator("[data-public-icon-review]").count(),0);
       assert.equal(await publication.getByRole("button",{name:"Publish icon only",exact:true}).count(),0);
       assert.equal(await publication.getByText("Review updated public details",{exact:true}).count(),0);
-      const settings=publication.locator("details").filter({has:tab.locator("summary").filter({hasText:"Public page settings"})});
+      const settings=publication.locator("details").filter({has:tab.locator("summary").filter({hasText:"Visibility"})});
       assert.equal(await settings.getAttribute("open"),null);
-      await settings.locator("summary").click();
-      assert.equal(await settings.locator('input[name="mode"]').getAttribute("value"),"options");
+      await settings.locator("summary").first().click();
+      assert.deepEqual(await settings.locator('input[name="mode"]').evaluateAll(nodes=>nodes.map(node=>node.value).sort()),["hide","options"]);
       for(const name of ["title","about","badge","startDate","collaboratorCount"])assert.equal(await settings.locator('input[name="'+name+'"]').count(),0);
       await settings.getByRole("button",{name:"Save public settings",exact:true}).waitFor();
-      await dashboard.getByRole("button",{name:"Edit Project name",exact:true}).click();
-      await dashboard.getByRole("button",{name:"Done editing Project name",exact:true}).click();
-      await dashboard.getByText("Saved.",{exact:true}).waitFor();
+      await tab.locator("main:visible").getByRole("button",{name:"Edit Project name",exact:true}).click();
+      await tab.locator("main:visible").getByRole("button",{name:"Done editing Project name",exact:true}).click();
+      await tab.locator("main:visible").getByText("Saved.",{exact:true}).waitFor();
       assert.equal(identityResaves.at(-1).p_field,"title");
       assert.equal(identityResaves.at(-1).p_expected,project.title);
       assert.equal(writes.title,0);
@@ -289,7 +298,16 @@ try {
         assert.equal(await tools.locator("[data-public-icon-review]").count(),1);
         assert.equal(await tools.getByRole("link",{name:"Manage share links",exact:true}).count(),1);
         assert.equal(await tools.getByRole("link",{name:"Manage public works",exact:true}).count(),1);
-        await latest.getByRole("link",{name:"Manage updates",exact:true}).click();
+        await latest.getByRole("link",{name:"Manage announcements",exact:true}).click();
+        // One row each, of one height; the address shows only when it could not be copied.
+        const rows=await tools.locator("summary").evaluateAll(all=>all.map(x=>Math.round(x.getBoundingClientRect().height)));assert.equal(new Set(rows).size,1,`management rows ${rows}`);
+        assert.equal(await tools.getByRole("link",{name:/published-projects/}).count(),0);
+        await tab.evaluate(()=>Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async()=>{throw new Error("blocked");}}}));
+        await tools.getByRole("button",{name:"Copy link",exact:true}).click();
+        await tools.getByRole("alert").getByRole("link",{name:/published-projects/}).waitFor();
+        await tab.evaluate(()=>Object.defineProperty(navigator,"clipboard",{configurable:true,value:{writeText:async text=>{window.__copied=text;}}}));
+        await tools.getByRole("button",{name:"Copy link",exact:true}).click();await tab.getByText("Public link copied.").first().waitFor();
+        assert((await tab.evaluate(()=>window.__copied)).endsWith("/published-projects/"+publicId));assert.equal(await tools.getByRole("link",{name:/published-projects/}).count(),0);
         const manager=tools.locator("details").filter({has:tab.locator("summary").filter({hasText:"Announcements"})});
         await manager.getByRole("button",{name:"New announcement",exact:true}).waitFor();
         await manager.locator("summary").click();
@@ -297,7 +315,7 @@ try {
       }else{
         assert.equal(await dashboard.getByText("Hidden newer draft",{exact:true}).count(),0);
         assert.equal(await dashboard.getByRole("link",{name:/Update public icon/}).count(),0);
-        assert.equal(await dashboard.getByRole("link",{name:"Manage updates",exact:true}).count(),0);
+        assert.equal(await dashboard.getByRole("link",{name:"Manage announcements",exact:true}).count(),0);
         assert.equal(await dashboard.getByRole("link",{name:"Manage share links",exact:true}).count(),0);
         assert.equal(await dashboard.getByRole("button",{name:"New announcement",exact:true}).count(),0);
       }
@@ -309,7 +327,7 @@ try {
       }),"DOM order follows visual/keyboard reading order");
       if(width<1024){assert(b.y>=a.y+a.height-1&&c.y>=b.y+b.height-1&&(!d||d.y>=c.y+c.height-1),"mobile visual order: identity, latest, progress, management");}
       else{assert(Math.abs(a.y-b.y)<2&&b.x>a.x+a.width-2,"desktop two-column headings");if(d)assert(Math.abs(c.y-d.y)<2&&d.x>c.x+c.width-2,"desktop management row aligns with progress");else assert(c.width>=a.width+b.width-2,"read-only progress fills the available width");}
-      const latestAction=latest.getByRole("link",{name:actor==="owner"?"Manage updates":"Read update",exact:true});
+      const latestAction=latest.getByRole("link",{name:actor==="owner"?"Manage announcements":"Read update",exact:true});
       await latestAction.focus();await tab.keyboard.press("Tab");
       assert(await work.evaluate(el=>el.contains(document.activeElement)),"keyboard tab moves from the latest update into project progress");
       assert.ok(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
@@ -332,6 +350,52 @@ try {
       await tab.close();
       console.log(width,actor,"no-update dashboard has no empty card or delayed management PASS");
     }
+    for(const width of [320,1280]){
+      const tab=await page("owner",width,false);await tab.goto(details.split("?")[0]+"?tab=people");
+      await tab.getByText("Invite collaborators",{exact:true}).waitFor();
+      const waiting=tab.getByRole("heading",{name:/^Pending invites/});assert.equal(await waiting.count(),0,"no card while nothing waits");
+      await tab.getByText("Invite collaborators",{exact:true}).click();await tab.getByLabel("Email",{exact:true}).fill("spare@example.test");await tab.getByRole("button",{name:"Create link",exact:true}).click();
+      await tab.getByRole("heading",{name:"Pending invites (1)"}).waitFor();await tab.getByRole("button",{name:"Copy invite link for spare@example.test"}).waitFor();
+      await tab.getByRole("button",{name:"Revoke invite for spare@example.test"}).click();await waiting.waitFor({state:"detached"});await tab.locator("[data-action-toast]").getByText("Invite revoked.").waitFor();
+      writes.invite--;writes.revoke--;
+      await tab.close();console.log(width,"people tab: invitation card appears with an invite and leaves with it PASS");
+    }
+    dashboardNoUpdates=false;
+    // Force RTL in the actual rendered browser layout; the application UI itself remains English.
+    for(const width of [390,1280]){
+      const tab=await page("owner",width,width===1280);const faults=[];tab.on("pageerror",e=>faults.push(e.message));
+      await tab.goto(details);
+      const dashboard=tab.locator("[data-project-dashboard]"),identity=dashboard.getByRole("region",{name:"Project details",exact:true}),latest=dashboard.locator("[data-project-latest-update]"),work=dashboard.locator("[data-project-core-progress]"),management=dashboard.locator("[data-project-management]");
+      await management.waitFor();await work.getByRole("heading",{name:"Project progress"}).waitFor();
+      await tab.evaluate(()=>document.documentElement.dir="rtl");
+      const [a,b,c,d]=await Promise.all([identity.boundingBox(),latest.boundingBox(),work.boundingBox(),management.boundingBox()]);
+      assert(a&&b&&c&&d);
+      if(width<1024)assert(b.y>=a.y+a.height-1&&c.y>=b.y+b.height-1&&d.y>=c.y+c.height-1);
+      else assert(Math.abs(a.y-b.y)<2&&b.x+b.width<=a.x+2&&Math.abs(c.y-d.y)<2&&d.x+d.width<=c.x+2);
+      const action=latest.getByRole("link",{name:"Manage announcements",exact:true});
+      await action.focus();await tab.keyboard.press("Tab");assert(await work.evaluate(e=>e.contains(document.activeElement)));
+      await action.click();await management.getByRole("button",{name:"New announcement",exact:true}).waitFor();
+      assert(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      assert.deepEqual(faults,[]);await tab.close();console.log(width,"RTL layout, keyboard and disclosure PASS");
+    }
+    // Hiding empty cards must not hide previous invitations or actionable load errors.
+    for(const scenario of ["past","error"]){
+      inviteScenario=scenario;
+      for(const width of [390,1280]){
+        const tab=await page("owner",width,true);await tab.goto(details+"?tab=people");
+        await tab.getByRole("heading",{name:/Pending invites/}).waitFor();
+        if(scenario==="past"){
+          await tab.getByText("Previous invitations",{exact:true}).click();
+          await tab.getByText("past@example.test · Expired",{exact:true}).waitFor();
+          assert.equal(await tab.getByRole("button",{name:"Remove expired invite for past@example.test"}).count(),1);
+        }else{
+          const alert=tab.getByRole("alert").filter({hasText:"Pending invites could not be loaded."});
+          await alert.waitFor();assert(await alert.getByRole("button",{name:"Try again"}).isVisible());
+        }
+        assert(await tab.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await tab.close();console.log(width,scenario,"invitation card preserved PASS");
+      }
+    }
+    inviteScenario="normal";
     assert.deepEqual(writes,{title:0,description:0,invite:0,revoke:0});
     process.exitCode=0;
   } else if (process.argv.includes("--project-nav-only")) {
@@ -496,16 +560,16 @@ try {
   };
   await invite(email("invitee"));
   await toast(phone, "Invite link created.").waitFor();
-  assert.ok(!phone.url().includes("fixture-token"));
+  assert.ok(!phone.url().includes(fixtureToken(1)));
   await phone.getByRole("button", { name: "Copy invite link for invitee@example.test" }).tap();
   await toast(phone, "Invite link copied.").waitFor();
   const firstLink = await phone.evaluate(() => window.fixtureClipboard);
-  assert.equal(firstLink, base + "/invite/fixture-token-1");
+  assert.equal(firstLink, base + "/invite/"+fixtureToken(1));
   await invite(email("invitee"));
   await toast(phone, "already has a pending invite").waitFor();
   await invite("spare@example.test");
   await phone.getByRole("button", { name: "Copy invite link for spare@example.test" }).tap();
-  assert.equal(await phone.getByLabel("Invite link", { exact: true }).inputValue(), base + "/invite/fixture-token-2");
+  assert.equal(await phone.getByLabel("Invite link", { exact: true }).inputValue(), base + "/invite/"+fixtureToken(2));
   await submit(phone, "Revoke invite for spare@example.test", "Revoking invite…");
   await toast(phone, "Invite revoked.").waitFor();
   assert.equal(new URL(phone.url()).searchParams.get("tab"), "people");
@@ -514,7 +578,7 @@ try {
   assert.equal(await phone.getByRole("button", { name: "Revoke invite for spare@example.test" }).count(), 0);
   const guest = await page(null, 390);
   await guest.goto(firstLink);
-  assert.equal(await guest.getByRole("main").getByRole("link", { name: "Log in", exact: true }).getAttribute("href"), "/login?next=%2Finvite%2Ffixture-token-1");
+  assert.equal(await guest.getByRole("main").getByRole("link", { name: "Log in", exact: true }).getAttribute("href"), "/login?next=%2Finvite%2F"+fixtureToken(1));
   await guest.goto(details);
   await guest.waitForURL(url => url.pathname === "/login");
   const outsider = await page("outsider", 390);
