@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import {jeremiahGuide} from "../lib/guide-jeremiah";
+import {guides,guidePath} from "../lib/guides";
+import {sitemapEntries} from "../lib/sitemap";
+import {guideMetadata,guideArticleData,guideImagePath} from "../lib/guide-seo";
+const slug="jeremiah-dead-sea-scrolls-shorter-version";
+assert.equal(jeremiahGuide.slug,slug);
+assert.equal(guides.filter(g=>g.slug===slug).length,1);
+assert.equal(sitemapEntries("/sitemap-pages.xml").filter(x=>x.path===guidePath(slug)).length,1);
+const doc=JSON.stringify(jeremiahGuide);
+for(const s of ["4Q70","4Q71","4Q72","4Q72a","4Q72b","2Q13","5a, 9, 5b, 11","2,700","33:14–26","25:14–31:44","LXX 34:16–18","4QJer^c"]) assert(doc.includes(s),s);
+assert(!/SEO & Publishing Metadata|Sources & Proof-Text Audit Log|3,100|oldest and most extensive|docs\.google\.com|you decide|pre-publish/i.test(doc));
+assert(jeremiahGuide.sections.some(x=>x.title==="Selected Sources & Further Reading"));
+assert(guideMetadata(jeremiahGuide).openGraph?.type==="article");
+assert(guideArticleData(jeremiahGuide).image.endsWith(guideImagePath(slug)));
+console.log("AUS-364 unique canonical guide, sourced text, technical metadata and sitemap PASS");
