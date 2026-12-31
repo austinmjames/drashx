@@ -53,6 +53,7 @@ const sectionDraftFixture=process.env.DRASHX_SECTION_DRAFT_FIXTURE==="1";
 const sectionLanguageFixture=process.env.DRASHX_SECTION_LANGUAGE_FIXTURE==="1"||sectionDraftFixture;
 const sectionLanguageLegacyFixture=process.env.DRASHX_SECTION_LANGUAGE_LEGACY_FIXTURE==="1";
 const namedMetadataFixture=process.env.DRASHX_NAMED_METADATA_FIXTURE==="1";
+let replaceAsvMissing=false;
 const findReplaceFixture=process.env.DRASHX_MANUSCRIPT_REPLACE_FIXTURE==="1"||namedMetadataFixture;
 const comparisonFixture=process.env.DRASHX_NAMED_COMPARISON_FIXTURE==="1";
 const projectTimelineFixture=process.env.DRASHX_PROJECT_TIMELINE_FIXTURE==="1";
@@ -548,6 +549,7 @@ const api=createServer(async(req,res)=>{
     if(name==="project_verse_translation_footnotes")return rows("select verse_id,sort_order,body from public.project_verse_translation_footnotes where project_id=$1 order by sort_order",[eq(url,"project_id")]);
     if(findReplaceFixture&&name==="project_bulk_translation_verses")return (await first("select public.project_bulk_translation_verses($1,$2::bigint[]) data",[info.p_project,info.p_verses])).data;
     if(findReplaceFixture&&name==="manuscript_replace_preview_page_v2")return (await first("select public.manuscript_replace_preview_page_v2($1,$2,$3,$4,$5,$6,$7,$8,$9) data",[info.p_project,info.p_work,info.p_edition,info.p_revision,info.p_base,info.p_kind,info.p_book,info.p_after,info.p_limit])).data;
+    if(findReplaceFixture&&name==="manuscript_replace_asv_rows")return (await first("select public.manuscript_replace_asv_rows($1,$2,$3,$4,$5,$6::text[]) data",[info.p_project,info.p_work,info.p_edition,info.p_revision,info.p_book,info.p_osis])).data;
     if(findReplaceFixture&&name==="manuscript_replace_commit_named_v3"&&namedMetadataPackaged)return (await first("select public.manuscript_replace_commit_named_v3($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb,$10,$11) data",[info.p_project,info.p_work,info.p_edition,info.p_revision,info.p_base,info.p_kind,info.p_book,info.p_name,JSON.stringify(info.p_changes),info.p_abbreviation,info.p_edition_year])).data;
     if(findReplaceFixture&&name==="manuscript_replace_commit_v2")return (await first("select public.manuscript_replace_commit_v2($1,$2,$3,$4,$5,$6,$7,$8,$9::jsonb) data",[info.p_project,info.p_work,info.p_edition,info.p_revision,info.p_base,info.p_kind,info.p_book,info.p_name,JSON.stringify(info.p_changes)])).data;
     if(findReplaceFixture&&name==="manuscript_replace_undo_v2")return (await first("select public.manuscript_replace_undo_v2($1,$2,$3,$4::uuid) data",[info.p_project,info.p_work,info.p_edition,info.p_batch])).data;
@@ -608,6 +610,7 @@ const api=createServer(async(req,res)=>{
     if(name==="project_progress")return {books:[],covered:0,commentary:0};
     return [];
   }));
+  if(replaceAsvMissing&&name==="manuscript_replace_asv_rows")return send({code:"PGRST202",message:"Could not find the function"},404);
   if(findReplaceFixture&&replaceResponseFault===name){replaceResponseFault=null;return send({code:"08006",message:"Synthetic lost database response after commit"},503);}
   return send(response);
  }catch(error){console.error("Fixture API",name,error.code,error.message);return send({code:error.code??"XX000",message:error.message,details:error.detail??null},error.code==="42501"?403:400);}
@@ -1358,6 +1361,44 @@ try{
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await c.close();
    console.log(width,"optional metadata first manual/bulk, cancel, invalid year, same-edition settings, compact/full comparison, viewer privacy, Undo PASS");
   }
+ }else if(findReplaceFixture&&process.env.DRASHX_REPLACE_ASV_ONLY==="1"){
+  // #677: the original ASV, in a project whose base is the ASV and which has no edits yet.
+  const asvProject=await first("insert into public.projects(slug,title,owner_id) values('asv-fixture','ASV fixture',$1) returning id",[owner]);
+  await q("insert into public.project_books(project_id,book_id) select $1,id from public.books where slug in ('ruth','matthew')",[asvProject.id]);
+  await serial(()=>actor(owner,()=>first("select public.choose_project_translation($1,'asv-1901')",[asvProject.id])));
+  const route=base+"/projects/asv-fixture/find-replace",ruth=JSON.parse(await readFile("data/translation-editions/asv/ruth.json","utf8"));
+  const has=word=>Object.entries(ruth).filter(([,body])=>new RegExp("\\b"+word+"\\b","i").test(body)),count=word=>has(word).reduce((sum,[,body])=>sum+body.match(new RegExp("\\b"+word+"\\b","gi")).length,0);
+  const saved=()=>serial(()=>q("select v.osis_id,t.body from public.project_verse_translations t join public.verses v on v.id=t.verse_id where t.project_id=$1 and t.is_edited order by v.id",[asvProject.id]));
+  const total=count("Jehovah");assert(total>10);
+  const choose=async(p,name,option)=>{const control=p.getByRole("combobox",{name,exact:true});if(await control.evaluate(el=>el instanceof HTMLSelectElement)){const label=(await control.locator("option").allTextContents()).find(text=>option.test(text));assert(label,name);await control.selectOption({label});}else{await control.click();await p.getByRole("option",{name:option}).click();}};
+  const search=async(p,find,replacement)=>{await p.getByRole("textbox",{name:"Find",exact:true}).fill(find);await p.getByRole("textbox",{name:"Replace with",exact:true}).fill(replacement);await p.getByRole("button",{name:"Preview matches"}).click();};
+  for(const width of [320,390,768,1280]){
+   const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(25000);await p.emulateMedia({colorScheme:width===390||width===1280?"dark":"light"});
+   await p.goto(route);await p.getByRole("heading",{name:"Find & Replace"}).waitFor();await p.waitForTimeout(700);
+   await choose(p,"Translation",/Hebrew Bible|Tanakh/);await choose(p,"Book",/^Ruth$/);
+   await search(p,"Jehovah","Yahweh");await p.getByRole("heading",{name:total+" matches",exact:true}).waitFor();
+   assert.equal((await saved()).length,0,"a preview saves nothing");assert.equal(await p.getByText(/saved wording was searched/).count(),0,"Ruth is complete in the ASV");
+   if(process.env.DRASHX_SHOTS)await p.screenshot({path:`${process.env.DRASHX_SHOTS}/asv-${width}.png`});
+   await p.getByRole("button",{name:"Select all",exact:true}).click();
+   const naming=p.getByRole("textbox",{name:"Translation name",exact:true});if(await naming.count())await naming.fill("My ASV");
+   await p.getByRole("button",{name:"Replace "+total,exact:true}).click();await p.getByRole("dialog").getByRole("button",{name:"Replace "+total,exact:true}).click();await p.getByText(total+" replacements applied.",{exact:true}).waitFor();
+   const wrote=await saved();assert.deepEqual(wrote.map(x=>x.osis_id).sort(),has("Jehovah").map(([osis])=>osis).sort());
+   for(const row of wrote)assert.equal(row.body,ruth[row.osis_id].replace(/\bJehovah\b/g,"Yahweh"),"only the matched word of the ASV changed");
+   // Saved and original wording are searched together, each verse once.
+   const naomi=count("Naomi");await search(p,"Naomi","Noomi");await p.getByRole("heading",{name:naomi+" matches",exact:true}).waitFor();
+   const places=await p.getByRole("region",{name:"Matches"}).or(p.locator('section[aria-label="Matches"]')).first().getByRole("link").allTextContents();
+   const order=places.map(x=>x.match(/(\d+):(\d+)/).slice(1).map(Number)).map(([a,b])=>a*1000+b);assert.deepEqual(order,[...order].sort((a,b)=>a-b),"matches are in reading order");
+   await search(p,"Jehovah","x");await p.getByRole("heading",{name:"0 matches",exact:true}).waitFor();
+   await p.getByRole("button",{name:/^Undo /}).click();await p.getByText("Replacement undone.",{exact:true}).waitFor();assert.equal((await saved()).length,0);
+   await search(p,"Jehovah","Yahweh");await p.getByRole("heading",{name:total+" matches",exact:true}).waitFor();
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await c.close();console.log(width,"ASV preview, replace, mixed search, order and Undo PASS");
+  }
+  const c=await make(owner,1280),p=await c.newPage();p.setDefaultTimeout(25000);await p.goto(route);await p.waitForTimeout(700);
+  await choose(p,"Translation",/New Testament/);await search(p,"Jesus","Yeshua");
+  await p.getByText(/The ASV has no text for \d+ verses here/).waitFor();
+  // Before the database update, a named ASV translation still searches saved wording and says so.
+  replaceAsvMissing=true;await choose(p,"Translation",/My ASV/);await choose(p,"Book",/^Ruth$/);await search(p,"Jehovah","Yahweh");await p.getByText("Only your saved wording was searched, not the original ASV text.").waitFor();await p.getByRole("heading",{name:"0 matches",exact:true}).waitFor();
+  replaceAsvMissing=false;await c.close();console.log("ASV gaps and older database are stated PASS");
  }else if(findReplaceFixture){
   const settings=base+"/projects/review-fixture?tab=settings",route=base+"/projects/review-fixture/find-replace";
   await serial(()=>actor(owner,()=>first("select public.studio_save_named_translation_checked($1,$2,null,'QA Custom','genesis',1,$3,'Messiah, messiah! MESSIAH. landlord {{fn:1}}','[{\"sort_order\":1,\"body\":\"Keep Messiah note\"}]'::jsonb,'standard',null,'[]') id",[project.id,book.work_id,verse.id])));
