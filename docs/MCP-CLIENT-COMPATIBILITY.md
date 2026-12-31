@@ -76,10 +76,12 @@ A URL row requires a pinned reviewed document SHA-256 and a separate
 default-off CIMD database control. Registry rows stay empty. The
 unmounted executor RPCs bind both external identity and document digest
 to the internal UUID; a UUID-only alias cannot register, exchange or
-rotate a URL client. Production composition remains static-only. The CIMD switch is a runtime
-stop, not permanent revocation; disable/rotate the affected client policy
-for permanent invalidation. A permanent gate-generation fence and per-request
-resolution remain required before enabling real clients. Per-client
+rotate a URL client. Production composition remains static-only. A private, DB-generated CIMD
+epoch changes when the CIMD or global enable switch or resource URL changes.
+Old external consent receipts, codes and grants cannot resume after restart;
+new explicit consent is required. Static client grants retain their existing
+semantics. Request-local resolution remains required before enabling real
+clients. Per-client
 read/commentary/translation flags default false; enabled static rows
 require at least one scope. A fresh DB-generated policy version is
 snapshotted at receipt registration and grant issuance. Any change to

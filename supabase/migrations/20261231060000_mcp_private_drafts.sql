@@ -7,7 +7,19 @@ set local lock_timeout='5s';
 -- membership/credentials here or place Supabase's broad service key in Vercel.
 create role drashx_mcp_executor nologin noinherit nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
 grant usage on schema public to drashx_mcp_executor;
-create table private.mcp_controls(singleton boolean primary key default true check(singleton),enabled boolean not null default false,drafts_enabled boolean not null default false,cimd_enabled boolean not null default false,resource_url text not null default 'https://www.drashx.com/api/mcp' check(resource_url~'^https://[a-zA-Z0-9.-]+/api/mcp$'));
+create table private.mcp_controls(singleton boolean primary key default true check(singleton),enabled boolean not null default false,drafts_enabled boolean not null default false,cimd_enabled boolean not null default false,cimd_epoch uuid not null default gen_random_uuid(),resource_url text not null default 'https://www.drashx.com/api/mcp' check(resource_url~'^https://[a-zA-Z0-9.-]+/api/mcp$'));
+-- A stop/restart or resource change is a permanent external authorization
+-- boundary, not a pause. Only the database generates its epoch.
+create function private.mcp_cimd_epoch_guard() returns trigger language plpgsql set search_path='' as $$
+begin
+ if tg_op='INSERT' then new.cimd_epoch:=gen_random_uuid();return new;end if;
+ if row(new.enabled,new.cimd_enabled,new.resource_url) is distinct from row(old.enabled,old.cimd_enabled,old.resource_url)
+ then new.cimd_epoch:=gen_random_uuid();else new.cimd_epoch:=old.cimd_epoch;end if;
+ return new;
+end$$;
+create trigger mcp_cimd_epoch_guard before insert or update on private.mcp_controls
+ for each row execute function private.mcp_cimd_epoch_guard();
+revoke all on function private.mcp_cimd_epoch_guard() from public,anon,authenticated,service_role,drashx_mcp_executor;
 insert into private.mcp_controls default values;
 -- Explicitly reviewed public OAuth clients. The registry stays empty.
 -- Nullable external identity binds a pinned CIMD document; the separate
@@ -49,7 +61,8 @@ create table private.mcp_grants(
  project_id bigint references public.projects(id) on delete cascade,
  client_id uuid not null references private.mcp_clients(id) on delete restrict,
  client_policy_version uuid not null,
- client_external_id text,client_document_hash text,
+ client_external_id text,client_document_hash text,cimd_epoch uuid,
+ check((client_external_id is null)=(cimd_epoch is null)),
  resource_url text not null default 'https://www.drashx.com/api/mcp',
  client_label text not null check(char_length(btrim(client_label)) between 1 and 80 and client_label=btrim(client_label) and client_label!~'[@<>[:cntrl:]]'),
  can_read boolean not null default false,can_commentary boolean not null default false,can_translation boolean not null default false,
@@ -150,7 +163,7 @@ create function private.mcp_grant_current(p_grant private.mcp_grants) returns bo
   and c.external_client_id is not distinct from p_grant.client_external_id and c.document_hash is not distinct from p_grant.client_document_hash and c.policy_version=p_grant.client_policy_version and c.display_label=p_grant.client_label
   and (not p_grant.can_read or c.can_read) and (not p_grant.can_commentary or c.can_commentary)
   and (not p_grant.can_translation or c.can_translation))
-  and exists(select 1 from private.mcp_controls c where c.singleton and c.enabled and c.resource_url=p_grant.resource_url and (p_grant.client_external_id is null or c.cimd_enabled))
+  and exists(select 1 from private.mcp_controls c where c.singleton and c.enabled and c.resource_url=p_grant.resource_url and (p_grant.client_external_id is null or (c.cimd_enabled and c.cimd_epoch=p_grant.cimd_epoch)))
   and private.mcp_actor_allowed(p_grant.actor_id)
   and (p_grant.project_id is null or private.mcp_project_permission(p_grant.project_id,p_grant.actor_id,null))
 $$;
@@ -238,8 +251,8 @@ begin
  if (select count(*) from private.mcp_grants where actor_id=actor and granted_at>now()-interval '24 hours')>=10
   or (select count(*) from private.mcp_grants where actor_id=actor and revoked_at is null and expires_at>now())>=20
  then raise exception 'Connector grant limit reached' using errcode='54000';end if;
- insert into private.mcp_grants(actor_id,project_id,client_id,client_policy_version,client_external_id,client_document_hash,client_label,resource_url,can_read,can_commentary,can_translation,expires_at)
- values(actor,p_project,c.id,c.policy_version,c.external_client_id,c.document_hash,c.display_label,settings.resource_url,p_read,p_commentary,p_translation,now()+interval '30 days') returning id into g;
+ insert into private.mcp_grants(actor_id,project_id,client_id,client_policy_version,client_external_id,client_document_hash,cimd_epoch,client_label,resource_url,can_read,can_commentary,can_translation,expires_at)
+ values(actor,p_project,c.id,c.policy_version,c.external_client_id,c.document_hash,case when c.external_client_id is not null then settings.cimd_epoch end,c.display_label,settings.resource_url,p_read,p_commentary,p_translation,now()+interval '30 days') returning id into g;
  insert into private.mcp_oauth_codes(code_hash,grant_id,redirect_uri,challenge,expires_at)
  values(p_code_hash,g,p_redirect,p_challenge,now()+interval '5 minutes');
  return g;
@@ -254,7 +267,8 @@ create table private.mcp_consent_intents(
  session_id uuid not null,
  client_id uuid not null references private.mcp_clients(id) on delete cascade,
  client_policy_version uuid not null,
- client_external_id text,client_document_hash text,
+ client_external_id text,client_document_hash text,cimd_epoch uuid,
+ check((client_external_id is null)=(cimd_epoch is null)),
  client_label text not null,
  redirect_uri text not null,
  resource_url text not null,
@@ -324,9 +338,9 @@ begin
  -- Keep consumed receipts briefly as tombstones; repeated confirmations
  -- cannot free the per-actor issuance cap or reuse an identical digest.
  if (select count(*) from private.mcp_consent_intents where actor_id=p_actor and expires_at>now())>=12 then return false;end if;
- insert into private.mcp_consent_intents(intent_hash,actor_id,session_id,client_id,client_policy_version,client_external_id,client_document_hash,client_label,redirect_uri,resource_url,project_id,
+ insert into private.mcp_consent_intents(intent_hash,actor_id,session_id,client_id,client_policy_version,client_external_id,client_document_hash,cimd_epoch,client_label,redirect_uri,resource_url,project_id,
  can_read,can_commentary,can_translation,challenge,expires_at)
- values(p_hash,p_actor,p_session,p_client,c.policy_version,c.external_client_id,c.document_hash,c.display_label,p_redirect,p_resource,p_project,p_read,p_commentary,p_translation,p_challenge,least(p_expires,now()+interval '5 minutes'))
+ values(p_hash,p_actor,p_session,p_client,c.policy_version,c.external_client_id,c.document_hash,case when c.external_client_id is not null then settings.cimd_epoch end,c.display_label,p_redirect,p_resource,p_project,p_read,p_commentary,p_translation,p_challenge,least(p_expires,now()+interval '5 minutes'))
  on conflict(intent_hash) do nothing;
  return found;
 end$$;
@@ -337,17 +351,20 @@ end$$;
 -- checks inside the private issuer. A second request waits and then fails.
 create function public.mcp_complete_consent_intent(p_hash text,p_code_hash text,p_confirmed boolean) returns uuid
 language plpgsql security definer set search_path='' as $$
-declare actor uuid:=auth.uid(); session_text text:=auth.jwt()->>'session_id'; i private.mcp_consent_intents%rowtype; g uuid;
+declare actor uuid:=auth.uid(); session_text text:=auth.jwt()->>'session_id'; i private.mcp_consent_intents%rowtype; g uuid; settings private.mcp_controls%rowtype;
 begin
  if actor is null or coalesce(auth.jwt()->>'is_anonymous','false')<>'false' or not coalesce(p_confirmed,false) or
  session_text is null or session_text!~'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'
  or p_hash is null or p_hash!~'^sha256:[a-f0-9]{64}$' or p_code_hash is null or p_code_hash!~'^sha256:[a-f0-9]{64}$'
  then raise exception 'Connector consent unavailable' using errcode='42501';end if;
+ select * into settings from private.mcp_controls where singleton and enabled for share;
+ if settings.singleton is null then raise exception 'Connector consent unavailable' using errcode='42501';end if;
  perform 1 from auth.sessions where id=session_text::uuid and user_id=actor for share;
  if not found then raise exception 'Connector consent unavailable' using errcode='42501';end if;
  select * into i from private.mcp_consent_intents where intent_hash=p_hash and actor_id=actor and session_id=session_text::uuid
  and expires_at>now() and consumed_at is null for update;
- if i.intent_hash is null or i.expires_at<=clock_timestamp() then raise exception 'Connector consent unavailable' using errcode='42501';end if;
+ if i.intent_hash is null or i.expires_at<=clock_timestamp() or i.resource_url is distinct from settings.resource_url
+  or (i.client_external_id is not null and (not settings.cimd_enabled or i.cimd_epoch is distinct from settings.cimd_epoch)) then raise exception 'Connector consent unavailable' using errcode='42501';end if;
  perform 1 from private.mcp_clients where id=i.client_id and display_label=i.client_label and policy_version=i.client_policy_version and external_client_id is not distinct from i.client_external_id and document_hash is not distinct from i.client_document_hash and enabled for share;
  if not found then raise exception 'Connector consent unavailable' using errcode='42501';end if;
  update private.mcp_consent_intents set consumed_at=now() where intent_hash=i.intent_hash;
@@ -407,6 +424,7 @@ begin
  perform 1 from private.mcp_clients where id=p_client and enabled and external_client_id is not distinct from p_external and document_hash is not distinct from p_document_hash
  and policy_version=g.client_policy_version and p_redirect=any(redirect_uris) for share;
  if not found then return jsonb_build_object('status','invalid_grant');end if;
+ if g.client_external_id is not null and not exists(select 1 from private.mcp_controls where singleton and cimd_enabled and cimd_epoch=g.cimd_epoch) then return jsonb_build_object('status','invalid_grant');end if;
  if c.consumed_at is not null then
   update private.mcp_grants set revoked_at=coalesce(revoked_at,now()) where id=g.id;
   return jsonb_build_object('status','invalid_grant');end if;
@@ -430,6 +448,7 @@ begin
  if g.client_id is distinct from p_client or g.client_external_id is distinct from p_external or g.client_document_hash is distinct from p_document_hash or g.resource_url is distinct from p_resource then return jsonb_build_object('status','invalid_grant');end if;
  perform 1 from private.mcp_clients where id=p_client and enabled and external_client_id is not distinct from p_external and document_hash is not distinct from p_document_hash and policy_version=g.client_policy_version for share;
  if not found then return jsonb_build_object('status','invalid_grant');end if;
+ if g.client_external_id is not null and not exists(select 1 from private.mcp_controls where singleton and cimd_enabled and cimd_epoch=g.cimd_epoch) then return jsonb_build_object('status','invalid_grant');end if;
  if r.used_at is not null then
   update private.mcp_grants set revoked_at=coalesce(revoked_at,now()) where id=g.id;
   return jsonb_build_object('status','invalid_grant');end if;
@@ -592,7 +611,8 @@ begin
   'canRead',g.can_read,'canCommentary',g.can_commentary,'canTranslation',g.can_translation,'grantedAt',g.granted_at,'expiresAt',g.expires_at,'revokedAt',g.revoked_at,
   'clientPolicyCurrent',exists(select 1 from private.mcp_clients c where c.id=g.client_id and c.enabled and c.external_client_id is not distinct from g.client_external_id and c.document_hash is not distinct from g.client_document_hash
    and c.policy_version=g.client_policy_version and c.display_label=g.client_label and (not g.can_read or c.can_read)
-   and (not g.can_commentary or c.can_commentary) and (not g.can_translation or c.can_translation)))
+   and (not g.can_commentary or c.can_commentary) and (not g.can_translation or c.can_translation))
+   and (g.client_external_id is null or exists(select 1 from private.mcp_controls c where c.singleton and c.enabled and c.cimd_enabled and c.cimd_epoch=g.cimd_epoch and c.resource_url=g.resource_url)))
   order by g.granted_at desc,g.id desc),'[]'::jsonb) from(select * from private.mcp_grants where actor_id=auth.uid() order by granted_at desc,id desc limit 100)g);
 end$$;
 create function public.revoke_my_mcp_grant(p_grant uuid) returns boolean language plpgsql security definer set search_path='' as $$
