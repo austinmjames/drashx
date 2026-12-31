@@ -48,4 +48,38 @@ do $$declare p bigint:=current_setting('drashx.article_limit_fixture')::bigint;b
  if public.my_article_character_limit(p) is not null or exists(select 1 from public.chapter_intro_articles where project_id=p) then raise exception 'outsider accessed private article';end if;
 end$$;
 reset role;
+-- #284 tables: whole and bounded, and their text is the article's text.
+do $$declare cell jsonb:='{"type":"tableCell","content":[{"type":"paragraph","content":[{"type":"text","text":"a"}]}]}'; line jsonb; wide jsonb;begin
+ line:=jsonb_build_object('type','tableRow','content',jsonb_build_array(cell,cell));
+ if private.article_doc_text(jsonb_build_object('type','doc','content',jsonb_build_array(jsonb_build_object('type','table','content',jsonb_build_array(line,line)))),'',0)<>'a'||chr(10)||'a'||chr(10)||'a'||chr(10)||'a' then raise exception 'table text';end if;
+ wide:=jsonb_build_object('type','tableRow','content',(select jsonb_agg(cell) from generate_series(1,9)));
+ begin
+  perform private.article_doc_text(jsonb_build_object('type','doc','content',jsonb_build_array(jsonb_build_object('type','table','content',jsonb_build_array(wide)))),'',0);
+  raise exception 'wide table accepted';
+ exception when sqlstate '22023' then null;end;
+ for wide in select jsonb_set(cell,'{attrs}',attrs,true) from (values
+  ('{"colspan":9}'::jsonb),('{"rowspan":2}'::jsonb),('{"colwidth":[24]}'::jsonb),
+  ('{"colspan":"1"}'::jsonb)
+ ) as a(attrs) union all select '{"type":"tableCell","content":[]}'::jsonb loop
+  begin
+   perform private.article_doc_text(wide,'tableRow',0);
+   raise exception 'unsupported table cell accepted';
+  exception when sqlstate '22023' then null;end;
+ end loop;
+ if private.article_doc_text(jsonb_set(cell,'{attrs}','{"colspan":1,"rowspan":1,"colwidth":null}'::jsonb,true),'tableRow',0)<>'a'
+  then raise exception 'valid unit cell refused';end if;
+end$$;
+set local role authenticated;
+select set_config('request.jwt.claim.sub','28210000-0000-4000-8000-000000000001',true);
+do $$declare p bigint:=current_setting('drashx.article_limit_fixture')::bigint;
+ doc jsonb:='{"type":"doc","content":[{"type":"table","content":[{"type":"tableRow","content":[{"type":"tableCell","content":[{"type":"paragraph","content":[{"type":"text","text":"a"}]}]}]}]}]}';
+begin
+ insert into public.chapter_intro_articles(project_id,scope,title,body,body_doc) values(p,'project','Unit table','a',doc);
+ begin
+  insert into public.chapter_intro_articles(project_id,scope,title,body,body_doc)
+  values(p,'project','Invalid table','a',jsonb_set(doc,'{content,0,content,0,content,0,attrs}','{"colspan":9}'::jsonb,true));
+  raise exception 'invalid table direct write accepted';
+ exception when sqlstate '22023' then null;end;
+end$$;
+reset role;
 rollback;

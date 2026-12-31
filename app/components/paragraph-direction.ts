@@ -2,20 +2,27 @@ import { Extension } from "@tiptap/core";
 import type { Node } from "@tiptap/pm/model";
 import { Plugin } from "@tiptap/pm/state";
 import { Decoration, DecorationSet } from "@tiptap/pm/view";
-import { proseDirection } from "@/lib/prose-direction";
+import { proseDirection, tableDirection } from "@/lib/prose-direction";
 
 // Document nodes never change in place, so only paragraphs being edited are read again.
 const known = new WeakMap<Node, "ltr" | "rtl">();
+function cellTexts(table: Node) {
+  const found: string[] = [];
+  table.forEach(row => row.forEach(cell => { found.push(cell.textContent); }));
+  return found;
+}
 function directionOf(node: Node) {
   let direction = known.get(node);
-  if (!direction) known.set(node, direction = proseDirection(node.textContent));
+  if (!direction) known.set(node, direction = node.type.name === "table" ? tableDirection(cellTexts(node)) : proseDirection(node.textContent));
   return direction;
 }
+// These follow the list or table around them.
+const within = new Set(["listItem", "tableRow", "tableHeader", "tableCell"]);
 function directions(doc: Node) {
   const found: Decoration[] = [];
   doc.descendants((node, pos) => {
     if (node.isInline) return false;
-    if (node.type.name !== "listItem") found.push(Decoration.node(pos, pos + node.nodeSize, { dir: directionOf(node) }));
+    if (!within.has(node.type.name)) found.push(Decoration.node(pos, pos + node.nodeSize, { dir: directionOf(node) }));
     return !node.isTextblock;
   });
   return DecorationSet.create(doc, found);

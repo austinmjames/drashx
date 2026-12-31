@@ -22,7 +22,10 @@ export function numberedArticleEditorDocument(node: JSONContent): JSONContent {
   let number = 0;
   const visit = (input: JSONContent): JSONContent => input.type === footnoteNode
     ? { type: footnoteNode, attrs: { number: ++number, key: `saved-${number}`, body: readFootnoteBody(input.attrs?.body) ?? "" } }
-    : { ...input, ...(input.content ? { content: input.content.map(visit) } : {}) };
+    : input.type === "tableCell" || input.type === "tableHeader"
+      // Even a malformed legacy/direct-write document must open as unit cells.
+      ? {type: input.type, content: input.content?.length ? input.content.map(visit) : [{type:"paragraph"}]}
+      : { ...input, ...(input.content ? { content: input.content.map(visit) } : {}) };
   return visit(node);
 }
 

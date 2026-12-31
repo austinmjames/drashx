@@ -4,6 +4,7 @@ import { ButtonProgress } from "@/app/components/button-progress";
 import Link from "next/link";
 import { BookOpen, Info, Languages, ListTree } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
 import { projectVerseLabel, type VerseNumbering } from "@/lib/verse-numbering";
 import { readerBookName, type ReaderNaming } from "@/lib/reader-names";
@@ -140,7 +141,7 @@ function WordReferences({ osis, position, project, naming = "neutral", numbering
             className="min-h-11 w-fit rounded-full px-3 font-semibold text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">
             <ButtonProgress pending={loading}>Load more references</ButtonProgress>
           </button>}
-      {loading && !page ? <p role="status" className="text-fg-secondary">Loading references…</p> : null}
+      {loading && !page ? <div role="status" aria-label="Loading references" className="grid gap-2">{[0,1,2].map(row=><Skeleton key={row} className="h-11 w-full"/>)}</div> : null}
       {failed ? <StatusNotice tone="error" retrying={loading} retry={() => {
         if (page?.next != null) { void more(); return; }
         setFailed(false);

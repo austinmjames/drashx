@@ -1,10 +1,10 @@
 import { QuranSurahBrowser } from "@/app/components/quran-surah-browser";
 import { EmptyState } from "@/app/components/empty-state";
 import { pageFrame } from "@/app/components/page-frame";
-import { PageHeader } from "@/app/components/page-header";
+import { PageHeader, pageTitleClass } from "@/app/components/page-header";
 import { actionButtonClass } from "@/app/components/action-button";
 import { expansionBrowseReligions, expansionReligionForCollection } from "@/lib/browse-expansion-religions";
-import { PageBackLink, pageTitleRowClass } from "@/app/components/page-back-link";
+import { PageBackLink } from "@/app/components/page-back-link";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -15,6 +15,7 @@ import { currentUser } from "@/lib/supabase/server";
 import { projectBrowseTraditions } from "@/lib/project-browse-tradition-server";
 import { Skeleton } from "@/app/components/skeleton";
 import { loadAccountShell } from "@/lib/account-shell";
+import { ownTradition } from "@/lib/timeline-religion-server";
 import { traditions, traditionView, type TraditionView } from "@/lib/tradition-browse";
 import { notFound } from "next/navigation";
 import { BookOpen, ChevronRight, Layers } from "lucide-react";
@@ -106,9 +107,8 @@ export default async function BrowsePage({ params, searchParams }: Params) {
         </ol>
       </nav>}
       <header className="grid gap-3">
-        <PageHeader title={titleFor(target)}
-          back={target.kind==="index"?{href:"/research/resources",label:"Back to Resources"}:target.kind!=="book"&&parent?{href:parent.path,label:`Back to ${parent.name}`}:undefined}
-          actions={target.kind==="index"&&<Link href={SECTION_INDEX} aria-label="Works by section" title="Works by section" className={actionButtonClass("quiet",true)}><Layers aria-hidden="true" className="size-5"/></Link>}/>
+        {target.kind==="index" ? <BooksHeader/> : <PageHeader title={titleFor(target)}
+          back={target.kind!=="book"&&parent?{href:parent.path,label:`Back to ${parent.name}`}:undefined}/>}
         {seo?.intro && <p className="max-w-prose text-sm leading-6 text-fg-secondary">{seo.intro}</p>}
         {seo && <p className="text-sm text-fg-secondary">{seo.original==="English"?"English":seo.original+" and English"} · {seo.translation}</p>}
       </header>
@@ -161,6 +161,20 @@ async function SectionCategoryLink({slug}:{slug:string}){
  return work?<BrowseRows label="Available text" items={[{name:work.title,href:sectionReaderHref(work.slug)}]}/>:<p className="text-sm text-fg-secondary">This text is not available yet.</p>;
 }
 
+/** One back arrow, always in the same place (#448): to the religions while one is open, otherwise to Resources.
+ * Which religion opens is only known after the title is on screen, so the page decides with `data-browse-religion`. */
+function BooksHeader() {
+  return <div className="-ms-3 flex min-h-11 min-w-0 items-center gap-1">
+    <span className="contents in-[main:has([data-browse-religion])]:hidden"><PageBackLink href="/research/resources" label="Back to Resources"/></span>
+    <span className="hidden in-[main:has([data-browse-religion])]:contents"><PageBackLink href="/browse?tradition=all" label="Back to religions"/></span>
+    <h1 className={pageTitleClass+" flex-1"}>Books</h1>
+    <Link href={SECTION_INDEX} aria-label="Works by section" title="Works by section" className={actionButtonClass("quiet",true)}><Layers aria-hidden="true" className="size-5"/></Link>
+  </div>;
+}
+
+/** The timeline and Browse open on the same choice, whether it was made in Profile or on an older account. */
+const browseReligionOf:Partial<Record<string,BrowseReligion["id"]>>={Jewish:"judaism",Christian:"christianity",Islamic:"islam","Latter-day Saint":"latter-day-saint"};
+
 async function TraditionIndex({searchParams}: Pick<Params, "searchParams">) {
   const works=await listSectionTraditionWorks();
   const browseReligions:BrowseReligion[]=[...bibleBrowseReligions];
@@ -168,7 +182,7 @@ async function TraditionIndex({searchParams}: Pick<Params, "searchParams">) {
   const islam=expansionBrowseReligions[0],lds=expansionBrowseReligions[1];
   const islamCollections=[...(findCatalogBook("al-fatiha")?[{name:"Quran",href:browsePath(["quran"])}]:quran?[{name:quran.title,href:sectionReaderHref(quran.slug)}]:[]),...(hadeethEncAvailable()?[{name:hadeethEncTitle,href:hadeethEncPath}]:[])];
   if(islamCollections.length)browseReligions.push({id:"islam",label:islam.label,href:"/browse?tradition=islam",collections:islamCollections});
-  if((await searchParams).tradition==="islam"&&islamCollections.length)return <><header className={pageTitleRowClass}><PageBackLink href="/browse?tradition=all" label="All religions"/><h2 className="text-xl font-semibold">Islam</h2></header><BrowseRows label="Islamic texts" items={islamCollections}/></>;
+  if((await searchParams).tradition==="islam"&&islamCollections.length)return <section data-browse-religion className="grid min-w-0 gap-2"><h2 className="text-lg font-semibold">Islam</h2><BrowseRows label="Islamic texts" items={islamCollections}/></section>;
   const mormonScripture = findCatalogBook("1-nephi")?.chapters.length
     ? {name:"Book of Mormon",href:browsePath(["book-of-mormon"])}
     : mormon ? {name:mormon.title,href:sectionReaderHref(mormon.slug)} : null;
@@ -176,14 +190,14 @@ async function TraditionIndex({searchParams}: Pick<Params, "searchParams">) {
     ...lds.collections.filter(slug=>slug!=="book-of-mormon"&&categoryHasText(slug)).map(slug=>({name:categoryBySlug(slug)!.name,href:browsePath([slug])}))];
   const ldsCollections=[...bibleBrowseReligions.find(r=>r.id==="christianity")!.collections,...ldsScriptures];
   if(ldsScriptures.length)browseReligions.push({id:lds.id,label:lds.label,href:"/browse?tradition=latter-day-saint",collections:ldsCollections});
-  if((await searchParams).tradition===lds.id&&ldsScriptures.length)return <><header className={pageTitleRowClass}><PageBackLink href="/browse?tradition=all" label="All religions"/><h2 className="text-xl font-semibold">{lds.label}</h2></header><BrowseRows label={lds.label+" collections"} items={ldsCollections}/></>;
+  if((await searchParams).tradition===lds.id&&ldsScriptures.length)return <section data-browse-religion className="grid min-w-0 gap-2"><h2 className="text-lg font-semibold">{lds.label}</h2><BrowseRows label={lds.label+" collections"} items={ldsCollections}/></section>;
   if ((await searchParams).tradition === "all") return <><ReligionSelector religions={browseReligions}/></>;
   const account=await loadAccountShell();
   if(!account.signedIn)return <><ReligionSelector religions={browseReligions}/></>;
   const [{supabase,user},projects,resume]=await Promise.all([currentUser(),currentReaderProjects(),currentProjectResume()]);
   if(!supabase||!user)return <><ReligionSelector religions={browseReligions}/></>;
-  const projectTraditions=await projectBrowseTraditions(supabase,projects.map(project=>project.slug));
-  return <BrowseTraditionDefault context={{projects,resumeSlug:resume?.project.slug??null,resumeHref:resume?.href??null,storageKey:projectResumeCookie(user.id)+":rail",initialPath:"/browse"}} religions={browseReligions} projectTraditions={projectTraditions} userNaming={account.readerNaming} userReligion={account.religion}/>;
+  const [projectTraditions,own]=await Promise.all([projectBrowseTraditions(supabase,projects.map(project=>project.slug)),ownTradition()]);
+  return <BrowseTraditionDefault context={{projects,resumeSlug:resume?.project.slug??null,resumeHref:resume?.href??null,storageKey:projectResumeCookie(user.id)+":rail",initialPath:"/browse"}} religions={browseReligions} projectTraditions={projectTraditions} ownReligion={own?browseReligionOf[own]??null:null}/>;
 }
 
 function TraditionPage({view}: {view: TraditionView}) {

@@ -42,6 +42,19 @@ try{
  await rejected(create(owner,"short",project,doc("😀".repeat(51000))),"Article text does not match document");
  const rich={type:"doc",content:[{type:"heading",attrs:{level:2},content:[{type:"text",text:"Title"}]},{type:"paragraph",content:[{type:"text",text:"שָׁלוֹם"},{type:"hardBreak"},{type:"text",text:"😀"},{type:"footnoteReference",attrs:{body:"note"}}]}]};
  assert.equal((await create(editor,"Title\nשָׁלוֹם\n😀",project,JSON.stringify(rich))).body,"Title\nשָׁלוֹם\n😀");
+ // Tables: the same text, shape and limits as lib/chapter-intro-document.ts.
+ const cell=(text,type="tableCell")=>({type,content:[{type:"paragraph",...(text?{content:[{type:"text",text}]}:{})}]});
+ const table=(...rows)=>JSON.stringify({type:"doc",content:[{type:"table",content:rows.map(cells=>({type:"tableRow",content:cells}))}]});
+ const mixed=table([cell("Word","tableHeader"),cell("מילה","tableHeader")],[cell("λόγος"),cell("")]);
+ assert.equal((await create(editor,"Word\nמילה\nλόγος",project,mixed)).body,"Word\nמילה\nλόγος");
+ await rejected(create(editor,"Word",project,mixed),"Article text does not match document");
+ const full=Array.from({length:50},()=>Array.from({length:8},()=>cell("a")));
+ await create(editor,Array(400).fill("a").join("\n"),project,table(...full));
+ for(const bad of [table(),table([]),table([cell("a"),cell("b")],[cell("c")]),table(Array.from({length:9},()=>cell("a"))),table(...full,[...full[0]])])await rejected(create(editor,"a",project,bad),"Invalid article table");
+ for(const content of [[{type:"table",content:[{type:"paragraph",content:[{type:"text",text:"a"}]}]}],[{type:"tableRow",content:[cell("a")]}],[{type:"bulletList",content:[{type:"listItem",content:[{type:"paragraph"},{type:"table",content:[{type:"tableRow",content:[cell("a")]}]}]}]}]])
+  await rejected(create(editor,"a",project,JSON.stringify({type:"doc",content})),"Invalid article document");
+ // 8,000 characters each in seven cells pass 50,000 together.
+ await rejected(create(editor,Array(7).fill("ש".repeat(8000)).join("\n"),project,table(Array.from({length:7},()=>cell("ש".repeat(8000))))));
  await meta(owner,{drashx_pro_for_owned_projects:true});assert.equal(await cap(owner),150000);assert.equal(await cap(owner,other),50000);assert.equal(await cap(editor),50000);
  await rejected(create(owner,"a".repeat(50001),other));
  await meta(editor,{plan:"pro",drashx_author_pro_until:"bad"});assert.equal(await cap(editor),50000);
