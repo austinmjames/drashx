@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Checks for import review and credit roles
+AUS-331, #583 and AUS-333, #378: a browser test now holds two finished features in place. After a review, the import page moves to the result, keeps the chosen file and saves nothing. Export credits use one role box that suggests only the roles of that project.
+
 ### 1.0.19 combined candidate — local verification in progress
 AUS-237: 232 net new sourced dates, independent source review and duplicate exclusion, bounded chronological browsing, full-catalog search and year jumps, no unnecessary map payload on Timeline. Local response budget described in `docs/qa/aus-237-next-history-source-review.md`. AUS-300: notebook hierarchy with stale-editor safeguards across container rename/deletion and legacy citation preservation. AUS-271, AUS-302–305, AUS-308–311 and AUS-235 combined on the current public 1.0.18 base. No production activation or release yet.
 
