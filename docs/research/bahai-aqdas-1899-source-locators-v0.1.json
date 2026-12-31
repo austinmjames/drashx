@@ -1,0 +1,605 @@
+{
+  "schemaVersion": "0.1.0",
+  "ticket": "AUS-142",
+  "work": "Kitáb-i-Aqdas",
+  "author": "Bahá’u’lláh",
+  "verifiedOn": "2026-12-31",
+  "status": "historical-source-locators-only",
+  "edition": {
+    "id": "aqdas-ar-tumanskii-st-petersburg-1899",
+    "title": "Kitabe Akdes",
+    "editor": "Aleksandr Grigor’evich Tumanskii",
+    "publication": "Imperial Academy of Sciences, St. Petersburg, 1899; Mémoires, eighth series, vol. 3, no. 6",
+    "originalLanguage": "ar",
+    "sourceScope": "Arabic main text, printed pp1–29 only; Russian introduction, translation and supplements not included in this digital page subset",
+    "catalog": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqd.htm",
+    "directory": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/",
+    "catalogueSha256": "499bb79065a019681cf93eccdd2fb9f29c3129ecb53503cea6531e1754e2b8b1",
+    "directorySha256": "9005f07135f1dbf5b1223bfe95614ce4ca3dae875afb4e252d6999e8a0ac02f4",
+    "originalImprintCorroboration": [
+      "https://dspace.nplg.gov.ge/handle/1234/597096",
+      "https://hurqalya.ucmerced.edu/node/426",
+      "https://www.iranicaonline.org/articles/tumanski-aleksandr-grigorevich/"
+    ]
+  },
+  "summary": {
+    "imagePages": 29,
+    "historicalUnitRange": [
+      1,
+      472
+    ],
+    "modernEnglishPrintedPageRange": [
+      19,
+      89
+    ],
+    "nativeRangeCountNote": "Contiguous historical edition ranges derived from headers and margin, not 472 independently located exact spans or 190 modern paragraphs."
+  },
+  "catalogueCautions": [
+    "H-Bahai compares its 1899 Arabic scan with a separate circa-1943 Tehran Arabic edition and references the 1992 English translation by printed page. Neither newer edition was downloaded or used as a text source.",
+    "The metadata label at Tehran p112 appears as K17-119, and p177 occurs twice in the last group. Do not silently correct or derive canonical paragraph links from these catalog labels.",
+    "The H-Bahai site states a 1995–2004 copyright notice. Historical imprint and underlying work do not independently clear facsimile/site rights or global distribution.",
+    "Full 1899 title/translation/supplements not independently read here. National Library of Georgia PDF direct link returned HTTP 410; Bahaiarc PDF returned 503; separately catalogued 8.1 MB Starieknigi mirror returned 404."
+  ],
+  "reviewGates": {
+    "readyForIngest": false,
+    "independentNativeReview": false,
+    "semanticAlignmentVerified": false,
+    "rightsCleared": false,
+    "exactNativeUnitSpansVerified": false,
+    "fullHistoricalVolumeVerified": false,
+    "modernParagraphCrosswalkVerified": false
+  },
+  "pages": [
+    {
+      "printedPage": 1,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd001.gif",
+      "bytes": 13605,
+      "sha256": "3494fe616b20da825651e919229fbaa276376f0229e14baed8511885de9f791b",
+      "dimensions": [
+        586,
+        619
+      ],
+      "historicalUnitStart": 1,
+      "historicalUnitEnd": 9,
+      "rangeEvidence": "visible-margin-labels",
+      "modernEnglishPrintedPageRange": [
+        19,
+        20
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 2,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd002.gif",
+      "bytes": 18938,
+      "sha256": "3c0bfa5172dbaf2b91a1941383fdb97c68e882cb62215e92fcf828be91a9fc34",
+      "dimensions": [
+        515,
+        824
+      ],
+      "historicalUnitStart": 10,
+      "historicalUnitEnd": 27,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        20,
+        23
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 3,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd003.gif",
+      "bytes": 20908,
+      "sha256": "6b5dd08b586b084aa57c38746a3983947b6991144f0b5384c3a73bd49cced6a4",
+      "dimensions": [
+        556,
+        826
+      ],
+      "historicalUnitStart": 28,
+      "historicalUnitEnd": 44,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        23,
+        25
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 4,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd004.gif",
+      "bytes": 22080,
+      "sha256": "87796c05728def2342abb88625e138a8db948fae16d40bb5fa40213aacb5bba4",
+      "dimensions": [
+        569,
+        899
+      ],
+      "historicalUnitStart": 45,
+      "historicalUnitEnd": 58,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        25,
+        27
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 5,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd005.gif",
+      "bytes": 20802,
+      "sha256": "979f5ddacdc9ddbbc99ee17d490cc768aadf6e5f27db742d3706f70425ece312",
+      "dimensions": [
+        557,
+        850
+      ],
+      "historicalUnitStart": 59,
+      "historicalUnitEnd": 70,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        27,
+        30
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 6,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd006.gif",
+      "bytes": 20282,
+      "sha256": "50a1de4d6d490d67eefa691d1d869497f0aba9a89842c4729686521b9acec8d0",
+      "dimensions": [
+        565,
+        850
+      ],
+      "historicalUnitStart": 71,
+      "historicalUnitEnd": 86,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        30,
+        32
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 7,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd007.gif",
+      "bytes": 20976,
+      "sha256": "af55f77e477a4a0fdcb4ef26a013770d75033db4be922d06ef47ba87ba67d101",
+      "dimensions": [
+        565,
+        850
+      ],
+      "historicalUnitStart": 87,
+      "historicalUnitEnd": 104,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        32,
+        34
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 8,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd008.gif",
+      "bytes": 24354,
+      "sha256": "7d3d067ce4d54306b5a47ee3b0166163a66c20caa7adfff5c7606d6dffe319e5",
+      "dimensions": [
+        625,
+        966
+      ],
+      "historicalUnitStart": 105,
+      "historicalUnitEnd": 118,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        34,
+        37
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 9,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd009.gif",
+      "bytes": 21669,
+      "sha256": "6561970e533d86b9397d356fb27172868eb6a77edbcddc67b556433fd5e9923b",
+      "dimensions": [
+        565,
+        850
+      ],
+      "historicalUnitStart": 119,
+      "historicalUnitEnd": 132,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        37,
+        39
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 10,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd010.gif",
+      "bytes": 21197,
+      "sha256": "a8c0e107189662fdd57f308a10d649a2247e9597ee66e66ba5e989051e16d281",
+      "dimensions": [
+        565,
+        850
+      ],
+      "historicalUnitStart": 133,
+      "historicalUnitEnd": 148,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        39,
+        42
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 11,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd011.gif",
+      "bytes": 21480,
+      "sha256": "65152dc4970e459d39d0cac0a1f924dd8b28dfbc092280ea8489491df966e5e7",
+      "dimensions": [
+        565,
+        850
+      ],
+      "historicalUnitStart": 149,
+      "historicalUnitEnd": 158,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        42,
+        44
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 12,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd012.gif",
+      "bytes": 22115,
+      "sha256": "882a31a832a8713e8f419d279c83abaf7839648911ec2c5990a94793465782d6",
+      "dimensions": [
+        565,
+        850
+      ],
+      "historicalUnitStart": 159,
+      "historicalUnitEnd": 174,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        44,
+        46
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 13,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd013.gif",
+      "bytes": 27709,
+      "sha256": "f55e88a77a396950dbdf44840a43339cadc9387394f6482fd7d6d91b4bd6f05e",
+      "dimensions": [
+        625,
+        941
+      ],
+      "historicalUnitStart": 175,
+      "historicalUnitEnd": 191,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        46,
+        49
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 14,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd014.gif",
+      "bytes": 25160,
+      "sha256": "a788a9082982047866dd2a5e852f7a4e33fd2c070ed84ab1a3f28d8666bd2286",
+      "dimensions": [
+        625,
+        941
+      ],
+      "historicalUnitStart": 192,
+      "historicalUnitEnd": 208,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        49,
+        51
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 15,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd015.gif",
+      "bytes": 26886,
+      "sha256": "1f737d0d9606e0bb6ea267bfeb69ed0fcb8690f41361b961d8ce9abb73b8987d",
+      "dimensions": [
+        625,
+        941
+      ],
+      "historicalUnitStart": 209,
+      "historicalUnitEnd": 224,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        51,
+        54
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 16,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd016.gif",
+      "bytes": 24998,
+      "sha256": "fb15ebbb2a266c01b49b9181976a8fd5907de583f1c7ce9d5185cfde6b4d78d2",
+      "dimensions": [
+        625,
+        941
+      ],
+      "historicalUnitStart": 225,
+      "historicalUnitEnd": 241,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        54,
+        56
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 17,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd017.gif",
+      "bytes": 25022,
+      "sha256": "b1fae7ed0f666b1b3175764a5f9c643006d320f4cccaa8e1357f2048118df8d8",
+      "dimensions": [
+        625,
+        941
+      ],
+      "historicalUnitStart": 242,
+      "historicalUnitEnd": 256,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        56,
+        58
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 18,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd018.gif",
+      "bytes": 25329,
+      "sha256": "8786207496d87045eae66fcf189c7471fda3d2922da3532df3fcdfea20160f1a",
+      "dimensions": [
+        625,
+        941
+      ],
+      "historicalUnitStart": 257,
+      "historicalUnitEnd": 271,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        58,
+        61
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 19,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd019.gif",
+      "bytes": 30438,
+      "sha256": "042158ef8f0ce6aa0f4f33a8d1a6648a0832bb44ec9a8e4c439bdf903f595181",
+      "dimensions": [
+        625,
+        941
+      ],
+      "historicalUnitStart": 272,
+      "historicalUnitEnd": 291,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        61,
+        63
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "right-edge scan noise"
+    },
+    {
+      "printedPage": 20,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd020.gif",
+      "bytes": 25578,
+      "sha256": "0426524c058e43ace6c06f1833bb18931bd041505fc03ab905ea08c44911e57a",
+      "dimensions": [
+        625,
+        941
+      ],
+      "historicalUnitStart": 292,
+      "historicalUnitEnd": 310,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        63,
+        66
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 21,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd021.gif",
+      "bytes": 33216,
+      "sha256": "60cbd9163981acc5c4fefe546e2baca3db4e124fcdc69d6ce8dabddb73f81aba",
+      "dimensions": [
+        625,
+        941
+      ],
+      "historicalUnitStart": 311,
+      "historicalUnitEnd": 328,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        66,
+        69
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "right-edge scan noise"
+    },
+    {
+      "printedPage": 22,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd022.gif",
+      "bytes": 25561,
+      "sha256": "491f205cce258a46963af2cdc98b3086e05d60a21c43077ee704301dbbe29610",
+      "dimensions": [
+        625,
+        941
+      ],
+      "historicalUnitStart": 329,
+      "historicalUnitEnd": 349,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        69,
+        71
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 23,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd023.gif",
+      "bytes": 31945,
+      "sha256": "fb14e5888ba208e97a3eade639190d370834c570d913b1b4ceda1b5908df1b10",
+      "dimensions": [
+        625,
+        941
+      ],
+      "historicalUnitStart": 350,
+      "historicalUnitEnd": 364,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        71,
+        74
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "right-edge scan noise"
+    },
+    {
+      "printedPage": 24,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd024.gif",
+      "bytes": 25732,
+      "sha256": "cdb959c73871b9c84ec843c2166736ace093974f97d8571efee3c60f33f7ee1b",
+      "dimensions": [
+        625,
+        941
+      ],
+      "historicalUnitStart": 365,
+      "historicalUnitEnd": 383,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        74,
+        76
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 25,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd025.gif",
+      "bytes": 27453,
+      "sha256": "924909a84dff3d0dfb806bc9af63a330517e5013d3fa8e9de5c51bffa6b12659",
+      "dimensions": [
+        625,
+        941
+      ],
+      "historicalUnitStart": 384,
+      "historicalUnitEnd": 403,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        76,
+        79
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 26,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd026.gif",
+      "bytes": 25088,
+      "sha256": "958f55979fdb6395ac6ff8c552d8f871c962ce34d5486654e38a0251ed44a6a5",
+      "dimensions": [
+        625,
+        941
+      ],
+      "historicalUnitStart": 404,
+      "historicalUnitEnd": 418,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        79,
+        81
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 27,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd027.gif",
+      "bytes": 28597,
+      "sha256": "7f898770e3689d22f832767aa0a2ca230e9a3659d2069fba2258fe8cc838a6e5",
+      "dimensions": [
+        625,
+        941
+      ],
+      "historicalUnitStart": 419,
+      "historicalUnitEnd": 434,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        81,
+        83
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "right-edge scan noise"
+    },
+    {
+      "printedPage": 28,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd028.gif",
+      "bytes": 25938,
+      "sha256": "eccee720dc8a82e9efd84ecce8b938c2e19d45e57a211f79c0a5028cd2093b61",
+      "dimensions": [
+        625,
+        941
+      ],
+      "historicalUnitStart": 435,
+      "historicalUnitEnd": 453,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        83,
+        86
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "header or margin range reviewed"
+    },
+    {
+      "printedPage": 29,
+      "scan": "https://www.h-net.org/~bahai/areprint/vol1/aqdas/aqdtum/aqd029.gif",
+      "bytes": 30957,
+      "sha256": "87019100aa859b41101f11c61317d43d919ad562cf52c334a24a25f3af5987c4",
+      "dimensions": [
+        625,
+        941
+      ],
+      "historicalUnitStart": 454,
+      "historicalUnitEnd": 472,
+      "rangeEvidence": "visible-running-header",
+      "modernEnglishPrintedPageRange": [
+        86,
+        89
+      ],
+      "modernLocatorStatus": "catalogue-only-unverified",
+      "review": "right-edge scan noise"
+    }
+  ]
+}
