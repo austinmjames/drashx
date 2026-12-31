@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Jewish history, 1140–1511, on the timeline
+Adds 51 sourced events to the timeline: scholars from Abraham ibn Ezra to Abravanel, charters and expulsions, the Paris disputation, the plague years, and the Reuchlin dispute over Hebrew books. Issue #695.
+
 ### Christian history, 107–583, on the timeline
 Adds 46 sourced events to the timeline, from Ignatius of Antioch to Gregory of Tours: early writers and martyrs, church councils, monastic life, and the end of Roman rule in the West. Issue #695.
 
