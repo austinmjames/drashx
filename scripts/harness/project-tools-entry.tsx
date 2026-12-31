@@ -12,7 +12,7 @@ import { normalizeDocument } from "../../lib/project-tools";
 const long = "AnExtremelyLongUnbrokenSyntheticHeadingToCheckWrappingOnNarrowPhoneScreens";
 const doc = (kind: Parameters<typeof normalizeDocument>[0], input: unknown[]) => ({ canEdit: true, revision: 1, body: normalizeDocument(kind, input).body as never[] });
 const sources = doc("sources", [{ kind: "book", title: "Ich und Du", authors: ["Buber, Martin"], year: 1923 }, { kind: "article", title: "עיונים בתהלים", authors: ["כהן, דוד"], containerTitle: "תרביץ", volume: "4", year: 1990 }, { kind: "web", title: long, authors: [], url: `https://example.org/${long}` }]);
-const glossary = doc("glossary", [{ id: "g-1", term: "חֶסֶד", translation: "steadfast love; kindness", locale: "he" }, { id: "g-2", term: "λόγος", translation: long, locale: "grc", caseRule: "exact" }]);
+const glossary = doc("glossary", [{ id: "g-1", term: "חֶסֶד", translation: "steadfast love; kindness", locale: "he" }, { id: "g-2", term: "λόγος", translation: long, locale: "grc", caseRule: "exact", tags: ["ספר תהילים", "Theology", long.slice(0, 40)], note: "First line.\nשורה שנייה." }]);
 const style = doc("style_guide", [{ language: "he", term: "יהוה", rendering: "the LORD", note: "Small capitals in print." }]);
 const outline = doc("outline", [{ id: "a", parentId: null, sortOrder: 0, title: "Part one" }, { id: "b", parentId: "a", sortOrder: 0, title: "מבוא לספר" }]);
 const verse = { osis: "Gen.1.1", original: "בְּרֵאשִׁ֖ית בָּרָ֣א אֱלֹהִ֑ים אֵ֥ת הַשָּׁמַ֖יִם וְאֵ֥ת הָאָֽרֶץ׃", translation: "In the beginning God created the heavens and the earth." };
