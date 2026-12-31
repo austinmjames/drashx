@@ -11,6 +11,7 @@ import { StatusNotice } from "@/app/components/status-notice";
 
 import { X } from "lucide-react";
 import {
+  Fragment,
   createContext,
   useCallback,
   useContext,
@@ -19,6 +20,7 @@ import {
   useRef,
   useState,
   useSyncExternalStore,
+  type ReactElement,
   type ReactNode,
   type RefObject,
 } from "react";
@@ -26,7 +28,7 @@ import { createPortal } from "react-dom";
 import { Skeleton } from "@/app/components/skeleton";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { useReaderPrefs } from "@/app/components/use-reader-prefs";
-import { displayHebrew } from "@/lib/hebrew-display";
+import { displayHebrew, isParagraphSign } from "@/lib/hebrew-display";
 import { tokenHasEntry, type LexiconToken } from "@/lib/lexicon-types";
 import {alignInterlinear,interlinearEligible} from "@/lib/interlinear";
 import {useInterlinear} from "@/app/components/use-interlinear";
@@ -304,7 +306,7 @@ export function OriginalWords({
   const showGloss=!!aligned?.some(item=>item.gloss);
   return (
     <p ref={ref} dir={dir} lang={lang} data-interlinear={showGloss?"on":undefined} className={className}>
-      {words.map((word, position) => {
+      {keepSigns(lang === "he" ? words : [], words.map((word, position) => {
         const stripped = lang === "he" ? displayHebrew(word, prefs) : word;
         const sourceOffset=wordOffsets[position]??-1;
         const shown=stripped.length>0?stripped:word;
@@ -312,7 +314,7 @@ export function OriginalWords({
         const marked=sourceOffset>=0&&shown===word?paintHighlightText(shown,marks,sourceOffset):shown;
         return (
           <span key={position}>
-            {position > 0 ? " " : null}
+            {position > 0 && !(lang === "he" && isParagraphSign(word)) ? " " : null}
             <span className={showGloss?"inline-flex max-w-full flex-col items-center align-top py-0.5":undefined}>
             <WordButton
               osisId={osisId}
@@ -326,9 +328,19 @@ export function OriginalWords({
             </span>
           </span>
         );
-      })}
+      }))}
     </p>
   );
+}
+
+/** Joins a paragraph sign to the word before it, so it never stands alone on a line. */
+function keepSigns(words: readonly string[], shown: ReactElement[]): ReactElement[] {
+  return shown.flatMap((node, index) => {
+    if (index && isParagraphSign(words[index] ?? "")) return [];
+    let end = index + 1;
+    while (isParagraphSign(words[end] ?? "")) end += 1;
+    return end === index + 1 ? [node] : [<Fragment key={index}>{index > 0 ? " " : null}<span className="whitespace-nowrap">{shown.slice(index, end).flatMap((part, at) => at ? ["\u00A0", part] : [part])}</span></Fragment>];
+  });
 }
 
 function WordButton({

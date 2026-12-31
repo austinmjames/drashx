@@ -244,8 +244,12 @@ if(railStreamFixture){
   if(signed)await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
   const p=await c.newPage();p.setDefaultTimeout(20000);const errors=[];p.on("pageerror",e=>errors.push(p.url()+" "+e.message));
   if(dir==="rtl")await p.addInitScript(()=>{document.addEventListener("DOMContentLoaded",()=>{document.documentElement.dir="rtl";});});
-  const nav=p.getByRole("navigation",{name:"Workspace navigation",exact:true}).filter({visible:true}),customize=nav.getByRole("button",{name:"Customize",exact:true}),list=p.getByRole("group",{name:"Pin to sidebar"}),pin=name=>list.getByRole("checkbox",{name,exact:true}),here=()=>nav.locator("[aria-current=page]").allInnerTexts();
-  await p.goto(base+"/research/resources");await customize.waitFor();const main=await nav.getByRole("link").count();
+  const nav=p.getByRole("navigation",{name:"Workspace navigation",exact:true}).filter({visible:true}),customize=nav.getByRole("button",{name:"Pin resources to sidebar",exact:true}),list=p.getByRole("group",{name:"Pin to sidebar"}),pin=name=>list.getByRole("checkbox",{name,exact:true}),here=()=>nav.locator("[aria-current=page]").allInnerTexts();
+  await p.goto(base+"/research/resources");await customize.waitFor();
+  // The pin stands right above the line over Profile and Settings (AUS-305).
+  assert(await customize.locator("svg.lucide-pin").count());assert(await nav.getByRole("link",{name:"Resources",exact:true}).locator("svg.lucide-layout-grid").count());
+  {const own=nav.getByRole("link",{name:signed?"Profile":"Settings",exact:true}),[a,b]=await Promise.all([customize.boundingBox(),own.boundingBox()]);assert(b.y-a.y-a.height>=0&&b.y-a.y-a.height<=16,`${a.y+a.height} ${b.y}`);assert((await nav.getByRole("link").last().innerText()).trim()==="Settings");}
+  const main=await nav.getByRole("link").count();
   // Keyboard: open, reach the first choice, pin it, close, and be back on the button.
   await customize.focus();await p.keyboard.press("Enter");await list.waitFor();await p.keyboard.press("Tab");
   assert(await pin("Two passages").evaluate(el=>el===document.activeElement));await p.keyboard.press("Space");assert.equal(await nav.getByRole("link",{name:"Two passages",exact:true}).count(),1);
@@ -265,7 +269,7 @@ if(railStreamFixture){
   await p.getByRole("button",{name:"Expand sidebar",exact:true}).click();await customize.click();await list.waitFor();await p.keyboard.press("Escape");await list.waitFor({state:"hidden"});await p.getByRole("button",{name:"Collapse sidebar",exact:true}).waitFor();
   if(process.env.DRASHX_SHOTS)await p.screenshot({path:`${process.env.DRASHX_SHOTS}/pins-open-${signed?"member":"guest"}-${theme}-${dir}.png`});
   // Phones and tablets keep their own navigation.
-  for(const width of [390,768]){await p.setViewportSize({width,height:850});assert.equal(await p.getByRole("button",{name:"Customize",exact:true}).filter({visible:true}).count(),0);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
+  for(const width of [390,768]){await p.setViewportSize({width,height:850});assert.equal(await p.getByRole("button",{name:"Pin resources to sidebar",exact:true}).filter({visible:true}).count(),0);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
   assert.deepEqual(errors,[]);await c.close();console.log(signed?"signed in":"guest",theme,dir,"pin, limit, keyboard, current page, reload PASS");
  }
 }else if(activeResearchFixture){

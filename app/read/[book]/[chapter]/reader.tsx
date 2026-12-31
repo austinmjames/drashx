@@ -11,6 +11,7 @@ import { StatusNotice } from "@/app/components/status-notice";
 import { pageTitleRowClass } from "@/app/components/page-back-link";
 import { startTransition, useCallback, useEffect, useLayoutEffect, useRef, useState, useMemo, type ReactNode } from "react";
 import { PROJECT_READER_SELECTION, READER_VISIBLE_REFERENCE, projectPassageHref, publicPassageHref } from "@/lib/project-passage";
+import { ViewMenu } from "@/app/projects/[slug]/commentary/[book]/[chapter]/view-menu";
 import { ChapterArticleActions, VerseCard, useChapterRegistration } from "@/app/projects/[slug]/commentary/[book]/[chapter]/studio-shell";
 import { loadAdjacentProjectChapter } from "@/app/projects/[slug]/commentary/[book]/[chapter]/chapter-batch";
 import { hebrewBibleName, readerBookName, type ReaderNaming } from "@/lib/reader-names";
@@ -482,7 +483,7 @@ export function Reader({
           {pending.prev && nextLoadingInView ? "Loading adjacent chapters."
             : pending.prev ? "Loading the previous chapter." : nextLoadingInView ? "Loading the next chapter." : ""}
         </p>
-        <StickyChapterHeader chapter={activeOptionsChapter} heading="h1" chapters={pickerChapters} naming={naming} numbering={numbering} project={project} active displayChapter={activeDisplay} displayLabel={String(activeDisplay)} actions={activeArticleActions ? <ChapterArticleActions chapter={activeKey} label={activeLabel}/> : undefined}/>
+        <StickyChapterHeader chapter={activeOptionsChapter} heading="h1" chapters={pickerChapters} naming={naming} numbering={numbering} project={project} active displayChapter={activeDisplay} displayLabel={String(activeDisplay)} actions={<>{activeArticleActions && <ChapterArticleActions chapter={activeKey} label={activeLabel}/>}<ViewMenu/></>}/>
         {notice ? <p className="mb-6 text-sm text-fg-secondary">{notice}</p> : null}
 
         {batch("prev")}

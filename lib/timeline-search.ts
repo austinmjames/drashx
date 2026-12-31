@@ -96,10 +96,24 @@ export function timelineLongDetail(e:Pick<TimelineEvent,"description"|"detail">)
 export const everyEvent:TimelineFilters={traditions:[],time:"",beliefs:true,regions:[],types:[],dates:"both"};
 export const timelineTimes:readonly {value:string;label:string;span:readonly [number,number]}[]=[
  {value:"bce",label:"Before 1 CE",span:[-Infinity,-1]},{value:"early",label:"1–500 CE",span:[1,500]},{value:"middle",label:"501–1500 CE",span:[501,1500]},{value:"modern",label:"After 1500 CE",span:[1501,Infinity]}];
+/** Keep the chronology navigable without mounting every date card. Searches
+ * and filters always use the complete catalog, never just the current page. */
+export const timelinePageSize=64;
+export function isDatedEvent(e:Pick<TimelineEvent,"beforeCreation"|"startYear"|"endYear">){return !e.beforeCreation&&e.startYear!==null&&e.endYear!==null;}
+export function timelineDatePage(events:readonly Pick<TimelineEvent,"id">[],id:string|null):number{
+ const index=id===null?-1:events.findIndex(e=>e.id===id);
+ return index<0?0:Math.floor(index/timelinePageSize);
+}
+export function timelineDateWindow<T>(events:readonly T[],requested:number){
+ const pages=Math.max(1,Math.ceil(events.length/timelinePageSize));
+ const page=Math.max(0,Math.min(pages-1,Number.isSafeInteger(requested)?requested:0));
+ const start=page*timelinePageSize,end=Math.min(start+timelinePageSize,events.length);
+ return {page,pages,start,end,items:events.slice(start,end)};
+}
 export const filtersOn=({traditions,time,beliefs,regions,types,dates="both"}:TimelineFilters)=>[traditions.length,time,!beliefs,regions.length,types.length,dates!=="both"].filter(Boolean).length;
 /** Every word must appear in the title, description, period, place or tradition. A time leaves out events with no known year. */
 export function findEvents<T extends TimelineEvent>(events:readonly T[],raw:string,{traditions,time,beliefs,regions,types,dates="both"}:TimelineFilters=everyEvent):T[]{
  const span=timelineTimes.find(t=>t.value===time)?.span,bases=timelineDateBases(events);
  const words=normalizeEntityQuery(raw).split(/\s+/).filter(Boolean);if(raw.trim()&&!words.length)return [];
- return events.filter(e=>{const basis=bases.get(e.id);if(dates!=="both"&&basis&&basis!==dates)return false;const matchesTradition=traditions.includes(e.tradition??worldHistory)||traditions.includes("Jewish")&&basis==="historical";if(traditions.length&&!matchesTradition||regions.length&&!regions.some(region=>e.regions?.includes(region))||types.length&&!types.some(type=>e.types?.includes(type))||!beliefs&&e.theology||span&&(e.startYear===null||e.endYear===null||e.endYear<span[0]||e.startYear>span[1]))return false;const text=normalizeEntityQuery([e.title,e.description,e.detail,...(e.tags??[]),e.period,e.placeName,e.tradition,e.beforeCreation?"before creation":null,e.theology?"theology":null].filter(Boolean).join(" "));return words.every(word=>text.includes(word));});
+ return events.filter(e=>{const basis=bases.get(e.id);if(dates!=="both"&&basis&&basis!==dates)return false;const matchesTradition=traditions.includes(e.tradition??worldHistory)||traditions.includes("Jewish")&&basis==="historical";if(traditions.length&&!matchesTradition||regions.length&&!regions.some(region=>e.regions?.includes(region))||types.length&&!types.some(type=>e.types?.includes(type))||!beliefs&&e.theology||span&&(e.startYear===null||e.endYear===null||e.endYear<span[0]||e.startYear>span[1]))return false;if(!words.length)return true;const text=normalizeEntityQuery([e.title,e.description,e.detail,...(e.tags??[]),e.period,e.placeName,e.tradition,e.beforeCreation?"before creation":null,e.theology?"theology":null].filter(Boolean).join(" "));return words.every(word=>text.includes(word));});
 }
