@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Church history from 1296 to 1545 on the timeline (#695)
+The timeline gains 120 events from church history, among them the end of the Templars, the popes at Avignon, three rival popes and the councils that replaced them, the Hussites heard at Basel, union attempts with the Greek, Armenian and Coptic churches, Savonarola’s Florence, the first bishops’ sees in the Americas and Thomas More’s Utopia. Dates that sources disagree on are marked approximate.
+
 ### Jewish history from 118 to 1290 on the timeline (#695)
 The timeline gains 110 events from Jewish history, among them the end of Hadrian’s bans, Rome’s tax on the patriarch’s funds, the closing and reopening of Babylonia’s academies, the councils of Spain and France, crusader attacks and the communities that survived them, Maimonides’s letter to his translator and England’s Jews before their expulsion. Dates that sources disagree on are marked approximate.
 
