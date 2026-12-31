@@ -4,6 +4,30 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Skeletons instead of the "Opening page…" pill
+AUS-312: when a page or a tab takes longer than 150 ms, its shape is drawn in place of the old content. The pill at the top and the small spinner inside tabs are gone. It covers every link and script that changes page, through Next's `instrumentation-client.ts` navigation hook. The header, rail and bottom bar stay in use, the old page stays underneath (drafts and scroll position survive), and a quick page shows nothing extra. Saved marks, saved passages and word references also show rows instead of "Loading…" text. No migration or flag.
+
+### Phone sheets keep their Close button in view
+AUS-314 (#498): the title and Close button of the Projects, Profile, More and profile card sheets no longer scroll away on short screens. The Reader options popover stays inside an 800 px high window. The reported iOS case (Reader options sheet) was already fixed by the shared dialog. Removed the account menu's unreachable phone and rail versions. How to move another sheet: `docs/qa/aus-314-sheets.md`. No migration or flag.
+
+### Unknown analytics answers stay off
+AUS-313 (#447): checked frame by frame that no privacy notice appears for someone who already answered or accepted; the blinking popup was fixed in #591. One gap closed: when the answer kept with an account cannot be read, that page asks nothing and counts nothing, even if this browser holds an older yes. No policy text, migration or flag change, and analytics stays off.
+
+### Replies are written where they belong
+(AUS-317, #571) Choosing Reply in commentary or an article discussion now opens the one reply box right under that reply, instead of at the end of the thread. Choosing another reply moves the box and keeps what was typed; Cancel returns to the reply. No migration.
+
+### Browse opens on your religion, whichever it is
+(AUS-318, #448) Books already opened on the project's religion, then your own, with one way back to the others. It missed people who chose Islam, or Latter-day Saint, in their profile; it now uses the same rule as the Timeline. Looking at another religion changes no setting. No migration.
+
+### Long articles always show their count
+(AUS-321, #282) An article longer than your current limit always shows its character count, not only near the limit. The 50,000 (Free) and 150,000 (Pro) limits are built and tested, and stay off until the switch in `private.article_limit_controls` is turned on. No migration.
+
+### Tables in articles
+AUS-322 (#284): the article editor can insert a table, with a heading row, on Free and Pro. Tab moves between cells and adds a row at the end; one button adds or deletes rows and columns. A table holds up to 8 columns and 50 rows, and its text counts toward the article limit. Wide tables scroll on their own on a phone. In a PDF a long table continues on the next page with its headings repeated; Word and ebook files keep real tables. Needs migration 20261231100000 before the release; until then saving a table fails and the draft stays.
+
+### Settings sections and shorter account lists
+AUS-319 (#573). Each Settings section has its own address, so a reload or shared link opens the same one. Log out stays in place on wide screens. Follower and referral counts are one line each, the referral code field is gone because Copy referral link already gives it, and Legal lists Request account deletion. The loading outline matches the page. No permission, privacy or password change.
+
 ### 1.0.19 combined candidate — local verification in progress
 AUS-237: 232 net new sourced dates, independent source review and duplicate exclusion, bounded chronological browsing, full-catalog search and year jumps, no unnecessary map payload on Timeline. Local response budget described in `docs/qa/aus-237-next-history-source-review.md`. AUS-300: notebook hierarchy with stale-editor safeguards across container rename/deletion and legacy citation preservation. AUS-271, AUS-302–305, AUS-308–311 and AUS-235 combined on the current public 1.0.18 base. No production activation or release yet.
 

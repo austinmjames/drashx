@@ -8,9 +8,10 @@ const variants = {
   invite: "Loading the project invitation",
 } as const;
 
-/** Same shapes for streamed navigation and the page's Suspense boundary. */
-export function ProjectLoading({ view }: { view: keyof typeof variants }) {
-  return <main aria-busy="true" aria-label={variants[view]}
+/** Same shapes for streamed navigation and the page's Suspense boundary. `cover` draws them over the page being left, so it adds no second main region. */
+export function ProjectLoading({ view, cover = false }: { view: keyof typeof variants; cover?: boolean }) {
+  const Frame = cover ? "div" : "main";
+  return <Frame aria-busy={cover ? undefined : true} aria-label={cover ? undefined : variants[view]}
     className={pageFrame(view === "detail" ? "split" : view === "invite" ? "narrow" : "reading")}>
     <div className="flex flex-wrap items-center justify-between gap-3">
       <Skeleton className="h-9 w-40 max-w-full" />
@@ -28,5 +29,5 @@ export function ProjectLoading({ view }: { view: keyof typeof variants }) {
       <div className="grid gap-2 rounded-2xl bg-md-surface-container p-3"><div className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-2"><Skeleton className="size-[4.5rem] !rounded-xl"/><div className="grid gap-2"><Skeleton className="h-5 w-32 max-w-full"/><Skeleton className="h-7 w-full"/><Skeleton className="h-6 w-4/5"/></div></div><Skeleton className="h-4 w-56 max-w-full"/></div>
       <Skeleton className="h-6 w-40 max-w-full" /><Skeleton className="h-36 w-full !rounded-2xl" />
     </>}
-  </main>;
+  </Frame>;
 }

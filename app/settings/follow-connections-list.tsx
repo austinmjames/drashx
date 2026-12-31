@@ -29,9 +29,11 @@ export function FollowConnectionsList({followers,following,profiles}:{followers:
       finally{setWorking(null);}
     });
   }
-  return <section aria-labelledby={heading} className="mt-5 grid min-w-0 gap-3 border-t border-border-subtle pt-4">
-    <h3 id={heading} className="text-base font-semibold">Your connections</h3>
-    <dl className="flex gap-6 text-sm"><div><dt className="text-fg-secondary">Followers</dt><dd className="text-lg font-semibold">{followers}</dd></div><div><dt className="text-fg-secondary">Following</dt><dd className="text-lg font-semibold">{following}</dd></div></dl>
+  return <section aria-labelledby={heading} className="mt-5 grid min-w-0 gap-2 border-t border-border-subtle pt-4">
+    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+      <h3 id={heading} className="text-base font-semibold">Your connections</h3>
+      <p className="text-sm tabular-nums text-fg-secondary">{followers} {followers===1?"follower":"followers"} · {following} following</p>
+    </div>
     {profiles.length===0?<p className="py-2 text-sm text-fg-secondary">You aren’t following anyone yet.</p>:<ul className="divide-y divide-border-subtle">
       {profiles.map(profile=><li key={profile.id} className="flex min-w-0 items-center gap-2 py-1">
         <div className="min-w-0 flex-1">

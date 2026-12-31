@@ -2,36 +2,21 @@
 
 import { clearCommentaryDraftsOnSignOut } from "@/lib/commentary-draft";
 
-import { LogOut, SlidersHorizontal, UserRound, X } from "lucide-react";
+import { LogOut, SlidersHorizontal, UserRound } from "lucide-react";
 import { useWorkspaceNavigation, GuardedWorkspaceLink } from "./guarded-workspace-link";
-import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import { createPortal } from "react-dom";
+import { useEffect, useId, useRef, useState } from "react";
 import { ProfileAvatar } from "@/app/components/profile-avatar";
 import { parseAvatar,type Avatar } from "@/lib/avatar";
 
 const itemClass =
   "flex min-h-11 w-full items-center gap-3 px-3 text-left text-sm font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring";
 
-function usePhone(): boolean {
-  return useSyncExternalStore(
-    (onChange) => {
-      const media = window.matchMedia("(max-width: 767px)");
-      media.addEventListener("change", onChange);
-      return () => media.removeEventListener("change", onChange);
-    },
-    () => window.matchMedia("(max-width: 767px)").matches,
-    () => true,
-  );
-}
-
 /**
- * Profile, Settings, and Log out. Phones open a bottom sheet. Wider screens
- * get a menu under the avatar button.
+ * Profile, Settings, and Log out, under the avatar button of the site header.
+ * Phones and workspaces have these in their own navigation instead.
  */
-export function ProfileMenu({ fullName, avatar, rail = false, compact = false }: { fullName: string | null; avatar:Avatar|null; rail?: boolean; compact?: boolean }) {
-  const phone = usePhone();
+export function ProfileMenu({ fullName, avatar }: { fullName: string | null; avatar:Avatar|null }) {
   const [open, setOpen] = useState(false);
-  const [railPosition, setRailPosition] = useState<{ top: number; left?: number; right?: number }>();
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const menuId = useId();
@@ -89,18 +74,13 @@ export function ProfileMenu({ fullName, avatar, rail = false, compact = false }:
       close();
     }
     document.addEventListener("keydown", onKey);
-    // On phones the backdrop owns the complete tap; removing it on pointerdown
-    // can send the following click to a link behind the sheet.
-    if (!phone) document.addEventListener("pointerdown", onPointerDown);
-    const previousOverflow = document.body.style.overflow;
-    if (phone) document.body.style.overflow = "hidden";
+    document.addEventListener("pointerdown", onPointerDown);
     return () => {
       document.removeEventListener("keydown", onKey);
       document.removeEventListener("pointerdown", onPointerDown);
-      document.body.style.overflow = previousOverflow;
       returnTo?.focus({ preventScroll: true });
     };
-  }, [open, phone]);
+  }, [open]);
 
   const confirmWorkspaceNavigation=useWorkspaceNavigation();
   const actions = (
@@ -109,10 +89,10 @@ export function ProfileMenu({ fullName, avatar, rail = false, compact = false }:
         <UserRound className="size-4" aria-hidden />
         Profile
       </GuardedWorkspaceLink>
-      {!rail && <GuardedWorkspaceLink href="/settings" className={itemClass} onNavigate={close}>
+      <GuardedWorkspaceLink href="/settings" className={itemClass} onNavigate={close}>
         <SlidersHorizontal className="size-4" aria-hidden />
         Settings
-      </GuardedWorkspaceLink>}
+      </GuardedWorkspaceLink>
       <form action="/auth/sign-out" method="post" onSubmit={async event => {
         event.preventDefault();const form=event.currentTarget;
         if (!await confirmWorkspaceNavigation()) return;
@@ -134,34 +114,15 @@ export function ProfileMenu({ fullName, avatar, rail = false, compact = false }:
       aria-modal="true"
       aria-labelledby={titleId}
       data-profile-menu
-      style={!phone && rail ? railPosition : undefined}
       onKeyDown={event => {
         if (event.key !== "Escape") return;
         event.preventDefault();
         event.stopPropagation();
         close();
       }}
-      className={
-        phone
-          ? "fixed inset-x-0 bottom-0 z-50 rounded-t-2xl bg-md-dialog pb-[max(0.5rem,env(safe-area-inset-bottom))] text-fg-primary"
-          : `${rail ? "fixed" : "absolute right-0 mt-2"} z-40 w-56 rounded-2xl bg-md-dialog ring-1 ring-border-subtle text-fg-primary`
-      }
+      className="absolute end-0 z-40 mt-2 w-56 rounded-2xl bg-md-dialog text-fg-primary ring-1 ring-border-subtle"
     >
-      <div className={phone ? "flex items-center justify-between gap-3 px-4 pt-4 pb-2" : "sr-only"}>
-        <h2 id={titleId} className="font-display text-[20px] leading-[1.35] font-semibold">
-          Profile menu
-        </h2>
-        {phone ? (
-          <button
-            type="button"
-            className="inline-flex min-h-11 min-w-11 items-center justify-center rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
-            aria-label="Close account menu"
-            onClick={close}
-          >
-            <X className="size-4" aria-hidden />
-          </button>
-        ) : null}
-      </div>
+      <h2 id={titleId} className="sr-only">Profile menu</h2>
       {actions}
     </div>
   );
@@ -171,39 +132,17 @@ export function ProfileMenu({ fullName, avatar, rail = false, compact = false }:
       <button
         ref={triggerRef}
         type="button"
-        className={rail ? "inline-flex min-h-14 w-full items-center justify-center gap-0.5 rounded-xl px-1 py-1.5 text-[11px] font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring flex-col" : "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"}
+        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring"
         aria-expanded={open}
         aria-controls={menuId}
         aria-haspopup="dialog"
         aria-label={label}
-        title={rail && compact ? undefined : label}
-        onClick={event => {
-          if (rail && !phone && !open) {
-            const anchor = event.currentTarget;
-            const rect = anchor.getBoundingClientRect();
-            const workspaceRail = anchor.closest("[data-project-rail]")?.getBoundingClientRect();
-            const rtl = getComputedStyle(anchor).direction === "rtl";
-            const top = Math.max(8, Math.min(rect.top, window.innerHeight - 168));
-            setRailPosition(workspaceRail ? {
-              top, ...(rtl ? {right: window.innerWidth - workspaceRail.left + 8} : {left: workspaceRail.right + 8}),
-            } : {top: Math.min(rect.bottom + 8, window.innerHeight - 168), right: 8});
-          }
-          setOpen(current => !current);
-        }}
+        title={label}
+        onClick={() => setOpen(current => !current)}
       >
         <ProfileAvatar style={visibleAvatar} variant="navigation"/>
-        {rail && !compact && <span className="dx-nav-label">Account</span>}
       </button>
-      {open && phone
-        ? createPortal(
-            <>
-              <div aria-hidden="true" className="fixed inset-0 z-40 bg-inverted/40" onClick={close} />
-              {panel}
-            </>,
-            document.body,
-          )
-        : null}
-      {open && !phone ? rail ? createPortal(panel, document.body) : panel : null}
+      {open ? panel : null}
     </div>
   );
 }
