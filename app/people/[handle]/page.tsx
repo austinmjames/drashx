@@ -24,7 +24,7 @@ import { publicProjectDate } from "@/lib/public-project-publication";
 import { decodeProfileFollowState } from "@/lib/profile-follow";
 import { FollowProfileButton, GuestFollowProfileLink } from "./follow-profile";
 import { MoreProfileActions } from "./block-profile";
-import { readProfileRecommendations, RecommendationList } from "./profile-recommendations";
+import { readProfileRecommendations, RecommendationList } from "@/app/components/public-recommendations";
 import { Skeleton } from "@/app/components/skeleton";
 
 import {readPublicProfileShare} from "@/lib/public-identity-share-data";

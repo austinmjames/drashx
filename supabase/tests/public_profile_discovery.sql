@@ -33,6 +33,13 @@ set local role anon;
 do $$declare r jsonb:=public.read_profile_recommendations('fixture-discovery-1');begin
  if r is null or jsonb_array_length(r->'people')<>4 or jsonb_array_length(r->'projects')<>4 or r::text like '%fixture-discovery-1%' or r::text like '%fixture-discovery-7%' or r::text like '%fixture-discovery-8%' or r::text like '%PRIVATE_RELIGION%' or r::text like '%Live private title%' or r::text like '%owner_id%' or public.read_profile_recommendations('fixture-discovery-8') is not null then raise exception 'Anonymous bounded projection failed: %',r;end if;
 end $$;
+do $$declare id uuid;r jsonb;begin
+ -- The project page: the same people, never the page itself, and nothing for a private or unknown project.
+ r:=public.read_profile_recommendations('fixture-discovery-1');id:=(r->'projects'->0->>'public_id')::uuid;
+ r:=public.read_project_recommendations(id);
+ if r is null or jsonb_array_length(r->'people')<>4 or jsonb_array_length(r->'projects')<>4 or r::text like '%'||id||'%' or r::text like '%fixture-discovery-7%' or r::text like '%fixture-discovery-8%' or r::text like '%Approved project 8%' or r::text like '%PRIVATE_RELIGION%' or r::text like '%Live private title%' then raise exception 'Project page projection failed: %',r;end if;
+ if public.read_project_recommendations(gen_random_uuid()) is not null or public.read_project_recommendations(null) is not null then raise exception 'Unknown project must have no list';end if;
+end $$;
 reset role;
 insert into private.user_follows(follower_id,followed_id) values('49100000-0000-4000-8000-000000000002','49100000-0000-4000-8000-000000000003');
 insert into private.user_blocks(blocker_id,blocked_id) values
@@ -46,11 +53,27 @@ do $$declare r jsonb:=public.read_profile_recommendations('fixture-discovery-1')
  if r->'people' is distinct from '[{"handle":"fixture-discovery-6","public_name":"Discovery Fixture 6"}]'::jsonb or
     jsonb_array_length(r->'projects')<>2 or exists(select 1 from jsonb_array_elements(r->'projects') x where x->>'title' not in ('Approved project 6','Approved project 7')) then raise exception 'Actor-relative exclusions failed: %',r;end if;
 end$$;
+do $$declare r jsonb:=public.read_profile_recommendations('fixture-discovery-1');id uuid;begin
+ id:=(select (x->>'public_id')::uuid from jsonb_array_elements(r->'projects') x where x->>'title'='Approved project 6');
+ r:=public.read_project_recommendations(id);
+ if r->'people' is distinct from '[{"handle":"fixture-discovery-1","public_name":"Discovery Fixture 1"},{"handle":"fixture-discovery-6","public_name":"Discovery Fixture 6"}]'::jsonb or jsonb_array_length(r->'projects')<>1 or r->'projects'->0->>'title' is distinct from 'Approved project 7' then raise exception 'Project page exclusions failed: %',r;end if;
+end$$;
 reset role;
 update private.project_publications set published=false where project_id=(select id from public.projects where slug='discovery-project-6');
 set local role authenticated;
 do $$ declare r jsonb:=public.read_profile_recommendations('fixture-discovery-1');begin
  if jsonb_array_length(r->'projects')<>1 or r->'projects'->0->>'title'<>'Approved project 7' then raise exception 'Withdrawal not honored: %',r;end if;
+end$$;
+do $$begin
+ if exists(select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace cross join (values('anon'),('authenticated')) a(who) where n.nspname='private' and p.proname='discovery_recommendations' and has_function_privilege(a.who,p.oid,'execute')) then raise exception 'The shared query must stay private';end if;
+end$$;
+reset role;
+create temp table withdrawn as select s.public_id from private.project_publications s join public.projects p on p.id=s.project_id where p.slug='discovery-project-6';
+grant select on withdrawn to anon;
+set local role anon;
+select set_config('request.jwt.claim.sub','',true);
+do $$begin
+ if public.read_project_recommendations((select public_id from withdrawn)) is not null then raise exception 'A withdrawn project must have no list';end if;
 end$$;
 reset role;
 rollback;

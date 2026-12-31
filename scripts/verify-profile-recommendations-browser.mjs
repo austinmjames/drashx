@@ -22,6 +22,7 @@ const legal=[{slug:"privacy",version:notice.version,published_at:notice.publishe
 const profile={public_name:"Fixture Author",handle:"fixture-author",bio:"Public biography",status:"",image_data:null,author_url:"",organization_name:"",organization_url:"",religion:"",denomination:"",project_titles:[],interests:["history","peshat","interfaith","textual-criticism","ethics"],primary_language:""};
 const person={handle:"fixture-person",public_name:"Recommended Person"};
 const project={public_id:publicId,title:"Recommended Project"};
+const currentProject="49100000-0000-4000-8000-000000000009";let announcements=[];const askedProjects=[];
 let following=false,projectFollowing=false,blocked=false,blockWrites=0,enabled=true,ownPage=false,hidden=false,facts=null;
 const fixture=createServer(async(req,res)=>{
  const path=new URL(req.url,"http://localhost");let id;
@@ -42,10 +43,12 @@ const fixture=createServer(async(req,res)=>{
    case "profile_block_state":return send(signed?blocked:null);
    case "read_identity_card":{const value=await body();assert.equal(value.p_handle,person.handle);return send({username:person.handle,display_name:person.public_name,status:"Public status",profile_accessible:true,self:false,shared_projects:null,following:false,mutual:false,can_follow:signed,can_block:signed,blocked_by_me:false,image_data:null,avatar_look:null});}
    case "read_profile_recommendations":return send(enabled?{people:!signed||!following?[person]:[],projects:!signed||!projectFollowing?[project]:[]}:null);
-   case "set_profile_follow":{const value=await body();assert(signed);assert.equal(value.p_handle,person.handle);following=value.p_following;return send({following,mutual:false,can_follow:true});}
+   case "read_project_recommendations":{const value=await body();askedProjects.push(value.p_public_id);return send(enabled?{people:!signed||!following?[person]:[],projects:!signed||!projectFollowing?[project]:[]}:null);}
+  case "read_published_project":return send(hidden?null:{public_id:currentProject,title:"Current Project",about:"What this project is about.",icon:null,start_date:"2026-01-01",collaborator_count:2,progress:null,show_public_works:false,scope_summary:null});
+  case "set_profile_follow":{const value=await body();assert(signed);assert.equal(value.p_handle,person.handle);following=value.p_following;return send({following,mutual:false,can_follow:true});}
    case "set_project_following":{const value=await body();assert(signed);assert.equal(value.p_public_id,publicId);projectFollowing=value.p_follow;return send(true);}
    case "set_profile_block":{const value=await body();assert(signed);assert.equal(value.p_handle,profile.handle);blocked=value.p_blocked;blockWrites++;return send(blocked);}
-   case "read_project_community":return send({announcements:[],can_follow:signed,following:projectFollowing});
+   case "read_project_community":return send({announcements,can_follow:signed,following:projectFollowing});
    default:return send([]);
  }
 });
@@ -147,7 +150,32 @@ try {
   const share=await p.getByRole("button",{name:"Share profile",exact:true}).boundingBox(),own=await edit.boundingBox();assert(own.x+own.width<=share.x&&Math.abs(own.y-share.y)<2,"Share beside Edit");
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+"/own-"+width+".png"});await c.close();console.log("PASS",width,"own profile");
  }
- ownPage=false;enabled=false;
+ ownPage=false;
+ // The same list beside a public project, with and without project updates above it.
+ for(const width of [320,390,768,1280]){
+  for(const signed of [false,true]){
+   following=false;projectFollowing=false;announcements=signed?[{id:"49100000-0000-4000-8000-0000000000a1",title:"Fixture update",body:"A short public update.",updated_at:"2026-01-02T00:00:00Z"}]:[];
+   const c=await browser.newContext({viewport:{width,height:850},isMobile:width<768,hasTouch:width<768,colorScheme:width===390||width===1280?"dark":"light"});
+   if(signed)await c.addCookies([{name:"sb-127-auth-token",value:session,url:base}]);
+   const p=await c.newPage();p.setDefaultTimeout(20000);await p.goto(base+"/published-projects/"+currentProject);
+   const main=p.getByRole("main"),aside=main.getByRole("complementary",{name:"Recommendations"});
+   await aside.getByText("Recommended Person").waitFor();await aside.getByText("Recommended Project").waitFor();
+   assert.equal(await aside.getByText("Current Project").count(),0,"Never the project being read");assert.equal(askedProjects.at(-1),currentProject);
+   const note=main.getByText("Only expressly approved project details are shown.",{exact:false});await note.waitFor();await p.waitForTimeout(400);
+   const a=await aside.boundingBox(),b=await note.boundingBox();
+   assert(width>=1024?a.x>=b.x+b.width-1:a.y>=b.y+b.height-1,"Beside the project on a wide screen, after it on a small one");
+   const updates=main.getByRole("region",{name:"Project announcements"});assert.equal(await updates.count(),signed?1:0);
+   if(signed){const u=await updates.boundingBox();assert(u.y+u.height<=a.y,"Project updates come first");if(width>=1024)assert(Math.abs(u.x-a.x)<2&&a.y-u.y-u.height<=32,"No gap under the updates");}
+   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),"Horizontal overflow");
+   for(const control of await aside.getByRole("link").or(aside.getByRole("button")).all())assert((await control.boundingBox()).height>=44,"44px target");
+   if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+"/project-"+width+"-"+(signed?"member":"guest")+".png",fullPage:true});
+   if(signed){await aside.getByRole("button",{name:"Follow @fixture-person"}).click();await aside.getByText("Recommended Person").waitFor({state:"hidden"});assert(following);}
+   else assert.equal(await aside.getByRole("link",{name:"Sign in to follow @fixture-person"}).count(),1);
+   await c.close();console.log("PASS",width,signed?"member":"guest","project page");
+  }
+ }
+ announcements=[];hidden=true;{const c=await browser.newContext(),p=await c.newPage();askedProjects.length=0;await p.goto(base+"/published-projects/"+currentProject);await p.getByText("This project is private.").waitFor();assert.equal(await p.getByRole("complementary",{name:"Recommendations"}).count(),0);assert.equal(askedProjects.length,0);await c.close();console.log("PASS private project");}
+ hidden=false;enabled=false;{const c=await browser.newContext(),p=await c.newPage();await p.goto(base+"/published-projects/"+currentProject);await p.getByText("What this project is about.").first().waitFor();await p.waitForTimeout(500);assert.equal(await p.getByRole("complementary",{name:"Recommendations"}).count(),0);await c.close();console.log("PASS switched off on projects");}
  const c=await browser.newContext(),p=await c.newPage();await p.goto(base+"/people/fixture-author");await p.getByRole("article",{name:"Public profile"}).waitFor();assert.equal(await p.getByRole("complementary",{name:"Recommendations"}).count(),0);await c.close();
  console.log("PASS gate-off compatibility");
 }finally{await browser?.close();if(server&&server.exitCode===null){server.kill();await once(server,"exit").catch(()=>{});}fixture.closeAllConnections();fixture.close();}
