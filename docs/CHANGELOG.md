@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### 63 more events of Islamic history
+AUS-237 (#695): from Uhud (625) to Muhammad Abduh (1905): scholars, poets, Sufi teachers, dynasties and battles. The timeline now has 1,016 events. Every event quotes its source word for word (Nicholson, Muir, Lane-Poole). Needs the migration `20261231090000_timeline_more_islamic_history.sql` before the code. Not live yet.
+
 ### 170 more events of church and Latter-day Saint history
 AUS-237 (#695): 115 events from Justin Martyr (165) to the Union of Brest (1596), and 55 of Latter-day Saint history from 1831 to 1907. The timeline now has 953 events. Every event quotes its source word for word (Kurtz's Church History, Schaff, Joseph Fielding Smith, Linn). Dates that are traditional or debated, such as Patrick in Ireland and the baptism of Clovis, are marked. Needs the migrations `20261231070000_timeline_earlier_church_history.sql` and `20261231080000_timeline_more_latter_day_saint_history.sql` before the code, so the new events can be copied into projects.
 
