@@ -15,6 +15,38 @@
    "url": "https://www.gutenberg.org/ebooks/43337",
    "license": "Public domain in the United States",
    "standpoint": "Jewish academic history told as a narrative"
+  },
+  "lecker-northern-arabia": {
+   "title": "The Jews of Northern Arabia in Early Islam",
+   "author": "Michael Lecker",
+   "year": 2021,
+   "url": "https://doi.org/10.1017/9781139048873.012",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Modern source-critical study of the Jewish communities of Arabia"
+  },
+  "gorke-schoeler-qurayza": {
+   "title": "The Earliest Writings on the Life of Muḥammad, chapter 7",
+   "author": "Andreas Görke and Gregor Schoeler",
+   "year": 2024,
+   "url": "https://doi.org/10.1017/9783959941273.009",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Modern study of early narrative transmission"
+  },
+  "burns-talmud": {
+   "title": "Talmud",
+   "author": "Joshua Ezra Burns",
+   "year": 2017,
+   "url": "https://doi.org/10.1093/obo/9780195393361-0171",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Modern bibliographic study of rabbinic literature"
+  },
+  "cambridge-medieval-spain": {
+   "title": "A Concise History of Spain, Diversity in medieval Spain",
+   "author": "Cambridge University Press",
+   "year": 2015,
+   "url": "https://www.cambridge.org/core/books/abs/concise-history-of-spain/diversity-in-medieval-spain/F90568162C95CEE90DB2DFC5E038D2A4",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Modern scholarly history of medieval Iberia"
   }
  },
  "events": [
@@ -70,8 +102,8 @@
    "endYear": 275,
    "dating": "approximate",
    "place": "Tiberias",
-   "description": "He was a leading teacher in Galilee.",
-   "detail": "The Talmud says that he had been a bandit in his youth. It describes Rabbi Yohanan as his teacher, brother-in-law and study partner.",
+   "description": "He became a prominent rabbinic teacher of the Galilean academies.",
+   "detail": "The Talmud says that he had once been a bandit. Rabbi Yohanan brought him to study and became his partner.",
    "tags": [
     "religious",
     "death"
@@ -93,7 +125,7 @@
    "dating": "approximate",
    "place": "Tiberias",
    "description": "He led the school at Tiberias for many years.",
-   "detail": "Tradition gives him credit for the Jerusalem Talmud. It was finished about a century after his death.",
+   "detail": "Rabbi Yohanan led an influential academy in Tiberias. Tradition credits him with a foundational role in the Jerusalem Talmud, which took shape across several generations.",
    "tags": [
     "religious",
     "death"
@@ -103,6 +135,12 @@
     {
      "source": "graetz-1893",
      "text": "In opposition to the conservative Chanina stands Jochanan bar Napacha (born 199, died 279)."
+    },
+    {
+     "source": "burns-talmud",
+     "text": "The Palestinian Talmud was compiled across the third through fifth centuries, rather than being the work of one author.",
+     "kind": "factual-summary",
+     "locator": "Introduction; Palestinian and Babylonian corpora"
     }
    ]
   },
@@ -644,13 +682,13 @@
   {
    "id": "event:banu-qaynuqa-leave-medina",
    "tradition": "jewish",
-   "title": "The Banu Qaynuqa leave Medina",
+   "title": "The expulsion of the Banu Qaynuqa from Medina",
    "startYear": 624,
    "endYear": 624,
    "dating": "approximate",
    "place": "Medina",
-   "description": "It is the first of the town’s Jewish tribes to be expelled.",
-   "detail": "The account comes from Muslim histories written more than a century later. They describe a conflict that ended with a siege.",
+   "description": "Early Islamic accounts describe the expulsion of this Jewish community.",
+   "detail": "Accounts of the community come principally from later Islamic literature. The surviving traditions provide important evidence, but historians distinguish their narratives from independently established details.",
    "tags": [
     "religious",
     "political"
@@ -660,19 +698,25 @@
     {
      "source": "graetz-1894",
      "text": "The Jews of Kainukaa, 700 in number, were obliged to leave their possessions behind, and they set out for Palestine in a most destitute condition (February, 624)."
+    },
+    {
+     "source": "lecker-northern-arabia",
+     "text": "The surviving medieval Islamic literature contains accounts of northern Arabian Jews, but the details require critical comparison of the transmitted sources.",
+     "kind": "factual-summary",
+     "locator": "Chapter 8, summary and source limitations"
     }
    ]
   },
   {
    "id": "event:banu-nadir-leave-medina",
    "tradition": "jewish",
-   "title": "The Banu Nadir leave Medina",
+   "title": "The expulsion of the Banu Nadir from Medina",
    "startYear": 625,
    "endYear": 625,
    "dating": "approximate",
    "place": "Medina",
-   "description": "Many of them go north to Khaybar.",
-   "detail": "Muslim histories say that they were accused of a plot against Muhammad. Their lands passed to the Muslim community.",
+   "description": "Islamic historical accounts describe their removal to other settlements.",
+   "detail": "Later Islamic reports allege a plot against Muhammad and describe the seizure of property. These reports must be understood as transmitted accounts, rather than independent contemporary records.",
    "tags": [
     "religious",
     "political"
@@ -682,19 +726,25 @@
     {
      "source": "graetz-1894",
      "text": "They thereupon emigrated to the number of six hundred, some of them going to their countrymen in Chaibar, and some settling in Jericho and Adraat (June-July, 625)."
+    },
+    {
+     "source": "lecker-northern-arabia",
+     "text": "The surviving medieval Islamic literature contains accounts of northern Arabian Jews, but the details require critical comparison of the transmitted sources.",
+     "kind": "factual-summary",
+     "locator": "Chapter 8, summary and source limitations"
     }
    ]
   },
   {
    "id": "event:banu-qurayza-killed",
    "tradition": "jewish",
-   "title": "The men of the Banu Qurayza are killed",
+   "title": "The killing of members of the Banu Qurayza",
    "startYear": 627,
    "endYear": 627,
    "dating": "approximate",
    "place": "Medina",
-   "description": "They had surrendered after a siege.",
-   "detail": "Muslim histories say that they were accused of helping the enemies of Medina. The number of dead differs between accounts, and scholars debate the details.",
+   "description": "Early Islamic narratives report executions after a conflict in Medina.",
+   "detail": "Different transmitted accounts describe a judgment against members of the Jewish community. Modern historians examine the reports critically, and some details remain disputed.",
    "tags": [
     "military & conflict",
     "death"
@@ -708,19 +758,31 @@
     {
      "source": "graetz-1894",
      "text": "Nearly 700 Jews, amongst them the chiefs Kaab and Hujej, were ruthlessly slaughtered in the market-place, and their bodies thrown into a common grave."
+    },
+    {
+     "source": "lecker-northern-arabia",
+     "text": "The surviving medieval Islamic literature contains accounts of northern Arabian Jews, but the details require critical comparison of the transmitted sources.",
+     "kind": "factual-summary",
+     "locator": "Chapter 8, summary and source limitations"
+    },
+    {
+     "source": "gorke-schoeler-qurayza",
+     "text": "Narratives of the conflict survive through multiple transmission routes; the authors compare the versions and the evidence for the reported judgment.",
+     "kind": "factual-summary",
+     "locator": "Chapter 7, overview of transmission"
     }
    ]
   },
   {
    "id": "event:khaybar-is-taken",
    "tradition": "jewish",
-   "title": "Muhammad takes Khaybar",
+   "title": "Khaybar comes under Muhammad’s rule",
    "startYear": 628,
    "endYear": 628,
    "dating": "approximate",
    "place": "Khaybar, Arabia",
-   "description": "Its Jewish farmers stay and give up half of their harvest.",
-   "detail": "The agreement let them keep farming the land. Muslim histories say that Caliph Umar later expelled them.",
+   "description": "Later Islamic accounts describe an agreement with Jewish farmers.",
+   "detail": "Jewish communities lived in the oasis before the change in rule. Historical accounts describe arrangements for agricultural production, although the evidence depends heavily on transmitted literary traditions.",
    "tags": [
     "military & conflict",
     "religious"
@@ -734,6 +796,12 @@
     {
      "source": "graetz-1894",
      "text": "The war against Chaibar assumed the same character as that which was waged against the other Jewish tribes."
+    },
+    {
+     "source": "lecker-northern-arabia",
+     "text": "The surviving medieval Islamic literature contains accounts of northern Arabian Jews, but the details require critical comparison of the transmitted sources.",
+     "kind": "factual-summary",
+     "locator": "Chapter 8, summary and source limitations"
     }
    ]
   },
@@ -872,13 +940,13 @@
   {
    "id": "event:spain-muslim-conquest-jews",
    "tradition": "jewish",
-   "title": "Jews in Spain gain relief under Muslim rule",
+   "title": "Muslim rule changes the legal position of Iberian Jews",
    "startYear": 711,
    "endYear": 711,
    "dating": "recorded",
    "place": "Spain",
-   "description": "Harsh laws against them come to an end.",
-   "detail": "The Visigothic laws against Judaism no longer applied. Jews could practice their religion openly in return for a special tax.",
+   "description": "The Visigothic kingdom falls and its anti-Jewish laws cease to govern conquered areas.",
+   "detail": "Under Muslim rule, Jewish and Christian communities could generally maintain their religions while subject to special taxation and legal restrictions. The historical sources for the conquest are mostly later accounts.",
    "tags": [
     "religious",
     "political"
@@ -888,6 +956,12 @@
     {
      "source": "graetz-1894",
      "text": "After the battle of Xeres (July, 711), and the death of Roderic, the last of the Visigothic kings, the victorious Arabs pushed onward, and were everywhere supported by the Jews."
+    },
+    {
+     "source": "cambridge-medieval-spain",
+     "text": "The conquest ended Visigothic rule in much of Iberia, and non-Muslims under the new rulers retained religious practice subject to tax and legal restrictions.",
+     "kind": "factual-summary",
+     "locator": "Chapter on medieval diversity; origins of Muslim Iberia"
     }
    ]
   },
@@ -1110,7 +1184,7 @@
    "dating": "approximate",
    "place": "Itil, on the Volga",
    "description": "Prince Sviatoslav of Kiev destroys the city.",
-   "detail": "The ruling Khazar family had adopted Judaism in an earlier period. The defeat greatly weakened their state.",
+   "detail": "Medieval sources connect the Khazar ruling elite with Judaism, although the history and extent of conversion remain debated. The kingdom declined following conflict with the Rus.",
    "tags": [
     "military & conflict"
    ],
@@ -1130,7 +1204,7 @@
    "endYear": 970,
    "dating": "approximate",
    "place": "Spain",
-   "description": "He wrote an early dictionary of biblical Hebrew.",
+   "description": "He wrote an influential early dictionary of biblical Hebrew.",
    "detail": "He also wrote Hasdai ibn Shaprut’s letter to the Khazar king. Rashi often used his book.",
    "tags": [
     "cultural & social",
@@ -1265,7 +1339,7 @@
    "dating": "approximate",
    "place": "Baghdad",
    "description": "Hezekiah led both the academy and the exiles.",
-   "detail": "Later writers say that he was tortured and killed. The center of Jewish learning had already begun to move west.",
+   "detail": "Hezekiah led the academy and served as exilarch. Later accounts describe his imprisonment and death, while the chronology and circumstances are uncertain.",
    "tags": [
     "religious",
     "death",
