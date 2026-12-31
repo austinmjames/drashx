@@ -4,6 +4,10 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Site-wide UX audit (AUS-371 to AUS-374, #426–#429)
+- Checked 69 addresses at four sizes, 306 taps on a slow connection and 115 menus and dialogs. Findings and the outcome for each area are in `docs/qa/ux-audit-2026-12-31.md`. The fixes are in AUS-368.
+- The sign-in browser test works again. The page sweep is now in `scripts/ux-audit-sweep.mjs`.
+
 ### Loading screens match their pages
 Settings, Notifications, Articles and Export now show their title at once and keep the same frame and columns while they load. Project pages no longer wait for a second membership check before drawing.
 
