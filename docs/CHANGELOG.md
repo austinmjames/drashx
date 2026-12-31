@@ -4,6 +4,24 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Independent source audit for later timeline additions
+AUS-237: independently checked all 392 original book quotations for the 230 newly added events, corrected identified date and description discrepancies, and introduced separately located original factual summaries as supplementary evidence. See `docs/qa/aus-237-later-history-source-review.md`. Local only; release pending.
+
+### Research tab: own religion, filter, credits with each entry
+AUS-301: related passages in the reader's Research tab stay within the scriptures of the project's religion, then the reader's own. Without a chosen religion a Hebrew Bible verse shows Hebrew Bible passages only, and a New Testament verse shows both. A filter on the right shows any of People, Places, Events and Related passages, and is kept on the device. The block of credits at the end is gone: each passage names its source and license, each person or place links to its sources, and the full credits stay on the Attributions page.
+
+### Church history from 1600 to 1881 on the timeline
+AUS-237 (#695): 82 events from Giordano Bruno to the start of Christian Endeavor, such as the King James Bible, the Thirty Years' War, Dort, Westminster, the Quakers, Pietism, the Old Believers, Methodism, missions to India, China, Uganda and Greenland, the church in America, Lourdes and the First Vatican Council. Dates come from Kurtz, Bacon, Arnold and Schaff; Kurtz and Bacon are newly listed as sources, with the view each writer held. Every quotation was found in the books. Codex Sinaiticus notes that the monastery calls it a loan and not a gift. Migration `20261231030000_timeline_later_church_history.sql` registers the ids.
+
+### Later Islamic history on the timeline
+AUS-237 (#695): 58 events from the founding of Timbuktu to 1898, such as the first Mongol ruler to become Muslim, the start and growth of the Ottoman state, Islam in China, Java, Sulu, Kashmir and Hausaland, and the Sanusi order. Dates come from Arnold, Gibbons and Snouck Hurgronje; the last two are newly listed as sources. Every quotation was found in the books, and dates that are rough, traditional or disputed are marked approximate. Needs `20261231020000_timeline_later_islamic_history.sql`, which only adds these events to the registry.
+
+### Jewish history after the Second Temple on the timeline
+AUS-237 (#695): 90 events from the fixed calendar of 359 to 1873, such as the Babylonian Talmud, the Geonim, Rashi, Judah Halevi, Maimonides, the expulsions from England, France, Spain and Portugal, Safed, Shabbetai Zvi, Hasidism and emancipation. Each has two or three sentences, categories, event types and, where a place is known, its region. Dates come from Graetz, whose volumes 3, 4 and 5 are newly listed as sources; every quotation was found in the books, and dates that are only roughly known are marked approximate. Needs `20261231010000_timeline_later_jewish_history.sql`, which only adds these events to the registry.
+
+### Guests can write beside a verse
+AUS-292: a visitor without an account can write commentary and notes beside a verse. The words stay in that browser; nothing is sent and no account is made. The first save says so once and offers a free account; later saves only show a small count that can be hidden. Drafts can be edited, copied and deleted, and a change in another tab arrives by itself. After signing up, the owner of a private project is asked once whether to import them, with a review first: commentary goes to the project, notes go to the private notebook. Skip is remembered, with a way back in the Notes tab. A draft leaves the browser only after its import is confirmed, and trying again never adds it twice. Off until `DRASHX_GUEST_READER_DRAFTS_ENABLED=1` and `private.guest_reader_import_controls.enabled`. Migration `20261230230500_guest_reader_import.sql`. Open: migration, QA, both switches and release.
+
 ### First-visit tips
 AUS-299: on the first visit, the reader, map, timeline and project editor each show two to four short steps in a small card that points at the control it describes, with "1 of 4" and Next. Guests see them too. Nothing is dimmed, blocked or moved, and using the control itself also moves on. The card can be closed, and "Hide all tips" turns off the rest. A step whose control is not on the page is left out. "Reset screen tips" is in Settings, under Help. A project that was just created keeps its own welcome instead. Kept on the device; no request or database change. Open: QA and release.
 

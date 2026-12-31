@@ -48,6 +48,19 @@ try{
    const current=()=>timeline.locator("li[aria-current=true]").evaluate(el=>Math.round(el.getBoundingClientRect().top)),earlier=timeline.getByRole("button",{name:"Show earlier events"});await earlier.focus();const was=await current();await page.keyboard.press("Enter");await page.waitForFunction(count=>document.querySelectorAll("[aria-label='Events by date'] ol>li").length>count,first);assert(Math.abs(await current()-was)<=60,"earlier events do not push the list away");assert(await clean());
    await page.keyboard.press("Escape");await timeline.waitFor({state:"detached"});await sleep(100);assert.deepEqual(await spot(),start);assert(await line.evaluate(el=>el===document.activeElement));assert(await research.isVisible());
   }
+  // The filter on the right keeps only the kinds picked, for every verse and after a reload (AUS-301).
+  {
+   const filter=research.getByRole("button",{name:/^Filter research/}),title=research.getByRole("heading",{name:/Kings 17:6$/}),group=research.getByRole("group",{name:"Show"}),sections=()=>research.locator("section[aria-label]").evaluateAll(all=>all.map(el=>el.getAttribute("aria-label")));
+   const all=await sections();assert.deepEqual(all,["People and places","Timeline","Related passages"]);assert.equal(await group.count(),0,"closed until asked for");
+   const [button,name,pane]=await Promise.all([filter.boundingBox(),title.boundingBox(),research.boundingBox()]);assert(button.x>name.x&&pane.x+pane.width-(button.x+button.width)<=32,"on the right");assert(button.width>=44&&button.height>=44);
+   await filter.click();await group.getByRole("button",{name:"Places"}).click();assert.deepEqual(await sections(),["Places"]);assert.equal(await filter.getAttribute("aria-label"),"Filter research, 1 on");
+   await group.getByRole("button",{name:"Related passages"}).click();assert.deepEqual(await sections(),["Places","Related passages"]);assert(await research.evaluate(el=>el.scrollWidth<=el.clientWidth+1));assert((await group.locator("button").evaluateAll(all=>all.map(el=>el.getBoundingClientRect().height))).every(height=>height>=44));
+   if(shots)await page.screenshot({path:`${shots}/filter-${width}-${colorScheme}.png`});
+   await group.getByRole("button",{name:"All"}).click();assert.deepEqual(await sections(),all);assert.equal(await filter.getAttribute("aria-label"),"Filter research");await filter.click();assert.equal(await group.count(),0);
+   // Credits sit with each passage and entry, not in a block at the end.
+   const passage=research.locator("section[aria-label='Related passages'] details").first();await passage.locator("summary").click();await passage.getByRole("link",{name:/OpenBible|World English Bible notes|Robertson/}).waitFor();assert.equal(await research.getByText(/They are study links/).count(),0);
+   assert.equal(await research.locator("a[href*='/read/matthew'],a[href*='/read/acts'],a[href*='/read/romans']").count(),0,"no New Testament without a religion that has it");await passage.locator("summary").click();
+  }
   // Keys move between the tabs.
   await tab("Research").focus();await page.keyboard.press("ArrowLeft");assert.equal(await tab("Commentary").getAttribute("aria-selected"),"true");assert(await tab("Commentary").evaluate(el=>el===document.activeElement));await page.keyboard.press("End");await research.waitFor();
   // Another verse, without a new page; the tab stays.
