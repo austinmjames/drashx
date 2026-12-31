@@ -32,7 +32,6 @@ import { TraditionFields } from "./tradition-fields";
 import { ProfileForm } from "./profile-form";
 import { siteUrl } from "@/lib/site-url";
 import { ProfileLanguageField } from "./profile-language-field";
-import { ProfilePreviewJump } from "./profile-preview-jump";
 import { profileEditorSnapshot } from "@/lib/profile-editor-revision";
 import { profileColumnUnavailable } from "@/lib/profile-publication-intent.mjs";
 
@@ -104,8 +103,8 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
     {error && <StatusNotice tone="error">{error}</StatusNotice>}
     {!snapshot||!username ? <StatusNotice tone="warning" retry>Your saved profile could not be loaded. Nothing was changed.</StatusNotice> :
       <ProfileForm projectBioAvailable={!!bioVisibility?.enabled} key={snapshot.revision} action={saveProfileDraft} badges={badges?.flatMap(choice=>choice.shown?[choice.badge]:[])} portfolio={portfolio} initial={{...d,public_name:ownName,show_photo_public:false}} revision={snapshot.revision} projects={profileProjectList} footer={(manageLinks||manageWorks)&&<nav aria-label="Profile management" className="flex min-w-0 flex-wrap gap-1 border-t border-border-subtle pt-2">
-        {manageLinks&&<Link className={actionButtonClass("quiet")} href="/profile/shares"><Share2 aria-hidden="true" className="size-4"/> Manage share links</Link>}
-        {manageWorks&&<Link className={actionButtonClass("quiet")} href="/profile/publications"><LibraryBig aria-hidden="true" className="size-4"/> Published works</Link>}
+        {manageLinks&&<Link prefetch={false} className={actionButtonClass("quiet")} href="/profile/shares"><Share2 aria-hidden="true" className="size-4"/> Manage share links</Link>}
+        {manageWorks&&<Link prefetch={false} className={actionButtonClass("quiet")} href="/profile/publications"><LibraryBig aria-hidden="true" className="size-4"/> Published works</Link>}
       </nav>} identity={
           <section aria-label="Profile identity" className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4">
             <div className="grid min-w-0 grid-cols-[5.5rem_minmax(0,1fr)] items-start gap-3 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
@@ -126,7 +125,7 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
                 <span id="profile-username-eligibility" className="text-xs text-fg-secondary-elevated">{usernameExplanation(username)}</span>
               </label>
               {identity.error&&<StatusNotice tone="warning" retry>The name your collaborators see could not be loaded.</StatusNotice>}
-              {(credit||projectCredits)&&<Link href="/profile/credits" className="flex min-h-11 items-center justify-between gap-2 border-t border-border-subtle pt-2 text-sm font-medium text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">Manage credits <ChevronDown aria-hidden="true" className="size-4 -rotate-90 rtl:rotate-90"/></Link>}
+              {(credit||projectCredits)&&<Link prefetch={false} href="/profile/credits" className="flex min-h-11 items-center justify-between gap-2 border-t border-border-subtle pt-2 text-sm font-medium text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring">Manage credits <ChevronDown aria-hidden="true" className="size-4 -rotate-90 rtl:rotate-90"/></Link>}
           </section>}>
           <div data-profile-editor-sections className="grid min-w-0 divide-y divide-border-subtle rounded-xl border border-border-subtle bg-md-surface-container">
           <details name="profile-panel" data-panel="privacy" className={`${section} group`}>
@@ -204,7 +203,6 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
             <div className="grid min-w-0 gap-2 border-t border-border-subtle p-3 sm:px-4"><PrivateContributionTotals value={totals}/><p className="text-xs text-fg-secondary">Only you can see these totals.</p></div>
           </details>}
           </div>
-          <ProfilePreviewJump className={actionButtonClass("quiet")+" justify-self-start lg:hidden"}><Eye aria-hidden="true" className="size-4"/> Live preview</ProfilePreviewJump>
       </ProfileForm>}
     </main>;
 }

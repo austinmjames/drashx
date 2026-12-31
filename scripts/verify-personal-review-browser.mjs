@@ -3359,7 +3359,7 @@ async function scrolledReply(make){
   await p.goto(base+opened);await trigger("1:1").waitFor();
   if(scrolled){for(let i=0;i<60&&!p.url().endsWith(far);i++){await p.mouse.move(width/2,400);await p.mouse.wheel(0,300);await p.waitForTimeout(120);}assert(p.url().endsWith(far),"the address did not follow the scroll");}
   const url=p.url();await trigger(scrolled?"2:6":"1:1").click();await pane.waitFor();
-  const y=phone?await p.evaluate(()=>-parseFloat(document.documentElement.style.getPropertyValue("--studio-reader-locked-y"))):null;
+  const y=phone?await p.evaluate(()=>-parseFloat(document.body.style.getPropertyValue("--studio-reader-locked-y"))):null;
   await pane.locator('button[aria-controls$="-open"]:visible').first().click();
   const box=pane.locator("[data-commentary-thread] textarea:visible"),send=box.locator("xpath=ancestor::form").getByRole("button",{name:/Post|Send/});await box.fill(text);
   const drop=r=>r.request().method()==="POST"?r.fulfill({status:500,contentType:"text/plain",body:"Unavailable"}):r.fallback();await p.route("**/commentary/**",drop);await send.click();
