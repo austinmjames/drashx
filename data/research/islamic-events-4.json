@@ -55,6 +55,30 @@
    "url": "https://www.gutenberg.org/ebooks/12006",
    "license": "Public domain in the United States",
    "standpoint": "Guide by a British art teacher who admired Indian art"
+  },
+  "iranica-boundary": {
+   "title": "Boundaries i. With the Ottoman Empire",
+   "author": "Keith McLachlan",
+   "year": 2000,
+   "url": "https://www.iranicaonline.org/articles/boundaries-i/",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Modern scholarly history of the Ottoman–Iranian frontier"
+  },
+  "vandewalle-libya": {
+   "title": "A History of Modern Libya, chapter 2",
+   "author": "Dirk Vandewalle",
+   "year": 2012,
+   "url": "https://doi.org/10.1017/CBO9781139094580.007",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Modern scholarly history of Libya"
+  },
+  "beinin-reforms": {
+   "title": "Ottoman reform and European imperialism, 1839–1907",
+   "author": "Joel Beinin",
+   "year": 2001,
+   "url": "https://doi.org/10.1017/CBO9780511612800.007",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Modern scholarly history of Ottoman reform"
   }
  },
  "events": [
@@ -66,8 +90,8 @@
    "endYear": 1514,
    "dating": "recorded",
    "place": "Chaldiran, Iran",
-   "description": "Ottoman guns beat the Persian cavalry.",
-   "detail": "Selim was a Sunni ruler, and Ismail was a Shiite one. The border between their empires followed this divide for centuries.",
+   "description": "The Ottoman army defeats the Safavid army.",
+   "detail": "Selim I and Ismail I ruled competing Sunni and Shiite empires. Their frontier continued to fluctuate until later agreements, including the Treaty of Zohab.",
    "tags": [
     "political",
     "military & conflict"
@@ -77,6 +101,12 @@
     {
      "source": "eversley-1917",
      "text": "Early in March, 1514, a hundred and forty thousand men and three hundred guns were collected on the Asian side of the Bosphorus, under command of the Sultan."
+    },
+    {
+     "source": "iranica-boundary",
+     "text": "The border was contested for centuries; the 1514 victory did not create a fixed religious boundary.",
+     "kind": "factual-summary",
+     "locator": "Opening paragraphs; Ottoman–Safavid frontier and Zohab"
     }
    ]
   },
@@ -351,7 +381,7 @@
    "dating": "recorded",
    "place": "Tripoli",
    "description": "The Knights of Malta give up the city.",
-   "detail": "Dragut, a famous sea captain, later became its governor. Ottoman rule lasted until 1911.",
+   "detail": "Dragut later became governor. Ottoman government continued until Italy invaded Libya in 1911 and the two states reached a settlement in 1912.",
    "tags": [
     "military & conflict"
    ],
@@ -364,6 +394,12 @@
     {
      "source": "lane-poole-1890",
      "text": "Thus did Tripoli fall once more into the hands of the Moslems"
+    },
+    {
+     "source": "vandewalle-libya",
+     "text": "Italy invaded Ottoman Libya in 1911 and formally annexed the provinces in 1912.",
+     "kind": "factual-summary",
+     "locator": "The Italian occupation, 1911–1923"
     }
    ]
   },
@@ -813,7 +849,7 @@
    "endYear": 1707,
    "dating": "recorded",
    "place": "India",
-   "description": "The last powerful Mughal emperor dies.",
+   "description": "The Mughal emperor dies after a long reign.",
    "detail": "He asked for a plain grave under the open sky. His sons fought over the throne, and the empire began to break up.",
    "tags": [
     "political",
@@ -945,7 +981,7 @@
    "dating": "recorded",
    "place": "Panipat, India",
    "description": "Afghans and Indian Muslims defeat the Marathas.",
-   "detail": "It was one of the deadliest battles of its century. Ahmad Shah Durrani went home, and no one could hold northern India.",
+   "detail": "The defeat weakened the Maratha Confederacy in northern India. Ahmad Shah Durrani subsequently returned to Afghanistan, leaving power in the region contested.",
    "tags": [
     "military & conflict",
     "death"
@@ -1297,8 +1333,8 @@
    "endYear": 1839,
    "dating": "recorded",
    "place": "Constantinople",
-   "description": "A new sultan promises equal treatment for all his subjects.",
-   "detail": "Mahmud II had died in July. In November, an order promised safety of life and property to Muslims, Christians and Jews.",
+   "description": "The Gülhane Edict announces legal and administrative reforms.",
+   "detail": "The decree set out protections for subjects regardless of religion. It also began reforms of taxation and military service; formal equality became more explicit in later decrees.",
    "tags": [
     "law",
     "political"
@@ -1308,6 +1344,12 @@
     {
      "source": "eversley-1917",
      "text": "Mahmoud was spared the knowledge of these two signal disasters to his Empire. He died on July 1, 1839, some writers allege from the effect of alcohol, though this is doubtful."
+    },
+    {
+     "source": "beinin-reforms",
+     "text": "The 1839 and 1856 decrees marked stages in the legal and administrative reform of the Ottoman state.",
+     "kind": "factual-summary",
+     "locator": "Chapter 2, the Tanzimat decrees"
     }
    ]
   },
@@ -1361,8 +1403,8 @@
    "endYear": 1849,
    "dating": "recorded",
    "place": "Egypt",
-   "description": "He changed the country more than any ruler in centuries.",
-   "detail": "He built schools, canals and factories. Farmers paid for it with heavy taxes and forced work.",
+   "description": "The ruler who reshaped the Egyptian state dies.",
+   "detail": "His government expanded education, industry and large public works. These reforms also relied heavily on compulsory labor and taxation.",
    "tags": [
     "political",
     "death"
@@ -1404,8 +1446,8 @@
    "endYear": 1856,
    "dating": "recorded",
    "place": "Constantinople",
-   "description": "Christians and Jews are promised full equality.",
-   "detail": "It opened schools and government posts to everyone. Many Muslims, and some church leaders, disliked the change.",
+   "description": "The decree promises legal equality regardless of religion.",
+   "detail": "The edict addressed the civil rights of non-Muslim subjects. Reforms promised wider access to education and government office, although implementation remained uneven.",
    "tags": [
     "law",
     "political"
@@ -1415,6 +1457,12 @@
     {
      "source": "churchill-1867",
      "text": "the Hati Homayoom of 1856"
+    },
+    {
+     "source": "beinin-reforms",
+     "text": "The 1856 decree was part of the Tanzimat program of legal equality among the empire’s religious communities.",
+     "kind": "factual-summary",
+     "locator": "Chapter 2, the 1856 Reform Decree"
     }
    ]
   },
@@ -1453,7 +1501,7 @@
    "dating": "recorded",
    "place": "Constantinople",
    "description": "Midhat Pasha persuades the sultan to accept it.",
-   "detail": "It gave the empire an elected parliament. Abdul Hamid II closed it within two years.",
+   "detail": "It provided for a parliament with elected representation. Sultan Abdul Hamid II suspended parliament in 1878, and constitutional government returned in 1908.",
    "tags": [
     "law",
     "political"
@@ -1467,6 +1515,12 @@
     {
      "source": "eversley-1917",
      "text": "On the day before the meeting of the Conference at Constantinople a firman was published by the Sultan, at the instance of Midhat Pasha, promulgating a scheme of constitutional reform"
+    },
+    {
+     "source": "beinin-reforms",
+     "text": "The constitution of 1876 was suspended under Abdul Hamid II in 1878.",
+     "kind": "factual-summary",
+     "locator": "Chapter 2, the constitutional reform"
     }
    ]
   },
@@ -1564,8 +1618,8 @@
    "endYear": 1895,
    "dating": "recorded",
    "place": "Armenia",
-   "description": "Many thousands of Christians are killed in the Ottoman Empire.",
-   "detail": "Eversley blames Sultan Abdul Hamid II for them. Estimates of the dead run from about 100,000 to 300,000.",
+   "description": "Armenian communities suffer widespread mass violence under Ottoman rule.",
+   "detail": "The violence targeted Armenian civilians. Lord Eversley’s account attributes responsibility to Sultan Abdul Hamid II and officials of his government.",
    "tags": [
     "military & conflict",
     "death"
@@ -1650,8 +1704,8 @@
    "endYear": 1911,
    "dating": "recorded",
    "place": "Tripoli",
-   "description": "The Ottomans lose their last land in North Africa.",
-   "detail": "The Sanusi Sufi order led the fight inland. It went on for about twenty years.",
+   "description": "Italy attacks the remaining Ottoman territories in North Africa.",
+   "detail": "The invasion began a war with the Ottoman Empire and a long colonial conflict. Italy asserted annexation in 1911 and made it formal in 1912.",
    "tags": [
     "military & conflict"
    ],
@@ -1660,6 +1714,12 @@
     {
      "source": "eversley-1917",
      "text": "But in September 1911 the Italian Government sprang a mine on the Porte by declaring its intention to occupy Tripoli."
+    },
+    {
+     "source": "vandewalle-libya",
+     "text": "The invasion began in 1911, with formal annexation in 1912 and prolonged local resistance.",
+     "kind": "factual-summary",
+     "locator": "The Italian occupation, 1911–1923"
     }
    ]
   }
