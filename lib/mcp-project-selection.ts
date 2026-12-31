@@ -7,22 +7,22 @@ type SelectionDependencies=McpConsentDependencies & {
  listProjects:(scopes:McpAuthorizationIntent["scopes"],after:number|null,limit:number)=>Promise<McpProjectPage|null>;
  readProject:(id:number,scopes:McpAuthorizationIntent["scopes"])=>Promise<McpProjectLabel|null>;
 };
-export type ProjectSelection={kind:"selection";token:string;clientLabel:string;scopes:McpAuthorizationIntent["scopes"];items:McpProjectLabel[];nextId:number|null;after:number|null};
-export type FinalReview={kind:"review";review:ConsentReview;project:McpProjectLabel|null};
+export type ProjectSelection={kind:"selection";callbackOrigin:string;token:string;clientLabel:string;scopes:McpAuthorizationIntent["scopes"];items:McpProjectLabel[];nextId:number|null;after:number|null};
+export type FinalReview={kind:"review";callbackOrigin:string;review:ConsentReview;project:McpProjectLabel|null};
 export type AuthorizationStep=ProjectSelection|FinalReview;
 const pageSize=24;
 const same=(a:ConsentSession,b:ConsentSession|null)=>!!b&&a.actorId===b.actorId&&a.sessionId===b.sessionId;
 const time=(d:SelectionDependencies)=>d.now?.()??Date.now();
 const refusal=(status:number)=>new Response(null,{status,headers:{"Cache-Control":"no-store","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff"}});
 function selection(token:string,claims:McpSelectionClaims,page:McpProjectPage,after:number|null=null):ProjectSelection{
- return {kind:"selection",token,clientLabel:claims.clientLabel,scopes:claims.request.scopes,items:page.items,nextId:page.nextId,after};
+ return {kind:"selection",callbackOrigin:new URL(claims.request.redirectUri).origin,token,clientLabel:claims.clientLabel,scopes:claims.request.scopes,items:page.items,nextId:page.nextId,after};
 }
 async function finalReview(request:McpAuthorizationIntent,session:ConsentSession,project:McpProjectLabel|null,deps:SelectionDependencies):Promise<FinalReview|null>{
  // Re-check the exact identity after the actor RPC. If a new session
  // replaced it while fetching the title, do not mint any grant receipt.
  if(!same(session,await deps.currentSession()))return null;
  const review=await registerMcpReviewedRequest(request,project?.id??null,session,deps);
- return review?{kind:"review",review,project}:null;
+ return review?{kind:"review",callbackOrigin:new URL(request.redirectUri).origin,review,project}:null;
 }
 
 /** Unmounted initial authorization step. A read-only client needs no

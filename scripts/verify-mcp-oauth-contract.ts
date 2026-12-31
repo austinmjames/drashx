@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {createHash} from "node:crypto";
-import {parseMcpAuthorizationIntent,verifyMcpPkce,mintMcpResourceToken,mcpProtectedResourceMetadata,MCP_SCOPES} from "../lib/mcp-oauth-contract";
+import {parseMcpAuthorizationIntent,verifyMcpPkce,mintMcpResourceToken,mcpProtectedResourceMetadata,safeMcpCallbackOrigin,MCP_SCOPES} from "../lib/mcp-oauth-contract";
 import {MCP_ENDPOINT} from "../lib/mcp-request-handler";
 const verifier="a".repeat(64);
 const challenge=createHash("sha256").update(verifier,"ascii").digest("base64url");
@@ -16,6 +16,10 @@ assert(verifyMcpPkce(verifier,challenge));assert(!verifyMcpPkce("b".repeat(64),c
 assert(!verifyMcpPkce(verifier,challenge.slice(0,-1)+"B"));
 const a=mintMcpResourceToken(),b=mintMcpResourceToken();assert.match(a.token,/^dxmcp_[A-Za-z0-9_-]{43}$/);assert.notEqual(a.token,b.token);
 assert.equal(a.tokenHash,"sha256:"+createHash("sha256").update(a.token).digest("hex"));
+assert(safeMcpCallbackOrigin("https://registered.example.invalid"));assert(safeMcpCallbackOrigin("https://registered.example.invalid:8443"));
+for(const bad of ["https://bad.example;script-src","https://*.example.invalid","https://registered.example.invalid/","https://registered.example.invalid?x","https://registered.example.invalid#","http://registered.example.invalid","https://[::1]"])assert(!safeMcpCallbackOrigin(bad),bad);
+const fragment="https://client.example.invalid/callback#";
+assert.equal(parseMcpAuthorizationIntent(new URLSearchParams({...raw,redirect_uri:fragment}),[{...client,redirectUris:[fragment]}]),null);
 const issuer="https://issuer.example.invalid/authorization";
 assert.deepEqual(mcpProtectedResourceMetadata(issuer,issuer),{resource:MCP_ENDPOINT,authorization_servers:[issuer],bearer_methods_supported:["header"],scopes_supported:[...MCP_SCOPES],resource_name:"DrashX"});
 assert.equal(mcpProtectedResourceMetadata("https://other.example.invalid/authorization",issuer),null);

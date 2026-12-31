@@ -66,9 +66,9 @@ export function createDrashMcpRequestHandler(deps:McpGatewayDependencies){
   if(request.method!=="POST")return status(405,{Allow:"POST"});
   // Opaque 256-bit dedicated resource token, never an app access token, OAuth
   // code, API key supplied as URL, or third-party credential passthrough.
-  const match=/^Bearer (dxmcp_[A-Za-z0-9_-]{43})$/iu.exec(request.headers.get("authorization")??"");
-  if(!match)return challenge();
-  const tokenHash="sha256:"+createHash("sha256").update(match[1],"utf8").digest("hex");
+  const match=/^([A-Za-z]+) (dxmcp_[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048])$/u.exec(request.headers.get("authorization")??"");
+  if(!match||match[1].toLowerCase()!=="bearer")return challenge();
+  const tokenHash="sha256:"+createHash("sha256").update(match[2],"utf8").digest("hex");
   let grant:GrantScope|null;
   try{
    const decision=await deps.authorizeAndReserve(tokenHash);
@@ -81,7 +81,7 @@ export function createDrashMcpRequestHandler(deps:McpGatewayDependencies){
   if(grant.canCommentary)granted.push("draft:commentary");
   if(grant.canTranslation)granted.push("draft:translation");
   if(!granted.length)return status(403);
-  if(!request.headers.get("content-type")?.toLowerCase().startsWith("application/json"))return status(415);
+  if(!/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(request.headers.get("content-type")??""))return status(415);
   let parsed:unknown;try{parsed=await boundedBody(request);}catch(e){return status(e instanceof Error&&e.message==="size"?413:400);}
   if(!obj(parsed)||typeof parsed.method!=="string")return status(400);
   if(!allowedMethods.has(parsed.method))return methodNotFound(parsed.id);

@@ -14,8 +14,20 @@ const canonicalChallenge=(value:unknown):value is string=>{
  const decoded=Buffer.from(value,"base64url");
  return decoded.length===32&&decoded.toString("base64url")===value;
 };
+/** Exact DNS-style HTTPS origin safe to place in a CSP source expression.
+ * Static registration never permits wildcard, whitespace, semicolon syntax,
+ * IPv6 literals or custom schemes. No request-derived string becomes CSP. */
+export function safeMcpCallbackOrigin(value:unknown):value is string{
+ if(typeof value!=="string"||value.length>260)return false;
+ try{
+  const u=new URL(value);
+  return u.protocol==="https:"&&u.origin===value&&
+   /^[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?$/i.test(u.hostname)&&!u.hostname.includes("..")&&
+   u.hostname.split(".").every(label=>label.length<=63&&!label.startsWith("-")&&!label.endsWith("-"));
+ }catch{return false;}
+}
 const httpsRedirect=(value:string):boolean=>{
- try{const u=new URL(value);return u.protocol==="https:"&&!u.username&&!u.password&&!u.hash&&u.href===value;}
+ try{const u=new URL(value);return safeMcpCallbackOrigin(u.origin)&&!u.username&&!u.password&&!u.href.includes("#")&&u.href===value;}
  catch{return false;}
 };
 /** Reject rather than redirect for unknown/invalid client, redirect or resource.

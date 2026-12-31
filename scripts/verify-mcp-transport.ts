@@ -3,7 +3,7 @@ import {createHash} from "node:crypto";
 import {createDrashMcpRequestHandler,MCP_ENDPOINT,MCP_RESOURCE_METADATA,type McpGatewayDependencies} from "../lib/mcp-request-handler";
 async function main(){
  // Synthetic in-memory tokens only, no actual issuance or network calls.
- const token="dxmcp_"+"A".repeat(43),other="dxmcp_"+"B".repeat(43);
+ const token="dxmcp_"+"A".repeat(43),other="dxmcp_"+"E".repeat(43);
  const hash=(v:string)=>"sha256:"+createHash("sha256").update(v).digest("hex");
  let calls=0,authorized=0,budget=0,stored=0,denyBudget=false;
  const results=new Map<string,unknown>();
@@ -31,11 +31,17 @@ async function main(){
  }
  const denied=await handle(req(rpc("tools/list"),{auth:null}));assert.equal(denied.status,401);assert(denied.headers.get("www-authenticate")?.includes(MCP_RESOURCE_METADATA));assert.equal(authorized,0);
  assert.equal((await handle(req(rpc("tools/list"),{auth:"eyJ.jwt.token"}))).status,401);
+ const beforeMalformed=budget;
+ assert.equal((await handle(req(rpc("tools/list"),{auth:"dxmcp_"+"B".repeat(43)}))).status,401);
+ assert.equal((await handle(req(rpc("tools/list"),{auth:token.toUpperCase()}))).status,401);
+ assert.equal(budget,beforeMalformed);
+ assert.equal((await handle(req(rpc("tools/list"),{extra:{"Content-Type":"application/jsonp"}}))).status,415);
+ assert.equal((await handle(req(rpc("tools/list"),{extra:{Authorization:"bearer "+token,"Content-Type":"application/json; charset=UTF-8"}}))).status,200);
  assert.equal((await handle(req(rpc("tools/list"),{origin:"https://evil.example"}))).status,403);
  assert.equal((await handle(req(rpc("tools/list"),{extra:{Cookie:"session=synthetic"}}))).status,400);
  assert.equal((await handle(req(rpc("tools/list"),{url:MCP_ENDPOINT+"?token=ignored"}))).status,400);
  denyBudget=true;assert.equal((await handle(req(rpc("tools/list")))).status,429);denyBudget=false;
- assert.equal((await handle(req(rpc("tools/list"),{auth:"dxmcp_"+"C".repeat(43)}))).status,401);
+ assert.equal((await handle(req(rpc("tools/list"),{auth:"dxmcp_"+"I".repeat(43)}))).status,401);
  assert.equal((await handle(req(rpc("subscriptions/listen")))).status,404);
  const discover=await handle(req(rpc("server/discover")));assert.equal(discover.status,200);
  const modernList=await result(await handle(req(rpc("tools/list"))));

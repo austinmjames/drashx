@@ -113,7 +113,7 @@ function callbackRedirect(request:McpAuthorizationIntent, decision: { code: stri
  try{
   if(issuer!==approvedIssuer||new URL(issuer).protocol!=="https:"||new URL(issuer).href!==issuer||new URL(issuer).search||new URL(issuer).hash)return null;
   const uri=new URL(request.redirectUri);
-  if(uri.protocol!=="https:"||uri.username||uri.password||uri.hash||["code","state","error","error_description","iss"].some(k=>uri.searchParams.has(k)))return null;
+  if(uri.protocol!=="https:"||uri.username||uri.password||uri.href.includes("#")||["code","state","error","error_description","iss"].some(k=>uri.searchParams.has(k)))return null;
   if("code" in decision){
    if(typeof decision.code!=="string"||!/^dxcode_[A-Za-z0-9_-]{43}$/.test(decision.code)||canonicalB64(decision.code.slice(7))?.length!==32)return null;
    uri.searchParams.set("code",decision.code);

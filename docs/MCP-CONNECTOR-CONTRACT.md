@@ -125,14 +125,92 @@ reach existing Data API RLS. Do not enable those tokens for third parties.
   registry required and empty/invalid registry yields no bindings. The
   unmounted final review card shows client/project and exact requested
   permissions, safe Cancel plus explicit Allow access, no external assets.
+- Unmounted exact HTTP boundary dispatches only canonical www paths and
+  methods: GET `/.well-known/oauth-authorization-server/oauth`,
+  `/.well-known/oauth-protected-resource/api/mcp` and `/oauth/authorize`;
+  POST `/oauth/select-project`, `/oauth/consent`, `/oauth/token` and
+  `/api/mcp`. No alternate host/encoded path/query aliases, CORS, app
+  cookies on protocol endpoints, or unreviewed redirects. Disabled bindings
+  return 404 before Auth/DB. Signed-out authorization deliberately uses a
+  local sign-in link with **no** next/return URL or raw query: restart from
+  the requesting app after sign-in; no continuation storage or implicit
+  third-party redirect. Browser POST must have exact same origin and real
+  app session. A 303 is accepted only for the registered exact callback
+  and issuer, including its existing ordered decoded query entries.
+- The standalone selection/review HTML uses the existing React cards,
+  static responsive neutral styling in a hash-pinned CSP, no scripts,
+  images, fonts, analytics, external requests or app layout. No-store
+  (browser and CDN), noindex, frame denial and restricted permissions
+  apply to every response, including errors and redirects. Referrer policy
+  is no-referrer except for interactive selection/review forms: real Chrome
+  otherwise sends a null Origin on navigational POST. Strict-origin retains
+  the actual CSRF Origin without any path/query in Referer; the terminal
+  external 303 returns no-referrer. Null Origin remains forbidden.
+  Form submission is same-origin; CSP form-action allows just self and
+  the selected verified callback origin because some browsers enforce it
+  across the final 303. Exact callback validation is still server-side.
+  Protocol response headers are allowlisted (JSON/terminal SSE, known
+  challenge/rate/protocol values), never raw upstream cookie, redirect,
+  trace, CORS or arbitrary content; canonical resource-token syntax and
+  exact JSON media type checked before SDK.
 - Next: independently review security, wire actual HTTPS routes only after
   verified protected/local real-session and native PostgreSQL concurrency
-  tests. Wire only the composed begin/selection/review boundary and do not
-  bypass the actor lookup with direct review preparation. Require no-store, strict CSP,
-  no third-party assets or logs of query/form/token/DSN. Approve dedicated
-  login provisioning and provider-specific registration/CIMD/DCR separately.
+  tests. Wire only the composed HTTP boundary, not direct grant/review
+  methods. Require actual proxy/app logging exclusions and tested headers.
+  Approve dedicated login provisioning and provider-specific
+  registration/CIMD/DCR separately.
   Verify real client compatibility, revocation and project draft review
   before any launch.
   Actual issuer metadata only once approved and working. No marketplace
   submissions or external accounts without owner authorization; no fee
   or Pro billing changes. No automatic draft application or export.
+
+## Protected acceptance plan (not yet executed)
+
+The current exact code is a prototype with synthetic fixtures. Repeat
+`DRASHX_LOCAL_CHROMIUM_PATH=/absolute/path/to/chromium npm run test:mcp-browser`
+for offline real-browser selection/review tests at 320/390/768/1280,
+light/dark and RTL stress. All requests are synthetic and DNS blocked.
+The real browser exposed the null-Origin behavior with no-referrer;
+strict-origin correction preserves exact Origin, no path/query referer,
+and verified outgoing registered 303 GET with no Referer, cookie or body.
+The synthetic callback request is not a live provider response. Native
+PostgreSQL race and actual protected browser QA are still gates, not implied
+by local unit/static or offline browser tests. Do not make the PR ready, merge or deploy solely
+to trigger CI. Before an authorized isolated protected trial:
+
+1. Verify exact Git tree and existing security CI, including real PG16
+   two-session approve/approve and deny/approve rollback, dedicated LOGIN
+   membership/SET ROLE, no app/auth table privileges, and database controls
+   OFF by default. No service-role credential or provider/billing change.
+2. Review actual Next/Vercel route normalization and trusted origin, Node
+   runtime, dynamic/no-store responses, middleware exclusions, and metadata
+   not exposed until both app and DB controls/approved issuer are verified.
+   No public sitemap/index or app-shell analytics. Verify Vercel proxy/CDN,
+   observability and app telemetry never retain OAuth query strings, forms,
+   cookies, Authorization, callback Location, draft body, DSN or signing key;
+   if the platform cannot provide that guarantee, stop before mounting.
+3. With a disposable staging client, test real app sign-in and verified
+   Auth session, signed-out restart (no next or token in login URL), read-only
+   flow with no project lookup, eligible private project selection at
+   320/390/768/1280, RTL/long labels, no default choice, keyboard/focus,
+   no external requests, no iframe, exact CSP style hash, and cross-origin
+   popup navigation/303 to registered callback (including query preservation).
+   Test Cancel, revoked session, changed client, stale project/permission,
+   duplicate/replayed approval, malformed body, forged origin/host, malicious
+   redirect, expired token, no cookies/headers leaked, and actual browser
+   cache/history/referrer behavior. Origin/redirect behavior must be proven
+   in the real browser; static markup is not enough.
+4. Exercise actual client server-to-server PKCE and approved MCP protocol
+   versions, discovery and token response, cross-project/source-hash/role
+   denials, unverified draft creation and exact idempotency, refresh rotation
+   and reuse revocation, owner review/removal, global/per-actor limits and
+   source/edition rights. Test session logout and immediate grant revocation.
+   No dynamic registration, marketplace submission or automatic manuscript
+   changes.
+5. Restore controls, settings and exact staging baseline; delete only the
+   disposable fixtures and credentials, verify all prespecified row hashes
+   and no hosted data exposure; record exact run ID, SHA and cleanup proof.
+   Production configuration, actual client registration, activation and
+   release remain separate owner-approved scopes. If native/browser/CI proof
+   is unavailable, retain draft and no deployment.

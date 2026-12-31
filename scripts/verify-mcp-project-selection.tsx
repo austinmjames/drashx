@@ -28,7 +28,7 @@ async function readOnly(){
  assert(publicReview?.kind==="review");assert.equal(publicReview.project,null);assert.equal(registered,1);
 }
 const readOnlyCheck=readOnly();
-const page:ProjectSelection={kind:"selection",token:minted.token,clientLabel:minted.claims.clientLabel,scopes:request.scopes,items:Array.from({length:24},(_,i)=>({id:i+1,title:i===0?"Synthetic <private> עברית":"Project "+(i+1)})),nextId:24,after:null};
+const page:ProjectSelection={kind:"selection",callbackOrigin:new URL(request.redirectUri).origin,token:minted.token,clientLabel:minted.claims.clientLabel,scopes:request.scopes,items:Array.from({length:24},(_,i)=>({id:i+1,title:i===0?"Synthetic <private> עברית":"Project "+(i+1)})),nextId:24,after:null};
 const html=renderToStaticMarkup(<McpProjectSelectionCard page={page}/>);
 assert(html.includes("Synthetic &lt;private&gt; עברית"));assert.equal((html.match(/type="radio"/g)??[]).length,24);assert(!/\bchecked(?:=|\s|>)/.test(html));
 assert(html.includes("Review access")&&html.includes("More projects")&&html.includes("Cancel"));assert(!html.includes("First page"));
