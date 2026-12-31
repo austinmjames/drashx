@@ -104,7 +104,7 @@ try {
     await group.getByRole("switch", { name: "Staff" }).uncheck(); await page.getByRole("button", { name: "Save changes" }).click();
     await page.getByText("Your profile was saved, but your badges were not changed.").waitFor(); assert.deepEqual(saves.at(-1), ["founder"], at); refuse = false;
     // Nothing about badges for someone who has none, or before the database has them.
-    qualified[admin] = []; await page.goto(base + "/profile"); await page.getByRole("button", { name: "Live preview" }).or(page.getByRole("heading", { name: "Preview", exact: true })).first().waitFor(); assert.equal(await page.locator("summary", { hasText: "Badges" }).count(), 0, at);
+    qualified[admin] = []; await page.goto(base + "/profile"); await page.getByRole("heading", { name: "Preview", exact: true }).first().waitFor(); assert.equal(await page.locator("summary", { hasText: "Badges" }).count(), 0, at);
     ready = false; await page.reload(); await page.locator("summary", { hasText: "Websites" }).waitFor(); assert.equal(await page.locator("summary", { hasText: "Badges" }).count(), 0, at);
     await guest.reload(); await guest.getByRole("heading", { level: 1 }).waitFor(); assert.equal(await guest.getByRole("list", { name: "Badges" }).count(), 0, at); ready = true;
     // Site administrators give and take VIP by username.

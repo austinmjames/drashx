@@ -78,6 +78,12 @@ try{
    await builder.getByRole("button",{name:"Cancel",exact:true}).click();await builder.waitFor({state:"hidden"});assert.equal(writes,before);assert.deepEqual(profile.avatar_look,legacyLook);
    await edit.click();await builder.waitFor();await extras(builder);await builder.getByRole("button",{name:"Surprise me",exact:true}).click();await builder.getByRole("button",{name:"Save avatar",exact:true}).click();await builder.waitFor({state:"hidden"});
    assert.equal(writes,before+1);assert(["none","bow-tie","rose"].includes(profile.avatar_look.extra),"legacy wings must be removed by Surprise me");
+   // A slow or failed download still opens the window at once (#446).
+   let hold=true,fail=true;const chunks="**/_next/static/chunks/**";await p.reload();await edit.waitFor();await p.waitForTimeout(600);
+   await p.route(chunks,async route=>{while(hold)await sleep(50);return fail?route.abort():route.continue();});
+   await edit.click();await builder.getByText("Opening the avatar maker…",{exact:false}).waitFor({state:"attached",timeout:500});
+   hold=false;const again=builder.getByRole("button",{name:/Try again/});await again.waitFor();fail=false;await again.click();await builder.getByRole("button",{name:"Save avatar",exact:true}).waitFor();
+   await builder.getByRole("button",{name:"Cancel",exact:true}).click();await builder.waitFor({state:"hidden"});assert(await edit.evaluate(e=>e===document.activeElement),"focus returns to Edit avatar");await p.unroute(chunks);
    await p.reload();await edit.waitFor();await edit.click();await builder.waitFor();more=await extras(builder);assert(await more.getByRole("radio",{name:label(profile.avatar_look.extra),exact:true}).isChecked());
    await more.getByRole("radio",{name:"Rubber duck",exact:true}).check({force:true});await builder.getByRole("button",{name:"Save avatar",exact:true}).click();await builder.waitFor({state:"hidden"});assert.equal(profile.avatar_look.extra,"rubber-duck");assert.equal(writes,before+2);
    await p.reload();await edit.waitFor();await edit.click();await builder.waitFor();more=await extras(builder);assert(await more.getByRole("radio",{name:"Rubber duck",exact:true}).isChecked());await builder.getByRole("button",{name:"Cancel",exact:true}).click();await builder.waitFor({state:"hidden"});
