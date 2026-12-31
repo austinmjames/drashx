@@ -7,6 +7,22 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Voluntary feedback and reviews (off)
 AUS-278: Settings → Help → Send feedback takes one to five stars, an optional comment and what it is about. It is private unless the person ticks an empty box and types a display name; every save asks again. They can change it, stop sharing or erase it, also while feedback is closed. After a saved commentary or a finished export, a small card asks at most once in 45 days, with "Don’t ask again"; the time is kept on the device only and it never appears on page load or while writing. Admin → Feedback lists everything by date, account type and subject, and approves, hides with a reason or pins up to four. The homepage and /reviews show approved reviews only once there are five, and stay out of search results and structured data. Needs `20261231115700_voluntary_feedback.sql`, then `DRASHX_FEEDBACK_ENABLED=1` and `DRASHX_PUBLIC_REVIEWS_ENABLED=1` and both database switches; all are off. Pro 2.0; not run on staging.
 
+### Site-wide UX audit (AUS-371 to AUS-374, #426–#429)
+- The local audit checked 69 addresses at four sizes, 306 delayed taps and 115 menus/dialogs; findings, coverage and exclusions are documented in `docs/qa/ux-audit-2026-12-31.md`. The fixes are in AUS-368.
+- Sign-in browser test repaired; sweep script available at `scripts/ux-audit-sweep.mjs`.
+
+### Taps answer sooner (AUS-368, #446)
+- Opening a verse on a phone and flipping a switch reduce page-wide restyles. On a slowed test phone, opening a verse took about 280 ms, down from about 380 ms.
+- **Edit avatar** opens its window straight away on a slow connection, with **Try again** if the download fails.
+- Removed **Live preview** from the profile form on phones and tablets. It jumped to the preview directly beneath it.
+- Two local checks: `scripts/tap-feedback-sweep.mjs` and `scripts/overlay-focus-sweep.mjs` measure tap feedback and Escape/focus behavior.
+
+### Less work on signed-in pages
+Signed-in pages no longer fetch rarely followed pages in advance. Each of those fetches repeated the account checks.
+
+### Share cards for maps and timelines
+A published map or timeline now has its own preview picture, link details and Share button. The picture shows the places and routes, or the first events in date order. Removing public access also removes the picture and share details.
+
 ### Maps open sooner
 The Maps page now opens with the map and its first 16 places, and loads the rest behind them. If the rest cannot load, the page says so and offers Try again.
 

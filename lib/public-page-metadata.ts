@@ -23,8 +23,9 @@ export function publicMetadata(title: string, description: string, path: string,
   };
 }
 
-export function noindexPublicMetadata(title: string, description: string, path: string, follow = false): Metadata {
-  return { ...publicMetadata(title, description, path), robots: { index: false, follow } };
+/** `card` is the page’s own 1200×630 image; without one the DrashX image is used. */
+export function noindexPublicMetadata(title: string, description: string, path: string, follow = false, card?: string): Metadata {
+  return { ...publicMetadata(title, description, path, card, card && title), robots: { index: false, follow } };
 }
 
 export function unavailablePublicMetadata(title = "Content unavailable · DrashX"): Metadata {
