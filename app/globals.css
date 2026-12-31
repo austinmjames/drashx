@@ -313,13 +313,34 @@ svg.lucide * { vector-effect: non-scaling-stroke; }
   }
 }
 
-/* Research in a column of its own on wide screens (AUS-297). The choice is on the page before it is painted. */
+/* A middle pane between the text and the commentary on wide screens (AUS-304). The choice is on the page before it is painted. */
 @media (width >= 1440px) {
-  [data-reader-columns="3"] [data-studio-columns="open"] {
-    grid-template-columns: minmax(0, 1fr) minmax(18rem, var(--studio-pane-split, 27%)) minmax(18rem, var(--studio-research, 26%));
+  [data-reader-columns="3"] [data-studio-middle][data-studio-columns="open"] {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, var(--studio-research, 26%)) minmax(18rem, var(--studio-pane-split, 27%));
   }
-  [data-reader-columns="3"] [data-studio-columns="collapsed"] {
-    grid-template-columns: minmax(0, 1fr) 3.75rem minmax(18rem, var(--studio-research, 26%));
+  [data-reader-columns="3"] [data-studio-middle][data-studio-columns="collapsed"] {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, var(--studio-research, 26%)) 3.75rem;
+  }
+  [data-reader-columns="3"] [data-studio-middle] > [data-studio-panel] {
+    grid-column: 3;
+  }
+  [data-reader-columns="3"][data-reader-panel="closed"] [data-studio-middle][data-studio-recall][data-studio-columns="open"] {
+    grid-template-columns: minmax(0, 1fr) minmax(18rem, var(--studio-research, 26%)) 3.75rem;
+  }
+}
+
+/* The page arrives with the panel open. One closed here last time looks closed from the first paint, until the page itself takes over (AUS-235). */
+@media (width >= 768px) {
+  [data-reader-panel="closed"]:not([data-reader-columns="3"]) [data-studio-recall][data-studio-columns="open"] {
+    grid-template-columns: minmax(0, 1fr) 3.75rem;
+  }
+  [data-reader-panel="closed"] [data-studio-recall][data-studio-columns="open"] > :is([role="separator"], [data-studio-panel], [data-project-commentary-placeholder]) {
+    visibility: hidden;
+  }
+}
+@media (768px <= width < 1440px) {
+  [data-reader-panel="closed"][data-reader-columns="3"] [data-studio-recall][data-studio-columns="open"] {
+    grid-template-columns: minmax(0, 1fr) 3.75rem;
   }
 }
 
@@ -507,26 +528,27 @@ svg.lucide * { vector-effect: non-scaling-stroke; }
   }
 
   .studio-commentary-sheet {
-    top: var(--studio-sheet-top, 0px);
+    top: calc(var(--studio-sheet-top, 0px) + var(--studio-sheet-down, 0px));
     bottom: auto;
-    height: var(--studio-sheet-height, 100dvh);
+    height: calc(var(--studio-sheet-height, 100dvh) - var(--studio-sheet-down, 0px));
   }
+  /* The lower part of the phone, with the verse above it. The editor always has the whole height. */
+  .studio-commentary-sheet[data-sheet-stop="half"]:not([data-sheet-drag], :has([data-studio-expanded-editor]:not([hidden], [hidden] *))) {
+    --studio-sheet-down: calc(var(--studio-sheet-height, 100dvh) * 0.42);
+  }
+  .studio-commentary-sheet[data-sheet-stop="half"]::backdrop { background: transparent; }
+  .studio-commentary-sheet[data-sheet-stop="full"]:not([data-sheet-drag]) { border-radius: 0; }
 }
 
-/* The 30rem commentary drawer is edge-to-edge at phone widths. */
-@media (width <= 30rem) {
-  .studio-commentary-sheet {
-    border-radius: 0;
-  }
-}
-
+/* The phone panel (AUS-235). */
 @media (prefers-reduced-motion: no-preference) and (width < 768px) {
   .studio-commentary-sheet[open] {
     animation: studio-commentary-enter 190ms ease-out;
   }
+  .studio-commentary-sheet:not([data-sheet-drag]) { transition: top 200ms cubic-bezier(0.2, 0, 0, 1), height 200ms cubic-bezier(0.2, 0, 0, 1); }
   @keyframes studio-commentary-enter {
-    from { transform: translateX(100%); }
-    to { transform: translateX(0); }
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
   }
 }
 
@@ -617,6 +639,12 @@ body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none
 }
 @media (width >= 1024px) {
   aside.studio-commentary-surface:has(> div > [data-writing-beside]) [data-studio-expanded-editor]:not([hidden], [hidden] *) { top: 4.375rem; }
+}
+
+/* Beside a large map or timeline it also leaves the verse above it in view. */
+@media (width >= 768px) {
+  [data-studio-focus] > aside.studio-commentary-surface:has([data-studio-expanded-editor]:not([hidden], [hidden] *)) { height: auto; overflow-y: auto; }
+  [data-studio-focus] > aside.studio-commentary-surface [data-studio-expanded-editor]:not([hidden], [hidden] *) { position: relative; inset: auto; min-height: 20rem; overflow: visible; }
 }
 
 

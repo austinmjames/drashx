@@ -7,6 +7,42 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Replies are written where they belong
 (AUS-317, #571) Choosing Reply in commentary or an article discussion now opens the one reply box right under that reply, instead of at the end of the thread. Choosing another reply moves the box and keeps what was typed; Cancel returns to the reply. No migration.
 
+### 1.0.19 combined candidate — local verification in progress
+AUS-237: 232 net new sourced dates, independent source review and duplicate exclusion, bounded chronological browsing, full-catalog search and year jumps, no unnecessary map payload on Timeline. Local response budget described in `docs/qa/aus-237-next-history-source-review.md`. AUS-300: notebook hierarchy with stale-editor safeguards across container rename/deletion and legacy citation preservation. AUS-271, AUS-302–305, AUS-308–311 and AUS-235 combined on the current public 1.0.18 base. No production activation or release yet.
+
+### 62 more events of Islamic history
+AUS-237 (#695): from the wars of Abu Bakr (633) to Muhammad Abduh (1905): scholars, poets, Sufi teachers, dynasties and battles. The timeline registry now has 1,015 events; a duplicate already-covered Uhud event was omitted. Every event quotes its source word for word (Nicholson, Muir, Lane-Poole). Needs the migration `20261231090000_timeline_more_islamic_history.sql` before the code. Not live yet.
+
+### 170 more events of church and Latter-day Saint history
+AUS-237 (#695): 115 events from Justin Martyr (165) to the Union of Brest (1596), and 55 of Latter-day Saint history from 1831 to 1907. The timeline now has 953 events. Every event quotes its source word for word (Kurtz's Church History, Schaff, Joseph Fielding Smith, Linn). Dates that are traditional or debated, such as Patrick in Ireland and the baptism of Clovis, are marked. Needs the migrations `20261231070000_timeline_earlier_church_history.sql` and `20261231080000_timeline_more_latter_day_saint_history.sql` before the code, so the new events can be copied into projects.
+
+### Notebooks that hold notes
+AUS-300: a private notebook is now a name and an optional description, and holds any number of notes. Each note keeps its own passages and source, can move between notebooks, and stays in My notes without one. Deleting a notebook keeps its notes. Existing notebook names become notebooks and no note is changed. Needs migration `20261231060000_notebook_containers.sql` before the code. Verified with the schema test and `scripts/verify-research-notebooks-browser.mjs` at 320, 390, 768 and 1280.
+
+### Family tree
+AUS-271 (#332): a new page at `/research/family-tree` opens on Adam and shows one person at a time with parents, partners, children and siblings, and a folded path back to Adam. 1,824 parent links come from the STEPBible file we already credit, plus Quran and Book of Mormon families read from the bundled texts. Every link has its verse. After Dot's source review each passage was checked: plainly worded links are stated, 344 less plain passages were read by hand, inferred links are marked uncertain, and 193 links no passage supports are held back. Unnamed parents and groups never make a line or siblings, whatever the link's note (Appaim, whom the source files as a people, is one man in 1 Chronicles 2:30–31 and is corrected), and Martha, Mary and Lazarus stand as siblings without an invented father. Differing accounts, such as Terah and Azar, stand side by side. Search tells namesakes apart, and a filter by text counts who it hides. People in the Encyclopedia link to it. No migration or flag. A Timeline view sorts 3,139 people into the eight periods the source names, outlines the open person's line, and lists people without a line from Adam as "Unlinked in this period". It shows no years. Still open on the ticket: adding people to a project.
+
+### Sidebar: grid icon for Resources, pin above Profile and Settings
+AUS-305: Resources has the four-square icon everywhere it appears. The button that pins Resources to the sidebar is a thumbtack right above the line over Profile and Settings, named "Pin resources to sidebar". Without a project, Profile now stands below that line too, as it does in a project. Pins already chosen stay. No migration. Checked with `verify-global-navigation-browser.mjs`; `docs/qa/aus-305-sidebar.webp`.
+
+### Article cards take one row
+AUS-303: in the reader's Articles panel each article is one row: the title, a chevron and the options menu. The chevron opens the preview under the row, with a small "Preview" label inside. Move up and Move down are now in the options menu, as on the article's own page, so a long title keeps its room on a phone. No migration. Checked with `verify-article-title-ui.mjs --controls`; `docs/qa/aus-303-article-card.webp`.
+
+### The reader's panel on phones, and its keys
+AUS-235, fourth part: on a phone the panel now rises from the bottom over half the screen, with the chosen verse above it. Drag its bar up, down or away, or press it to change the height, which this device keeps. Writing, articles, maps and reviews use the whole screen, and closing returns to the same place in the text. Ctrl or Command + . opens and closes the panel at every width and takes the focus along. Help tips no longer show behind an open panel. No migration. Checked with `verify-reader-panes-browser.mjs`; `docs/qa/aus-235-phone-panel.webp`.
+
+### A larger map or timeline, and back
+AUS-235, third part: Enlarge in the middle pane shows the open place or event over the text; the arrow or Esc goes back. Beside it stands one narrow strip with the verse, Notes and Commentary, for writing while you look. Going back restores the panes, tab, widths, scroll position, focus and unsaved words. On tablets the end of the side panel no longer sits under the bottom bar. No migration. Checked with `verify-verse-research-browser.mjs` and `verify-research-notebooks-browser.mjs`; `docs/qa/aus-235-large-view.webp`.
+
+### The reader keeps its layout
+AUS-235, second part: a panel closed beside the text stays closed after a reload, in every chapter, and is closed from the first paint. Pane widths, two or three panes and the middle view were already kept. Choosing a verse opens the panel at its kept width; a link to commentary, an article or a review opens it without changing the kept choice. Under 1440px three panes become two and return with the room. No migration. Checked with `verify-reader-panes-browser.mjs`; `docs/qa/aus-235-kept-layout.webp`.
+
+### The chosen verse across the panes
+AUS-235, first part: with a map or timeline beside the text, choosing a verse fills every pin the verse names and marks the events that cite it, without a page change or a jump in the text. A timeline already open moves to the verse's event and is not loaded again. Pressing a place or event marks its verses in the text with a soft gray and a dot, and says so to screen readers; closing it takes the marks back. Archaeology and textual variants are not included, because no published data lists them by verse. No migration. Checked with `verify-verse-research-browser.mjs`; `docs/qa/aus-235-synced-selection.webp`.
+
+### View menu, three panes, and commentary from two passages
+AUS-304, AUS-302: a "View" button in the reader chooses 2 panes or 3. The middle pane shows Research, Notes, Map, Timeline, a second passage or Resources, can be resized and closed, and is kept on the device; commentary always stays on the right. It needs a window of 1440 px or more; below that the menu says so and the tabs stay. A verse chosen on the map, timeline or second passage opens its commentary without moving the text. On Two passages, any verse on either side opens the open project's commentary, research and notes, as a sheet on phones; a draft waits on its verse. The paragraph signs פ and ס stay on the line of the word before them. Text typed in a passage box while a chapter loads is no longer lost. No migration. Checked with `verify-reader-panes-browser.mjs`, `verify-verse-research-browser.mjs` and `verify-hebrew-display.ts`; `docs/qa/aus-304-view-menu.webp`.
+
 ### Independent source audit for later timeline additions
 AUS-237: independently checked all 392 original book quotations for the 230 newly added events, corrected identified date and description discrepancies, and introduced separately located original factual summaries as supplementary evidence. See `docs/qa/aus-237-later-history-source-review.md`. Local only; release pending.
 

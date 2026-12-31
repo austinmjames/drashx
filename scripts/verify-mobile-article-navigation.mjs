@@ -45,7 +45,7 @@ try {
       const panel = page.getByRole("dialog", { name: "Articles", exact: true });
       await panel.waitFor();
       if (options) await panel.getByRole("button", { name: "Options for Staging sample article", exact: true }).tap();
-      if (preview) await panel.getByText("Preview", { exact: true }).first().tap();
+      if (preview) await panel.getByRole("button", { name: "Preview Staging sample article", exact: true }).tap();
       await panel.getByRole("link", { name: link, exact: true }).first().tap();
 
       // The browser's modal can block otherwise visible controls while the

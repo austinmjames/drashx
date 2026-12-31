@@ -17,26 +17,44 @@ export function usePanelTab(): [PanelTab, (tab: PanelTab) => void] {
   return [tab, useCallback(next => { chosen = next; try { localStorage.setItem(key, next); } catch { /* Kept until the page closes. */ } listeners.forEach(tell => tell()); }, [])];
 }
 
+const panelKey = "drashx:reader-panel-open", readPanelOpen = () => document.documentElement.dataset.readerPanel !== "closed";
+/** Whether the panel beside the text is open, kept on this device (AUS-235). Like the columns, it sits on the page itself, so a closed panel is closed before the first paint. */
+export function usePanelOpen(): [boolean, (open: boolean) => void] {
+  const open = useSyncExternalStore(listen, readPanelOpen, () => true);
+  return [open, useCallback(next => {
+    if (next === readPanelOpen()) return;
+    if (next) delete document.documentElement.dataset.readerPanel; else document.documentElement.dataset.readerPanel = "closed";
+    try { localStorage.setItem(panelKey, next ? "1" : "0"); } catch { /* Kept until the page closes. */ }
+    listeners.forEach(tell => tell());
+  }, [])];
+}
+
 const wide = "(min-width: 1440px)", columnsKey = "drashx:reader-columns";
 const listenWide = (heard: () => void) => { const media = window.matchMedia(wide); media.addEventListener("change", heard); listeners.add(heard); return () => { media.removeEventListener("change", heard); listeners.delete(heard); }; };
-/** Whether the screen has room for research in its own column, and whether the reader chose that on this device (AUS-297).
+export const middleKinds = ["research", "notes", "map", "timeline", "passage", "resources"] as const;
+export type MiddleKind = (typeof middleKinds)[number];
+const middleKey = "drashx:reader-middle";
+let middle: MiddleKind | undefined;
+const readMiddle = (): MiddleKind => { if (middle) return middle; try { const last = localStorage.getItem(middleKey); return middleKinds.find(one => one === last) ?? "research"; } catch { return "research"; } };
+export type Panes = { /** The window is wide enough for three. */ room: boolean; three: boolean; kind: MiddleKind; setThree: (three: boolean) => void; setKind: (kind: MiddleKind) => void };
+/** Two panes or three (AUS-297, AUS-304), and what the middle one shows, both kept on this device.
  * The choice sits on the page itself, where the styles and the script before the first paint read it. */
-export function useResearchColumn(): { room: boolean; apart: boolean; setApart: (apart: boolean) => void } {
+export function usePanes(): Panes {
   const room = useSyncExternalStore(listenWide, () => window.matchMedia(wide).matches, () => false);
   const chosen = useSyncExternalStore(listenWide, () => document.documentElement.dataset.readerColumns === "3", () => false);
-  return { room, apart: room && chosen, setApart: useCallback(apart => {
-    if (apart) document.documentElement.dataset.readerColumns = "3"; else delete document.documentElement.dataset.readerColumns;
-    try { localStorage.setItem(columnsKey, apart ? "3" : "2"); } catch { /* Kept until the page closes. */ }
+  const kind = useSyncExternalStore(listen, readMiddle, () => "research" as const);
+  return { room, three: room && chosen, kind, setThree: useCallback(three => {
+    if (three) document.documentElement.dataset.readerColumns = "3"; else delete document.documentElement.dataset.readerColumns;
+    try { localStorage.setItem(columnsKey, three ? "3" : "2"); } catch { /* Kept until the page closes. */ }
     listeners.forEach(tell => tell());
-  }, []) };
+  }, []), setKind: useCallback(next => { middle = next; try { localStorage.setItem(middleKey, next); } catch { /* Kept until the page closes. */ } listeners.forEach(tell => tell()); }, []) };
 }
 
 /** What the reader's side panel shows for the selected verse (AUS-295). `notes` adds the private notes tab, `draft` when one is unsaved.
- * `apart` leaves research out, because it has its own column.
  * In a narrow panel the other tabs are icons, so three fit. */
-export function PanelTabs({ id, tab, notes, draft, apart, onChange }: { id: string; tab: PanelTab; notes: boolean; draft: boolean; apart: boolean; onChange: (tab: PanelTab) => void }) {
+export function PanelTabs({ id, tab, notes, draft, onChange }: { id: string; tab: PanelTab; notes: boolean; draft: boolean; onChange: (tab: PanelTab) => void }) {
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
-  const shown = tabs.filter(one => (notes || one.id !== "notes") && !(apart && one.id === "research"));
+  const shown = tabs.filter(one => notes || one.id !== "notes");
   function move(event: KeyboardEvent, index: number) {
     const next = event.key === "Home" ? 0 : event.key === "End" ? shown.length - 1 : event.key === "ArrowLeft" ? (index + shown.length - 1) % shown.length : event.key === "ArrowRight" ? (index + 1) % shown.length : -1;
     if (next < 0) return;
