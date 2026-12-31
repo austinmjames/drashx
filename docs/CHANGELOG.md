@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Export from one verse to another (#200)
+The chapter range in Export now has an optional first and last verse, so a selection can begin in the middle of one chapter and end in the middle of another. PDF, Word, EPUB, USFM and USX all follow it, in the project's own verse numbering. Leave the verses empty to export whole chapters, as before.
+
 ### Recommendations on public project pages
 A public project page now shows the same "Recommended for you" list as a public profile: up to four people and four other projects, beside the page on a wide screen and after it on a phone. Issue #576, AUS-350.
 
