@@ -1,0 +1,1667 @@
+{
+ "sources": {
+  "eversley-1917": {
+   "title": "The Turkish Empire: Its Growth and Decay",
+   "author": "Lord Eversley",
+   "year": 1917,
+   "url": "https://www.gutenberg.org/ebooks/46481",
+   "license": "Public domain in the United States",
+   "standpoint": "British liberal history, often critical of Ottoman rule"
+  },
+  "lane-poole-1890": {
+   "title": "The Story of the Barbary Corsairs",
+   "author": "Stanley Lane-Poole",
+   "year": 1890,
+   "url": "https://www.gutenberg.org/ebooks/22169",
+   "license": "Public domain in the United States",
+   "standpoint": "British popular history of the North African corsairs"
+  },
+  "keene-1887": {
+   "title": "The Fall of the Moghul Empire of Hindustan",
+   "author": "H. G. Keene",
+   "year": 1887,
+   "url": "https://www.gutenberg.org/ebooks/1470",
+   "license": "Public domain in the United States",
+   "standpoint": "British colonial-era history of Mughal India"
+  },
+  "malleson-1890": {
+   "title": "Rulers of India: Akbar",
+   "author": "G. B. Malleson",
+   "year": 1890,
+   "url": "https://www.gutenberg.org/ebooks/31572",
+   "license": "Public domain in the United States",
+   "standpoint": "British colonial-era biography that admires Akbar"
+  },
+  "churchill-1867": {
+   "title": "The Life of Abdel Kader",
+   "author": "Charles Henry Churchill",
+   "year": 1867,
+   "url": "https://www.gutenberg.org/ebooks/77174",
+   "license": "Public domain in the United States",
+   "standpoint": "Biography based on talks with Abdelkader"
+  },
+  "rappoport-1904": {
+   "title": "History of Egypt, Volume 12",
+   "author": "A. S. Rappoport",
+   "year": 1904,
+   "url": "https://www.gutenberg.org/ebooks/17332",
+   "license": "Public domain in the United States",
+   "standpoint": "Popular history of Egypt under British rule"
+  },
+  "havell-1904": {
+   "title": "A Handbook to Agra and the Taj",
+   "author": "E. B. Havell",
+   "year": 1904,
+   "url": "https://www.gutenberg.org/ebooks/12006",
+   "license": "Public domain in the United States",
+   "standpoint": "Guide by a British art teacher who admired Indian art"
+  }
+ },
+ "events": [
+  {
+   "id": "event:chaldiran-campaign",
+   "tradition": "islamic",
+   "title": "Sultan Selim defeats Shah Ismail",
+   "startYear": 1514,
+   "endYear": 1514,
+   "dating": "recorded",
+   "place": "Chaldiran, Iran",
+   "description": "Ottoman guns beat the Persian cavalry.",
+   "detail": "Selim was a Sunni ruler, and Ismail was a Shiite one. The border between their empires followed this divide for centuries.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "Early in March, 1514, a hundred and forty thousand men and three hundred guns were collected on the Asian side of the Bosphorus, under command of the Sultan."
+    }
+   ]
+  },
+  {
+   "id": "event:algiers-joins-ottomans",
+   "tradition": "islamic",
+   "title": "Algiers joins the Ottoman Empire",
+   "startYear": 1519,
+   "endYear": 1519,
+   "dating": "recorded",
+   "place": "Algiers",
+   "description": "Hayreddin Barbarossa asks the sultan for help against Spain.",
+   "detail": "He was a sea captain from the island of Lesbos. The sultan made him governor and sent him soldiers.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "The sage Corsair was immediately appointed Beglerbeg, or Governor-General, of Algiers (1519), and invested with the insignia of office, the horse and scimitar and horsetail-banner."
+    }
+   ]
+  },
+  {
+   "id": "event:suleiman-takes-belgrade",
+   "tradition": "islamic",
+   "title": "Suleiman takes Belgrade",
+   "startYear": 1521,
+   "endYear": 1521,
+   "dating": "recorded",
+   "place": "Belgrade",
+   "description": "It is his first war as sultan.",
+   "detail": "The city had held out against his great-grandfather. It opened the road to Hungary.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "Solyman’s first campaign, in 1521, was directed against Belgrade, the city which had successfully defied Mahomet II."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-mohacs",
+   "tradition": "islamic",
+   "title": "The Battle of Mohács",
+   "startYear": 1526,
+   "endYear": 1526,
+   "dating": "recorded",
+   "place": "Hungary",
+   "description": "The Ottomans defeat Hungary, and its king dies.",
+   "detail": "The fighting lasted about two hours. Much of Hungary came under Ottoman rule in the years that followed.",
+   "tags": [
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "In April, 1526, Solyman and his Grand Vizier, Ibrahim, with a hundred thousand men and three hundred guns, marched to Belgrade, and thence invaded Hungary."
+    }
+   ]
+  },
+  {
+   "id": "event:first-siege-of-vienna",
+   "tradition": "islamic",
+   "title": "Suleiman turns back from Vienna",
+   "startYear": 1529,
+   "endYear": 1529,
+   "dating": "recorded",
+   "place": "Vienna",
+   "description": "The siege lasts less than three weeks.",
+   "detail": "Rain had slowed the army, and its heavy guns were left behind. It was the farthest point of his march into Europe.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "Solyman then marched on to Vienna. He arrived there on September 27, 1529, with over two hundred thousand men."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-babur",
+   "tradition": "islamic",
+   "title": "Death of Babur",
+   "startYear": 1530,
+   "endYear": 1530,
+   "dating": "recorded",
+   "place": "Agra, India",
+   "description": "The first Mughal emperor dies at 47.",
+   "detail": "He wrote the story of his own life, which is still read today. His grave is in Kabul.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "malleson-1890",
+     "text": "He lingered on to the end of the year 1530. On the 26th December he restored his soul to his Maker, in his palace of the Charbagh, near Agra, in the forty-ninth year of his age."
+    }
+   ]
+  },
+  {
+   "id": "event:suleiman-goes-east",
+   "tradition": "islamic",
+   "title": "Suleiman marches on Baghdad",
+   "startYear": 1534,
+   "endYear": 1534,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "He takes the old city of the caliphs from Persia.",
+   "detail": "Sunni and Shiite holy places in Iraq came under his care. He repaired the tomb of Abu Hanifa, a founder of Islamic law.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "In 1534 he entered upon his sixth campaign, this time against Persia."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "He wintered there, and the next spring he was joined by Solyman with another army, and together they marched to Mossul and Bagdad, through a most difficult country, where the climate entailed great losses on the army. Bagdad was ultimately reached."
+    }
+   ]
+  },
+  {
+   "id": "event:charles-v-takes-tunis",
+   "tradition": "islamic",
+   "title": "Charles V takes Tunis",
+   "startYear": 1535,
+   "endYear": 1535,
+   "dating": "recorded",
+   "place": "Tunis",
+   "description": "He puts a Muslim ally back in power.",
+   "detail": "Barbarossa escaped by land. The emperor’s soldiers sacked the city and killed many people.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "Accordingly he espoused the cause of Hasan, and at the end of May, 1535, he set sail from Barcelona with six hundred ships commanded by Doria (who had his own grudge to settle), and carrying the flower of the Imperial troops, Spaniards, Italians, and Germans."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-preveza",
+   "tradition": "islamic",
+   "title": "The Battle of Preveza",
+   "startYear": 1538,
+   "endYear": 1538,
+   "dating": "recorded",
+   "place": "Greece",
+   "description": "Barbarossa defeats a larger Christian fleet.",
+   "detail": "Spain, Venice and the pope had joined their ships. The Ottomans then led at sea for more than thirty years.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "In this capacity he fought in 1538 a great naval battle off Prevesa against the combined fleets of Spain, Venice, and the Pope, under Admiral Andrea Doria, in which he achieved victory, in spite of great inferiority of numbers and size of vessels."
+    }
+   ]
+  },
+  {
+   "id": "event:humayun-loses-india",
+   "tradition": "islamic",
+   "title": "Humayun loses his empire",
+   "startYear": 1540,
+   "endYear": 1540,
+   "dating": "recorded",
+   "place": "India",
+   "description": "Sher Shah drives out Babur’s son.",
+   "detail": "Humayun found shelter in Persia. Sher Shah built roads and set fair taxes that later rulers copied.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "malleson-1890",
+     "text": "So unskilful was his management, and so little did he acquire the confidence and esteem of the races under his sway, that when, in April, 1540, he was defeated at Kanauj, by Sher Khan Sur, a nobleman who had submitted to Babar, but who had risen against his son--whom he succeeded under the title of Sher Shah--the {51} entire edifice crumbled in his hand."
+    }
+   ]
+  },
+  {
+   "id": "event:storm-saves-algiers",
+   "tradition": "islamic",
+   "title": "A storm saves Algiers",
+   "startYear": 1541,
+   "endYear": 1541,
+   "dating": "recorded",
+   "place": "Algiers",
+   "description": "Charles V loses much of his fleet.",
+   "detail": "He had hoped to end the raids on his coasts. Algiers stayed outside Spanish hands.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "Over five hundred sail, manned by twelve thousand men, and carrying a land force of twenty-four thousand soldiers, entered the roads of Algiers on October 19, 1541"
+    }
+   ]
+  },
+  {
+   "id": "event:birth-of-akbar",
+   "tradition": "islamic",
+   "title": "Birth of Akbar",
+   "startYear": 1542,
+   "endYear": 1542,
+   "dating": "recorded",
+   "place": "Sindh",
+   "description": "His parents are on the run.",
+   "detail": "His father, Humayun, had just lost his throne. Akbar became emperor at thirteen.",
+   "tags": [
+    "birth",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "malleson-1890",
+     "text": "The most memorable event of his sojourn there was the birth, on the 15th of October, 1542, of a son, called by him Jalal-ud-din Muhammad Akbar."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-barbarossa",
+   "tradition": "islamic",
+   "title": "Death of Hayreddin Barbarossa",
+   "startYear": 1546,
+   "endYear": 1546,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "He had led the Ottoman navy.",
+   "detail": "He was born on Lesbos and rose to be the sultan’s chief admiral. His tomb stands beside the Bosphorus.",
+   "tags": [
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "Barbarossa, laden with such gifts, was sure of his welcome. Two years later he died, in July, 1546, an old man of perhaps near ninety, yet without surviving his great fame."
+    }
+   ]
+  },
+  {
+   "id": "event:ottomans-take-tripoli",
+   "tradition": "islamic",
+   "title": "The Ottomans take Tripoli",
+   "startYear": 1551,
+   "endYear": 1551,
+   "dating": "recorded",
+   "place": "Tripoli",
+   "description": "The Knights of Malta give up the city.",
+   "detail": "Dragut, a famous sea captain, later became its governor. Ottoman rule lasted until 1911.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "Next year, 1551, Dragut's place was with the Ottoman navy"
+    },
+    {
+     "source": "lane-poole-1890",
+     "text": "Thus did Tripoli fall once more into the hands of the Moslems"
+    }
+   ]
+  },
+  {
+   "id": "event:second-battle-of-panipat",
+   "tradition": "islamic",
+   "title": "The Second Battle of Panipat",
+   "startYear": 1556,
+   "endYear": 1556,
+   "dating": "recorded",
+   "place": "Panipat, India",
+   "description": "Akbar’s army wins back the empire.",
+   "detail": "He was only fourteen. His guardian, Bairam Khan, led the army against Hemu, who was hit in the eye by an arrow.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "malleson-1890",
+     "text": "The second battle of Panipat was fought the 5th November, 1556."
+    }
+   ]
+  },
+  {
+   "id": "event:siege-of-malta",
+   "tradition": "islamic",
+   "title": "The siege of Malta",
+   "startYear": 1565,
+   "endYear": 1565,
+   "dating": "recorded",
+   "place": "Malta",
+   "description": "The Knights hold out against the Ottomans.",
+   "detail": "The siege lasted almost four months. Dragut was among the dead.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "He commanded the Turkish fleet in the attack on Malta in 1565, the last naval enterprise in Solyman’s reign."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-suleiman",
+   "tradition": "islamic",
+   "title": "Death of Suleiman the Magnificent",
+   "startYear": 1566,
+   "endYear": 1566,
+   "dating": "recorded",
+   "place": "Hungary",
+   "description": "He dies in camp during his last war.",
+   "detail": "He ruled for 46 years, longer than any other Ottoman sultan. Turks call him the Lawgiver.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "He determined to take command himself of the army which was to make another invasion of Hungary in 1566, in spite of his seventy-two years and the feeble state of his health."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "The great Sultan died unexpectedly in his tent from apoplexy during the siege of Szigeth, before the capture of this city and while the guns of his army were thundering against its citadel, most bravely defended by Nicholas Zriny—a fitting end to the old warrior."
+    }
+   ]
+  },
+  {
+   "id": "event:ottomans-take-cyprus",
+   "tradition": "islamic",
+   "title": "The Ottomans take Cyprus",
+   "startYear": 1571,
+   "endYear": 1571,
+   "dating": "recorded",
+   "place": "Cyprus",
+   "description": "Famagusta falls after a long siege.",
+   "detail": "Its Venetian commander was tortured and killed after he gave up. The Ottomans returned church buildings to the Greek Orthodox.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "It was not till August in the following year (1571) that the garrison, reduced to less than four thousand men, was compelled by failure of food and munitions of war to surrender."
+    }
+   ]
+  },
+  {
+   "id": "event:fatehpur-sikri-mosque",
+   "tradition": "islamic",
+   "title": "The great mosque at Fatehpur Sikri",
+   "startYear": 1571,
+   "endYear": 1571,
+   "dating": "recorded",
+   "place": "Fatehpur Sikri, India",
+   "description": "Akbar builds it near the home of a Sufi saint.",
+   "detail": "Salim Chishti had told him that he would have a son. The saint’s white marble tomb stands in the courtyard.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "havell-1904",
+     "text": "An inscription over the main archway gives the date of the completion of the mosque as A.D. 1571."
+    }
+   ]
+  },
+  {
+   "id": "event:ottomans-keep-tunis",
+   "tradition": "islamic",
+   "title": "Tunis becomes Ottoman",
+   "startYear": 1574,
+   "endYear": 1574,
+   "dating": "recorded",
+   "place": "Tunis",
+   "description": "Spain loses its last hold on the city.",
+   "detail": "Tunis had changed hands several times in forty years. Turkish officers and then local rulers governed it.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "It was not till 1574 that Tunis finally fell into the hands of the Turks."
+    }
+   ]
+  },
+  {
+   "id": "event:akbar-house-of-worship",
+   "tradition": "islamic",
+   "title": "Akbar builds a hall for religious debate",
+   "startYear": 1575,
+   "endYear": 1575,
+   "dating": "recorded",
+   "place": "Fatehpur Sikri, India",
+   "description": "Muslims, Hindus, Jains, Parsis and Christians speak there.",
+   "detail": "At first only Muslim scholars came. Their quarrels led Akbar to listen to teachers of other faiths.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "malleson-1890",
+     "text": "The early part of the following year, 1575, was occupied with the pursuit of Daud and the conquest of Orissa."
+    },
+    {
+     "source": "malleson-1890",
+     "text": "The other principal events of this year were the building by the Emperor at Fatehpur-Sikri of an Ibadat-khana, or palace for the reception of men of learning, genius, and solid acquirements."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-haldighati",
+   "tradition": "islamic",
+   "title": "The Battle of Haldighati",
+   "startYear": 1576,
+   "endYear": 1576,
+   "dating": "recorded",
+   "place": "Rajasthan, India",
+   "description": "A Hindu prince resists Akbar.",
+   "detail": "Pratap Singh of Mewar lost the battle and got away. He fought on from the hills until he died in 1597.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "malleson-1890",
+     "text": "After his defeat at Huldighat in 1576, that prince had fled to the jungles, closely followed by the imperial army."
+    }
+   ]
+  },
+  {
+   "id": "event:ottoman-persian-peace-1590",
+   "tradition": "islamic",
+   "title": "Persia gives up land to the Ottomans",
+   "startYear": 1590,
+   "endYear": 1590,
+   "dating": "recorded",
+   "place": "Persia",
+   "description": "Shah Abbas needs peace on one border.",
+   "detail": "He was young and faced a second war in the east. He later rebuilt his army and won the land back.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "It was not till 1590 that a treaty of peace was concluded with Persia, under which these provinces were ceded to the Ottoman Empire."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-mezokeresztes",
+   "tradition": "islamic",
+   "title": "The Battle of Mezőkeresztes",
+   "startYear": 1596,
+   "endYear": 1596,
+   "dating": "recorded",
+   "place": "Hungary",
+   "description": "An Ottoman army is saved at the last moment.",
+   "detail": "Sultan Mehmed III was in the camp himself. The battle did not end the war, which went on for ten more years.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "The two armies at last came into conflict on the plain of Cerestes, in Hungary, on the 24th of October, 1596, where a memorable battle took place, extending over three days."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-akbar",
+   "tradition": "islamic",
+   "title": "Death of Akbar",
+   "startYear": 1605,
+   "endYear": 1605,
+   "dating": "recorded",
+   "place": "Agra, India",
+   "description": "He had ruled most of northern India for 49 years.",
+   "detail": "He ended a tax on people who were not Muslim and gave high posts to Hindus. His son Jahangir followed him.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "malleson-1890",
+     "text": "Akbar died the 15th October, 1605, one day after he had attained the age of sixty-three."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-jahangir",
+   "tradition": "islamic",
+   "title": "Death of Jahangir",
+   "startYear": 1627,
+   "endYear": 1627,
+   "dating": "recorded",
+   "place": "Lahore",
+   "description": "He loved painting and the study of nature.",
+   "detail": "He wrote an open and lively account of his own reign. His wife, Nur Jahan, held much of the power.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "havell-1904",
+     "text": "Jahangir died in 1627, and was buried at Shahdara, near Lahore, in a magnificent tomb prepared by Nur Mahal."
+    }
+   ]
+  },
+  {
+   "id": "event:raid-on-baltimore",
+   "tradition": "islamic",
+   "title": "Corsairs raid an Irish village",
+   "startYear": 1631,
+   "endYear": 1631,
+   "dating": "recorded",
+   "place": "Baltimore, Ireland",
+   "description": "More than a hundred people are taken to Algiers.",
+   "detail": "Their leader was a Dutchman who had become a Muslim. Only a few of the captives came home.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "a Fleming, in 1631, ravaged the English coasts, and passing over to Ireland, descended upon Baltimore"
+    }
+   ]
+  },
+  {
+   "id": "event:taj-mahal",
+   "tradition": "islamic",
+   "title": "Shah Jahan begins the Taj Mahal",
+   "startYear": 1632,
+   "endYear": 1632,
+   "dating": "recorded",
+   "place": "Agra, India",
+   "description": "It is a tomb for his wife, Mumtaz Mahal.",
+   "detail": "She had died after the birth of a child. Verses from the Quran run around the great doorways.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "havell-1904",
+     "text": "The actual building of the Taj commenced in 1632."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-murad-iv",
+   "tradition": "islamic",
+   "title": "Death of Murad IV",
+   "startYear": 1640,
+   "endYear": 1640,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "He had won back Baghdad two years earlier.",
+   "detail": "He banned coffee, tobacco and wine and punished people harshly. His treaty with Persia set a border that is close to today’s.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "On his return to the capital after the second campaign, in 1639, Murad received a great popular ovation. He died soon after, in 1640, from fever, aggravated by intemperance, to which he was addicted."
+    }
+   ]
+  },
+  {
+   "id": "event:aurangzeb-becomes-emperor",
+   "tradition": "islamic",
+   "title": "Aurangzeb becomes emperor",
+   "startYear": 1658,
+   "endYear": 1658,
+   "dating": "recorded",
+   "place": "India",
+   "description": "He puts his father, Shah Jahan, in prison.",
+   "detail": "He was strict in his faith and lived simply. The empire grew to its largest size under him, but long wars weakened it.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "Aurangzeb, when he had imprisoned his father and, conquered and slain his brothers, was, on his accession, A.D. 1658, the most powerful of all the Emperors of Hindustan, and, at the same time, the ablest administrator that the Empire had ever known."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-koprulu-mehmed",
+   "tradition": "islamic",
+   "title": "Death of Köprülü Mehmed Pasha",
+   "startYear": 1661,
+   "endYear": 1661,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "He had brought order back to the empire.",
+   "detail": "He became grand vizier when he was almost eighty. His son and other relatives held the post after him.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "Kiuprili practically ruled the Empire with unquestioned authority for five years, till his death in 1661."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-shah-jahan",
+   "tradition": "islamic",
+   "title": "Death of Shah Jahan",
+   "startYear": 1666,
+   "endYear": 1666,
+   "dating": "recorded",
+   "place": "Agra, India",
+   "description": "He is buried beside his wife in the Taj Mahal.",
+   "detail": "His son Aurangzeb had kept him in Agra’s fort for more than seven years. His daughter Jahanara stayed with him.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "havell-1904",
+     "text": "Shah Jahan remained confined in a set of apartments of the Agra Palace for seven years. He died in 1666, and was buried by the side of Mumtaz Mahal in the Taj."
+    }
+   ]
+  },
+  {
+   "id": "event:second-siege-of-vienna",
+   "tradition": "islamic",
+   "title": "The second siege of Vienna",
+   "startYear": 1683,
+   "endYear": 1683,
+   "dating": "recorded",
+   "place": "Vienna",
+   "description": "A Polish king helps to save the city.",
+   "detail": "Jan Sobieski led a great cavalry charge. The Ottomans began to lose land in Europe after this.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "This second great siege of Vienna began on July 15, 1683."
+    }
+   ]
+  },
+  {
+   "id": "event:beys-of-tunis",
+   "tradition": "islamic",
+   "title": "The beys of Tunis take power",
+   "startYear": 1705,
+   "endYear": 1705,
+   "dating": "recorded",
+   "place": "Tunis",
+   "description": "Soldiers choose their own ruler.",
+   "detail": "Husayn ibn Ali began a line of rulers. His family stayed on the throne until 1957.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "In 1705 the soldiery, following the example of Algiers, elected their own governor, and called him Bey; and the Porte was obliged to acquiesce."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-aurangzeb",
+   "tradition": "islamic",
+   "title": "Death of Aurangzeb",
+   "startYear": 1707,
+   "endYear": 1707,
+   "dating": "recorded",
+   "place": "India",
+   "description": "The last powerful Mughal emperor dies.",
+   "detail": "He asked for a plain grave under the open sky. His sons fought over the throne, and the empire began to break up.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "havell-1904",
+     "text": "Aurangzîb ruled with a firm hand, and in strict justice according to the law of Islam"
+    },
+    {
+     "source": "havell-1904",
+     "text": "He died in 1707, eighty-nine years of age."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-the-pruth",
+   "tradition": "islamic",
+   "title": "Peter the Great is trapped at the Pruth",
+   "startYear": 1711,
+   "endYear": 1711,
+   "dating": "recorded",
+   "place": "Moldavia",
+   "description": "The Ottomans let the tsar go in return for land.",
+   "detail": "His army was hungry and surrounded. He gave back Azov, a port near the Black Sea.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "It followed that, in 1711, the Porte anticipated the undoubted hostile intention of the Czar, and declared war against Russia."
+    }
+   ]
+  },
+  {
+   "id": "event:treaty-of-passarowitz",
+   "tradition": "islamic",
+   "title": "The Treaty of Passarowitz",
+   "startYear": 1718,
+   "endYear": 1718,
+   "dating": "recorded",
+   "place": "Serbia",
+   "description": "The Ottomans give up Belgrade for a time.",
+   "detail": "Years of peace and new building followed in Constantinople. They are called the Tulip Era.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "After long discussion, agreement was arrived at, and was embodied in a treaty known as that of Passarowitch, on July 21, 1718."
+    }
+   ]
+  },
+  {
+   "id": "event:ahmed-iii-deposed",
+   "tradition": "islamic",
+   "title": "A revolt ends the Tulip Era",
+   "startYear": 1730,
+   "endYear": 1730,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Sultan Ahmed III gives up his throne.",
+   "detail": "The rebels were angry about taxes and a lost war. The first Ottoman press for Turkish books had opened only a few years before.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "After a time he was succeeded by Damad Ibrahim, a son-in-law and lifelong favourite of the Sultan, who held the post for twelve years, till the deposition of Achmet in 1730."
+    }
+   ]
+  },
+  {
+   "id": "event:ottomans-regain-belgrade",
+   "tradition": "islamic",
+   "title": "The Ottomans win back Belgrade",
+   "startYear": 1739,
+   "endYear": 1739,
+   "dating": "recorded",
+   "place": "Belgrade",
+   "description": "Austria and Russia make peace.",
+   "detail": "A French ambassador helped to arrange it. Almost thirty years of quiet followed.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "The two treaties, as a result of the campaign of 1739, were a triumph for Turkey."
+    }
+   ]
+  },
+  {
+   "id": "event:durrani-takes-delhi",
+   "tradition": "islamic",
+   "title": "Afghans sack Delhi",
+   "startYear": 1757,
+   "endYear": 1757,
+   "dating": "recorded",
+   "place": "Delhi",
+   "description": "Ahmad Shah Durrani robs the Mughal capital.",
+   "detail": "He had founded a kingdom in Afghanistan ten years earlier. The Mughal emperor could no longer defend his city.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "All conceivable forms of misery prevailed during the two months which followed the entry of the Abdali, 11th September, 1757, exactly one hundred years before the last capture of the same city by the avenging force of the British Government during the Great Mutiny."
+    }
+   ]
+  },
+  {
+   "id": "event:third-battle-of-panipat",
+   "tradition": "islamic",
+   "title": "The Third Battle of Panipat",
+   "startYear": 1761,
+   "endYear": 1761,
+   "dating": "recorded",
+   "place": "Panipat, India",
+   "description": "Afghans and Indian Muslims defeat the Marathas.",
+   "detail": "It was one of the deadliest battles of its century. Ahmad Shah Durrani went home, and no one could hold northern India.",
+   "tags": [
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "It has been already seen that the Pathan usurpers of that province had always been foes of the Moghul power, since the first rebellion of Ali Mohammad, with the solitary exception of the campaign of 1761, when they joined their Abdali kinsman at Panipat."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-buxar",
+   "tradition": "islamic",
+   "title": "The Battle of Buxar",
+   "startYear": 1764,
+   "endYear": 1764,
+   "dating": "recorded",
+   "place": "Bihar, India",
+   "description": "The British defeat the Mughal emperor’s side.",
+   "detail": "Shah Alam II soon gave the East India Company the right to collect taxes in Bengal. British rule grew from there.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "Blowing from guns twenty-four of the most discontented of the sepoys, the Major led the now submissive army westward to Buxar (Baksar), near the confluence of the Karamnassa with the Ganges, where the two Nawabs (for Kasim and the Audh Viceroy had now united their forces) encountered him to be totally routed on the 23rd October, 1764."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-chesme",
+   "tradition": "islamic",
+   "title": "A Russian fleet burns the Ottoman navy",
+   "startYear": 1770,
+   "endYear": 1770,
+   "dating": "recorded",
+   "place": "Aegean",
+   "description": "It had sailed all the way from the Baltic Sea.",
+   "detail": "The Ottoman ships had gathered in a small bay near Chios. Russia had also urged Greeks to rise up.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "A naval battle took place on July 7, 1770, in which the Turks were worsted."
+    }
+   ]
+  },
+  {
+   "id": "event:treaty-of-kucuk-kaynarca",
+   "tradition": "islamic",
+   "title": "The Treaty of Küçük Kaynarca",
+   "startYear": 1774,
+   "endYear": 1774,
+   "dating": "recorded",
+   "place": "Bulgaria",
+   "description": "Russia wins ports on the Black Sea.",
+   "detail": "The treaty called the sultan the religious leader of Muslims in Crimea. Russia later used it to claim a right to protect Orthodox Christians.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "The assent of the Porte was obtained by the Grand Vizier, and on July 16, 1774, after seven hours only of discussion between plenipotentiaries at the village of Kainardji, a treaty of peace was agreed to."
+    }
+   ]
+  },
+  {
+   "id": "event:ottomans-accept-loss-of-crimea",
+   "tradition": "islamic",
+   "title": "Crimea passes to Russia",
+   "startYear": 1784,
+   "endYear": 1784,
+   "dating": "recorded",
+   "place": "Crimea",
+   "description": "The sultan accepts what Russia took the year before.",
+   "detail": "For the first time, the Ottomans gave up a land where most people were Muslim. Many Tatars left for Ottoman towns.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "The Porte was unable to undertake a war on behalf of the independence of the Tartars, and in 1784 a new treaty was made between the two Powers, recognizing the sovereignty of Russia over the Crimea and a district along the north of the Euxine inhabited by Tartars."
+    }
+   ]
+  },
+  {
+   "id": "event:muhammad-ali-rules-egypt",
+   "tradition": "islamic",
+   "title": "Muhammad Ali becomes governor of Egypt",
+   "startYear": 1805,
+   "endYear": 1805,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "He is an Ottoman officer from the Balkans.",
+   "detail": "Religious leaders in Cairo had asked for him. His family ruled Egypt until 1952.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904",
+     "text": "Mehemet Ali received, therefore, the firman of investiture on July 9,1805; but during the ensuing seven months he governed in Lower Egypt only, Alexandria still being under the authority of an officer delegated by the sultan."
+    }
+   ]
+  },
+  {
+   "id": "event:tripoli-peace-with-america",
+   "tradition": "islamic",
+   "title": "Tripoli and the United States make peace",
+   "startYear": 1805,
+   "endYear": 1805,
+   "dating": "recorded",
+   "place": "Tripoli",
+   "description": "It ends a war over payments to protect ships.",
+   "detail": "American sailors had been held in Tripoli for more than a year. The United States paid to free them.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "All further operations were, however, discontinued in June, 1805, when, after the usual intrigues, delays, and prevarications, a treaty was signed by the Pasha, which provided that no further tribute should be exacted, and that American vessels should be for ever free of his rovers."
+    }
+   ]
+  },
+  {
+   "id": "event:selim-iii-deposed",
+   "tradition": "islamic",
+   "title": "Soldiers bring down Selim III",
+   "startYear": 1807,
+   "endYear": 1807,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "They oppose his new army.",
+   "detail": "He had tried to train troops in the European way. He was killed the next year.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "The Janissaries broke out in mutiny at the end of May 1807."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "They sent a deputation to the Sultan to insist on his abdication."
+    }
+   ]
+  },
+  {
+   "id": "event:bombardment-of-algiers",
+   "tradition": "islamic",
+   "title": "A British and Dutch fleet attacks Algiers",
+   "startYear": 1816,
+   "endYear": 1816,
+   "dating": "recorded",
+   "place": "Algiers",
+   "description": "More than a thousand Christian slaves go free.",
+   "detail": "The ruler promised to end the slavery of Christians. Raids by sea soon came to an end.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "Lord Exmouth's Despatch, August 26, 1816."
+    }
+   ]
+  },
+  {
+   "id": "event:greek-revolt-begins",
+   "tradition": "islamic",
+   "title": "The Greek revolt begins",
+   "startYear": 1821,
+   "endYear": 1821,
+   "dating": "recorded",
+   "place": "Greece",
+   "description": "Greeks rise against Ottoman rule.",
+   "detail": "Both sides killed many people who were not soldiers. The patriarch of Constantinople was hanged at his own gate.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "The revolution broke out in the Morea at the beginning of April 1821, and soon spread over the whole of its country districts."
+    }
+   ]
+  },
+  {
+   "id": "event:janissaries-abolished",
+   "tradition": "islamic",
+   "title": "The sultan ends the Janissaries",
+   "startYear": 1826,
+   "endYear": 1826,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Mahmud II destroys the old army corps.",
+   "detail": "They had removed several sultans. The Bektashi Sufi order, which was close to them, was closed as well.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "The Sultan thereupon, in May 1826, gave orders to the Janissaries that one-fourth of them were to be incorporated in the new corps of infantry. The Janissaries refused."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "The Sultan summoned the artillery to his support. He unfolded the sacred banner and directed their action. They pounded the Janissaries with cannon shot in the streets leading to the palace and drove them back to their barracks with heavy loss. The guns were then concentrated on the barracks and set fire to them."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-navarino",
+   "tradition": "islamic",
+   "title": "The Battle of Navarino",
+   "startYear": 1827,
+   "endYear": 1827,
+   "dating": "recorded",
+   "place": "Greece",
+   "description": "Britain, France and Russia sink the Ottoman fleet.",
+   "detail": "It was the last great battle fought only with sailing ships. Greece became free a few years later.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "In a few hours of this 20th of October, 1827, the Turko-Egyptian fleet was completely destroyed."
+    }
+   ]
+  },
+  {
+   "id": "event:france-invades-algiers",
+   "tradition": "islamic",
+   "title": "France invades Algiers",
+   "startYear": 1830,
+   "endYear": 1830,
+   "dating": "recorded",
+   "place": "Algiers",
+   "description": "More than 130 years of French rule begin.",
+   "detail": "The ruler had struck a French consul with a fly whisk three years before. Mosques and religious lands were soon taken over.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "Accordingly, on May 26th, 1830, a large fleet sailed out of Toulon."
+    }
+   ]
+  },
+  {
+   "id": "event:abdelkader-chosen",
+   "tradition": "islamic",
+   "title": "Abdelkader leads Algeria’s resistance",
+   "startYear": 1832,
+   "endYear": 1832,
+   "dating": "recorded",
+   "place": "Mascara, Algeria",
+   "description": "He is a scholar and Sufi, and only 24 years old.",
+   "detail": "Tribes in the west swore loyalty to him. He built a state with its own army, courts and schools.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "churchill-1867",
+     "text": "The next day (November 22nd, 1832) Abdel Kader proceeded in state to the valley of Ersibia, ten minutes’ distance from Mascara."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-konya",
+   "tradition": "islamic",
+   "title": "Egypt’s army defeats the sultan",
+   "startYear": 1832,
+   "endYear": 1832,
+   "dating": "recorded",
+   "place": "Konya",
+   "description": "Ibrahim Pasha marches deep into Anatolia.",
+   "detail": "He was the son of Muhammad Ali. The sultan turned to Russia for help.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "He then crossed the mountains into Asia Minor, and fought another great battle at Konia on October 27, 1832, and defeated a large Turkish army."
+    }
+   ]
+  },
+  {
+   "id": "event:treaty-of-tafna",
+   "tradition": "islamic",
+   "title": "France and Abdelkader make a treaty",
+   "startYear": 1837,
+   "endYear": 1837,
+   "dating": "recorded",
+   "place": "Algeria",
+   "description": "He keeps control of most of the west.",
+   "detail": "The Arabic and French texts did not say the same thing. War started again in 1839.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "churchill-1867",
+     "text": "Thereupon the following treaty, celebrated as the “Treaty of the Tafna,” was drawn up and signed by both parties, May 20th, 1837."
+    }
+   ]
+  },
+  {
+   "id": "event:tanzimat-begins",
+   "tradition": "islamic",
+   "title": "The Ottoman reforms begin",
+   "startYear": 1839,
+   "endYear": 1839,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "A new sultan promises equal treatment for all his subjects.",
+   "detail": "Mahmud II had died in July. In November, an order promised safety of life and property to Muslims, Christians and Jews.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "Mahmoud was spared the knowledge of these two signal disasters to his Empire. He died on July 1, 1839, some writers allege from the effect of alcohol, though this is doubtful."
+    }
+   ]
+  },
+  {
+   "id": "event:egypt-hereditary-rule",
+   "tradition": "islamic",
+   "title": "Muhammad Ali’s family keeps Egypt",
+   "startYear": 1841,
+   "endYear": 1841,
+   "dating": "recorded",
+   "place": "Egypt",
+   "description": "The sultan lets him pass it to his heirs.",
+   "detail": "European powers had made him leave Syria. He kept Egypt and the Sudan.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904",
+     "text": "A new act of investiture, passed on June 1, 1841, confirmed the viceroy in the possession of Egypt, transmissible to his male heirs, and also in the government of Nubia."
+    }
+   ]
+  },
+  {
+   "id": "event:abdelkader-surrenders",
+   "tradition": "islamic",
+   "title": "Abdelkader surrenders to France",
+   "startYear": 1847,
+   "endYear": 1847,
+   "dating": "recorded",
+   "place": "Algeria",
+   "description": "He had fought for fifteen years.",
+   "detail": "He was promised that he could go to a Muslim country. France broke its word and held him for almost five years.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "churchill-1867",
+     "text": "On the 25th December, 1847, Abdel Kader, his family and followers, embarked in the Asmodeus frigate for Toulon."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-muhammad-ali",
+   "tradition": "islamic",
+   "title": "Death of Muhammad Ali of Egypt",
+   "startYear": 1849,
+   "endYear": 1849,
+   "dating": "recorded",
+   "place": "Egypt",
+   "description": "He changed the country more than any ruler in centuries.",
+   "detail": "He built schools, canals and factories. Farmers paid for it with heavy taxes and forced work.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904",
+     "text": "Mehemet Ali's death occurred on the 3rd of August, 1849."
+    }
+   ]
+  },
+  {
+   "id": "event:crimean-war",
+   "tradition": "islamic",
+   "title": "Britain and France join the Ottomans",
+   "startYear": 1854,
+   "endYear": 1854,
+   "dating": "recorded",
+   "place": "Crimea",
+   "description": "They fight Russia in the Crimean War.",
+   "detail": "A quarrel over the Christian holy places in Jerusalem had helped to start it. Disease killed more soldiers than battle did.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "But negotiations were still for a time continued, and it was not till March 28, 1854, that war was actually declared against Russia by England and France."
+    }
+   ]
+  },
+  {
+   "id": "event:ottoman-reform-edict",
+   "tradition": "islamic",
+   "title": "The Ottoman reform edict",
+   "startYear": 1856,
+   "endYear": 1856,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Christians and Jews are promised full equality.",
+   "detail": "It opened schools and government posts to everyone. Many Muslims, and some church leaders, disliked the change.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "churchill-1867",
+     "text": "the Hati Homayoom of 1856"
+    }
+   ]
+  },
+  {
+   "id": "event:abdelkader-protects-christians",
+   "tradition": "islamic",
+   "title": "Abdelkader saves Christians in Damascus",
+   "startYear": 1860,
+   "endYear": 1860,
+   "dating": "recorded",
+   "place": "Damascus",
+   "description": "He shelters thousands of them during a massacre.",
+   "detail": "He was living there in exile. He said that Islamic law required him to protect them.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "churchill-1867",
+     "text": "In May, 1860, the civil war between the Druzes and Christians, so sedulously fostered and excited by the Turks, broke out."
+    },
+    {
+     "source": "churchill-1867",
+     "text": "Abdel Kader, who had more than once narrowly escaped suffocation, now returned to his house. He found it filled to overflowing. He induced his immediate neighbours to vacate their abodes in order to give shelter to the unhappy fugitives."
+    }
+   ]
+  },
+  {
+   "id": "event:ottoman-constitution",
+   "tradition": "islamic",
+   "title": "The first Ottoman constitution",
+   "startYear": 1876,
+   "endYear": 1876,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Midhat Pasha persuades the sultan to accept it.",
+   "detail": "It gave the empire an elected parliament. Abdul Hamid II closed it within two years.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "It met at Constantinople on December 23, 1876."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "On the day before the meeting of the Conference at Constantinople a firman was published by the Sultan, at the instance of Midhat Pasha, promulgating a scheme of constitutional reform"
+    }
+   ]
+  },
+  {
+   "id": "event:russo-turkish-war",
+   "tradition": "islamic",
+   "title": "Russia invades the Ottoman Empire",
+   "startYear": 1877,
+   "endYear": 1877,
+   "dating": "recorded",
+   "place": "Bulgaria",
+   "description": "Many Muslims flee as the armies advance.",
+   "detail": "The town of Plevna held out for five months. Hundreds of thousands of refugees reached Constantinople and Anatolia.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "Immediately after the declaration of war, on April 24, 1877, two Russian armies invaded Turkey—the one in Europe, of two hundred and fifty thousand men, under the nominal command of the Grand Duke Nicholas, the other in Asia, of a hundred and fifty thousand men from the Caucasus, under that of the Grand Duke Michael."
+    }
+   ]
+  },
+  {
+   "id": "event:treaty-of-berlin",
+   "tradition": "islamic",
+   "title": "The Treaty of Berlin",
+   "startYear": 1878,
+   "endYear": 1878,
+   "dating": "recorded",
+   "place": "Berlin",
+   "description": "The Ottomans lose most of their land in Europe.",
+   "detail": "Serbia, Romania and Montenegro became fully free. Britain took charge of Cyprus.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "Some other amendments of the San Stefano treaty of no great importance were decided upon, and on July 13, 1878, the treaty of Berlin was signed by the representatives of all the Powers, after exactly a month of discussion."
+    }
+   ]
+  },
+  {
+   "id": "event:mahdi-of-sudan",
+   "tradition": "islamic",
+   "title": "Muhammad Ahmad declares himself the Mahdi",
+   "startYear": 1881,
+   "endYear": 1881,
+   "dating": "recorded",
+   "place": "Sudan",
+   "description": "Many Muslims expect a guide to come before the end.",
+   "detail": "He was a Sufi teacher who called for a return to a pure faith. His followers rose against Egyptian rule.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904",
+     "text": "In the year 1881 Muhammed Ahmet, a religious leader among the Moslem Arabs in the Central African provinces of Kordofan and Darfur, proclaimed himself as the Mahdi, and called upon the Muhammedans to initiate a holy war."
+    }
+   ]
+  },
+  {
+   "id": "event:britain-occupies-egypt",
+   "tradition": "islamic",
+   "title": "Britain occupies Egypt",
+   "startYear": 1882,
+   "endYear": 1882,
+   "dating": "recorded",
+   "place": "Tell el-Kebir, Egypt",
+   "description": "It defeats the army of Ahmed Urabi.",
+   "detail": "Urabi wanted Egypt to be run by Egyptians. British troops stayed for more than seventy years.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904",
+     "text": "On September 12, 1882, preparations had been completed for an advance, and the army of 11,000 infantry and 2,000 cavalry, with sixty pieces of artillery, moved forward during the night to within a mile of Arabi's lines."
+    }
+   ]
+  },
+  {
+   "id": "event:armenian-massacres-1895",
+   "tradition": "islamic",
+   "title": "Massacres of Armenians",
+   "startYear": 1895,
+   "endYear": 1895,
+   "dating": "recorded",
+   "place": "Armenia",
+   "description": "Many thousands of Christians are killed in the Ottoman Empire.",
+   "detail": "Eversley blames Sultan Abdul Hamid II for them. Estimates of the dead run from about 100,000 to 300,000.",
+   "tags": [
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "In 1895, and again in 1896, wholesale massacres of Armenians took place, organized by Sultan Abdul Hamid, and effected through the agency of Shakir Pasha and other officials, civil and military."
+    }
+   ]
+  },
+  {
+   "id": "event:last-battle-of-the-mahdists",
+   "tradition": "islamic",
+   "title": "The Mahdist state falls",
+   "startYear": 1899,
+   "endYear": 1899,
+   "dating": "recorded",
+   "place": "Sudan",
+   "description": "The Mahdi’s successor dies in battle.",
+   "detail": "He was called the Khalifa. Britain and Egypt then ruled the Sudan together.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904",
+     "text": "The dervish leader fought a desperate fight; and, refusing to fly, was slain with all his personal followers on November 26, 1899."
+    }
+   ]
+  },
+  {
+   "id": "event:young-turk-revolution",
+   "tradition": "islamic",
+   "title": "The Young Turk revolution",
+   "startYear": 1908,
+   "endYear": 1908,
+   "dating": "recorded",
+   "place": "Salonika",
+   "description": "Army officers force the sultan to bring back parliament.",
+   "detail": "Muslims, Christians and Jews celebrated together in the streets. The hope did not last long.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "On July 23, 1908, at Salonika, Enver Bey, on behalf of the Committee, proclaimed a revolution, and on the same day the 2nd and 3rd Army Corps, stationed there, declared their intention of marching to Constantinople and compelling the Sultan to reform the Constitution."
+    }
+   ]
+  },
+  {
+   "id": "event:abdul-hamid-deposed",
+   "tradition": "islamic",
+   "title": "Abdul Hamid II loses his throne",
+   "startYear": 1909,
+   "endYear": 1909,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "A failed revolt ends his 33 years of rule.",
+   "detail": "The rebels had called for Islamic law. His brother became sultan with little power.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "His brother, Abdul Hamid II, held the Sultanate for thirty-three years, and is still alive, in the custody of another brother, the present Sultan, after being deposed, in his turn, in 1909."
+    }
+   ]
+  },
+  {
+   "id": "event:italy-invades-libya",
+   "tradition": "islamic",
+   "title": "Italy invades Libya",
+   "startYear": 1911,
+   "endYear": 1911,
+   "dating": "recorded",
+   "place": "Tripoli",
+   "description": "The Ottomans lose their last land in North Africa.",
+   "detail": "The Sanusi Sufi order led the fight inland. It went on for about twenty years.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "But in September 1911 the Italian Government sprang a mine on the Porte by declaring its intention to occupy Tripoli."
+    }
+   ]
+  }
+ ]
+}

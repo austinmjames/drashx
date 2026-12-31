@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Muslim empires on the timeline (#695, AUS-237)
+Adds 73 sourced events, 1514–1911: the Ottomans, North Africa, Mughal India, Egypt, the Sudan and Abdelkader's Algeria. Follows the Jews of Poland and Russia batch. One ids-only migration, 20261231124000. No interface change.
+
 ### Jews of Poland and Russia on the timeline (#695, AUS-237)
 Adds 103 sourced events, 1113–1913, from Simon Dubnow's three-volume history: charters and expulsions, rabbis and books, Hasidism, the Pale of Settlement, the pogroms and early Zionism. Every date is in a quoted sentence. One ids-only migration, 20261231123000, must run with the release. No interface change.
 
