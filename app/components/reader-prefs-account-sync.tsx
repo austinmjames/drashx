@@ -3,17 +3,19 @@
 import { useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import {
   getReaderPrefs,
+  readerDevice,
   resolveAccountPrefs,
   sameReaderPrefs,
   subscribeReaderPrefs,
   writeReaderPrefs,
+  type AccountReaderPrefs,
   type ReaderPrefs,
 } from "@/lib/reader-prefs";
 
 const useIsoLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 async function saveAccountPrefs(prefs: ReaderPrefs) {
-  await fetch("/api/account/settings", {
+  await fetch(`/api/account/settings?device=${readerDevice()}`, {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
     credentials: "same-origin",
@@ -28,9 +30,9 @@ async function saveAccountPrefs(prefs: ReaderPrefs) {
 /**
  * One pass per page load. A saved account replaces this browser before paint.
  * An account with no saved settings keeps the browser copy and uploads it.
- * Later edits are written back. A missing profile table does not mount this.
+ * Later edits are written back, for this kind of device only. A missing profile table does not mount this.
  */
-export function ReaderPrefsAccountSync({ remote }: { remote: ReaderPrefs | null }) {
+export function ReaderPrefsAccountSync({ remote }: { remote: AccountReaderPrefs | null }) {
   const appliedAccountPrefs = useRef(false);
   const queue = useRef({ latest: null as ReaderPrefs | null, writing: false });
 
@@ -59,7 +61,7 @@ export function ReaderPrefsAccountSync({ remote }: { remote: ReaderPrefs | null 
   useIsoLayoutEffect(() => {
     if (appliedAccountPrefs.current) return;
     appliedAccountPrefs.current = true;
-    const decision = resolveAccountPrefs(getReaderPrefs(), remote);
+    const decision = resolveAccountPrefs(getReaderPrefs(), remote?.[readerDevice()] ?? null);
     if (decision.useRemote && !sameReaderPrefs(getReaderPrefs(), decision.prefs)) {
       writeReaderPrefs(decision.prefs);
     }

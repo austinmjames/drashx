@@ -130,6 +130,33 @@ export function readerPrefsFromStored(value: unknown): ReaderPrefs | null {
   return parsePrefs(JSON.stringify(value), null);
 }
 
+/** A phone keeps its own copy. Tablets share the computer's, because they get the same layouts. */
+export type ReaderDevice = "phone" | "computer";
+export type AccountReaderPrefs = Record<ReaderDevice, ReaderPrefs>;
+
+/** By the screen, not the window, so a narrow window or a turned phone stays the same device. */
+export function readerDevice(): ReaderDevice {
+  return Math.min(window.screen.width, window.screen.height) < 768 ? "phone" : "computer";
+}
+
+/**
+ * The saved object holds the computer's settings, plus the phone's under
+ * `phone`. An older save has no `phone`, so both devices start from it, and an
+ * older version of the site can still read a newer save.
+ */
+export function accountReaderPrefs(value: unknown): AccountReaderPrefs | null {
+  const computer = readerPrefsFromStored(value);
+  if (!computer) return null;
+  return { computer, phone: readerPrefsFromStored((value as Record<string, unknown>).phone) ?? computer };
+}
+
+/** Replace one device's settings and leave the other's as they were. */
+export function withDevicePrefs(stored: unknown, device: ReaderDevice, prefs: ReaderPrefs): ReaderPrefs & { phone: ReaderPrefs } {
+  const both = accountReaderPrefs(stored) ?? { computer: prefs, phone: prefs };
+  const next = { ...both, [device]: prefs };
+  return { ...next.computer, phone: next.phone };
+}
+
 /** Validate a complete API write without silently replacing invalid input. */
 export function parseReaderPrefsInput(value: unknown, legacyCoverage:ReaderCoveragePrefs=DEFAULT_COVERAGE): ReaderPrefs | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;

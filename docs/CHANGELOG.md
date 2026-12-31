@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Separate reading settings for phone and computer (#47)
+A signed-in account now keeps one set of reading settings for phones and one for computers and tablets, so larger text or a dark theme on one no longer changes the other. Both start from the settings you already have.
+
 ### Recommendations on public project pages
 A public project page now shows the same "Recommended for you" list as a public profile: up to four people and four other projects, beside the page on a wide screen and after it on a phone. Issue #576, AUS-350.
 
