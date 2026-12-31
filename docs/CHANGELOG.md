@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Christian history, 604–999, on the timeline
+Adds 42 sourced events to the timeline: the English mission from Bede's own history, the image and Eucharist debates, and Christianity among the Slavs and in Scandinavia. Issue #695.
+
 ### Jewish history 225–1103 on the timeline (#695, AUS-237)
 Adds 58 sourced events: the Talmud academies, Roman and Visigothic laws, the Jews of Medina, the Geonim, and early Spain, France and Germany. Follows the Muslim empires batch. One ids-only migration, 20261231125000. No interface change.
 
