@@ -1,4 +1,5 @@
-export type ReaderNaming = "neutral" | "jewish" | "christian";
+export const readerNamings = ["neutral", "jewish", "christian"] as const;
+export type ReaderNaming = (typeof readerNamings)[number];
 
 const hebrewTitles: Readonly<Record<string,string>> = {
   genesis:"Bereishit", exodus:"Shemot", leviticus:"Vayikra", numbers:"Bamidbar", deuteronomy:"Devarim",

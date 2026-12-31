@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Lighter timeline page
+AUS-323, #695: the timeline page carries only what a closed card, the filters and the year search need. An event's longer text, sources and verses load when its card opens, with a held place, a message and Try again if that fails; they are kept while the site is open. Words are now looked for on the server, in titles, texts and source names. The page is 97 KB compressed instead of 198 KB with the same 1,022 events, and has room for 2,300. No migration or switch.
+
 ### 1.0.19 combined candidate — local verification in progress
 AUS-237: 232 net new sourced dates, independent source review and duplicate exclusion, bounded chronological browsing, full-catalog search and year jumps, no unnecessary map payload on Timeline. Local response budget described in `docs/qa/aus-237-next-history-source-review.md`. AUS-300: notebook hierarchy with stale-editor safeguards across container rename/deletion and legacy citation preservation. AUS-271, AUS-302–305, AUS-308–311 and AUS-235 combined on the current public 1.0.18 base. No production activation or release yet.
 
