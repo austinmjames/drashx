@@ -66,7 +66,9 @@ try {
   const only = (slug, pattern) => { const guide = guides.find(item => item.slug.includes(slug)); assert(guide); assert(!pattern.test(JSON.stringify(guide)), slug + " keeps to its own texts"); };
   only("sefer", /New Testament|Greek|Gospel|Christ|Old Testament|Jesus|ArtScroll|Quran/i); only("lectio", /Book of Mormon|Quran|parash|Latter-day/i); only("come-follow", /Quran|parash|Mass\b|Catholic/i);
   for (const slug of ["sermon", "word-study", "grandchildren"]) only(slug, /Book of Mormon|Quran|parash|Latter-day|Catholic|\bMass\b/i);
-  assert(!/ArtScroll/i.test(JSON.stringify([guides, audiencePages])));
+  // AUS-364 names external editions for textual comparison, not as available DrashX translations.
+  assert(!/ArtScroll/i.test(JSON.stringify([guides.filter(g=>g.slug!=="jeremiah-dead-sea-scrolls-shorter-version"), audiencePages])));
+  assert(JSON.stringify(guides.find(g=>g.slug==="jeremiah-dead-sea-scrolls-shorter-version")).includes("not necessarily available in DrashX"));
   assert.equal((await fetch(root + "/guides/not-a-guide")).status === 200 && !/noindex/.test(await (await fetch(root + "/guides/not-a-guide")).text()), false, "an unknown guide is not indexable");
   console.log(paths.length + " pages: content, metadata, structured data and sitemap PASS");
 
