@@ -2,7 +2,7 @@ import {mintMcpAuthorizationCode, parseMcpAuthorizationIntent, type RegisteredMc
 import {mintMcpConsentIntent,verifyMcpConsentIntent,validMcpConsentPost,mcpConsentRedirect,type ConsentSession,type McpConsentClaims} from "./mcp-consent-intent";
 
 /** Unmounted adapters; production wiring must verify getUser/getClaims and
- * use service-role only for the receipt registration / endpoint budget.
+ * use the dedicated MCP executor only for receipt registration / endpoint budget.
  * complete/deny MUST execute with the current authenticated user's session.
  * No cookie, provider, route, database credential or signing key is configured. */
 export type McpConsentDependencies={

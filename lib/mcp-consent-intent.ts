@@ -1,7 +1,7 @@
 import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { parseMcpAuthorizationIntent, type McpAuthorizationIntent, type RegisteredMcpClient } from "./mcp-oauth-contract";
 
-/** Unmounted server-only primitives. Pair a signed intent with a service-issued
+/** Unmounted server-only primitives. Pair a signed intent with a executor-issued
  * database receipt; HMAC validation alone is not a replay defense. Only a
  * verified current session may mint/consume it. No cookie or route is installed. */
 const MAX_AGE_MS = 5 * 60_000;

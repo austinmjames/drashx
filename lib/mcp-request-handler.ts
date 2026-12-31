@@ -21,7 +21,7 @@ export type McpGatewayDependencies={
  enabled:boolean;
  /** Mandatory atomic global/per-actor budget and current scope RPC. */
  authorizeAndReserve:(tokenHash:string)=>Promise<unknown>;
- /** The narrow service RPC revalidates the token, actor, role, source and quota. */
+ /** The narrow executor RPC revalidates the token, actor, role, source and quota. */
  storeDraft:(request:DraftStore)=>Promise<unknown>;
 };
 function scope(value:unknown):GrantScope|null{

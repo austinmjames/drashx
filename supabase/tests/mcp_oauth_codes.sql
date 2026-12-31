@@ -81,7 +81,7 @@ reset role;insert into auth.sessions(id,user_id) values(pg_temp.u(101),pg_temp.u
 set local role authenticated;select pg_temp.act(1);
 
 select pg_temp.ok(jsonb_array_length(public.my_mcp_grants())=1,'explicit grant');
-reset role;set local role service_role;
+reset role;set local role drashx_mcp_executor;
 select pg_temp.no('select pg_temp.consent(99)','42501');
 select pg_temp.no('select * from private.mcp_oauth_codes','42501');
 select pg_temp.no('select * from private.mcp_consent_intents','42501');
@@ -101,7 +101,7 @@ select pg_temp.ok(pg_temp.exchange(20,23,24)->>'status'='invalid_grant','code re
 select pg_temp.ok(public.mcp_resource_scope(pg_temp.hash(21)) is null,'code replay revoked grant');
 reset role;set local role authenticated;select pg_temp.act(1);
 select set_config('oauth.grant2',pg_temp.consent(30)::text,true);
-reset role;set local role service_role;
+reset role;set local role drashx_mcp_executor;
 select pg_temp.ok(pg_temp.exchange(30,31,32)->>'status'='issued','second grant');
 select pg_temp.ok(pg_temp.rotate(32,33,34)->>'status'='issued','refresh rotation');
 select pg_temp.ok(public.mcp_resource_scope(pg_temp.hash(33))->>'canRead'='true','rotated token');
@@ -111,12 +111,12 @@ select pg_temp.ok(public.mcp_resource_scope(pg_temp.hash(31)) is null and public
 reset role;set local role authenticated;select pg_temp.act(1);
 select set_config('oauth.grant3',pg_temp.consent(40)::text,true);
 reset role;update private.mcp_oauth_codes set issued_at=now()-interval '6 minutes',expires_at=now()-interval '1 minute' where code_hash=pg_temp.hash(40);
-set local role service_role;
+set local role drashx_mcp_executor;
 select pg_temp.ok(pg_temp.exchange(40,41,42)->>'status'='invalid_grant','expired code');
 reset role;set local role authenticated;select pg_temp.act(1);
 select set_config('oauth.grant4',pg_temp.consent(50)::text,true);
 select pg_temp.ok(public.revoke_my_mcp_grant(current_setting('oauth.grant4')::uuid),'revoke before exchange');
-reset role;set local role service_role;
+reset role;set local role drashx_mcp_executor;
 select pg_temp.ok(pg_temp.exchange(50,51,52)->>'status'='invalid_grant','revoked grant cannot exchange');
 reset role;
 select pg_temp.ok((select count(*) from private.mcp_resource_tokens where grant_id in(select id from private.mcp_grants where actor_id=pg_temp.u(1)))=3,'only exact exchanges minted tokens');

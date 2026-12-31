@@ -52,7 +52,7 @@ select pg_temp.mno('select pg_temp.store(1,201)','42501');
 select pg_temp.mno('select * from private.mcp_draft_inbox','42501');
 select pg_temp.mno('select * from private.mcp_resource_tokens','42501');
 select pg_temp.mok(jsonb_array_length(public.my_mcp_grants())=3,'owner grants only');
-reset role;set local role service_role;
+reset role;set local role drashx_mcp_executor;
 select pg_temp.mno('select * from private.mcp_resource_tokens','42501');
 select pg_temp.mno('select * from private.mcp_draft_inbox','42501');
 select pg_temp.mok(public.mcp_resource_scope(pg_temp.token(1)) is null,'default off');
@@ -60,11 +60,11 @@ select pg_temp.mok(public.mcp_rate_scope(pg_temp.token(1))->>'status'='unauthori
 select pg_temp.mno('select pg_temp.store(1,201)','42501');
 reset role;
 update private.mcp_controls set enabled=true;
-set local role service_role;
+set local role drashx_mcp_executor;
 select pg_temp.mok(public.mcp_resource_scope(pg_temp.token(1))->>'canRead'='true' and public.mcp_resource_scope(pg_temp.token(1))->>'canCommentary'='false','draft gate separate');
 select pg_temp.mno('select pg_temp.store(1,201)','42501');
 reset role;update private.mcp_controls set drafts_enabled=true;
-set local role service_role;
+set local role drashx_mcp_executor;
 select pg_temp.mok(public.mcp_resource_scope(pg_temp.token(1))->>'canCommentary'='true','owner consented scope');
 select pg_temp.mok(public.mcp_resource_scope(pg_temp.token(3))->>'canTranslation'='false','client grant scopes');
 select pg_temp.mok(public.mcp_resource_scope(pg_temp.token(4))->>'canCommentary'='false','viewer permission');
@@ -99,18 +99,18 @@ select pg_temp.mok(public.remove_my_mcp_draft(current_setting('mcp.draft')::uuid
 select pg_temp.mok(jsonb_array_length(public.my_mcp_drafts(pg_temp.p()))=1,'removed excluded');
 select pg_temp.ma(2);select pg_temp.mok(jsonb_array_length(public.my_mcp_drafts(pg_temp.p()))=1,'collaborator sees own only');
 select pg_temp.mok(not public.revoke_my_mcp_grant(pg_temp.mu(11)),'cannot revoke other grant');
-reset role;set local role service_role;
+reset role;set local role drashx_mcp_executor;
 select pg_temp.mok(pg_temp.store(1,201,'commentary','בְּרֵאשִׁית λόγος')->>'status'='removed','no resurrection');
 reset role;
 select pg_temp.mok(not exists(select 1 from private.mcp_draft_inbox where id=current_setting('mcp.draft')::uuid and (body is not null or title is not null or source_osis is not null or source_text_hash is not null or client_label is not null)),'tombstone content and source removed');
 update private.editable_translations set enabled=false where work_slug='tanakh';
-set local role service_role;
+set local role drashx_mcp_executor;
 select pg_temp.mno('select pg_temp.store(1,204,''translation'')','42501');
 reset role;update private.editable_translations set enabled=true where work_slug='tanakh';
 -- Revocation must cut off same token including exact operation retry.
 set local role authenticated;select pg_temp.ma(1);
 select pg_temp.mok(public.revoke_my_mcp_grant(pg_temp.mu(11)),'owner revoke');
-reset role;set local role service_role;
+reset role;set local role drashx_mcp_executor;
 select pg_temp.mok(public.mcp_resource_scope(pg_temp.token(1)) is null,'revoked scope');
 select pg_temp.mno('select pg_temp.store(1,202,''translation'',''AI translation suggestion'')','42501');
 -- Per actor quota not per client; 2 previous requests including removed row.
@@ -118,13 +118,13 @@ do $$begin for n in 220..237 loop perform pg_temp.store(2,n);end loop;end$$;
 select pg_temp.mno('select pg_temp.store(2,238)','54000');
 reset role;
 delete from public.project_members where project_id=pg_temp.p() and user_id=pg_temp.mu(2);
-set local role service_role;select pg_temp.mok(public.mcp_resource_scope(pg_temp.token(3)) is null,'member removal');
+set local role drashx_mcp_executor;select pg_temp.mok(public.mcp_resource_scope(pg_temp.token(3)) is null,'member removal');
 select pg_temp.mno('select pg_temp.store(3,203,''commentary'',''Editor private draft'')','42501');
 reset role;
 -- Atomic bounded operational rate counters; unknown token never gets an actor row.
 insert into private.mcp_global_rate(minute,attempts) values(date_trunc('minute',now())-interval '2 hours',1);
 insert into private.mcp_actor_rate(actor_id,minute,attempts) values(pg_temp.mu(1),date_trunc('minute',now())-interval '2 hours',1);
-set local role service_role;
+set local role drashx_mcp_executor;
 select pg_temp.mok(public.mcp_rate_scope(pg_temp.token(99))->>'status'='unauthorized','unknown rate scope');
 select pg_temp.mok(public.mcp_rate_scope(pg_temp.token(8))->'scope'->>'canRead'='true','read-only combined rate and scope');
 do $$begin
@@ -135,7 +135,7 @@ reset role;
 select pg_temp.mok((select count(*) from private.mcp_actor_rate)=1 and (select attempts from private.mcp_actor_rate)=30,'no unknown actor row, old bucket pruned');
 select pg_temp.mok((select count(*) from private.mcp_global_rate)=1,'old global bucket pruned');
 delete from private.mcp_actor_rate;delete from private.mcp_global_rate;
-set local role service_role;
+set local role drashx_mcp_executor;
 do $$begin
  for n in 1..120 loop perform pg_temp.mok(public.mcp_rate_scope(pg_temp.token(99))->>'status'='unauthorized','global invalid-token attempts');end loop;
  perform pg_temp.mok(public.mcp_rate_scope(pg_temp.token(8))->>'status'='limited','global cap');

@@ -18,7 +18,7 @@ fi
 
 "${PSQL[@]}" -d postgres -c "drop database if exists ${DB};"
 # Roles outlive the database, so a second local run would stop where the migration creates these.
-"${PSQL[@]}" -d postgres -c "drop role if exists drashx_metrics_budget_owner, drashx_metrics_reserver;"
+"${PSQL[@]}" -d postgres -c "drop role if exists drashx_metrics_budget_owner, drashx_metrics_reserver, drashx_mcp_executor;"
 "${PSQL[@]}" -d postgres -c "create database ${DB};"
 # Open trusted SQL files as the runner before sudo changes the effective user.
 # psql keeps ON_ERROR_STOP and executes every fixture in the disposable DB.

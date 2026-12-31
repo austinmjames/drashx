@@ -3,6 +3,10 @@
 -- transport, direct manuscript writes, or publication. Both controls off.
 begin;
 set local lock_timeout='5s';
+-- A dedicated, no-login role confines future gateway RPCs. Do not provision
+-- membership/credentials here or place Supabase's broad service key in Vercel.
+create role drashx_mcp_executor nologin noinherit nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
+grant usage on schema public to drashx_mcp_executor;
 create table private.mcp_controls(singleton boolean primary key default true check(singleton),enabled boolean not null default false,drafts_enabled boolean not null default false,resource_url text not null default 'https://www.drashx.com/api/mcp' check(resource_url~'^https://[a-zA-Z0-9.-]+/api/mcp$'));
 insert into private.mcp_controls default values;
 -- Only explicitly approved static public OAuth clients; no DCR or network
@@ -13,7 +17,7 @@ create table private.mcp_clients(
  enabled boolean not null default false
 );
 alter table private.mcp_clients enable row level security;
-revoke all on private.mcp_clients from public,anon,authenticated,service_role;
+revoke all on private.mcp_clients from public,anon,authenticated,service_role,drashx_mcp_executor;
 create table private.mcp_grants(
  id uuid primary key default gen_random_uuid(),
  actor_id uuid not null references auth.users(id) on delete cascade,
@@ -76,7 +80,7 @@ create table private.mcp_refresh_tokens(
 create index mcp_refresh_grant_idx on private.mcp_refresh_tokens(grant_id);
 alter table private.mcp_oauth_codes enable row level security;
 alter table private.mcp_refresh_tokens enable row level security;
-revoke all on private.mcp_oauth_codes,private.mcp_refresh_tokens from public,anon,authenticated,service_role;
+revoke all on private.mcp_oauth_codes,private.mcp_refresh_tokens from public,anon,authenticated,service_role,drashx_mcp_executor;
 
 -- Bounded operational counters only, no query, request ID, IP, or unknown
 -- token hash retained. Stale minute buckets are pruned within an hour.
@@ -85,12 +89,12 @@ create table private.mcp_actor_rate(actor_id uuid not null references auth.users
 create index mcp_actor_rate_minute_idx on private.mcp_actor_rate(minute);
 alter table private.mcp_global_rate enable row level security;
 alter table private.mcp_actor_rate enable row level security;
-revoke all on private.mcp_global_rate,private.mcp_actor_rate from public,anon,authenticated,service_role;
+revoke all on private.mcp_global_rate,private.mcp_actor_rate from public,anon,authenticated,service_role,drashx_mcp_executor;
 alter table private.mcp_controls enable row level security;
 alter table private.mcp_grants enable row level security;
 alter table private.mcp_resource_tokens enable row level security;
 alter table private.mcp_draft_inbox enable row level security;
-revoke all on private.mcp_controls,private.mcp_grants,private.mcp_resource_tokens,private.mcp_draft_inbox from public,anon,authenticated,service_role;
+revoke all on private.mcp_controls,private.mcp_grants,private.mcp_resource_tokens,private.mcp_draft_inbox from public,anon,authenticated,service_role,drashx_mcp_executor;
 
 -- The dedicated resource gateway must validate the OAuth resource audience
 -- and hash its short-lived, high-entropy access token. It never receives a
@@ -189,7 +193,7 @@ create index mcp_consent_intents_expiry_idx on private.mcp_consent_intents(expir
 create index mcp_consent_intents_project_idx on private.mcp_consent_intents(project_id);
 create index mcp_consent_intents_client_idx on private.mcp_consent_intents(client_id);
 alter table private.mcp_consent_intents enable row level security;
-revoke all on private.mcp_consent_intents from public,anon,authenticated,service_role;
+revoke all on private.mcp_consent_intents from public,anon,authenticated,service_role,drashx_mcp_executor;
 
 -- A separate cheap global envelope budget for each fixed OAuth endpoint,
 -- reserved by the future service route before parsing untrusted requests.
@@ -201,7 +205,7 @@ create table private.mcp_oauth_rate(
 );
 create index mcp_oauth_rate_minute_idx on private.mcp_oauth_rate(minute);
 alter table private.mcp_oauth_rate enable row level security;
-revoke all on private.mcp_oauth_rate from public,anon,authenticated,service_role;
+revoke all on private.mcp_oauth_rate from public,anon,authenticated,service_role,drashx_mcp_executor;
 create function public.mcp_oauth_attempt(p_endpoint text) returns boolean
 language plpgsql security definer set search_path='' as $$
 declare bucket timestamptz:=date_trunc('minute',now());
@@ -516,8 +520,8 @@ revoke all on function private.mcp_actor_allowed(uuid),private.mcp_project_permi
  private.mcp_token_result(private.mcp_grants,text,text),private.mcp_authorize_code(uuid,text,text,bigint,boolean,boolean,boolean,text,text,boolean),
  public.mcp_register_consent_intent(text,uuid,uuid,uuid,text,text,bigint,boolean,boolean,boolean,text,timestamptz),public.mcp_complete_consent_intent(text,text,boolean),public.mcp_deny_consent_intent(text),public.mcp_oauth_attempt(text),public.mcp_exchange_code(text,uuid,text,text,text,text,text),public.mcp_rotate_refresh(text,uuid,text,text,text),
  public.mcp_resource_scope(text),public.mcp_rate_scope(text),public.mcp_store_draft(text,bigint,uuid,text,text,text,text,text),public.my_mcp_drafts(bigint,integer,integer),
- public.remove_my_mcp_draft(uuid),public.my_mcp_grants(),public.revoke_my_mcp_grant(uuid) from public,anon,authenticated,service_role;
-grant execute on function public.mcp_register_consent_intent(text,uuid,uuid,uuid,text,text,bigint,boolean,boolean,boolean,text,timestamptz),public.mcp_oauth_attempt(text),public.mcp_exchange_code(text,uuid,text,text,text,text,text),public.mcp_rotate_refresh(text,uuid,text,text,text),public.mcp_resource_scope(text),public.mcp_rate_scope(text),public.mcp_store_draft(text,bigint,uuid,text,text,text,text,text) to service_role;
+ public.remove_my_mcp_draft(uuid),public.my_mcp_grants(),public.revoke_my_mcp_grant(uuid) from public,anon,authenticated,service_role,drashx_mcp_executor;
+grant execute on function public.mcp_register_consent_intent(text,uuid,uuid,uuid,text,text,bigint,boolean,boolean,boolean,text,timestamptz),public.mcp_oauth_attempt(text),public.mcp_exchange_code(text,uuid,text,text,text,text,text),public.mcp_rotate_refresh(text,uuid,text,text,text),public.mcp_resource_scope(text),public.mcp_rate_scope(text),public.mcp_store_draft(text,bigint,uuid,text,text,text,text,text) to drashx_mcp_executor;
 grant execute on function public.mcp_complete_consent_intent(text,text,boolean),public.mcp_deny_consent_intent(text),public.my_mcp_drafts(bigint,integer,integer),public.remove_my_mcp_draft(uuid),
  public.my_mcp_grants(),public.revoke_my_mcp_grant(uuid) to authenticated;
 commit;

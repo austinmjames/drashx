@@ -35,7 +35,7 @@ insert into auth.sessions(id,user_id) values('$SESSION','$ACTOR');
 insert into public.legal_acceptances(user_id,slug,version) select '$ACTOR',d.slug,d.version from
 (select distinct on(slug) slug,version from public.legal_documents where requires_acceptance order by slug,published_at desc,version desc)d;
 insert into private.mcp_clients(id,display_label,redirect_uris,enabled) values('$CLIENT','Local Race Client',array['$CALLBACK'],true);
-set role service_role;
+set role drashx_mcp_executor;
 select public.mcp_register_consent_intent('$H1','$ACTOR','$SESSION','$CLIENT','$CALLBACK','$RESOURCE',null,true,false,false,'$CHALLENGE',now()+interval '5 minutes');
 select public.mcp_register_consent_intent('$H2','$ACTOR','$SESSION','$CLIENT','$CALLBACK','$RESOURCE',null,true,false,false,'$CHALLENGE',now()+interval '5 minutes');
 SQL
