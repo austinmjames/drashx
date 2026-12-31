@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Notebooks that hold notes
+AUS-300: a private notebook is now a name and an optional description, and holds any number of notes. Each note keeps its own passages and source, can move between notebooks, and stays in My notes without one. Deleting a notebook keeps its notes. Existing notebook names become notebooks and no note is changed. Needs migration `20261231060000_notebook_containers.sql` before the code. Verified with the schema test and `scripts/verify-research-notebooks-browser.mjs` at 320, 390, 768 and 1280.
+
 ### Independent source audit for later timeline additions
 AUS-237: independently checked all 392 original book quotations for the 230 newly added events, corrected identified date and description discrepancies, and introduced separately located original factual summaries as supplementary evidence. See `docs/qa/aus-237-later-history-source-review.md`. Local only; release pending.
 
