@@ -80,7 +80,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </Suspense>
         <div className="flex min-w-0 flex-1 flex-col xl:flex-row">
           <Suspense fallback={<Suspense fallback={null}><GlobalNavigationPlaceholder /></Suspense>}><GlobalNavigation /></Suspense>
-          <div data-dx-route-content className="in-[body:has([data-dx-route-skeleton])]:isolate flex min-w-0 flex-1 flex-col">{children}</div>
+          <div data-dx-route-content className="[body:has([data-dx-route-skeleton])_&]:isolate flex min-w-0 flex-1 flex-col">{children}</div>
         </div>
         <Suspense fallback={null}><FooterWithVerifiedMetrics /></Suspense>
         </IdentityCardProvider></WorkspaceConfirmationProvider></RouteFeedbackProvider>
