@@ -38,9 +38,9 @@ where s.rolname=session_user and e.rolname=current_user`;
 
 const SQL={
  budget:"select public.mcp_oauth_attempt($1::text) as value",
- register:"select public.mcp_register_consent_intent($1::text,$2::uuid,$3::uuid,$4::uuid,$5::text,$6::text,$7::text,$8::bigint,$9::boolean,$10::boolean,$11::boolean,$12::text,$13::timestamptz) as value",
- exchange:"select public.mcp_exchange_code($1::text,$2::uuid,$3::text,$4::text,$5::text,$6::text,$7::text) as value",
- rotate:"select public.mcp_rotate_refresh($1::text,$2::uuid,$3::text,$4::text,$5::text) as value",
+ register:"select public.mcp_register_consent_intent($1::text,$2::uuid,$3::uuid,$4::uuid,$5::text,$6::text,$7::text,$8::bigint,$9::boolean,$10::boolean,$11::boolean,$12::text,$13::timestamptz,$14::text,$15::text) as value",
+ exchange:"select public.mcp_exchange_code($1::text,$2::uuid,$3::text,$4::text,$5::text,$6::text,$7::text,$8::text,$9::text) as value",
+ rotate:"select public.mcp_rotate_refresh($1::text,$2::uuid,$3::text,$4::text,$5::text,$6::text,$7::text) as value",
  scope:"select public.mcp_rate_scope($1::text) as value",
  draft:"select public.mcp_store_draft($1::text,$2::bigint,$3::uuid,$4::text,$5::text,$6::text,$7::text,$8::text) as value",
 } as const;
@@ -85,13 +85,13 @@ export function createMcpExecutorAdapter(connect:McpExecutorConnectionFactory,ex
    const {request,session,projectId,expiresAt}=claims;
    return await execute("register",[checkedHash(intentHash),session.actorId,session.sessionId,request.clientId,claims.clientLabel,request.redirectUri,
     request.resource,projectId,request.scopes.includes("scripture:read"),request.scopes.includes("draft:commentary"),
-    request.scopes.includes("draft:translation"),request.challenge,new Date(expiresAt).toISOString()])===true;
+    request.scopes.includes("draft:translation"),request.challenge,new Date(expiresAt).toISOString(),request.externalClientId??null,request.documentHash??null])===true;
   },
   exchange(input:TokenExchange):Promise<unknown>{
-   return execute("exchange",[checkedHash(input.codeHash),input.clientId,input.redirectUri,input.resource,input.verifiedChallenge,checkedHash(input.accessHash),checkedHash(input.refreshHash)]);
+   return execute("exchange",[checkedHash(input.codeHash),input.clientId,input.redirectUri,input.resource,input.verifiedChallenge,checkedHash(input.accessHash),checkedHash(input.refreshHash),input.externalClientId??null,input.documentHash??null]);
   },
   rotate(input:TokenRotation):Promise<unknown>{
-   return execute("rotate",[checkedHash(input.refreshHash),input.clientId,input.resource,checkedHash(input.newAccessHash),checkedHash(input.newRefreshHash)]);
+   return execute("rotate",[checkedHash(input.refreshHash),input.clientId,input.resource,checkedHash(input.newAccessHash),checkedHash(input.newRefreshHash),input.externalClientId??null,input.documentHash??null]);
   },
   authorizeAndReserve(tokenHash:string):Promise<unknown>{return execute("scope",[checkedHash(tokenHash)]);},
   storeDraft(input:DraftStore):Promise<unknown>{

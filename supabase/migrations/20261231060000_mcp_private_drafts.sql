@@ -1,26 +1,28 @@
 -- AUS-276: isolated MCP resource-grant and private draft inbox foundation.
 -- No token minting, OAuth provider activation, registered clients, external
--- transport, direct manuscript writes, or publication. Both controls off.
+-- transport, direct manuscript writes, or publication. All controls off.
 begin;
 set local lock_timeout='5s';
 -- A dedicated, no-login role confines future gateway RPCs. Do not provision
 -- membership/credentials here or place Supabase's broad service key in Vercel.
 create role drashx_mcp_executor nologin noinherit nosuperuser nocreatedb nocreaterole noreplication nobypassrls;
 grant usage on schema public to drashx_mcp_executor;
-create table private.mcp_controls(singleton boolean primary key default true check(singleton),enabled boolean not null default false,drafts_enabled boolean not null default false,resource_url text not null default 'https://www.drashx.com/api/mcp' check(resource_url~'^https://[a-zA-Z0-9.-]+/api/mcp$'));
+create table private.mcp_controls(singleton boolean primary key default true check(singleton),enabled boolean not null default false,drafts_enabled boolean not null default false,cimd_enabled boolean not null default false,resource_url text not null default 'https://www.drashx.com/api/mcp' check(resource_url~'^https://[a-zA-Z0-9.-]+/api/mcp$'));
 insert into private.mcp_controls default values;
 -- Explicitly reviewed public OAuth clients. The registry stays empty.
--- Nullable external identity reserves a pinned CIMD document for future
--- verified gateway mapping; until that mapping is implemented it cannot be enabled.
+-- Nullable external identity binds a pinned CIMD document; the separate
+-- default-off CIMD control and reviewed digest are required for URL clients.
 create table private.mcp_clients(
  id uuid primary key,display_label text not null check(char_length(btrim(display_label)) between 1 and 80 and display_label=btrim(display_label) and display_label!~'[@<>[:cntrl:]]'),
  redirect_uris text[] not null check(cardinality(redirect_uris) between 1 and 5 and array_position(redirect_uris,null) is null),
  external_client_id text unique check(external_client_id is null or (char_length(external_client_id)<=2048 and external_client_id~'^https://[a-z0-9.-]+/[^?#[:space:]]+$')),
+ document_hash text check(document_hash~'^sha256:[a-f0-9]{64}$'),
  can_read boolean not null default false,can_commentary boolean not null default false,can_translation boolean not null default false,
  policy_version uuid not null default gen_random_uuid(),
  enabled boolean not null default false,
  check(not enabled or (can_read or can_commentary or can_translation)),
- check(external_client_id is null or not enabled)
+ check(external_client_id is not null or document_hash is null),
+ check(not enabled or external_client_id is null or document_hash is not null)
 );
 -- No UUID reassignment or switch between static and URL identities. Every
 -- authority-affecting change rotates a random generation, so restoring the
@@ -31,8 +33,8 @@ begin
  if tg_op='INSERT' then new.policy_version:=gen_random_uuid();return new;end if;
  if new.id is distinct from old.id or new.external_client_id is distinct from old.external_client_id
  then raise exception 'Connector identity is immutable' using errcode='22023';end if;
- if row(new.display_label,new.redirect_uris,new.can_read,new.can_commentary,new.can_translation,new.enabled)
- is distinct from row(old.display_label,old.redirect_uris,old.can_read,old.can_commentary,old.can_translation,old.enabled)
+ if row(new.display_label,new.redirect_uris,new.can_read,new.can_commentary,new.can_translation,new.enabled,new.document_hash)
+ is distinct from row(old.display_label,old.redirect_uris,old.can_read,old.can_commentary,old.can_translation,old.enabled,old.document_hash)
  then new.policy_version:=gen_random_uuid();else new.policy_version:=old.policy_version;end if;
  return new;
 end$$;
@@ -47,6 +49,7 @@ create table private.mcp_grants(
  project_id bigint references public.projects(id) on delete cascade,
  client_id uuid not null references private.mcp_clients(id) on delete restrict,
  client_policy_version uuid not null,
+ client_external_id text,client_document_hash text,
  resource_url text not null default 'https://www.drashx.com/api/mcp',
  client_label text not null check(char_length(btrim(client_label)) between 1 and 80 and client_label=btrim(client_label) and client_label!~'[@<>[:cntrl:]]'),
  can_read boolean not null default false,can_commentary boolean not null default false,can_translation boolean not null default false,
@@ -144,10 +147,10 @@ $$;
 create function private.mcp_grant_current(p_grant private.mcp_grants) returns boolean language sql stable set search_path='' as $$
  select p_grant.id is not null and p_grant.revoked_at is null and p_grant.expires_at>now()
   and exists(select 1 from private.mcp_clients c where c.id=p_grant.client_id and c.enabled
-  and c.external_client_id is null and c.policy_version=p_grant.client_policy_version and c.display_label=p_grant.client_label
+  and c.external_client_id is not distinct from p_grant.client_external_id and c.document_hash is not distinct from p_grant.client_document_hash and c.policy_version=p_grant.client_policy_version and c.display_label=p_grant.client_label
   and (not p_grant.can_read or c.can_read) and (not p_grant.can_commentary or c.can_commentary)
   and (not p_grant.can_translation or c.can_translation))
-  and exists(select 1 from private.mcp_controls c where c.singleton and c.enabled and c.resource_url=p_grant.resource_url)
+  and exists(select 1 from private.mcp_controls c where c.singleton and c.enabled and c.resource_url=p_grant.resource_url and (p_grant.client_external_id is null or c.cimd_enabled))
   and private.mcp_actor_allowed(p_grant.actor_id)
   and (p_grant.project_id is null or private.mcp_project_permission(p_grant.project_id,p_grant.actor_id,null))
 $$;
@@ -203,7 +206,7 @@ end$$;
 -- The future website consent POST must bind a server-protected intent,
 -- enforce same-origin CSRF, then generate a high-entropy code and pass only
 -- its hash. No redirect is performed by SQL; untrusted raw state is never stored.
-create function private.mcp_authorize_code(p_client uuid,p_redirect text,p_resource text,p_project bigint,p_read boolean,p_commentary boolean,p_translation boolean,p_challenge text,p_code_hash text,p_confirmed boolean)
+create function private.mcp_authorize_code(p_client uuid,p_redirect text,p_resource text,p_project bigint,p_read boolean,p_commentary boolean,p_translation boolean,p_challenge text,p_code_hash text,p_confirmed boolean,p_external text default null,p_document_hash text default null)
 returns uuid language plpgsql security definer set search_path='' as $$
 declare actor uuid:=auth.uid(); c private.mcp_clients%rowtype; g uuid; settings private.mcp_controls%rowtype;
 begin
@@ -216,10 +219,10 @@ begin
   or p_redirect is null or char_length(p_redirect)>2048 or p_redirect!~'^https://[a-zA-Z0-9.-]+(:[0-9]+)?/[^#[:space:]]*$'
  then raise exception 'Invalid connector consent' using errcode='22023';end if;
  select * into settings from private.mcp_controls where singleton and enabled for share;
- if settings.singleton is null or p_resource is distinct from settings.resource_url or ((p_commentary or p_translation) and not settings.drafts_enabled)
+ if settings.singleton is null or p_resource is distinct from settings.resource_url or (p_external is not null and not settings.cimd_enabled) or ((p_commentary or p_translation) and not settings.drafts_enabled)
  then raise exception 'Connector consent unavailable' using errcode='42501';end if;
  select * into c from private.mcp_clients where id=p_client and enabled for share;
- if c.id is null or c.external_client_id is not null or not(p_redirect=any(c.redirect_uris))
+ if c.id is null or c.external_client_id is distinct from p_external or c.document_hash is distinct from p_document_hash or not(p_redirect=any(c.redirect_uris))
  or (p_read and not c.can_read) or (p_commentary and not c.can_commentary) or (p_translation and not c.can_translation) then raise exception 'Connector consent unavailable' using errcode='42501';end if;
  perform pg_advisory_xact_lock(hashtextextended('drashx:mcp-consent:'||actor,0));
  if p_project is not null then
@@ -235,8 +238,8 @@ begin
  if (select count(*) from private.mcp_grants where actor_id=actor and granted_at>now()-interval '24 hours')>=10
   or (select count(*) from private.mcp_grants where actor_id=actor and revoked_at is null and expires_at>now())>=20
  then raise exception 'Connector grant limit reached' using errcode='54000';end if;
- insert into private.mcp_grants(actor_id,project_id,client_id,client_policy_version,client_label,resource_url,can_read,can_commentary,can_translation,expires_at)
- values(actor,p_project,c.id,c.policy_version,c.display_label,settings.resource_url,p_read,p_commentary,p_translation,now()+interval '30 days') returning id into g;
+ insert into private.mcp_grants(actor_id,project_id,client_id,client_policy_version,client_external_id,client_document_hash,client_label,resource_url,can_read,can_commentary,can_translation,expires_at)
+ values(actor,p_project,c.id,c.policy_version,c.external_client_id,c.document_hash,c.display_label,settings.resource_url,p_read,p_commentary,p_translation,now()+interval '30 days') returning id into g;
  insert into private.mcp_oauth_codes(code_hash,grant_id,redirect_uri,challenge,expires_at)
  values(p_code_hash,g,p_redirect,p_challenge,now()+interval '5 minutes');
  return g;
@@ -251,6 +254,7 @@ create table private.mcp_consent_intents(
  session_id uuid not null,
  client_id uuid not null references private.mcp_clients(id) on delete cascade,
  client_policy_version uuid not null,
+ client_external_id text,client_document_hash text,
  client_label text not null,
  redirect_uri text not null,
  resource_url text not null,
@@ -296,7 +300,7 @@ begin
 end$$;
 
 create function public.mcp_register_consent_intent(p_hash text,p_actor uuid,p_session uuid,p_client uuid,p_client_label text,p_redirect text,p_resource text,p_project bigint,
- p_read boolean,p_commentary boolean,p_translation boolean,p_challenge text,p_expires timestamptz) returns boolean
+ p_read boolean,p_commentary boolean,p_translation boolean,p_challenge text,p_expires timestamptz,p_external text default null,p_document_hash text default null) returns boolean
 language plpgsql security definer set search_path='' as $$
 declare c private.mcp_clients%rowtype; settings private.mcp_controls%rowtype;
 begin
@@ -306,9 +310,9 @@ begin
  or p_expires is null or p_expires<=now() or p_redirect is null or char_length(p_redirect)>2048 or p_redirect!~'^https://[a-zA-Z0-9.-]+(:[0-9]+)?/[^#[:space:]]*$'
  then return false;end if;
  select * into settings from private.mcp_controls where singleton and enabled for share;
- if settings.singleton is null or p_resource is distinct from settings.resource_url or ((p_commentary or p_translation) and not settings.drafts_enabled) then return false;end if;
+ if settings.singleton is null or p_resource is distinct from settings.resource_url or (p_external is not null and not settings.cimd_enabled) or ((p_commentary or p_translation) and not settings.drafts_enabled) then return false;end if;
  select * into c from private.mcp_clients where id=p_client and enabled for share;
- if c.id is null or c.external_client_id is not null or p_client_label is distinct from c.display_label or not(p_redirect=any(c.redirect_uris))
+ if c.id is null or c.external_client_id is distinct from p_external or c.document_hash is distinct from p_document_hash or p_client_label is distinct from c.display_label or not(p_redirect=any(c.redirect_uris))
  or (p_read and not c.can_read) or (p_commentary and not c.can_commentary) or (p_translation and not c.can_translation) then return false;end if;
  perform 1 from auth.sessions where id=p_session and user_id=p_actor for share;
  if not found or not private.mcp_actor_allowed(p_actor) then return false;end if;
@@ -320,9 +324,9 @@ begin
  -- Keep consumed receipts briefly as tombstones; repeated confirmations
  -- cannot free the per-actor issuance cap or reuse an identical digest.
  if (select count(*) from private.mcp_consent_intents where actor_id=p_actor and expires_at>now())>=12 then return false;end if;
- insert into private.mcp_consent_intents(intent_hash,actor_id,session_id,client_id,client_policy_version,client_label,redirect_uri,resource_url,project_id,
+ insert into private.mcp_consent_intents(intent_hash,actor_id,session_id,client_id,client_policy_version,client_external_id,client_document_hash,client_label,redirect_uri,resource_url,project_id,
  can_read,can_commentary,can_translation,challenge,expires_at)
- values(p_hash,p_actor,p_session,p_client,c.policy_version,c.display_label,p_redirect,p_resource,p_project,p_read,p_commentary,p_translation,p_challenge,least(p_expires,now()+interval '5 minutes'))
+ values(p_hash,p_actor,p_session,p_client,c.policy_version,c.external_client_id,c.document_hash,c.display_label,p_redirect,p_resource,p_project,p_read,p_commentary,p_translation,p_challenge,least(p_expires,now()+interval '5 minutes'))
  on conflict(intent_hash) do nothing;
  return found;
 end$$;
@@ -344,10 +348,10 @@ begin
  select * into i from private.mcp_consent_intents where intent_hash=p_hash and actor_id=actor and session_id=session_text::uuid
  and expires_at>now() and consumed_at is null for update;
  if i.intent_hash is null or i.expires_at<=clock_timestamp() then raise exception 'Connector consent unavailable' using errcode='42501';end if;
- perform 1 from private.mcp_clients where id=i.client_id and display_label=i.client_label and policy_version=i.client_policy_version and external_client_id is null and enabled for share;
+ perform 1 from private.mcp_clients where id=i.client_id and display_label=i.client_label and policy_version=i.client_policy_version and external_client_id is not distinct from i.client_external_id and document_hash is not distinct from i.client_document_hash and enabled for share;
  if not found then raise exception 'Connector consent unavailable' using errcode='42501';end if;
  update private.mcp_consent_intents set consumed_at=now() where intent_hash=i.intent_hash;
- g:=private.mcp_authorize_code(i.client_id,i.redirect_uri,i.resource_url,i.project_id,i.can_read,i.can_commentary,i.can_translation,i.challenge,p_code_hash,true);
+ g:=private.mcp_authorize_code(i.client_id,i.redirect_uri,i.resource_url,i.project_id,i.can_read,i.can_commentary,i.can_translation,i.challenge,p_code_hash,true,i.client_external_id,i.client_document_hash);
  return g;
 end$$;
 
@@ -384,7 +388,7 @@ begin
  insert into private.mcp_refresh_tokens(refresh_hash,grant_id,expires_at) values(p_refresh,g.id,g.expires_at);
  return jsonb_build_object('status','issued','expiresIn',floor(extract(epoch from least(g.expires_at,now()+interval '15 minutes')-now()))::int,'scope',effective_scope);
 end$$;
-create function public.mcp_exchange_code(p_code_hash text,p_client uuid,p_redirect text,p_resource text,p_verified_challenge text,p_access_hash text,p_refresh_hash text)
+create function public.mcp_exchange_code(p_code_hash text,p_client uuid,p_redirect text,p_resource text,p_verified_challenge text,p_access_hash text,p_refresh_hash text,p_external text default null,p_document_hash text default null)
 returns jsonb language plpgsql security definer set search_path='' as $$
 declare c private.mcp_oauth_codes%rowtype; g private.mcp_grants%rowtype;
 begin
@@ -392,15 +396,15 @@ begin
   or p_access_hash is null or p_access_hash!~'^sha256:[a-f0-9]{64}$' or p_refresh_hash is null or p_refresh_hash!~'^sha256:[a-f0-9]{64}$'
   or p_access_hash in(p_code_hash,p_refresh_hash) or p_refresh_hash=p_code_hash
  then return jsonb_build_object('status','invalid_grant');end if;
- perform 1 from private.mcp_controls where singleton and enabled for share;
+ perform 1 from private.mcp_controls where singleton and enabled and (p_external is null or cimd_enabled) for share;
  if not found then return jsonb_build_object('status','invalid_grant');end if;
  select * into c from private.mcp_oauth_codes where code_hash=p_code_hash for update;
  if c.grant_id is null then return jsonb_build_object('status','invalid_grant');end if;
  select * into g from private.mcp_grants where id=c.grant_id for update;
- if g.client_id is distinct from p_client or g.resource_url is distinct from p_resource or c.redirect_uri is distinct from p_redirect
+ if g.client_id is distinct from p_client or g.client_external_id is distinct from p_external or g.client_document_hash is distinct from p_document_hash or g.resource_url is distinct from p_resource or c.redirect_uri is distinct from p_redirect
   or c.challenge is distinct from p_verified_challenge
  then return jsonb_build_object('status','invalid_grant');end if;
- perform 1 from private.mcp_clients where id=p_client and enabled and external_client_id is null
+ perform 1 from private.mcp_clients where id=p_client and enabled and external_client_id is not distinct from p_external and document_hash is not distinct from p_document_hash
  and policy_version=g.client_policy_version and p_redirect=any(redirect_uris) for share;
  if not found then return jsonb_build_object('status','invalid_grant');end if;
  if c.consumed_at is not null then
@@ -410,7 +414,7 @@ begin
  update private.mcp_oauth_codes set consumed_at=now() where code_hash=p_code_hash;
  return private.mcp_token_result(g,p_access_hash,p_refresh_hash);
 end$$;
-create function public.mcp_rotate_refresh(p_refresh_hash text,p_client uuid,p_resource text,p_new_access_hash text,p_new_refresh_hash text)
+create function public.mcp_rotate_refresh(p_refresh_hash text,p_client uuid,p_resource text,p_new_access_hash text,p_new_refresh_hash text,p_external text default null,p_document_hash text default null)
 returns jsonb language plpgsql security definer set search_path='' as $$
 declare r private.mcp_refresh_tokens%rowtype;g private.mcp_grants%rowtype;
 begin
@@ -418,13 +422,13 @@ begin
   or p_new_access_hash is null or p_new_access_hash!~'^sha256:[a-f0-9]{64}$' or p_new_refresh_hash is null or p_new_refresh_hash!~'^sha256:[a-f0-9]{64}$'
   or p_new_access_hash in(p_refresh_hash,p_new_refresh_hash) or p_new_refresh_hash=p_refresh_hash
  then return jsonb_build_object('status','invalid_grant');end if;
- perform 1 from private.mcp_controls where singleton and enabled for share;
+ perform 1 from private.mcp_controls where singleton and enabled and (p_external is null or cimd_enabled) for share;
  if not found then return jsonb_build_object('status','invalid_grant');end if;
  select * into r from private.mcp_refresh_tokens where refresh_hash=p_refresh_hash for update;
  if r.grant_id is null then return jsonb_build_object('status','invalid_grant');end if;
  select * into g from private.mcp_grants where id=r.grant_id for update;
- if g.client_id is distinct from p_client or g.resource_url is distinct from p_resource then return jsonb_build_object('status','invalid_grant');end if;
- perform 1 from private.mcp_clients where id=p_client and enabled and external_client_id is null and policy_version=g.client_policy_version for share;
+ if g.client_id is distinct from p_client or g.client_external_id is distinct from p_external or g.client_document_hash is distinct from p_document_hash or g.resource_url is distinct from p_resource then return jsonb_build_object('status','invalid_grant');end if;
+ perform 1 from private.mcp_clients where id=p_client and enabled and external_client_id is not distinct from p_external and document_hash is not distinct from p_document_hash and policy_version=g.client_policy_version for share;
  if not found then return jsonb_build_object('status','invalid_grant');end if;
  if r.used_at is not null then
   update private.mcp_grants set revoked_at=coalesce(revoked_at,now()) where id=g.id;
@@ -504,7 +508,7 @@ begin
  if not coalesce(private.mcp_grant_current(g),false) or g.project_id is distinct from p_project
   or not coalesce(case when p_kind='commentary' then g.can_commentary and tok.can_commentary else g.can_translation and tok.can_translation end,false)
  then raise exception 'Connector unavailable' using errcode='42501';end if;
- perform 1 from private.mcp_clients where id=g.client_id and enabled and external_client_id is null and policy_version=g.client_policy_version for share;
+ perform 1 from private.mcp_clients where id=g.client_id and enabled and external_client_id is not distinct from g.client_external_id and document_hash is not distinct from g.client_document_hash and policy_version=g.client_policy_version for share;
  if not found then raise exception 'Connector unavailable' using errcode='42501';end if;
  -- Serialize the actor's attempts across grants/projects. Check actual scope
  -- after authority rows are locked; revocation blocks subsequent drafts.
@@ -586,7 +590,7 @@ begin
  then raise exception 'Not available' using errcode='42501';end if;
  return (select coalesce(jsonb_agg(jsonb_build_object('id',g.id,'projectId',g.project_id,'clientLabel',g.client_label,
   'canRead',g.can_read,'canCommentary',g.can_commentary,'canTranslation',g.can_translation,'grantedAt',g.granted_at,'expiresAt',g.expires_at,'revokedAt',g.revoked_at,
-  'clientPolicyCurrent',exists(select 1 from private.mcp_clients c where c.id=g.client_id and c.enabled and c.external_client_id is null
+  'clientPolicyCurrent',exists(select 1 from private.mcp_clients c where c.id=g.client_id and c.enabled and c.external_client_id is not distinct from g.client_external_id and c.document_hash is not distinct from g.client_document_hash
    and c.policy_version=g.client_policy_version and c.display_label=g.client_label and (not g.can_read or c.can_read)
    and (not g.can_commentary or c.can_commentary) and (not g.can_translation or c.can_translation)))
   order by g.granted_at desc,g.id desc),'[]'::jsonb) from(select * from private.mcp_grants where actor_id=auth.uid() order by granted_at desc,id desc limit 100)g);
@@ -601,11 +605,11 @@ begin
 end$$;
 
 revoke all on function private.mcp_project_selector_actor(),public.mcp_my_consent_projects(boolean,boolean,bigint,integer),public.mcp_my_consent_project(bigint,boolean,boolean),private.mcp_actor_allowed(uuid),private.mcp_project_permission(bigint,uuid,text),private.mcp_digest(text),private.mcp_grant_current(private.mcp_grants),
- private.mcp_token_result(private.mcp_grants,text,text),private.mcp_authorize_code(uuid,text,text,bigint,boolean,boolean,boolean,text,text,boolean),
- public.mcp_register_consent_intent(text,uuid,uuid,uuid,text,text,text,bigint,boolean,boolean,boolean,text,timestamptz),public.mcp_complete_consent_intent(text,text,boolean),public.mcp_deny_consent_intent(text),public.mcp_oauth_attempt(text),public.mcp_exchange_code(text,uuid,text,text,text,text,text),public.mcp_rotate_refresh(text,uuid,text,text,text),
+ private.mcp_token_result(private.mcp_grants,text,text),private.mcp_authorize_code(uuid,text,text,bigint,boolean,boolean,boolean,text,text,boolean,text,text),
+ public.mcp_register_consent_intent(text,uuid,uuid,uuid,text,text,text,bigint,boolean,boolean,boolean,text,timestamptz,text,text),public.mcp_complete_consent_intent(text,text,boolean),public.mcp_deny_consent_intent(text),public.mcp_oauth_attempt(text),public.mcp_exchange_code(text,uuid,text,text,text,text,text,text,text),public.mcp_rotate_refresh(text,uuid,text,text,text,text,text),
  public.mcp_resource_scope(text),public.mcp_rate_scope(text),public.mcp_store_draft(text,bigint,uuid,text,text,text,text,text),public.my_mcp_drafts(bigint,integer,integer),
  public.remove_my_mcp_draft(uuid),public.my_mcp_grants(),public.revoke_my_mcp_grant(uuid) from public,anon,authenticated,service_role,drashx_mcp_executor;
-grant execute on function public.mcp_register_consent_intent(text,uuid,uuid,uuid,text,text,text,bigint,boolean,boolean,boolean,text,timestamptz),public.mcp_oauth_attempt(text),public.mcp_exchange_code(text,uuid,text,text,text,text,text),public.mcp_rotate_refresh(text,uuid,text,text,text),public.mcp_resource_scope(text),public.mcp_rate_scope(text),public.mcp_store_draft(text,bigint,uuid,text,text,text,text,text) to drashx_mcp_executor;
+grant execute on function public.mcp_register_consent_intent(text,uuid,uuid,uuid,text,text,text,bigint,boolean,boolean,boolean,text,timestamptz,text,text),public.mcp_oauth_attempt(text),public.mcp_exchange_code(text,uuid,text,text,text,text,text,text,text),public.mcp_rotate_refresh(text,uuid,text,text,text,text,text),public.mcp_resource_scope(text),public.mcp_rate_scope(text),public.mcp_store_draft(text,bigint,uuid,text,text,text,text,text) to drashx_mcp_executor;
 grant execute on function public.mcp_my_consent_projects(boolean,boolean,bigint,integer),public.mcp_my_consent_project(bigint,boolean,boolean),public.mcp_complete_consent_intent(text,text,boolean),public.mcp_deny_consent_intent(text),public.my_mcp_drafts(bigint,integer,integer),public.remove_my_mcp_draft(uuid),
  public.my_mcp_grants(),public.revoke_my_mcp_grant(uuid) to authenticated;
 commit;

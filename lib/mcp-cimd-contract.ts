@@ -1,6 +1,6 @@
 import {createHash} from "node:crypto";
 import {isIP} from "node:net";
-import {MCP_SCOPES,safeMcpCallbackOrigin} from "./mcp-oauth-contract";
+import {MCP_SCOPES,safeMcpCallbackOrigin,type RegisteredMcpClient} from "./mcp-oauth-contract";
 import type {McpToolScope} from "./mcp-tool-contract";
 
 /** Pure, unmounted Client ID Metadata Document (CIMD) admission contract.
@@ -183,4 +183,20 @@ export function validatePinnedMcpCimd(policies:readonly McpCimdPolicy[],external
   });
   return {status:"accepted",candidate};
  }catch{return {status:"invalid"};}
+}
+
+/** Deliberately unmounted bridge for trusted transport results. Require the
+ * operator-reviewed exact document digest, explicit refresh support, and a
+ * cacheable current snapshot. Non-cacheable documents need a separate
+ * single-request resolver and are held, not silently extended.
+ * No mutation or network access; the runtime still rejects URL clients. */
+export function reviewedMcpCimdRegistryEntry(policies:readonly McpCimdPolicy[],expectedHash:string,result:McpCimdResult,now=Date.now()):RegisteredMcpClient|null{
+ if(result.status!=="accepted"||!/^sha256:[a-f0-9]{64}$/.test(expectedHash)||!positiveTime(now))return null;
+ const c=result.candidate,p=selectPinnedMcpCimdPolicy(policies,c.externalClientId);
+ if(!p||c.internalId!==p.internalId||c.reviewedName!==p.reviewedName||c.clientHostname!==new URL(p.documentUrl).hostname||
+  c.documentHash!==expectedHash||c.tokenEndpointAuthMethod!=="none"||!c.supportsRefresh||!c.cacheable||
+  !positiveTime(c.fetchedAt)||!positiveTime(c.cacheUntil)||c.fetchedAt>now||c.cacheUntil<=now||c.cacheUntil-c.fetchedAt>3600000||
+  JSON.stringify(c.redirectUris)!==JSON.stringify(p.redirectUris)||JSON.stringify(c.scopes)!==JSON.stringify(p.scopes))return null;
+ return Object.freeze({id:p.internalId,displayName:p.reviewedName,redirectUris:Object.freeze([...p.redirectUris]),scopes:Object.freeze([...p.scopes]),
+  externalClientId:p.documentUrl,documentHash:expectedHash,verifiedUntil:c.cacheUntil});
 }

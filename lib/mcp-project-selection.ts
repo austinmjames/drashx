@@ -7,7 +7,7 @@ type SelectionDependencies=McpConsentDependencies & {
  listProjects:(scopes:McpAuthorizationIntent["scopes"],after:number|null,limit:number)=>Promise<McpProjectPage|null>;
  readProject:(id:number,scopes:McpAuthorizationIntent["scopes"])=>Promise<McpProjectLabel|null>;
 };
-export type ProjectSelection={kind:"selection";callbackOrigin:string;token:string;clientLabel:string;scopes:McpAuthorizationIntent["scopes"];items:McpProjectLabel[];nextId:number|null;after:number|null};
+export type ProjectSelection={kind:"selection";callbackOrigin:string;token:string;clientLabel:string;clientHostname?:string;scopes:McpAuthorizationIntent["scopes"];items:McpProjectLabel[];nextId:number|null;after:number|null};
 export type FinalReview={kind:"review";callbackOrigin:string;review:ConsentReview;project:McpProjectLabel|null};
 export type AuthorizationStep=ProjectSelection|FinalReview;
 const pageSize=24;
@@ -15,7 +15,7 @@ const same=(a:ConsentSession,b:ConsentSession|null)=>!!b&&a.actorId===b.actorId&
 const time=(d:SelectionDependencies)=>d.now?.()??Date.now();
 const refusal=(status:number)=>new Response(null,{status,headers:{"Cache-Control":"no-store","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff"}});
 function selection(token:string,claims:McpSelectionClaims,page:McpProjectPage,after:number|null=null):ProjectSelection{
- return {kind:"selection",callbackOrigin:new URL(claims.request.redirectUri).origin,token,clientLabel:claims.clientLabel,scopes:claims.request.scopes,items:page.items,nextId:page.nextId,after};
+ return {kind:"selection",callbackOrigin:new URL(claims.request.redirectUri).origin,token,clientLabel:claims.clientLabel,...(claims.request.externalClientId?{clientHostname:new URL(claims.request.externalClientId).hostname}:{}),scopes:claims.request.scopes,items:page.items,nextId:page.nextId,after};
 }
 async function finalReview(request:McpAuthorizationIntent,session:ConsentSession,project:McpProjectLabel|null,deps:SelectionDependencies):Promise<FinalReview|null>{
  // Re-check the exact identity after the actor RPC. If a new session
@@ -31,7 +31,7 @@ async function finalReview(request:McpAuthorizationIntent,session:ConsentSession
 export async function beginMcpAuthorization(params:URLSearchParams,deps:SelectionDependencies):Promise<AuthorizationStep|null>{
  try{
   if(!await deps.reserve("authorize"))return null;
-  const req=parseMcpAuthorizationIntent(params,deps.clients);
+  const req=parseMcpAuthorizationIntent(params,deps.clients,time(deps));
   if(!req)return null;
   const session=await deps.currentSession();if(!session)return null;
   if(req.scopes.every(s=>s==="scripture:read"))return await finalReview(req,session,null,deps);

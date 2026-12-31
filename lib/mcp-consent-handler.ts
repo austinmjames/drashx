@@ -17,7 +17,7 @@ export type McpConsentDependencies={
  deny:(hash:string)=>Promise<boolean>;
  now?:()=>number;
 };
-export type ConsentReview={token:string;clientLabel:string;projectId:number|null;scopes:McpConsentClaims["request"]["scopes"]};
+export type ConsentReview={token:string;clientLabel:string;clientHostname?:string;projectId:number|null;scopes:McpConsentClaims["request"]["scopes"]};
 const maxForm=24_576;
 const plain=(status:number)=>new Response(null,{status,headers:{"Cache-Control":"no-store","Referrer-Policy":"no-referrer","X-Content-Type-Options":"nosniff"}});
 const now=(deps:McpConsentDependencies)=>deps.now?.()??Date.now();
@@ -29,7 +29,7 @@ export async function prepareMcpConsentReview(params:URLSearchParams,projectId:n
  try{
   if(!await deps.reserve("authorize"))return null;
   const session=await deps.currentSession();if(!session)return null;
-  const request=parseMcpAuthorizationIntent(params,deps.clients);if(!request)return null;
+  const request=parseMcpAuthorizationIntent(params,deps.clients,now(deps));if(!request)return null;
   return await registerMcpReviewedRequest(request,projectId,session,deps);
  }catch{return null;}
 }
@@ -39,7 +39,7 @@ export async function prepareMcpConsentReview(params:URLSearchParams,projectId:n
 export async function registerMcpReviewedRequest(request:McpAuthorizationIntent,projectId:number|null,session:ConsentSession,deps:McpConsentDependencies):Promise<ConsentReview|null>{
  const signed=mintMcpConsentIntent({request,projectId,session},deps.clients,deps.key,now(deps));if(!signed)return null;
  if(!await deps.register(signed.intentHash,signed.claims))return null;
- return {token:signed.token,clientLabel:signed.claims.clientLabel,projectId,scopes:signed.claims.request.scopes};
+ return {token:signed.token,clientLabel:signed.claims.clientLabel,...(request.externalClientId?{clientHostname:new URL(request.externalClientId).hostname}:{}),projectId,scopes:signed.claims.request.scopes};
 }
 
 // Reject duplicate/unknown form fields, unsupported media, malformed UTF-8,

@@ -72,12 +72,18 @@ requires separately approved network/transport proof.
 
 The isolated DB registry now reserves a unique nullable external document
 identity (null = static UUID client) and rejects identity reassignment.
-An external-document row cannot be enabled yet: the runtime and
-executor RPCs have not been bound to the external identifier. Per-client
+A URL row requires a pinned reviewed document SHA-256 and a separate
+default-off CIMD database control. Registry rows stay empty. The
+unmounted executor RPCs bind both external identity and document digest
+to the internal UUID; a UUID-only alias cannot register, exchange or
+rotate a URL client. Production composition remains static-only. The CIMD switch is a runtime
+stop, not permanent revocation; disable/rotate the affected client policy
+for permanent invalidation. A permanent gate-generation fence and per-request
+resolution remain required before enabling real clients. Per-client
 read/commentary/translation flags default false; enabled static rows
 require at least one scope. A fresh DB-generated policy version is
 snapshotted at receipt registration and grant issuance. Any change to
-label, callbacks, scope bits, or enabled state invalidates old receipts,
+label, callbacks, scope bits, reviewed document digest, or enabled state invalidates old receipts,
 codes, refresh/access tokens and draft retries, even if the policy is
 later restored. Re-consent is required; owner grant summaries expose
 `clientPolicyCurrent` (not a substitute for current membership, legal,
@@ -85,7 +91,18 @@ expiry or revocation checks). Token issuance locks the current policy
 row; no API role can directly read or modify the registry. Retire real
 registrations in place. Native concurrent behavior remains a release gate.
 
-No current OAuth runtime consumes this candidate or advertises
+The unmounted `reviewedMcpCimdRegistryEntry` bridge requires a reviewed exact
+document hash, explicit rotating-refresh support and a cacheable fresh
+projection; non-cacheable metadata is held until a dedicated per-request
+resolver exists. The parser separates raw external ID from internal UUID,
+rejects duplicate maps and UUID aliases, revalidates signed request identity,
+label, digest and freshness, caps consent/selection lifetime to metadata
+freshness, passes both bindings to the executor, and displays the reviewed
+client hostname. Any byte change is a conservative operator review hold,
+not automatic registry mutation. The transport is not connected to the
+production composition; no route handles actual metadata clients.
+
+No current mounted OAuth runtime consumes this candidate or advertises
 `client_id_metadata_document_supported`. Before enabling:
 
 1. Independently review and prove the fixed-endpoint HTTPS adapter on actual

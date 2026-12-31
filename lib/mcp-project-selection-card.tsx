@@ -1,11 +1,11 @@
 import type {ProjectSelection} from "./mcp-project-selection";
-import {MCP_SCOPES} from "./mcp-oauth-contract";
+import {MCP_SCOPES,safeMcpCallbackOrigin} from "./mcp-oauth-contract";
 import {actionButtonClass} from "../app/components/action-button";
 
 const positive=(value:unknown):value is number=>typeof value==="number"&&Number.isSafeInteger(value)&&value>0;
 const safeText=(value:unknown,max:number):value is string=>typeof value==="string"&&!!value.trim()&&[...value].length<=max&&!/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(value);
 function validPage(page:ProjectSelection):boolean{
- if(!page||page.kind!=="selection"||!safeText(page.clientLabel,80)||typeof page.token!=="string"||page.token.length>16384||
+ if(!page||page.kind!=="selection"||!safeText(page.clientLabel,80)||(page.clientHostname!==undefined&&!safeMcpCallbackOrigin("https://"+page.clientHostname))||typeof page.token!=="string"||page.token.length>16384||
   !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{43}$/.test(page.token)||!Array.isArray(page.scopes)||!page.scopes.some(s=>s!=="scripture:read")||
   new Set(page.scopes).size!==page.scopes.length||page.scopes.some(s=>!(MCP_SCOPES as readonly string[]).includes(s))||
   !Array.isArray(page.items)||page.items.length>24||(page.after!==null&&!positive(page.after)))return false;
@@ -22,6 +22,7 @@ export function McpProjectSelectionCard({page}:{page:ProjectSelection}){
   <header className="grid gap-2">
    <p className="text-sm font-medium text-fg-secondary">Connect an app to DrashX</p>
    <h1 id="mcp-selection-title" className="text-xl font-semibold">Choose a private project</h1>
+   {page.clientHostname?<p className="break-words text-sm text-fg-secondary"><bdi>{page.clientHostname}</bdi></p>:null}
    <p className="text-fg-secondary"><bdi>{page.clientLabel}</bdi> is requesting permission to create {page.scopes.includes("draft:commentary")&&page.scopes.includes("draft:translation")?"commentary and translation":page.scopes.includes("draft:commentary")?"commentary":"translation"} drafts. Choose one eligible project, then review access.</p>
   </header>
   {page.items.length?<form action="/oauth/select-project" method="post" className="grid gap-4">

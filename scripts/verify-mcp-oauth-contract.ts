@@ -4,7 +4,7 @@ import {parseMcpAuthorizationIntent,verifyMcpPkce,mintMcpResourceToken,mcpProtec
 import {MCP_ENDPOINT} from "../lib/mcp-request-handler";
 const verifier="a".repeat(64);
 const challenge=createHash("sha256").update(verifier,"ascii").digest("base64url");
-const client={id:"synthetic-client",displayName:"Synthetic",redirectUris:["https://client.example.invalid/callback"],scopes:["scripture:read","draft:commentary"] as const};
+const client={id:"00000000-0000-4000-8000-000000000001",displayName:"Synthetic",redirectUris:["https://client.example.invalid/callback"],scopes:["scripture:read","draft:commentary"] as const};
 const raw={response_type:"code",client_id:client.id,redirect_uri:client.redirectUris[0],state:"a".repeat(600),code_challenge:challenge,code_challenge_method:"S256",scope:"scripture:read draft:commentary",resource:MCP_ENDPOINT};
 const parsed=parseMcpAuthorizationIntent(new URLSearchParams(raw),[client]);assert(parsed);assert.equal(parsed.state,raw.state);
 for(const change of [{redirect_uri:"https://client.example.invalid/callback?next=evil"},{redirect_uri:"https://client.example.invalid@evil.example/callback"},{client_id:"unknown"},{resource:"https://evil.example/mcp"},{scope:"scripture:read draft:translation"},{scope:"scripture:read scripture:read"},{state:""},{state:"x".repeat(2049)},{code_challenge_method:"plain"},{code_challenge:"A".repeat(42)},{response_type:"token"},{resource:"https://www.drashx.com/api/mcp/"}])

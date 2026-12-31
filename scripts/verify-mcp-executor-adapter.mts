@@ -36,10 +36,10 @@ const request={clientId,redirectUri:registry[0].redirectUris[0],resource:"https:
 const intent=mintMcpConsentIntent({request,session:{actorId,sessionId},projectId:42},registry,randomBytes(32),1700000000000)!;
 calls=[];assert.equal(await adapter.register(intent.intentHash,intent.claims),true);
 let operation=calls.find(x=>x.sql.startsWith("select public."))!;
-assert.equal(operation.values.length,13);assert.deepEqual(operation.values.slice(0,12),[intent.intentHash,actorId,sessionId,clientId,'Synthetic',request.redirectUri,request.resource,42,true,true,false,request.challenge]);
+assert.equal(operation.values.length,15);assert.deepEqual(operation.values.slice(0,12),[intent.intentHash,actorId,sessionId,clientId,'Synthetic',request.redirectUri,request.resource,42,true,true,false,request.challenge]);
 assert(!JSON.stringify(operation).includes(request.state));assert(!JSON.stringify(operation).includes(intent.token));assert(!JSON.stringify(operation).includes(intent.claims.nonce));
 calls=[];await adapter.exchange({codeHash:hash(1),clientId,redirectUri:request.redirectUri,resource:request.resource,verifiedChallenge:request.challenge,accessHash:hash(2),refreshHash:hash(3)});
-operation=calls.find(x=>x.sql.startsWith("select public."))!;assert(operation.sql.includes("mcp_exchange_code"));assert.deepEqual(operation.values,[hash(1),clientId,request.redirectUri,request.resource,request.challenge,hash(2),hash(3)]);
+operation=calls.find(x=>x.sql.startsWith("select public."))!;assert(operation.sql.includes("mcp_exchange_code"));assert.deepEqual(operation.values,[hash(1),clientId,request.redirectUri,request.resource,request.challenge,hash(2),hash(3),null,null]);
 calls=[];await adapter.rotate({refreshHash:hash(3),clientId,resource:request.resource,newAccessHash:hash(4),newRefreshHash:hash(5)});assert(calls.some(x=>x.sql.includes("mcp_rotate_refresh")));
 calls=[];await adapter.authorizeAndReserve(hash(4));assert(calls.some(x=>x.sql.includes("mcp_rate_scope")));assert(!calls.some(x=>x.sql.includes("mcp_resource_scope")));
 calls=[];const body="'; DROP TABLE auth.users; --";

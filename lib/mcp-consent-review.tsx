@@ -1,5 +1,5 @@
 import type { ConsentReview } from "./mcp-consent-handler";
-import { MCP_SCOPES } from "./mcp-oauth-contract";
+import { MCP_SCOPES,safeMcpCallbackOrigin } from "./mcp-oauth-contract";
 import { actionButtonClass } from "../app/components/action-button";
 
 /** Unmounted server-rendered final consent review. The route must construct
@@ -18,7 +18,7 @@ function validText(value:unknown,max:number):value is string{
  return typeof value==="string"&&value.trim().length>0&&[...value].length<=max&&!/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(value);
 }
 function validReview(review:ConsentReview,project:ProjectLabel|null):boolean{
- if(!review||!validText(review.clientLabel,80)||typeof review.token!=="string"||review.token.length>16384||
+ if(!review||!validText(review.clientLabel,80)||(review.clientHostname!==undefined&&!safeMcpCallbackOrigin("https://"+review.clientHostname))||typeof review.token!=="string"||review.token.length>16384||
   !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{43}$/.test(review.token)||!Array.isArray(review.scopes)||
   review.scopes.length<1||new Set(review.scopes).size!==review.scopes.length||
   review.scopes.some(s=>!(MCP_SCOPES as readonly string[]).includes(s)))return false;
@@ -35,6 +35,7 @@ export function McpConsentReviewCard({review,project}:Props){
   <header className="grid gap-2">
    <p className="text-sm font-medium text-fg-secondary">Connect an app to DrashX</p>
    <h1 id="mcp-consent-title" className="break-words text-xl font-semibold"><bdi>{review.clientLabel}</bdi></h1>
+   {review.clientHostname?<p className="break-words text-sm text-fg-secondary"><bdi>{review.clientHostname}</bdi></p>:null}
    <p className="text-fg-secondary">Review what this app can do before allowing access.</p>
   </header>
   {project?<div className="min-w-0 rounded-xl border border-border-subtle p-3">

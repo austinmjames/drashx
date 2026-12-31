@@ -179,6 +179,50 @@ update private.mcp_clients set enabled=true where id=pg_temp.u(10);
 set local role drashx_mcp_executor;
 select pg_temp.ok(public.mcp_resource_scope(pg_temp.hash(91)) is null and pg_temp.rotate(92,93,94)->>'status'='invalid_grant','disable and reenable cannot revive grant');
 reset role;
+-- URL clients require exact external ID + reviewed document digest, separate default-off control.
+select pg_temp.ok(not(select cimd_enabled from private.mcp_controls where singleton),'CIMD defaults off');
+update private.mcp_clients set document_hash=pg_temp.hash(800),enabled=true where id=pg_temp.u(12);
+create function pg_temp.cimd_receipt(n int,external_id text default 'https://c.example.invalid/client.json',digest text default pg_temp.hash(800)) returns boolean
+ language sql as $$select public.mcp_register_consent_intent(pg_temp.hash(n+200),pg_temp.u(2),pg_temp.u(102),pg_temp.u(12),'Pinned metadata fixture','https://c.example.invalid/callback','https://www.drashx.com/api/mcp',null,true,false,false,pg_temp.challenge(),now()+interval '5 minutes',external_id,digest)$$;
+create function pg_temp.cimd_exchange(n int,external_id text default 'https://c.example.invalid/client.json',digest text default pg_temp.hash(800)) returns jsonb
+ language sql as $$select public.mcp_exchange_code(pg_temp.hash(n),pg_temp.u(12),'https://c.example.invalid/callback','https://www.drashx.com/api/mcp',pg_temp.challenge(),pg_temp.hash(n+1),pg_temp.hash(n+2),external_id,digest)$$;
+create function pg_temp.cimd_rotate(n int,external_id text default 'https://c.example.invalid/client.json',digest text default pg_temp.hash(800)) returns jsonb
+ language sql as $$select public.mcp_rotate_refresh(pg_temp.hash(n),pg_temp.u(12),'https://www.drashx.com/api/mcp',pg_temp.hash(n+1),pg_temp.hash(n+2),external_id,digest)$$;
+set local role drashx_mcp_executor;
+select pg_temp.ok(not pg_temp.cimd_receipt(100),'CIMD gate denies even exact registered URL/digest');
+reset role;update private.mcp_controls set cimd_enabled=true;
+set local role drashx_mcp_executor;
+select pg_temp.ok(not pg_temp.cimd_receipt(100,null,null),'UUID alias refused');
+select pg_temp.ok(not pg_temp.cimd_receipt(100,'https://wrong.example.invalid/client.json'),'wrong external identity refused');
+select pg_temp.ok(not pg_temp.cimd_receipt(100,'https://c.example.invalid/client.json',pg_temp.hash(801)),'unreviewed digest refused');
+select pg_temp.ok(pg_temp.cimd_receipt(100),'exact pinned consent receipt');
+reset role;set local role authenticated;select pg_temp.act(2);
+select pg_temp.ok(public.mcp_complete_consent_intent(pg_temp.hash(300),pg_temp.hash(100),true) is not null,'URL client explicit consent');
+reset role;set local role drashx_mcp_executor;
+select pg_temp.ok(pg_temp.cimd_exchange(100,null,null)->>'status'='invalid_grant','UUID exchange alias denied');
+select pg_temp.ok(pg_temp.cimd_exchange(100,'https://wrong.example.invalid/client.json')->>'status'='invalid_grant','wrong URL exchange denied');
+select pg_temp.ok(pg_temp.cimd_exchange(100,'https://c.example.invalid/client.json',pg_temp.hash(801))->>'status'='invalid_grant','wrong digest exchange denied');
+select pg_temp.ok(pg_temp.cimd_exchange(100)->>'status'='issued','exact URL and digest code exchange');
+select pg_temp.ok(public.mcp_resource_scope(pg_temp.hash(101))->>'canRead'='true','URL grant current');
+select pg_temp.ok(pg_temp.cimd_rotate(102,null,null)->>'status'='invalid_grant','UUID refresh alias denied');
+select pg_temp.ok(pg_temp.cimd_rotate(102,'https://wrong.example.invalid/client.json')->>'status'='invalid_grant','wrong URL refresh denied');
+select pg_temp.ok(pg_temp.cimd_rotate(102,'https://c.example.invalid/client.json',pg_temp.hash(801))->>'status'='invalid_grant','wrong digest refresh denied');
+select pg_temp.ok(pg_temp.cimd_rotate(102)->>'status'='issued','exact URL refresh rotates');
+select pg_temp.ok(pg_temp.cimd_receipt(110),'pending old digest receipt');
+reset role;update private.mcp_controls set cimd_enabled=false;
+set local role drashx_mcp_executor;
+select pg_temp.ok(public.mcp_resource_scope(pg_temp.hash(103)) is null and pg_temp.cimd_rotate(104)->>'status'='invalid_grant','CIMD gate off blocks current access and refresh');
+reset role;update private.mcp_controls set cimd_enabled=true;
+update private.mcp_clients set document_hash=pg_temp.hash(801) where id=pg_temp.u(12);
+set local role drashx_mcp_executor;
+select pg_temp.ok(public.mcp_resource_scope(pg_temp.hash(103)) is null,'document change revokes access');
+select pg_temp.ok(pg_temp.cimd_rotate(104)->>'status'='invalid_grant','document change denies old refresh');
+reset role;update private.mcp_clients set document_hash=pg_temp.hash(800) where id=pg_temp.u(12);
+set local role authenticated;select pg_temp.act(2);
+select pg_temp.no('select public.mcp_complete_consent_intent(pg_temp.hash(310),pg_temp.hash(110),true)','42501');
+reset role;set local role drashx_mcp_executor;
+select pg_temp.ok(public.mcp_resource_scope(pg_temp.hash(103)) is null and pg_temp.cimd_rotate(104)->>'status'='invalid_grant','restored digest never revives grant');
+reset role;update private.mcp_controls set cimd_enabled=false;
 -- Selection-only fixtures: mixed scope, publication, keyset and role boundaries.
 insert into public.projects(slug,title,owner_id) values
  ('mcp-selection-published','Published QA',pg_temp.u(1)),

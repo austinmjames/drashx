@@ -18,12 +18,12 @@ C3="sha256:$(printf '%064x' 2761005)"
 CHALLENGE='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaA'
 RESOURCE='https://www.drashx.com/api/mcp'
 CALLBACK='https://race.example.invalid/callback'
-[ "$("${PSQL[@]}" -c "select not exists(select 1 from auth.users where id='$ACTOR') and not exists(select 1 from private.mcp_clients where id='$CLIENT') and not(select enabled or drafts_enabled from private.mcp_controls where singleton)")" = t ] || { echo "Unexpected fixture/control state";exit 1;}
+[ "$("${PSQL[@]}" -c "select not exists(select 1 from auth.users where id='$ACTOR') and not exists(select 1 from private.mcp_clients where id='$CLIENT') and not(select enabled or drafts_enabled or cimd_enabled from private.mcp_controls where singleton)")" = t ] || { echo "Unexpected fixture/control state";exit 1;}
 tmp="$(mktemp -d)"
 other=""
 clean(){
  if [ -n "$other" ];then wait "$other" || true;fi
- "${PSQL[@]}" -q -c "delete from auth.users where id='$ACTOR';delete from private.mcp_clients where id='$CLIENT';update private.mcp_controls set enabled=false,drafts_enabled=false where singleton" >/dev/null
+ "${PSQL[@]}" -q -c "delete from auth.users where id='$ACTOR';delete from private.mcp_clients where id='$CLIENT';update private.mcp_controls set enabled=false,drafts_enabled=false,cimd_enabled=false where singleton" >/dev/null
  rm -rf "$tmp"
 }
 trap clean EXIT
@@ -59,5 +59,5 @@ race "select public.mcp_complete_consent_intent('$H1','$C1',true)" "select publi
 race "select public.mcp_deny_consent_intent('$H2')" "select public.mcp_complete_consent_intent('$H2','$C3',true)" "Overlapping denial wins against stale approval"
 [ "$("${PSQL[@]}" -c "select (select count(*) from private.mcp_grants where actor_id='$ACTOR')=1 and (select count(*) from private.mcp_oauth_codes where grant_id in(select id from private.mcp_grants where actor_id='$ACTOR'))=1 and (select count(*) from private.mcp_consent_intents where actor_id='$ACTOR' and consumed_at is not null)=2")" = t ] || { echo "Unexpected race grant / receipt count";exit 1;}
 clean;trap - EXIT
-[ "$("${PSQL[@]}" -c "select not exists(select 1 from auth.users where id='$ACTOR') and not exists(select 1 from private.mcp_clients where id='$CLIENT') and not exists(select 1 from private.mcp_consent_intents where actor_id='$ACTOR') and not(select enabled or drafts_enabled from private.mcp_controls where singleton)")" = t ] || { echo "Fixture/control cleanup failed";exit 1;}
+[ "$("${PSQL[@]}" -c "select not exists(select 1 from auth.users where id='$ACTOR') and not exists(select 1 from private.mcp_clients where id='$CLIENT') and not exists(select 1 from private.mcp_consent_intents where actor_id='$ACTOR') and not(select enabled or drafts_enabled or cimd_enabled from private.mcp_controls where singleton)")" = t ] || { echo "Fixture/control cleanup failed";exit 1;}
 echo "MCP consent concurrency cleanup PASS"

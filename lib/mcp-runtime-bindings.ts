@@ -11,7 +11,7 @@ const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 function validRegistry(registry:unknown):registry is readonly RegisteredMcpClient[]{
  if(!Array.isArray(registry)||registry.length<1||registry.length>20)return false;
  const valid=registry.every(c=>{
-  if(!c||typeof c!=="object"||Array.isArray(c))return false;
+  if(!c||typeof c!=="object"||Array.isArray(c)||c.externalClientId!==undefined||c.documentHash!==undefined||c.verifiedUntil!==undefined)return false;
   if(typeof c.id!=="string"||!uuid.test(c.id)||typeof c.displayName!=="string"||c.displayName.trim()!==c.displayName||
    c.displayName.length<1||c.displayName.length>80||/[@<>\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/u.test(c.displayName)||
    !Array.isArray(c.scopes)||c.scopes.length<1||new Set(c.scopes).size!==c.scopes.length||
