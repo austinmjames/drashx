@@ -107,6 +107,18 @@ try {
         const pane = page.getByRole("complementary", { name: /^Middle pane/ }); await pane.waitFor(); const three = await size();
         await page.setViewportSize({ width: 1400, height: 900 }); await pane.waitFor({ state: "detached" }); await page.setViewportSize({ width, height: 900 }); await pane.waitFor(); assert.equal(await size(), three);
       }
+      // Writing beside a large map: the verse, the tabs and the editor are all in view, and the words are kept.
+      if (width >= 1280) {
+        await page.goto(base + "/projects/reader-fixture/commentary/genesis/2?v=14");
+        if (wide) { const pane = page.getByRole("complementary", { name: /^Middle pane/ }); await pane.getByRole("combobox", { name: "Middle pane" }).click(); await page.getByRole("option", { name: "Map", exact: true }).click(); await pane.getByRole("button", { name: "Enlarge map" }).click(); }
+        else { await panel.getByRole("tab", { name: "Research" }).click(); const aside = page.locator("[data-studio-panel]"); await aside.locator("details", { hasText: "Creation" }).first().locator("summary").click(); await aside.getByRole("button", { name: "Show Creation on the timeline" }).first().click(); }
+        const strip = page.locator("[data-studio-panel]"), verseBox = strip.getByRole("region", { name: "Verse", exact: true }); await verseBox.waitFor(); await strip.getByRole("tab", { name: "Commentary" }).click();
+        await strip.getByRole("button", { name: /^(Add|New) (commentary|note)/ }).filter({ visible: true }).first().click(); const box = strip.locator("[contenteditable=true]").filter({ visible: true }); await box.fill("Beside the map");
+        const [verseAt, tabsAt, boxAt] = await Promise.all([verseBox.boundingBox(), strip.getByRole("tablist").first().boundingBox(), box.boundingBox()]); assert(verseAt.y + verseAt.height <= tabsAt.y && tabsAt.y + tabsAt.height <= boxAt.y, "nothing covers the verse"); assert(boxAt.height >= 40);
+        if (shots) await page.screenshot({ path: `${shots}/large-write-${width}.png` });
+        await page.getByRole("button", { name: "Back to the text" }).click(); if (!wide) await strip.getByRole("tab", { name: "Commentary" }).click(); assert.equal(await box.innerText(), "Beside the map");
+        page.once("dialog", dialog => dialog.accept()); await page.goto(address);
+      }
       // A link to commentary shows it and leaves the kept choice alone.
       await page.getByRole("button", { name: "Collapse commentary" }).click(); await page.goto(address + "&openCommentary=1"); await page.getByRole("button", { name: "Collapse commentary" }).waitFor(); await page.goto(address); await page.getByRole("button", { name: "Expand commentary" }).waitFor();
       await page.getByRole("button", { name: "Expand commentary" }).click();

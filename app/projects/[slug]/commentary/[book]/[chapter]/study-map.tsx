@@ -32,7 +32,7 @@ function PlacesMap({ id, passage, shown, show, beside, onLink, onHere, places }:
   if (asked !== id) { setAsked(id); if (!place || !linked(place)) { setChosen(id); setOpened(""); } }
   useStudyHere("map", chosen, onHere);
   useStudyLink(beside && place && opened === place.id ? { name: researchNameLabel(place.name), verses: place.verses } : null, onLink);
-  const viewport = useWorldViewport(world, fitMapViewport(at(place), world.width, world.height), mapViewportDefault, zoomLimitAt, true), terrain = useMapTerrain(viewport), { unit, view } = viewport;
+  const viewport = useWorldViewport(world, fitMapViewport(place ? at(place) : places.flatMap(at), world.width, world.height), mapViewportDefault, zoomLimitAt, true), terrain = useMapTerrain(viewport), { unit, view } = viewport;
   const markers = places.flatMap(one => at(one).map(xy => ({ place: one, xy }))).sort((a, b) => Number(a.place.id === chosen) - Number(b.place.id === chosen) || Number(linked(a.place)) - Number(linked(b.place)));
   const reveal = useEffectEvent(() => { const points = places.filter(one => one.id === chosen || linked(one)).flatMap(at); if (points.some(point => !inMapViewport(view, world.width, world.height, point))) viewport.fit(points); });
   useEffect(() => { if (beside) reveal(); }, [beside, shown]);

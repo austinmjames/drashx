@@ -640,6 +640,12 @@ body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none
   aside.studio-commentary-surface:has(> div > [data-writing-beside]) [data-studio-expanded-editor]:not([hidden], [hidden] *) { top: 4.375rem; }
 }
 
+/* Beside a large map or timeline it also leaves the verse above it in view. */
+@media (width >= 768px) {
+  [data-studio-focus] > aside.studio-commentary-surface:has([data-studio-expanded-editor]:not([hidden], [hidden] *)) { height: auto; overflow-y: auto; }
+  [data-studio-focus] > aside.studio-commentary-surface [data-studio-expanded-editor]:not([hidden], [hidden] *) { position: relative; inset: auto; min-height: 20rem; overflow: visible; }
+}
+
 
 /* Touch/pointer selection colors the verse, never the number's hit area. */
 .verse-commentary-trigger {
