@@ -1,4 +1,4 @@
-import {isPublicWorkId,publicWorkPath,type PublishedWork,type WorkKind} from "./public-work-publication";
+import {isPublicWorkId,isWorkKind,publicWorkPath,type PublishedWork,type WorkKind} from "./public-work-publication";
 const graphemes=new Intl.Segmenter(undefined,{granularity:"grapheme"});
 const plain=(value:string)=>value.replace(/\p{Cc}/gu," ").replace(/\p{Cf}/gu,c=>c==="\u200d"||c==="\u200c"?c:"").replace(/\s+/gu," ").trim();
 export function clipShareText(value:string,max:number){
@@ -24,7 +24,9 @@ export function publicShareHashtag(value:string|null|undefined){
 }
 export type ShareVerseText={english:string|null;original:string|null;reference:string;translationTitle:string};
 export type ShareVerseChoice="none"|"english"|"original"|"both";
-export type PublicShareData={url:string;title:string;kind:WorkKind;reference:string;excerpt:string;projectTag:string|null;religionTag?:string|null;verseText?:ShareVerseText|null};
+export type ShareKind=WorkKind|"map"|"timeline";
+export const isShareKind=(value:unknown):value is ShareKind=>value==="map"||value==="timeline"||isWorkKind(value);
+export type PublicShareData={url:string;title:string;kind:ShareKind;reference:string;excerpt:string;projectTag:string|null;religionTag?:string|null;verseText?:ShareVerseText|null};
 export function approvedWorkShareData(work:PublishedWork,origin:string,approvedProjectTitle?:string|null):PublicShareData|null{
  if(!isPublicWorkId(work.id))return null;
  let url:URL;try{const parsed=new URL(origin);if(!["https:","http:"].includes(parsed.protocol)||parsed.username||parsed.password)return null;url=new URL(publicWorkPath(work.id),parsed.origin);}catch{return null;}

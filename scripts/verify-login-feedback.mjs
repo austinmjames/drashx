@@ -32,7 +32,8 @@ const fixture = createServer(async (req,res) => {
   if (route === "profiles") return send([{ full_name:"Fixture User",details_prompted_at:"2026-01-01" }]);
   return send([]);
 });
-fixture.listen(0,"127.0.0.1");
+// The public address is fixed when the app is built, so the fixture has to answer there.
+fixture.listen(Number(process.env.DRASHX_TEST_API_PORT??0),"127.0.0.1");
 await once(fixture,"listening");
 const port = process.env.DRASHX_TEST_PORT ?? "4586";
 const base = `http://127.0.0.1:${port}`;
