@@ -7,6 +7,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Component comparison refreshed
 The list of designed components is compared again with the code of 1.0.22, with a map from the sheet's colors and shapes to the app's shared roles and a short list of duplicates to merge next.
 
+### Loading screens match their pages
+Settings, Notifications, Articles and Export now show their title at once and keep the same frame and columns while they load. Project pages no longer wait for a second membership check before drawing.
+
 ### Translation checks find punctuation slips and link to every verse
 Translation checks now also look for extra spaces, missing or repeated punctuation, repeated words, unmatched brackets and mixed quotation marks in the verses a project has edited, for one chapter or a whole book. Every finding links to its verse, and one check can be shown at a time. Issue #183, AUS-358.
 
@@ -24,6 +27,7 @@ Adds 73 sourced events, 1514–1911: the Ottomans, North Africa, Mughal India, E
 
 ### Jews of Poland and Russia on the timeline (#695, AUS-237)
 Adds 103 sourced events, 1113–1913, from Simon Dubnow's three-volume history: charters and expulsions, rabbis and books, Hasidism, the Pale of Settlement, the pogroms and early Zionism. Every date is in a quoted sentence. One ids-only migration, 20261231123000, must run with the release. No interface change.
+
 
 ### Project glossary notes and tags
 Glossary terms can carry a note and tags, and search covers terms without vowel points, translations, notes and tags. Closing the form returns the keyboard to the button that opened it, in the glossary, style guide and sources. Readers see terms without edit controls. The tool stays behind the project tools switch (AUS-336, #184).
