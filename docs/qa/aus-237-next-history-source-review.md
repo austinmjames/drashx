@@ -49,7 +49,7 @@ edition rights or later source text are added.
 Same optimized local Next build configuration and the exact 1,016-registry
 incoming head versus corrected 1,015-registry candidate; HTTP response bytes
 and gzip size are measured using the same local guest settings.
- 
+
 | Route | Earlier raw / gzip | Candidate raw / gzip |
 | --- | ---: | ---: |
 | Timeline | 5,836,166 / 485,454 | 1,417,475 / 194,986 |
