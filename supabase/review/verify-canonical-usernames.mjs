@@ -10,10 +10,10 @@ const actor=async(id,fn)=>{await db.exec("begin");try{await db.exec(id?"set loca
 const status=id=>actor(id,()=>first("select public.my_username_status() data")).then(r=>r.data);
 const save=(id,handle)=>actor(id,()=>q("update public.public_profile_drafts set handle=$1 where user_id=$2 returning handle",[handle,id]));
 const alias=handle=>actor(null,()=>first("select public.resolve_public_username_alias($1) data",[handle])).then(r=>r.data);
-const createUser=async id=>{await q("insert into auth.users(id) values($1)",[id]);await q("insert into public.legal_acceptances(user_id,slug,version) select $1,slug,version from public.legal_documents where requires_acceptance",[id]);};
+const createUser=async id=>{await q("insert into auth.users(id,email,raw_user_meta_data) values($1,$2,$3::jsonb)",[id,`sensitive-fixture-${id}@example.invalid`,JSON.stringify({drashx_author_pro_until:"2099-01-01T00:00:00Z"})]);await q("insert into public.legal_acceptances(user_id,slug,version) select $1,slug,version from public.legal_documents where requires_acceptance",[id]);};
 try{
  await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
- await db.exec("alter table auth.users add column raw_app_meta_data jsonb not null default '{}'::jsonb");
+ await db.exec("alter table auth.users add column raw_app_meta_data jsonb not null default '{}'::jsonb, add column email text unique, add column email_confirmed_at timestamptz, add column raw_user_meta_data jsonb not null default '{}'::jsonb");
  const files=(await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")).sort();
  const migration=files.find(x=>x.endsWith("_canonical_usernames.sql"));
  for(const f of files.filter(x=>x<migration))await db.exec(await readFile("supabase/migrations/"+f,"utf8"));
@@ -21,11 +21,15 @@ try{
  await actor(legacy,()=>q("insert into public.public_profile_drafts(user_id,handle,public_name,published,publication_consent_at,publication_privacy_version) values($1,'existing-writer','Legacy public name',true,now(),'2026-12-15.1')",[legacy]));
  await actor(duplicate,()=>q("insert into public.public_profile_drafts(user_id,handle,public_name) values($1,'existing-writer','Private duplicate')",[duplicate]));
  await db.exec(await readFile("supabase/migrations/"+migration,"utf8"));
+ for(const f of files.filter(x=>x>migration))await db.exec(await readFile("supabase/migrations/"+f,"utf8"));
+ console.log(`Applied ${files.length} exact migrations`);
  assert.equal((await status(legacy)).handle,"existing-writer");assert((await status(legacy)).has_claimed);
  for(const id of [duplicate,missing]){const s=await status(id);assert.match(s.handle,/^member-[0-9a-f]{16}$/);assert(!s.has_claimed&&s.can_change);assert.equal(s.next_change_at,null);}
  assert.equal((await first("select handle,published from public.public_profile_drafts where user_id=$1",[duplicate])).published,false);
  for(const id of [free,pro,other])await createUser(id);
- const initial=await status(free);assert.match(initial.handle,/^member-[0-9a-f]{16}$/);assert(initial.can_change&&!initial.has_claimed);
+ const initial=await status(free);assert.match(initial.handle,/^member-[0-9a-f]{16}$/);assert(initial.can_change&&!initial.has_claimed&&!initial.pro,"User-editable metadata cannot grant Pro");
+ const handles=[];for(const id of [legacy,duplicate,missing,free,pro,other])handles.push(await status(id));
+ assert.equal(new Set(handles.map(s=>s.handle)).size,6,"Every account has a distinct allocated handle");
  await actor(free,()=>q("insert into public.public_profile_drafts(user_id,public_name) values($1,'Private free user')",[free]));
  assert.equal((await first("select handle from public.public_profile_drafts where user_id=$1",[free])).handle,initial.handle);
  await assert.rejects(save(free,"Admin"),{code:"22023"});

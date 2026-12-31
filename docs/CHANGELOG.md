@@ -7,6 +7,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Handwritten notes into a project (switched off)
 AUS-275 ([#889](https://github.com/austinmjames/drashx/pull/889)): from the import page, a person copies a prompt, gives it and a photo to an AI app they already use, and pastes the answer. Each note is shown beside its verse, can be corrected, and is added only when ticked. The paste is read on the device; only references are looked up. Saving reuses the Pro project import, so it has the same checks, one save per attempt and undo. A note starting with a Hebrew word is no longer read as part of its reference. Needs `DRASHX_PHOTO_NOTES_ENABLED` and both import switches. Verified with `scripts/verify-photo-notes-browser.mjs` at 320, 390, 768 and 1280.
 
+### Recommendations on public project pages
+A public project page now shows the same "Recommended for you" list as a public profile: up to four people and four other projects, beside the page on a wide screen and after it on a phone. Issue #576, AUS-350.
+
 ### Site-wide UX audit (AUS-371 to AUS-374, #426–#429)
 - The local audit checked 69 addresses at four sizes, 306 delayed taps and 115 menus/dialogs; findings, coverage and exclusions are documented in `docs/qa/ux-audit-2026-12-31.md`. The fixes are in AUS-368.
 - Sign-in browser test repaired; sweep script available at `scripts/ux-audit-sweep.mjs`.
