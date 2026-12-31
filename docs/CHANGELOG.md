@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### 170 more events of church and Latter-day Saint history
+AUS-237 (#695): 115 events from Justin Martyr (165) to the Union of Brest (1596), and 55 of Latter-day Saint history from 1831 to 1907. The timeline now has 953 events. Every event quotes its source word for word (Kurtz's Church History, Schaff, Joseph Fielding Smith, Linn). Dates that are traditional or debated, such as Patrick in Ireland and the baptism of Clovis, are marked. Needs the migrations `20261231070000_timeline_earlier_church_history.sql` and `20261231080000_timeline_more_latter_day_saint_history.sql` before the code, so the new events can be copied into projects.
+
 ### Independent source audit for later timeline additions
 AUS-237: independently checked all 392 original book quotations for the 230 newly added events, corrected identified date and description discrepancies, and introduced separately located original factual summaries as supplementary evidence. See `docs/qa/aus-237-later-history-source-review.md`. Local only; release pending.
 

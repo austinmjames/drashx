@@ -1,0 +1,2590 @@
+{
+ "sources": {
+  "kurtz-1": {
+   "title": "Church History, Volume 1",
+   "author": "J. H. Kurtz",
+   "year": 1889,
+   "url": "https://www.gutenberg.org/ebooks/51489",
+   "license": "Public domain in the United States",
+   "standpoint": "German Lutheran academic history"
+  },
+  "kurtz-2": {
+   "title": "Church History, Volume 2",
+   "author": "J. H. Kurtz",
+   "year": 1889,
+   "url": "https://www.gutenberg.org/ebooks/51490",
+   "license": "Public domain in the United States",
+   "standpoint": "German Lutheran academic history"
+  },
+  "schaff-2": {
+   "title": "History of the Christian Church, Volume II",
+   "author": "Philip Schaff",
+   "year": 1889,
+   "url": "https://www.ccel.org/ccel/schaff/hcc2",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "schaff-3": {
+   "title": "History of the Christian Church, Volume III",
+   "author": "Philip Schaff",
+   "year": 1889,
+   "url": "https://www.ccel.org/ccel/schaff/hcc3",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "schaff-4": {
+   "title": "History of the Christian Church, Volume IV",
+   "author": "Philip Schaff",
+   "year": 1885,
+   "url": "https://www.ccel.org/ccel/schaff/hcc4",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "schaff-5": {
+   "title": "History of the Christian Church, Volume V",
+   "author": "David S. Schaff",
+   "year": 1907,
+   "url": "https://www.ccel.org/ccel/schaff/hcc5",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "schaff-6": {
+   "title": "History of the Christian Church, Volume VI",
+   "author": "David S. Schaff",
+   "year": 1910,
+   "url": "https://www.ccel.org/ccel/schaff/hcc6",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "schaff-7": {
+   "title": "History of the Christian Church, Volume VII",
+   "author": "Philip Schaff",
+   "year": 1888,
+   "url": "https://www.ccel.org/ccel/schaff/hcc7",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "schaff-8": {
+   "title": "History of the Christian Church, Volume VIII",
+   "author": "Philip Schaff",
+   "year": 1892,
+   "url": "https://www.ccel.org/ccel/schaff/hcc8",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  }
+ },
+ "events": [
+  {
+   "id": "event:justin-martyr-is-killed",
+   "tradition": "christian",
+   "title": "Justin Martyr is killed",
+   "startYear": 165,
+   "endYear": 165,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "A Christian teacher is condemned under Marcus Aurelius.",
+   "detail": "Justin wrote two defenses of the Christians addressed to the emperor. He had debated a Cynic philosopher in Rome before his arrest.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "In A.D. 165, under Marcus Aurelius, Justin was condemned at Rome to be scourged and beheaded.--His two Apologies, addressed to Antoninus Pius"
+    }
+   ]
+  },
+  {
+   "id": "event:irenaeus-bishop-of-lyons",
+   "tradition": "christian",
+   "title": "Irenaeus becomes bishop of Lyons",
+   "startYear": 178,
+   "endYear": 178,
+   "dating": "approximate",
+   "place": "Lyons",
+   "description": "He follows a bishop who died in the persecution.",
+   "detail": "The aged Pothinus had died in the persecution in Gaul. Irenaeus went on to write against the Gnostic teachers.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "Irenæus succeeded him as bishop in A.D. 178"
+    }
+   ]
+  },
+  {
+   "id": "event:victor-and-the-easter-dispute",
+   "tradition": "christian",
+   "title": "Rome and Asia dispute the day of Easter",
+   "startYear": 196,
+   "endYear": 196,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "Bishop Victor presses the churches of Asia Minor.",
+   "detail": "The churches of Asia Minor kept Easter by the day of the Jewish Passover. Victor of Rome wanted one custom for all.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "The dispute assumed more serious dimensions about A.D. 196 through the passionate proceedings of the Roman bishop Victor"
+    }
+   ]
+  },
+  {
+   "id": "event:novatian-schism",
+   "tradition": "christian",
+   "title": "Novatian splits the church in Rome",
+   "startYear": 251,
+   "endYear": 251,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Can those who denied the faith come back?",
+   "detail": "Many Christians had given way in the persecution of Decius. Novatian refused to take them back and became a rival to Bishop Cornelius.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "The Schism of the Presbyter Novatian at Rome in A.D. 251."
+    }
+   ]
+  },
+  {
+   "id": "event:cyprian-is-killed",
+   "tradition": "christian",
+   "title": "Cyprian of Carthage is killed",
+   "startYear": 258,
+   "endYear": 258,
+   "dating": "recorded",
+   "place": "Carthage",
+   "description": "The bishop dies in the persecution of Valerian.",
+   "detail": "Cyprian led the church in North Africa through years of persecution and dispute. His letters on the unity of the church were widely read.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "The Valerian persecution, which soon ensued, and the martyrdom of Stephen (257) and of Cyprian (258), suppressed this internal discord"
+    }
+   ]
+  },
+  {
+   "id": "event:gallienus-ends-persecution",
+   "tradition": "christian",
+   "title": "Gallienus ends his father’s persecution",
+   "startYear": 260,
+   "endYear": 260,
+   "dating": "approximate",
+   "place": "Roman Empire",
+   "description": "About forty years of quiet follow.",
+   "detail": "The new emperor canceled the laws his father Valerian had made against Christians. The next empire-wide persecution came in 303.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Temporary Repose. a.d. 260-303. Gallienus (260-268) gave peace to the church once more"
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-elvira",
+   "tradition": "christian",
+   "title": "Council of Elvira",
+   "startYear": 306,
+   "endYear": 306,
+   "dating": "approximate",
+   "place": "Spain",
+   "description": "An early church council in Spain.",
+   "detail": "Its rules said that pictures should not be placed in churches. They also dealt with baptism and discipline.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "The 36th Canon of the Council of Elvira in A.D. 306 is a witness"
+    }
+   ]
+  },
+  {
+   "id": "event:donatist-schism",
+   "tradition": "christian",
+   "title": "The Donatist schism",
+   "startYear": 311,
+   "endYear": 415,
+   "dating": "approximate",
+   "place": "North Africa",
+   "description": "Two rival churches in North Africa.",
+   "detail": "The Donatists would not accept clergy they accused of giving up the Scriptures in the persecution. The division lasted for generations.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "The Donatist Schism, A.D. 311-415."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-arius",
+   "tradition": "christian",
+   "title": "Death of Arius",
+   "startYear": 336,
+   "endYear": 336,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "He dies just before he is to be received back.",
+   "detail": "The emperor had ordered that Arius be taken back into the church. The dispute over his teaching went on for decades.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "the emperor banished him to Treves in A.D. 336. It was now enjoined that, notwithstanding the opposition of the bishop of Constantinople, Arius should be there received back again into church fellowship, but on the evening before the day appointed he died suddenly"
+    }
+   ]
+  },
+  {
+   "id": "event:ulfilas-among-the-goths",
+   "tradition": "christian",
+   "title": "Ulfilas works among the Goths",
+   "startYear": 348,
+   "endYear": 348,
+   "dating": "approximate",
+   "place": "Gothic lands",
+   "description": "A bishop who gave the Goths a Bible.",
+   "detail": "Ulfilas was an Arian Christian from a family taken captive by the Goths. He made an alphabet and translated the Bible into Gothic.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "From A.D. 348 the scion of an imprisoned Cappadocian Christian family, Ulfilas[203] by name, wrought as bishop among the Visigoths"
+    }
+   ]
+  },
+  {
+   "id": "event:basil-bishop-of-caesarea",
+   "tradition": "christian",
+   "title": "Basil becomes bishop of Caesarea",
+   "startYear": 370,
+   "endYear": 370,
+   "dating": "approximate",
+   "place": "Cappadocia",
+   "description": "He founds a hospital that carries his name.",
+   "detail": "Basil served in what is now central Turkey. He also wrote rules for monks that are still followed in the East.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "his Cappadocian friend Basil (the Great) who in A.D. 370 had felt compelled to accept the bishopric of Cæsarea"
+    },
+    {
+     "source": "schaff-2",
+     "text": "A few years afterwards (370) we hear of a celebrated hospital at Caesarea, founded by St. Basilius"
+    }
+   ]
+  },
+  {
+   "id": "event:priscillian-is-beheaded",
+   "tradition": "christian",
+   "title": "Priscillian is beheaded",
+   "startYear": 385,
+   "endYear": 385,
+   "dating": "recorded",
+   "place": "Trier",
+   "description": "Christians put a man to death for heresy.",
+   "detail": "Priscillian led a strict movement in Spain. Bishop Martin of Tours protested, and broke with the bishops who approved.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "had Priscillian as well as some of his followers beheaded at Treves in A.D. 385. This was the first instance of capital punishment used against heretics"
+    }
+   ]
+  },
+  {
+   "id": "event:ambrose-and-theodosius",
+   "tradition": "christian",
+   "title": "Ambrose turns the emperor away",
+   "startYear": 390,
+   "endYear": 390,
+   "dating": "approximate",
+   "place": "Milan",
+   "description": "A bishop refuses communion to Theodosius.",
+   "detail": "Theodosius had ordered a massacre in Thessalonica. He did penance before he was received again.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "The most noted example of church discipline is the encounter between Ambrose and Theodosius I. in Milan about the year 390. The bishop refused the powerful and orthodox emperor the communion"
+    }
+   ]
+  },
+  {
+   "id": "event:serapeum-destroyed",
+   "tradition": "christian",
+   "title": "The temple of Serapis is destroyed",
+   "startYear": 391,
+   "endYear": 391,
+   "dating": "recorded",
+   "place": "Alexandria",
+   "description": "Christians pull down a famous temple.",
+   "detail": "Bloody fighting came before it, under Bishop Theophilus. Other temples in Egypt fell soon after.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "In Alexandria, under the powerful bishop Theophilus, there were bloody conflicts, in consequence of which the Christians destroyed the beautiful Serapeion in A.D. 391"
+    }
+   ]
+  },
+  {
+   "id": "event:chrysostom-dies-in-exile",
+   "tradition": "christian",
+   "title": "John Chrysostom dies in exile",
+   "startYear": 407,
+   "endYear": 407,
+   "dating": "recorded",
+   "place": "Pontus",
+   "description": "The preacher of Constantinople dies on the road.",
+   "detail": "People called him “golden mouth” for his preaching. He had angered the court and rival bishops, and was honored again after his death.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "On the way thither he died at Comana in Pontus, a.d. 407, in the sixtieth year of his age"
+    }
+   ]
+  },
+  {
+   "id": "event:conference-with-the-donatists",
+   "tradition": "christian",
+   "title": "Catholics and Donatists meet at Carthage",
+   "startYear": 411,
+   "endYear": 411,
+   "dating": "recorded",
+   "place": "Carthage",
+   "description": "Hundreds of bishops debate for three days.",
+   "detail": "Augustine spoke for the Catholic side. The emperor’s officer ruled against the Donatists.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "Thus came about the three days’ Collatio cum Donatistis of A.D. 411 at Carthage. There appeared 279 Donatist and 286 Catholic bishops"
+    }
+   ]
+  },
+  {
+   "id": "event:carthage-condemns-pelagius",
+   "tradition": "christian",
+   "title": "Carthage condemns the teaching of Pelagius",
+   "startYear": 418,
+   "endYear": 418,
+   "dating": "recorded",
+   "place": "Carthage",
+   "description": "Can people do good without God’s grace?",
+   "detail": "Pelagius taught that people could keep God’s commands by their own will. Augustine answered that they needed grace first.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "In a general African council held at Carthage in 418, the bishops, over two hundred in number, defined their opposition to the Pelagian errors"
+    }
+   ]
+  },
+  {
+   "id": "event:nestorius-patriarch",
+   "tradition": "christian",
+   "title": "Nestorius becomes patriarch",
+   "startYear": 428,
+   "endYear": 428,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "His words about Mary start a long dispute.",
+   "detail": "Nestorius refused to use the title “Mother of God” for Mary. He was removed at the Council of Ephesus three years later.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "In A.D. 428 a monk of Antioch called Nestorius, a distinguished orator, was appointed patriarch of Constantinople"
+    }
+   ]
+  },
+  {
+   "id": "event:patrick-in-ireland",
+   "tradition": "christian",
+   "title": "Patrick reaches Ireland",
+   "startYear": 432,
+   "endYear": 432,
+   "dating": "traditional",
+   "place": "Ireland",
+   "description": "The traditional date of his mission.",
+   "detail": "Patrick had once been a slave in Ireland. His own “Confession” is the best source for his life, and it gives no year.",
+   "tags": [
+    "religious",
+    "traditional date"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "in the following year, A.D. 432, the true apostle of the Irish, Patrick, with twenty-four companions, stept upon the shore of the island"
+    }
+   ]
+  },
+  {
+   "id": "event:second-council-of-ephesus",
+   "tradition": "christian",
+   "title": "The second council at Ephesus",
+   "startYear": 449,
+   "endYear": 449,
+   "dating": "recorded",
+   "place": "Ephesus",
+   "description": "Its opponents called it the “Robber Synod.”",
+   "detail": "Dioscorus of Alexandria led it, and the pope’s envoys were not allowed to speak. The Council of Chalcedon undid it two years later.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "At the Robber-Synod of Ephesus in A.D. 449, under the presidency of the tyrannical Dioscurus of Alexandria, the legates of Leo were not, indeed, allowed to speak"
+    }
+   ]
+  },
+  {
+   "id": "event:simeon-stylites-dies",
+   "tradition": "christian",
+   "title": "Death of Simeon the Stylite",
+   "startYear": 459,
+   "endYear": 459,
+   "dating": "recorded",
+   "place": "Syria",
+   "description": "A monk who lived on top of a pillar.",
+   "detail": "Crowds came to hear him preach from the pillar. Others followed his way of life after him.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "He died A.D. 459. After him the most celebrated pillar saints were one Daniel who died at Constantinople"
+    }
+   ]
+  },
+  {
+   "id": "event:clovis-is-baptized",
+   "tradition": "christian",
+   "title": "Clovis, king of the Franks, is baptized",
+   "startYear": 496,
+   "endYear": 496,
+   "dating": "approximate",
+   "place": "France",
+   "description": "A Germanic king joins the Catholic church.",
+   "detail": "Most other Germanic kings were Arian Christians. Historians still debate the year.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "placed their hopes in the Frankish king Clovis who had been converted in A.D. 496"
+    }
+   ]
+  },
+  {
+   "id": "event:church-of-the-east-stands-apart",
+   "tradition": "christian",
+   "title": "The church in Persia stands apart",
+   "startYear": 498,
+   "endYear": 498,
+   "dating": "recorded",
+   "place": "Persia",
+   "description": "It breaks its ties with the Roman church.",
+   "detail": "This church is now called the Church of the East. Its missionaries later went as far as China.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "At the council of Seleucia (498) they renounced all connection with the orthodox church of the empire"
+    }
+   ]
+  },
+  {
+   "id": "event:years-counted-from-jesus",
+   "tradition": "christian",
+   "title": "Years are counted from the birth of Jesus",
+   "startYear": 525,
+   "endYear": 525,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Dionysius Exiguus writes a new Easter table.",
+   "detail": "He counted from the birth of Jesus instead of from a Roman emperor. The A.D. years used today come from him.",
+   "tags": [
+    "religious",
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "The Roman abbot Dionysius Exiguus (§ 47, 23), finally, in A.D. 525 harmonized the Roman and the Alexandrian reckoning"
+    },
+    {
+     "source": "kurtz-1",
+     "text": "founder of the Western reckoning of Easter (§ 56, 3), and also the more universally adopted so-called Dionysian era"
+    }
+   ]
+  },
+  {
+   "id": "event:school-of-athens-closed",
+   "tradition": "christian",
+   "title": "Justinian closes the school of Athens",
+   "startYear": 529,
+   "endYear": 529,
+   "dating": "recorded",
+   "place": "Athens",
+   "description": "The last great school of Greek philosophy ends.",
+   "detail": "Its teachers left for Persia. Justinian had banned the old forms of worship.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "Justinian I. (A.D. 527-565) decreed the suppression of this school in A.D. 529. Its teachers fled into Persia"
+    }
+   ]
+  },
+  {
+   "id": "event:hagia-sophia-completed",
+   "tradition": "christian",
+   "title": "Hagia Sophia is completed",
+   "startYear": 537,
+   "endYear": 537,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Justinian’s great domed church.",
+   "detail": "It was built in about five years. It became a mosque after the Turkish conquest of the city.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "the renowned church of St. Sophia at Constantinople, which was erected in lavish Asiatic splendor by the emperor Justinian after a plan by the architects Anthemius of Tralles and Isidore of Miletus (a.d. 532-537)"
+    }
+   ]
+  },
+  {
+   "id": "event:columba-reaches-iona",
+   "tradition": "christian",
+   "title": "Columba settles on Iona",
+   "startYear": 563,
+   "endYear": 563,
+   "dating": "recorded",
+   "place": "Scotland",
+   "description": "An Irish monk begins a mission to Scotland.",
+   "detail": "He came with twelve companions. The monastery on the small island sent out missionaries for generations.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "In A.D. 563 he settled with twelve disciples on the small Hebridean island Hy. Its common name, Iona"
+    }
+   ]
+  },
+  {
+   "id": "event:isidore-of-seville-dies",
+   "tradition": "christian",
+   "title": "Death of Isidore of Seville",
+   "startYear": 636,
+   "endYear": 636,
+   "dating": "recorded",
+   "place": "Seville",
+   "description": "A bishop who gathered the learning of his day.",
+   "detail": "His encyclopedia kept much ancient knowledge in use. Schools copied it for centuries.",
+   "tags": [
+    "religious",
+    "death",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "Isidore of Seville, who died in A.D. 636, whose text-books continued for centuries"
+    }
+   ]
+  },
+  {
+   "id": "event:ecthesis-of-heraclius",
+   "tradition": "christian",
+   "title": "The emperor rules on the will of Christ",
+   "startYear": 638,
+   "endYear": 638,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Heraclius tries to end a dispute by law.",
+   "detail": "His edict said that Christ had one will. He hoped to win back the churches that had rejected Chalcedon.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "In A.D. 638 the emperor issued an edict, the Ecthesis, by which it was sought to make an end of the strife"
+    }
+   ]
+  },
+  {
+   "id": "event:lateran-council-649",
+   "tradition": "christian",
+   "title": "Pope Martin rejects the one-will teaching",
+   "startYear": 649,
+   "endYear": 649,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "A council in Rome goes against the emperor.",
+   "detail": "The council said that Christ had a divine will and a human will. Martin was later arrested and died in exile.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "assembled the first Lateran Council (Oct., 649), so called from being held in the Lateran basilica in Rome. It was attended by one hundred and five bishops, anathematized the one-will doctrine"
+    }
+   ]
+  },
+  {
+   "id": "event:willibrord-among-the-frisians",
+   "tradition": "christian",
+   "title": "Willibrord goes to the Frisians",
+   "startYear": 690,
+   "endYear": 690,
+   "dating": "recorded",
+   "place": "Frisia",
+   "description": "An English monk crosses the North Sea.",
+   "detail": "He came with a group of companions. He later became a bishop at Utrecht.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "the Anglo-Saxon Wilibrord who, in company with twelve followers, undertook the work in A.D. 690"
+    }
+   ]
+  },
+  {
+   "id": "event:quinisext-council",
+   "tradition": "christian",
+   "title": "The Quinisext Council",
+   "startYear": 692,
+   "endYear": 692,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "A council that made rules, not creeds.",
+   "detail": "It met in a domed hall of the imperial palace. The Orthodox churches still use its canons, but Rome did not accept them all.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "This defect was supplied by a new council at Constantinople in 692, called the Concilium Quinisextum"
+    }
+   ]
+  },
+  {
+   "id": "event:boniface-fells-the-oak",
+   "tradition": "christian",
+   "title": "Boniface cuts down a sacred oak",
+   "startYear": 724,
+   "endYear": 724,
+   "dating": "approximate",
+   "place": "Geismar, Germany",
+   "description": "The tree was holy to the old gods.",
+   "detail": "The story says that he built a chapel from its wood. Boniface was an English monk working in Germany.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "The cutting down of the old sacred oak of Thor at Geismar near Fritzlar in A.D. 724"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-bede",
+   "tradition": "christian",
+   "title": "Death of Bede",
+   "startYear": 735,
+   "endYear": 735,
+   "dating": "recorded",
+   "place": "Jarrow, England",
+   "description": "England’s great early historian.",
+   "detail": "He spent most of his life in the monastery at Jarrow. His history of the English church is still read.",
+   "tags": [
+    "religious",
+    "death",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "he subsequently took up his residence in the monastery of Jarrow, where he died in A.D. 735"
+    }
+   ]
+  },
+  {
+   "id": "event:council-against-icons",
+   "tradition": "christian",
+   "title": "A council condemns icons",
+   "startYear": 754,
+   "endYear": 754,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Church leaders side with the emperor against images.",
+   "detail": "It ruled against the use of images in worship. The Second Council of Nicaea reversed this in 787.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "the abolition of image-worship by the Council of Constantinople, a.d. 726-754"
+    }
+   ]
+  },
+  {
+   "id": "event:pepin-gives-lands-to-the-pope",
+   "tradition": "christian",
+   "title": "Pepin gives lands to the pope",
+   "startYear": 756,
+   "endYear": 756,
+   "dating": "recorded",
+   "place": "Italy",
+   "description": "The beginning of the Papal States.",
+   "detail": "The Frankish king took the cities from the Lombards. Popes ruled land in Italy until 1870.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "By a second campaign, however, in A.D. 756, Pepin compelled him actually to deliver over the required cities in the provinces of Rome and Ravenna"
+    }
+   ]
+  },
+  {
+   "id": "event:widukind-is-baptized",
+   "tradition": "christian",
+   "title": "The Saxon leader Widukind is baptized",
+   "startYear": 785,
+   "endYear": 785,
+   "dating": "recorded",
+   "place": "Saxony",
+   "description": "He gives in after years of war.",
+   "detail": "Charlemagne’s laws punished Saxons who refused baptism with death. Fighting went on until 804.",
+   "tags": [
+    "religious",
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Widukind (Wittekind) and Albio (Abbio), the two most powerful Saxon chiefs, seeing the fruitlessness of the resistance, submitted to baptism in 785, with Charlemagne as sponsor"
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-frankfurt",
+   "tradition": "christian",
+   "title": "Council of Frankfurt",
+   "startYear": 794,
+   "endYear": 794,
+   "dating": "recorded",
+   "place": "Frankfurt",
+   "description": "Charlemagne’s bishops disagree with Nicaea on images.",
+   "detail": "The council rejected the worship of images. Its bishops had a poor translation of what Nicaea had said.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "He presided at the Council of Frankfort (794), which legislated on matters of doctrine and discipline"
+    }
+   ]
+  },
+  {
+   "id": "event:benedict-of-aniane-reforms-monks",
+   "tradition": "christian",
+   "title": "Monks across the empire get one rule",
+   "startYear": 817,
+   "endYear": 817,
+   "dating": "recorded",
+   "place": "Aachen",
+   "description": "Benedict of Aniane leads the reform.",
+   "detail": "Louis the Pious backed the plan. Monasteries were to follow the Rule of Saint Benedict in the same way.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "by order of the National Assembly at Aachen in A.D. 817, Benedict of Aniane undertook a reformation and re-organization of all the monkish systems"
+    }
+   ]
+  },
+  {
+   "id": "event:ansgar-goes-to-denmark",
+   "tradition": "christian",
+   "title": "Ansgar sets out for Denmark",
+   "startYear": 826,
+   "endYear": 826,
+   "dating": "recorded",
+   "place": "Denmark",
+   "description": "The first mission of the “Apostle of the North.”",
+   "detail": "He traveled with the Danish king Harald, who had been baptized. Later he worked in Sweden and Hamburg.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "Ansgar started in A.D. 826 on his first missionary journey. Harald had established his authority in the maritime provinces of Jutland"
+    }
+   ]
+  },
+  {
+   "id": "event:gottschalk-condemned-at-mainz",
+   "tradition": "christian",
+   "title": "Gottschalk is condemned at Mainz",
+   "startYear": 848,
+   "endYear": 848,
+   "dating": "recorded",
+   "place": "Mainz",
+   "description": "A monk’s teaching on predestination is rejected.",
+   "detail": "He taught that God had chosen both the saved and the lost. He spent the rest of his life shut up in a monastery.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "At the same time, in A.D. 848, he convened a Synod at Mainz, before which Gottschalk stated his doctrine without reserve, in the joyous conviction that it was in accordance with the doctrine of the church. But the Council excommunicated him"
+    }
+   ]
+  },
+  {
+   "id": "event:photius-is-removed",
+   "tradition": "christian",
+   "title": "A council removes Patriarch Photius",
+   "startYear": 869,
+   "endYear": 869,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "East and West count this council differently.",
+   "detail": "The Catholic church calls it the eighth ecumenical council. The Orthodox do not accept it, and Photius later returned.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "A Synod at Constantinople, A.D. 869, counted by the Latins the 8th œcumenical, condemned Photius and restored Ignatius"
+    }
+   ]
+  },
+  {
+   "id": "event:cluny-is-founded",
+   "tradition": "christian",
+   "title": "The abbey of Cluny is founded",
+   "startYear": 910,
+   "endYear": 910,
+   "dating": "recorded",
+   "place": "Cluny, France",
+   "description": "A monastery that answers only to the pope.",
+   "detail": "Local lords had no power over it. Hundreds of other houses joined its reform.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "Thus arose in A.D. 910 the celebrated monastery of Clugny, Cluniacum, in Burgundy, which the founder placed under immediate papal control"
+    }
+   ]
+  },
+  {
+   "id": "event:olga-is-baptized",
+   "tradition": "christian",
+   "title": "Olga of Kyiv is baptized",
+   "startYear": 955,
+   "endYear": 955,
+   "dating": "approximate",
+   "place": "Constantinople",
+   "description": "The first ruler of Rus known to become Christian.",
+   "detail": "Historians give different years. Her son refused to follow her. Her grandson Vladimir later brought Christianity to Rus.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "Olga, Igor’s widow, made a journey to Constantinople and was there baptized in A.D. 955 under the name Helena"
+    }
+   ]
+  },
+  {
+   "id": "event:adalbert-is-killed",
+   "tradition": "christian",
+   "title": "Adalbert of Prague is killed",
+   "startYear": 997,
+   "endYear": 997,
+   "dating": "recorded",
+   "place": "Prussia",
+   "description": "A bishop dies on a mission to the Prussians.",
+   "detail": "He had left his post in Prague twice before. Poland and Bohemia honor him as a saint.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "on the very first entrance into Sameland [Samland] in A.D. 997 he won the martyr’s crown"
+    }
+   ]
+  },
+  {
+   "id": "event:camaldoli-is-founded",
+   "tradition": "christian",
+   "title": "Romuald founds Camaldoli",
+   "startYear": 1018,
+   "endYear": 1018,
+   "dating": "approximate",
+   "place": "Camaldoli, Italy",
+   "description": "Monks who live as hermits side by side.",
+   "detail": "Romuald chose a wild place in the Apennine mountains. The order that grew there still exists.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "The Congregation of the Camaldolites was founded in A.D. 1018 by the Benedictine Romuald"
+    }
+   ]
+  },
+  {
+   "id": "event:olaf-of-norway-dies",
+   "tradition": "christian",
+   "title": "Death of King Olaf of Norway",
+   "startYear": 1030,
+   "endYear": 1030,
+   "dating": "recorded",
+   "place": "Norway",
+   "description": "He becomes the country’s patron saint.",
+   "detail": "Olaf had pressed Christianity on Norway by force. He fell in battle at Stiklestad.",
+   "tags": [
+    "religious",
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "Olaf Haraldson the Fat, subsequently known as St. Olaf (A.D. 1014-1030), followed in Trygvesen’s steps"
+    }
+   ]
+  },
+  {
+   "id": "event:truce-of-god",
+   "tradition": "christian",
+   "title": "The Truce of God",
+   "startYear": 1033,
+   "endYear": 1033,
+   "dating": "approximate",
+   "place": "France",
+   "description": "Bishops ban fighting on certain days.",
+   "detail": "The truce ran from Wednesday evening to Monday morning. It began in France after a famine.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "It arose in Aquitania in France during or soon after a terrible famine in 1033"
+    }
+   ]
+  },
+  {
+   "id": "event:synod-of-sutri",
+   "tradition": "christian",
+   "title": "Three rival popes are set aside",
+   "startYear": 1046,
+   "endYear": 1046,
+   "dating": "recorded",
+   "place": "Sutri, Italy",
+   "description": "The German king steps in.",
+   "detail": "Henry III put a German bishop in their place. The new pope crowned him emperor at Christmas.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "Henry came and had all the the three popes deposed at the Synod at Sutri, A.D. 1046"
+    }
+   ]
+  },
+  {
+   "id": "event:cardinals-elect-the-pope",
+   "tradition": "christian",
+   "title": "Cardinals are to elect the pope",
+   "startYear": 1059,
+   "endYear": 1059,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Pope Nicholas II changes the rule.",
+   "detail": "Emperors and Roman families had often chosen popes. The cardinals still elect the pope today.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "especially after Nicholas II. in A.D. 1059 had transferred the right of papal election to the Roman cardinals"
+    }
+   ]
+  },
+  {
+   "id": "event:berengar-must-recant",
+   "tradition": "christian",
+   "title": "Berengar must give up his view",
+   "startYear": 1079,
+   "endYear": 1079,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "A long argument over the bread and wine.",
+   "detail": "Berengar of Tours denied that the bread changes its substance. A council in Rome made him sign a statement that it does.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "A Lateran Council in February, 1079, required Berengar to sign a formula which affirmed the conversion of substance"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-anselm",
+   "tradition": "christian",
+   "title": "Death of Anselm of Canterbury",
+   "startYear": 1109,
+   "endYear": 1109,
+   "dating": "recorded",
+   "place": "Canterbury",
+   "description": "A monk who joined faith and reason.",
+   "detail": "He wrote a well-known argument that God exists. He also defended the church against two English kings.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "two of the most eminent scholars and monks of the age, Lanfranc (1005-1089) and Anselm (1033-1109), who followed each other in the see of Canterbury"
+    }
+   ]
+  },
+  {
+   "id": "event:knights-templar-founded",
+   "tradition": "christian",
+   "title": "The Knights Templar are founded",
+   "startYear": 1118,
+   "endYear": 1118,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Monks who are also soldiers.",
+   "detail": "They began by guarding pilgrims in the Holy Land. The pope closed the order in 1312.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "The Templars, founded in A.D. 1118 by Hugo de Payens and Godfrey de St. Omer for the protection of pilgrims in the Holy Land"
+    }
+   ]
+  },
+  {
+   "id": "event:norbert-founds-premontre",
+   "tradition": "christian",
+   "title": "Norbert founds an order at Prémontré",
+   "startYear": 1121,
+   "endYear": 1121,
+   "dating": "recorded",
+   "place": "Prémontré, France",
+   "description": "Priests who live together by a rule.",
+   "detail": "They are called Premonstratensians or Norbertines. They preached and served parishes as well as praying together.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "The Premonstratensian Order was founded in A.D. 1121 by Norbert"
+    }
+   ]
+  },
+  {
+   "id": "event:first-lateran-council",
+   "tradition": "christian",
+   "title": "First Lateran Council",
+   "startYear": 1123,
+   "endYear": 1123,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "It confirms the peace between pope and emperor.",
+   "detail": "It approved the Concordat of Worms. It also forbade priests to marry.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The First Lateran, 1123, called by Calixtus II., is listed by the Latins as the Ninth oecumenical council. Its chief business was to ratify the Concordat of Worms"
+    }
+   ]
+  },
+  {
+   "id": "event:otto-in-pomerania",
+   "tradition": "christian",
+   "title": "Otto of Bamberg preaches in Pomerania",
+   "startYear": 1124,
+   "endYear": 1128,
+   "dating": "approximate",
+   "place": "Pomerania",
+   "description": "Two journeys to the Baltic coast.",
+   "detail": "He traveled as a bishop with a large company and many gifts. His second journey ended in 1128.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "Otto accepted the call, and during two missionary journeys in A.D. 1124-1128 founded the Pomeranian church"
+    }
+   ]
+  },
+  {
+   "id": "event:second-lateran-council",
+   "tradition": "christian",
+   "title": "Second Lateran Council",
+   "startYear": 1139,
+   "endYear": 1139,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "It ends a split between two popes.",
+   "detail": "Pope Innocent II led it after his rival died. It also condemned the teaching of Arnold of Brescia.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The Second Lateran, 1139, opened with an address by Innocent II., consummated the close of the recent papal schism"
+    }
+   ]
+  },
+  {
+   "id": "event:abelard-condemned-at-sens",
+   "tradition": "christian",
+   "title": "Abelard is condemned at Sens",
+   "startYear": 1141,
+   "endYear": 1141,
+   "dating": "recorded",
+   "place": "Sens, France",
+   "description": "Bernard of Clairvaux accuses the teacher.",
+   "detail": "Abelard used questions and logic to study faith. The council condemned a list of his statements.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "he appeared in A.D. 1141 at the Synod of Sens as his accuser. The synod condemned as heretical a series of statements culled from his writings by Bernard"
+    }
+   ]
+  },
+  {
+   "id": "event:gratian-collects-church-law",
+   "tradition": "christian",
+   "title": "Gratian collects the law of the church",
+   "startYear": 1150,
+   "endYear": 1150,
+   "dating": "approximate",
+   "place": "Bologna",
+   "description": "A monk sorts out conflicting rules.",
+   "detail": "His book became the base for the study of church law. Scholars now think it took shape over several years.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "His work appeared about A.D. 1150 under the title Concordantia discordantium canonum, and is commonly called Decretum Gratiani"
+    }
+   ]
+  },
+  {
+   "id": "event:arnold-of-brescia-is-hanged",
+   "tradition": "christian",
+   "title": "Arnold of Brescia is hanged",
+   "startYear": 1155,
+   "endYear": 1155,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "A preacher against the wealth of the church.",
+   "detail": "He wanted the clergy to give up land and power. His ashes were thrown into the Tiber so that no one could honor his grave.",
+   "tags": [
+    "religious",
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "His body was burnt and his ashes were thrown into the Tiber, 1155, lest his admirers should worship his bones"
+    }
+   ]
+  },
+  {
+   "id": "event:danes-take-rugen",
+   "tradition": "christian",
+   "title": "The Danes take Rügen",
+   "startYear": 1168,
+   "endYear": 1168,
+   "dating": "recorded",
+   "place": "Rügen, Germany",
+   "description": "A Slavic temple on a Baltic island falls.",
+   "detail": "It was the last center of the old Slavic religion on that coast. King Waldemar destroyed the sanctuaries.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "It fell when in A.D. 1168 the Danish king Waldemar I. with the Christian Pomeranian and Obotrite chiefs conquered the island and destroyed its heathen sanctuaries"
+    }
+   ]
+  },
+  {
+   "id": "event:third-lateran-council",
+   "tradition": "christian",
+   "title": "Third Lateran Council",
+   "startYear": 1179,
+   "endYear": 1179,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "A pope now needs two thirds of the votes.",
+   "detail": "Pope Alexander III had faced several rival popes. The rule was meant to prevent double elections.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "it was not strictly enforced till after its confirmation by Alexander III, at the Third Lateran, 1179. A majority of two-thirds of the cardinals was made necessary for an election"
+    }
+   ]
+  },
+  {
+   "id": "event:maronites-join-with-rome",
+   "tradition": "christian",
+   "title": "The Maronites join with Rome",
+   "startYear": 1182,
+   "endYear": 1182,
+   "dating": "recorded",
+   "place": "Lebanon",
+   "description": "An Eastern church accepts the pope.",
+   "detail": "They kept their own form of worship. The Maronite church is still centered in Lebanon.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "The Maronites (§ 52, 8) attached themselves to the Western church on the appearance of the crusades in A.D. 1182"
+    }
+   ]
+  },
+  {
+   "id": "event:meinhard-in-livonia",
+   "tradition": "christian",
+   "title": "Meinhard goes to Livonia",
+   "startYear": 1184,
+   "endYear": 1184,
+   "dating": "recorded",
+   "place": "Livonia",
+   "description": "A German priest builds a church on the Daugava.",
+   "detail": "Livonia is now part of Latvia and Estonia. He became its first bishop two years later.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "a missionary journey to those regions in A.D. 1184. He built a church at Üxküll on the Dwina, was recognised as bishop of the place in A.D. 1186"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-joachim-of-fiore",
+   "tradition": "christian",
+   "title": "Death of Joachim of Fiore",
+   "startYear": 1202,
+   "endYear": 1202,
+   "dating": "recorded",
+   "place": "Fiore, Italy",
+   "description": "A monk who divided history into three ages.",
+   "detail": "He expected an age of the Holy Spirit. His ideas spread widely among later preachers.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "The Cistercian abbot Joachim of Floris, who died in A.D. 1202, with his notions of the so called “Everlasting Gospel,”"
+    }
+   ]
+  },
+  {
+   "id": "event:albigensian-crusade",
+   "tradition": "christian",
+   "title": "The Albigensian Crusade",
+   "startYear": 1209,
+   "endYear": 1229,
+   "dating": "approximate",
+   "place": "Languedoc",
+   "description": "A crusade inside France.",
+   "detail": "It was aimed at the Cathars and the lords who protected them. The war destroyed much of the south.",
+   "tags": [
+    "religious",
+    "military & conflict",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "The Albigensian Crusade, A.D. 1209-1229."
+    }
+   ]
+  },
+  {
+   "id": "event:childrens-crusade",
+   "tradition": "christian",
+   "title": "The Children’s Crusade",
+   "startYear": 1212,
+   "endYear": 1212,
+   "dating": "recorded",
+   "place": "France and Germany",
+   "description": "Crowds of the young and poor set out for Jerusalem.",
+   "detail": "None of them reached it. Later writers added much to the story, so the details are uncertain.",
+   "tags": [
+    "religious",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The crusading epidemic broke out among the children of France and Germany in 1212. Begotten in enthusiasm, which was fanned by priestly zeal, the movement ended in pitiful disaster"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-dominic",
+   "tradition": "christian",
+   "title": "Death of Dominic",
+   "startYear": 1221,
+   "endYear": 1221,
+   "dating": "recorded",
+   "place": "Bologna",
+   "description": "The founder of the Order of Preachers.",
+   "detail": "By then his friars had houses across Europe. He was named a saint in 1233.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "Dominic died soon after, at Bologna, on 6th August, 1221"
+    }
+   ]
+  },
+  {
+   "id": "event:elizabeth-of-hungary-dies",
+   "tradition": "christian",
+   "title": "Death of Elizabeth of Hungary",
+   "startYear": 1231,
+   "endYear": 1231,
+   "dating": "recorded",
+   "place": "Marburg",
+   "description": "A princess who cared for the sick.",
+   "detail": "She died in Marburg at twenty-four. Many hospitals carry her name.",
+   "tags": [
+    "religious",
+    "death",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "There she died in her 24th year in A.D. 1231. Her remains are credited with the performance of many miracles. She was canonized by Gregory IX., in A.D. 1235"
+    }
+   ]
+  },
+  {
+   "id": "event:first-council-of-lyon",
+   "tradition": "christian",
+   "title": "First Council of Lyon",
+   "startYear": 1245,
+   "endYear": 1245,
+   "dating": "recorded",
+   "place": "Lyons",
+   "description": "The pope declares the emperor removed.",
+   "detail": "Innocent IV had fled to Lyon from Frederick II. The council also heard of the danger from the Mongols.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The First council of Lyons, 1245, presided over by Innocent IV., has its fame from the prosecution and deposition of the emperor Frederick II."
+    }
+   ]
+  },
+  {
+   "id": "event:cologne-cathedral-begun",
+   "tradition": "christian",
+   "title": "Cologne Cathedral is begun",
+   "startYear": 1248,
+   "endYear": 1248,
+   "dating": "recorded",
+   "place": "Cologne",
+   "description": "A Gothic church that took over 600 years.",
+   "detail": "The choir was ready in 1322. The towers were finished only in 1880.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "The foundation of the former was laid under Archbishop Conrad of Hochsteden in A.D. 1248; the choir was completed and consecrated in A.D. 1322"
+    }
+   ]
+  },
+  {
+   "id": "event:flagellants-in-italy",
+   "tradition": "christian",
+   "title": "Crowds whip themselves in public",
+   "startYear": 1260,
+   "endYear": 1260,
+   "dating": "recorded",
+   "place": "Italy",
+   "description": "They believe that the end is near.",
+   "detail": "The Flagellants walked from town to town doing penance. Church leaders later banned the practice.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "Flagellants rushed through all Northern Italy in great numbers during A.D. 1260, preaching the immediate approach of the end of the world"
+    }
+   ]
+  },
+  {
+   "id": "event:feast-of-corpus-christi",
+   "tradition": "christian",
+   "title": "The feast of Corpus Christi",
+   "startYear": 1264,
+   "endYear": 1264,
+   "dating": "recorded",
+   "place": "Orvieto, Italy",
+   "description": "A new feast in honor of the Eucharist.",
+   "detail": "Pope Urban IV approved it for the whole Western church. Thomas Aquinas wrote hymns for it.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "In 1264 at the request of Urban IV., he prepared the office for the festival of Corpus Christi, in which were incorporated the Pange lingua, Lauda Sion, and other hymns"
+    }
+   ]
+  },
+  {
+   "id": "event:second-council-of-lyon",
+   "tradition": "christian",
+   "title": "Second Council of Lyon",
+   "startYear": 1274,
+   "endYear": 1274,
+   "dating": "recorded",
+   "place": "Lyons",
+   "description": "Envoys from the East agree to a union.",
+   "detail": "The Eastern churches rejected what the envoys had signed. The union did not last.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The only notable attempt at reunion was made at the second council of Lyons, 1274, when a deputation from the East accepted articles of agreement which, however, were rejected by the Eastern churches"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-albert-the-great",
+   "tradition": "christian",
+   "title": "Death of Albert the Great",
+   "startYear": 1280,
+   "endYear": 1280,
+   "dating": "recorded",
+   "place": "Cologne",
+   "description": "A friar who studied nature and Aristotle.",
+   "detail": "He taught Thomas Aquinas. He wrote on plants, animals and minerals as well as theology.",
+   "tags": [
+    "religious",
+    "death",
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "won for him the title, Universal Doctor--doctor universalis. He was far and away the greatest of German scholars and speculators of this era. Albert (1193-1280)"
+    }
+   ]
+  },
+  {
+   "id": "event:first-holy-year",
+   "tradition": "christian",
+   "title": "The first Holy Year in Rome",
+   "startYear": 1300,
+   "endYear": 1300,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Pope Boniface VIII offers a full indulgence.",
+   "detail": "Pilgrims came to Rome in great crowds. Holy Years are now usually held every twenty-five years.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "Boniface VIII. issued the first Bull of the jubilee indulgence to all visitors of St. Peter's in Rome (1300)"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-duns-scotus",
+   "tradition": "christian",
+   "title": "Death of Duns Scotus",
+   "startYear": 1308,
+   "endYear": 1308,
+   "dating": "recorded",
+   "place": "Cologne",
+   "description": "A Franciscan known as the “Subtle Doctor.”",
+   "detail": "He came from Scotland and taught in Oxford and Paris. He defended the belief that Mary was conceived without sin.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Scholasticism had its last great representative in Duns Scotus, d. 1308"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-ramon-llull",
+   "tradition": "christian",
+   "title": "Death of Ramon Llull",
+   "startYear": 1315,
+   "endYear": 1315,
+   "dating": "approximate",
+   "place": "Majorca",
+   "description": "A writer who hoped to win Muslims by argument.",
+   "detail": "He learned Arabic and traveled to North Africa three times. Accounts of his death differ.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "Raymundus Lullus, 1235?-1315, devoted his life to the conversion of Mohammedans"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-dante",
+   "tradition": "christian",
+   "title": "Death of Dante",
+   "startYear": 1321,
+   "endYear": 1321,
+   "dating": "recorded",
+   "place": "Ravenna, Italy",
+   "description": "The poet of the “Divine Comedy.”",
+   "detail": "He had been banished from Florence. His poem travels through hell, purgatory and heaven.",
+   "tags": [
+    "death",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "was in A.D. 1302 banished as a Ghibelline from his native city, and died an exile at Ravenna, in A.D. 1321"
+    }
+   ]
+  },
+  {
+   "id": "event:hesychast-controversy",
+   "tradition": "christian",
+   "title": "The dispute over the prayer of the monks",
+   "startYear": 1341,
+   "endYear": 1351,
+   "dating": "approximate",
+   "place": "Constantinople",
+   "description": "Can people see the light of God?",
+   "detail": "Monks on Mount Athos practiced silent prayer. Councils in Constantinople sided with their defender, Gregory Palamas.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "The Hesychast Controversy, A.D. 1341-1351.--In the monasteries of Mount Athos"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-johannes-tauler",
+   "tradition": "christian",
+   "title": "Death of Johannes Tauler",
+   "startYear": 1361,
+   "endYear": 1361,
+   "dating": "recorded",
+   "place": "Strasbourg",
+   "description": "A Dominican who preached the inner life.",
+   "detail": "He preached in German to ordinary people. Luther later read his sermons with care.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "John Tauler, called doctor illuminatus, was born in Strassburg about 1300, and died there, 1361"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-catherine-of-siena",
+   "tradition": "christian",
+   "title": "Death of Catherine of Siena",
+   "startYear": 1380,
+   "endYear": 1380,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "She urged the pope to leave Avignon.",
+   "detail": "She wrote letters to rulers and popes. She died at thirty-three.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "One of their most distinguished members was St. Catharine of Siena, who died in A.D. 1380, in her thirty-third year"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-geert-groote",
+   "tradition": "christian",
+   "title": "Death of Geert Groote",
+   "startYear": 1384,
+   "endYear": 1384,
+   "dating": "recorded",
+   "place": "Deventer, Netherlands",
+   "description": "His followers live and work in common.",
+   "detail": "The Brothers of the Common Life copied books and taught. Thomas à Kempis came from this movement.",
+   "tags": [
+    "religious",
+    "death",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Gerrit Groote, d. 1384, and Thomas à Kempis, d. 1471"
+    },
+    {
+     "source": "schaff-6",
+     "text": "The Brothers of the Common Life, the companions and followers of Groote"
+    }
+   ]
+  },
+  {
+   "id": "event:lithuania-is-baptized",
+   "tradition": "christian",
+   "title": "Lithuania accepts Christianity",
+   "startYear": 1386,
+   "endYear": 1386,
+   "dating": "approximate",
+   "place": "Lithuania",
+   "description": "Its ruler marries the queen of Poland.",
+   "detail": "Jogaila was baptized to marry Queen Jadwiga. Lithuania was among the last lands in Europe to become Christian.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "made at last an end to heathenism in Lithuania in A.D. 1386"
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-pisa",
+   "tradition": "christian",
+   "title": "The Council of Pisa",
+   "startYear": 1409,
+   "endYear": 1409,
+   "dating": "recorded",
+   "place": "Pisa, Italy",
+   "description": "A third pope is elected.",
+   "detail": "The council removed both rival popes, but neither gave way. The split ended at the Council of Constance.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "An œcumenical council at Pisa, in A.D. 1409, dominated mainly by the influence of Gerson (§ 118, 4), who maintained that the authority of the councils is superior to that of the pope, made short work with both contesting popes, whom it pronounced contumacious and deposed"
+    }
+   ]
+  },
+  {
+   "id": "event:jerome-of-prague-is-burned",
+   "tradition": "christian",
+   "title": "Jerome of Prague is burned",
+   "startYear": 1416,
+   "endYear": 1416,
+   "dating": "recorded",
+   "place": "Constance",
+   "description": "A friend of Jan Hus dies the same way.",
+   "detail": "He first took back his views under pressure. Then he stood by them before the council.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "on May 30, 1416, his friend Jerome of Prag was condemned by the council and also suffered at the stake"
+    }
+   ]
+  },
+  {
+   "id": "event:four-articles-of-prague",
+   "tradition": "christian",
+   "title": "The Four Articles of Prague",
+   "startYear": 1420,
+   "endYear": 1420,
+   "dating": "recorded",
+   "place": "Prague",
+   "description": "What the followers of Hus ask for.",
+   "detail": "They wanted free preaching and the cup for all at communion. They also wanted poor clergy and equal punishment for serious sins.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "in 1420, the four so-called Prag articles were adopted"
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-basel",
+   "tradition": "christian",
+   "title": "The Council of Basel",
+   "startYear": 1431,
+   "endYear": 1449,
+   "dating": "approximate",
+   "place": "Basel",
+   "description": "A long contest between council and pope.",
+   "detail": "It made terms with the Hussites. Pope Eugene IV moved the council to Italy, but part of it stayed in Basel until 1449.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "look after the Hussite controversy in the Basel Council, A.D. 1431-1449"
+    }
+   ]
+  },
+  {
+   "id": "event:bohemian-brethren",
+   "tradition": "christian",
+   "title": "The Bohemian Brethren choose their own priests",
+   "startYear": 1467,
+   "endYear": 1467,
+   "dating": "recorded",
+   "place": "Bohemia",
+   "description": "A church apart from Rome before Luther.",
+   "detail": "They chose three men by lot. The Moravian Church traces its roots to them.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "In A.D. 1467 the most distinguished of the Bohemian and Moravian Brethren met in a Bohemian village"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-thomas-a-kempis",
+   "tradition": "christian",
+   "title": "Death of Thomas à Kempis",
+   "startYear": 1471,
+   "endYear": 1471,
+   "dating": "recorded",
+   "place": "Zwolle, Netherlands",
+   "description": "He is known for “The Imitation of Christ.”",
+   "detail": "The book asks readers to follow Jesus in humility. It is one of the most printed Christian books after the Bible.",
+   "tags": [
+    "religious",
+    "death",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "died as sub-prior of the convent of St. Agnes, near Zwoll, in A.D. 1471"
+    }
+   ]
+  },
+  {
+   "id": "event:witchcraft-bull",
+   "tradition": "christian",
+   "title": "A papal letter against witchcraft",
+   "startYear": 1484,
+   "endYear": 1484,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "It backs two inquisitors in Germany.",
+   "detail": "Pope Innocent VIII said that witchcraft was spreading. One of the two inquisitors wrote a book that fed later witch trials.",
+   "tags": [
+    "religious",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "after Innocent VIII., on 3rd December, 1484, by his bull Summis desiderantes affectibus, complaining of previous laxity, called attention to the spread of witchcraft in the country, and appointed two inquisitors, Sprenger and Institor"
+    }
+   ]
+  },
+  {
+   "id": "event:new-st-peters-begun",
+   "tradition": "christian",
+   "title": "The new St. Peter’s is begun",
+   "startYear": 1506,
+   "endYear": 1506,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "The work takes over a century.",
+   "detail": "Pope Julius II chose a plan by Bramante. Indulgences sold to pay for it stirred Luther’s protest.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "After a plan of Bramante Julius II., in A.D. 1506, began the magnificent reconstruction of St. Peter’s at Rome"
+    }
+   ]
+  },
+  {
+   "id": "event:fifth-lateran-council",
+   "tradition": "christian",
+   "title": "Fifth Lateran Council",
+   "startYear": 1512,
+   "endYear": 1517,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "The last council before the Reformation.",
+   "detail": "Reform was discussed, but little changed. It closed in the year of Luther’s Ninety-five Theses.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "the fifth œcumenical Lateran Council, A.D. 1512-1517, at which however only fifty-three Italian bishops were present"
+    }
+   ]
+  },
+  {
+   "id": "event:leipzig-debate",
+   "tradition": "christian",
+   "title": "Luther debates Eck at Leipzig",
+   "startYear": 1519,
+   "endYear": 1519,
+   "dating": "recorded",
+   "place": "Leipzig",
+   "description": "Luther says that councils can be wrong.",
+   "detail": "Johann Eck pressed him on the views of Jan Hus. The debate made the break with Rome wider.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "The Leipzig Disputation, A.D. 1519.--John Eck of Ingolstadt"
+    }
+   ]
+  },
+  {
+   "id": "event:luther-burns-the-popes-letter",
+   "tradition": "christian",
+   "title": "Luther burns the pope’s letter",
+   "startYear": 1520,
+   "endYear": 1520,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "The letter had threatened to expel him.",
+   "detail": "He burned books of church law with it. Pope Leo X expelled him from the church in January 1521.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "which Luther in A.D. 1520 burned along with the papal bull and decretals"
+    }
+   ]
+  },
+  {
+   "id": "event:first-lutheran-martyrs",
+   "tradition": "christian",
+   "title": "Two monks are burned in Brussels",
+   "startYear": 1523,
+   "endYear": 1523,
+   "dating": "recorded",
+   "place": "Brussels",
+   "description": "The first Lutherans put to death.",
+   "detail": "Hendrik Vos and Johann Esch were Augustinians from Antwerp. Luther wrote a hymn about them.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "In 1523 two Augustinian monks, Henry Voes and John Esch, were publicly burnt, as adherents of Luther, at the, stake in Brussels"
+    }
+   ]
+  },
+  {
+   "id": "event:luther-marries",
+   "tradition": "christian",
+   "title": "Luther marries Katharina von Bora",
+   "startYear": 1525,
+   "endYear": 1525,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "A former monk and a former nun.",
+   "detail": "They raised six children and opened their home to students. Their marriage became a model for Protestant pastors.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "on 13th June, A.D. 1525, married Catherine Bora, of the convent of Nimptschen"
+    }
+   ]
+  },
+  {
+   "id": "event:bern-joins-the-reformation",
+   "tradition": "christian",
+   "title": "Bern joins the Reformation",
+   "startYear": 1528,
+   "endYear": 1528,
+   "dating": "recorded",
+   "place": "Bern, Switzerland",
+   "description": "A public debate decides the matter.",
+   "detail": "Zwingli and other reformers took part. Bern later protected the reform in Geneva.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "Thus in A.D. 1528, certainly not without some iconoclastic excesses, the Reformation triumphed"
+    }
+   ]
+  },
+  {
+   "id": "event:schmalkaldic-league",
+   "tradition": "christian",
+   "title": "The Schmalkaldic League",
+   "startYear": 1531,
+   "endYear": 1531,
+   "dating": "recorded",
+   "place": "Schmalkalden, Germany",
+   "description": "Protestant princes and cities join for defense.",
+   "detail": "Saxony and Hesse led the league. The emperor Charles V defeated it in 1547.",
+   "tags": [
+    "religious",
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "forming in A.D. 1531 the Schmalcald League"
+    }
+   ]
+  },
+  {
+   "id": "event:denmark-becomes-lutheran",
+   "tradition": "christian",
+   "title": "Denmark becomes Lutheran",
+   "startYear": 1536,
+   "endYear": 1536,
+   "dating": "recorded",
+   "place": "Copenhagen",
+   "description": "The king removes all the bishops.",
+   "detail": "Christian III had just won a civil war. Norway, which he also ruled, followed.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "In August, A.D. 1536, he had all bishops imprisoned in one day, and at a diet at Copenhagen had them formally deposed"
+    }
+   ]
+  },
+  {
+   "id": "event:menno-simons-leads-anabaptists",
+   "tradition": "christian",
+   "title": "Menno Simons gathers the Anabaptists",
+   "startYear": 1536,
+   "endYear": 1536,
+   "dating": "recorded",
+   "place": "The Netherlands",
+   "description": "A former priest calls for peace.",
+   "detail": "He rejected the violence of Münster. The Mennonites are named after him.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "was the work to which from A.D. 1536 Menno Simons unweariedly applied himself"
+    }
+   ]
+  },
+  {
+   "id": "event:calvin-returns-to-geneva",
+   "tradition": "christian",
+   "title": "Calvin returns to Geneva",
+   "startYear": 1541,
+   "endYear": 1541,
+   "dating": "recorded",
+   "place": "Geneva",
+   "description": "The city asks him back after three years.",
+   "detail": "He set up a council of pastors and elders to watch over conduct. He stayed until his death.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "After long consideration he accepted the call in Sept., A.D. 1541"
+    }
+   ]
+  },
+  {
+   "id": "event:roman-inquisition",
+   "tradition": "christian",
+   "title": "The Roman Inquisition is set up",
+   "startYear": 1542,
+   "endYear": 1542,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "A central court against Protestant ideas.",
+   "detail": "Pope Paul III founded it. It later tried Giordano Bruno and Galileo.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "Paul III. had in A.D. 1542 erected a new tribunal of the Inquisition for the suppression of Protestantism"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-luther",
+   "tradition": "christian",
+   "title": "Death of Martin Luther",
+   "startYear": 1546,
+   "endYear": 1546,
+   "dating": "recorded",
+   "place": "Eisleben, Germany",
+   "description": "He dies in the town where he was born.",
+   "detail": "He had come to settle a quarrel between local counts. His writings had by then changed much of Europe.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "Luther died at Eisleben in his 63rd year on 18th Feb., 1546"
+    }
+   ]
+  },
+  {
+   "id": "event:jesuits-reach-brazil",
+   "tradition": "christian",
+   "title": "Jesuits reach Brazil",
+   "startYear": 1549,
+   "endYear": 1549,
+   "dating": "recorded",
+   "place": "Brazil",
+   "description": "The king of Portugal sends them.",
+   "detail": "Manuel da Nóbrega led the group. They opened schools and mission villages.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "In A.D. 1549 King John III. sent thither a Jesuit mission, with Emanuel Nobreya at its head"
+    }
+   ]
+  },
+  {
+   "id": "event:elizabethan-settlement",
+   "tradition": "christian",
+   "title": "England’s church under Elizabeth",
+   "startYear": 1559,
+   "endYear": 1559,
+   "dating": "recorded",
+   "place": "England",
+   "description": "Parliament passes the Act of Uniformity.",
+   "detail": "It brought back the English prayer book. The queen again stood over the church.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "In A.D. 1559 the Parliament passed the Act of Uniformity, which reasserted the royal supremacy over the national church"
+    }
+   ]
+  },
+  {
+   "id": "event:scottish-reformation",
+   "tradition": "christian",
+   "title": "Scotland turns Protestant",
+   "startYear": 1560,
+   "endYear": 1560,
+   "dating": "recorded",
+   "place": "Scotland",
+   "description": "John Knox leads the reform.",
+   "detail": "Parliament ended the pope’s authority and approved a new confession of faith. The Church of Scotland grew from it.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "The Reformed church got almost exclusive possession of England in A.D. 1562, of Scotland in A.D. 1560"
+    }
+   ]
+  },
+  {
+   "id": "event:heidelberg-catechism",
+   "tradition": "christian",
+   "title": "The Heidelberg Catechism",
+   "startYear": 1563,
+   "endYear": 1563,
+   "dating": "recorded",
+   "place": "Heidelberg",
+   "description": "Questions and answers for teaching the faith.",
+   "detail": "Elector Frederick III had it written for his lands. Reformed churches around the world still use it.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "These are Luther's Little Catechism (1529), the Heidelberg Catechism (1563)"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-calvin",
+   "tradition": "christian",
+   "title": "Death of John Calvin",
+   "startYear": 1564,
+   "endYear": 1564,
+   "dating": "recorded",
+   "place": "Geneva",
+   "description": "He had taught there for more than twenty years.",
+   "detail": "Students from many countries carried his ideas home. He asked for a grave without a marker.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "died of asthma, May 20 [27], 1564, at Geneva, where he had taught for twenty-three years"
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-lepanto",
+   "tradition": "christian",
+   "title": "Battle of Lepanto",
+   "startYear": 1571,
+   "endYear": 1571,
+   "dating": "recorded",
+   "place": "Gulf of Patras",
+   "description": "A Christian fleet defeats the Ottomans.",
+   "detail": "Spain, Venice and the pope had joined forces. The Ottomans soon rebuilt their fleet.",
+   "tags": [
+    "military & conflict",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "in league with Spain and Venice gained a brilliant naval victory over the Turks at Lepanto in A.D. 1571"
+    }
+   ]
+  },
+  {
+   "id": "event:book-of-concord",
+   "tradition": "christian",
+   "title": "The Book of Concord",
+   "startYear": 1580,
+   "endYear": 1580,
+   "dating": "recorded",
+   "place": "Germany",
+   "description": "Lutherans gather their statements of faith.",
+   "detail": "It holds the Augsburg Confession and Luther’s catechisms. Many Lutheran churches still use it.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "or 1580 (when the \"Book of Concord\" was published and enforced)"
+    }
+   ]
+  },
+  {
+   "id": "event:gregorian-calendar",
+   "tradition": "christian",
+   "title": "The Gregorian calendar",
+   "startYear": 1582,
+   "endYear": 1582,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Ten days are dropped to fix the date of Easter.",
+   "detail": "Pope Gregory XIII ordered the change. Protestant and Orthodox lands took it up later, or not at all for church feasts.",
+   "tags": [
+    "religious",
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "carried out in A.D. 1582 the calendar reform that had been already moved for at the Tridentine Council. The new or Gregorian Calendar, which passed over at a bound ten days"
+    }
+   ]
+  },
+  {
+   "id": "event:patriarchate-of-moscow",
+   "tradition": "christian",
+   "title": "Moscow gets its own patriarch",
+   "startYear": 1589,
+   "endYear": 1589,
+   "dating": "recorded",
+   "place": "Moscow",
+   "description": "The Russian church stands on its own.",
+   "detail": "Patriarch Jeremiah II of Constantinople took part himself. Job became the first patriarch.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-1",
+     "text": "in A.D. 1589, the patriarch Jeremiah II. (§ 139, 26), on the occasion of his being personally present at Moscow voluntarily declared the Russian church independent of him"
+    }
+   ]
+  },
+  {
+   "id": "event:uppsala-assembly",
+   "tradition": "christian",
+   "title": "Sweden settles on the Lutheran faith",
+   "startYear": 1593,
+   "endYear": 1593,
+   "dating": "recorded",
+   "place": "Uppsala, Sweden",
+   "description": "An assembly adopts the Augsburg Confession.",
+   "detail": "King Sigismund was a Catholic. The nobles and clergy met before he came to be crowned.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "called together the nobles at Upsala in A.D. 1593, when the Latin mass-book introduced by John was forbidden, and the acknowledgment of the Augsburg Confession was renewed"
+    }
+   ]
+  },
+  {
+   "id": "event:union-of-brest",
+   "tradition": "christian",
+   "title": "The Union of Brest",
+   "startYear": 1596,
+   "endYear": 1596,
+   "dating": "recorded",
+   "place": "Brest, Belarus",
+   "description": "Eastern Christians in Poland join with Rome.",
+   "detail": "They kept their own worship and married priests. The Ukrainian Greek Catholic Church grew from this union.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "obtained ecclesiastical sanction at the Council of Brest, in A.D. 1596"
+    }
+   ]
+  }
+ ]
+}

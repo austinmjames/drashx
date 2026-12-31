@@ -1,0 +1,1214 @@
+{
+ "sources": {
+  "smith-1922": {
+   "title": "Essentials in Church History",
+   "author": "Joseph Fielding Smith",
+   "year": 1922,
+   "url": "https://www.gutenberg.org/ebooks/45054",
+   "license": "Public domain in the United States",
+   "standpoint": "Official history written for the Church of Jesus Christ of Latter-day Saints"
+  },
+  "linn-1902": {
+   "title": "The Story of the Mormons",
+   "author": "William Alexander Linn",
+   "year": 1902,
+   "url": "https://www.gutenberg.org/ebooks/2443",
+   "license": "Public domain in the United States",
+   "standpoint": "Critical history by an outside journalist"
+  }
+ },
+ "events": [
+  {
+   "id": "event:lds-ohio-gathering",
+   "tradition": "latter-day-saint",
+   "title": "The church moves to Ohio",
+   "startYear": 1831,
+   "endYear": 1831,
+   "dating": "recorded",
+   "place": "Kirtland, Ohio",
+   "description": "A revelation tells the New York members to go west.",
+   "detail": "A mission to Native peoples had found many converts near Kirtland. The town was the church’s center for about seven years.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "In January, 1831, a conference was held in Fayette. Ordinary business was transacted and a revelation given in which the Lord made known the reason for the removal of the Church to the West"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-first-conference-in-missouri",
+   "tradition": "latter-day-saint",
+   "title": "First conference in Missouri",
+   "startYear": 1831,
+   "endYear": 1831,
+   "dating": "recorded",
+   "place": "Independence, Missouri",
+   "description": "Joseph Smith names the place as Zion.",
+   "detail": "He and others dedicated a site for a temple near the court house. The temple he planned there has not been built.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "On the 4th day of August (1831) the first conference in that land was held at the home of Joshua Lewis, in Kaw township"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-tar-and-feathers",
+   "tradition": "latter-day-saint",
+   "title": "A mob attacks Joseph Smith and Sidney Rigdon",
+   "startYear": 1832,
+   "endYear": 1832,
+   "dating": "recorded",
+   "place": "Hiram, Ohio",
+   "description": "They are covered with tar and feathers.",
+   "detail": "Smith was staying at the Johnson farm. Feelings against the new church had been growing.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "linn-1902",
+     "text": "were followed by the tarring and feathering of Smith and Rigdon on the night of Saturday, March 25, 1832"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-evening-and-morning-star",
+   "tradition": "latter-day-saint",
+   "title": "The church’s first newspaper",
+   "startYear": 1832,
+   "endYear": 1832,
+   "dating": "recorded",
+   "place": "Independence, Missouri",
+   "description": "“The Evening and the Morning Star” begins.",
+   "detail": "A mob destroyed the press the next summer. The paper started again in Kirtland.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "The first number of the Star was issued in June, 1832, and the last in July, 1833, the month the press was destroyed by the mob"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-word-of-wisdom",
+   "tradition": "latter-day-saint",
+   "title": "The Word of Wisdom",
+   "startYear": 1833,
+   "endYear": 1833,
+   "dating": "recorded",
+   "place": "Kirtland, Ohio",
+   "description": "A revelation about food and drink.",
+   "detail": "It speaks against wine, strong drink, tobacco and hot drinks. Latter-day Saints still follow it as a health law.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "In February, 1833, the Lord gave to Joseph Smith the \"Word of Wisdom\" (Doc. and Cov. Sec. 89)"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-first-high-council",
+   "tradition": "latter-day-saint",
+   "title": "The first high council",
+   "startYear": 1834,
+   "endYear": 1834,
+   "dating": "recorded",
+   "place": "Kirtland, Ohio",
+   "description": "Twelve men help to decide church matters.",
+   "detail": "It met in Joseph Smith’s home. Each stake of the church still has a high council.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "The first high council in this dispensation was organized at the home of Joseph Smith in Kirtland, February 17, 1834"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-twelve-apostles-chosen",
+   "tradition": "latter-day-saint",
+   "title": "Twelve apostles are chosen",
+   "startYear": 1835,
+   "endYear": 1835,
+   "dating": "recorded",
+   "place": "Kirtland, Ohio",
+   "description": "Brigham Young is among them.",
+   "detail": "The Three Witnesses of the Book of Mormon made the choice. The Twelve were first sent out to preach.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "Twelve Apostles Chosen On the 14th of February, 1835, Brigham Young and his brother Joseph came to the house of President Joseph Smith"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-seventy-organized",
+   "tradition": "latter-day-saint",
+   "title": "The Seventy are organized",
+   "startYear": 1835,
+   "endYear": 1835,
+   "dating": "recorded",
+   "place": "Kirtland, Ohio",
+   "description": "A group set apart for missionary work.",
+   "detail": "Its first members had marched with Zion’s Camp. The church still has leaders with this name.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "On the 28th of February, 1835, another meeting was called and selection was made from those who went to Missouri in Zion's Camp to create the first quorum of seventy"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-papyrus-in-kirtland",
+   "tradition": "latter-day-saint",
+   "title": "Egyptian mummies and papyrus come to Kirtland",
+   "startYear": 1835,
+   "endYear": 1835,
+   "dating": "recorded",
+   "place": "Kirtland, Ohio",
+   "description": "A traveling showman sells them to church members.",
+   "detail": "Joseph Smith said that the Book of Abraham came from the papyrus. Egyptologists read the surviving pieces as funeral texts.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "On the 3rd of July, 1835, Michael H. Chandler, came to Kirtland exhibiting four mummies and some rolls of papyrus"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-kirtland-bank",
+   "tradition": "latter-day-saint",
+   "title": "The Kirtland bank fails",
+   "startYear": 1837,
+   "endYear": 1837,
+   "dating": "recorded",
+   "place": "Kirtland, Ohio",
+   "description": "Many members lose their money.",
+   "detail": "The state had refused it a charter. The failure led some to leave the church.",
+   "tags": [
+    "economic & trade",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "linn-1902",
+     "text": "the members of the Safety Society met on January 2, 1837, and reorganized under the name of the \"Kirtland Society Anti-banking Company,\""
+    }
+   ]
+  },
+  {
+   "id": "event:lds-gallatin-election",
+   "tradition": "latter-day-saint",
+   "title": "A fight at the Gallatin election",
+   "startYear": 1838,
+   "endYear": 1838,
+   "dating": "recorded",
+   "place": "Gallatin, Missouri",
+   "description": "Trouble in Missouri turns into open conflict.",
+   "detail": "Local men tried to stop Latter-day Saints from voting. Both sides then gathered armed groups.",
+   "tags": [
+    "religious",
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "At the election held at Gallatin, Daviess County, Missouri, August 6, 1838, hostilities between the Missourians and the \"Mormons\" broke out"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-letters-from-liberty-jail",
+   "tradition": "latter-day-saint",
+   "title": "Letters from Liberty Jail",
+   "startYear": 1839,
+   "endYear": 1839,
+   "dating": "recorded",
+   "place": "Liberty, Missouri",
+   "description": "Joseph Smith writes from prison.",
+   "detail": "He spent the winter there while the Saints were driven from Missouri. Parts of his letters are now in the Doctrine and Covenants.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "On March 25, 1839, an epistle of special import was written from the prison to the Saints scattered abroad"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-petition-to-washington",
+   "tradition": "latter-day-saint",
+   "title": "Joseph Smith goes to Washington",
+   "startYear": 1839,
+   "endYear": 1839,
+   "dating": "recorded",
+   "place": "Washington, D.C.",
+   "description": "He asks for help over the losses in Missouri.",
+   "detail": "He met President Van Buren. Congress said that the matter belonged to Missouri.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "the Prophet and Judge Higbee arrived in Washington, November 28, 1839"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-millennial-star",
+   "tradition": "latter-day-saint",
+   "title": "A church conference in England starts a paper",
+   "startYear": 1840,
+   "endYear": 1840,
+   "dating": "recorded",
+   "place": "Preston, England",
+   "description": "“The Millennial Star” was printed for 130 years.",
+   "detail": "By then the church had 34 branches in Britain. Many of the members soon sailed for America.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "A general conference of all the Saints in the British Isles was held in Preston the following day, April 15, 1840"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-baptism-for-the-dead",
+   "tradition": "latter-day-saint",
+   "title": "Baptism for the dead is taught",
+   "startYear": 1840,
+   "endYear": 1840,
+   "dating": "recorded",
+   "place": "Nauvoo, Illinois",
+   "description": "Joseph Smith speaks of it at a funeral.",
+   "detail": "Latter-day Saints believe that the dead may accept or refuse a baptism done for them. It is now done only in temples.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "The doctrine of baptism for the dead was first made known to the Saints in a discourse by the Prophet at the funeral of Elder Seymour Brunson, August 10, 1840"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-nauvoo-temple-begun",
+   "tradition": "latter-day-saint",
+   "title": "Nauvoo Temple is begun",
+   "startYear": 1841,
+   "endYear": 1841,
+   "dating": "recorded",
+   "place": "Nauvoo, Illinois",
+   "description": "The corner stones are laid.",
+   "detail": "The city’s militia took part in the ceremony. It was the church’s second temple.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "April 6, 1841, which was the eleventh anniversary of the organization of the Church, the corner stones of the Nauvoo Temple were laid"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-wentworth-letter",
+   "tradition": "latter-day-saint",
+   "title": "The Wentworth letter",
+   "startYear": 1842,
+   "endYear": 1842,
+   "dating": "recorded",
+   "place": "Nauvoo, Illinois",
+   "description": "A short history for a Chicago editor.",
+   "detail": "It ends with thirteen statements of belief. They are now called the Articles of Faith.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "At the request of Mr. John Wentworth, editor of the Chicago Democrat, the Prophet prepared an article for publication giving a brief history of the Church. This history was published in the Times and Seasons, March 1, 1842"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-smith-runs-for-president",
+   "tradition": "latter-day-saint",
+   "title": "Joseph Smith runs for president",
+   "startYear": 1844,
+   "endYear": 1844,
+   "dating": "recorded",
+   "place": "Nauvoo, Illinois",
+   "description": "A convention in Nauvoo names him.",
+   "detail": "He had asked the other candidates how they would treat the Saints. He was killed before the election.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "at a political convention held in Nauvoo, January 29, 1844, Joseph Smith was nominated as a candidate for the presidency of the United States"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-nauvoo-expositor",
+   "tradition": "latter-day-saint",
+   "title": "The Nauvoo Expositor",
+   "startYear": 1844,
+   "endYear": 1844,
+   "dating": "recorded",
+   "place": "Nauvoo, Illinois",
+   "description": "Former members print one issue of a newspaper.",
+   "detail": "It attacked Joseph Smith over plural marriage and power. The city council had the press destroyed, and he was arrested.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "The first and only number of the Expositor appeared June 7, 1844"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-twelve-lead-the-church",
+   "tradition": "latter-day-saint",
+   "title": "Who will lead after Joseph Smith?",
+   "startYear": 1844,
+   "endYear": 1844,
+   "dating": "recorded",
+   "place": "Nauvoo, Illinois",
+   "description": "A meeting accepts the Twelve Apostles.",
+   "detail": "Sidney Rigdon offered to be guardian of the church. Brigham Young spoke for the Twelve, and other groups later went their own way.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "Thursday, August 8, 1844, the special meeting called by William Marks in behalf of Sidney Rigdon was held at 10 o'clock"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-ship-brooklyn",
+   "tradition": "latter-day-saint",
+   "title": "The Brooklyn sails for California",
+   "startYear": 1846,
+   "endYear": 1846,
+   "dating": "recorded",
+   "place": "New York",
+   "description": "Latter-day Saints go west by sea.",
+   "detail": "They sailed around South America and reached San Francisco Bay that summer. Samuel Brannan led them.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "linn-1902",
+     "text": "Brannan chartered the Brooklyn, a ship of 450 tons, and on February 4, 1846, she sailed with 70 men, 68 women, and 100 children"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-nauvoo-temple-dedicated",
+   "tradition": "latter-day-saint",
+   "title": "Nauvoo Temple is dedicated",
+   "startYear": 1846,
+   "endYear": 1846,
+   "dating": "recorded",
+   "place": "Nauvoo, Illinois",
+   "description": "Most of the people have already left.",
+   "detail": "Members had worked day and night to receive their temple rites before leaving. The building burned two years later.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "May 1, 1846, after the majority of the people had departed from the city, the temple was publicly dedicated in the presence of about three hundred persons"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-mormon-battalion",
+   "tradition": "latter-day-saint",
+   "title": "The Mormon Battalion",
+   "startYear": 1846,
+   "endYear": 1846,
+   "dating": "recorded",
+   "place": "Fort Leavenworth, Kansas",
+   "description": "About 500 men join the army in the war with Mexico.",
+   "detail": "Most of them marched to California and never fought a battle. Their pay helped the Saints move west.",
+   "tags": [
+    "military & conflict",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "the entire body arrived at their destination August 1, 1846, numbering at the time five hundred and forty-nine men"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-crickets-and-gulls",
+   "tradition": "latter-day-saint",
+   "title": "Crickets and gulls",
+   "startYear": 1848,
+   "endYear": 1848,
+   "dating": "recorded",
+   "place": "Salt Lake Valley, Utah",
+   "description": "Insects eat the first crops.",
+   "detail": "Members tell how gulls came and ate the crickets. The critic Linn noted that gulls were common there every summer.",
+   "tags": [
+    "religious",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "Myriads of crickets came down the mountain sides into the valley"
+    },
+    {
+     "source": "linn-1902",
+     "text": "the white gulls dot the fields between Salt Lake City and Ogden in 1901 just as they did in the summer of 1848"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-state-of-deseret",
+   "tradition": "latter-day-saint",
+   "title": "The State of Deseret",
+   "startYear": 1849,
+   "endYear": 1849,
+   "dating": "recorded",
+   "place": "Salt Lake City",
+   "description": "The settlers ask to join the United States.",
+   "detail": "They wrote a constitution and set up a government. Congress made a smaller Utah Territory instead.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "were invited to assemble at Great Salt Lake City, March 5, 1849. On that date a convention was held, and Congress was petitioned to organize the Territory of Deseret"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-perpetual-emigrating-fund",
+   "tradition": "latter-day-saint",
+   "title": "A fund to bring the poor to Utah",
+   "startYear": 1849,
+   "endYear": 1849,
+   "dating": "recorded",
+   "place": "Salt Lake City",
+   "description": "Travelers pay the money back later.",
+   "detail": "It helped thousands of people from Britain and Scandinavia. The government closed it in 1887.",
+   "tags": [
+    "economic & trade",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "The Perpetual Emigration Fund Business of great importance was considered at the October general conference of the Church in 1849"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-first-sunday-school-in-utah",
+   "tradition": "latter-day-saint",
+   "title": "The first Sunday school in Utah",
+   "startYear": 1849,
+   "endYear": 1849,
+   "dating": "recorded",
+   "place": "Salt Lake City",
+   "description": "Richard Ballantyne teaches children in his home.",
+   "detail": "He built a room for it himself. The Sunday school later spread through the whole church.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "on Sunday, December 9, 1849, the first Sunday School in the Rocky Mountains was held at his home"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-university-of-deseret",
+   "tradition": "latter-day-saint",
+   "title": "A university in the desert",
+   "startYear": 1850,
+   "endYear": 1850,
+   "dating": "recorded",
+   "place": "Salt Lake City",
+   "description": "It is now the University of Utah.",
+   "detail": "The settlers founded it less than three years after they arrived. It had to close for years for lack of money.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "In February 1850, the legislature of the provisional government chartered the University of Deseret (now the University of Utah)"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-utah-territory",
+   "tradition": "latter-day-saint",
+   "title": "Utah becomes a territory",
+   "startYear": 1850,
+   "endYear": 1850,
+   "dating": "recorded",
+   "place": "Utah",
+   "description": "Brigham Young is its first governor.",
+   "detail": "Congress did not use the name “Deseret” that the settlers wanted. Some officials sent from the East soon quarreled with church leaders.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "In September 1850, Congress passed a bill for the organization of the territory of Utah"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-mission-to-hawaii",
+   "tradition": "latter-day-saint",
+   "title": "Missionaries reach Hawaii",
+   "startYear": 1850,
+   "endYear": 1850,
+   "dating": "recorded",
+   "place": "Hawaii",
+   "description": "George Q. Cannon learns the language.",
+   "detail": "He taught the islanders and translated the Book of Mormon into Hawaiian. Thousands joined the church.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "The mission in the Hawaiian Islands was opened in 1850 by George Q. Cannon and others, and thousands of the natives received the Gospel"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-san-bernardino",
+   "tradition": "latter-day-saint",
+   "title": "San Bernardino is founded",
+   "startYear": 1851,
+   "endYear": 1851,
+   "dating": "recorded",
+   "place": "San Bernardino, California",
+   "description": "About 500 Latter-day Saints settle in California.",
+   "detail": "Amasa Lyman and Charles Rich led them. Brigham Young called them back to Utah a few years later.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "At a much earlier date (1851), Elders Amasa M. Lyman and Charles C. Rich, with about five hundred souls from Utah, journeyed to southern California"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-plural-marriage-announced",
+   "tradition": "latter-day-saint",
+   "title": "Plural marriage is taught in public",
+   "startYear": 1852,
+   "endYear": 1852,
+   "dating": "recorded",
+   "place": "Salt Lake City",
+   "description": "Until then it had been kept quiet.",
+   "detail": "The announcement was made at a church conference. It set off decades of conflict with the government.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "linn-1902",
+     "text": "At the conference in Salt Lake City on August 28, 1852, at which the first public announcement of the revelation was made"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-salt-lake-temple-begun",
+   "tradition": "latter-day-saint",
+   "title": "Salt Lake Temple is begun",
+   "startYear": 1853,
+   "endYear": 1853,
+   "dating": "recorded",
+   "place": "Salt Lake City",
+   "description": "It takes forty years to build.",
+   "detail": "Its walls are of granite from a nearby canyon. It was dedicated in 1893.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "In February, 1853, ground was broken for the foundation of the Salt Lake Temple. Wednesday, April 6, the corner stones were laid"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-parley-pratt-killed",
+   "tradition": "latter-day-saint",
+   "title": "Parley P. Pratt is killed",
+   "startYear": 1857,
+   "endYear": 1857,
+   "dating": "recorded",
+   "place": "Arkansas",
+   "description": "An early apostle and writer.",
+   "detail": "The estranged husband of a woman Pratt had married killed him. Pratt’s hymns and autobiography are still in print.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "The Assassination of Parley P. Pratt Another death, occurring May 13, 1857"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-army-enters-salt-lake",
+   "tradition": "latter-day-saint",
+   "title": "The army marches through Salt Lake City",
+   "startYear": 1858,
+   "endYear": 1858,
+   "dating": "recorded",
+   "place": "Salt Lake City",
+   "description": "The conflict with Washington ends without a battle.",
+   "detail": "The people had left the city and were ready to burn it. A new governor had already taken office.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "June 26, 1858, the army under command of General Johnston, entered the Salt Lake Valley through Emigration Canyon"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-morrill-act",
+   "tradition": "latter-day-saint",
+   "title": "A law against plural marriage",
+   "startYear": 1862,
+   "endYear": 1862,
+   "dating": "recorded",
+   "place": "United States",
+   "description": "President Lincoln signs it.",
+   "detail": "It was not enforced for years. Later laws made the penalties much heavier.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "was signed by President Lincoln, July 8, 1862. It defined plural marriage as bigamy"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-tabernacle-completed",
+   "tradition": "latter-day-saint",
+   "title": "The Salt Lake Tabernacle",
+   "startYear": 1867,
+   "endYear": 1867,
+   "dating": "recorded",
+   "place": "Salt Lake City",
+   "description": "A hall with a great domed roof.",
+   "detail": "The roof stands without pillars inside. The Tabernacle Choir is named after the building.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "In 1867 the Salt Lake Tabernacle which was begun in 1863, was completed"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-zcmi-opens",
+   "tradition": "latter-day-saint",
+   "title": "A store owned by the members",
+   "startYear": 1869,
+   "endYear": 1869,
+   "dating": "recorded",
+   "place": "Salt Lake City",
+   "description": "Zion’s Co-operative Mercantile Institution opens.",
+   "detail": "Church leaders wanted trade to stay in local hands. Shops across Utah joined it.",
+   "tags": [
+    "economic & trade",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "known as Zion's Co-operative Mercantile Institution, opened its doors for business in 1869"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-railroad-reaches-salt-lake",
+   "tradition": "latter-day-saint",
+   "title": "The railroad reaches Salt Lake City",
+   "startYear": 1870,
+   "endYear": 1870,
+   "dating": "recorded",
+   "place": "Salt Lake City",
+   "description": "Church members build the last stretch.",
+   "detail": "It joined the main line at Ogden. New arrivals no longer crossed the plains by wagon.",
+   "tags": [
+    "economic & trade",
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "the last spike on this road between Salt Lake City and Ogden was driven January 10, 1870"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-young-mens-association",
+   "tradition": "latter-day-saint",
+   "title": "A society for young men",
+   "startYear": 1875,
+   "endYear": 1875,
+   "dating": "recorded",
+   "place": "Salt Lake City",
+   "description": "Meetings for study, speech and music.",
+   "detail": "Junius Wells began it at Brigham Young’s request. A society for young women already existed.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "were begun in the year 1875, the first organization having been effected in the Thirteenth ward, Salt Lake City, on the 10th day of June, that year, by Junius F. Wells"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-st-george-temple",
+   "tradition": "latter-day-saint",
+   "title": "St. George Temple is dedicated",
+   "startYear": 1877,
+   "endYear": 1877,
+   "dating": "recorded",
+   "place": "St. George, Utah",
+   "description": "The first temple finished in Utah.",
+   "detail": "Brigham Young was there, a few months before his death. It is still in use.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "The forty-seventh general conference of the Church was held in the St. George Temple in April, 1877"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-primary-association",
+   "tradition": "latter-day-saint",
+   "title": "The Primary for children",
+   "startYear": 1878,
+   "endYear": 1878,
+   "dating": "recorded",
+   "place": "Farmington, Utah",
+   "description": "Aurelia Rogers starts weekly classes.",
+   "detail": "She worried about how the boys of the town behaved. The Primary is now held in congregations around the world.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "the first meeting was held on the 25th day of August, 1878"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-jubilee-year",
+   "tradition": "latter-day-saint",
+   "title": "The church’s jubilee year",
+   "startYear": 1880,
+   "endYear": 1880,
+   "dating": "recorded",
+   "place": "Salt Lake City",
+   "description": "Fifty years after its beginning.",
+   "detail": "Leaders canceled debts that the poor owed to the emigration fund. They also gave out cattle and sheep.",
+   "tags": [
+    "religious",
+    "economic & trade"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "April 6, 1880, was just fifty years from the day of the organization of the Church"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-john-taylor-sustained",
+   "tradition": "latter-day-saint",
+   "title": "John Taylor becomes president",
+   "startYear": 1880,
+   "endYear": 1880,
+   "dating": "recorded",
+   "place": "Salt Lake City",
+   "description": "He had been wounded when Joseph Smith was killed.",
+   "detail": "The Twelve had led the church for three years since Brigham Young’s death. Taylor was born in England.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "sustained as President of the Church Oct. 10, 1880; died July 25, 1887, at Kaysville, Utah"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-edmunds-act",
+   "tradition": "latter-day-saint",
+   "title": "The Edmunds Act",
+   "startYear": 1882,
+   "endYear": 1882,
+   "dating": "recorded",
+   "place": "United States",
+   "description": "Living in plural marriage becomes a crime.",
+   "detail": "Men in plural marriages could not vote or hold office. More than a thousand went to prison over the next years.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "The result of all this agitation was the passing of a law in March, 1882, by Congress, amending the law of 1862. It was known as the Edmunds Law"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-logan-temple",
+   "tradition": "latter-day-saint",
+   "title": "Logan Temple is dedicated",
+   "startYear": 1884,
+   "endYear": 1884,
+   "dating": "recorded",
+   "place": "Logan, Utah",
+   "description": "The second temple finished in Utah.",
+   "detail": "Local members gave most of the labor. The work took about seven years.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "was dedicated May 17, 1884, under the direction of President John Taylor"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-edmunds-tucker-act",
+   "tradition": "latter-day-saint",
+   "title": "The government moves to seize church property",
+   "startYear": 1887,
+   "endYear": 1887,
+   "dating": "recorded",
+   "place": "United States",
+   "description": "The Edmunds–Tucker Act becomes law.",
+   "detail": "It ended the church as a legal body and took the vote from Utah’s women. It pushed leaders toward the Manifesto of 1890.",
+   "tags": [
+    "law",
+    "political",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "In March, 1887, Congress passed a supplemental act known as the Edmunds-Tucker Law"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-death-of-john-taylor",
+   "tradition": "latter-day-saint",
+   "title": "Death of John Taylor",
+   "startYear": 1887,
+   "endYear": 1887,
+   "dating": "recorded",
+   "place": "Kaysville, Utah",
+   "description": "He dies while hiding from arrest.",
+   "detail": "He had been out of public view for more than two years. Wilford Woodruff led the church after him.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "He died in exile July 25, 1887, at the home of Thomas F. Roueche, at Kaysville"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-manti-temple",
+   "tradition": "latter-day-saint",
+   "title": "Manti Temple is dedicated",
+   "startYear": 1888,
+   "endYear": 1888,
+   "dating": "recorded",
+   "place": "Manti, Utah",
+   "description": "A temple on a hill above the town.",
+   "detail": "It was built of local cream-colored stone. It was the third temple finished in Utah.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "The temple at Manti, Sanpete County, was dedicated May 21, 1888"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-choir-in-chicago",
+   "tradition": "latter-day-saint",
+   "title": "The choir sings at the World’s Fair",
+   "startYear": 1893,
+   "endYear": 1893,
+   "dating": "recorded",
+   "place": "Chicago, Illinois",
+   "description": "It wins second prize.",
+   "detail": "It was one of the choir’s first long trips. Many visitors heard Latter-day Saints for the first time.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "held in Chicago in 1893, the Salt Lake Tabernacle Choir entered the competition"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-genealogical-society",
+   "tradition": "latter-day-saint",
+   "title": "A society for family history",
+   "startYear": 1894,
+   "endYear": 1894,
+   "dating": "recorded",
+   "place": "Salt Lake City",
+   "description": "It grows into the FamilySearch library.",
+   "detail": "Latter-day Saints look for their ancestors so that temple rites can be done for them. Its records are open to everyone.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "The Genealogical Society of Utah was organized at a meeting held in the office of Franklin D. Richards, Church historian, November 13, 1894"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-tithing-sermon",
+   "tradition": "latter-day-saint",
+   "title": "Lorenzo Snow preaches tithing",
+   "startYear": 1899,
+   "endYear": 1899,
+   "dating": "recorded",
+   "place": "St. George, Utah",
+   "description": "The church is deep in debt.",
+   "detail": "He asked members to give a tenth of their income. The debts were paid off by 1907.",
+   "tags": [
+    "religious",
+    "economic & trade"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "This reform was inaugurated in the spring of 1899, while the presidency were visiting the various settlements of the Church in southern Utah"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-mission-to-japan",
+   "tradition": "latter-day-saint",
+   "title": "Missionaries reach Japan",
+   "startYear": 1901,
+   "endYear": 1901,
+   "dating": "recorded",
+   "place": "Yokohama, Japan",
+   "description": "Heber J. Grant leads the first group.",
+   "detail": "Few people joined at first. Alma Taylor stayed for years and translated the Book of Mormon.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "These brethren departed for Japan, July 24, 1901, and arrived in Yokohama, August 12"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-joseph-smith-monument",
+   "tradition": "latter-day-saint",
+   "title": "A monument at Joseph Smith’s birthplace",
+   "startYear": 1905,
+   "endYear": 1905,
+   "dating": "recorded",
+   "place": "Sharon, Vermont",
+   "description": "It is dedicated 100 years after his birth.",
+   "detail": "The granite shaft is thirty-eight and a half feet high. Each foot stands for a year of his life.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "Monday, December 18, 1905, President Joseph F. Smith and about twenty-five others"
+    }
+   ]
+  },
+  {
+   "id": "event:lds-smoot-hearings-end",
+   "tradition": "latter-day-saint",
+   "title": "Senator Smoot keeps his seat",
+   "startYear": 1907,
+   "endYear": 1907,
+   "dating": "recorded",
+   "place": "Washington, D.C.",
+   "description": "The Senate had argued for years about an apostle in office.",
+   "detail": "Reed Smoot was both a senator and an apostle. The church then issued an address to explain itself.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "smith-1922",
+     "text": "At the general conference of the Church in April, 1907, which was held shortly after the settlement of the case against Senator Smoot"
+    }
+   ]
+  }
+ ]
+}
