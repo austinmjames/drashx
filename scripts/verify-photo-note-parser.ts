@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import {parsePhotoNotes,photoNoteCanonicalLabel,PHOTO_NOTE_LIMITS,PHOTO_NOTE_EXTRACTION_PROMPT} from "../lib/photo-note-parser";
-import type {ImportVerse} from "../lib/project-import-csv";
+import {parsePhotoNotes,resolvePhotoNoteReference,photoNotePlaces,photoNoteBodyReasons,photoNoteCanonicalLabel,PHOTO_NOTE_LIMITS,PHOTO_NOTE_EXTRACTION_PROMPT} from "../lib/photo-note-parser";
+import {previewProjectImport,type ImportVerse} from "../lib/project-import-csv";
+import {photoNotesCsv} from "../lib/photo-note-csv";
 const catalog:ImportVerse[]=[
  ...Array.from({length:5},(_,i)=>({book:"Gen",chapter:1,verse:i+1,id:100+i})),
  {book:"Gen",chapter:2,verse:1,id:200},
@@ -43,4 +44,16 @@ assert.deepEqual(parsePhotoNotes("\n".repeat(PHOTO_NOTE_LIMITS.lines),"hebrew",c
 assert.deepEqual(parsePhotoNotes("unanchored\n".repeat(PHOTO_NOTE_LIMITS.rows+1),"hebrew",catalog),{ok:false,error:"too-many-rows"});
 assert.match(PHOTO_NOTE_EXTRACTION_PROMPT,/Do not add commentary/);
 assert.match(PHOTO_NOTE_EXTRACTION_PROMPT,/review the transcription before importing/);
+const fixed=resolvePhotoNoteReference("Gen 1:1-3","hebrew",catalog);
+assert.deepEqual([fixed.canonical?.start.id,fixed.canonical?.end?.id,fixed.reasons],[100,102,[]]);
+assert.deepEqual(photoNotePlaces(fixed).map(place=>place.verse),[1,2,3]);
+assert.equal(resolvePhotoNoteReference("English: Ps 3:1","hebrew",catalog).canonical?.start.id,401,"explicit English numbering");
+for(const wrong of ["","Gen 1:1 — more","Gen 1:1\nGen 1:2","Gen 1","Nowhere 1:1","Gen 9:1","Gen 1:3-1"])assert(resolvePhotoNoteReference(wrong,"hebrew",catalog).reasons.length>0,wrong);
+assert.deepEqual(photoNoteBodyReasons("two\nlines"),[]);assert.deepEqual(photoNoteBodyReasons(" "),["missing-body"]);assert.deepEqual(photoNoteBodyReasons("a [ unclear ] word"),["unresolved-transcription"]);
+assert.equal(photoNotePlaces({reference:null,sourceNumbering:"hebrew"}).length,0);
+const sheet=new TextEncoder().encode(photoNotesCsv([{start:catalog[0],end:catalog[2],body:'=1+1, "quoted"\nsecond line'}]));
+const sheetRows=previewProjectImport(sheet,"commentary","hebrew",catalog);assert.deepEqual(sheetRows.errors,[]);assert.equal(sheetRows.rows[0].body,'=1+1, "quoted"\nsecond line');assert.equal(sheetRows.rows[0].verse.id,100);
+for(const words of ["בְּרֵאשִׁית","כי טוב","אל"])for(const dash of [" — "," – ","—"]){const [row]=preview(`Gen 1:1${dash}${words}`);assert.equal(row.status,"candidate",words+dash);assert.equal(row.body,words);assert.equal(row.canonical?.end,null);}
+const [spaced]=preview("בראשית א:א — כי טוב");assert.equal(spaced.body,"כי טוב");assert.equal(spaced.canonical?.end,null);
+const [joined]=preview("בראשית א:א-ג — note");assert.equal(joined.canonical?.end?.id,102,"Hebrew range");
 console.log("Local photo-to-notes parser: Markdown, original Unicode, exact scoped range, ambiguous/unclear lines, payload and review gates PASS");

@@ -20,7 +20,8 @@ type ReferencePrefix={ref:string;numbering:VerseNumbering;parsed:ParsedReference
 const codePoints=(v:string)=>Array.from(v).length;
 const HNUM=String.raw`[א-ת](?:[׳״"'’]?[א-ת]){0,4}[׳״"'’]?`;
 const NUM=String.raw`(?:\d{1,3}|${HNUM})`;
-const PREFIX=new RegExp(String.raw`^(?:(Hebrew|English)\s*:\s*)?([\p{L}\p{M}\p{N} ._'’׳״-]{1,120}?)\s+(${NUM})\s*:\s*(${NUM})(?:\s*[-–—]\s*(${NUM}))?`,"iu");
+// A Hebrew word after a dash is the note itself, so only a Hebrew verse can be joined to a Hebrew number.
+const PREFIX=new RegExp(String.raw`^(?:(Hebrew|English)\s*:\s*)?([\p{L}\p{M}\p{N} ._'’׳״-]{1,120}?)\s+(${NUM})\s*:\s*(${NUM})(?:\s*[-–—]\s*(\d{1,3})|(?<=[א-ת׳״"'’])[-–](${HNUM})(?![\p{L}\p{M}]))?`,"iu");
 const numberValue=(s:string)=>/^\d+$/u.test(s)?Number(s):parseHebrewNumber(s);
 const addressKey=(book:string,chapter:number,verse:number)=>`${book}|${chapter}|${verse}`;
 /** Remove presentation syntax only from the reference prefix, never from note contents. */
@@ -30,7 +31,7 @@ function referencePrefix(line:string,defaultNumbering:VerseNumbering):ReferenceP
   const text=open?stripped.slice(open==="]"?1:2):stripped;
   const match=PREFIX.exec(text);
   if(!match)return null;
-  const [full,explicit,book,ch,start,end]=match;
+  const [full,explicit,book,ch,start,digits,letters]=match,end=digits??letters;
   let rest=text.slice(full.length);
   if(open){
     if(!rest.startsWith(open))return {ref:full,numbering:defaultNumbering,parsed:null,body:stripped,heading:false,reason:"malformed-reference"};
@@ -54,6 +55,30 @@ function referencePrefix(line:string,defaultNumbering:VerseNumbering):ReferenceP
   const ambiguousDash=Boolean(end&&/\s[-–—]\s*[^\s]+$/u.test(full));
   return {ref:full,numbering,parsed:exact,body,heading,reason:exact?(ambiguousDash?"ambiguous-range":null):"malformed-reference"};
 }
+/** What still has to be corrected in a note's own text. */
+export function photoNoteBodyReasons(body:string):PhotoNoteReason[]{
+  const reasons:PhotoNoteReason[]=[];
+  if(!body.trim())reasons.push("missing-body");
+  if(codePoints(body)>PHOTO_NOTE_LIMITS.body)reasons.push("body-too-long");
+  if(/\[\s*(?:unclear|illegible|unanchored|\?)\s*\]/iu.test(body))reasons.push("unresolved-transcription");
+  if(/\{\{fn:\d+\}\}/u.test(body))reasons.push("unresolved-footnote");
+  return reasons;
+}
+/** One corrected reference, checked exactly like a pasted one. */
+export function resolvePhotoNoteReference(reference:string,numbering:VerseNumbering,catalog:readonly ImportVerse[]):Pick<PhotoNoteRow,"reference"|"sourceNumbering"|"canonical"|"reasons">{
+  const failed={reference:null,sourceNumbering:null,canonical:null,reasons:["malformed-reference" as const]};
+  if(!reference.trim())return {...failed,reasons:["missing-reference"]};
+  const result=/[\r\n]/u.test(reference)?null:parsePhotoNotes(`${reference.trim()} — note`,numbering,catalog);
+  const row=result?.ok&&result.rows.length===1?result.rows[0]:null;
+  return row&&row.sourceReference===reference.trim()?{reference:row.reference,sourceNumbering:row.sourceNumbering,canonical:row.canonical,reasons:row.reasons}:failed;
+}
+/** Where a reference points in the stored text, before anything is known about those verses. */
+export function photoNotePlaces(row:Pick<PhotoNoteRow,"reference"|"sourceNumbering">):{book:string;chapter:number;verse:number}[]{
+  const at=row.reference;
+  if(!at||!row.sourceNumbering||at.chapter===null||at.verseStart===null||at.verseEnd===null||at.verseEnd<at.verseStart||at.verseEnd-at.verseStart>=PHOTO_NOTE_LIMITS.range)return [];
+  const {chapter,verseStart}=at,numbering=row.sourceNumbering;
+  return Array.from({length:at.verseEnd-verseStart+1},(_,i)=>canonicalVerseAddresses(numbering,at.osis,{chapter,verse:verseStart+i})).flat().map(place=>({book:at.osis,...place}));
+}
 export function parsePhotoNotes(input:unknown,numbering:VerseNumbering,catalog:readonly ImportVerse[]):PhotoNotePreview {
   if(typeof input!=="string"||!["hebrew","english"].includes(numbering)||input.includes("\u0000"))return {ok:false,error:"invalid-input"};
   if(input.length>PHOTO_NOTE_LIMITS.codePoints*2||codePoints(input)>PHOTO_NOTE_LIMITS.codePoints)return {ok:false,error:"too-large"};
@@ -72,10 +97,7 @@ export function parsePhotoNotes(input:unknown,numbering:VerseNumbering,catalog:r
     if(reason)reasons.push(reason);
     if(prefix?.reason)reasons.push(prefix.reason);
     if(!prefix)reasons.push("missing-reference");
-    if(!body.trim())reasons.push("missing-body");
-    if(codePoints(body)>PHOTO_NOTE_LIMITS.body)reasons.push("body-too-long");
-    if(/\[\s*(?:unclear|illegible|unanchored|\?)\s*\]/iu.test(body))reasons.push("unresolved-transcription");
-    if(/\{\{fn:\d+\}\}/u.test(body))reasons.push("unresolved-footnote");
+    reasons.push(...photoNoteBodyReasons(body));
     let canonical:PhotoNoteRow["canonical"]=null;
     if(parsed&&parsed.chapter!==null&&parsed.verseStart!==null&&parsed.verseEnd!==null){
       const span=parsed.verseEnd-parsed.verseStart+1;

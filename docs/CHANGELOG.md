@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Handwritten notes into a project (switched off)
+AUS-275 ([#889](https://github.com/austinmjames/drashx/pull/889)): from the import page, a person copies a prompt, gives it and a photo to an AI app they already use, and pastes the answer. Each note is shown beside its verse, can be corrected, and is added only when ticked. The paste is read on the device; only references are looked up. Saving reuses the Pro project import, so it has the same checks, one save per attempt and undo. A note starting with a Hebrew word is no longer read as part of its reference. Needs `DRASHX_PHOTO_NOTES_ENABLED` and both import switches. Verified with `scripts/verify-photo-notes-browser.mjs` at 320, 390, 768 and 1280.
+
 ### Independent source audit for later timeline additions
 AUS-237: independently checked all 392 original book quotations for the 230 newly added events, corrected identified date and description discrepancies, and introduced separately located original factual summaries as supplementary evidence. See `docs/qa/aus-237-later-history-source-review.md`. Local only; release pending.
 
