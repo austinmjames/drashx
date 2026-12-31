@@ -28,12 +28,17 @@ create function pg_temp.v() returns bigint language sql stable as $$select curre
 create function pg_temp.cb(body text,notes jsonb default '[]') returns text language sql immutable as $$select jsonb_build_object('body',body,'style','note','title','Offline test','end',null,'notes',notes)::text$$;
 create function pg_temp.cs(entry bigint,draft uuid) returns jsonb language sql as $$select public.offline_edit_snapshot(pg_temp.p(),'commentary',pg_temp.v(),entry,null,draft)$$;
 create function pg_temp.ca(op int,entry bigint,draft uuid,base text,payload text) returns jsonb language sql as $$select public.apply_offline_edit(pg_temp.p(),pg_temp.ou(op),'commentary',pg_temp.v(),entry,null,draft,base,payload)$$;
+create function pg_temp.target(entry bigint,draft uuid) returns jsonb language sql as $$select jsonb_build_object('kind','commentary','verseId',pg_temp.v(),'entryId',entry,'editionId',null,'draftId',draft)$$;
+create function pg_temp.batch(targets jsonb) returns jsonb language sql as $$select public.offline_edit_snapshots(pg_temp.p(),targets)$$;
+
 set local role anon;
 select pg_temp.no('select public.offline_edit_snapshot(1,''commentary'',1,null,null,pg_temp.ou(10))','42501');
 select pg_temp.no('select * from private.offline_edit_receipts','42501');
+select pg_temp.no('select pg_temp.batch(jsonb_build_array(pg_temp.target(null,pg_temp.ou(10))))','42501');
 reset role;
 set local role authenticated;select pg_temp.oa(1);
 select pg_temp.no('select pg_temp.cs(null,pg_temp.ou(10))','42501');
+select pg_temp.ok(pg_temp.batch(jsonb_build_array(pg_temp.target(null,pg_temp.ou(10))))=jsonb_build_array(jsonb_build_object('denied',true)),'disabled batch denies without source');
 reset role;
 update private.offline_edit_controls set enabled=true;
 update private.project_tool_controls set enabled=true;
@@ -41,6 +46,11 @@ update private.named_translation_controls set enabled=true;
 set local role authenticated;
 do $$begin for n in 3..6 loop perform pg_temp.oa(n);perform pg_temp.no('select pg_temp.cs(null,pg_temp.ou(10))','42501');end loop;end$$;
 select pg_temp.oa(1);
+select pg_temp.ok(pg_temp.batch(jsonb_build_array(pg_temp.target(null,pg_temp.ou(10)),pg_temp.target(null,pg_temp.ou(11))))=jsonb_build_array(pg_temp.cs(null,pg_temp.ou(10)),pg_temp.cs(null,pg_temp.ou(11))),'ordered batch exactly matches existing single snapshots');
+select pg_temp.no('select pg_temp.batch(''[]''::jsonb)','22023');
+select pg_temp.no('select pg_temp.batch(''[{}]''::jsonb)','22023');
+select pg_temp.no('select pg_temp.batch((select jsonb_agg(pg_temp.target(null,pg_temp.ou(10))) from generate_series(1,11)))','22023');
+select pg_temp.ok(not has_function_privilege('anon','public.offline_edit_snapshots(bigint,jsonb)','EXECUTE') and not has_function_privilege('service_role','public.offline_edit_snapshots(bigint,jsonb)','EXECUTE'),'batch only authenticated');
 select pg_temp.no('select * from private.offline_edit_receipts','42501');
 select pg_temp.no('select private.offline_edit_allowed(pg_temp.p())','42501');
 select pg_temp.no('select public.offline_edit_snapshot(pg_temp.p(),''commentary'',pg_temp.v(),null,null,null)','22023');
@@ -78,6 +88,8 @@ end$$;
 -- No admin edits other people's work offline; eligible editor can add own.
 select pg_temp.oa(2);
 select pg_temp.no('select pg_temp.cs(current_setting(''off.entry'')::bigint,null)','42501');
+select pg_temp.ok(pg_temp.batch(jsonb_build_array(pg_temp.target(current_setting('off.entry')::bigint,null),pg_temp.target(null,pg_temp.ou(12))))=jsonb_build_array(jsonb_build_object('denied',true),pg_temp.cs(null,pg_temp.ou(12))),'mixed foreign own batch preserves denial and exact eligible revision');
+
 do $$declare s jsonb:=pg_temp.cs(null,pg_temp.ou(12)); r jsonb;begin
  r:=pg_temp.ca(25,null,pg_temp.ou(12),s->>'baseRevision',pg_temp.cb('Collaborator note'));
  perform pg_temp.ok(r->>'status'='applied','eligible editor adds own');
@@ -148,6 +160,18 @@ delete from public.project_members where project_id=pg_temp.p() and user_id=pg_t
 set local role authenticated;select pg_temp.oa(2);
 select pg_temp.no('select pg_temp.cs(current_setting(''off.editor_entry'')::bigint,null)','42501');
 select pg_temp.no('select pg_temp.ca(26,current_setting(''off.editor_entry'')::bigint,null,current_setting(''off.editor_base''),pg_temp.cb(''Revoked''))','42501');
+reset role;
+-- A rich volume of plain source footnotes is never partly returned in a batch.
+with c as (
+ insert into public.commentaries(project_id,verse_id,author_id,kind,title,body,sort_order)
+ values(pg_temp.p(),pg_temp.v(),pg_temp.ou(1),'lemma','Large online-only fixture','Body',100) returning id
+)
+select set_config('off.large',id::text,true) from c;
+insert into public.commentary_footnotes(commentary_id,sort_order,body)
+ select current_setting('off.large')::bigint,n,repeat('x',7000) from generate_series(1,75)n;
+set local role authenticated;select pg_temp.oa(1);
+select pg_temp.ok(octet_length(pg_temp.cs(current_setting('off.large')::bigint,null)::text)>500000,'large source fixture really exceeds response limit');
+select pg_temp.ok(pg_temp.batch(jsonb_build_array(pg_temp.target(current_setting('off.large')::bigint,null)))=jsonb_build_array(jsonb_build_object('denied',true)),'oversized snapshot returns only denial, never truncated text');
 reset role;
 select pg_temp.ok((select count(*) from private.offline_edit_receipts where project_id=pg_temp.p())=5,'only committed operations receive records');
 select pg_temp.ok(not exists(select 1 from private.offline_edit_receipts where project_id=pg_temp.p() and to_jsonb(offline_edit_receipts)::text like '%Human-reviewed wording%'),'no raw payload in receipts');

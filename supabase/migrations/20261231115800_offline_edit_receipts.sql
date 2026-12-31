@@ -182,6 +182,38 @@ create function public.offline_edit_snapshot(p_project bigint,p_kind text,p_vers
 returns jsonb language sql stable security invoker set search_path='' as $$
  select private.offline_snapshot(p_project,p_kind,p_verse,p_entry,p_edition,p_draft)
 $$;
+-- Bounded read-only batching: keep the exact existing per-target guard and CAS
+-- fingerprint, in order. Do not expose a denied target or partial source text.
+-- The invoker gets no additional table or definer privileges.
+create function public.offline_edit_snapshots(p_project bigint,p_targets jsonb)
+returns jsonb language plpgsql stable security invoker set search_path='' as $$
+declare item jsonb; snapshot jsonb; result jsonb:='[]'::jsonb;
+begin
+ if jsonb_typeof(p_targets) is distinct from 'array' or jsonb_array_length(p_targets) not between 1 and 10
+   or octet_length(p_targets::text)>5000 then raise exception 'Invalid offline targets' using errcode='22023'; end if;
+ for item in select value from jsonb_array_elements(p_targets) loop
+  if jsonb_typeof(item) is distinct from 'object' or not (item ?& array['kind','verseId','entryId','editionId','draftId'])
+   or item-array['kind','verseId','entryId','editionId','draftId']<>'{}'::jsonb
+   or jsonb_typeof(item->'kind') is distinct from 'string' or item->>'kind' not in ('commentary','translation')
+   or jsonb_typeof(item->'verseId') is distinct from 'number' or coalesce(item->>'verseId','') !~ '^[1-9][0-9]{0,15}$'
+   or (item->'entryId'<>'null'::jsonb and (jsonb_typeof(item->'entryId') is distinct from 'number' or coalesce(item->>'entryId','') !~ '^[1-9][0-9]{0,15}$'))
+   or (item->'editionId'<>'null'::jsonb and (jsonb_typeof(item->'editionId') is distinct from 'number' or coalesce(item->>'editionId','') !~ '^[1-9][0-9]{0,15}$'))
+   or (item->'draftId'<>'null'::jsonb and (jsonb_typeof(item->'draftId') is distinct from 'string' or coalesce(item->>'draftId','') !~ '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'))
+   then raise exception 'Invalid offline targets' using errcode='22023'; end if;
+  begin
+   snapshot:=public.offline_edit_snapshot(p_project,item->>'kind',(item->>'verseId')::bigint,
+    (item->>'entryId')::bigint,(item->>'editionId')::bigint,(item->>'draftId')::uuid);
+   -- Keep even a worst-case batch below the response budget; this content
+   -- cannot be queued safely in the bounded offline vault, so use online.
+   if snapshot is null or octet_length(snapshot::text)>500000 then snapshot:=jsonb_build_object('denied',true); end if;
+  exception when insufficient_privilege then snapshot:=jsonb_build_object('denied',true);
+  end;
+  result:=result||jsonb_build_array(snapshot);
+ end loop;
+ return result;
+end$$;
+revoke all on function public.offline_edit_snapshots(bigint,jsonb) from public,anon,authenticated,service_role;
+grant execute on function public.offline_edit_snapshots(bigint,jsonb) to authenticated;
 create function private.offline_receipt(r private.offline_edit_receipts) returns jsonb language sql immutable set search_path='' as $$
  select jsonb_build_object('operationId',r.operation_id,'target',r.target,'status','applied','baseRevision',r.base_revision,'payloadDigest',r.payload_digest,'newRevision',r.new_revision,'resultEntryId',r.result_entry_id)
 $$;

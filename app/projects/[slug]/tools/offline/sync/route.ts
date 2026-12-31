@@ -2,6 +2,7 @@ import {currentUser} from "@/lib/supabase/server";
 import {OUTBOX_MAX_OPERATIONS,OUTBOX_MAX_OPERATION_BYTES,validOfflineTarget} from "@/lib/offline-edit-outbox";
 import {readOfflineChapter,readOfflinePlaces,readOfflineSnapshot} from "@/lib/offline-edit-server";
 import {offlineEditsEnabled} from "@/lib/offline-edits-feature";
+import {isJsonRequest,readSmallJson,RequestBodyTooLarge} from "@/lib/request-json";
 
 const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"private, no-store"}});
 const ARGS=["p_project","p_operation","p_kind","p_verse","p_entry","p_edition","p_draft","p_base","p_payload"];
@@ -12,9 +13,10 @@ export async function POST(request:Request,{params}:{params:Promise<{slug:string
  if(!offlineEditsEnabled()||!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))return reply({},404);
  if(origin&&origin!==new URL(request.url).origin)return reply({},403);
  const {supabase,user}=await currentUser();if(!supabase||!user)return reply({accountId:null,projectId:null});
- const raw=await request.text().catch(()=>"");if(raw.length>OUTBOX_MAX_OPERATION_BYTES*2+4_000)return reply({},413);
- let body:Record<string,unknown>;try{body=JSON.parse(raw);}catch{return reply({},400);}
- if(!body||typeof body!=="object")return reply({},400);
+ if(!isJsonRequest(request))return reply({},415);
+ let raw:unknown;try{raw=await readSmallJson(request,OUTBOX_MAX_OPERATION_BYTES*2+4_000);}catch(error){return reply({},error instanceof RequestBodyTooLarge?413:400);}
+ if(!raw||typeof raw!=="object"||Array.isArray(raw))return reply({},400);
+ const body=raw as Record<string,unknown>;
  const {data:project,error}=await supabase.from("projects").select("id").eq("slug",slug).maybeSingle();if(error)return reply({},503);
  const scope={accountId:user.id,projectId:project?.id as number},who={accountId:user.id,projectId:project?.id??null};
  if(!project||body.accountId!==user.id||body.projectId!==project.id)return reply(who);

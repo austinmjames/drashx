@@ -2,7 +2,7 @@
 // email or payment provider, no real user data. All fixture state disappears.
 import assert from "node:assert/strict";
 import {readFile,readdir} from "node:fs/promises";
-import {createServer} from "node:http";
+import {createServer,request as httpRequest} from "node:http";
 import {spawn} from "node:child_process";
 import {once} from "node:events";
 import {setTimeout as sleep} from "node:timers/promises";
@@ -48,8 +48,8 @@ function asActor(id,sql,params=[],write=false){
 const legacy=documentBySlug("privacy"),privacy={...legacy,version:notice.version,publishedAt:notice.publishedAt,title:notice.title,sections:legacy.sections.map(s=>s.heading==="Cookies and analytics"?{...s,paragraphs:["A Supabase cookie is necessary to keep you signed in.",disclosure]}:s)};
 const legal=[{slug:"privacy",version:notice.version,published_at:notice.publishedAt,title:notice.title,body:documentBody(privacy),requires_acceptance:true}];
 const verse=async osis=>Number((await db.query("select id from public.verses where osis_id=$1",[osis])).rows[0].id),V1=await verse("Gen.1.1");
-let chain=Promise.resolve(),lose=false,block=false;const applied=[];
-const rpcs={project_tools_available:["p_project"],project_import_pro:["p_project"],named_project_translations_available:[],my_project_named_translations:["p_project","p_work"],offline_edit_snapshot:["p_project","p_kind","p_verse","p_entry","p_edition","p_draft"],apply_offline_edit:["p_project","p_operation","p_kind","p_verse","p_entry","p_edition","p_draft","p_base","p_payload"]};
+let chain=Promise.resolve(),lose=false,block=false;const applied=[],calls={};
+const rpcs={project_tools_available:["p_project"],project_import_pro:["p_project"],named_project_translations_available:[],my_project_named_translations:["p_project","p_work"],offline_edit_snapshot:["p_project","p_kind","p_verse","p_entry","p_edition","p_draft"],offline_edit_snapshots:["p_project","p_targets"],apply_offline_edit:["p_project","p_operation","p_kind","p_verse","p_entry","p_edition","p_draft","p_base","p_payload"]};
 const embeds={books:"to_jsonb(t)||jsonb_build_object('works',(select to_jsonb(w) from public.works w where w.id=t.work_id),'chapters',(select coalesce(jsonb_agg(jsonb_build_object('number',c.number)),'[]') from public.chapters c where c.book_id=t.id))",
  verses:"to_jsonb(t)||jsonb_build_object('verse_translations',(select coalesce(jsonb_agg(to_jsonb(x)),'[]') from public.verse_translations x where x.verse_id=t.id),'chapters',(select jsonb_build_object('number',c.number,'books',jsonb_build_object('title',b.title)) from public.chapters c join public.books b on b.id=c.book_id where c.id=t.chapter_id))"};
 const tables=new Set(["projects","project_members","books","chapters","verses","translations","commentaries","project_verse_translations","project_translation_settings","project_books","project_verse_numbering"]);
@@ -66,8 +66,8 @@ const api=createServer(async(req,res)=>{
    const params=[],where=[...url.searchParams].flatMap(([key,value])=>{const [,op,rest]=value.match(/^(eq|in)\.(.*)$/)??[];if(!op||!/^[a-z_]+$/.test(key))return [];params.push(op==="eq"?[rest]:rest.slice(1,-1).split(",").map(x=>x.replaceAll('"',"")));return [`t.${key}::text=any($${params.length})`];});
    return send(await asActor(actor,`select coalesce(jsonb_agg(${embeds[name]??"to_jsonb(t)"} order by ${name==="verses"||name==="chapters"?"t.number":"1"}),'[]') data from public.${name} t${where.length?" where "+where.join(" and "):""}`,params));
   }
-  if(rpcs[name]){const write=name==="apply_offline_edit";
-   const data=await asActor(actor,`select to_jsonb(public.${name}(${rpcs[name].map((key,i)=>`${key}=>$${i+1}`).join(",")})) data`,rpcs[name].map(key=>p[key]??null),write);
+  if(rpcs[name]){calls[name]=(calls[name]??0)+1;const write=name==="apply_offline_edit";
+   const data=await asActor(actor,`select to_jsonb(public.${name}(${rpcs[name].map((key,i)=>`${key}=>$${i+1}`).join(",")})) data`,rpcs[name].map(key=>key==="p_targets"?JSON.stringify(p[key]):p[key]??null),write);
    if(write){applied.push(p.p_operation);if(lose){lose=false;return send({code:"XX000",message:"Reply lost"},500);}}return send(data);}
   return send([]);
  }catch(e){return send({code:e.code??"XX000",message:"Fixture database error"},e.code==="42501"?403:400);}
@@ -102,7 +102,15 @@ try{
   await main.getByLabel("Device passphrase").fill("too short");await main.getByLabel("Repeat the passphrase").fill("too short");await main.getByRole("checkbox").check();await button("Turn on for this device").click();await main.getByText("Use at least 15 characters.").waitFor();
   assert.equal(await p.evaluate(()=>indexedDB.databases().then(list=>list.filter(item=>item.name.includes("private")).length)),0,"nothing before opting in");
   await main.getByLabel("Device passphrase").fill(phrase);await main.getByLabel("Repeat the passphrase").fill(phrase);await check("start");await button("Turn on for this device").click();await status("Synced");
+  const singleBefore=calls.offline_edit_snapshot??0,batchBefore=calls.offline_edit_snapshots??0;
   await button("Open chapter").click();await main.getByText("First words",{exact:true}).waitFor();await main.getByText("1 of your notes can only be changed online.").waitFor();assert.equal(await main.getByText(/SOMEONE ELSE|Rich words/).count(),0);
+  assert.equal((calls.offline_edit_snapshot??0)-singleBefore,1,"one initial authorization probe");
+  assert.equal((calls.offline_edit_snapshots??0)-batchBefore,1,"7 further targets in one RPC rather than 7");
+  const beforeRequests=Object.values(calls).reduce((n,x)=>n+x,0);
+  const oversized=await p.evaluate(async path=>{const r=await fetch(path+"/sync",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({oversized:"x".repeat(324001)})});return {status:r.status,cache:r.headers.get("cache-control")};},path);
+  assert.deepEqual(oversized,{status:413,cache:"private, no-store"});
+  const chunked=await new Promise((resolve,reject)=>{const req=httpRequest(base+path+"/sync",{method:"POST",headers:{"Content-Type":"application/json","Transfer-Encoding":"chunked",Cookie:"sb-127-auth-token="+session(owner)}},res=>{res.resume();res.on("end",()=>resolve(res.statusCode));});req.on("error",reject);req.write("[");req.write(" ".repeat(162000));req.write(" ".repeat(162000));req.end("]");});
+  assert.equal(chunked,413);assert.equal(Object.values(calls).reduce((n,x)=>n+x,0),beforeRequests,"oversized requests never reach an RPC");
 
   // No connection: change a note, add one with a footnote, change a translation.
   await c.setOffline(true);await write(button("Edit note on Genesis 1:1"),"SECRET changed words");
