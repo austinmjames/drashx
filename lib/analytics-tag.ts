@@ -38,6 +38,7 @@ const pages: readonly (readonly [RegExp, string, string])[] = [
   [/^\/research\/people-places(\/|$)/, "People and places", "/research/people-places"],
   [/^\/research\/family-tree(\/|$)/, "Family tree", "/research/family-tree"],
   [/^\/research\/topics(\/|$)/, "Topics", "/research/topics"],
+  [/^\/research\/measures(\/|$)/, "Weights, money and calendar", "/research/measures"],
   [/^\/research\/words(\/|$)/, "Strong's concordance", "/research/words"],
   [/^\/research(\/|$)/, "Research", "/research"],
   [/^\/review(\/|$)/, "Notifications", "/review"],

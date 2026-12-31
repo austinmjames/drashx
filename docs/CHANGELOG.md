@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### GitHub #789: Weights, money and calendar
+Resources has a new page explaining 79 ancient weights, coins, measures, months and festivals, each with its size or rule, passages and sources. Search finds them by any of their names, and a shared name such as "pound" lists every match. Unknown sizes are said to be unknown, and no modern prices are given. No migration or flag.
+
 ### Recommendations on public project pages
 A public project page now shows the same "Recommended for you" list as a public profile: up to four people and four other projects, beside the page on a wide screen and after it on a phone. Issue #576, AUS-350.
 

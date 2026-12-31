@@ -1,0 +1,3036 @@
+{
+ "sources": {
+  "smith": {
+   "title": "Smith’s Bible Dictionary",
+   "year": 1884,
+   "url": "https://www.ccel.org/ccel/smith_w/bibledict.html"
+  },
+  "easton": {
+   "title": "Easton’s Bible Dictionary",
+   "year": 1897,
+   "url": "https://www.ccel.org/ccel/easton/ebd2.html"
+  }
+ },
+ "entries": [
+  {
+   "id": "shekel",
+   "name": "Shekel",
+   "kind": "weight",
+   "aliases": [
+    "piece of silver",
+    "pieces of silver",
+    "shekels",
+    "sheqel",
+    "weight"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "שֶׁקֶל"
+    }
+   ],
+   "period": "Biblical period",
+   "region": "Israel and Judah",
+   "basis": "approximate",
+   "size": "11–16 g",
+   "range": {
+    "low": 11.3,
+    "high": 15.6,
+    "unit": "g"
+   },
+   "relation": "20 gerahs, in the shekel of the sanctuary",
+   "text": "The basic weight, also used to weigh out silver as payment. Stone weights found in Judah are lighter than the older estimates, which came from later silver coins.",
+   "refs": [
+    "Gen.23.16",
+    "Exod.30.13",
+    "Ezek.45.12",
+    "1Chr.21.25"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Shekel",
+     "text": "It is estimated at 220 English grains, or a little more than half an ounce avoirdupois."
+    }
+   ],
+   "notes": [
+    {
+     "source": "The Times of Israel",
+     "url": "https://www.timesofisrael.com/straight-from-the-bible-tiny-first-temple-stone-weight-unearthed-in-jerusalem/",
+     "text": "Israeli archaeologists put the First Temple period shekel at 11.33 grams, from stone weights found in digs."
+    }
+   ]
+  },
+  {
+   "id": "sanctuary-shekel",
+   "name": "Shekel of the sanctuary",
+   "kind": "weight",
+   "aliases": [
+    "holy shekel",
+    "sacred shekel"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "שֶׁקֶל הַקֹּדֶשׁ"
+    }
+   ],
+   "period": "The Torah and Ezekiel",
+   "region": "Israel and Judah",
+   "basis": "exact",
+   "size": "20 gerahs",
+   "range": null,
+   "relation": "20 gerahs",
+   "text": "The shekel used for offerings and the census payment. The text fixes it at 20 gerahs, but gives no other size.",
+   "refs": [
+    "Exod.30.13",
+    "Lev.27.25",
+    "Num.3.47",
+    "Ezek.45.12"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Shekel",
+     "text": "The \"shekel of the sanctuary\" (Ex. 30:13; Num. 3:47) was equal to twenty gerahs (Ezek. 45:12)."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "kings-weight",
+   "name": "King’s weight",
+   "kind": "weight",
+   "aliases": [
+    "king's shekel",
+    "royal shekel"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "אֶבֶן הַמֶּלֶךְ"
+    }
+   ],
+   "period": "Time of David",
+   "region": "Israel and Judah",
+   "basis": "unknown",
+   "size": "Not known",
+   "range": null,
+   "relation": null,
+   "text": "A standard named once, for the weight of Absalom’s hair. Its difference from the common shekel is not stated.",
+   "refs": [
+    "2Sam.14.26"
+   ],
+   "quotes": [],
+   "notes": []
+  },
+  {
+   "id": "beka",
+   "name": "Beka",
+   "kind": "weight",
+   "aliases": [
+    "bekah",
+    "half shekel",
+    "half-shekel"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "בֶּקַע"
+    }
+   ],
+   "period": "The Torah",
+   "region": "Israel and Judah",
+   "basis": "exact",
+   "size": "Half a shekel",
+   "range": {
+    "low": 5.7,
+    "high": 7.8,
+    "unit": "g"
+   },
+   "relation": "Half a shekel, 10 gerahs",
+   "text": "The half-shekel each man of twenty and over gave when Israel was counted.",
+   "refs": [
+    "Exod.38.26",
+    "Gen.24.22"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Bekah",
+     "text": "Both the name and its explanation, \"a half shekel,\" are given in Ex. 38:26."
+    }
+   ],
+   "notes": [
+    {
+     "source": "The Times of Israel",
+     "url": "https://www.timesofisrael.com/straight-from-the-bible-tiny-first-temple-stone-weight-unearthed-in-jerusalem/",
+     "text": "Israeli archaeologists put the First Temple period shekel at 11.33 grams, from stone weights found in digs."
+    }
+   ]
+  },
+  {
+   "id": "gerah",
+   "name": "Gerah",
+   "kind": "weight",
+   "aliases": [
+    "gerahs",
+    "grain"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "גֵּרָה"
+    }
+   ],
+   "period": "Biblical period",
+   "region": "Israel and Judah",
+   "basis": "exact",
+   "size": "1/20 of a shekel",
+   "range": {
+    "low": 0.56,
+    "high": 0.78,
+    "unit": "g"
+   },
+   "relation": "1/20 of a shekel of the sanctuary",
+   "text": "The smallest weight named in the Tanakh.",
+   "refs": [
+    "Exod.30.13",
+    "Lev.27.25",
+    "Ezek.45.12"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Gerah",
+     "text": "A bean, probably of the carob tree, the smallest weight, and also the smallest piece of money, among the Hebrews, equal to the twentieth part of a shekel (Ex. 30:13; Lev. 27:25; Num. 3:47)."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "pim",
+   "name": "Pim",
+   "kind": "weight",
+   "aliases": [
+    "file",
+    "payim"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "פִּים"
+    }
+   ],
+   "period": "Time of Saul",
+   "region": "Israel and Judah",
+   "basis": "approximate",
+   "size": "About 7–8 g",
+   "range": {
+    "low": 7.2,
+    "high": 8.1,
+    "unit": "g"
+   },
+   "relation": null,
+   "text": "The price of sharpening a tool. The word appears once, and older translators guessed at it until stone weights marked with the same letters were found.",
+   "refs": [
+    "1Sam.13.21"
+   ],
+   "quotes": [],
+   "notes": [
+    {
+     "source": "NET Bible, note on 1 Samuel 13:21",
+     "url": "https://biblia.com/bible/gs-netbible/1-samuel/13/21",
+     "text": "Stones marked with this word average 0.268 ounces, about two thirds of a shekel."
+    }
+   ]
+  },
+  {
+   "id": "mina",
+   "name": "Mina (maneh)",
+   "kind": "weight",
+   "aliases": [
+    "maneh",
+    "mna",
+    "pound",
+    "pounds"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "מָנֶה"
+    }
+   ],
+   "period": "Monarchy to Second Temple period",
+   "region": "Israel, Judah and Babylonia",
+   "basis": "approximate",
+   "size": "0.7–1.6 kg",
+   "range": {
+    "low": 0.68,
+    "high": 1.6,
+    "unit": "kg"
+   },
+   "relation": "60 or 100 shekels",
+   "text": "Sources count it differently. Ezekiel’s figures add up to 60 shekels. Three minas of gold in I Kings match 300 shekels in II Chronicles, which makes 100.",
+   "refs": [
+    "Ezek.45.12",
+    "1Kgs.10.17",
+    "2Chr.9.16",
+    "Ezra.2.69"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Maneh",
+     "text": "a weight variously estimated, probably about 2 1/2 or 3 lbs."
+    },
+    {
+     "source": "easton",
+     "article": "Weights",
+     "text": "equal to 60 shekels, i.e., to 2 lbs. 6 oz."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "talent",
+   "name": "Talent",
+   "kind": "weight",
+   "aliases": [
+    "kikkar",
+    "talents"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "כִּכָּר"
+    }
+   ],
+   "period": "Biblical period",
+   "region": "Israel and Judah",
+   "basis": "approximate",
+   "size": "34–47 kg",
+   "range": {
+    "low": 34,
+    "high": 47,
+    "unit": "kg"
+   },
+   "relation": "3,000 shekels",
+   "text": "The largest weight. The Hebrew word means something round. The census silver in Exodus works out to 3,000 shekels a talent.",
+   "refs": [
+    "Exod.38.25",
+    "Exod.25.39",
+    "1Chr.29.7"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Talent",
+     "text": "Of silver contained 3,000 shekels (Ex. 38:25, 26), and was equal to 94 3/7 lbs. avoirdupois."
+    },
+    {
+     "source": "smith",
+     "article": "Weights And Measures",
+     "text": "The silver talent contained 3000 shekels, 6000 bekas, 60,000 gerahs."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "litra",
+   "name": "Roman pound",
+   "kind": "weight",
+   "aliases": [
+    "litra",
+    "pound",
+    "pounds"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "λίτρα"
+    }
+   ],
+   "period": "Roman period",
+   "region": "Judea and Galilee",
+   "basis": "approximate",
+   "size": "About 340 g",
+   "range": {
+    "low": 335,
+    "high": 345,
+    "unit": "g"
+   },
+   "relation": null,
+   "text": "The weight of the perfume Mary poured on Jesus’s feet, and of the spices brought for his burial.",
+   "refs": [
+    "John.12.3",
+    "John.19.39"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Pound",
+     "text": "Gr. litra, equal to about 12 oz. avoirdupois (John 12:3; 19:39)."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "silver-by-weight",
+   "name": "Weighed silver",
+   "kind": "money",
+   "aliases": [
+    "money",
+    "piece of silver",
+    "pieces of silver",
+    "silver",
+    "uncoined money"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "כֶּסֶף"
+    }
+   ],
+   "period": "Before coins",
+   "region": "Israel and nearby lands",
+   "basis": "unknown",
+   "size": "No fixed value",
+   "range": null,
+   "relation": null,
+   "text": "Before coins, silver was cut and weighed at each sale. A price in shekels is an amount of metal, so it has no single value today.",
+   "refs": [
+    "Gen.23.16",
+    "Jer.32.9",
+    "1Sam.9.8"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Money",
+     "text": "We have no evidence of the use of coined money before the return from the Babylonian captivity"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "kesitah",
+   "name": "Kesitah",
+   "kind": "money",
+   "aliases": [
+    "piece of money",
+    "pieces of money",
+    "qesitah"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "קְשִׂיטָה"
+    }
+   ],
+   "period": "Time of the patriarchs",
+   "region": "Canaan",
+   "basis": "unknown",
+   "size": "Not known",
+   "range": null,
+   "relation": null,
+   "text": "The money Jacob paid for land at Shechem. Its weight and form are not recorded.",
+   "refs": [
+    "Gen.33.19",
+    "Josh.24.32",
+    "Job.42.11"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Pieces",
+     "text": "but rather simply a certain amount."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "daric",
+   "name": "Daric",
+   "kind": "money",
+   "aliases": [
+    "adarkon",
+    "darkemon",
+    "dram",
+    "drams",
+    "gold coin"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "אֲדַרְכֹּן"
+    },
+    {
+     "lang": "he",
+     "text": "דַּרְכְּמוֹן"
+    }
+   ],
+   "period": "Persian period",
+   "region": "Persian empire and Judah",
+   "basis": "approximate",
+   "size": "About 8.3 g of gold",
+   "range": {
+    "low": 8.3,
+    "high": 8.4,
+    "unit": "g"
+   },
+   "relation": null,
+   "text": "A Persian gold coin, given toward rebuilding the Temple. I Chronicles also counts David’s gifts in darics, a coin from long after his time.",
+   "refs": [
+    "Ezra.2.69",
+    "Ezra.8.27",
+    "Neh.7.69",
+    "1Chr.29.7"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Daric",
+     "text": "It weighed about 128 grains troy"
+    },
+    {
+     "source": "smith",
+     "article": "Daric",
+     "text": "a gold coin current in Palestine in the period after the return from Babylon."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "denarius",
+   "name": "Denarius",
+   "kind": "money",
+   "aliases": [
+    "day's wage",
+    "denarii",
+    "pence",
+    "penny"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "δηνάριον"
+    }
+   ],
+   "period": "Roman period",
+   "region": "Roman empire",
+   "basis": "approximate",
+   "size": "About 3.7–3.9 g of silver",
+   "range": {
+    "low": 3.7,
+    "high": 3.9,
+    "unit": "g"
+   },
+   "relation": null,
+   "text": "The usual Roman silver coin. In the parable of the vineyard it is a day’s pay, which says more about its worth than any modern price.",
+   "refs": [
+    "Matt.20.2",
+    "Matt.22.19",
+    "Mark.6.37",
+    "Rev.6.6"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Denarius",
+     "text": "From the parable of the laborers in the vineyard it would seem that a denarius was then the ordinary pay for a day's labor."
+    }
+   ],
+   "notes": [
+    {
+     "source": "British Museum",
+     "url": "https://www.britishmuseum.org/collection/object/C_1860-0330-25",
+     "text": "A denarius of Tiberius in the museum weighs 3.87 grams."
+    },
+    {
+     "source": "Fitzwilliam Museum",
+     "url": "https://data.fitzmuseum.cam.ac.uk/id/object/146542",
+     "text": "A denarius of Tiberius in the museum weighs 3.74 grams."
+    }
+   ]
+  },
+  {
+   "id": "drachma",
+   "name": "Drachma",
+   "kind": "money",
+   "aliases": [
+    "drachm",
+    "piece of silver",
+    "silver coin"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "δραχμή"
+    }
+   ],
+   "period": "Greek and Roman periods",
+   "region": "Greek-speaking world",
+   "basis": "unknown",
+   "size": "Varied",
+   "range": null,
+   "relation": null,
+   "text": "A Greek silver coin. The woman in Luke searches her house for one she has lost.",
+   "refs": [
+    "Luke.15.8"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Drachm",
+     "text": "a Greek silver coin, varying in weight on account of the use of different talents."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "didrachma",
+   "name": "Didrachma",
+   "kind": "money",
+   "aliases": [
+    "half shekel",
+    "half-shekel",
+    "temple tax",
+    "tribute money"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "δίδραχμον"
+    }
+   ],
+   "period": "Roman period",
+   "region": "Judea and Galilee",
+   "basis": "exact",
+   "size": "2 drachmas",
+   "range": null,
+   "relation": "2 drachmas, paid as a half-shekel",
+   "text": "The yearly payment for the Temple, matched with the half-shekel of Exodus.",
+   "refs": [
+    "Matt.17.24",
+    "Exod.30.13"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Tribute",
+     "text": "the word denotes the temple rate (the \"didrachma,\" the \"half-shekel,\" as rendered by the R.V.) which was required to be paid for the support of the temple by every Jew above twenty years of age"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "stater",
+   "name": "Stater",
+   "kind": "money",
+   "aliases": [
+    "piece of money",
+    "shekel",
+    "tetradrachm"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "στατήρ"
+    }
+   ],
+   "period": "Roman period",
+   "region": "Judea and Galilee",
+   "basis": "exact",
+   "size": "4 drachmas",
+   "range": null,
+   "relation": "2 didrachmas, or 4 drachmas",
+   "text": "The coin in the fish’s mouth. It paid the Temple tax for two people.",
+   "refs": [
+    "Matt.17.27"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Stater",
+     "text": "It was equal to two didrachmas (\"tribute money,\" 17:24), or four drachmas"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "mina-money",
+   "name": "Mina (money)",
+   "kind": "money",
+   "aliases": [
+    "maneh",
+    "mna",
+    "pound",
+    "pounds"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "μνᾶ"
+    }
+   ],
+   "period": "Roman period",
+   "region": "Greek-speaking world",
+   "basis": "exact",
+   "size": "100 drachmas",
+   "range": null,
+   "relation": "100 drachmas",
+   "text": "A sum rather than a coin. Ten servants each receive one in Luke’s parable.",
+   "refs": [
+    "Luke.19.13"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Pound",
+     "text": "It was equal to 100 drachmas"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "talent-money",
+   "name": "Talent (money)",
+   "kind": "money",
+   "aliases": [
+    "talents"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "τάλαντον"
+    }
+   ],
+   "period": "Roman period",
+   "region": "Greek-speaking world",
+   "basis": "exact",
+   "size": "6,000 drachmas",
+   "range": null,
+   "relation": "60 minas, or 6,000 drachmas",
+   "text": "A very large sum, not a coin. In Matthew’s parable a servant owes ten thousand of them.",
+   "refs": [
+    "Matt.18.24",
+    "Matt.25.15"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Weights And Measures",
+     "text": "The AEginetan talent is stated to have contained 60 minae, 6000 drachme."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "assarion",
+   "name": "Assarion",
+   "kind": "money",
+   "aliases": [
+    "as",
+    "farthing",
+    "penny"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "ἀσσάριον"
+    }
+   ],
+   "period": "Roman period",
+   "region": "Roman empire",
+   "basis": "approximate",
+   "size": "1/10 to 1/16 of a denarius",
+   "range": null,
+   "relation": "10, later 16, to a denarius",
+   "text": "A small copper coin, the price of two sparrows. Easton counts ten to a denarius; Smith says the number later rose to sixteen.",
+   "refs": [
+    "Matt.10.29",
+    "Luke.12.6"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Farthing",
+     "text": "Greek assarion, i.e., a small as, which was a Roman coin equal to a tenth of a denarius or drachma"
+    },
+    {
+     "source": "smith",
+     "article": "Denarius",
+     "text": "It took its name from its being first equal to ten \"asses,\" a number afterwards increased to sixteen."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "quadrans",
+   "name": "Quadrans",
+   "kind": "money",
+   "aliases": [
+    "farthing",
+    "kodrantes",
+    "last penny",
+    "penny"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "κοδράντης"
+    }
+   ],
+   "period": "Roman period",
+   "region": "Roman empire",
+   "basis": "exact",
+   "size": "2 lepta",
+   "range": null,
+   "relation": "2 lepta, a quarter of an as",
+   "text": "A very small Roman coin. Mark uses it to explain the widow’s gift.",
+   "refs": [
+    "Mark.12.42",
+    "Matt.5.26"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Farthing",
+     "text": "the quadrant, the fourth of an as, equal to two lepta, mites."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lepton",
+   "name": "Lepton (mite)",
+   "kind": "money",
+   "aliases": [
+    "lepta",
+    "mite",
+    "mites",
+    "small brass coins",
+    "widow's mite"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "λεπτόν"
+    }
+   ],
+   "period": "Roman period",
+   "region": "Judea and Galilee",
+   "basis": "exact",
+   "size": "Half a quadrans",
+   "range": null,
+   "relation": "Half a quadrans",
+   "text": "The smallest copper coin. The poor widow gave two of them.",
+   "refs": [
+    "Mark.12.42",
+    "Luke.21.2",
+    "Luke.12.59"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Mite",
+     "text": "Two mites made one quadrans, i.e., the fourth part of a Roman as"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "thirty-pieces",
+   "name": "Thirty pieces of silver",
+   "kind": "money",
+   "aliases": [
+    "argyria",
+    "judas",
+    "piece of silver",
+    "pieces of silver"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "ἀργύρια"
+    }
+   ],
+   "period": "Roman period",
+   "region": "Judea and Galilee",
+   "basis": "unknown",
+   "size": "Coin not named",
+   "range": null,
+   "relation": null,
+   "text": "Matthew does not say which coin was used. The words echo Zechariah, and thirty shekels is also the payment for a servant’s death in Exodus.",
+   "refs": [
+    "Matt.26.15",
+    "Zech.11.12",
+    "Exod.21.32"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Pieces",
+     "text": "and from this we know that the word to be supplied is \"shekels.\""
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "dinar",
+   "name": "Dinar and qintar",
+   "kind": "money",
+   "aliases": [
+    "dirham",
+    "kintar",
+    "qintar",
+    "quintal"
+   ],
+   "forms": [
+    {
+     "lang": "ar",
+     "text": "دِينَار"
+    },
+    {
+     "lang": "ar",
+     "text": "قِنطَار"
+    }
+   ],
+   "period": "Time of Muhammad",
+   "region": "Arabia",
+   "basis": "unknown",
+   "size": "No size given",
+   "range": null,
+   "relation": null,
+   "text": "The Quran sets a single dinar beside a qintar, a great heap of wealth, to compare people who return what they are trusted with and people who do not.",
+   "refs": [
+    "S003.3.75"
+   ],
+   "quotes": [],
+   "notes": []
+  },
+  {
+   "id": "nephite-gold",
+   "name": "Nephite gold",
+   "kind": "money",
+   "aliases": [
+    "antion",
+    "limnah",
+    "senine",
+    "seon",
+    "shum"
+   ],
+   "forms": [],
+   "period": "Time of the judges",
+   "region": "Book of Mormon lands",
+   "basis": "exact",
+   "size": "Relations only",
+   "range": null,
+   "relation": "Senine 1, seon 2, shum 4, limnah 7, antion 1½",
+   "text": "Alma names each piece by its value beside the others: a seon is two senines, a shum is two seons, and a limnah is all of them together. No weight is given.",
+   "refs": [
+    "Alma.11.5-10",
+    "Alma.11.19"
+   ],
+   "quotes": [],
+   "notes": []
+  },
+  {
+   "id": "nephite-silver",
+   "name": "Nephite silver",
+   "kind": "money",
+   "aliases": [
+    "amnor",
+    "ezrom",
+    "leah",
+    "onti",
+    "senum",
+    "shiblon",
+    "shiblum"
+   ],
+   "forms": [],
+   "period": "Time of the judges",
+   "region": "Book of Mormon lands",
+   "basis": "exact",
+   "size": "Relations only",
+   "range": null,
+   "relation": "Senum 1, amnor 2, ezrom 4, onti 7; shiblon ½, shiblum ¼, leah ⅛",
+   "text": "A senum of silver equals a senine of gold, a judge’s pay for one day, and buys one measure of grain. Smaller pieces are halves of the one before.",
+   "refs": [
+    "Alma.11.3",
+    "Alma.11.6-17"
+   ],
+   "quotes": [],
+   "notes": []
+  },
+  {
+   "id": "cubit",
+   "name": "Cubit",
+   "kind": "length",
+   "aliases": [
+    "ammah",
+    "cubits",
+    "forearm"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "אַמָּה"
+    },
+    {
+     "lang": "grc",
+     "text": "πῆχυς"
+    }
+   ],
+   "period": "Biblical period",
+   "region": "Israel and Judah",
+   "basis": "approximate",
+   "size": "44–56 cm",
+   "range": {
+    "low": 44,
+    "high": 56,
+    "unit": "cm"
+   },
+   "relation": null,
+   "text": "The length of the forearm. More than one cubit was in use, so sizes such as the ark’s are a range.",
+   "refs": [
+    "Gen.6.15",
+    "Deut.3.11",
+    "2Chr.3.3",
+    "Judg.3.16"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Cubit",
+     "text": "The common computation as to the length of the cubit makes it 20.24 inches for the ordinary cubit, and 21.888 inches for the sacred one."
+    },
+    {
+     "source": "smith",
+     "article": "Weights And Measures",
+     "text": "The data for determining the actual length of the Mosaic cubit involve peculiar difficulties, and absolute certainty seems unattainable."
+    }
+   ],
+   "notes": [
+    {
+     "source": "Bible Odyssey",
+     "url": "https://www.bibleodyssey.org/articles/the-siloam-inscription-and-hezekiahs-tunnel/",
+     "text": "The Siloam inscription gives the length of Hezekiah’s tunnel in Jerusalem as 1,200 cubits. The tunnel is about 533 meters long, or 44 cm a cubit."
+    }
+   ]
+  },
+  {
+   "id": "long-cubit",
+   "name": "Ezekiel’s cubit",
+   "kind": "length",
+   "aliases": [
+    "ammah",
+    "great cubit",
+    "royal cubit"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "אַמָּה וָטֹפַח"
+    }
+   ],
+   "period": "Babylonian exile",
+   "region": "Ezekiel’s temple vision",
+   "basis": "exact",
+   "size": "A cubit and a handbreadth",
+   "range": null,
+   "relation": "1 cubit and 1 handbreadth",
+   "text": "Ezekiel says his measuring cubit is one handbreadth longer than a cubit.",
+   "refs": [
+    "Ezek.40.5",
+    "Ezek.43.13"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Weights And Measures",
+     "text": "The old Mosaic or legal cubit, a handbreadth larger than the first, and agreeing with the smaller Egyptian cubit"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "span",
+   "name": "Span",
+   "kind": "length",
+   "aliases": [
+    "zeret"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "זֶרֶת"
+    }
+   ],
+   "period": "Biblical period",
+   "region": "Israel and Judah",
+   "basis": "approximate",
+   "size": "About 22–28 cm",
+   "range": {
+    "low": 22,
+    "high": 28,
+    "unit": "cm"
+   },
+   "relation": null,
+   "text": "The width of a spread hand, about half a cubit. Goliath’s height is given as six cubits and a span.",
+   "refs": [
+    "Exod.28.16",
+    "1Sam.17.4",
+    "Isa.40.12"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Weights And Measures",
+     "text": "the span, i.e. the full stretch between the tips of the thumb and the little finger."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "handbreadth",
+   "name": "Handbreadth",
+   "kind": "length",
+   "aliases": [
+    "hand",
+    "palm",
+    "tefach"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "טֶפַח"
+    }
+   ],
+   "period": "Biblical period",
+   "region": "Israel and Judah",
+   "basis": "approximate",
+   "size": "About 7–10 cm",
+   "range": {
+    "low": 7,
+    "high": 10,
+    "unit": "cm"
+   },
+   "relation": "4 fingers",
+   "text": "The width of four fingers held together.",
+   "refs": [
+    "Exod.25.25",
+    "1Kgs.7.26",
+    "Ps.39.6"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Handbreadth",
+     "text": "A measure of four fingers, equal to about four inches"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "finger",
+   "name": "Finger",
+   "kind": "length",
+   "aliases": [
+    "digit",
+    "etzba",
+    "fingerbreadth"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "אֶצְבַּע"
+    }
+   ],
+   "period": "Biblical period",
+   "region": "Israel and Judah",
+   "basis": "approximate",
+   "size": "About 2 cm",
+   "range": {
+    "low": 1.8,
+    "high": 2.5,
+    "unit": "cm"
+   },
+   "relation": "¼ of a handbreadth",
+   "text": "The smallest length, used for the thickness of the Temple’s hollow bronze pillars.",
+   "refs": [
+    "Jer.52.21"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Weights And Measures",
+     "text": "The Hebrew lesser measures were the finger's breadth, (Jeremiah 52:21) only"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "reed",
+   "name": "Measuring reed",
+   "kind": "length",
+   "aliases": [
+    "kaneh",
+    "rod"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "קָנֶה"
+    }
+   ],
+   "period": "Babylonian exile",
+   "region": "Ezekiel’s temple vision",
+   "basis": "exact",
+   "size": "6 long cubits",
+   "range": {
+    "low": 3.1,
+    "high": 4,
+    "unit": "m"
+   },
+   "relation": "6 of Ezekiel’s cubits",
+   "text": "A rod for measuring buildings.",
+   "refs": [
+    "Ezek.40.5",
+    "Ezek.41.8"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Weights And Measures",
+     "text": "The reed (kaneh), for measuring buildings (like the Roman decempeda), was to 6 cubits."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "fathom",
+   "name": "Fathom",
+   "kind": "length",
+   "aliases": [
+    "fathoms",
+    "orguia"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "ὀργυιά"
+    }
+   ],
+   "period": "Roman period",
+   "region": "Mediterranean",
+   "basis": "approximate",
+   "size": "About 1.8 m",
+   "range": {
+    "low": 1.8,
+    "high": 1.9,
+    "unit": "m"
+   },
+   "relation": null,
+   "text": "The reach of two outstretched arms, used by sailors to measure depth.",
+   "refs": [
+    "Acts.27.28"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Fathom",
+     "text": "the distance between the extremities of both arms fully stretched out."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "stadion",
+   "name": "Stadion",
+   "kind": "distance",
+   "aliases": [
+    "furlong",
+    "furlongs",
+    "stadia",
+    "stadium"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "στάδιον"
+    }
+   ],
+   "period": "Roman period",
+   "region": "Greek-speaking world",
+   "basis": "approximate",
+   "size": "About 185 m",
+   "range": {
+    "low": 180,
+    "high": 190,
+    "unit": "m"
+   },
+   "relation": "⅛ of a Roman mile",
+   "text": "A Greek distance. Emmaus is sixty stadia from Jerusalem in Luke.",
+   "refs": [
+    "Luke.24.13",
+    "John.6.19",
+    "Rev.14.20"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Furlong",
+     "text": "A stadium, a Greek measure of distance equal to 606 feet and 9 inches"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "mile",
+   "name": "Roman mile",
+   "kind": "distance",
+   "aliases": [
+    "miles",
+    "milion"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "μίλιον"
+    }
+   ],
+   "period": "Roman period",
+   "region": "Roman empire",
+   "basis": "approximate",
+   "size": "About 1.5 km",
+   "range": {
+    "low": 1.47,
+    "high": 1.5,
+    "unit": "km"
+   },
+   "relation": "1,000 paces",
+   "text": "A thousand double steps. A person could be made to carry a load this far.",
+   "refs": [
+    "Matt.5.41"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Mile",
+     "text": "a Roman measure of 1,000 paces of 5 feet each."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "sabbath-days-journey",
+   "name": "Sabbath day’s journey",
+   "kind": "distance",
+   "aliases": [
+    "shabbat limit",
+    "techum",
+    "techum shabbat",
+    "tehum"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "תְּחוּם שַׁבָּת"
+    },
+    {
+     "lang": "grc",
+     "text": "σαββάτου ὁδός"
+    }
+   ],
+   "period": "Second Temple period",
+   "region": "Judea and Galilee",
+   "basis": "exact",
+   "size": "2,000 cubits",
+   "range": {
+    "low": 0.88,
+    "high": 1.12,
+    "unit": "km"
+   },
+   "relation": "2,000 cubits",
+   "text": "How far a person may walk beyond the town on Shabbat under rabbinic law. Rabbinic law measures it from the edge of the town and allows ways to extend it.",
+   "refs": [
+    "Acts.1.12",
+    "Exod.16.29",
+    "Num.35.5",
+    "Josh.3.4"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Sabbath day's journey",
+     "text": "Supposed to be a distance of 2,000 cubits, or less than half-a-mile, the distance to which, according to Jewish tradition, it was allowable to travel on the Sabbath day without violating the law"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "days-journey",
+   "name": "Day’s journey",
+   "kind": "distance",
+   "aliases": [
+    "days journey",
+    "three days' journey"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "דֶּרֶךְ יוֹם"
+    }
+   ],
+   "period": "Biblical period",
+   "region": "The Near East",
+   "basis": "unknown",
+   "size": "No fixed length",
+   "range": null,
+   "relation": null,
+   "text": "How far people went in a day, not a set distance. Estimates run from 10 miles for a large group to 30 for a rider.",
+   "refs": [
+    "Gen.31.23",
+    "Exod.3.18",
+    "Num.11.31",
+    "Luke.2.44"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Day's journey",
+     "text": "The usual length of a day's journey in the East, on camel or horseback, in six or eight hours, is about 25 or 30 miles."
+    },
+    {
+     "source": "smith",
+     "article": "Weights And Measures",
+     "text": "The ordinary day's journey among the Jews was 30 miles; but when they travelled in companies, only ten miles."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "furrow",
+   "name": "Acre (yoke of land)",
+   "kind": "area",
+   "aliases": [
+    "acres",
+    "tsemed",
+    "tzemed",
+    "yoke"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "צֶמֶד"
+    }
+   ],
+   "period": "Biblical period",
+   "region": "Israel and Judah",
+   "basis": "approximate",
+   "size": "About an acre",
+   "range": null,
+   "relation": null,
+   "text": "As much land as a pair of oxen could plow in a day.",
+   "refs": [
+    "Isa.5.10",
+    "1Sam.14.14"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Acre",
+     "text": "denotes a space of ground that may be ploughed by a yoke of oxen in a day."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "bath",
+   "name": "Bath",
+   "kind": "volume",
+   "aliases": [
+    "baths",
+    "batos",
+    "measure",
+    "measures"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "בַּת"
+    },
+    {
+     "lang": "grc",
+     "text": "βάτος"
+    }
+   ],
+   "period": "Biblical period",
+   "region": "Israel and Judah",
+   "basis": "approximate",
+   "size": "21–40 L",
+   "range": {
+    "low": 21,
+    "high": 40,
+    "unit": "L"
+   },
+   "relation": "1 ephah, or 1/10 of a homer",
+   "text": "A measure for oil, wine and water. Marked jar fragments point to the low end and older reference works to the high end.",
+   "refs": [
+    "Ezek.45.11",
+    "1Kgs.7.26",
+    "Isa.5.10"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Bath",
+     "text": "It contained 8 gallons 3 quarts of our measure."
+    },
+    {
+     "source": "smith",
+     "article": "Weights And Measures",
+     "text": "The absolute values of the liquid and the dry measures are stated differently by Josephus and the rabbinists"
+    }
+   ],
+   "notes": [
+    {
+     "source": "Holman Bible Dictionary",
+     "url": "https://www.studylight.org/dictionaries/hbd/w/weights-and-measures.html",
+     "text": "Two marked jar fragments suggest a bath of about 21 to 23 liters."
+    }
+   ]
+  },
+  {
+   "id": "ephah",
+   "name": "Ephah",
+   "kind": "volume",
+   "aliases": [
+    "eifah",
+    "eyphah",
+    "measure",
+    "measures"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "אֵיפָה"
+    }
+   ],
+   "period": "Biblical period",
+   "region": "Israel and Judah",
+   "basis": "approximate",
+   "size": "21–40 L",
+   "range": {
+    "low": 21,
+    "high": 40,
+    "unit": "L"
+   },
+   "relation": "1 bath, 3 seahs, or 10 omers",
+   "text": "The main grain measure. Ezekiel sets it equal to the bath.",
+   "refs": [
+    "Ezek.45.11",
+    "Exod.16.36",
+    "Lev.19.36",
+    "Ruth.2.17"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Ephah",
+     "text": "a grain measure containing \"three seahs or ten omers,\" and equivalent to the bath for liquids"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "homer",
+   "name": "Homer",
+   "kind": "volume",
+   "aliases": [
+    "chomer",
+    "heap",
+    "heaps"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "חֹמֶר"
+    }
+   ],
+   "period": "Biblical period",
+   "region": "Israel and Judah",
+   "basis": "approximate",
+   "size": "210–400 L",
+   "range": {
+    "low": 210,
+    "high": 400,
+    "unit": "L"
+   },
+   "relation": "10 ephahs or 10 baths",
+   "text": "The largest dry measure. It is a different word from omer, a much smaller one.",
+   "refs": [
+    "Ezek.45.11",
+    "Lev.27.16",
+    "Num.11.32",
+    "Hos.3.2"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Homer",
+     "text": "Heap, the largest of dry measures, containing about 8 bushels or 1 quarter English = 10 ephahs"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "cor",
+   "name": "Cor",
+   "kind": "volume",
+   "aliases": [
+    "cors",
+    "kor",
+    "koros",
+    "measure",
+    "measures"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "כֹּר"
+    },
+    {
+     "lang": "grc",
+     "text": "κόρος"
+    }
+   ],
+   "period": "Monarchy to Roman period",
+   "region": "Israel and Judah",
+   "basis": "approximate",
+   "size": "205–400 L",
+   "range": {
+    "low": 205,
+    "high": 400,
+    "unit": "L"
+   },
+   "relation": "1 homer, or 10 baths",
+   "text": "The same size as a homer. Rabbinic and Josephus’s figures differ by almost half.",
+   "refs": [
+    "Ezek.45.14",
+    "1Kgs.5.2",
+    "Luke.16.7"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Cor",
+     "text": "The Rabbins estimated the cor at forty-five gallons, while Josephus estimated it at about eighty-seven."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "lethech",
+   "name": "Lethech",
+   "kind": "volume",
+   "aliases": [
+    "half homer",
+    "half-homer",
+    "letekh"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "לֶתֶךְ"
+    }
+   ],
+   "period": "Time of Hosea",
+   "region": "Israel",
+   "basis": "approximate",
+   "size": "105–200 L",
+   "range": {
+    "low": 105,
+    "high": 200,
+    "unit": "L"
+   },
+   "relation": "Half a homer",
+   "text": "A grain measure named once, read as half a homer.",
+   "refs": [
+    "Hos.3.2"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Weights And Measures",
+     "text": "The lethec, or \"half homer\" literally meaning what is poured out; it occurs only in (Hosea 3:2)"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "seah",
+   "name": "Seah",
+   "kind": "volume",
+   "aliases": [
+    "measure",
+    "measures",
+    "peck",
+    "saton",
+    "se'ah"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "סְאָה"
+    },
+    {
+     "lang": "grc",
+     "text": "σάτον"
+    }
+   ],
+   "period": "Biblical period",
+   "region": "Israel and Judah",
+   "basis": "approximate",
+   "size": "7–13 L",
+   "range": {
+    "low": 7,
+    "high": 13.3,
+    "unit": "L"
+   },
+   "relation": "⅓ of an ephah",
+   "text": "The everyday household measure for grain. English Bibles often say only “measure”.",
+   "refs": [
+    "Gen.18.6",
+    "1Sam.25.18",
+    "2Kgs.7.1",
+    "Matt.13.33"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Weights And Measures",
+     "text": "inasmuch as it was the ordinary measure for household purposes."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "omer",
+   "name": "Omer",
+   "kind": "volume",
+   "aliases": [
+    "issaron",
+    "sheaf",
+    "tenth deal",
+    "tenth part"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "עֹמֶר"
+    }
+   ],
+   "period": "The wilderness",
+   "region": "Sinai",
+   "basis": "exact",
+   "size": "1/10 of an ephah",
+   "range": {
+    "low": 2.1,
+    "high": 4,
+    "unit": "L"
+   },
+   "relation": "1/10 of an ephah",
+   "text": "The manna each person gathered for a day. The word also means a sheaf, and gives its name to the counting of the Omer.",
+   "refs": [
+    "Exod.16.16",
+    "Exod.16.36",
+    "Lev.23.10"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Omer",
+     "text": "A handful, one-tenth of an ephah=half a gallon dry measure"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "kab",
+   "name": "Kab",
+   "kind": "volume",
+   "aliases": [
+    "cab",
+    "kav",
+    "qab"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "קַב"
+    }
+   ],
+   "period": "Time of Elisha",
+   "region": "Samaria",
+   "basis": "approximate",
+   "size": "1.2–2.3 L",
+   "range": {
+    "low": 1.2,
+    "high": 2.3,
+    "unit": "L"
+   },
+   "relation": "1/18 of an ephah",
+   "text": "A small dry measure, named once during a famine.",
+   "refs": [
+    "2Kgs.6.25"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Cab",
+     "text": "a dry measure, the sixth part of a seah, and the eighteenth part of an ephah, equal to about two English quarts."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "hin",
+   "name": "Hin",
+   "kind": "volume",
+   "aliases": [
+    "hins"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "הִין"
+    }
+   ],
+   "period": "Biblical period",
+   "region": "Israel and Judah",
+   "basis": "approximate",
+   "size": "3.5–7 L",
+   "range": {
+    "low": 3.5,
+    "high": 7,
+    "unit": "L"
+   },
+   "relation": "1/6 of a bath, 12 logs",
+   "text": "Measured the oil and wine brought with offerings.",
+   "refs": [
+    "Exod.29.40",
+    "Lev.19.36",
+    "Ezek.4.11"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Weights And Measures",
+     "text": "The hin, a name of Egyptian origin, frequently noticed in the Bible."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "log",
+   "name": "Log",
+   "kind": "volume",
+   "aliases": [
+    "logs"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "לֹג"
+    }
+   ],
+   "period": "The Torah",
+   "region": "Israel and Judah",
+   "basis": "approximate",
+   "size": "0.3–0.6 L",
+   "range": {
+    "low": 0.29,
+    "high": 0.58,
+    "unit": "L"
+   },
+   "relation": "1/12 of a hin",
+   "text": "A small measure of oil, used in the ritual for a person healed of a skin disease.",
+   "refs": [
+    "Lev.14.10"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Log",
+     "text": "It is the Hebrew unit of measure of capacity, and is equal to the contents of six ordinary hen's eggs"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "metretes",
+   "name": "Metretes",
+   "kind": "volume",
+   "aliases": [
+    "firkin",
+    "firkins",
+    "measure",
+    "measures"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "μετρητής"
+    }
+   ],
+   "period": "Roman period",
+   "region": "Judea and Galilee",
+   "basis": "approximate",
+   "size": "About 39–40 L",
+   "range": {
+    "low": 39,
+    "high": 40.5,
+    "unit": "L"
+   },
+   "relation": null,
+   "text": "The size of the stone water jars at Cana is given in these. If John meant the Hebrew bath, the jars were smaller.",
+   "refs": [
+    "John.2.6"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Firkin",
+     "text": "a measure for liquids containing about 8 7/8 gallons."
+    },
+    {
+     "source": "smith",
+     "article": "Weights And Measures",
+     "text": "Very possibly, however, the Greek term represents the Hebrew bath"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "choenix",
+   "name": "Choenix",
+   "kind": "volume",
+   "aliases": [
+    "choinix",
+    "measure",
+    "measures",
+    "quart"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "χοῖνιξ"
+    }
+   ],
+   "period": "Roman period",
+   "region": "Greek-speaking world",
+   "basis": "approximate",
+   "size": "About 1 L",
+   "range": {
+    "low": 0.9,
+    "high": 1.1,
+    "unit": "L"
+   },
+   "relation": null,
+   "text": "One person’s grain for a day. In Revelation it costs a full day’s pay, a famine price.",
+   "refs": [
+    "Rev.6.6"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Weights And Measures",
+     "text": "It represented the amount of corn for a day's food"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "modius",
+   "name": "Modius (measuring basket)",
+   "kind": "volume",
+   "aliases": [
+    "basket",
+    "bushel",
+    "peck"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "μόδιος"
+    }
+   ],
+   "period": "Roman period",
+   "region": "Roman empire",
+   "basis": "approximate",
+   "size": "About 9 L",
+   "range": {
+    "low": 8.7,
+    "high": 9.1,
+    "unit": "L"
+   },
+   "relation": null,
+   "text": "The basket nobody puts over a lamp. The word names a Roman grain measure, and here any container of about that size.",
+   "refs": [
+    "Matt.5.15",
+    "Mark.4.21"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Weights And Measures",
+     "text": "though properly meaning a Roman measure, amounting to about a peck."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "day",
+   "name": "Day",
+   "kind": "time",
+   "aliases": [
+    "evening",
+    "sunset"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "יוֹם"
+    }
+   ],
+   "period": "Biblical period to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "Evening to evening",
+   "range": null,
+   "relation": null,
+   "text": "Jewish days begin in the evening, so Shabbat and festivals start the night before. In the Islamic calendar the day also begins at sunset.",
+   "refs": [
+    "Lev.23.32",
+    "Gen.1.5"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Day",
+     "text": "The Jews reckoned the day from sunset to sunset (Lev. 23:32)."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "hour",
+   "name": "Hour",
+   "kind": "time",
+   "aliases": [
+    "ninth hour",
+    "sha'ah zemanit",
+    "sixth hour",
+    "third hour"
+   ],
+   "forms": [
+    {
+     "lang": "grc",
+     "text": "ὥρα"
+    }
+   ],
+   "period": "Roman period",
+   "region": "Judea and Galilee",
+   "basis": "calendar",
+   "size": "1/12 of daylight",
+   "range": null,
+   "relation": "1/12 of the time from sunrise to sunset",
+   "text": "The daylight was split in twelve, so an hour was longer in summer and shorter in winter. The third hour is mid-morning and the sixth is noon.",
+   "refs": [
+    "John.11.9",
+    "Matt.20.3",
+    "Mark.15.25"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Hour",
+     "text": "At what period the Jews first became acquainted with the division of the day into twelve hours is unknown"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "night-watch",
+   "name": "Watch of the night",
+   "kind": "time",
+   "aliases": [
+    "cock-crowing",
+    "fourth watch",
+    "middle watch",
+    "watches"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "אַשְׁמֹרֶת"
+    },
+    {
+     "lang": "grc",
+     "text": "φυλακή"
+    }
+   ],
+   "period": "Monarchy to Roman period",
+   "region": "Judea and Galilee",
+   "basis": "calendar",
+   "size": "3 or 4 to a night",
+   "range": null,
+   "relation": null,
+   "text": "The Tanakh names three watches. The Gospels follow the Roman count of four.",
+   "refs": [
+    "Judg.7.19",
+    "Lam.2.19",
+    "Matt.14.25",
+    "Mark.13.35"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Watches Of Night",
+     "text": "After the establishment of the Roman supremacy, the number of watches was increased to four"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "sabbath",
+   "name": "Shabbat",
+   "kind": "time",
+   "aliases": [
+    "sabbath",
+    "seventh day",
+    "week"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "שַׁבָּת"
+    }
+   ],
+   "period": "Biblical period to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "Every seventh day",
+   "range": null,
+   "relation": null,
+   "text": "From Friday evening to Saturday night. Most Christians gather on Sunday instead, and some, such as Seventh-day Adventists, keep the seventh day.",
+   "refs": [
+    "Exod.20.8",
+    "Lev.23.3",
+    "Gen.2.2"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Sabbath",
+     "text": "The name is applied to divers great festivals, but principally and usually to the seventh day of the week"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "new-moon",
+   "name": "New moon",
+   "kind": "time",
+   "aliases": [
+    "crescent",
+    "hilal",
+    "rosh chodesh",
+    "rosh hodesh"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "רֹאשׁ חֹדֶשׁ"
+    },
+    {
+     "lang": "ar",
+     "text": "هِلَال"
+    }
+   ],
+   "period": "Biblical period to today",
+   "region": "Jewish and Muslim communities",
+   "basis": "calendar",
+   "size": "Start of each month",
+   "range": null,
+   "relation": null,
+   "text": "Months were once fixed by seeing the new moon. Rabbinic Judaism now calculates them, Karaite Jews look for the moon, and Muslim communities use sighting, calculation or both.",
+   "refs": [
+    "Num.28.11",
+    "1Sam.20.5",
+    "S002.2.189"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Month",
+     "text": "The commencement of the month was generally decided by observation of the new moon."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "hebrew-year",
+   "name": "Hebrew year",
+   "kind": "time",
+   "aliases": [
+    "civil year",
+    "hebrew calendar",
+    "jewish calendar",
+    "leap year"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "שָׁנָה"
+    }
+   ],
+   "period": "Biblical period to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "12 or 13 lunar months",
+   "range": null,
+   "relation": "A thirteenth month in 7 of every 19 years",
+   "text": "Twelve lunar months fall short of the solar year, so a month is added in some years to keep Passover in spring. The Torah counts from Nisan; the year number changes on 1 Tishri.",
+   "refs": [
+    "Exod.12.2",
+    "Deut.16.1",
+    "Lev.23.24"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Month",
+     "text": "In the modern Jewish calendar the intercalary month is introduced seven times in every nineteen years."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "islamic-year",
+   "name": "Islamic year",
+   "kind": "time",
+   "aliases": [
+    "hijri",
+    "islamic calendar",
+    "nasi",
+    "sacred months"
+   ],
+   "forms": [
+    {
+     "lang": "ar",
+     "text": "السَّنَة الهِجْرِيَّة"
+    }
+   ],
+   "period": "Time of Muhammad to today",
+   "region": "Muslim communities",
+   "basis": "calendar",
+   "size": "12 lunar months",
+   "range": null,
+   "relation": "12 lunar months, with none added",
+   "text": "The Quran sets the year at twelve months and rejects moving the sacred ones. No month is added, so each month passes through all the seasons.",
+   "refs": [
+    "S009.9.36",
+    "S009.9.37",
+    "S010.10.5"
+   ],
+   "quotes": [],
+   "notes": []
+  },
+  {
+   "id": "sabbatical-year",
+   "name": "Sabbatical year",
+   "kind": "time",
+   "aliases": [
+    "release",
+    "shemitah",
+    "shmita"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "שְׁמִטָּה"
+    }
+   ],
+   "period": "The Torah to today",
+   "region": "Land of Israel",
+   "basis": "calendar",
+   "size": "Every seventh year",
+   "range": null,
+   "relation": null,
+   "text": "The land rests and debts are released. Many farmers in Israel still observe it, with different rulings on how.",
+   "refs": [
+    "Exod.23.11",
+    "Lev.25.4",
+    "Deut.15.1"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Sabbatical year",
+     "text": "Every seventh year, during which the land, according to the law of Moses, had to remain uncultivated"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "jubilee",
+   "name": "Jubilee",
+   "kind": "time",
+   "aliases": [
+    "fiftieth year",
+    "yovel"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "יוֹבֵל"
+    }
+   ],
+   "period": "The Torah",
+   "region": "Land of Israel",
+   "basis": "calendar",
+   "size": "The fiftieth year",
+   "range": null,
+   "relation": "After 7 sabbatical cycles",
+   "text": "Land returns to its family and servants go free. The Talmud records a debate over whether it was year 49 or a separate year 50. It is not observed today.",
+   "refs": [
+    "Lev.25.10",
+    "Lev.27.17"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Jubilee, The Year Of",
+     "text": "It was celebrated every fiftieth year, marking the half century"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "nisan",
+   "name": "Nisan",
+   "kind": "month",
+   "aliases": [
+    "abib",
+    "aviv",
+    "first month"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "נִיסָן"
+    }
+   ],
+   "period": "After the exile to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "March–April",
+   "range": null,
+   "relation": "Month 1 counted from Nisan",
+   "text": "The month of Passover. The Torah calls it Abib, the month of ripening grain.",
+   "refs": [
+    "Neh.2.1",
+    "Esth.3.7",
+    "Exod.13.4"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Abib",
+     "text": "It was called Nisan, after the Captivity (Neh. 2:1)."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "iyar",
+   "name": "Iyar",
+   "kind": "month",
+   "aliases": [
+    "second month",
+    "zif",
+    "ziv"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "אִיָּר"
+    }
+   ],
+   "period": "After the exile to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "April–May",
+   "range": null,
+   "relation": "Month 2 counted from Nisan",
+   "text": "The Bible calls it Ziv, the month Solomon began the Temple. The name Iyar comes later.",
+   "refs": [
+    "1Kgs.6.1",
+    "1Kgs.6.37"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Zif",
+     "text": "It was called Iyar by the later Jews."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "sivan",
+   "name": "Sivan",
+   "kind": "month",
+   "aliases": [
+    "third month"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "סִיוָן"
+    }
+   ],
+   "period": "After the exile to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "May–June",
+   "range": null,
+   "relation": "Month 3 counted from Nisan",
+   "text": "The month of Shavuot.",
+   "refs": [
+    "Esth.8.9"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Sivan",
+     "text": "used after the Captivity as the name of the third month of the Jewish year"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "tammuz",
+   "name": "Tammuz",
+   "kind": "month",
+   "aliases": [
+    "fourth month"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "תַּמּוּז"
+    }
+   ],
+   "period": "After the exile to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "June–July",
+   "range": null,
+   "relation": "Month 4 counted from Nisan",
+   "text": "The Bible numbers this month but never names it. Ezekiel uses Tammuz for a Babylonian god.",
+   "refs": [
+    "Ezek.8.14",
+    "Zech.8.19"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Month",
+     "text": "Tammuz, the fourth"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "av",
+   "name": "Av",
+   "kind": "month",
+   "aliases": [
+    "ab",
+    "fifth month",
+    "ninth of av",
+    "tisha b'av"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "אָב"
+    }
+   ],
+   "period": "After the exile to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "July–August",
+   "range": null,
+   "relation": "Month 5 counted from Nisan",
+   "text": "Named only after the Bible. Its ninth day mourns the loss of both Temples.",
+   "refs": [
+    "2Kgs.25.8",
+    "Jer.52.12",
+    "Zech.7.5"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Month",
+     "text": "Ab, the fifth"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "elul",
+   "name": "Elul",
+   "kind": "month",
+   "aliases": [
+    "sixth month"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "אֱלוּל"
+    }
+   ],
+   "period": "After the exile to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "August–September",
+   "range": null,
+   "relation": "Month 6 counted from Nisan",
+   "text": "Nehemiah finished Jerusalem’s wall on its twenty-fifth day.",
+   "refs": [
+    "Neh.6.15"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Elul",
+     "text": "the name of the sixth month of the ecclesiastical year, and the twelfth of the civil year."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "tishri",
+   "name": "Tishri",
+   "kind": "month",
+   "aliases": [
+    "ethanim",
+    "seventh month",
+    "tishrei",
+    "tisri"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "תִּשְׁרֵי"
+    }
+   ],
+   "period": "After the exile to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "September–October",
+   "range": null,
+   "relation": "Month 7 counted from Nisan",
+   "text": "The Bible calls it Ethanim, or the seventh month. It holds Rosh Hashanah, Yom Kippur and Sukkot.",
+   "refs": [
+    "1Kgs.8.2",
+    "Lev.23.24"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Ethanim",
+     "text": "called Tisri after the Exile; corresponding to part of September and October."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "marcheshvan",
+   "name": "Marcheshvan",
+   "kind": "month",
+   "aliases": [
+    "bul",
+    "cheshvan",
+    "eighth month",
+    "heshvan"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "מַרְחֶשְׁוָן"
+    }
+   ],
+   "period": "After the exile to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "October–November",
+   "range": null,
+   "relation": "Month 8 counted from Nisan",
+   "text": "The Bible calls it Bul, the month Solomon’s Temple was finished. Often shortened to Cheshvan.",
+   "refs": [
+    "1Kgs.6.38"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Bul",
+     "text": "the eighth ecclesiastical month of the year (1 Kings 6:38), and the second month of the civil year; later called Marchesvan"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "kislev",
+   "name": "Kislev",
+   "kind": "month",
+   "aliases": [
+    "chisleu",
+    "chislev",
+    "ninth month"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "כִּסְלֵו"
+    }
+   ],
+   "period": "After the exile to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "November–December",
+   "range": null,
+   "relation": "Month 9 counted from Nisan",
+   "text": "Hanukkah begins on its twenty-fifth day.",
+   "refs": [
+    "Neh.1.1",
+    "Zech.7.1"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Chisleu",
+     "text": "The name adopted from the Babylonians by the Jews after the Captivity"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "tevet",
+   "name": "Tevet",
+   "kind": "month",
+   "aliases": [
+    "tebeth",
+    "tenth month"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "טֵבֵת"
+    }
+   ],
+   "period": "After the exile to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "December–January",
+   "range": null,
+   "relation": "Month 10 counted from Nisan",
+   "text": "The month Esther was brought to King Ahasuerus.",
+   "refs": [
+    "Esth.2.16"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Tebeth",
+     "text": "used by the later Jews as denoting the tenth month of the year."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "shevat",
+   "name": "Shevat",
+   "kind": "month",
+   "aliases": [
+    "eleventh month",
+    "sebat",
+    "shebat"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "שְׁבָט"
+    }
+   ],
+   "period": "After the exile to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "January–February",
+   "range": null,
+   "relation": "Month 11 counted from Nisan",
+   "text": "The date of one of Zechariah’s visions.",
+   "refs": [
+    "Zech.1.7"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Sebat",
+     "text": "The eleventh month of the Hebrew year"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "adar",
+   "name": "Adar",
+   "kind": "month",
+   "aliases": [
+    "adar sheni",
+    "second adar",
+    "twelfth month",
+    "veadar"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "אֲדָר"
+    }
+   ],
+   "period": "After the exile to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "February–March",
+   "range": null,
+   "relation": "Month 12 counted from Nisan",
+   "text": "The month of Purim. In a leap year there are two, and Purim is kept in the second.",
+   "refs": [
+    "Esth.3.7",
+    "Esth.9.21"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Month",
+     "text": "The name of the intercalary month was Ve-adar, i.e. the additional Adar."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "ramadan",
+   "name": "Ramadan",
+   "kind": "month",
+   "aliases": [
+    "fast",
+    "fasting",
+    "ninth month",
+    "sawm"
+   ],
+   "forms": [
+    {
+     "lang": "ar",
+     "text": "رَمَضَان"
+    }
+   ],
+   "period": "Time of Muhammad to today",
+   "region": "Muslim communities",
+   "basis": "calendar",
+   "size": "29 or 30 days",
+   "range": null,
+   "relation": "Ninth month of the Islamic year",
+   "text": "The month of fasting, and the only month the Quran names. It moves about 11 days earlier each solar year.",
+   "refs": [
+    "S002.2.185"
+   ],
+   "quotes": [],
+   "notes": []
+  },
+  {
+   "id": "passover",
+   "name": "Passover",
+   "kind": "festival",
+   "aliases": [
+    "pascha",
+    "pesach",
+    "unleavened bread"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "פֶּסַח"
+    }
+   ],
+   "period": "The Torah to today",
+   "region": "Jewish and Samaritan communities",
+   "basis": "calendar",
+   "size": "14–21 Nisan",
+   "range": null,
+   "relation": null,
+   "text": "Recalls the exodus from Egypt. Rabbinic custom adds an eighth day outside Israel, which many Reform communities do not keep. Samaritans still offer a sacrifice on Mount Gerizim.",
+   "refs": [
+    "Exod.12.14",
+    "Lev.23.5",
+    "Lev.23.6"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Passover",
+     "text": "Strictly speaking the Passover only applied to the paschal supper and the feast of unleavened bread followed"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "shavuot",
+   "name": "Shavuot (Pentecost)",
+   "kind": "festival",
+   "aliases": [
+    "feast of weeks",
+    "firstfruits",
+    "omer",
+    "pentecost",
+    "weeks"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "שָׁבוּעוֹת"
+    },
+    {
+     "lang": "grc",
+     "text": "πεντηκοστή"
+    }
+   ],
+   "period": "The Torah to today",
+   "region": "Jewish and Christian communities",
+   "basis": "calendar",
+   "size": "50th day of the count",
+   "range": null,
+   "relation": "7 weeks and 1 day",
+   "text": "Leviticus counts from “the morrow after the day of rest”. Rabbinic Jews start on the second day of Passover; Karaite Jews start on the Sunday. Christians mark Pentecost fifty days into Easter for the gift of the Spirit.",
+   "refs": [
+    "Lev.23.15-16",
+    "Exod.34.22",
+    "Acts.2.1"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Pentecost",
+     "text": "seven complete weeks, i.e., forty-nine days, were to be reckoned, and this feast was held on the fiftieth day."
+    }
+   ],
+   "notes": [
+    {
+     "source": "The Karaite Korner",
+     "url": "https://karaite-korner.org/shavuot.shtml",
+     "text": "Karaite Jews count from the Sunday during Passover, so their Shavuot always falls on a Sunday."
+    }
+   ]
+  },
+  {
+   "id": "rosh-hashanah",
+   "name": "Rosh Hashanah",
+   "kind": "festival",
+   "aliases": [
+    "feast of trumpets",
+    "jewish new year",
+    "trumpets",
+    "yom teruah"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "רֹאשׁ הַשָּׁנָה"
+    }
+   ],
+   "period": "The Torah to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "1 Tishri",
+   "range": null,
+   "relation": null,
+   "text": "The Torah calls it a memorial with the blast of horns. Keeping the day as Rosh Hashanah, the new year, comes from later tradition.",
+   "refs": [
+    "Lev.23.24",
+    "Num.29.1"
+   ],
+   "quotes": [
+    {
+     "source": "easton",
+     "article": "Trumpets, Feast of",
+     "text": "The special design of this feast, which is described in these verses, is not known."
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "yom-kippur",
+   "name": "Yom Kippur",
+   "kind": "festival",
+   "aliases": [
+    "atonement",
+    "day of atonement",
+    "fast"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "יוֹם כִּפּוּר"
+    }
+   ],
+   "period": "The Torah to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "10 Tishri",
+   "range": null,
+   "relation": null,
+   "text": "A fast from evening to evening. The high priest’s service in Leviticus ended with the Temple; prayer and fasting continue.",
+   "refs": [
+    "Lev.16.29",
+    "Lev.23.27"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Atonement, The Day Of",
+     "text": "It was kept on the tenth day of Tisri, that is, from the evening of the ninth to the evening of the tenth of that month"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "sukkot",
+   "name": "Sukkot",
+   "kind": "festival",
+   "aliases": [
+    "booths",
+    "ingathering",
+    "shemini atzeret",
+    "tabernacles"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "סֻכּוֹת"
+    }
+   ],
+   "period": "The Torah to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "15–21 Tishri, then an 8th day",
+   "range": null,
+   "relation": null,
+   "text": "A harvest festival of living in booths. Families still build them, and an eighth day of assembly follows.",
+   "refs": [
+    "Lev.23.34",
+    "Lev.23.36",
+    "Lev.23.42",
+    "Neh.8.15"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Tabernacles, The Feast Of",
+     "text": "Its duration was strictly only seven days, (16:13; Ezekiel 45:25) but it was followed by a day of holy convocation"
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "hanukkah",
+   "name": "Hanukkah",
+   "kind": "festival",
+   "aliases": [
+    "chanukah",
+    "dedication",
+    "feast of dedication",
+    "festival of lights"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "חֲנֻכָּה"
+    }
+   ],
+   "period": "Second Temple period to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "25 Kislev, 8 days",
+   "range": null,
+   "relation": null,
+   "text": "Marks the rededication of the Temple under Judah Maccabee. It is told in Maccabees, which is not in the Jewish Bible. John mentions it. Karaite Jews do not keep it.",
+   "refs": [
+    "John.10.22"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Dedication, Feast Of The",
+     "text": "It commenced on the 25th of Chisleu (early in December)"
+    }
+   ],
+   "notes": [
+    {
+     "source": "Sefaria, source sheet on Karaites",
+     "url": "https://www.sefaria.org/sheets/232768",
+     "text": "Hanukkah is later than the Bible, so Karaites did not celebrate it."
+    }
+   ]
+  },
+  {
+   "id": "purim",
+   "name": "Purim",
+   "kind": "festival",
+   "aliases": [
+    "lots",
+    "pur",
+    "shushan purim"
+   ],
+   "forms": [
+    {
+     "lang": "he",
+     "text": "פּוּרִים"
+    }
+   ],
+   "period": "Persian period to today",
+   "region": "Jewish communities",
+   "basis": "calendar",
+   "size": "14 or 15 Adar",
+   "range": null,
+   "relation": null,
+   "text": "Celebrates the rescue told in Esther. Most places keep the 14th; Jerusalem and other cities walled in ancient times keep the 15th.",
+   "refs": [
+    "Esth.9.21",
+    "Esth.3.7"
+   ],
+   "quotes": [
+    {
+     "source": "smith",
+     "article": "Purim",
+     "text": "The festival lasted two days, and was regularly observed on the 14th and 15th of Adar."
+    }
+   ],
+   "notes": []
+  }
+ ]
+}
