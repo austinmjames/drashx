@@ -5,7 +5,7 @@ import {once} from "node:events";
 import {chromium} from "playwright-core";
 import bundled from "@sparticuz/chromium";
 const port=Number(process.env.DRASHX_TEST_PORT||4401),base=`http://127.0.0.1:${port}`;
-const christian=127,islamic=73;
+const christian=209,islamic=131;
 const env={...process.env,NEXT_TELEMETRY_DISABLED:"1",DRASHX_PUBLIC_METRICS_ENABLED:"0"};
 delete env.NEXT_PUBLIC_SUPABASE_URL;delete env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;delete env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const next=spawn(process.execPath,["node_modules/next/dist/bin/next","start","-H","127.0.0.1","-p",String(port)],{env,stdio:"inherit"});let browser;
@@ -172,7 +172,7 @@ try{
   {
    const early=line.getByRole("region",{name:"Before creation"});assert.equal(await early.getByRole("listitem").count(),4);assert.equal(await early.getByText("Jewish theology",{exact:true}).count(),2);assert.equal(await early.getByText(/BCE|not known/).count(),0);
    await when.fill("");if(process.env.DRASHX_MAP_SHOTS)await page.screenshot({path:`${process.env.DRASHX_MAP_SHOTS}/before-${width}.png`,fullPage:false});
-   await pick("Religion","Jewish");await line.getByText(/^206 events$/).waitFor();await pick("Calendar","Hebrew years");await ask("2448");await line.getByText(/^Closest to 2448 AM: The Exodus, 2448 AM/).waitFor();if(process.env.DRASHX_MAP_SHOTS){await page.waitForTimeout(200);await page.screenshot({path:`${process.env.DRASHX_MAP_SHOTS}/jewish-${width}.png`});}await pick("Calendar","BCE / CE");
+   await pick("Religion","Jewish");await line.getByText(/^296 events$/).waitFor();await pick("Calendar","Hebrew years");await ask("2448");await line.getByText(/^Closest to 2448 AM: The Exodus, 2448 AM/).waitFor();if(process.env.DRASHX_MAP_SHOTS){await page.waitForTimeout(200);await page.screenshot({path:`${process.env.DRASHX_MAP_SHOTS}/jewish-${width}.png`});}await pick("Calendar","BCE / CE");
    {await pick("Calendar","BCE / CE");await ask("165 BCE");await line.getByText("Closest to 165 BCE: The Temple is rededicated, c. 165 BCE",{exact:true}).waitFor();await pick("Religion","All religions");await unfold(/Destruction of the Second Temple/);await line.getByRole("button",{name:"Another date: 67–68 CE"}).waitFor();await unfold(/Second Temple built/);await line.getByRole("button",{name:"Another date: c. 516 BCE"}).waitFor();if(process.env.DRASHX_MAP_SHOTS)await page.screenshot({path:`${process.env.DRASHX_MAP_SHOTS}/second-${width}.png`});}
    const other=line.getByRole("button",{name:"Another date: c. 587–586 BCE"});await when.fill("");await unfold(/First Temple destroyed/);await other.focus();await other.press("Enter");await page.waitForFunction(()=>document.activeElement?.matches("li[aria-current]")&&/Fall of Jerusalem/.test(document.activeElement.textContent));
    await line.getByRole("button",{name:"Another date: 424–423 BCE"}).waitFor();assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

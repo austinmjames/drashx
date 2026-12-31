@@ -14,7 +14,7 @@ const traditions={jewish:"Jewish",christian:"Christian",islamic:"Islamic","latte
 export function inventoryEvents({sources,events}:EventInventory):(TimelineEvent&{refs:string[]})[]{
  return events.map(e=>({id:e.id,title:e.title,startYear:e.startYear,endYear:e.endYear,approximate:e.dating==="approximate",traditional:e.dating==="traditional",tradition:e.tradition===null?null:traditions[e.tradition],period:null,description:e.description,detail:e.detail,tags:e.tags,placeName:e.place,
   hebrewYear:e.hebrewYear,theology:e.theology,beforeCreation:e.beforeCreation,differs:e.differs,
-  sources:[...new Set(e.evidence.flatMap(x=>"source" in x?x.source:[]))].map(id=>({label:`${sources[id].author}, ${sources[id].title}${e.tradition===null?` · ${e.evidence.flatMap(x=>"source" in x&&x.source===id&&x.locator?[x.locator]:[])[0]??""}`:""}`,url:sources[id].url,license:sources[id].license})),refs:e.refs}));
+  sources:[...new Set(e.evidence.flatMap(x=>"source" in x?x.source:[]))].map(id=>({label:`${sources[id].author}, ${sources[id].title}${e.evidence.flatMap(x=>"source" in x&&x.source===id&&x.locator?[` · ${x.locator}`]:[])[0]??""}`,url:sources[id].url,license:sources[id].license})),refs:e.refs}));
 }
 /** Years counted without the missing year 0, so distances across it are right. */
 const steady=(year:number)=>year<0?year+1:year;
