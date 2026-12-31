@@ -29,7 +29,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 const heading = "text-xl font-semibold tracking-tight sm:text-2xl";
-const prose = "max-w-prose leading-7";
 export default async function GuidePage({ params }: Props) {
   const guide = findGuide((await params).slug);
   if (!guide) notFound();
@@ -40,14 +39,14 @@ export default async function GuidePage({ params }: Props) {
   const direction = textDirection(book?.languageCode ?? "en");
   return <main className={pageFrame()}>
     <JsonLd value={breadcrumbsData(trail)} />
-    <JsonLd value={{ "@context": "https://schema.org", "@type": "Article", headline: guide.title, description: guide.description, datePublished: guide.published, inLanguage: "en", mainEntityOfPage: absoluteUrl(guidePath(guide.slug)), image: absoluteUrl(`/marketing/job-study/pages/${guide.sample === "opening" ? "018" : "184"}.webp`), author: { "@type": "Organization", name: "DrashX", url: absoluteUrl("/") }, publisher: { "@type": "Organization", name: "DrashX", url: absoluteUrl("/") } }} />
+    <JsonLd value={{ "@context": "https://schema.org", "@type": "Article", headline: guide.title, description: guide.description, datePublished: guide.published, inLanguage: "en", mainEntityOfPage: absoluteUrl(guidePath(guide.slug)), ...(guide.sample ? { image: absoluteUrl(`/marketing/job-study/pages/${guide.sample === "opening" ? "018" : "184"}.webp`) } : {}), author: { "@type": "Organization", name: "DrashX", url: absoluteUrl("/") }, publisher: { "@type": "Organization", name: "DrashX", url: absoluteUrl("/") } }} />
     <PublicBreadcrumbs trail={trail} />
     <article className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-8">
       <PageHeader title={guide.title}>
         {guide.deck && <p className="max-w-prose text-lg leading-7 text-fg-secondary">{guide.deck}</p>}
         <p className="text-sm text-fg-secondary">By DrashX</p>
       </PageHeader>
-      <div className="grid gap-4">{guide.opening.map(text => <p key={text} className={`${prose} text-lg`}>{text}</p>)}</div>
+      {guide.opening.length > 0 && <div className="grid gap-4 text-lg"><GuideBlocks blocks={guide.opening} /></div>}
       {guide.sections.map(section => <section key={section.title} className="grid gap-3">
         <h2 className={heading}>{section.title}</h2>
         <GuideBlocks blocks={section.body} />
@@ -62,13 +61,17 @@ export default async function GuidePage({ params }: Props) {
           <div className="grid gap-1 border-t border-border-subtle pt-4"><p className="text-sm text-fg-secondary">Sample note</p><h4 className="font-semibold">{example.noteTitle}</h4><p className="leading-7">{example.note}</p></div>
         </div>
       </section>}
-      <section className="grid gap-3" aria-labelledby="guide-pages"><h2 id="guide-pages" className={heading}>What the finished pages look like</h2><SampleSpread spread={guide.sample} /></section>
-      <section className="grid gap-3" aria-labelledby="guide-questions"><h2 id="guide-questions" className={heading}>Common questions</h2><QuestionList questions={guide.questions} /></section>
+      {guide.sample && <section className="grid gap-3" aria-labelledby="guide-pages"><h2 id="guide-pages" className={heading}>What the finished pages look like</h2><SampleSpread spread={guide.sample} /></section>}
+      {guide.questions.length > 0 && <section className="grid gap-3" aria-labelledby="guide-questions"><h2 id="guide-questions" className={heading}>Common questions</h2><QuestionList questions={guide.questions} /></section>}
     </article>
-    <div className="flex flex-wrap gap-2">
+    {guide.start && <div className="flex flex-wrap gap-2">
       <Suspense fallback={<Skeleton className="h-12 w-48 rounded-full" />}><GuideAction start={guide.start} /></Suspense>
       {findCatalogBook(guide.start.book) && <Link href={`/read/${guide.start.book}/${guide.start.chapter}`} className={`${actionButtonClass("quiet")} min-h-12`}>Read the passage</Link>}
-    </div>
+    </div>}
+    {guide.resources && <nav aria-label="Related resources" className="grid gap-2 border-t border-border-subtle pt-4">
+      <h2 className={heading}>Related resources</h2>
+      {guide.resources.map(({ href, label }) => <Link key={href} href={href} prefetch={false} className="inline-flex min-h-11 w-fit max-w-full items-center wrap-anywhere underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">{label}</Link>)}
+    </nav>}
     <nav aria-label="More guides" className="grid gap-1 border-t border-border-subtle pt-4">
       {others.map(item => <Link key={item.slug} href={guidePath(item.slug)} className="inline-flex min-h-11 w-fit max-w-full items-center wrap-anywhere underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-focus-ring">{item.title}</Link>)}
     </nav>

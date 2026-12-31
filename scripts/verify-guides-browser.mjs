@@ -15,7 +15,8 @@ const text = value => value.replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").repl
 /** What a reader sees for a block of guide text: no bold, italic or link marks. */
 const plain = value => value.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/\*+/g, "").replace(/\s+/g, " ");
 const joined = value => value.replace(/\s/g, "");
-const shown = block => (typeof block === "string" ? [block] : block.list ?? block.quote ?? [...block.table.head, ...block.table.rows.flat()]).map(plain);
+const runText = runs => runs.map(run => run.text).join("");
+const shown = block => typeof block === "string" ? [plain(block)] : block.rich ? [runText(block.rich)] : block.richList ? block.richList.map(runText) : block.richTable ? [...block.richTable.head, ...block.richTable.rows.flat()].map(runText) : block.subheading ? [block.subheading.title] : (block.list ?? block.quote ?? [...block.table.head, ...block.table.rows.flat()]).map(plain);
 const app = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start", "-H", "127.0.0.1", "-p", port], { env: { ...process.env, NEXT_TELEMETRY_DISABLED: "1", DRASHX_PUBLIC_METRICS_ENABLED: "0" }, stdio: ["ignore", "ignore", "pipe"] });
 let browser, log = ""; app.stderr.on("data", chunk => { log += chunk; });
 try {
@@ -32,7 +33,8 @@ try {
     if (guide) {
       const crumbs = kind("BreadcrumbList").itemListElement;
       assert.equal(crumbs.at(-1).item, absoluteUrl(path)); assert.equal(kind("Article").headline, guide.title);
-      for (const value of [guide.title, "By DrashX", ...(guide.deck ? [guide.deck] : []), ...guide.opening, ...guide.sections.flatMap(section => [section.title, ...section.body.flatMap(shown), ...(section.steps ?? [])]), ...(guide.example ? [guide.example.note] : []), ...guide.questions.flatMap(item => [item.question, item.answer]), ...crumbs.map(item => item.name)]) assert(joined(words).includes(joined(value)), `${path} shows without JavaScript: ${value}`);
+      for (const value of [guide.title, "By DrashX", ...(guide.deck ? [guide.deck] : []), ...guide.opening.flatMap(shown), ...guide.sections.flatMap(section => [section.title, ...section.body.flatMap(shown), ...(section.steps ?? [])]), ...(guide.example ? [guide.example.note] : []), ...guide.questions.flatMap(item => [item.question, item.answer]), ...crumbs.map(item => item.name)]) assert(joined(words).includes(joined(value)), `${path} shows without JavaScript: ${value}`);
+      for (const [, href] of JSON.stringify(guide).matchAll(/"href":"(\/[^"]+)"/g)) { assert(main.includes(`href="${href}"`), href); assert((await fetch(root + href)).ok, href + " opens"); }
       assert(words.split(" ").length > 500, path + " has real length");
       assert(!/\*\*|\]\(|Publishing details|Target search|Word count/.test(words), path + " shows no raw marks or publishing details");
       for (const [, href] of JSON.stringify(guide).matchAll(/\]\((\/[^)]*)\)/g)) { assert(main.includes(`href="${href}"`), href); assert((await fetch(root + href)).ok, href + " opens"); }
@@ -52,7 +54,7 @@ try {
 
   const executablePath = process.env.DRASHX_CHROMIUM_PATH ?? await bundled.executablePath();
   browser = await chromium.launch({ executablePath, headless: true, args: [...bundled.args, "--no-sandbox"] });
-  for (const [width, colorScheme] of [[390, "light"], [768, "dark"], [1280, "light"]]) {
+  for (const [width, colorScheme] of [[320, "light"], [390, "light"], [768, "dark"], [1280, "light"]]) {
     const context = await browser.newContext({ viewport: { width, height: 900 }, colorScheme, deviceScaleFactor: 2 }), page = await context.newPage(), errors = [];
     page.on("pageerror", error => errors.push(error.message));
     for (const path of paths) {
@@ -61,7 +63,7 @@ try {
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), `${path} fits ${width}`);
       assert(await page.locator(`footer a[href="/guides"]`).count(), path + " footer links the guides");
       const guide = guides.find(item => guidePath(item.slug) === path);
-      if (guide) {
+      if (guide?.start) {
         const start = page.getByRole("link", { name: guide.start.label, exact: true }); await start.waitFor();
         const next = new URL(await start.getAttribute("href"), root).searchParams.get("next");
         assert.match(next, new RegExp(`^/projects/new\\?.*book=${guide.start.book}.*chapter=${guide.start.chapter}`));
