@@ -18,6 +18,13 @@ const editableWork=(work:unknown):work is ScriptureWork=>bible(work)||EXPANSION_
 /** The American Standard Version covers the Bible only; another collection always keeps its own base. */
 const expectedOriginal=(work:ScriptureWork,base:ProjectTranslationBase)=>base==="dxt-2026"?"dxt-2026":bible(work)&&base==="asv-1901"?"asv-1901":standardTranslationSlug(work);
 
+/** The texts the server has switched on, or null when its answer cannot be trusted. */
+export function editableWorkSlugs(raw:unknown):ScriptureWork[]|null{
+  if(!Array.isArray(raw)||raw.length>2+EXPANSION_COLLECTIONS.length)return null;
+  const slugs=raw.map(item=>item&&typeof item==="object"?(item as {work?:unknown}).work:null);
+  return slugs.every(editableWork)&&new Set(slugs).size===slugs.length?slugs:null;
+}
+
 export function normalizeNamedTranslation(raw:unknown):string|null{
   if(typeof raw!=="string")return null;
   const name=raw.trim();

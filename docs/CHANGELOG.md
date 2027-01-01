@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### One rule for every text you can translate
+Find & Replace and starting a project from your own translation now follow the same list of open texts as the editor, instead of naming the Tanakh and New Testament themselves. Those two are still the only texts open, and an edition whose license forbids changes still cannot be opened. Run migration `20270101031500_start_from_open_collections.sql` before the app (AUS-339, #502).
+
 ### Keep word-card references focused on desktop (#351)
 Changing the book filter no longer switches the active word when a shorter result exposes scripture underneath the pointer. Explicit clicks, keyboard navigation, hover-only lookup and dismissal remain available. No database migration.
 
