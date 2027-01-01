@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Footnotes in commentary no longer move the reader
+#332: choosing a footnote number in the commentary panel moves that panel only and highlights the note. Before, it also moved the reader, by about 370 pixels on desktop and 310 on tablet. Footnotes in the reader's own text work as before. No migration.
+
 ### Simpler share form
 AUS-363, #72: sharing a commentary or article now asks for an Author name, filled in from the public profile, and has one Hashtags box with removable tags in place of separate project and religion boxes. A private profile's name and a private project's name are never filled in. The share sheet uses the same box. No migration. A share link keeps up to two hashtags for now. Open: Unlisted or Public choice, view counts, Read more and project likes, which need database changes.
 
