@@ -13,6 +13,9 @@ try{
  for(const id of [owner,editor,viewer,other]){
   await q("insert into auth.users(id) values($1)",[id]);await q("insert into public.legal_acceptances(user_id,slug,version) select $1,slug,version from public.legal_documents where requires_acceptance",[id]);
  }
+ // Importing needs Pro since 20261225100000.
+ await db.exec("alter table auth.users add column if not exists email text,add column if not exists email_confirmed_at timestamptz,add column if not exists raw_app_meta_data jsonb default '{}'");
+ await q("update auth.users set email=id||'@example.invalid',email_confirmed_at=now(),raw_app_meta_data='{\"drashx_author_pro_until\":\"2999-01-01T00:00:00Z\"}'");
  const project=(await first("insert into public.projects(slug,title,owner_id) values('commit-fixture','Import fixture',$1) returning id",[owner])).id;
  await q("insert into public.project_members(project_id,user_id,role) values($1,$2,'editor'),($1,$3,'viewer')",[project,editor,viewer]);
  const book=await first("select id from public.books where slug='genesis'");
@@ -60,5 +63,31 @@ try{
  const protectedBatch=await commit(editor,"translation",[trans(verses[3],"protected")]);await q("insert into public.project_verse_translation_footnotes(project_id,verse_id,sort_order,body) values($1,$2,1,'Keep this text')",[project,verses[3]]);
  await assert.rejects(undo(editor,protectedBatch.batchId),{code:"40001"});
  assert.equal((await first("select body from public.project_verse_translations where project_id=$1 and verse_id=$2",[project,verses[3]])).body,"Translation");
- console.log("Import commit: disabled gate, owner/editor permissions, literal Unicode text, exact fingerprint, idempotency, atomic rollback, protected existing writes, safe Undo PASS");
+ // #444: replacing your own edit, only at the version reviewed, and putting it back.
+ const saved=async v=>first("select body,updated_at::text at,updated_by from public.project_verse_translations where project_id=$1 and verse_id=$2",[project,v]);
+ const history=id=>actor(id,async()=>(await first("select public.project_import_history($1) result",[project])).result);
+ const v=verses[0],one=await commit(editor,"translation",[trans(v,"keep","First wording")]),firstSaved=await saved(v);
+ assert.equal(one.replaced,0);
+ await assert.rejects(commit(editor,"translation",[trans(v,"keep","Second wording")]),{code:"40001"});
+ await assert.rejects(commit(owner,"translation",[{...trans(v,"keep","Taken over"),replaces:firstSaved.at}]),{code:"40001"});
+ await assert.rejects(commit(editor,"translation",[{...trans(v,"keep","Old review"),replaces:"2020-01-01T00:00:00Z"}]),{code:"40001"});
+ await assert.rejects(commit(editor,"commentary",[{...note(v,"n"),replaces:firstSaved.at}]),{code:"22023"});
+ await assert.rejects(commit(editor,"translation",[trans(verses[2],"fresh","New row"),{...trans(verses[3],null,"Has a footnote"),replaces:(await saved(verses[3])).at}]),{code:"40001"});
+ assert.equal(await saved(verses[2]),undefined,"one refused row must undo the whole import");
+ const two=await commit(editor,"translation",[{...trans(v,"keep","Second wording"),replaces:firstSaved.at},trans(verses[2],"fresh","New row")]);
+ assert.equal(two.count,2);assert.equal(two.replaced,1);assert.equal((await saved(v)).body,"Second wording");
+ await assert.rejects(undo(editor,one.batchId),{code:"40001"});
+ const listed=await history(editor);assert.deepEqual(listed.slice(0,2).map(x=>x.batchId),[two.batchId,one.batchId]);assert.equal(listed[0].kind,"translation");assert(listed[0].createdAt);
+ assert.deepEqual(await history(owner),[]);assert.deepEqual(await history(viewer),[]);assert.deepEqual(await history(other),[]);await assert.rejects(history(null),{code:"42501"});
+ assert.equal((await undo(editor,two.batchId)).undone,true);assert.equal((await saved(v)).body,"First wording");assert.equal(await saved(verses[2]),undefined);
+ assert.equal((await first("select count(*)::int n from private.project_import_batch_rows where undo_to is not null")).n,0,"replaced wording is not kept after Undo");
+ // The file that wrote the first wording is a duplicate again, and that import can itself be undone.
+ const print=text=>createHash("sha256").update("["+["translation",v,"en",text].map(x=>JSON.stringify(x)).join(", ")+"]").digest("hex");
+ assert.equal((await first("select fingerprint from private.project_import_source_history where project_id=$1 and source_id='keep'",[project])).fingerprint,print("First wording"));
+ assert.equal((await undo(editor,one.batchId)).undone,true);assert.equal(await saved(v),undefined);
+ // A later edit still protects itself.
+ const three=await commit(editor,"translation",[trans(v,null,"Mine")]),four=await commit(editor,"translation",[{...trans(v,null,"Mine again"),replaces:(await saved(v)).at}]);assert(three);
+ await q("update public.project_verse_translations set body='Edited since' where project_id=$1 and verse_id=$2",[project,v]);
+ await assert.rejects(undo(editor,four.batchId),{code:"40001"});assert.equal((await saved(v)).body,"Edited since");
+ console.log("Import commit: reviewed replacement, history, disabled gate, owner/editor permissions, literal Unicode text, exact fingerprint, idempotency, atomic rollback, protected existing writes, safe Undo PASS");
 }finally{await db.close();}

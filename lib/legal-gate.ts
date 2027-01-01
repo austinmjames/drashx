@@ -33,12 +33,29 @@ export async function loadAcceptanceGate(supabase: SupabaseClient, userId: strin
   };
 }
 
-/** A single transient read retry avoids sending an already-accepted user to a
+const rememberMs = 60_000;
+let remembered: { documents: LegalDocument[]; until: number } | null = null;
+
+/** The check behind every signed-in page.
+ *
+ * The published documents are the same for everyone, so each server remembers
+ * them for a minute instead of downloading their full text every time. That
+ * memory may only confirm that someone is up to date. Any other answer is read
+ * again, so a newly published version can never send someone round in circles,
+ * and a failed read is never remembered. Each person's own record is always read.
+ *
+ * A single transient read retry avoids sending an already-accepted user to a
  * notice that would disappear immediately on the next request. A genuine
  * pending acceptance is never retried or bypassed; failure remains closed. */
 export async function loadAcceptanceGateForNavigation(supabase: SupabaseClient, userId: string) {
+  if (remembered && remembered.until > Date.now()) {
+    const known = await loadAcceptanceGate(supabase, userId, remembered.documents);
+    if (known.state === "current") return known;
+  }
   const first = await loadAcceptanceGate(supabase, userId);
-  return first.state === "unavailable" ? loadAcceptanceGate(supabase, userId) : first;
+  const gate = first.state === "unavailable" ? await loadAcceptanceGate(supabase, userId) : first;
+  remembered = gate.documents && { documents: gate.documents, until: Date.now() + rememberMs };
+  return gate;
 }
 
 /** Writes the current required versions. Returns an error message, or null. */
