@@ -8,7 +8,6 @@ import type {MapDocument,ProjectMap} from "./project-maps";
 export type DraftPlace={id:string;catalogId:string;modernId:string};
 export const mapDraftKey="drashx:map-draft",mapDraftLimit=80;
 const same=(a:Pick<DraftPlace,"catalogId"|"modernId">,b:Pick<DraftPlace,"catalogId"|"modernId">)=>a.catalogId===b.catalogId&&a.modernId===b.modernId;
-export const inDraft=(draft:readonly DraftPlace[],catalogId:string,modernId:string)=>draft.some(p=>same(p,{catalogId,modernId}));
 export function addToDraft(draft:readonly DraftPlace[],place:DraftPlace):DraftPlace[]{return draft.length>=mapDraftLimit||draft.some(p=>same(p,place))?[...draft]:[...draft,place];}
 /** What this browser stored. Anything malformed or repeated is dropped. */
 export function parseDraft(raw:string|null):DraftPlace[]{
