@@ -1763,13 +1763,13 @@
   {
    "id": "event:complutensian-new-testament-printed",
    "tradition": "christian",
-   "title": "A many-language Bible is printed in Spain",
+   "title": "Complutensian Polyglot New Testament is printed",
    "startYear": 1514,
    "endYear": 1514,
    "dating": "recorded",
    "place": "Alcalá, Spain",
-   "description": "Cardinal Jiménez pays for the work.",
-   "detail": "The New Testament was printed first but not released until 1520. Erasmus’s Greek New Testament came out before it, in 1516.",
+   "description": "It is part of a Spanish Bible printed in several languages.",
+   "detail": "Cardinal Jiménez paid for the work. The whole set was printed between 1514 and 1517, and the New Testament was not released until 1520. Erasmus’s Greek New Testament came out before it, in 1516.",
    "tags": [
     "religious",
     "science & tech"

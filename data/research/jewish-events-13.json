@@ -15,19 +15,27 @@
    "url": "https://www.gutenberg.org/ebooks/43337",
    "license": "Public domain in the United States",
    "standpoint": "Jewish academic history told as a narrative"
+  },
+  "talmud-taanit-18b": {
+   "title": "Taanit 18b",
+   "author": "Babylonian Talmud",
+   "year": 500,
+   "url": "https://www.sefaria.org/Taanit.18b",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Rabbinic account; factual summary with specific locator"
   }
  },
  "events": [
   {
    "id": "event:trajans-day",
    "tradition": "jewish",
-   "title": "The sages make Trajan’s Day a half-holiday",
+   "title": "The sages keep Trajan’s Day",
    "startYear": 118,
    "endYear": 118,
-   "dating": "recorded",
+   "dating": "approximate",
    "place": "Judea",
-   "description": "It recalls the release of two Jewish prisoners.",
-   "detail": "Julianus and Pappus had been held by the Roman commander Quietus. He lost his post before they could be put to death.",
+   "description": "Accounts differ on why the day was kept.",
+   "detail": "The Talmud names Trajan’s Day, on the 12th of Adar, and says the brothers Julianus and Pappus were killed. Historian Heinrich Graetz argued that they were freed in 118, when the Roman commander Quietus lost his post.",
    "tags": [
     "religious",
     "political"
@@ -41,6 +49,12 @@
     {
      "source": "graetz-1893",
      "text": "Quietus left Palestine, and was soon afterwards executed at the command of Hadrian."
+    },
+    {
+     "source": "talmud-taanit-18b",
+     "text": "The Talmud lists Trajan’s Day on the 12th of Adar and tells of the killing of the brothers Lulianus and Pappus at Laodicea. It gives no year.",
+     "kind": "factual-summary",
+     "locator": "Taanit 18b, discussion of Trajan’s Day"
     }
    ]
   },
@@ -52,7 +66,7 @@
    "endYear": 130,
    "dating": "recorded",
    "place": "Judea",
-   "description": "He meets local leaders, among them Rabbi Joshua ben Hananiah.",
+   "description": "He is said to have met Rabbi Joshua ben Hananiah there.",
    "detail": "Stories of talks between the emperor and Joshua were passed down. Within a few years Judea rose against Rome.",
    "tags": [
     "political"
@@ -78,7 +92,7 @@
    "dating": "approximate",
    "place": "Judea",
    "description": "Jews may again circumcise their sons, but not converts.",
-   "detail": "Hadrian had banned Jewish practice after the Bar Kokhba revolt. His successor Antoninus Pius lifted the bans in 139 or 140.",
+   "detail": "Hadrian had banned Jewish practice after the Bar Kokhba revolt. Historian Heinrich Graetz dated the end of the bans to 139 or 140, under Antoninus Pius.",
    "tags": [
     "religious",
     "law"
@@ -101,10 +115,10 @@
    "title": "A short revolt breaks out in Judea",
    "startYear": 161,
    "endYear": 161,
-   "dating": "recorded",
+   "dating": "approximate",
    "place": "Judea",
    "description": "Little is known about it.",
-   "detail": "It came in the last year of the emperor Antoninus Pius. The governor of Syria soon put it down.",
+   "detail": "Historian Heinrich Graetz placed it in 161, the last year of the emperor Antoninus Pius. He wrote that the governor of Syria soon put it down.",
    "tags": [
     "political",
     "military & conflict"
@@ -130,7 +144,7 @@
    "dating": "approximate",
    "place": "Judea",
    "description": "He makes the law during a stay in the region.",
-   "detail": "The ban covered conversion to Christianity too. Jews could hold town offices, with the costs that came with them.",
+   "detail": "Historian Heinrich Graetz dated the ban to the emperor’s stay in about 200. It covered conversion to Christianity too. Jews could hold town offices, with the costs that came with them.",
    "tags": [
     "religious",
     "law"
@@ -152,7 +166,7 @@
    "dating": "approximate",
    "place": "Galilee",
    "description": "The Torah says the land should rest every seventh year.",
-   "detail": "Rome wanted tax paid in crops even in that year. Yannai allowed farming for the sake of the tax and said the law itself still stood.",
+   "detail": "Rome wanted tax paid in crops even in that year. Yannai allowed farming for the sake of the tax and said the law itself still stood. Historian Heinrich Graetz placed his ruling in about 216.",
    "tags": [
     "religious",
     "law"
