@@ -7,14 +7,14 @@ export type NotificationItem = {
   authorId: string | null; statusAvatar?: Avatar; snippet: string | null; createdAt: string; unread: boolean; resolved: boolean; mentioned: boolean; toMe: boolean;
 };
 /** `waiting` is the bell's count, split between the tabs; `elsewhere` is the part of Project outside the current project. `people` and `projects` are the filter's choices. */
-export type NotificationPage = { items: NotificationItem[]; waiting: Record<NotificationTab, number>; elsewhere: number; statusAvailable: boolean; people: { id: string; projectId: number | null; publicName?: string }[]; projects: { id: number; title: string }[] };
+export type NotificationPage = { items: NotificationItem[]; waiting: Record<NotificationTab, number>; elsewhere: number; statusAvailable: boolean; resolvedFilter: boolean; people: { id: string; projectId: number | null; publicName?: string }[]; projects: { id: number; title: string }[] };
 export const notificationTypes = ["reply", "mention", "update", "comment", "status"] as const;
 export type NotificationType = (typeof notificationTypes)[number];
 /** Project is replies and mentions. Social is statuses, project updates and the comments on them (#727). */
 export type NotificationTab = "project" | "social";
 export const notificationTab = (type: NotificationType): NotificationTab => type === "reply" || type === "mention" ? "project" : "social";
 /** `project` is the project in use. The Project tab keeps to it unless `scope` is all; Social always covers everything. */
-export type NotificationQuery = { project?: string; tab: NotificationTab; scope: "all" | "project"; attention: boolean; unread?: boolean; type?: NotificationType; person?: string; /** One project out of all of them. */ only?: number; before?: string; beforeKey?: string };
+export type NotificationQuery = { project?: string; tab: NotificationTab; scope: "all" | "project"; attention: boolean; /** Only resolved replies. Never together with `attention`. */ resolved?: boolean; unread?: boolean; type?: NotificationType; person?: string; /** One project out of all of them. */ only?: number; before?: string; beforeKey?: string };
 
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const count = (value: unknown): value is number => typeof value === "number" && Number.isSafeInteger(value) && value >= 0;
@@ -35,7 +35,7 @@ export function parseNotificationQuery(input: Record<string, unknown>): Notifica
   const asked = notificationTypes.find(item => item === input.type), tab = input.tab === "social" || (input.tab === undefined && asked && notificationTab(asked) === "social") ? "social" : "project";
   const type = asked && notificationTab(asked) === tab ? asked : undefined, scope = tab === "social" || input.scope === "all" ? "all" : "project";
   return {
-    ...(project ? { project } : {}), tab, scope, attention: tab === "project" && input.attention === "1", ...(input.unread === "1" ? { unread: true } : {}), ...(type ? { type } : {}),
+    ...(project ? { project } : {}), tab, scope, attention: tab === "project" && input.attention === "1", ...(tab === "project" && input.attention !== "1" && input.resolved === "1" ? { resolved: true } : {}), ...(input.unread === "1" ? { unread: true } : {}), ...(type ? { type } : {}),
     ...(discussionUuid(input.person) ? { person: input.person as string } : {}), ...(scope === "all" && typeof input.only === "string" && /^[1-9]\d{0,14}$/.test(input.only) ? { only: Number(input.only) } : {}),
     ...(time(input.before) && beforeKey ? { before: input.before, beforeKey } : {}),
   };
@@ -46,6 +46,7 @@ export function notificationsHref(query: NotificationQuery, { key, notice = fals
   if (query.tab === "social") params.set("tab", "social");
   else if (query.scope === "all") params.set("scope", "all");
   if (query.attention && query.tab === "project") params.set("attention", "1");
+  else if (query.resolved && query.tab === "project") params.set("resolved", "1");
   if (query.unread) params.set("unread", "1");
   if (query.type) params.set("type", query.type);
   if (query.person) params.set("person", query.person);
@@ -92,7 +93,7 @@ export function decodeNotifications(raw: unknown): NotificationPage | null {
   const projects = r.projects.flatMap(project => count(project?.id) && text(project.title, 400) ? [{ id: project.id as number, title: project.title }] : []);
   const items = r.items.map(decodeItem);
   if (r.status_enabled !== true && items.some(item => item?.kind === "status")) return null;
-  return items.every(item => item !== null) && new Set(items.map(item => item.key)).size === items.length ? { items, waiting: { project: r.waiting_project, social: r.waiting_social }, elsewhere: r.waiting_elsewhere, statusAvailable: r.status_enabled === true, people, projects } : null;
+  return items.every(item => item !== null) && new Set(items.map(item => item.key)).size === items.length ? { items, waiting: { project: r.waiting_project, social: r.waiting_social }, elsewhere: r.waiting_elsewhere, statusAvailable: r.status_enabled === true, resolvedFilter: r.resolved_filter === true, people, projects } : null;
 }
 
 const minute = 60_000, hour = 60 * minute, day = 24 * hour;

@@ -30,6 +30,7 @@ const progress = {
   ],
 };
 let estimateFixture = "normal";
+let ownerPlan = "free";
 const milestoneFixture=process.argv.includes("--milestones-only");
 let milestoneCount=3,milestonePublic=false,milestoneDue=["support","collaborate","share"],milestoneShare=false,milestoneSupportUrl="",milestonePrefWrites=[];
 
@@ -71,7 +72,9 @@ const fixture = createServer(async (req, res) => {
     res.writeHead(status, { "Content-Type": "application/json" }).end(JSON.stringify(data));
   }
   try {
-    if (entity === "user") return send({ id: actors[actor], email: email(actor), aud: "authenticated", app_metadata: {}, user_metadata: {}, created_at: "2026-01-01" });
+    if (entity === "user") return send({ id: actors[actor], email: email(actor), aud: "authenticated", app_metadata: ownerPlan==="complimentary"?{drashx_pro_for_owned_projects:true}:{}, user_metadata: ownerPlan==="claimed"?{drashx_pro_for_owned_projects:true}:{}, created_at: "2026-01-01" });
+    if (entity === "my_username_status"&&process.argv.includes("--compare-plans-only")) return ownerPlan==="unknown"?send({code:"XX000",message:"Fixture"},500):
+      send({handle:"fixture-owner",has_claimed:false,pro:ownerPlan==="pro",can_change:true,next_change_at:null});
     if (entity === "profiles") return send([{ id: actors[actor], full_name: "Fixture collaborator", details_prompted_at: "2026-01-01", reader_prefs: null }]);
     if (entity === "legal_documents") return send(fixturePublication);
     if (entity === "legal_acceptances") return send(["terms", "privacy", "acceptable-use"].map(slug => ({ slug, version: slug === "privacy" ? notice.version : "2026-12-14.2" })));
@@ -199,6 +202,7 @@ try {
   }
   assert.ok(ready, "Local fixture server started");
   browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH ?? (await bundled.executablePath()), args: bundled.args });
+  const tabs = [];
   const page = async (actor, width, dark = false) => {
     const tab = await browser.newPage({ viewport: { width, height: 850 }, colorScheme: dark ? "dark" : "light", hasTouch: width < 500, isMobile: width < 500 });
     tab.setDefaultTimeout(9000);
@@ -483,6 +487,27 @@ try {
       await tab.close(); console.log(width, "one inline message per failed form, in view and focused; project name invalid field PASS");
     }));
     process.exitCode = 0;
+  } else if (process.argv.includes("--compare-plans-only")) {
+    // #230: the comparison link waits for a first collaborator and never reaches someone who has Pro.
+    await Promise.all([320, 390, 768, 1280].map(async width => {
+      const tab = await page("owner", width, width === 320 || width === 1280); tabs.push(tab);
+    }));
+    const everyone = [...memberships];
+    for (const [plan, team, actor, shown] of [["free", everyone, "owner", true], ["claimed", everyone, "owner", true], ["free", [["owner", "owner"]], "owner", false],
+      ["pro", everyone, "owner", false], ["complimentary", everyone, "owner", false], ["unknown", everyone, "owner", false], ["free", everyone, "editor", false]]) {
+      ownerPlan = plan; memberships.clear(); for (const [name, role] of team) memberships.set(name, role);
+      for (const tab of actor === "owner" ? tabs : [await page(actor, 390)]) {
+        await tab.goto("about:blank"); await tab.goto(details + "?tab=people&openInvite=1#project-invites"); await tab.locator("main:visible #project-people").waitFor(); await wait(700);
+        const main = tab.locator("main:visible"), link = main.getByRole("link", { name: "Compare Free and Pro" });
+        assert.equal(await link.count(), shown ? 1 : 0, `${plan} ${team.length} ${actor}`);
+        assert.equal(await main.locator("#project-invites").count(), actor === "owner" ? 1 : 0);
+        if (actor === "owner") assert(await main.getByRole("button", { name: "Create link" }).isEnabled(), "invitations stay available");
+        if (shown) { assert.equal(await link.getAttribute("href"), "/pricing"); assert((await link.boundingBox()).height >= 44); }
+        assert(await tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+        if (process.env.DRASHX_SHOTS && plan === "free" && shown) { await link.scrollIntoViewIfNeeded(); await tab.screenshot({ path: `${process.env.DRASHX_SHOTS}/compare-${tab.viewportSize().width}.png` }); }
+      }
+      console.log(plan, team.length > 1 ? "with collaborators" : "alone", actor, shown ? "link shown" : "no link", "PASS");
+    }
   } else if (process.argv.includes("--page-estimate-only")) {
     const phone = await page("owner", 390);
     await phone.goto(details);
