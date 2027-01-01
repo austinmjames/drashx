@@ -40,6 +40,7 @@ async function ProjectExport({params,searchParams}: {params: Promise<{slug: stri
   const [access,directory] = await Promise.all([loadExportProject(slug),currentReaderProjects()]);
   if (access.kind === "auth") redirect(`/login?next=${encodeURIComponent(`/projects/${slug}/export`)}`);
   if (access.kind === "missing") notFound();
+  await countFeatureUse("export");
   const sectionStart=directory.find(project=>project.slug===slug)?.sectionStartHref;
   const sectionParts=sectionStart?.split("/sections/")[1]?.split("/")??[];
   const sectionTarget=sectionParts.length>1?parseSectionTarget(sectionParts[0],sectionParts.slice(1).join("/")):null;
@@ -51,7 +52,6 @@ async function ProjectExport({params,searchParams}: {params: Promise<{slug: stri
      <Link href={`/projects/${slug}/export?mode=verses`} className="inline-flex min-h-11 items-center text-sm text-md-primary underline">Review credits and chapter-and-verse export</Link>
     </main>;
   }
-  await countFeatureUse("export");
   const [account, coverageResponse, articlePicker,creditCatalog,researchPicker,tools,projectTradition] = await Promise.all([
     loadAccountShell(), access.supabase.rpc("project_progress",{p_project_id:access.project.id}),
     loadExportArticlePicker(access.supabase,access.project.id,access.books).catch(()=>null),

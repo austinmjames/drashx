@@ -44,6 +44,7 @@ const singleUseFixture=process.env.DRASHX_SINGLE_USE_INVITE_FIXTURE==="1";
 const singleUseDisabledFixture=process.env.DRASHX_SINGLE_USE_INVITE_DISABLED_FIXTURE==="1";
 const singleUseLegacyFixture=process.env.DRASHX_SINGLE_USE_INVITE_LEGACY_FIXTURE==="1";
 const projectBioFixture=process.env.DRASHX_PROJECT_BIO_FIXTURE==="1";
+const featureCounts=[];
 let failPromptAnswer=false;const promptAnswers=[];
 const profilePromptFixture=process.env.DRASHX_PROFILE_PROMPT_FIXTURE==="1";
 const profileSectionsFixture=process.env.DRASHX_PROFILE_SECTIONS_FIXTURE==="1"||profilePromptFixture;
@@ -309,6 +310,7 @@ const api=createServer(async(req,res)=>{
   if(oldThreadSchema&&name==="commentaries"&&url.searchParams.get("select")?.includes("reply_to_id"))return send({code:"42703",message:"thread column unavailable"},400);
   if(oldSchema&&name==="commentaries"&&url.searchParams.get("select")?.includes("mention_targets"))return send({code:"42703",message:"mention column unavailable"},400);
   const chunks=[];for await(const chunk of req)chunks.push(chunk);const info=chunks.length?JSON.parse(Buffer.concat(chunks)):{};
+  if(name==="count_feature_use"){featureCounts.push(info.p_area);return send(null);}
   if(socialFixture&&name==="token"&&url.searchParams.get("grant_type")==="pkce"){
    const entry=socialCodes.get(info.auth_code);if(!entry||entry.used||typeof info.code_verifier!=="string"||createHash("sha256").update(info.code_verifier).digest("base64url")!==entry.challenge)return send({code:"bad_code_verifier",message:"Fixture PKCE refused"},400);
    entry.used=true;socialExchanges++;
@@ -1385,6 +1387,16 @@ try{
     assert(!((await outside.locator("body").innerText()).includes("My private Arabic translation")));
     const forbidden=await other.request.get(base+"/projects/original-translation-fixture/sections/export?work="+arabicWork.id);assert.notEqual(forbidden.status(),200);
     await other.close();await ctx.close();
+    // #812: needs a server with VERCEL_ENV=production and DRASHX_FEATURE_USE_KEY. Section works count like chapters; lists of sections do not.
+    if(process.env.DRASHX_FEATURE_USE_KEY){
+     const reader=await browser.newContext({userAgent:"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",viewport:{width:1280,height:860}});
+     await reader.addCookies([{name:"sb-127-auth-token",value:session(owner),url:base},{name:"dx_analytics",value:`${process.env.DRASHX_NOTICE_VERSION}.basic.${Date.now()-1000}`,url:base}]);
+     const view=await reader.newPage(),project="/projects/original-translation-fixture";
+     for(const [path,area] of [[project+"/export","export"],[project+"/export?mode=verses","export"],[project+"/sections/qa-arabic-work/first","editor"],[project+"/sections/qa-arabic-work",null],["/read/sections/qa-arabic-work/first","reader"],["/read/sections/qa-arabic-work",null],["/projects/no-such-project/export",null]]){
+      featureCounts.length=0;await view.goto(base+path);await view.waitForTimeout(1500);assert.deepEqual(featureCounts,area?[area]:[],path);
+     }
+     await reader.close();console.log("Section works: export, editor and reader each count once per opening, lists and missing projects do not PASS");
+    }
     console.log("Real SQL project creation/start, private translation save, correct Arabic PDF glyphs/coverage/attribution, outsider denial PASS");
   }
  }else if(comparisonFixture){

@@ -29,6 +29,11 @@ assert(!/authorization|x-forwarded-for|referer|console\./i.test(server));
 // The key is for the server only: no browser file may name it or import the counter.
 const files=(dir:string):string[]=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(`${dir}/${e.name}`):/\.tsx?$/.test(e.name)?[`${dir}/${e.name}`]:[]);
 const users=[...files("app"),...files("lib")].filter(f=>f!=="lib/feature-use-server.ts").map(f=>[f,readFileSync(f,"utf8")]).filter(([,t])=>/feature-use-server|FEATURE_USE_KEY/.test(t));
-assert.equal(users.length,14);
+assert.equal(users.length,17);
 for(const [file,text] of users)assert(!/^\s*["']use client["']/.test(text)&&!text.includes("FEATURE_USE_KEY"),file);
+// Works read by section are the same areas as works read by chapter, and the count comes before Export chooses between them.
+const page=(path:string)=>readFileSync(`app/${path}/page.tsx`,"utf8"),exported=page("projects/[slug]/export");
+assert.equal(exported.split('await countFeatureUse("export")').length,2);
+assert(exported.indexOf('access.kind === "missing"')<exported.indexOf('await countFeatureUse("export")')&&exported.indexOf('await countFeatureUse("export")')<exported.indexOf("if(sectionTarget&&"));
+for(const [path,area] of [["read/sections/[work]/[[...segments]]","reader"],["projects/[slug]/sections/[work]/[[...segments]]","editor"],["read/[book]/[chapter]/edition/[edition]","reader"]])assert(page(path).includes(`await countFeatureUse("${area}")`),path);
 console.log("Feature use: who is counted, what is sent, report rules and database areas PASS");

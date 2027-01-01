@@ -7,7 +7,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Counts of how often each area is opened, off (#812)
 Site admins will be able to see which broad areas, such as the Reader or Maps, are opened most, from daily totals our own server keeps. No cookie, outside service or details about readers, and refusals are respected. Nothing is counted until the privacy text in docs/feature-use-counts.md is reviewed and approved. Needs migration 20270101033400.
 
-After Dot's review: only people with a current yes to analytics are counted, and only in production. A daily job deletes old days even when counting is off. A week under 10 is left out of every sum, so comparing reports cannot reveal it.
+After Dot's review: only people with a current yes to analytics are counted, and only in production. Works read by section, such as the Quran, count in Reader, Project editor and Export like works read by chapter. A daily job deletes old days even when counting is off. A week under 10 is left out of every sum, so comparing reports cannot reveal it.
 
 ### Jaredites on the timeline (#695)
 The Book of Mormon set is complete at 300 events. It adds 67 events from the book of Ether, one about Coriantumr after the war, and 11 from Jesus’ visit to the Nephites. The Jaredite events say “Unknown” and use an approximate editorial 2200–600 BCE grouping, with the historical source’s differing period explained in Sources. The registry migration `20270101033200_timeline_jaredites.sql` must run before the release. Open.

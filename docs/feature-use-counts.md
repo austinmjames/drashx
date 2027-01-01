@@ -16,7 +16,7 @@ When someone who allowed analytics opens a main page, our own server adds one to
 
 ## What the numbers are not
 
-They count openings and refreshes, not people or visits. Scrolling on to the next chapter does not count. Pages served ready-made, such as individual Browse pages, guides and the homepage, are not counted. There is no history from before it was switched on. Hosting and database providers keep their own request logs as before; this adds no logging, but the database provider does see one more request from our server.
+They count openings and refreshes, not people or visits. Scrolling on to the next chapter does not count. A work read by section counts like one read by chapter, but its lists of sections do not. Pages served ready-made, such as individual Browse pages, guides and the homepage, are not counted. There is no history from before it was switched on. Hosting and database providers keep their own request logs as before; this adds no logging, but the database provider does see one more request from our server.
 
 ## Draft privacy text (not published)
 
