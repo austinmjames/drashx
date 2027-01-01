@@ -354,7 +354,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           {([["subjectTerms","Subject index","Sabbath; Shabbat; שבת"],["authorTerms","Author index","Buber, Martin; Buber"]] as const).map(([key,label,example])=>
             <label key={key} className={field}>{label}
               <textarea className={inputClass} dir="auto" rows={4} maxLength={8000} value={values[key]??""} aria-describedby={`${numberingId}-${key}`} onChange={e=>set(key,e.target.value||undefined)}/>
-              <span id={`${numberingId}-${key}`} className="text-xs font-normal text-fg-secondary">One entry per line. Add other spellings after semicolons, such as <bdi>{example}</bdi>.</span>
+              <span id={`${numberingId}-${key}`} className="text-xs font-normal text-fg-secondary">One entry per line. Add other spellings after semicolons, such as <bdi>{example}</bdi>.{key==="subjectTerms"&&" Start a line with a hyphen to put it under the entry above. It lists only places that mention both."}</span>
             </label>)}
         </ExportSection>
         <ExportSection label="Title and copyright" icon={FileText} open={active==="pages"} onToggle={show("pages")}>

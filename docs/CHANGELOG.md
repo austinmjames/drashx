@@ -25,6 +25,12 @@ Project sources can be an essay in a book, with editors, translators and a serie
 ### SBL citation style
 Project sources can be printed as an SBL bibliography in PDF, Word and EPUB: italic titles, hanging lines, a dash for a repeated author, and a city only for books up to 1900. Cite a source in a footnote can write the full SBL note. Hebrew names with a comma now print in the right order in every bibliography style. Saved sources and written text are not changed. Linked to #156 and #332.
 
+### Sub-terms in the subject index
+In Export, a line that starts with a hyphen puts a sub-term under the entry above it, and lists only places that mention both. Word now indents second-level lines in the contents page and indexes, as PDF and EPUB already did. Linked to #198 and #332.
+
+### Passages across chapters in the Scripture index
+The printed Scripture index now lists a passage that runs into a later chapter, such as Genesis 1:1-2:3, in PDF, Word and EPUB. Hebrew ranges like א:א–ב:ג are no longer listed as the wrong passage. The export check also reads both ends of such a passage. Linked to #197.
+
 ### Unused planning code removed
 Six early planners that finished features replaced, the retired verse of the day's data, and a few exports nothing used are gone. Old verse-of-the-day links still open Resources.
 

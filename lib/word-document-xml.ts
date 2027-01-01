@@ -86,7 +86,7 @@ export function writeWordDocumentXml(paragraphs: readonly WordParagraph[]): Word
       list && !list.continued ? `<w:numPr><w:ilvl w:val="${list.level}"/><w:numId w:val="${numId(list)}"/></w:numPr>` : "",
       paragraph.direction === "rtl" ? "<w:bidi/>" : "",
       // A list item's later paragraphs line up with its text, without a marker of their own.
-      list?.continued ? `<w:ind w:${paragraph.direction === "rtl" ? "right" : "left"}="${720 * (list.level + 1)}"/>` : "",
+      list?.continued ? `<w:ind w:${paragraph.direction === "rtl" ? "right" : "left"}="${720 * (list.level + 1)}"/>` : paragraph.indented ? `<w:ind w:${paragraph.direction === "rtl" ? "right" : "left"}="360"/>` : "",
     ].join("");
     return `<w:p>${props ? `<w:pPr>${props}</w:pPr>` : ""}${paragraph.runs.map(run).join("")}</w:p>`;
   });

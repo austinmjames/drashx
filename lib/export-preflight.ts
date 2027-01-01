@@ -10,7 +10,7 @@ import { hasPrintableChapter, type ExportOptions } from "./project-export-option
 import type { PageFinding } from "./project-export-pdf";
 import { projectPassageHref } from "./project-passage";
 import type { ParsedReference } from "./references";
-import { buildScriptureReferenceIndex } from "./scripture-reference-index";
+import { buildScriptureReferenceIndex, type IndexedReference } from "./scripture-reference-index";
 import { canonicalVerseAddresses, resolvesEnglishNumbering, type VerseNumbering } from "./verse-numbering";
 
 export type PreflightFinding =
@@ -79,6 +79,10 @@ export function impossibleReference(ref: ParsedReference, chapterCount: Readonly
     || resolvesEnglishNumbering(ref.osis) && canonicalVerseAddresses("english", ref.osis, { chapter: ref.chapter!, verse }).length > 0;
   return [ref.verseStart, ref.verseEnd].some(verse => verse !== null && !exists(verse));
 }
+
+/** A passage across chapters is checked at each end, in that end's own chapter. */
+const passageEnds = (ref: IndexedReference): ParsedReference[] => ref.chapterEnd
+  ? [{ ...ref, verseEnd: ref.verseStart }, { ...ref, chapter: ref.chapterEnd, verseStart: ref.verseEnd }] : [ref];
 
 type Node = { type?: string; text?: string; attrs?: Record<string, unknown>; content?: Node[] };
 function nodes(node: unknown, visit: (node: Node) => void, depth = 0) {
@@ -155,8 +159,8 @@ export function contentPreflight(data: ExportData, context: PreflightContext, bo
     if (text.some(part => [...part.matchAll(/\{\{fn:(\d+)\}\}/gu)].some(([, n]) => !notes.has(Number(n))))) found.marker.push(row.place);
     if (row.translation) continue; // Scripture wording is not a citation.
     const index = buildScriptureReferenceIndex({ commentary: [{ lemma: row.lemma, title: row.title, body: row.body, body_doc: row.doc, commentary_footnotes: footnotes.map(body => ({ body })) }] });
-    for (const entry of index.entries) if (impossibleReference(entry.ref, chapterCount)) found.reference.push(at(row.place, entry.label));
-    for (const skipped of index.skipped) if (skipped.reason === "reversed-range") found.reference.push(at(row.place, skipped.text));
+    for (const entry of index.entries) if (passageEnds(entry.ref).some(ref => impossibleReference(ref, chapterCount))) found.reference.push(at(row.place, entry.label));
+    for (const skipped of index.skipped) found.reference.push(at(row.place, skipped.text));
   }
   if (found.image.length) throw new ExportProblem("Images cannot be exported yet. Remove the image from:", { places: found.image });
   if (found.page.length) throw new ExportProblem("Page links cannot be exported yet. Remove the link from:", { places: found.page });
