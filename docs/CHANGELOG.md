@@ -10,6 +10,9 @@ Groundwork for essays, editors, translators, series and SBL style in project sou
 ### Word imports keep their tables
 Importing a Word manuscript keeps tables as tables, up to 8 columns and 50 rows each; a longer table becomes several. Merged cells become separate cells, and footnotes, Hebrew and heading rows are kept. Linked to #167.
 
+### Jaredites on the timeline (#695)
+The Book of Mormon set is complete at 300 events. It adds 67 events from the book of Ether, one about Coriantumr after the war, and 11 from Jesus’ visit to the Nephites. The Jaredite events say “Unknown” and use an approximate editorial 2200–600 BCE grouping, with the historical source’s differing period explained in Sources. The registry migration `20270101033200_timeline_jaredites.sql` must run before the release. Open.
+
 ### Retired notification functions
 Removed 15 superseded database notification functions and three unused private helpers. Current notification views and stored content are unchanged.
 
