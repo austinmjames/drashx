@@ -31,7 +31,7 @@ const saved = [
   { kind: "book", title: "Never cited", authors: ["Reed, Ada"], year: 2010 },
 ].map(row => normalizeCitation(row).record);
 const [buber, cohen] = ["Buber, Martin", "כהן, דוד"].map(name => formatSources(saved, "author-date").find(row => row.source.authors[0] === name));
-let noteText = "", articleText = "";
+let noteText = "", articleText = "", heldRows = [];
 const fixture = createServer(async (req, res) => {
   const path = new URL(req.url, "http://localhost");
   let id;
@@ -54,7 +54,7 @@ const fixture = createServer(async (req, res) => {
     case "project_members": return send(role ? [{ project_id: project.id, user_id: id, role, projects: project }] : []);
     case "books": return send([{ id: 1, slug: "genesis", work_id: 1, osis_code: "Gen", title: "Genesis", sort_order: 1, works: { title: "Hebrew Bible", language_code: "he", sort_order: 1 }, chapters: [{number: 1}] }]);
     case "project_tools_available": return send(true);
-    case "read_project_document": return send({ canEdit: true, revision: 1, body: saved });
+    case "read_project_document": return send({ canEdit: true, revision: 1, body: [...saved, ...heldRows] });
     case "chapter_intro_articles": return send([{ id: 1, scope: "chapter", chapter_id: 1, chapters: { number: 1, book_id: 1 }, title: "Essay", body: articleText }]);
     case "commentaries": return send(noteText ? [{ id: 22, verse_id: 1, title: null, kind: "note", body: noteText, sort_order: 0, author_id: editor, project_commentary_discussions: [], commentary_footnotes: [] }] : []);
     case "chapters": return send([{ id: 1, number: 1 }]);
@@ -90,9 +90,9 @@ try {
     await page.getByRole("button", { name: /^Contents and indexes/ }).click();
     const style = page.getByRole("combobox", { name: "Bibliography", exact: true }), which = page.getByRole("combobox", { name: "Sources to list", exact: true });
     await style.waitFor(); assert.equal(await which.count(), 0, "nothing to choose without a bibliography");
-    const build = async () => {
+    let sent; const build = async () => {
       const [answer] = await Promise.all([page.waitForResponse(r => r.url() === url + "/pdf" && r.request().method() === "POST"), page.getByRole("button", { name: "Build preview", exact: true }).click()]);
-      assert.equal(answer.status(), 200); await page.getByRole("link", { name: "Download standard PDF" }).waitFor();
+      sent = answer.request().postDataJSON().options; assert.equal(answer.status(), 200); await page.getByRole("link", { name: "Download standard PDF" }).waitFor();
       return read("pdftotext", ["-layout", "-", "-"], await answer.body());
     };
     await selectMenuValue(style, "author-date"); await which.waitFor();
@@ -115,6 +115,26 @@ try {
       // The file is saved before the next one may start.
       await page.getByRole("button", { name: "Download Word", exact: true }).and(page.locator(":not([aria-disabled=true])")).waitFor();
     }
+    // SBL: italic titles and hanging lines, in all three files, with nothing in the project changed.
+    // A project that saved SBL in a later version keeps it, and its other settings.
+    await style.click(); assert.deepEqual((await page.getByRole("option").filter({ visible: true }).allInnerTexts()).map(name => name.trim()), ["None", "Author and date", "Numbered", "SBL"]); await page.keyboard.press("Escape");
+    project.export_settings = { ...sent, bibliography: "sbl" }; await page.goto(url); await page.getByRole("button", { name: /^Contents and indexes/ }).click();
+    assert.match(await style.innerText(), /SBL/u); assert.match(await which.innerText(), /Only sources cited/u, "other settings are kept");
+    const inSbl = await build();
+    assert.ok(/Buber, Martin\. Ich und Du\. Insel, 1923\./u.test(inSbl), "SBL entry in the PDF");
+    if (shots) await page.getByRole("heading", { name: "PDF preview", exact: true }).locator("xpath=..").screenshot({ path: `${shots}/bibliography-sbl-${width}.png` });
+    for (const [name, entry, wanted] of [["Download Word", "word/document.xml", /<w:pStyle w:val="Bibliography"\/>/u], ["Download EPUB", null, /<p class="source"[^>]*>[^<]*(?:<bdi[^>]*>[^<]*<\/bdi>[^<]*)*<em>/u]]) {
+      const [answer] = await Promise.all([page.waitForResponse(r => r.url() === url + "/pdf" && r.request().method() === "POST"), page.getByRole("button", { name, exact: true }).click()]);
+      assert.equal(answer.status(), 200, name); const inside = unzip(await answer.body(), entry); assert.match(inside, wanted, name); assert.ok(inside.includes(">כהן, דוד<"), name + " keeps a Hebrew name in one piece");
+      await page.getByRole("button", { name: "Download Word", exact: true }).and(page.locator(":not([aria-disabled=true])")).waitFor();
+    }
+    await selectMenuValue(style, "author-date"); delete project.export_settings;
+    // Sources this version would have to rewrite stay out of the bibliography, and the preview names them.
+    heldRows = [{ ...saved[2], id: "cite-future-integrity-key", title: "Another key" }, { ...saved[2], title: "Another form", series: null }];
+    const without = await build(); assert.ok(without.includes("Bibliography") && !without.includes("Another"), "held sources are not printed");
+    await page.getByText(/Saved sources that can’t be read, so they are not in the bibliography:/).first().waitFor();
+    for (const name of ["Another key", "Another form"]) await page.getByText(name, { exact: false }).first().waitFor();
+    heldRows = [];
     noteText = "A note."; articleText = "An essay.";
     const none = await build(); assert.ok(!none.includes("Bibliography"), "no empty page");
     await page.getByText("No saved source is cited in this export, so there is no bibliography.", { exact: true }).waitFor();

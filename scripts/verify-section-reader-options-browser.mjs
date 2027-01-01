@@ -58,7 +58,8 @@ try{
   assert.equal(await options.getByRole("group",{name:"Languages",exact:true}).count(),0);
   assert.equal(await options.getByRole("group",{name:"Layout",exact:true}).count(),0);
   assert.equal(await options.getByRole("slider",{name:"Translation size",exact:true}).count(),0);
-  const slider=options.getByRole("slider",{name:"Original size",exact:true});await slider.focus();await page.keyboard.press("ArrowRight");
+  assert.equal(await options.getByRole("slider",{name:"Original size",exact:true}).count(),0);
+  const slider=options.getByRole("slider",{name:"Text size",exact:true});await slider.focus();await page.keyboard.press("ArrowRight");
   assert.equal(await original.evaluate(el=>getComputedStyle(el).fontSize),"27.5px");
   assert.equal(await page.evaluate(key=>JSON.parse(localStorage.getItem(key)).fontStep,storageKey),1);
   await page.keyboard.press("Escape");await options.waitFor({state:"hidden"});
@@ -71,6 +72,27 @@ try{
   await page.goto(base+"/read/sections/qa-arabic/empty");await page.getByRole("heading",{name:"Empty section",exact:true}).waitFor();
   assert.equal(await page.getByRole("button",{name:"Reader options",exact:true}).count(),0);
   await page.goto(base+"/read/genesis/1");await page.getByRole("heading",{name:"Genesis 1",exact:true,level:1}).waitFor();const chapter=await open();assert(await chapter.getByRole("group",{name:"Languages",exact:true}).isVisible());
+  // #26: the sliders follow the languages on the page, and each one changes what it names.
+  const sizes=()=>page.evaluate(()=>{const px=selector=>{const el=[...document.querySelectorAll(selector)].find(el=>el.checkVisibility());return el?parseFloat(getComputedStyle(el).fontSize):null;};return {hebrew:px('main [lang="he"][dir="rtl"]'),english:px('main [data-reader-translation], main [lang="en"]')};});
+  const only=async(...labels)=>{assert.equal(await chapter.getByRole("slider").count(),labels.length);for(const name of labels)assert(await chapter.getByRole("slider",{name,exact:true}).isVisible(),name);};
+  const step=async(name,key)=>{await chapter.getByRole("slider",{name,exact:true}).focus();await page.keyboard.press(key);await page.waitForTimeout(100);return sizes();};
+  const separate=chapter.getByRole("switch",{name:"Different translation size",exact:true});
+  const choose=async name=>{const button=chapter.getByRole("group",{name:"Languages",exact:true}).getByRole("button",{name,exact:true});await (width<768?button.tap():button.click());await page.waitForTimeout(150);};
+  const focused=await page.evaluate(()=>document.activeElement?.tagName);assert.notEqual(focused,"BUTTON","Close is not highlighted first");
+  await choose("Both");await only("Original size","Translation size");const start=await sizes();
+  await choose("English");await only("Text size");assert.equal(await separate.count(),0);
+  assert((await step("Text size","ArrowRight")).english>start.english,"the English slider changes English");
+  if(process.env.DRASHX_SHOTS)await page.screenshot({path:`${process.env.DRASHX_SHOTS}/size-english-${width}.png`});
+  await choose("Hebrew");await only("Text size");assert.equal((await sizes()).hebrew,start.hebrew,"Hebrew kept its own size");
+  assert((await step("Text size","ArrowLeft")).hebrew<start.hebrew,"the Hebrew slider changes Hebrew");
+  await choose("Both");await only("Original size","Translation size");const separateLabel=chapter.getByText("Different translation size",{exact:true});await (width<768?separateLabel.tap():separateLabel.click());await only("Text size");const linked=await sizes();
+  const grown=await step("Text size","ArrowRight");assert(grown.hebrew>linked.hebrew&&grown.english>linked.english,"one slider changes both");
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+  await page.keyboard.press("Escape");await chapter.waitFor({state:"hidden"});await page.reload();
+  await page.getByRole("heading",{name:"Genesis 1",exact:true,level:1}).waitFor();
+  for(let i=0;i<25;i++){const actual=await sizes();if(actual.hebrew===grown.hebrew&&actual.english===grown.english)break;await page.waitForTimeout(100);}
+  assert.deepEqual(await sizes(),grown,"linked sizes survive reload");
+  if(process.env.DRASHX_SHOTS)await page.screenshot({path:`${process.env.DRASHX_SHOTS}/size-both-${width}.png`});
   await page.close();console.log("PASS section original-only / bilingual sizes, role-aware scales, empty section and canonical reader",width);
  }
 }finally{await browser?.close();if(next&&next.exitCode===null){next.kill();await once(next,"exit").catch(()=>{});}fixture?.closeAllConnections();fixture?.close();await db.close();}

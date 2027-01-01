@@ -15,10 +15,10 @@ const any = "";
 
 /** The tab's one everyday switch, and a filter sheet for everything else. Each choice shows at once and updates the list behind;
  * the address and the server's answer stay the source of truth. */
-export function NotificationFilters({ query, people, projects, statusAvailable }: { query: NotificationQuery; people: Choice[]; projects: Choice[]; statusAvailable: boolean }) {
+export function NotificationFilters({ query, people, projects, statusAvailable, resolvedFilter }: { query: NotificationQuery; people: Choice[]; projects: Choice[]; statusAvailable: boolean; resolvedFilter: boolean }) {
   const router = useRouter(), [pending, start] = useTransition(), [shown, show] = useOptimistic(query), [open, setOpen] = useState(false);
   const change = (next: Partial<NotificationQuery>) => start(() => { const wanted = { ...shown, ...next }; show(wanted); router.push(notificationsHref(wanted), { scroll: false }); });
-  const social = shown.tab === "social", used = [shown.person, shown.only, shown.type, !social && shown.unread, shown.attention].filter(Boolean).length, label = used ? `Filter notifications, ${used} on` : "Filter notifications";
+  const social = shown.tab === "social", used = [shown.person, shown.only, shown.type, !social && shown.unread, shown.attention, shown.resolved].filter(Boolean).length, label = used ? `Filter notifications, ${used} on` : "Filter notifications";
   const { filter: Filter } = semanticIcons;
   const pick = (name: string, everything: string, value: string | undefined, options: Choice[], set: (value: string | undefined) => void) => <div className="grid gap-1"><span aria-hidden="true" className="text-sm font-medium">{name}</span>
     <SelectMenu label={name} fullWidth oneLine value={options.some(option => option.value === value) ? value! : any} options={[{ value: any, label: everything }, ...options]} onChange={next => set(next || undefined)} /></div>;
@@ -35,9 +35,10 @@ export function NotificationFilters({ query, people, projects, statusAvailable }
         {pick("Person", "Everyone", shown.person, people, person => change({ person }))}
         {shown.scope === "all" && projects.length > 1 && pick("Project", "All projects", shown.only?.toString(), projects, only => change({ only: only ? Number(only) : undefined }))}
         {pick("Type", "All types", shown.type, notificationTypes.filter(value => notificationTab(value) === shown.tab && (value !== "status" || statusAvailable)).map(value => ({ value, label: typeNames[value] })), type => change({ type: type as NotificationType | undefined }))}
-        {!social && <><Switch label="Needs attention" checked={shown.attention} onChange={attention => change({ attention })} />
+        {!social && <><Switch label="Needs attention" checked={shown.attention} onChange={attention => change({ attention, resolved: undefined })} />
+          {(resolvedFilter || shown.resolved) && <Switch label="Resolved only" checked={!!shown.resolved} onChange={resolved => change({ resolved: resolved || undefined, attention: false })} />}
           <Switch label="Unread only" checked={!!shown.unread} onChange={unread => change({ unread })} /></>}
-        {used > 0 && <button type="button" onClick={() => change({ person: undefined, only: undefined, type: undefined, attention: false, ...(social ? {} : { unread: undefined }) })} className={`${actionButtonClass("quiet")} justify-self-start -ms-2`}>Clear filters</button>}
+        {used > 0 && <button type="button" onClick={() => change({ person: undefined, only: undefined, type: undefined, attention: false, resolved: undefined, ...(social ? {} : { unread: undefined }) })} className={`${actionButtonClass("quiet")} justify-self-start -ms-2`}>Clear filters</button>}
       </div>
     </ModalDialog>}
   </div>;

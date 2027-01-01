@@ -338,12 +338,11 @@ try{
   };
   await p.goto(base+"/profile");await p.getByRole("heading",{name:"Profile",exact:true}).waitFor();
   // Only one profile section is open at a time.
-  await p.getByText("More profile details",{exact:true}).click();
+  await p.getByText("About you",{exact:true}).click();
   const language=p.getByRole("combobox",{name:"Primary language",exact:true}),languageValue=p.locator('select[name="primary_language"]');
   await language.click();await p.getByRole("listbox",{name:"Primary language"}).getByRole("option",{name:"English",exact:true}).click();assert.equal(await languageValue.inputValue(),"en");
   if(width>=768){await language.focus();await p.keyboard.press("ArrowDown");await p.keyboard.press("ArrowDown");await p.keyboard.press("Enter");assert.notEqual(await languageValue.inputValue(),"en","keyboard selection");}
   await inspect("profile details",["Primary language"]);
-  await p.getByText("Religion and project visibility",{exact:true}).click();assert.equal(await language.isVisible(),false);
   await inspect("religion",["Religion","Denomination or tradition"]);
   await p.goto(base+"/projects/search-fixture/export");await p.getByRole("heading",{name:"Export",exact:true}).waitFor();
   const bookFilter=p.getByRole("combobox",{name:"Filter available books",exact:true});await selectMenu(p,p,"Filter available books","Commentary","commentary");assert.match(await bookFilter.innerText(),/Commentary/);await selectMenu(p,p,"Filter available books","All","all");
@@ -360,7 +359,7 @@ try{
  }
  if(!articlePickerOnly&&!languageLayoutOnly&&!styledMenuOnly&&!allExportMenusOnly&&!editorMenuOnly){const c=await browser.newContext({viewport:{width:390,height:860},forcedColors:"active"});
  await c.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());await c.addCookies([{name:"sb-127-auth-token",value:session(jewish),url:base}]);
- const p=await c.newPage();await p.goto(base+"/profile");await p.getByRole("heading",{name:"Profile",exact:true}).waitFor();await p.getByText("More profile details",{exact:true}).click();
+ const p=await c.newPage();await p.goto(base+"/profile");await p.getByRole("heading",{name:"Profile",exact:true}).waitFor();await p.getByText("About you",{exact:true}).click();
  assert.equal(await p.locator('select[name="primary_language"]').evaluate(el=>getComputedStyle(el).appearance),"auto");
  console.log("Forced-colors native picker preserved.");await c.close();}
 }finally{await browser?.close();app.kill();api.close();}

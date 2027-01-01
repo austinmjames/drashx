@@ -157,7 +157,10 @@ try{
   assert.equal(await card.getByRole("button",{name:"Accept edit"}).count(),0,"the member can accept their own suggestion");
   assert.match(await card.innerText(),/Waiting for/);await fits(page);
   if(shots)await page.screenshot({path:`${shots}/suggest-member-${width}.png`});
-  await card.getByRole("button",{name:"Withdraw"}).click();await card.waitFor({state:"detached"});assert.equal(replies.length,0);
+  // Withdrawing takes only the waiting suggestion, even when the request names one of their ordinary replies.
+  const withdrawing=replies[0].id;replies=[...replies,{...replies[0],id:650,body:"An ordinary reply"}];const setReply=value=>card.locator("form",{hasText:"Withdraw"}).locator('input[name="reply"]').evaluate((el,v)=>{el.value=v;},String(value));
+  await setReply(650);await card.getByRole("button",{name:"Withdraw"}).click();await page.getByText("That suggestion is no longer available.").filter({visible:true}).first().waitFor();assert(replies.some(x=>x.id===650),"an ordinary reply was deleted");assert.equal(waiting.length,1);
+  await setReply(withdrawing);await card.getByRole("button",{name:"Withdraw"}).click();await card.waitFor({state:"detached"});assert.deepEqual(replies.map(x=>x.id),[650]);replies=[];
   editor=await suggest(page,panel," Again.");await editor.getByRole("button",{name:"Send suggestion"}).click();await card.waitFor();
   assert.deepEqual(errors,[]);await c.close();
   // The author compares the wording, and one accept applies exactly it.

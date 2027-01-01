@@ -1039,7 +1039,11 @@
    "region": "Ezekiel’s temple vision",
    "basis": "exact",
    "size": "A cubit and a handbreadth",
-   "range": null,
+   "range": {
+    "low": 51,
+    "high": 66,
+    "unit": "cm"
+   },
    "relation": "1 cubit and 1 handbreadth",
    "text": "Ezekiel says his measuring cubit is one handbreadth longer than a cubit.",
    "refs": [

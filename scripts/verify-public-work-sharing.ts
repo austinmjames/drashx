@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {approvedWorkShareData,clipShareText,composePublicWorkShare,nativePublicWorkShare,publicShareHashtag,publicWorkExcerpt,publicWorkShareTitle,xPublicWorkShareUrl} from "../lib/public-work-sharing";
+import {approvedWorkShareData,clipShareText,composePublicWorkShare,shareHashtags,nativePublicWorkShare,publicShareHashtag,publicWorkExcerpt,publicWorkShareTitle,xPublicWorkShareUrl} from "../lib/public-work-sharing";
 import {shareImageTitleLines} from "../lib/share-image-bidi";
 import {publicWorkPassage,publicWorkShareVerse} from "../lib/public-work-passage";
 import type {PublishedWork} from "../lib/public-work-publication";
@@ -13,7 +13,7 @@ async function run(){
  assert(item.excerpt.startsWith("בְּרֵאשִׁית"));assert(item.excerpt.endsWith("…"));assert(!item.excerpt.includes("never in excerpt"));
  assert.equal(item.url,"https://www.drashx.com/published-works/"+base.id);
  assert(!composePublicWorkShare(item).includes("#Publicproject"));
- const text=composePublicWorkShare(item,{religion:"Judaism",includeProject:true});assert.match(text,/Genesis 1:1/);assert.match(text,/#Judaism #drashx #Publicproject/);
+ const text=composePublicWorkShare(item,{tags:["Judaism",...shareHashtags(item)]});assert.match(text,/Genesis 1:1/);assert.match(text,/#Judaism #Publicproject #drashx/);
  assert.equal(publicShareHashtag(" #áβּ 123"),"#áβּ123");
  assert.equal(publicShareHashtag("  !!!"),null);
  const hebrew=shareImageTitleLines("בְּרֵאשִׁית — Ἐν ἀρχῇ");assert.deepEqual(hebrew.lines,["Ἐν ἀρχῇ — תישִׁארֵבְּ"]);assert.equal(hebrew.rtl,true);
@@ -26,7 +26,7 @@ async function run(){
  assert.equal(approvedWorkShareData({...base,id:"private"},"https://www.drashx.com"),null);
  assert.equal(approvedWorkShareData(base,"https://a:b@example.invalid"),null);
  const intent=new URL(xPublicWorkShareUrl(item,text));assert.equal(intent.origin,"https://twitter.com");assert.equal(intent.searchParams.get("url"),item.url);assert.equal(intent.searchParams.get("text"),text);
- const longIntent=new URL(xPublicWorkShareUrl(withVerse,composePublicWorkShare(withVerse,{verse:"both",includeProject:true,religion:"Judaism"})));assert.match(longIntent.searchParams.get("text")??"",/Read more on DrashX\.$/);
+ const longIntent=new URL(xPublicWorkShareUrl(withVerse,composePublicWorkShare(withVerse,{verse:"both",tags:["Judaism",...shareHashtags(withVerse)]})));assert.match(longIntent.searchParams.get("text")??"",/Read more on DrashX\.$/);
  let sent:ShareData|undefined;assert.equal(await nativePublicWorkShare(async v=>{sent=v},item,text),"shared");assert.deepEqual(sent,{title:item.title,text,url:item.url});
  assert.equal(await nativePublicWorkShare(async()=>{throw new DOMException("cancelled","AbortError")},item,text),"cancelled");
  console.log("Approved per-item share title, Unicode excerpt, optional tags and native/compose URL PASS");

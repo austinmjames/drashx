@@ -1,7 +1,7 @@
 import {ImageResponse} from "next/og";
 import {DX_PATH} from "@/app/components/dx-monogram";
 import {clipShareText,publicWorkShareTitle,publicWorkExcerpt} from "@/lib/public-work-sharing";
-import {shareImageTitleLines} from "@/lib/share-image-bidi";
+import {shapedArabic,shareImageTitleLines} from "@/lib/share-image-bidi";
 import {rasterShareText,shareCardFonts,shareCardFontFamily} from "@/lib/share-card-fonts";
 import type {WorkKind} from "@/lib/public-work-publication";
 
@@ -12,12 +12,6 @@ const {ink,muted,canvas,line}=cardColors;
 export const publicWorkCardHeaders={"Cache-Control":"private, no-store, max-age=0","X-Robots-Tag":"noindex, nofollow","Referrer-Policy":"no-referrer"};
 const graphemes=new Intl.Segmenter(undefined,{granularity:"grapheme"});
 
-// Satori shapes Arabic runs in logical order. The shared bidi helper orders
-// mixed-script runs and preserves combining marks; undo only the reversal of
-// contiguous Arabic text for the raster shaper (same as identity cards).
-function shapedArabic(text:string){
- return text.replace(/\p{Script=Arabic}[\p{Script=Arabic}\p{M}]*(?: +\p{Script=Arabic}[\p{Script=Arabic}\p{M}]*)*/gu,run=>Array.from(graphemes.segment(run),part=>part.segment).reverse().join(""));
-}
 export function textBlock(value:string,max:number,perLine:number,maxLines:number,size:number,color:string,weight:number,width=1000){
  const logical=rasterShareText(clipShareText(value,max));
  if(!logical)return null;

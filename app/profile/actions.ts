@@ -11,7 +11,7 @@ import { profileRevisionMatches } from "@/lib/profile-editor-revision";
 import { redirect } from "next/navigation";
 import sharp from "sharp";
 import { currentUser } from "@/lib/supabase/server";
-import { languageLabel, profileTradition } from "@/lib/profile-options";
+import { languageLabel, profileTradition, profileTraditionVisibility } from "@/lib/profile-options";
 import { currentPrivacyPublication, legacyPrivacyVersion } from "@/lib/privacy-publication";
 import { profilePublicationIntent, matchesPublicationChoice, profileColumnUnavailable } from "@/lib/profile-publication-intent.mjs";
 import {parseAvatar} from "@/lib/avatar";
@@ -183,9 +183,9 @@ async function saveDraft(form:FormData):Promise<never> {
   }
   const fields = {
     ...sectionFields,...projectBioFields,...bookstoreFields,...oneName,
-    user_id:user.id,public_name,handle:handle||null,bio,status,religion,show_religion:form.has("show_religion"),
+    user_id:user.id,public_name,handle:handle||null,bio,status,religion,...profileTraditionVisibility(form,tradition),
     author_url,organization_name,organization_url,project_titles,show_projects:form.has("show_projects"),
-    denomination,show_denomination:form.has("show_denomination"),interests,primary_language,
+    denomination,interests,primary_language,
     published:intent.published,
     ...(hasDiscovery ? {search_discoverable:intent.discoverable} : {}),
     ...(!intent.published ? {publication_consent_at:null} : intent.firstPublication ? {publication_consent_at:new Date().toISOString()} : {}),
@@ -214,9 +214,7 @@ async function saveDraft(form:FormData):Promise<never> {
     return fail(result.error.code==="23505"?"handle":"save");
   }
   refreshSavedProfile(previous?.handle,handle);
-  // The private daily selection changes with this profile preference.
   revalidatePath("/browse/[[...path]]","page");revalidatePath("/research/resources");
-  revalidatePath("/browse/verse-of-the-day");revalidatePath("/browse/verse-of-the-day/[date]","page");
   if(oneName.name_revision!==undefined||form.has("project_bio_present")||form.has("public_bio_present"))revalidatePath("/projects","layout");
   if(saveBadges&&!await saveBadges())redirect("/profile?error=badges");
   if(showCounts&&!await showCounts())redirect("/profile?error=counts");

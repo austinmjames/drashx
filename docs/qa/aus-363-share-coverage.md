@@ -10,7 +10,7 @@ Every preview is 1200 × 630, is drawn from the approved public copy only, and s
 | Public project | Yes | Link only | `/published-projects/[id]/card.png` |
 | Public profile | Yes | Link only | `/people/[handle]/card.png` |
 | Map | **New** | **New** | Shows the places and routes, or place names when none is on a mapped region |
-| Timeline | **New** | **New** | Shows the first three events in date order |
+| Timeline | **New** | **New** | Draws the timeline: up to four events from the first to the last, with dates |
 | Guide and release notes | Yes | No | `/share/guides/[slug]/card.png`, `/changelog/[version]/card.png` |
 | Notebooks and exports | No | No | Private; they have no public page |
 

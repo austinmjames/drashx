@@ -7,7 +7,6 @@ import { readerBookName } from "@/lib/reader-names";
 import { scriptureOriginalLabel, scriptureTranslationLabel } from "@/data/scripture-collections";
 
 export {homeTitle,homeDescription,homeShareImage,homeShareAlt} from "./home-share-brand";
-export const readerImage = "/share/card.png";
 
 import { absoluteUrl } from "./public-page-metadata";
 export { absoluteUrl, publicMetadata } from "./public-page-metadata";

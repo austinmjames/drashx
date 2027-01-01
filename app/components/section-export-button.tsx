@@ -9,7 +9,7 @@ export function SectionExportButton({href,label}:{href:string;label:string}){
  async function download(){
   if(busy)return;setBusy(true);setError(null);
   try{
-   const response=await fetch(href,{cache:"no-store"});
+   const response=await fetch(href,{cache:"no-store",method:/[?&]section=/.test(href)?"GET":"POST"});
    if(!response.ok||!response.headers.get("content-type")?.includes("application/pdf")){
     let message="The PDF could not be built. Try again.";
     try{const data=await response.json();if(typeof data?.error==="string")message=data.error;}catch{/* unexpected response */}

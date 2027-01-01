@@ -5,10 +5,10 @@ import { shownInventories } from "./research-events-server";
 import { researchCatalog } from "./research-entity-catalog";
 import type { ResearchEntity } from "./research-entities";
 import { additionalJerusalemPoint } from "./research-maps";
-import { matchesRelatedCollection, type RelatedCollection } from "./related-passage-collection";
+import { matchesEventTradition, matchesRelatedCollection, type RelatedCollection } from "./related-passage-collection";
 import { spansOverlap } from "./related-passages";
 import { passageText, relatedPassages } from "./related-passages-server";
-import { eventDate, inDateOrder, inventoryEvents, type TimelineEvent } from "./timeline-search";
+import { eventDate, isPlacedEvent, inDateOrder, inventoryEvents, type TimelineEvent } from "./timeline-search";
 import type { ChapterPlaces, EventsAround, VerseResearch } from "./verse-research";
 
 type Cited = TimelineEvent & { refs: readonly string[] };
@@ -31,7 +31,6 @@ function eventIndex() {
 }
 const basis = (e: TimelineEvent) => e.traditional ? `Traditional date · ${e.tradition}` : e.theology ? `${e.tradition} belief` : e.tradition ?? "";
 
-const isDated = (e: TimelineEvent) => !e.beforeCreation && e.startYear !== null;
 /** The places a chapter names that have a point on the map, with the verses naming them (AUS-298). Null when there is no such chapter. */
 export function chapterPlaces(bookParam: string, chapter: number): ChapterPlaces | null {
   const book = findCatalogBook(bookParam);
@@ -46,9 +45,9 @@ export function chapterPlaces(bookParam: string, chapter: number): ChapterPlaces
   return { places: [...found.values()].sort((a, b) => a.verses[0] - b.verses[0] || a.name.localeCompare(b.name)) };
 }
 const windowSize = 15;
-/** Dated events on both sides of one event, or the next few before or after it (AUS-298). Null when it is unknown or undated. */
-export function eventsAround(id: string, side: "both" | "before" | "after"): EventsAround | null {
-  const dated = allEvents().filter(isDated), at = dated.findIndex(e => e.id === id);
+/** Events in order of time on both sides of one event, or the next few before or after it (AUS-298). With a collection, only those of its religion stand around it. Null when it is unknown or has no place in the order. */
+export function eventsAround(id: string, side: "both" | "before" | "after", collection?: RelatedCollection | null): EventsAround | null {
+  const dated = allEvents().filter(e => isPlacedEvent(e) && (e.id === id || matchesEventTradition(e, collection))), at = dated.findIndex(e => e.id === id);
   if (at < 0) return null;
   const from = side === "after" ? at + 1 : Math.max(0, at - windowSize), to = side === "before" ? at : Math.min(dated.length, at + windowSize + 1);
   return { earlier: from > 0, later: to < dated.length, events: dated.slice(from, to).map(e => ({ id: e.id, title: e.title, date: eventDate(e, "common"), basis: basis(e), text: e.detail ?? e.description, refs: [...e.refs], sources: e.sources.map(({ label, url }) => ({ label, url })) })) };
@@ -59,7 +58,7 @@ export function eventsAround(id: string, side: "both" | "before" | "after"): Eve
 export function verseResearch(bookParam: string, chapter: number, verse: number, collection?: RelatedCollection | null): VerseResearch | null {
   const book = findCatalogBook(bookParam);
   if (!book || !book.chapters.includes(chapter) || !Number.isInteger(verse) || verse < 1 || verse > 300 || !publicReferenceVerse(book, chapter, verse)) return null;
-  const osis = `${book.osis}.${chapter}.${verse}`, inChapter = eventIndex().get(`${book.osis}.${chapter}`) ?? [];
+  const osis = `${book.osis}.${chapter}.${verse}`, inChapter = (eventIndex().get(`${book.osis}.${chapter}`) ?? []).filter(e => matchesEventTradition(e, collection));
   const own = { osis: book.osis, chapter, verse, endChapter: chapter, endVerse: verse }, { parallels, quotations, references } = relatedPassages(own, collection ?? (matchesRelatedCollection(book.osis, "tanakh") ? "tanakh" : matchesRelatedCollection(book.osis, "nt") ? "bible" : "all"));
   const passages = ([["parallel", parallels], ["quotation", quotations], ["reference", references]] as const).flatMap(([kind, spans]) => spans.flatMap(at => {
     const text = spansOverlap(at, own) ? null : passageText(at, 8);
@@ -68,7 +67,7 @@ export function verseResearch(bookParam: string, chapter: number, verse: number,
   const here = (e: Cited) => e.refs.includes(osis);
   return {
     entities: (entityIndex().get(osis) ?? []).map(e => ({ id: e.id, kind: e.kind, name: e.name, description: e.description, located: Boolean(e.geography?.locations.length || additionalJerusalemPoint(e)) })),
-    events: [...inChapter.filter(here), ...inChapter.filter(e => !here(e))].map(e => ({ id: e.id, title: e.title, date: e.beforeCreation ? "Undated" : eventDate(e, "common"), basis: basis(e), text: e.detail ?? e.description, here: here(e), dated: isDated(e), sources: e.sources.map(({ label, url }) => ({ label, url })) })),
+    events: [...inChapter.filter(here), ...inChapter.filter(e => !here(e))].map(e => ({ id: e.id, title: e.title, date: e.beforeCreation ? "Undated" : eventDate(e, "common"), basis: basis(e), text: e.detail ?? e.description, here: here(e), dated: isPlacedEvent(e), sources: e.sources.map(({ label, url }) => ({ label, url })) })),
     passages,
   };
 }

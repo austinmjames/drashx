@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import { AtSign, ChevronRight, Megaphone, MessageCircle, Reply, UserRound } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -40,6 +41,7 @@ export default function NotificationsPage({ searchParams }: { searchParams: Sear
 async function Notifications({ searchParams }: { searchParams: Search }) {
   const [params, { supabase, user }, projects, resume, messages] = await Promise.all([searchParams, currentUser(), currentReaderProjects(), currentProjectResume(), readMessageSettings()]);
   if (!supabase || !user) redirect("/login?next=%2Freview");
+  await countFeatureUse("review");
   const asked = parseNotificationQuery(params), mine = projects.find(project => project.slug === asked.project);
   // The Project tab stays on the current project; one the person has left falls back to the one in use.
   const current = mine ?? projects.find(project => project.slug === resume?.project.slug) ?? projects[0];
@@ -50,7 +52,7 @@ async function Notifications({ searchParams }: { searchParams: Search }) {
   if (query.scope === "all" || id) {
     const { data, error } = await supabase.rpc("my_notifications", {
       p_project: null, p_only: id ?? query.only ?? null, p_attention: query.attention, p_unread: !!query.unread,
-      p_type: query.type ?? query.tab, p_author: query.person ?? null, p_before: query.before ?? null, p_before_key: query.beforeKey ?? null, p_limit: pageSize,
+      p_type: query.type ?? query.tab, p_author: query.person ?? null, p_before: query.before ?? null, p_before_key: query.beforeKey ?? null, p_limit: pageSize, ...(query.resolved ? { p_resolved: true } : {}),
     });
     page = error ? null : decodeNotifications(data);
   }
@@ -66,7 +68,7 @@ async function Notifications({ searchParams }: { searchParams: Search }) {
 
   const first: NotificationQuery = { ...query, before: undefined, beforeKey: undefined };
   const authors = (page?.people ?? []).flatMap(({ id, projectId, publicName }) => { const name = people.get(`${projectId}:${id}`)?.name ?? publicName; return name ? [{ value: id, label: name }] : []; }).sort((a, b) => a.label.localeCompare(b.label));
-  const narrow = query.unread || query.type || query.person || query.only || query.attention;
+  const narrow = query.unread || query.type || query.person || query.only || query.attention || query.resolved;
   const tabs = [{ tab: "project", label: "Project" }, { tab: "social", label: "Social" }] as const;
   return <main className={pageFrame()}>
     <PageHeader title="Notifications" actions={messages && <MessagesLink unread={messages.unread} />} />
@@ -75,7 +77,7 @@ async function Notifications({ searchParams }: { searchParams: Search }) {
         {label}{!!page?.waiting[tab] && ` (${page.waiting[tab]})`}
       </PendingRouteLink>)}
     </nav>
-    <NotificationFilters key={query.tab} query={first} statusAvailable={page?.statusAvailable === true} people={authors} projects={(page?.projects ?? []).map(project => ({ value: String(project.id), label: project.title }))} />
+    <NotificationFilters key={query.tab} query={first} statusAvailable={page?.statusAvailable === true} resolvedFilter={page?.resolvedFilter === true} people={authors} projects={(page?.projects ?? []).map(project => ({ value: String(project.id), label: project.title }))} />
     {query.scope === "project" && !!page?.elsewhere && <Link className={`${pageLink} -mt-2 -ms-3 justify-self-start text-fg-secondary`} href={notificationsHref({ ...first, scope: "all" })} prefetch={false}>{page.elsewhere} more in other projects <ChevronRight aria-hidden="true" className="size-4 rtl:rotate-180" /></Link>}
     {params.notice === "unavailable" && <StatusNotice tone="warning">That notification is no longer available.</StatusNotice>}
     {!page ? <StatusNotice tone="error" retry>Notifications could not be loaded.</StatusNotice>

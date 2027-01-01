@@ -1,12 +1,28 @@
 {
  "sources": {
   "bavli-bava-batra": {
-   "title": "Babylonian Talmud, Bava Batra 3b–4a",
+   "title": "Babylonian Talmud, Bava Batra 4a",
    "author": "The Sages",
    "year": 500,
-   "url": "https://www.sefaria.org/Bava_Batra.4a.1",
+   "url": "https://he.wikisource.org/wiki/בבא_בתרא_ד_א",
    "license": "Original text in the public domain; digital copy from Hebrew Wikisource, CC BY-SA",
    "standpoint": "Rabbinic tradition, gathered by about 500 CE"
+  },
+  "bavli-bava-batra-3b": {
+   "title": "Babylonian Talmud, Bava Batra 3b",
+   "author": "The Sages",
+   "year": 500,
+   "url": "https://he.wikisource.org/wiki/בבא_בתרא_ג_ב",
+   "license": "Original text in the public domain; digital copy from Hebrew Wikisource, CC BY-SA",
+   "standpoint": "Rabbinic tradition, gathered by about 500 CE"
+  },
+  "rashi-bava-batra-4a": {
+   "title": "Commentary on Bava Batra 4a",
+   "author": "Rashi",
+   "year": 1100,
+   "url": "https://he.wikisource.org/wiki/רש\"י_על_הש\"ס/בבא_בתרא/פרק_א",
+   "license": "Original text in the public domain; digital copy from Hebrew Wikisource, CC BY-SA",
+   "standpoint": "Medieval rabbinic commentary; identifies the garland as animal hide placed around the eyes"
   }
  },
  "events": [
@@ -17,13 +33,21 @@
    "startYear": null,
    "endYear": null,
    "dating": "undated",
+   "around": [
+    -37,
+    -20
+   ],
    "place": "Jerusalem",
-   "description": "A rabbinic story of why Herod rebuilt the Temple.",
-   "detail": "The Talmud tells that Herod killed the Sages but kept Bava ben Buta alive, and blinded him. Herod then came without giving his name and urged him to curse the king. Bava ben Buta refused, and told Herod to make amends by rebuilding the Temple.",
-   "refs": [],
+   "description": "Rabbinic account of Herod blinding a sage and later seeking his counsel.",
+   "detail": "According to Bava Batra 3b–4a, Herod killed sages who challenged his eligibility to rule and spared Bava ben Buta for advice. He blinded the sage with a prickly garland, interpreted by Rashi as animal hide placed around his eyes. One day Herod, without revealing his identity, urged him to curse the king; Bava ben Buta refused and later advised rebuilding the Temple.",
+   "refs": [
+    "Deut.17.15",
+    "Eccl.10.20",
+    "Exod.22.27"
+   ],
    "evidence": [
     {
-     "source": "bavli-bava-batra",
+     "source": "bavli-bava-batra-3b",
      "text": "קם קטלינהו לכולהו רבנן שבקיה לבבא בן בוטא למשקל עצה מניה"
     },
     {
@@ -32,10 +56,18 @@
     },
     {
      "source": "bavli-bava-batra",
-     "text": "הוא כבה אורו של עולם"
+     "text": "יומא חד אתא ויתיב קמיה"
+    },
+    {
+     "source": "rashi-bava-batra-4a",
+     "text": "ועשה לו עטרה מעורו סביבות עיניו"
     },
     {
      "source": "bavli-bava-batra",
+     "text": "הוא כבה אורו של עולם"
+    },
+    {
+     "source": "bavli-bava-batra-3b",
      "text": "ובבא בן בוטא היכי אסביה ליה עצה להורדוס למיסתריה לבית המקדש"
     }
    ]

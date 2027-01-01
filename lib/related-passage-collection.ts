@@ -38,6 +38,20 @@ export function openingRelatedCollection(preferences: Parameters<typeof openingT
 export function researchCollection(tradition: string): RelatedCollection | undefined {
   return tradition ? collectionForTradition(tradition) : undefined;
 }
+type Tradition = (typeof relatedTraditions)[number];
+/** Whose history and whose beliefs a religion's own research shows. Jewish history is shared with all of them; beliefs are not.
+ * Latter-day Saints also hold the Christian ones. */
+const shared: Partial<Record<RelatedCollection, { history: readonly Tradition[]; beliefs: readonly Tradition[] }>> = {
+  tanakh: { history: ["Jewish"], beliefs: ["Jewish"] },
+  bible: { history: ["Jewish", "Christian"], beliefs: ["Christian"] },
+  quran: { history: ["Jewish", "Islamic"], beliefs: ["Islamic"] },
+  "latter-day-saint": { history: ["Jewish", "Christian", "Latter-day Saint"], beliefs: ["Christian", "Latter-day Saint"] },
+};
+/** Whether an event belongs in the research of the religion behind a collection. Events of no one religion always do. */
+export function matchesEventTradition({ tradition, theology }: { tradition?: string | null; theology?: boolean }, collection?: RelatedCollection | null): boolean {
+  const own = collection && shared[collection];
+  return !own || !tradition || (own[theology ? "beliefs" : "history"] as readonly string[]).includes(tradition);
+}
 const workByOsis = new Map<string, ScriptureWork>([
   ...TANAKH_BOOKS.map(book => [book.osis, "tanakh"] as const),
   ...NT_BOOKS.map(book => [book.osis, "nt"] as const),

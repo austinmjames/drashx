@@ -26,6 +26,7 @@ export async function composeProjectWord(sections: readonly PrintSection[], opti
   const textWidth = page.widthIn - page.outsideIn - page.gutterIn;
   const located = locateMarks(sections);
   let listId = 0, tableId = 0;
+  let indented = false;
   let base: WordFormat = {}, cell: WordParagraph["cell"];
 
   const inline = (nodes: readonly MarkupNode[], notes: readonly string[], format: WordFormat = base): WordRun[] => {
@@ -36,6 +37,12 @@ export async function composeProjectWord(sections: readonly PrintSection[], opti
       if (node.tag === "sup" && node.attrs["data-note"] !== undefined) {
         const note = notes[Number(node.attrs["data-note"])];
         if (note !== undefined) runs.push({ note: footnotes.push(inline(parseMarkup(note), [], {})) });
+        continue;
+      }
+      if (node.tag === "bdi" && node.attrs.lang === "he" && node.children.every(child => typeof child === "string")) {
+        // One right-to-left run, so the comma in "כהן, דוד" stays between the names.
+        const text = node.children.join("");
+        if (text) pushRun(runs, { text, ...format, rtl: true, lang: "he" });
         continue;
       }
       const pages = node.attrs["data-pages"];
@@ -55,7 +62,7 @@ export async function composeProjectWord(sections: readonly PrintSection[], opti
     let opened = false;
     const add = (style: WordParagraphStyle, runs: WordRun[], list?: WordList) => {
       if (!runs.length && !cell) return;
-      paragraphs.push({ sectionIndex, style, direction: paragraphDirection(runs), ...(opened ? {} : { startsSection: true as const }), ...(list ? { list } : {}), ...(cell ? { cell } : {}), runs });
+      paragraphs.push({ sectionIndex, style, direction: paragraphDirection(runs), ...(opened ? {} : { startsSection: true as const }), ...(list ? { list } : {}), ...(cell ? { cell } : {}), ...(indented ? { indented: true as const } : {}), runs });
       opened = true;
     };
     const walk = async (nodes: readonly MarkupNode[], notes: readonly string[], style: WordParagraphStyle, list?: WordList, item?: { marked: boolean }, lead: WordRun[] = []): Promise<WordRun[]> => {
@@ -82,7 +89,7 @@ export async function composeProjectWord(sections: readonly PrintSection[], opti
         switch (node.tag) {
           case "h1": place(inline(node.children, notes), "Heading1"); break;
           case "h2": case "h3": case "h4": place(inline(node.children, notes), "Heading2"); break;
-          case "p": place(inline(node.children, notes), style === "Normal" && node.attrs.class === "prose" ? "BodyText" : style); break;
+          case "p": indented = Boolean(node.attrs.class?.split(" ").includes("depth-2")); place(inline(node.children, notes), style === "Normal" && node.attrs.class === "prose" ? "BodyText" : style === "Normal" && node.attrs.class === "source" ? "Bibliography" : style); indented = false; break;
           case "blockquote": lead = await walk(node.children, notes, node.attrs.class?.split(" ").includes("inline-passage")?"ScriptureQuote":"Quote", list, item, lead); break;
           case "ul": case "ol": {
             const start = Number(node.attrs.start), level = Math.min(list ? list.level + 1 : 0, 8);
@@ -174,6 +181,7 @@ function stylesXml(chosen: ExportOptions["paragraphStyles"]): string {
   style("Heading1", "heading 1", '<w:keepNext/><w:spacing w:before="120" w:after="240"/><w:outlineLvl w:val="0"/>', `<w:b/><w:bCs/>${size(40)}`)}${
   heading ? style("Heading2", "heading 2", `<w:keepNext/>${heading.paragraph}<w:outlineLvl w:val="1"/>`, heading.run) : style("Heading2", "heading 2", '<w:keepNext/><w:spacing w:before="160" w:after="80"/><w:outlineLvl w:val="1"/>', `<w:b/><w:bCs/>${size(24)}`)}${
   style("BodyText", "Body Text", body?.paragraph ?? "", body?.run ?? "")}${
+  style("Bibliography", "Bibliography", '<w:ind w:left="360" w:hanging="360"/>', "")}${
   style("Quote", "Quote", quote?.paragraph ?? '<w:ind w:left="480" w:right="480"/>', quote?.run ?? "")}${
   style("ScriptureQuote", "Scripture quotation", '<w:pBdr><w:top w:val="single" w:sz="6" w:space="5" w:color="222222"/><w:bottom w:val="single" w:sz="6" w:space="5" w:color="222222"/></w:pBdr><w:spacing w:after="80" w:line="320" w:lineRule="auto"/>',size(24))}${
   style("FootnoteText", "footnote text", '<w:spacing w:after="0" w:line="240" w:lineRule="auto"/>', size(17))}<w:style w:type="character" w:styleId="FootnoteReference"><w:name w:val="footnote reference"/><w:rPr><w:vertAlign w:val="superscript"/></w:rPr></w:style></w:styles>`;

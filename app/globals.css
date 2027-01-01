@@ -608,6 +608,8 @@ body:has([data-global-navigation]) [data-site-only-navigation] {
 
   body:has([data-mobile-workspace-bar]) { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
   html:has([data-mobile-workspace-bar]) { scroll-padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); }
+  /* Room to bring the last verses above the half-open commentary panel, which covers the bar as well. */
+  html[data-studio-reader-above] body.dx-mobile-nav-layout { padding-bottom: 58dvh; }
   /* A pointer may blur a field before its click reaches the next control.
      Do not reveal the fixed bar over that target during the same interaction. */
   [data-mobile-workspace-bar] { transition: visibility 0s 200ms; }
@@ -781,7 +783,7 @@ body:has([data-global-navigation]) [data-site-only-navigation] {
 
 @media (width < 768px) {
   /* The reader sheet covers the header; expose only its own project menu. */
-  body:has([data-studio-sheet-active]) [data-project-context="mobile"] { visibility: hidden; }
+  body:has([data-studio-sheet-active]) [data-project-context="mobile"], html[data-studio-reader-above] [data-project-context="mobile"] { visibility: hidden; }
   .studio-commentary-sheet:has([data-studio-expanded-editor]:not([hidden], [hidden] *)) [data-studio-project-context] { visibility: hidden; }
 }
 

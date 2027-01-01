@@ -43,7 +43,7 @@ import { PublicVerseTranslation } from "@/app/components/public-translation-choi
 import type { ReaderChapter, VerseHighlight } from "@/lib/reader-types";
 import type { IntroductionPanelData, ReaderSelection } from "./studio-shell";
 import { introductionTabs, parshahNames } from "@/lib/introduction-scope";
-import { deleteIntro, moveIntro } from "./introductions/actions";
+import { deleteIntro, moveIntro, placeIntro } from "./introductions/actions";
 import { introHref, introList, legacyIntroFallback, fitsScope } from "./introductions/data";
 import { projectResumeCookie } from "@/lib/project-resume";
 import { projectPassageHref } from "@/lib/project-passage";
@@ -512,12 +512,13 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const selection = initial ? { id: initial.osisId, book: loaded.slug, chapter: number, verse: initial.number, title: displayTitle } : null;
   const panelTabs=tabs.map(tab=>({...tab,entries:tab.choices.map(choice=>({
     key:choice.key,title:choice.label,add:introHref(route,"new",choice.key),
-    articles:(articles.data??[]).filter(item=>fitsScope(item,choice)).map((item,i)=>({
+    articles:(articles.data??[]).filter(item=>fitsScope(item,choice)).sort((a,b)=>Number(!!a.at_end)-Number(!!b.at_end)).map((item,i)=>({
       id:item.id,title:item.title||`Untitled article ${i+1}`,href:introHref(route,item.id),preview:item.body.length>500?item.body.slice(0,500)+"…":item.body,
+      atEnd:item.at_end===undefined?undefined:!!item.at_end,
     })),
   }))}));
   const requested=tabs.some(tab=>tab.kind===introScope || tab.choices.some(choice=>choice.key===introScope))?introScope:undefined;
-  const introductionPanel=!articles.error?{history:canEdit&&toolsAvailable?`/projects/${encodeURIComponent(route.slug)}/tools/history?book=${loaded.slug}&chapter=${number}`:undefined,tabs:panelTabs,initial:requested,canEdit,move:moveIntro.bind(null,route),remove:deleteIntro.bind(null,route)}:undefined;
+  const introductionPanel=!articles.error?{history:canEdit&&toolsAvailable?`/projects/${encodeURIComponent(route.slug)}/tools/history?book=${loaded.slug}&chapter=${number}`:undefined,tabs:panelTabs,initial:requested,canEdit,move:moveIntro.bind(null,route),place:placeIntro.bind(null,route),remove:deleteIntro.bind(null,route)}:undefined;
   const fallbackIntro=fallback ? <details className="group mb-5">
     <summary className={summary}><FileText aria-hidden="true" className="size-4" /> Articles <ChevronDown aria-hidden="true" className="size-4 group-open:rotate-180" /></summary>
     <div className="grid gap-2 pt-2">

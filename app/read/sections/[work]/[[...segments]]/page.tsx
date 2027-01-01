@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import { actionButtonClass } from "@/app/components/action-button";
 import { pageFrame } from "@/app/components/page-frame";
 import { publicMetadata, unavailablePublicMetadata } from "@/lib/public-page-metadata";
@@ -51,6 +52,8 @@ async function WorkSection({params,searchParams}: {params: Promise<Params>; sear
       <StatusNotice tone={result.kind === "unconfigured" ? "warning" : "error"} retry={result.kind === "unconfigured" ? undefined : true}>{result.kind === "unconfigured" ? "The section catalog is not configured." : "This section could not be loaded."}</StatusNotice>
     </main>
   );
+  // A list of sections only leads to a text, so it does not count.
+  if(result.texts.length||result.childTexts)await countFeatureUse("reader");
   const isQuran=work==="quran";
   const canTranslate=!isQuran&&result.node&&await sectionTranslationAvailable(result.node.id);
   const active=canTranslate?await currentProjectResume():null;

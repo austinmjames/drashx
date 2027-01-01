@@ -8,10 +8,11 @@ export function clipShareText(value:string,max:number){
  const boundary=prefix.lastIndexOf(" ");
  return (boundary>prefix.length*0.65?prefix.slice(0,boundary):prefix).trimEnd()+"…";
 }
+/** Snapshot body is plain manuscript text; strip the editor's reserved inline
+ * footnote markers and formatting delimiters rather than copying footnote text. */
+export const plainWorkText=(body:string)=>body.replace(/\{\{fn:[0-9]+\}\}/g,"").replace(/\*\*([^*]+)\*\*/g,"$1").replace(/__([^_]+)__/g,"$1").replace(/\*([^*]+)\*/g,"$1");
 export function publicWorkExcerpt(body:string,max=140){
- // Snapshot body is plain manuscript text; strip the editor's reserved inline
- // footnote markers and formatting delimiters rather than copying footnote text.
- return clipShareText(body.replace(/\{\{fn:[0-9]+\}\}/g,"").replace(/\*\*([^*]+)\*\*/g,"$1").replace(/__([^_]+)__/g,"$1").replace(/\*([^*]+)\*/g,"$1"),max);
+ return clipShareText(plainWorkText(body),max);
 }
 export function publicWorkShareTitle(kind:WorkKind,title:string,reference:string){
  const clean=plain(title);return clean||(kind==="commentary"&&plain(reference)?"Commentary on "+plain(reference):kind==="commentary"?"Untitled commentary":"Untitled article");
@@ -32,10 +33,11 @@ export function approvedWorkShareData(work:PublishedWork,origin:string,approvedP
  let url:URL;try{const parsed=new URL(origin);if(!["https:","http:"].includes(parsed.protocol)||parsed.username||parsed.password)return null;url=new URL(publicWorkPath(work.id),parsed.origin);}catch{return null;}
  return{url:url.href,title:publicWorkShareTitle(work.kind,work.title,work.reference),kind:work.kind,reference:plain(work.reference),excerpt:publicWorkExcerpt(work.body,140),projectTag:publicShareHashtag(approvedProjectTitle)};
 }
-/** Only an already approved public project title may supply its optional tag.
- * Religion tag is explicit composer input, never inferred from a private profile or book. */
-export function composePublicWorkShare(data:PublicShareData,options:{religion?:string;includeProject?:boolean;verse?:ShareVerseChoice}={}){
- const tags=[publicShareHashtag(options.religion),"#drashx",options.includeProject?data.projectTag:null].filter((v):v is string=>!!v);
+/** The hashtags a share starts with: those its author approved, or an already public project's name.
+ * Nothing is inferred from a private profile or a book. */
+export const shareHashtags=(data:PublicShareData)=>[data.religionTag,data.projectTag?.slice(1)].filter((tag):tag is string=>!!tag);
+export function composePublicWorkShare(data:PublicShareData,options:{tags?:readonly string[];verse?:ShareVerseChoice}={}){
+ const tags=[...(options.tags??[]).map(publicShareHashtag),"#drashx"].filter((v):v is string=>!!v);
  const verse=data.kind==="commentary"?data.verseText:null;
  const quote=verse&&options.verse&&options.verse!=="none"?[
   (options.verse==="english"||options.verse==="both")&&verse.english?`${verse.reference} (${verse.translationTitle}): ${verse.english}`:null,

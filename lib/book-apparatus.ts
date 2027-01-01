@@ -1,12 +1,10 @@
 // Contents page and back-of-book indexes (#196, #197, #198), built from the sections that will
 // actually print. Nothing outside those sections can be listed. The PDF paginator fills in page
 // numbers; Word and EPUB name the chapter instead because their pages are not fixed.
-import { ALL_BOOKS } from "@/scripts/catalog";
-import { referenceLabel, type ParsedReference } from "./references";
 import { markupText, parseMarkup } from "./print-markup";
 import { escapePrint, isolatedText, type PrintBlock, type PrintSection } from "./project-export-content";
 import type { ExportOptions } from "./project-export-options";
-import { scanScriptureReferences } from "./scripture-reference-index";
+import { compareIndexedReferences, indexedReferenceKey, indexedReferenceLabel, scanScriptureReferences, type IndexedReference } from "./scripture-reference-index";
 import { collectBibliography } from "./bibliography-collection";
 import { bibliographySection, formatSources } from "./source-formatting";
 import type { CitationRecord } from "./citation-records";
@@ -14,19 +12,28 @@ import { collectTocEntries } from "./toc-entries";
 
 export const MAX_INDEX_TERMS = 500;
 const MAX_CHAPTER_ENTRIES = 160;
-const bookOrder = new Map(ALL_BOOKS.map((book, i) => [book.osis, i]));
 
-export type IndexTerm = { label: string; aliases: string[] };
+/** `parent` is the place in the list of the term a sub-term belongs to. */
+export type IndexTerm = { label: string; aliases: string[]; parent?: number };
 // One term per line. Other spellings follow after semicolons: "Sabbath; Shabbat; שבת".
+// A line that starts with a hyphen belongs to the term above it: "- rest".
 export function parseIndexTerms(text: string): IndexTerm[] {
   const seen = new Set<string>();
-  return text.split(/\r?\n/u).flatMap(line => {
-    const names = line.split(";").map(part => part.replace(/\s+/gu, " ").trim()).filter(Boolean);
-    const key = fold(names[0] ?? "").text;
-    if (!key || seen.has(key)) return [];
+  const terms: IndexTerm[] = [];
+  let parent: number | undefined;
+  for (const line of text.split(/\r?\n/u)) {
+    if (terms.length >= MAX_INDEX_TERMS) break;
+    const under = /^\s*[-\u2010-\u2015•]\s*/u.exec(line);
+    const names = line.slice(under?.[0].length ?? 0).split(";").map(part => part.replace(/\s+/gu, " ").trim()).filter(Boolean);
+    const name = fold(names[0] ?? "").text, at = under ? parent : undefined, key = `${at ?? ""}|${name}`;
+    if (!name) continue;
+    // A term written twice is one term, so what follows the second still belongs to it.
+    if (seen.has(key)) { if (at === undefined) parent = terms.findIndex(term => term.parent === undefined && fold(term.label).text === name); continue; }
     seen.add(key);
-    return [{ label: names[0], aliases: names }];
-  }).slice(0, MAX_INDEX_TERMS);
+    if (at === undefined) parent = terms.length;
+    terms.push({ label: names[0], aliases: names, ...(at === undefined ? {} : { parent: at }) });
+  }
+  return terms;
 }
 
 // Case, accents, vowel points and direction marks do not affect matching.
@@ -34,9 +41,15 @@ function fold(text: string) {
   return { text: text.normalize("NFKD").replace(/[\p{M}\p{Cf}]/gu, "").toLocaleLowerCase("und").replace(/ς/gu, "σ").replace(/[\s\u05be]+/gu, " ").trim() };
 }
 
+/** Terms in a piece of text. A sub-term counts only where its own term is mentioned too. */
 function termMatcher(terms: readonly IndexTerm[]) {
+  // Matched apart, so "Sabbath rest" under "Sabbath" never hides the main term.
+  const main = aliasMatcher(terms, term => term.parent === undefined), sub = aliasMatcher(terms, term => term.parent !== undefined);
+  return (text: string) => { const found = main(text); return found.length ? [...found, ...sub(text).filter(i => found.includes(terms[i].parent!))] : found; };
+}
+function aliasMatcher(terms: readonly IndexTerm[], wanted: (term: IndexTerm) => boolean) {
   const byAlias = new Map<string, number[]>();
-  terms.forEach((term, i) => term.aliases.forEach(alias => {
+  terms.forEach((term, i) => wanted(term) && term.aliases.forEach(alias => {
     const key = fold(alias).text;
     if (key && !byAlias.get(key)?.includes(i)) byAlias.set(key, [...(byAlias.get(key) ?? []), i]);
   }));
@@ -78,6 +91,7 @@ export function citedSources(sections: readonly PrintSection[], sources: readonl
     return false;
   };
   const cited = formatSources(sources, "author-date").filter(row => cites(citationKey(row.inText.slice(1, -1))) || cites(citationKey(row.work))).map(row => row.source.id);
+  for (const row of formatSources(sources, "sbl")) if (cites(citationKey(row.work))) cited.push(row.source.id);
   const kept = new Set(collectBibliography(sources, cited).entries.map(entry => entry.id));
   return sources.filter(source => kept.has(source.id));
 }
@@ -93,7 +107,6 @@ export function bibliographyNotice(sections: readonly PrintSection[], options: B
     : `The bibliography leaves out ${left} saved ${left === 1 ? "source that isn’t" : "sources that aren’t"} cited in this export.`;
 }
 
-const refKey = (ref: ParsedReference) => `${ref.osis}|${ref.chapter}|${ref.verseStart}|${ref.verseEnd}`;
 const row = (label: string, mark: string, depth = 1): PrintBlock =>
   ({ html: `<p class="locator depth-${depth}"><span>${isolatedText(label)}</span><span data-pages="${mark}"></span></p>`, notes: [] });
 const heading = (title: string): PrintBlock => ({ html: `<h1>${escapePrint(title)}</h1>`, notes: [] });
@@ -101,7 +114,7 @@ const heading = (title: string): PrintBlock => ({ html: `<h1>${escapePrint(title
 export function withBookApparatus(input: readonly PrintSection[], options: Pick<ExportOptions, "contentsPage" | "referenceIndex" | "subjectTerms" | "authorTerms" | "bibliography" | "citedSourcesOnly">, sources: readonly CitationRecord[] = []): PrintSection[] {
   const subjects = parseIndexTerms(options.subjectTerms ?? ""), authors = parseIndexTerms(options.authorTerms ?? "");
   const matchSubject = termMatcher(subjects), matchAuthor = termMatcher(authors);
-  const refs = new Map<string, ParsedReference>();
+  const refs = new Map<string, IndexedReference>();
   const usedSubjects = new Set<number>(), usedAuthors = new Set<number>();
   const indexing = Boolean(options.referenceIndex || subjects.length || authors.length);
 
@@ -110,7 +123,7 @@ export function withBookApparatus(input: readonly PrintSection[], options: Pick<
     if (!text.trim()) return block;
     const marks: string[] = [];
     if (options.referenceIndex) for (const ref of scanScriptureReferences(text)) {
-      const key = refKey(ref);
+      const key = indexedReferenceKey(ref);
       refs.set(key, refs.get(key) ?? ref);
       if (!marks.includes(`ref:${key}`)) marks.push(`ref:${key}`);
     }
@@ -130,13 +143,11 @@ export function withBookApparatus(input: readonly PrintSection[], options: Pick<
   const bibliography = options.bibliography && bibliographySection(options.citedSourcesOnly ? citedSources(input, sources) : sources, options.bibliography);
   if (bibliography) sections.push(bibliography);
   const backOfBook = (title: string, rows: PrintBlock[]) => { if (rows.length) sections.push({ title, folio: "arabic", startOnRecto: false, blocks: [heading(title), ...rows] }); };
-  backOfBook("Scripture index", [...refs.entries()].sort(([ka, a], [kb, b]) =>
-    (bookOrder.get(a.osis) ?? Infinity) - (bookOrder.get(b.osis) ?? Infinity) || (a.chapter ?? 0) - (b.chapter ?? 0) ||
-    (a.verseStart ?? 0) - (b.verseStart ?? 0) || (a.verseEnd ?? 0) - (b.verseEnd ?? 0) || (ka < kb ? -1 : 1))
-    .map(([key, ref]) => row(referenceLabel(ref), `ref:${key}`)));
-  const alphabetical = (terms: IndexTerm[], used: Set<number>, kind: string) => [...used]
+  backOfBook("Scripture index", [...refs.entries()].sort(([ka, a], [kb, b]) => compareIndexedReferences(a, b, ka, kb))
+    .map(([key, ref]) => row(indexedReferenceLabel(ref), `ref:${key}`)));
+  const alphabetical = (terms: IndexTerm[], used: Set<number>, kind: string, parent?: number): PrintBlock[] => [...used].filter(i => terms[i].parent === parent)
     .sort((a, b) => { const x = fold(terms[a].label).text, y = fold(terms[b].label).text; return x < y ? -1 : x > y ? 1 : a - b; })
-    .map(i => row(terms[i].label, `${kind}:${i}`));
+    .flatMap(i => [row(terms[i].label, `${kind}:${i}`, parent === undefined ? 1 : 2), ...(parent === undefined ? alphabetical(terms, used, kind, i) : [])]);
   backOfBook("Subject index", alphabetical(subjects, usedSubjects, "subject"));
   backOfBook("Author index", alphabetical(authors, usedAuthors, "author"));
 

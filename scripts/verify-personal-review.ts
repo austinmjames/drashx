@@ -23,6 +23,8 @@ const filtered=parseNotificationQuery({project:"example",scope:"all",unread:"1",
 assert.deepEqual(filtered,{project:"example",tab:"project",scope:"all",attention:false,unread:true,type:"mention",person:user,only:7});
 assert.deepEqual(parseNotificationQuery(Object.fromEntries(new URL(notificationsHref(filtered),"https://drashx.com").searchParams)),filtered);
 assert.equal(parseNotificationQuery({project:"example",scope:"project",only:"7"}).only,undefined);
+assert.deepEqual(parseNotificationQuery({resolved:"1"}),{tab:"project",scope:"project",attention:false,resolved:true});assert.equal(notificationsHref(parseNotificationQuery({resolved:"1"})),"/review?resolved=1");
+assert.equal(parseNotificationQuery({resolved:"1",attention:"1"}).resolved,undefined);assert.equal(parseNotificationQuery({resolved:"1",tab:"social"}).resolved,undefined);
 assert.deepEqual(parseNotificationQuery({unread:"yes",type:"likes",person:"me",only:"../x"}),{tab:"project",scope:"project",attention:false});
 
 // Coming back lands on the reply that was opened, and nowhere else.

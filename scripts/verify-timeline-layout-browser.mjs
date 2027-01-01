@@ -116,11 +116,14 @@ try{
   await add.click();const signIn=page.getByRole("dialog");await signIn.getByRole("link",{name:"Sign in"}).waitFor();await page.keyboard.press("Escape");
   await search.fill("Bava ben Buta and Herod");await search.press("Enter");
   const bava=line.locator("li[data-timeline-event]").filter({has:page.getByRole("heading",{name:"Bava ben Buta and Herod",exact:true})});await bava.waitFor();
-  assert.equal(await line.getByRole("heading",{name:"Date unknown",exact:true}).count(),1);assert(await bava.locator("[data-timeline-long-description]").count()===0);
-  await bava.getByRole("button",{name:"Bava ben Buta and Herod",exact:true}).click();assert.match(await bava.locator("[data-timeline-long-description]").innerText(),/rebuilding the Temple/);
+  assert.equal(await line.getByRole("heading",{name:"Date unknown",exact:true}).count(),0);assert.equal(await bava.locator("[data-timeline-date]").innerText(),"Unknown");assert(await bava.locator("[data-timeline-long-description]").count()===0);
+  await bava.getByRole("button",{name:"Bava ben Buta and Herod",exact:true}).click();const bavaDetail=await bava.locator("[data-timeline-long-description]").innerText();assert.match(bavaDetail,/prickly garland/);assert.match(bavaDetail,/Rashi as animal hide placed around his eyes/);assert.match(bavaDetail,/One day Herod/);assert.match(bavaDetail,/rebuilding the Temple/);assert.doesNotMatch(bavaDetail,/daily|crown of thorns/i);assert.equal(await bava.locator("[data-timeline-period]").innerText(),"Between 37 BCE and 20 BCE");
   await bava.getByRole("button",{name:"Sources for Bava ben Buta and Herod"}).click();
-  await sources.waitFor();assert.match(await sources.innerText(),/Bava Batra 3b–4a/);assert.match(await sources.innerText(),/CC BY-SA/);
-  assert.equal(await sources.getByRole("link",{name:/Bava Batra/}).getAttribute("href"),"https://www.sefaria.org/Bava_Batra.4a.1");
+  await sources.waitFor();assert.match(await sources.innerText(),/CC BY-SA/);
+  assert.equal(decodeURI(await sources.getByRole("link",{name:/Babylonian Talmud, Bava Batra 3b/}).getAttribute("href")),"https://he.wikisource.org/wiki/בבא_בתרא_ג_ב");
+  assert.equal(decodeURI(await sources.getByRole("link",{name:/Babylonian Talmud, Bava Batra 4a/}).getAttribute("href")),"https://he.wikisource.org/wiki/בבא_בתרא_ד_א");
+  assert.equal(decodeURIComponent(await sources.getByRole("link",{name:/Rashi, Commentary on Bava Batra 4a/}).getAttribute("href")),'https://he.wikisource.org/wiki/רש"י_על_הש"ס/בבא_בתרא/פרק_א');
+  for(const name of ["Deuteronomy 17:15","Ecclesiastes 10:20","Exodus 22:27"]){assert.equal(await sources.getByRole("link",{name,exact:true}).count(),1);assert.equal(await bava.getByRole("link",{name,exact:true}).count(),0);}
   await page.keyboard.press("Escape");await sources.waitFor({state:"detached"});
   await search.fill("The flood ends");await search.press("Enter");
   const flood=line.locator("li[data-timeline-event]").filter({has:page.getByRole("heading",{name:"The flood ends",exact:true})});
