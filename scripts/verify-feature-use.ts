@@ -19,7 +19,7 @@ for(const bad of [null,[],{...good,enabled:false},{...good,to:"2026-12-26"},{...
 assert.deepEqual([7,30,90,365,null].map(featureWeeks),[1,4,13,52,4]);
 
 // The database accepts exactly these areas, and the counter sends nothing but the area and the server key.
-const sql=readFileSync("supabase/migrations/20270101032800_feature_use_counts.sql","utf8");
+const sql=readFileSync("supabase/migrations/20270101033400_feature_use_counts.sql","utf8");
 const list=Object.keys(featureAreas).map(a=>`'${a}'`).join(",");
 assert.equal(sql.split(`(${list})`).length,3);
 const server=readFileSync("lib/feature-use-server.ts","utf8");

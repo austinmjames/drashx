@@ -30,7 +30,7 @@ They count openings and refreshes, not people or visits. Scrolling on to the nex
 
 ## Turning it on, in order
 
-1. Apply `20270101032800_feature_use_counts.sql` and release the app. Still off.
+1. Apply `20270101033400_feature_use_counts.sql` and release the app. Still off.
 2. Turn on the `pg_cron` extension if it is off, run `select cron.schedule('remove-old-feature-use','17 3 * * *','select private.remove_old_feature_use()');` and check that the job is listed in `cron.job`. The migration does this itself when the extension is already on. Do not go on without it: the text promises deletion.
 3. Finish the review and publish the privacy text, with the owner's approval.
 4. Make a random key of at least 32 characters. Store only its SHA-256 in `private.feature_use_controls.key_sha256` and set `enabled` to true.

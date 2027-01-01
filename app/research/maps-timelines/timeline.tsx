@@ -18,7 +18,7 @@ import {StatusNotice} from "@/app/components/status-notice";
 import {entityHref} from "@/lib/research-entities";
 import {regionNames,timelineEventTypes,timelineRegionGroups,type TimelineEventType,type TimelineRegion} from "@/lib/timeline-facets";
 import {timelineEventKindLabels,type TimelineEventKind} from "@/lib/timeline-event-kind";
-import {eventDate,everyEvent,filterEvents,filtersOn,nearestEvent,parseYear,timelineTimes,timelineAvailableRegions,timelineAvailableTypes,timelineAvailableTraditions,timelineDateBases,dateBasisLabels,timelineDateChoices,isDatedEvent,timelineDatePage,timelineDateWindow,type DateChoice,type Calendar} from "@/lib/timeline-search";
+import {eventDate,eventPeriod,timelineGroups,everyEvent,filterEvents,filtersOn,nearestEvent,parseYear,timelineTimes,timelineAvailableRegions,timelineAvailableTypes,timelineAvailableTraditions,timelineDateBases,dateBasisLabels,timelineDateChoices,isPlacedEvent,timelineDatePage,timelineDateWindow,type DateChoice,type Calendar} from "@/lib/timeline-search";
 
 import type {TimelineChoices} from "@/lib/timeline-filter-address";
 import type {ReaderNaming} from "@/lib/reader-names";
@@ -62,7 +62,7 @@ export function Timeline({canAdd=false,active=true,events,naming,mapPlaceIds,ope
  const stopSearch=()=>{turn.current++;setLooking(false);setFailed("");setHits(null);};
  const {calendar,traditions:chosen}=view,used=filtersOn(view),filterLabel=used?`Filter timeline, ${used} on`:"Filter timeline",toStart=()=>{if(top.current&&top.current.getBoundingClientRect().top<0)top.current.scrollIntoView({block:"start"});},change=(next:Partial<TimelineView>)=>{
   const updated={...view,...next},newYear=parseYear(query,updated.calendar);
-  const matches=filterEvents(events,updated).filter(e=>isDatedEvent(e)&&(newYear||!hits||hits.has(e.id)));
+  const matches=filterEvents(events,updated).filter(e=>isPlacedEvent(e)&&(newYear||!hits||hits.has(e.id)));
   setPage(timelineDatePage(matches,newYear?nearestEvent(matches,newYear)?.id??null:target||null));
   setView(updated);toStart();
  };
@@ -72,7 +72,7 @@ export function Timeline({canAdd=false,active=true,events,naming,mapPlaceIds,ope
  const year=parseYear(query,calendar),only=year?null:hits;
  const {shown,dated,before,undated}=useMemo(()=>{
   const kept=filterEvents(events,view),shown=only?kept.filter(e=>only.has(e.id)):kept;
-  return {shown,dated:shown.filter(isDatedEvent),before:shown.filter(e=>e.beforeCreation),undated:shown.filter(e=>!e.beforeCreation&&!isDatedEvent(e))};
+  return {shown,...timelineGroups(shown)};
  },[events,only,view]);
  const picked=year?nearestEvent(dated,year):target?shown.find(e=>e.id===target)??null:null;
  const pageWindow=timelineDateWindow(dated,page);
@@ -108,7 +108,7 @@ export function Timeline({canAdd=false,active=true,events,naming,mapPlaceIds,ope
    return;
   }
   stopSearch();setQuery(next);setTarget("");
-  if(newYear){const matches=filterEvents(events,view).filter(isDatedEvent);setPage(timelineDatePage(matches,nearestEvent(matches,newYear)?.id??null));setJump(old=>({id:next,count:old.count+1}));}
+  if(newYear){const matches=filterEvents(events,view).filter(isPlacedEvent);setPage(timelineDatePage(matches,nearestEvent(matches,newYear)?.id??null));setJump(old=>({id:next,count:old.count+1}));}
   else {setPage(0);toStart();}
  }
  function toggle(id:string){if(!expanded.has(id))loadDetail(id);setExpanded(old=>{const next=new Set(old);if(!next.delete(id))next.add(id);return next;});}
@@ -119,7 +119,7 @@ export function Timeline({canAdd=false,active=true,events,naming,mapPlaceIds,ope
    next=filterEvents(events,{...view,dates:"both"}).some(e=>e.id===id)?{...view,dates:"both"}:{...view,...everyEvent};
    setView(next);
   }
-  setPage(timelineDatePage(filterEvents(events,next).filter(isDatedEvent),id));setTarget(id);setJump(old=>({id,count:old.count+1}));
+  setPage(timelineDatePage(filterEvents(events,next).filter(isPlacedEvent),id));setTarget(id);setJump(old=>({id,count:old.count+1}));
  }
  // Search results and shared hash links reach the same exact event even
  // when its card is outside the initial date window. No arbitrary selector.
@@ -136,7 +136,7 @@ export function Timeline({canAdd=false,active=true,events,naming,mapPlaceIds,ope
   return ()=>{cancelAnimationFrame(first);window.removeEventListener("hashchange",listener);};
  },[active]);
  const eventCard=(e:TimelineListEvent)=>{
-  const here=e===picked,first=e===pageWindow.items[0],shut=!expanded.has(e.id),key=e.id.replace(":","-"),Title=e.beforeCreation||e.startYear===null?"h3":"h2",kind=e.kind??"event",Marker=markers[kind],more=details[e.id],full=typeof more==="object"?more:null;
+  const here=e===picked,first=e===pageWindow.items[0],shut=!expanded.has(e.id),key=e.id.replace(":","-"),Title=isPlacedEvent(e)?"h2":"h3",kind=e.kind??"event",Marker=markers[kind],more=details[e.id],full=typeof more==="object"?more:null;
   const date=e.beforeCreation?"Undated":eventDate(e,calendar),basis=dateBases.get(e.id),hasLabels=!!basis||e.traditional||e.tradition&&(e.theology||chosen.length!==1);
   return <li key={e.id} id={key} ref={el=>{if(here)card.current=el;if(first)firstCard.current=el;}} tabIndex={here||first?-1:undefined} aria-current={here||undefined} data-timeline-event data-date-basis={basis} data-start-year={e.startYear??undefined} className="relative z-0 grid min-w-0 grid-cols-[4rem_1.75rem_minmax(0,1fr)] items-start scroll-mt-28 focus-visible:outline-2 focus-visible:outline-focus-ring sm:grid-cols-[8rem_1.75rem_minmax(0,1fr)]">
    <span data-timeline-date title={calendar==="hebrew"&&e.startYear!==null&&e.hebrewYear===undefined?"Converted from BCE / CE":undefined} className="min-w-0 wrap-anywhere pe-1 pt-3 text-end text-xs leading-4 text-fg-secondary sm:pe-2 sm:text-sm sm:leading-5">{date}</span>
@@ -150,7 +150,7 @@ export function Timeline({canAdd=false,active=true,events,naming,mapPlaceIds,ope
       {shut&&<span id={`${key}-description`} data-timeline-summary className="col-span-full -mt-1 block min-w-0 truncate pe-3 pb-2.5 text-xs font-normal leading-5 text-fg-secondary max-sm:order-5 sm:text-sm">{e.description}</span>}</button></Title>
      {canAdd&&<button type="button" aria-haspopup="dialog" aria-label={`Add ${e.title} to project`} title="Add to project" onClick={()=>{setAdded(null);setAdding(e);}} className={`${actionButtonClass("quiet",true)} !absolute end-11 top-0`}><Plus className="size-5" aria-hidden="true"/></button>}</div>
     {added?.event===e.id&&<StatusLine className="px-3 pb-2">Added to <bdi>{added.title}</bdi>. <Link className="text-md-primary underline" href={`/projects/${encodeURIComponent(added.slug)}/timelines`}>Open timelines</Link></StatusLine>}
-    {!shut&&<div id={`${key}-detail`} aria-busy={!full&&more!=="failed"||undefined} className="grid min-w-0 gap-1 px-3 pb-2">{e.placeName&&<p className="text-sm text-fg-secondary wrap-anywhere">{e.placeName}</p>}<p id={`${key}-description`} className="text-sm wrap-anywhere">{e.description}</p>{full?full.detail&&<p data-timeline-long-description className="text-sm wrap-anywhere">{full.detail}</p>:more?<div className="flex flex-wrap items-center gap-x-2"><StatusLine error>The rest of this event could not be loaded.</StatusLine><RetryButton onRetry={()=>loadDetail(e.id)} busy={more==="retrying"}/></div>:<div role="status" aria-label="Loading event" className="grid gap-1"><Skeleton className="h-4 w-full"/><Skeleton className="h-4 w-full"/><Skeleton className="h-4 w-2/3"/></div>}{e.differs?.map(id=>{const other=byId.get(id);return other&&<button key={id} type="button" className={`${link} justify-self-start text-start`} onClick={()=>goTo(id)}>Another date: {eventDate(other,calendar)}<ArrowRight className="size-3.5 shrink-0 rtl:rotate-180" aria-hidden="true"/></button>;})}
+    {!shut&&<div id={`${key}-detail`} aria-busy={!full&&more!=="failed"||undefined} className="grid min-w-0 gap-1 px-3 pb-2">{e.around&&<p data-timeline-period className="text-sm text-fg-secondary">{eventPeriod(e,calendar)}</p>}{e.placeName&&<p className="text-sm text-fg-secondary wrap-anywhere">{e.placeName}</p>}<p id={`${key}-description`} className="text-sm wrap-anywhere">{e.description}</p>{full?full.detail&&<p data-timeline-long-description className="text-sm wrap-anywhere">{full.detail}</p>:more?<div className="flex flex-wrap items-center gap-x-2"><StatusLine error>The rest of this event could not be loaded.</StatusLine><RetryButton onRetry={()=>loadDetail(e.id)} busy={more==="retrying"}/></div>:<div role="status" aria-label="Loading event" className="grid gap-1"><Skeleton className="h-4 w-full"/><Skeleton className="h-4 w-full"/><Skeleton className="h-4 w-2/3"/></div>}{e.differs?.map(id=>{const other=byId.get(id);return other&&<button key={id} type="button" className={`${link} justify-self-start text-start`} onClick={()=>goTo(id)}>Another date: {eventDate(other,calendar)}<ArrowRight className="size-3.5 shrink-0 rtl:rotate-180" aria-hidden="true"/></button>;})}
      <div className="flex flex-wrap items-center gap-1">
      {e.place&&(mapped.has(e.place)?<button className={link} type="button" onClick={()=>openMap(e.place!)}><MapPin className="size-4" aria-hidden="true"/>Find on map</button>:<Link href={entityHref(e.place)} className={link}>Place references <ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true"/></Link>)}
      {!full?!more&&<Skeleton className="size-11 !rounded-full"/>:(full.sources.length>0||full.refs.length>0)&&<button type="button" aria-haspopup="dialog" aria-label={`Sources for ${e.title}`} title="Sources" onClick={()=>setSourcesOf({...e,...full})} className={actionButtonClass("quiet",true)}><SourcesIcon className="size-5" aria-hidden="true"/></button>}</div></div>}

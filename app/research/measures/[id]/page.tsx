@@ -7,6 +7,8 @@ import { PageHeader } from "@/app/components/page-header";
 import { Skeleton } from "@/app/components/skeleton";
 import { loadAccountShell } from "@/lib/account-shell";
 import { basisLabels, findMeasure, measureGroups, measureHref, measureSources, measureSpan } from "@/lib/ancient-measures";
+import { sizeIsMetric, ukEquivalent, usEquivalent } from "@/lib/measure-equivalents";
+import { MeasureDrawing } from "../measure-drawing";
 import { noindexPublicMetadata, unavailablePublicMetadata } from "@/lib/public-page-metadata";
 
 type Props = { params: Promise<{ id: string }>; searchParams: Promise<{ q?: string | string[]; group?: string | string[] }> };
@@ -27,8 +29,10 @@ async function Measure({ params, searchParams }: Props) {
   const [{ q, group }, { readerNaming }] = await Promise.all([searchParams, loadAccountShell()]);
   const back = typeof q === "string" && q.trim() ? `?q=${encodeURIComponent(q.trim().slice(0, 100))}`
     : typeof group === "string" && measureGroups.some(item => item.id === group) ? `?group=${group}` : "";
+  const us = usEquivalent(entry), uk = ukEquivalent(entry);
   const facts = [
-    [entry.kind === "month" ? "Season" : entry.basis === "calendar" ? "When" : "Size", entry.size],
+    ...(sizeIsMetric(entry) ? [] : [[entry.kind === "month" ? "Season" : entry.basis === "calendar" ? "When" : "Size", entry.size]]),
+    ...(us && uk ? [["US", us], ["UK and metric", uk]] : []),
     ...(entry.relation && entry.relation !== entry.size ? [["Equals", entry.relation]] : []),
     ["Basis", basisLabels[entry.basis]], ["Period", entry.period], ["Place", entry.region],
   ];
@@ -36,6 +40,7 @@ async function Measure({ params, searchParams }: Props) {
     <PageHeader title={entry.name} back={{ href: `/research/measures${back}`, label: "Back to Weights, money and calendar" }} />
     {entry.forms.length > 0 && <p className="flex flex-wrap gap-x-4 gap-y-1 text-lg">{entry.forms.map(form => <bdi key={form.text} lang={form.lang} dir={form.lang === "grc" ? "ltr" : "rtl"}>{form.text}</bdi>)}</p>}
     <p className="max-w-prose leading-relaxed">{entry.text}</p>
+    <MeasureDrawing entry={entry} />
     <dl className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-2 rounded-2xl bg-md-surface-container p-4 text-sm">
       {facts.map(([label, value]) => <div key={label} className="contents"><dt className="text-fg-secondary">{label}</dt><dd className="wrap-anywhere">{value}</dd></div>)}
     </dl>
