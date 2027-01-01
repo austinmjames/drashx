@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import { pageFrame } from "@/app/components/page-frame";
 import { noindexPublicMetadata } from "@/lib/public-page-metadata";
 import {Suspense} from "react";
@@ -9,6 +10,7 @@ import {ConcordanceSearch} from "./results";
 export const metadata = noindexPublicMetadata("Strong’s concordance · DrashX", "Explore Strong’s concordance and linked Scripture entries.", "/search/concordance");
 async function Content({searchParams}:{searchParams:Promise<{id?:string|string[]}>}){
  const [params,account]=await Promise.all([searchParams,loadAccountShell()]);
+ await countFeatureUse("words");
  const id=normalizeStrongId(params.id);
  return <ConcordanceSearch key={id??"empty"} initialId={id} naming={account.readerNaming} signedIn={account.signedIn}/>;
 }

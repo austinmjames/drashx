@@ -1,0 +1,27 @@
+import assert from "node:assert/strict";
+import {readFileSync,readdirSync} from "node:fs";
+import {decodeFeatureUse,featureAreas,featureWeeks,mayCountUse} from "../lib/feature-use";
+
+const key="k".repeat(40),agent="Mozilla/5.0 (iPhone; CPU iPhone OS 26_0 like Mac OS X) AppleWebKit/605.1.15 Version/26.0 Mobile Safari/604.1";
+const may=(headers:Record<string,string>={},choice:string|null=null,k:string|null=key)=>mayCountUse({key:k??undefined,choice,header:name=>({"user-agent":agent,...headers} as Record<string,string>)[name]??null});
+assert(may());assert(may({},"basic"));
+for(const no of [may({},null,null),may({},null,"short"),may({},"decline"),may({"sec-gpc":"1"}),may({dnt:"1"}),may({"next-action":"abc"}),may({"sec-purpose":"prefetch;prerender"}),may({purpose:"prefetch"}),may({"user-agent":""}),may({"user-agent":"Mozilla/5.0 (compatible; Googlebot/2.1)"}),may({"user-agent":"curl/8"})])assert.equal(no,false);
+
+const areas={reader:120,maps:null,timeline:15},good={enabled:true,from:"2026-11-30",to:"2026-12-27",areas};
+assert.deepEqual(decodeFeatureUse(good,4)?.rows,[{area:"reader",uses:120},{area:"timeline",uses:15},{area:"maps",uses:null}]);
+for(const bad of [null,[],{...good,enabled:false},{...good,to:"2026-12-26"},{...good,areas:{quran:20}},{...good,areas:{reader:9}},{...good,areas:{reader:1.5}},{...good,areas:null}])assert.equal(decodeFeatureUse(bad,4),null);
+assert.deepEqual([7,30,90,365,null].map(featureWeeks),[1,4,13,52,4]);
+
+// The database accepts exactly these areas, and the counter sends nothing but the area and the server key.
+const sql=readFileSync("supabase/migrations/20270101032800_feature_use_counts.sql","utf8");
+const list=Object.keys(featureAreas).map(a=>`'${a}'`).join(",");
+assert.equal(sql.split(`(${list})`).length,3);
+const server=readFileSync("lib/feature-use-server.ts","utf8");
+assert(server.includes("body:JSON.stringify({p_area:area,p_key:key})"));
+assert(!/authorization|x-forwarded-for|referer|console\./i.test(server));
+// The key is for the server only: no browser file may name it or import the counter.
+const files=(dir:string):string[]=>readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?files(`${dir}/${e.name}`):/\.tsx?$/.test(e.name)?[`${dir}/${e.name}`]:[]);
+const users=[...files("app"),...files("lib")].filter(f=>f!=="lib/feature-use-server.ts").map(f=>[f,readFileSync(f,"utf8")]).filter(([,t])=>/feature-use-server|FEATURE_USE_KEY/.test(t));
+assert.equal(users.length,14);
+for(const [file,text] of users)assert(!/^\s*["']use client["']/.test(text)&&!text.includes("FEATURE_USE_KEY"),file);
+console.log("Feature use: who is counted, what is sent, report rules and database areas PASS");

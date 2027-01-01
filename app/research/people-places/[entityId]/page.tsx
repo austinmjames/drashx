@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import {EntryClaims} from "../entry-claims";
 import {encyclopediaEntry,encyclopediaIdFromSlug,encyclopediaHref} from "@/lib/encyclopedia";
 import { PageHeader } from "@/app/components/page-header";
@@ -38,6 +39,7 @@ export async function generateMetadata({params}:Props){
 async function Content({params,searchParams}:Props){
  await connection();
  const [{entityId},query,account]=await Promise.all([params,searchParams,loadAccountShell()]);
+ await countFeatureUse("research");
  const standalone=encyclopediaEntry(encyclopediaIdFromSlug(entityId));
  if(standalone){
   if(query.page!==undefined)notFound();

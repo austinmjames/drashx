@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import { pageFrame } from "@/app/components/page-frame";
 import { pageTitleClass, PageHeader } from "@/app/components/page-header";
 import { PageLoading } from "@/app/components/page-loading";
@@ -25,6 +26,7 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
   const query=await searchParams;
   const ctx=await managerContext(slug);
   const listing=await managerList(ctx);
+  await countFeatureUse("articles");
   const manager=projectArticlesHref(slug);
   const id=managerArticleId(query.article);
   const selected=listing?.articles.find(a=>a.id===id);

@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import { pageFrame } from "@/app/components/page-frame";
 import { StatusNotice } from "@/app/components/status-notice";
 import { PageHeader } from "@/app/components/page-header";
@@ -50,6 +51,7 @@ async function ProjectExport({params,searchParams}: {params: Promise<{slug: stri
      <Link href={`/projects/${slug}/export?mode=verses`} className="inline-flex min-h-11 items-center text-sm text-md-primary underline">Review credits and chapter-and-verse export</Link>
     </main>;
   }
+  await countFeatureUse("export");
   const [account, coverageResponse, articlePicker,creditCatalog,researchPicker,tools,projectTradition] = await Promise.all([
     loadAccountShell(), access.supabase.rpc("project_progress",{p_project_id:access.project.id}),
     loadExportArticlePicker(access.supabase,access.project.id,access.books).catch(()=>null),

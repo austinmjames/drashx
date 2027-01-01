@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Counts of how often each area is opened, off (#812)
+Site admins will be able to see which broad areas, such as the Reader or Maps, are opened most, from daily totals our own server keeps. No cookie, outside service or details about readers, and refusals are respected. Nothing is counted until the privacy text in docs/feature-use-counts.md is reviewed and approved. Needs migration 20270101032800.
+
 ### Word references by book (#351)
 The References tab of a word card says how often the word occurs in each book and can show one book at a time. Counts and matches stay inside the work the word came from, in passage order. On phones the last lines of a half-height word card can now be scrolled into view. Needs `20270101031900_word_reference_books.sql` before the code.
 

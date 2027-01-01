@@ -51,6 +51,7 @@ const api=createServer(async(req,res)=>{
   if(name==="legal_acceptances")return send(id?["terms","privacy","acceptable-use"].map(slug=>({slug,version:slug==="privacy"?notice.version:"2026-12-14.2"})):[]);
   if(name==="my_admin_access")return send(await asActor(id,"select public.my_admin_access() data"));
   if(name==="admin_site_overview_cohort"){statsCalls++;const p=await body();if(failStats)return send({message:"Fixture unavailable",code:"XX000"},500);return send(await asActor(id,"select public.admin_site_overview_cohort($1::date,$2::date,$3::boolean) data",[p.p_from,p.p_to,p.p_exclude_internal]));}
+  if(name==="admin_feature_use"){const p=await body();return send(await asActor(id,"select public.admin_feature_use($1::integer) data",[p.p_weeks]));}
   if(name==="admin_internal_account_handles")return send(await asActor(id,"select public.admin_internal_account_handles() data"));
   if(name==="admin_set_internal_account"){const p=await body();return send(await asActor(id,"select public.admin_set_internal_account($1,$2) data",[p.p_handle,p.p_internal],true));}
   if(name==="admin_message_reports"){const p=await body();return send(await asActor(id,"select public.admin_message_reports($1::boolean,$2::bigint) data",[p.p_closed,p.p_before]));}
@@ -116,6 +117,14 @@ try{
   assert.equal(await page.getByText(/PRIVATE-MANUSCRIPT-TITLE|PRIVATE-OLDER-PROJECT|PRIVATE-POST-CONTENT/).count(),0);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
   if(process.env.DRASHX_ADMIN_SHOTS)await page.screenshot({path:`${process.env.DRASHX_ADMIN_SHOTS}/overview-${width}.png`,fullPage:true});
+  // #812: nothing about page openings shows until the switch is on; then whole weeks, and no number under ten.
+  const opened=page.getByRole("region",{name:"Most opened areas"});assert.equal(await opened.count(),0);
+  await db.exec("update private.feature_use_controls set enabled=true,key_sha256=sha256(convert_to(repeat('k',40),'UTF8'));delete from private.feature_use_daily;insert into private.feature_use_daily select date_trunc('week',now() at time zone 'UTC')::date+d,a,n from (values(-1,'reader',1200),(-3,'maps',340),(-4,'editor',9),(-20,'maps',60),(0,'browse',500)) v(d,a,n)");
+  await page.reload();await opened.waitFor();
+  assert.deepEqual(await opened.locator("li").evaluateAll(items=>items.map(i=>[i.dataset.featureUse,i.querySelector(".tabular-nums").textContent])),[["reader","1,200"],["maps","400"],["editor","Under 10"]]);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
+  if(process.env.DRASHX_ADMIN_SHOTS)await opened.screenshot({path:`${process.env.DRASHX_ADMIN_SHOTS}/opened-${width}.png`});
+  await db.exec("update private.feature_use_controls set enabled=false");
   await page.getByRole("link",{name:"7 days",exact:true}).click();await page.waitForURL(u=>u.searchParams.get("period")==="7");await page.getByRole("link",{name:"7 days",exact:true}).waitFor();
   await page.getByText("View daily counts",{exact:true}).click();const daily=page.getByRole("table",{name:"Daily registrations and email confirmations (UTC)"});
   await daily.waitFor();assert.equal(await daily.locator("tbody tr").count(),7);
