@@ -9,7 +9,9 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ["playwright-core", "@sparticuz/chromium", "pg"],
   async headers() {
     return [
-      { source: "/:path*", headers: browserSecurityHeaders() },
+      { source: "/:path*", headers: browserSecurityHeaders().filter(header => header.key !== "X-Frame-Options") },
+      // Nothing may be framed, except the public commentary made for it, which sends its own policy (#202).
+      { source: "/:path((?!published-works/[^/]+/embed$).*)", headers: [{ key: "X-Frame-Options", value: "DENY" }] },
       { source: "/maps/terrain/regional-v1/:rest*", headers: [{key:"Cache-Control",value:"public, max-age=31536000, immutable"}] },
       { source: "/maps/terrain/v1/:rest*", headers: [{key:"Cache-Control",value:"public, max-age=31536000, immutable"}] },
       { source: "/offline-sw.js", headers: [{key:"Cache-Control",value:"no-cache"},{key:"Service-Worker-Allowed",value:"/"}] },

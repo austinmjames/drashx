@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Embed public commentary (#202)
+Share on a published commentary has Copy embed code. Another site can then show the approved copy in a frame with a link back. The framed page has no scripts and no account access, and it is gone at the next load after unpublishing. Every other page still refuses to be framed.
+
 ### Private project tags (#262)
 Commentary and articles can be tagged from their editor options. Tags stay inside the project: they never appear while reading, in published pages or in exports. Choose Tag as the search type to find everything with a tag.
 
