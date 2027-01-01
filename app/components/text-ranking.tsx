@@ -1,83 +1,59 @@
 "use client";
 
-import { useCallback, useEffect, useSyncExternalStore } from "react";
-import { parseRanking, rankEdition, rankingCategory, rankingKey, MAX_RANKED, type TextKind } from "@/lib/text-ranking";
+import { useCallback, useEffect, useMemo, useSyncExternalStore } from "react";
+import { rankingCategory, MAX_RANKED, type TextKind } from "@/lib/text-ranking";
+import { createRankingStore, type RankingProblem, type RankingSlot } from "@/lib/text-ranking-store";
 import { SelectMenu } from "./select-menu";
+import { StatusNotice } from "./status-notice";
 
-// This browser answers at once. A signed-in account is read once per project and page load, and wins.
 const changed = "drashx-text-ranking";
-const memory = new Map<string, string>(), parsed = new Map<string, string[]>();
-const wanted = new Set<string>(), loaded = new Set<string>(), touched = new Set<string>();
-const none: string[] = [];
-let signedIn = false;
-
-function read(key: string): string | null {
-  const held = memory.get(key);
-  if (held !== undefined) return held;
-  try { return localStorage.getItem(key); } catch { return null; }
-}
-function write(key: string, editions: string[]) {
-  const text = JSON.stringify(editions);
-  try { localStorage.setItem(key, text); memory.delete(key); } catch { memory.set(key, text); }
-}
-function rankingOf(text: string): string[] {
-  let list = parsed.get(text);
-  if (!list) {
-    try { list = parseRanking(JSON.parse(text)) ?? none; } catch { list = none; }
-    parsed.set(text, list);
-  }
-  return list;
-}
-const announce = () => window.dispatchEvent(new Event(changed));
+const store = createRankingStore({
+  storage: () => localStorage,
+  announce: () => window.dispatchEvent(new Event(changed)),
+  send: async (method, path, body) => {
+    const response = await fetch(path, { method, signal: AbortSignal.timeout(15000), keepalive: method === "PUT",
+      ...(body && { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }) });
+    return { status: response.status, body: await response.json().catch(() => null) };
+  },
+});
 function subscribe(callback: () => void) {
   window.addEventListener(changed, callback);
   window.addEventListener("storage", callback);
   return () => { window.removeEventListener(changed, callback); window.removeEventListener("storage", callback); };
 }
 
-function loadAccount(project: string) {
-  if (!signedIn || loaded.has(project)) return;
-  loaded.add(project);
-  fetch(`/api/account/text-rankings${project ? `?project=${encodeURIComponent(project)}` : ""}`, { signal: AbortSignal.timeout(15000) })
-    .then(response => response.ok ? response.json() as Promise<{ rankings?: { category: string; kind: TextKind; editions: unknown }[] }> : null)
-    .then(body => {
-      for (const row of body?.rankings ?? []) {
-        const editions = parseRanking(row.editions), key = rankingKey(row.kind, row.category, project || undefined);
-        if (editions && !touched.has(key)) write(key, editions);
-      }
-      if (body?.rankings?.length) announce();
-    }, () => { /* This browser's own order stays in use. */ });
-}
-
-/** Mounted only for a signed-in account. */
-export function TextRankingAccount() {
-  useEffect(() => { signedIn = true; wanted.forEach(loadAccount); }, []);
+/** Says whose order this page shows: an account, or a guest. */
+export function TextRankingAccount({ account }: { account: string | null }) {
+  useEffect(() => { store.setAccount(account); }, [account]);
   return null;
 }
 
-/**
- * The reader's order of editions for a book's category. A choice made for one book before orders
- * covered a category still counts for that book until the category has an order.
- */
+/** The reader's order of editions for a book's category, and a way to change one rank. */
 export function useTextRanking(kind: TextKind, book: string, project: string | undefined, earlierKey: string | null) {
-  const category = rankingCategory(book), key = rankingKey(kind, category, project);
-  const text = useSyncExternalStore(subscribe, useCallback(() => {
-    const own = read(key);
-    if (own !== null) return own;
-    const earlier = earlierKey ? read(earlierKey) : null;
-    return earlier && /^[a-z0-9-]{1,80}$/.test(earlier) ? JSON.stringify([earlier]) : "[]";
-  }, [key, earlierKey]), () => "[]");
-  useEffect(() => { wanted.add(project ?? ""); loadAccount(project ?? ""); }, [project]);
-  const ranking = rankingOf(text);
-  const choose = useCallback((rank: number, edition: string | null) => {
-    const editions = rankEdition(ranking, rank, edition);
-    touched.add(key);
-    write(key, editions);
-    announce();
-    if (signedIn) void fetch("/api/account/text-rankings", { method: "PUT", headers: { "Content-Type": "application/json" }, keepalive: true,
-      body: JSON.stringify({ project: project ?? null, category, kind, editions }) }).catch(() => { /* Kept in this browser. */ });
-  }, [ranking, key, project, category, kind]);
+  const category = rankingCategory(book);
+  const slot = useMemo<RankingSlot>(() => ({ kind, category, project, earlierKey }), [kind, category, project, earlierKey]);
+  const text = useSyncExternalStore(subscribe, () => JSON.stringify(store.read(slot)), () => "[]");
+  useEffect(() => { store.want(project); }, [project]);
+  const ranking = useMemo(() => JSON.parse(text) as string[], [text]);
+  const choose = useCallback((rank: number, edition: string | null) => store.choose(slot, rank, edition), [slot]);
   return [ranking, choose] as const;
+}
+
+const problems: Record<RankingProblem, string> = {
+  load: "Your saved order could not be loaded.",
+  save: "Your choice was not saved.",
+  changed: "Your order was changed elsewhere. The latest saved order is shown.",
+  account: "You are signed out or using another account.",
+  access: "You no longer have access to this project.",
+};
+/** One notice for both of a book's orders. Nothing while all is saved. */
+export function RankingStatus({ book, project }: { book: string; project?: string }) {
+  const category = rankingCategory(book);
+  const slots = useMemo<RankingSlot[]>(() => (["translation", "original"] as const).map(kind => ({ kind, category, project })), [category, project]);
+  const problem = useSyncExternalStore(subscribe, () => store.problem(slots), () => null);
+  if (!problem) return null;
+  return <div className="mb-4"><StatusNotice tone={problem === "changed" ? "warning" : "error"}
+    retry={problem === "account" || problem === "access" ? true : problem === "changed" ? undefined : () => store.retry(slots)}>{problems[problem]}</StatusNotice></div>;
 }
 
 /** What to show when the first choice lacks a verse: one menu, and one more after each choice. */

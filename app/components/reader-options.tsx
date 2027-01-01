@@ -16,6 +16,7 @@ import { PublicTranslationSelector, usePublicTranslation } from "@/app/component
 import { isTranslationSlug, type PublicTranslationChoice } from "@/lib/public-translation-choice";
 import { chapterDisplayOptions,useSectionDisplayOptions, type ChapterDisplayOptions,type SectionDisplayOptions } from "@/app/components/reader-display-options";
 import { availableRanking } from "@/lib/text-ranking";
+import { RankingStatus } from "./text-ranking";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import {setInterlinear,useInterlinear} from "@/app/components/use-interlinear";
 import { Switch } from "@/app/components/switch";
@@ -231,6 +232,7 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
           choices={translationChoices}
           onChoose={edition => { if (edition && prefs.show === "original") updateReaderPrefs({ show: "both" }); }} />
       ) : null)}
+      {chapter&&<RankingStatus book={chapter.slug} project={project}/>}
       {editionKey&&discovered?.key===editionKey&&discovered.error&&<p className="mb-4 text-xs text-fg-secondary" role="status">Additional editions could not be loaded. Reopen Reader options to try again.</p>}
 
       {chapter?.hasInterlinear&&!alternativeSource&&prefs.show!=="translation"&&<fieldset className="mb-4 min-w-0"><legend className="sr-only">Word study</legend><Switch label="Interlinear glosses" checked={interlinear} onChange={enabled=>setInterlinear(project,chapter.slug,enabled)}/><p className="text-[13px] leading-[1.5] text-fg-secondary">Dictionary glosses, not a translation. <Link prefetch={false} className="text-md-primary underline" href="/legal/attributions">Sources</Link></p></fieldset>}

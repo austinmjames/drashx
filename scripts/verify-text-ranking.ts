@@ -11,8 +11,9 @@ assert.notEqual(rankingKey("translation", "tanakh"), rankingKey("original", "tan
 assert.deepEqual(parseRanking([]), []);
 assert.deepEqual(parseRanking(["asv", "luther-1912"]), ["asv", "luther-1912"]);
 for (const bad of [null, "asv", ["asv", "asv"], ["A b"], [1], ["a", "b", "c", "d", "e", "f"]]) assert.equal(parseRanking(bad), null);
-assert.deepEqual(parseRankingInput({ project: null, category: "tanakh", kind: "translation", editions: ["asv"], user: "x" }), { project: null, category: "tanakh", kind: "translation", editions: ["asv"] });
-for (const bad of [null, {}, { project: null, category: "x y", kind: "translation", editions: [] }, { project: null, category: "tanakh", kind: "notes", editions: [] }, { category: "tanakh", kind: "original", editions: [] }])
+const sent = { account: "00000000-0000-4000-8000-00000000000a", revision: 0, project: null, category: "tanakh", kind: "translation", editions: ["asv"] };
+assert.deepEqual(parseRankingInput({ ...sent, user: "x" }), sent);
+for (const bad of [null, {}, { ...sent, category: "x y" }, { ...sent, kind: "notes" }, { ...sent, project: undefined }, { ...sent, account: undefined }, { ...sent, account: "a" }, { ...sent, revision: -1 }, { ...sent, revision: "1" }, { ...sent, editions: ["asv", "asv"] }])
   assert.equal(parseRankingInput(bad), null);
 
 assert.deepEqual(rankEdition([], 0, "asv"), ["asv"]);

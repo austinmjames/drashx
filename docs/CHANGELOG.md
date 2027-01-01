@@ -7,6 +7,8 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Your order of editions (#59, #60, #61)
 An edition chosen in Reader options now applies to the whole collection, such as the Tanakh, and not to other collections. After choosing one you can say what to show when a verse is missing; the reader names the edition it used. In a project it orders your private comparison only. Signed-in readers keep their order on every device, per project. Needs `20270101032000_reader_text_rankings.sql`; without it the order stays in the browser.
 
+After Dot's review: an account's order stays in the open page only, under that account, and a guest's order is kept apart in the browser, so nobody inherits someone else's. Saves go one at a time and name the revision they were based on; the database refuses a late one. A failed load or save says so and can be repeated.
+
 ### Keep word-card references focused on desktop (#351)
 Changing the book filter no longer switches the active word when a shorter result exposes scripture underneath the pointer. Explicit clicks, keyboard navigation, hover-only lookup and dismissal remain available. No database migration.
 
