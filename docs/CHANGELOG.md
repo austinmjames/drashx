@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Offline edits for a project (switched off)
+AUS-272 ([#890](https://github.com/austinmjames/drashx/pull/890)): Project tools gets an Offline edits page. On a trusted device, with its own passphrase, a person opens chapters while online, keeps the page open, and writes their own plain notes and already edited verses without a connection. Waiting edits are encrypted on the device and sent only after the server confirms the account and project; a lost reply never adds an edit twice. Changes made elsewhere are shown side by side to choose from. It locks after 30 minutes, on leaving, and when another account signs in. Pro only. Needs `DRASHX_OFFLINE_EDITS_ENABLED`, `private.offline_edit_controls` and project tools. Verified with `scripts/verify-offline-edits-browser.mjs` at 320, 390, 768 and 1280.
+
 ### Keep word-card references focused on desktop (#351)
 Changing the book filter no longer switches the active word when a shorter result exposes scripture underneath the pointer. Explicit clicks, keyboard navigation, hover-only lookup and dismissal remain available. No database migration.
 

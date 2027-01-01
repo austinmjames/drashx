@@ -1,9 +1,10 @@
 import { pageFrame } from "@/app/components/page-frame";
 import { PageHeader } from "@/app/components/page-header";
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, WifiOff } from "lucide-react";
 import { Suspense } from "react";
 import { ProjectLoading } from "@/app/components/project-loading";
+import { offlineEditsEnabled } from "@/lib/offline-edits-feature";
 import { PROJECT_TOOLS } from "@/lib/project-tools";
 import { toolIcons } from "./tool-icons";
 import { requireProjectTools } from "./access";
@@ -25,6 +26,11 @@ async function Tools({ params }: Props) {
           <ChevronRight aria-hidden="true" className="size-5 shrink-0 text-fg-secondary rtl:-scale-x-100" />
         </Link>
       </li>; })}
+      {offlineEditsEnabled() && <li><Link href={`${base}/tools/offline`} prefetch={false} className="flex min-h-14 min-w-0 items-center gap-3 px-4 py-3 hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring">
+        <WifiOff aria-hidden="true" className="size-5 shrink-0" />
+        <span className="min-w-0 flex-1"><span className="block font-medium">Offline edits</span><span className="block text-sm text-fg-secondary">Keep writing on this device without a connection.</span></span>
+        <ChevronRight aria-hidden="true" className="size-5 shrink-0 text-fg-secondary rtl:-scale-x-100" />
+      </Link></li>}
     </ul>
   </main>;
 }
