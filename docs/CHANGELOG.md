@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Guide previews can show a picture
+AUS-307: when a guide has its own picture, its link preview shows that picture beside the title, category and DX mark. Guides without one keep the plain card. Pictures go in `public/guide-pictures` and are listed in `lib/guide-pictures.ts` with a description; a test checks their size and shape. No picture is added yet. No migration. Open: pictures, QA and release.
+
 ### Reader text size follows the visible language (#26, #426)
 One Text size slider controls the visible language, or both when linked; separate sizes retain independent values. Original-only, English-only, and bilingual chapter and section readers share the same controls. No schema change.
 
