@@ -1,4 +1,5 @@
 "use server";
+import { parseCommentarySuggestions } from "@/lib/commentary-suggestions";
 import { nestedRepliesAvailable } from "@/lib/reply-thread-feature";
 import { parseMentionTargets, mentionsInBody, validReviewId } from "@/lib/personal-review";
 import { refreshArticleReferences } from "@/lib/article-reference-check";
@@ -181,6 +182,10 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
     const reply = Number(field("reply"));
     if (!entry || !Number.isSafeInteger(reply) || reply < 1 || !(await commentaryOnVerse(entry)).data) return error("That suggestion is no longer available.");
     if (op === "withdraw-suggestion") {
+      // Only a suggestion of theirs that is still waiting, never an ordinary reply.
+      const waiting = await supabase.rpc("commentary_suggestions", { p_project: project.id, p_chapter: chapter.id });
+      if (waiting.error) return error("The suggestion could not be withdrawn. Try again.");
+      if (!parseCommentarySuggestions(waiting.data)?.some(row => row.reply === reply && row.entry === entry && row.author === user.id)) return error("That suggestion is no longer available.");
       const result = await supabase.from("project_commentary_discussions").delete().eq("id", reply).eq("commentary_id", entry).eq("author_id", user.id).select("id");
       failed = Boolean(result.error || !result.data?.length);
       message = "Suggestion withdrawn.";
