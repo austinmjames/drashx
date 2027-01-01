@@ -8,13 +8,14 @@ import { GuardedWorkspaceLink } from "@/app/components/guarded-workspace-link";
 import { onDemand } from "@/app/components/on-demand";
 import { PageBackChevron, pageBackControlClass } from "@/app/components/page-back-link";
 import { Skeleton } from "@/app/components/skeleton";
+import type { RelatedCollection } from "@/lib/related-passage-collection";
 
 /** The map or the timeline in the reader's main pane (AUS-298), opened on one place or event. */
 export type Study = { kind: "map" | "timeline"; id: string };
 export type StudyVerse = { id: string; book: string; chapter: number; verse: number; title: string };
 /** The verses of this chapter that belong to a place or event the reader opened. */
 export type StudyLink = { name: string; verses: readonly number[] };
-export type StudyPart = { /** Marks those verses in the text beside it. */ onLink?: (link: StudyLink | null) => void; /** Says what is open here, to show it larger. */ onHere?: (study: Study | null) => void; id: string; passage: StudyVerse; /** In the pane beside the text, where `show` chooses the verse itself, so only a press on a verse calls it. */ beside?: boolean; /** The verse under the map or timeline. */ shown: number; show: (verse: number) => void };
+export type StudyPart = { /** Marks those verses in the text beside it. */ onLink?: (link: StudyLink | null) => void; /** Says what is open here, to show it larger. */ onHere?: (study: Study | null) => void; id: string; passage: StudyVerse; /** The scriptures of the reader’s own religion. */ collection?: RelatedCollection; /** In the pane beside the text, where `show` chooses the verse itself, so only a press on a verse calls it. */ beside?: boolean; /** The verse under the map or timeline. */ shown: number; show: (verse: number) => void };
 export const studyMap = onDemand<StudyPart>(() => import("./study-map").then(part => part.StudyMap), "The map could not be loaded.");
 export const studyTimeline = onDemand<StudyPart>(() => import("./study-timeline").then(part => part.StudyTimeline), "The timeline could not be loaded.");
 
@@ -29,7 +30,7 @@ function verseLines(id: string): Line[] {
 }
 
 /** Covers the text without unmounting or moving it, so closing shows the reader exactly as it was. */
-export function StudyView({ study, passage, sheet = false, dock, onClose }: { study: Study; passage: StudyVerse; /** Inside the phone sheet, which has its own way back. */ sheet?: boolean; /** Where the verse stands beside the map or timeline. */ dock?: HTMLElement | null; onClose: () => void }) {
+export function StudyView({ study, passage, collection, sheet = false, dock, onClose }: { study: Study; passage: StudyVerse; collection?: RelatedCollection; /** Inside the phone sheet, which has its own way back. */ sheet?: boolean; /** Where the verse stands beside the map or timeline. */ dock?: HTMLElement | null; onClose: () => void }) {
   const frame = useRef<HTMLDivElement>(null), heading = useRef<HTMLHeadingElement>(null), leave = useEffectEvent(onClose);
   const base = passage.id.slice(0, passage.id.lastIndexOf(".") + 1), [shown, setShown] = useState(passage.verse), [lines, setLines] = useState<Line[]>(() => verseLines(passage.id));
   const show = (verse: number) => { setShown(verse); setLines(verseLines(base + verse)); };
@@ -57,7 +58,7 @@ export function StudyView({ study, passage, sheet = false, dock, onClose }: { st
         <h2 ref={heading} tabIndex={-1} className="flex min-h-11 min-w-0 flex-1 items-center gap-2 font-display text-lg font-semibold outline-none"><Icon aria-hidden="true" strokeWidth={1.5} className="size-5 shrink-0" />{name}</h2>
         <GuardedWorkspaceLink prefetch={false} href={map && study.id ? `/research/maps?place=${study.id.replace(":", "-")}` : map ? "/research/maps" : "/research/timeline"} aria-label={map ? "Open the full map" : "Open the full timeline"} title={map ? "Open the full map" : "Open the full timeline"} className={actionButtonClass("quiet", true)}><ExternalLink aria-hidden="true" strokeWidth={1.5} className="size-5" /></GuardedWorkspaceLink>
       </div>
-      <div className="min-h-0 min-w-0 flex-1"><Part key={study.kind + study.id} id={study.id} passage={passage} shown={shown} show={show} fallback={<Skeleton className="h-full w-full" />} /></div>
+      <div className="min-h-0 min-w-0 flex-1"><Part key={study.kind + study.id} id={study.id} passage={passage} collection={collection} shown={shown} show={show} fallback={<Skeleton className="h-full w-full" />} /></div>
       {sheet ? excerpt : dock && createPortal(excerpt, dock)}
     </div>
   </div>;

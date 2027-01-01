@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Phone reader and Research follow your place and your religion
+On a phone, the text above the half-open commentary sheet scrolls, on into the next chapter, and closing the sheet keeps the place reached. Verse text in a project no longer touches the right edge of its card. The Research tab and its timeline keep to the religion of the project or the reader: a Christian project keeps Tanakh and Jewish history and leaves out beliefs only another religion holds. Include other religions, in the Research filter, shows them all.
+
 ### Jaredites on the timeline (#695)
 The Book of Mormon set is complete at 300 events. It adds 67 events from the book of Ether, one about Coriantumr after the war, and 11 from Jesus’ visit to the Nephites. The Jaredite events say “Unknown” and use an approximate editorial 2200–600 BCE grouping, with the historical source’s differing period explained in Sources. The registry migration `20270101033200_timeline_jaredites.sql` must run before the release. Open.
 

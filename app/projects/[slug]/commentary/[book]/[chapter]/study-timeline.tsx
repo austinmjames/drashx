@@ -9,18 +9,19 @@ import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
 import { keptFetch, useKeptFetch } from "@/lib/kept-fetch";
 import { eventsAroundHref, type EventsAround } from "@/lib/verse-research";
+import { useResearchScope } from "./research-filter";
 import { StudyVerses, useStudyHere, useStudyLink, type StudyPart } from "./study-view";
 
 /** What happened before and after one event (AUS-298). */
 export function StudyTimeline(props: StudyPart) {
-  const [anchor, setAnchor] = useState(props.id), [more, setMore] = useState<EventsAround | null>(null);
-  const { found, failed, retry } = useKeptFetch<EventsAround>(eventsAroundHref(anchor)), line = more ?? found;
+  const [anchor, setAnchor] = useState(props.id), [more, setMore] = useState<EventsAround | null>(null), { scope } = useResearchScope(props.collection);
+  const { found, failed, retry } = useKeptFetch<EventsAround>(eventsAroundHref(anchor, "both", scope)), line = more ?? found;
   // Beside the text, another verse moves within the events already here; only a far one loads its own.
   if (anchor !== props.id && line && !line.events.some(event => event.id === props.id)) { setAnchor(props.id); setMore(null); }
   if (!line) return failed ? <StatusNotice tone="error" retry={retry}>The timeline could not be loaded.</StatusNotice> : <Skeleton className="h-full w-full" />;
-  return <Events key={anchor} {...props} line={line} setLine={setMore} />;
+  return <Events key={anchor} {...props} collection={scope} line={line} setLine={setMore} />;
 }
-function Events({ id, passage, shown, show, beside, onLink, onHere, line, setLine }: StudyPart & { line: EventsAround; setLine: (line: EventsAround) => void }) {
+function Events({ id, passage, collection, shown, show, beside, onLink, onHere, line, setLine }: StudyPart & { line: EventsAround; setLine: (line: EventsAround) => void }) {
   const [opened, setOpened] = useState<string | null>(null), [busy, setBusy] = useState(false), [failed, setFailed] = useState<"before" | "after" | null>(null), box = useRef<HTMLDivElement>(null), here = useRef<HTMLLIElement>(null), added = useRef(0);
   const start = passage.id.slice(0, passage.id.lastIndexOf(".") + 1);
   const cited = (refs: readonly string[]) => [...new Set(refs.flatMap(ref => ref.startsWith(start) ? [Number(ref.slice(start.length))] : []))].sort((a, b) => a - b);
@@ -33,7 +34,7 @@ function Events({ id, passage, shown, show, beside, onLink, onHere, line, setLin
   async function more(side: "before" | "after") {
     setBusy(true); setFailed(null);
     try {
-      const next = await keptFetch<EventsAround>(eventsAroundHref(line.events.at(side === "before" ? 0 : -1)!.id, side));
+      const next = await keptFetch<EventsAround>(eventsAroundHref(line.events.at(side === "before" ? 0 : -1)!.id, side, collection));
       if (side === "before") added.current = box.current?.scrollHeight ?? 0;
       setLine(side === "before" ? { events: [...next.events, ...line.events], earlier: next.earlier, later: line.later } : { events: [...line.events, ...next.events], earlier: line.earlier, later: next.later });
     } catch { setFailed(side); } finally { setBusy(false); }
