@@ -7,6 +7,15 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Word imports keep their tables
 Importing a Word manuscript keeps tables as tables, up to 8 columns and 50 rows each; a longer table becomes several. Merged cells become separate cells, and footnotes, Hebrew and heading rows are kept. Linked to #167.
 
+### Unknown dates in their own time on the timeline (#695)
+An event whose exact date is unknown appears within its supported historical period; expanded cards explain the period, and open-ended periods do not invent an end year.
+
+### Measurements in US and UK/metric units (#789)
+Sourced size ranges now show separate US and UK/metric units, distinguishing dry and liquid volumes. Selected lengths and vessels have illustrative scale drawings; unverified coin photographs remain excluded.
+
+### Reading edition order by collection (#59, #60, #61)
+Choose a reading edition and up to four fallbacks for each collection and, optionally, each project. These choices affect only your own reader view, never the manuscript or other readers. Signed-in ranking preferences require the new private account storage; without it, options explain that the order lasts only while the page remains open.
+
 ### Unused planning code removed
 Six early planners that finished features replaced, the retired verse of the day's data, and a few exports nothing used are gone. Old verse-of-the-day links still open Resources.
 
