@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import { pageFrame } from "@/app/components/page-frame";
 import { publicMetadata } from "@/lib/public-page-metadata";
 import { SearchField } from "@/app/components/search-field";
@@ -42,6 +43,7 @@ function TopicRows({ topics, group, query, collection }: {topics:readonly Topic[
 async function Topics({ searchParams }: Props) {
   const { q,group,collection:rawCollection } = await searchParams, query = typeof q === "string" ? q.trim().slice(0,100) : "";
   const explicit=parseRelatedCollection(rawCollection);
+  await countFeatureUse("research");
   const collection=explicit??collectionForTradition(await loadOpeningTradition(relatedTraditions));
   const topics=searchTopics(query).map(topic=>filterTopicPassages(topic,collection)).filter(topic=>topic.passages.length);
   const empty=hasRelatedCollectionData(collection)?"No matching topic. Try another word.":`Topic links for ${relatedCollectionLabel(collection)} have not been added yet.`;

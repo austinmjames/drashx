@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import { DXT_EXACT_REVIEWED_BOOKS } from "@/data/dxt-exact-reviewed-books";
 import Link from "next/link";
 import {notFound} from "next/navigation";
@@ -31,6 +32,7 @@ async function Content({params}:{params:Params}){
   const result=await loadPublishedEditionChapter(book,number,edition);
   if(result.status==="missing")notFound();
   if(result.status==="unavailable")return <main className={pageFrame("reading")}><PageHeader title="Translation edition" back={{href:back,label:"Back to reader"}}/><StatusNotice tone="error">This edition is temporarily unavailable. Your default Scripture text is unchanged.</StatusNotice><Link className="text-md-primary underline" href={back}>Return to original text</Link></main>;
+  await countFeatureUse("reader");
   const content=result.chapter,units=editionDisplayUnits(content);
   const witness=DXT_EXACT_REVIEWED_BOOKS.find(work=>work.id===book.work)?.original;
   return <main className={pageFrame("reading")} data-source-edition={content.edition.slug}>

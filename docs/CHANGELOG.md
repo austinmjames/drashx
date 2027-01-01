@@ -5,7 +5,89 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## Not yet released
 
 ### Leave a shared project
-AUS-240, #278: a collaborator can leave a project under People. A confirmation says that access ends and that their work stays with their name. Owners do not see it, and the database refuses them until ownership can be handed over (#236). Removing one's own work while leaving waits for the policy wording (#281). Migration `20270101031000_leave_project.sql`. Open: migration, QA and release.
+AUS-240, #278: a collaborator can leave a project under People. A confirmation says that access ends and that their work stays with their name. Owners do not see it, and the database refuses them until ownership can be handed over (#236). Removing one's own work while leaving waits for the policy wording (#281). If the answer is lost, the page says it could not confirm, never that the person is still a member; trying again settles it. Leaving also clears the project as the active one and ends its notifications. Migration `20270101031000_leave_project.sql`, to be renumbered for its release. Open: migration, QA and release.
+
+### Two free PDF exports a month, ready for the Pro launch, off (#806)
+When switched on, a Free account can download two finished 7 × 10 inch book PDFs each calendar month with a Created with DrashX line on the copyright or title page. Previews, failed builds, the same unchanged book again, Word and EPUB are not counted, and Pro is unlimited. Off until the Pro launch is approved. Each build holds its own place, a whole section-based work is counted only for a request from a DrashX page, and a daily fingerprint-removal job is scheduled only on databases where the scheduler is installed. Needs migration 20270101033500.
+
+### Counts of how often each area is opened, off (#812)
+Site admins will be able to see which broad areas, such as the Reader or Maps, are opened most, from daily totals our own server keeps. No cookie, outside service or details about readers, and refusals are respected. Nothing is counted until the privacy text in docs/feature-use-counts.md is reviewed and approved. Needs migration 20270101033400.
+
+After Dot's review: only people with a current yes to analytics are counted, and only in production. Works read by section, such as the Quran, count in Reader, Project editor and Export like works read by chapter. A daily job can delete old days even when counting is off, once the database scheduler is installed and verified. A week under 10 is left out of every sum, so comparing reports cannot reveal it.
+
+### Likes on published work (#271)
+Readers can like a published commentary or article once and take it back. Authors see their own totals and choose whether others do. Nobody sees who liked a work. Limited to 30 a day, cleared when the work changes or is unpublished, and switched off until approved.
+
+After Dot's review: a request made while likes are off, or that cannot become a like, stores nothing. Works published without a name never show a total to anyone but their author. A like or a setting also waits for any of the three switches, so none is saved after one goes off.
+
+### Phone reader and Research follow your place and your religion
+On a phone, the text above the half-open commentary sheet scrolls, on into the next chapter, and closing the sheet keeps the place reached. Verse text in a project no longer touches the right edge of its card. The Research tab and its timeline keep to the religion of the project or the reader: a Christian project keeps Tanakh and Jewish history and leaves out beliefs only another religion holds. Include other religions, in the Research filter, shows them all.
+
+### Sources stay whole when a release is rolled back (#156)
+Groundwork for essays, editors, translators, series and SBL style in project sources. This version reads, shows, edits, prints and keeps that data, and now offers it for new sources (`NEWER_SOURCES_OFFERED`). A stored source it cannot understand is named on the Sources page and in the export preview, and every save keeps it exactly as it was. No database change. Open.
+
+### Word imports keep their tables
+Importing a Word manuscript keeps tables as tables, up to 8 columns and 50 rows each; a longer table becomes several. Merged cells become separate cells, and footnotes, Hebrew and heading rows are kept. Linked to #167.
+
+### Jaredites on the timeline (#695)
+The Book of Mormon set is complete at 300 events. It adds 67 events from the book of Ether, one about Coriantumr after the war, and 11 from Jesus’ visit to the Nephites. The Jaredite events say “Unknown” and use an approximate editorial 2200–600 BCE grouping, with the historical source’s differing period explained in Sources. The registry migration `20270101033200_timeline_jaredites.sql` must run before the release. Open.
+
+### Retired notification functions
+Removed 15 superseded database notification functions and three unused private helpers. Current notification views and stored content are unchanged.
+
+### Unknown dates in their own time on the timeline (#695)
+An event whose exact date is unknown appears within its supported historical period; expanded cards explain the period, and open-ended periods do not invent an end year.
+
+### Measurements in US and UK/metric units (#789)
+Sourced size ranges now show separate US and UK/metric units, distinguishing dry and liquid volumes. Selected lengths and vessels have illustrative scale drawings; unverified coin photographs remain excluded.
+
+### Reading edition order by collection (#59, #60, #61)
+Choose a reading edition and up to four fallbacks for each collection and, optionally, each project. These choices affect only your own reader view, never the manuscript or other readers. Signed-in ranking preferences require the new private account storage; without it, options explain that the order lasts only while the page remains open.
+
+### Copied bibliographies keep their italics
+Copy bibliography and Copy citation in Project tools > Sources now carry italics and hanging lines into Word, Google Docs and email, with plain text for everything else. Linked to #157 and #166.
+
+### Paste citations into Sources
+Project tools > Sources has Paste citations: add many sources at once from BibTeX or RIS, pasted or as a file, which Zotero, EndNote, Mendeley and library catalogs can export. Repeats are skipped, and entries or details that cannot be used are named before saving, and more than the list has room for is said at once. Linked to #156 and #332.
+
+### Essays, editors, translators and series in sources
+Project sources can be an essay in a book, with editors, translators and a series, and a book can be filed under its editor. All three citation styles print them. Less common fields sit under More details. Linked to #156, #166 and #332.
+
+### SBL citation style
+Project sources can be printed as an SBL bibliography in PDF, Word and EPUB: italic titles, hanging lines, a dash for a repeated author, and a city only for books up to 1900. Cite a source in a footnote can write the full SBL note. Hebrew names with a comma now print in the right order in every bibliography style. Saved sources and written text are not changed. Linked to #156 and #332.
+
+### Sub-terms in the subject index
+In Export, a line that starts with a hyphen puts a sub-term under the entry above it, and lists only places that mention both. Word now indents second-level lines in the contents page and indexes, as PDF and EPUB already did. Linked to #198 and #332.
+
+### Passages across chapters in the Scripture index
+The printed Scripture index now lists a passage that runs into a later chapter, such as Genesis 1:1-2:3, in PDF, Word and EPUB. Hebrew ranges like א:א–ב:ג are no longer listed as the wrong passage. The export check also reads both ends of such a passage. One it cannot read in full, such as Genesis 1:1-2:3a, is left out and named there, never listed as a shorter passage. Linked to #197.
+
+### Unused planning code removed
+Six early planners that finished features replaced, the retired verse of the day's data, and a few exports nothing used are gone. Old verse-of-the-day links still open Resources.
+
+### 201 more Book of Mormon events on the timeline (#695)
+The timeline now follows the Book of Mormon’s own story from 600 BCE to 400 CE, dated by the book’s own count of years as George Reynolds worked it out in 1888. Every event is marked as a traditional or approximate date, filed under Latter-day Saint, and linked to its verses. Needs migration 20270101032700.
+
+### 105 more Christian events on the timeline (#695)
+The timeline gains 105 sourced events, most from 1602 to 1799, and seven from 1814 to 1850. One specific attack entry is withheld pending a broader contextual treatment. Needs migration 20270101032600.
+
+### 65 more early church events on the timeline (#695)
+The timeline gains 65 sourced events, most from 95 to 324, and a few on the later discovery of early Christian books and art. Uncertain dates and legends are marked as such. Needs migration 20270101032500.
+
+### Articles at the beginning or end (#220)
+An article can now sit at the beginning or the end of its project, book, chapter or portion, from the article's options. Exports follow it: project articles at the end print after the last book. Article headings stay with their text in PDFs, and the article options menu is no longer cut off in the side panel.
+
+### Compare plans beside collaborator invites (#230)
+Once someone has joined a project, its owner sees a Compare Free and Pro link under the invitation form. It is information only: invitations and access stay the same, and owners with Pro do not see it.
+
+### Embed public commentary (#202)
+Share on a published commentary has Copy embed code. Another site can then show the approved copy in a frame with a link back. The framed page has no scripts and no account access, and it is gone at the next load after unpublishing. Every other page still refuses to be framed.
+
+### Invite someone from their profile (#71)
+Project owners see Invite to project on a public profile. It lists only projects the person is not already in, and sends the same invitation as the project's People page. Needs `20270101032200_profile_invite_projects.sql`; the button stays hidden without it or while invitations are off.
+
+### Resolved notifications (#65)
+The filter on Notifications has a Resolved only switch, so settled replies can be found again. Needs `20270101032100_notifications_resolved_filter.sql`; the switch stays hidden without it.
 
 ### Keep word-card references focused on desktop (#351)
 Changing the book filter no longer switches the active word when a shorter result exposes scripture underneath the pointer. Explicit clicks, keyboard navigation, hover-only lookup and dismissal remain available. No database migration.
@@ -128,8 +210,6 @@ Version history can now compare any two saved versions of the same verse, commen
 ### User Guide matches the current screens
 The User Guide now names every tool in Resources, explains two and three panes in the editor, and says where Move up and Move down are for commentary and articles. Issue #586, AUS-345.
 
-
-
 ### Jewish history 225–1103 on the timeline (#695, AUS-237)
 Adds 58 sourced events: the Talmud academies, Roman and Visigothic laws, the Jews of Medina, the Geonim, and early Spain, France and Germany. Follows the Muslim empires batch. One ids-only migration, 20261231125000. No interface change.
 
@@ -138,8 +218,6 @@ Adds 73 sourced events, 1514–1911: the Ottomans, North Africa, Mughal India, E
 
 ### Jews of Poland and Russia on the timeline (#695, AUS-237)
 Adds 103 sourced events, 1113–1913, from Simon Dubnow's three-volume history: charters and expulsions, rabbis and books, Hasidism, the Pale of Settlement, the pogroms and early Zionism. Every date is in a quoted sentence. One ids-only migration, 20261231123000, must run with the release. No interface change.
-
-
 
 ### Project glossary notes and tags
 Glossary terms can carry a note and tags, and search covers terms without vowel points, translations, notes and tags. Closing the form returns the keyboard to the button that opened it, in the glossary, style guide and sources. Readers see terms without edit controls. The tool stays behind the project tools switch (AUS-336, #184).
@@ -409,12 +487,9 @@ The Admin overview shows the current total project count beside registered and c
 
 At commentary and article writing entry points, explain that manuscript writing may be included in selected book exports and saving is not online publication. Reply composers and article Project discussion show that authorized project members may read them and they are excluded from book exports and public shares. Export setup repeats the boundary. No data, permissions, publication, or export format changes. Author-only research notebooks are a separate feature (#161); project discussion remains member-visible. Local build, package checks, shared printable projection exclusion, and responsive commentary/article/reply/export audience workflows pass. Protected QA pending.
 
-
-
 ### Contextual project milestones (local candidate, not released)
 
 #813: optional owner collaboration/publication guidance, early support after 30 retained commentary notes, and share review for an actual note when enabled. The project export action makes preview discoverable after any commentary. No implied book completeness, automatic communication/publication or payment. Private preference migration `20261228181000_project_milestone_preferences.sql` adds explicit snooze/dismiss only; no analytics. Local production build, types, scoped lint, full package chain, 142 migrations + 72 sequential schema fixtures, and actual 320/390/768/1280px reminder flows pass. Protected release pending.
-
 
 ### Longer timeline descriptions, last set
 Branch `claude/timeline-details-4` (#695). Two or three sentences for the 67 events that had one line and a source to draw on: 17 founding events of Islam and the Latter-day Saints, 16 from the first Jewish set, and 34 from Alexander to the Babylonian academies. The last group quotes volumes 1 and 2 of Graetz, newly listed as sources, with the Talmud (Bava Batra 21a, Gittin 56b, Ketubot 106a) for the schools, Yavneh and Sura, and Josephus for Pompey, his own surrender and Masada. Details that rest on one writer or tradition name it. Seven Islamic events keep their one line, because the books in hand support nothing more. No new events and no migration. Every quotation was found in its book. Not released yet.

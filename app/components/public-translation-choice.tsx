@@ -4,41 +4,17 @@ import { ArrowLeftRight } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type {NamedComparisonCell} from "@/lib/named-translation-comparison";
-import { retryEditionTexts, useEditionTexts } from "./edition-texts";
+import { retryEditionTexts, useEditionLookup, useEditionTexts } from "./edition-texts";
 import { SelectMenu } from "./select-menu";
 import { Skeleton } from "./skeleton";
-import { useCallback, useId, useSyncExternalStore, type ReactNode } from "react";
-import { isTranslationSlug, publicTranslationText, translationPreferenceKey, type PublicTranslationChoice, type PublicTranslationTexts } from "@/lib/public-translation-choice";
+import { FallbackSelects, rankOptions, useTextRanking } from "./text-ranking";
+import { useId, type ReactNode } from "react";
+import { availableRanking } from "@/lib/text-ranking";
+import { publicTranslationText, translationPreferenceKey, type PublicTranslationChoice, type PublicTranslationTexts } from "@/lib/public-translation-choice";
 
-const changed = "drashx-public-translation";
-const serverSnapshot = () => null;
-const memory = new Map<string, string>();
-function subscribe(callback: () => void) {
-  window.addEventListener(changed, callback);
-  window.addEventListener("storage", callback);
-  return () => {
-    window.removeEventListener(changed, callback);
-    window.removeEventListener("storage", callback);
-  };
-}
-
+/** The reader's order of editions for this book's category, and a way to change one rank. */
 export function usePublicTranslation(book: string, project?: string) {
-  const key = translationPreferenceKey(book, project);
-  const value = useSyncExternalStore(subscribe, useCallback(() => {
-    try {
-      const stored = localStorage.getItem(key);
-      return isTranslationSlug(stored) ? stored : null;
-    } catch { return memory.get(key) ?? null; }
-  }, [key]), serverSnapshot);
-  return [value, (slug: string | null) => {
-    if (isTranslationSlug(slug)) memory.set(key, slug);
-    else memory.delete(key);
-    try {
-      if (isTranslationSlug(slug)) localStorage.setItem(key, slug);
-      else localStorage.removeItem(key);
-    } catch { /* Keep the current page preference in memory if storage is blocked. */ }
-    window.dispatchEvent(new Event(changed));
-  }] as const;
+  return useTextRanking("translation", book, project, translationPreferenceKey(book, project));
 }
 
 function EditionText({ language = "en", children }: { language?: string; children: string }) {
@@ -55,12 +31,24 @@ export function PublicVerseTranslation({ book, osis, project, alternatives, choi
   namedCell?:NamedComparisonCell;
   children: ReactNode;
 }) {
-  const [selected] = usePublicTranslation(book, project);
-  const edition = choices?.find(choice => choice.slug === selected);
-  const fetched = useEditionTexts(book, osis.split(".")[1], edition?.language ? edition.slug : null);
-  const waiting = fetched === "loading", failed = fetched === "failed";
-  const alternate = !edition || waiting || failed ? undefined : fetched ? (Object.hasOwn(fetched, osis) ? fetched[osis] : undefined) : publicTranslationText(alternatives, selected);
-  const retry = edition && <button type="button" className="inline-flex min-h-11 items-center gap-1 rounded-full px-1 font-medium text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring" onClick={event => { event.stopPropagation(); retryEditionTexts(book, osis.split(".")[1], edition.slug); }}>Try again</button>;
+  const [ranking] = usePublicTranslation(book, project);
+  const chapter = osis.split(".")[1], fetched = useEditionLookup(book, chapter);
+  const [first, ...others] = availableRanking(ranking, choices);
+  // Down the reader's own order until an edition has this verse. An edition still loading or failed is waited for, not skipped.
+  let edition = first, alternate: string | undefined, entry: ReturnType<typeof fetched> | null = null;
+  for (const candidate of first ? [first, ...others.filter(item => !item.kind)] : []) {
+    edition = candidate;
+    entry = candidate.language ? fetched(candidate.slug) : null;
+    if (entry === "loading" || entry === "failed") break;
+    alternate = entry ? (Object.hasOwn(entry, osis) ? entry[osis] : undefined) : publicTranslationText(alternatives, candidate.slug);
+    if (alternate) break;
+  }
+  const waiting = entry === "loading", failed = entry === "failed";
+  useEditionTexts(book, chapter, entry && edition ? edition.slug : null);
+  // Nothing had the verse: speak of the first choice.
+  if (!alternate && !waiting && !failed) edition = first;
+  const missing = edition !== first && first ? <p className="text-xs leading-snug text-fg-secondary">Not available in <bdi>{first.title}</bdi>.</p> : null;
+  const retry = edition && <button type="button" className="inline-flex min-h-11 items-center gap-1 rounded-full px-1 font-medium text-fg-primary focus-visible:outline-2 focus-visible:outline-focus-ring" onClick={event => { event.stopPropagation(); retryEditionTexts(book, chapter, edition.slug); }}>Try again</button>;
   if(project&&edition?.kind==="named-base")return <div className="grid min-w-0 gap-2 rounded-xl bg-md-surface-container p-2 md:grid-cols-2" data-translation-comparison role="group" aria-label="Named translation comparison">
     <div className="grid min-w-0 gap-1">
       <p className="text-xs font-medium text-fg-secondary wrap-anywhere" dir="auto">{edition.compactWorkingTitle?<><span aria-hidden="true" title={edition.workingTitle}>{edition.compactWorkingTitle}</span><span className="sr-only">{edition.workingTitle}</span></>:edition.workingTitle} · {namedCell?.status==="edited"?"Edited":namedCell?.status==="unedited"?"Unedited — original shown":"Unavailable"}</p>
@@ -77,10 +65,12 @@ export function PublicVerseTranslation({ book, osis, project, alternatives, choi
     <div className="grid gap-1 rounded-xl bg-surface-elevated px-3 py-2" data-translation-comparison>
       <p className="text-xs font-medium text-fg-secondary">Compare: <bdi>{edition.title}</bdi></p>
       {alternate
-        ? <EditionText language={edition.language}>{alternate}</EditionText>
+        ? <><EditionText language={edition.language}>{alternate}</EditionText>{missing}</>
         : waiting ? <Skeleton className="h-6 w-full" /> : <p className="text-xs text-fg-secondary">{failed ? <>This edition could not be loaded. {retry}</> : "This verse isn’t available in this edition."}</p>}
     </div>
   </div> : children;
+  if (alternate && missing) return <div className="grid gap-1"><EditionText language={edition?.language}>{alternate}</EditionText>
+    <p className="text-xs leading-snug text-fg-secondary"><bdi>{edition?.title}</bdi> shown. Not available in <bdi>{first.title}</bdi>.</p></div>;
   if (alternate) return <EditionText language={edition?.language}>{alternate}</EditionText>;
   if (waiting) return <Skeleton className="h-12 w-full" />;
   return edition ? <div className="grid gap-1">
@@ -96,7 +86,7 @@ export function PublicTranslationSelector({ book, project, defaultTitle, choices
   choices: PublicTranslationChoice[];
   onChoose?: (edition: string | null) => void;
 }) {
-  const [selected, setSelected] = usePublicTranslation(book, project);
+  const [ranking, choose] = usePublicTranslation(book, project), selected = ranking[0];
   const router = useRouter();
   const id = useId();
   if (!choices.length) return null;
@@ -104,11 +94,12 @@ export function PublicTranslationSelector({ book, project, defaultTitle, choices
     <div className="mb-4 grid gap-1.5 text-sm font-medium">
       <span className="flex items-center gap-1.5">{project && <ArrowLeftRight className="size-4 shrink-0" aria-hidden="true"/>}{project ? "Compare translation" : "Translation edition"}</span>
       <SelectMenu label={project ? "Compare translation" : "Translation edition"} descriptionId={`${id}-hint`} fullWidth
-        value={choices.some(choice => choice.slug === selected) ? selected! : ""}
-        options={[{value:"",label:project ? "No comparison" : `${defaultTitle} (default)`},...choices.map(choice=>({value:choice.slug,label:choice.title,compactLabel:choice.compactTitle}))]}
-        onChange={value=>{const choice=choices.find(item=>item.slug===value);if(!project&&choice?.kind==="source-edition"&&choice.editionHref){router.push(choice.editionHref);return;}const edition=value||null;setSelected(edition);onChoose?.(edition);}}/>
-      <p id={`${id}-hint`} className="text-xs font-normal leading-snug text-fg-secondary">{project ? "Only you see this." : choices.some(choice=>choice.kind==="source-edition") ? "Source editions open with their own numbering and footnotes. Other editions use the default for uncovered verses." : "Uncovered verses use the default."}</p>
+        value={selected ?? ""}
+        options={[{value:"",label:project ? "No comparison" : `${defaultTitle} (default)`},...rankOptions(selected,choices)]}
+        onChange={value=>{const choice=choices.find(item=>item.slug===value);if(!project&&choice?.kind==="source-edition"&&choice.editionHref){router.push(choice.editionHref);return;}const edition=value||null;choose(0,edition);onChoose?.(edition);}}/>
+      <p id={`${id}-hint`} className="text-xs font-normal leading-snug text-fg-secondary">{project ? "Only you see this." : choices.some(choice=>choice.kind==="source-edition") ? "Source editions open with their own numbering and footnotes. Other editions use the default for uncovered verses." : selected ? "Applies to this whole collection." : "Uncovered verses use the default."}</p>
       {choices.find(c=>c.slug===selected)?.kind==="named-base"&&<p className="text-xs text-fg-secondary">{choices.find(c=>c.slug===selected)?.category} · <Link href="/legal/attributions" prefetch={false} className="text-md-primary underline">Sources and credits</Link></p>}
+      <FallbackSelects ranking={ranking} choices={choices.filter(choice=>!choice.kind)} end={project ? "Leave it out" : defaultTitle} onChoose={choose}/>
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import { pageFrame } from "@/app/components/page-frame";
 import { noindexPublicMetadata, publicMetadata, unavailablePublicMetadata } from "@/lib/public-page-metadata";
 import type { Metadata } from "next";
@@ -41,6 +42,7 @@ async function Topic({ params,searchParams }: Props) {
   if (!topic) notFound();
   const {q,group,collection:rawCollection}=await searchParams;
   const explicit=parseRelatedCollection(rawCollection);
+  await countFeatureUse("research");
   const [{readerNaming},tradition]=await Promise.all([loadAccountShell(),explicit?Promise.resolve(""):loadOpeningTradition(relatedTraditions)]);
   const collection=explicit??collectionForTradition(tradition), filtered=filterTopicPassages(topic,collection);
   const query:Record<string,string>={};

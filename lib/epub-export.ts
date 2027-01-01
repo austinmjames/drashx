@@ -33,7 +33,7 @@ blockquote{margin:0 1.5em}
 .inline-passage-verse{display:flex;gap:.5em}.inline-passage-verse .scripture{flex:1}
 .inline-passage-verse p{margin:.15em 0}
 .inline-commentary-reference,.inline-note-range{font-size:.9em;font-weight:600}
-.locator{margin:.2em 0}.depth-2{margin-inline-start:1.2em}
+.source{padding-inline-start:1.5em;text-indent:-1.5em}.locator{margin:.2em 0}.depth-2{margin-inline-start:1.2em}
 .footnotes{border-top:1px solid;margin-top:1.5em;font-size:.85em}
 svg{max-width:100%}
 ${researchPrintCss}

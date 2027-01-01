@@ -13,6 +13,8 @@ export type PrintStudySpreadRow = { left: PrintBlock; right: PrintBlock; comment
 export type PrintFacingRow = { left?: PrintBlock; right?: PrintBlock; verse?: string };
 export type PrintSection = {
   title: string; folio: "none" | "roman" | "arabic"; startOnRecto: boolean; chapter?: number; blocks: PrintBlock[]; mark?: string;
+  /** Which opening page this is, so a credit can name its page instead of guessing by position. */
+  opening?: "title" | "copyright";
   tocArticles?: {label: string; mark: string}[];
   inlinePassages?: boolean;
   facing?: { rows: PrintFacingRow[] };
@@ -106,7 +108,7 @@ function prose(body: string, doc: unknown, footnotes: Note[] = []): PrintBlock[]
 
 function introduction(intro: PrintIntro, fallback: string): PrintBlock[] {
   const blocks = prose(intro.body, intro.body_doc);
-  return intro.hide_title ? blocks : [{html: `<h3>${isolatedText(intro.title || fallback)}</h3>`,notes:[]}, ...blocks];
+  return intro.hide_title ? blocks : [{html: `<h3>${isolatedText(intro.title || fallback)}</h3>`,notes:[],...(blocks.length&&{keepWithNext:true})}, ...blocks];
 }
 
 function articleGroup(title: string, articles: PrintIntro[], fallback: string, standalone: boolean, toc: {label: string; mark: string}[], nextMark: () => string): PrintBlock[] {
@@ -121,6 +123,7 @@ function articleGroup(title: string, articles: PrintIntro[], fallback: string, s
   });
   if (!blocks.length) return [];
   const tag = standalone ? "h1" : "h2";
+  if (!title) return blocks;
   const heading = `<${tag} class="article-section-title">${isolatedText(title)}</${tag}>`;
   const [first, ...rest] = blocks;
   return [{...first, lead: heading}, ...rest];
@@ -161,16 +164,16 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
   const titleColophon = !copyright&&!rights.length&&!sourceCredits.length?colophon:[];
   const copyrightColophon=titleColophon.length?[]:colophon;
   const sections: PrintSection[] = [
-    title ? {...matter(title), folio:"none", startOnRecto:true, blocks:[...matter(title).blocks,
+    title ? {...matter(title), opening:"title" as const, folio:"none", startOnRecto:true, blocks:[...matter(title).blocks,
       ...(contributed ?? []).map(credit => ({html:`<p>${isolatedText(credit)}</p>`,notes:[]})),...titleColophon]} : {
-      title:titleText, folio:"none", startOnRecto:true,
+      title:titleText, opening:"title" as const, folio:"none", startOnRecto:true,
       blocks: contributed
         ? [titleMain([f.subtitle]), ...[...contributed,f.edition,f.year].filter(Boolean).map(titleLine),...titleColophon]
         : [titleMain([f.subtitle,f.author,f.translator && `Translated by ${f.translator}`,f.edition,f.publisher,f.year]),...titleColophon],
     },
     // A heading with nothing under it is not a page worth printing.
-    ...(copyright ? [{...matter(copyright), folio:"none" as const, startOnRecto:false, blocks:[...matter(copyright).blocks,...sourceCredits,...copyrightColophon]}] : rights.length || sourceCredits.length ? [{
-      title:"Copyright", folio:"none" as const, startOnRecto:false,
+    ...(copyright ? [{...matter(copyright), opening:"copyright" as const, folio:"none" as const, startOnRecto:false, blocks:[...matter(copyright).blocks,...sourceCredits,...copyrightColophon]}] : rights.length || sourceCredits.length ? [{
+      title:"Copyright", opening:"copyright" as const, folio:"none" as const, startOnRecto:false,
       blocks:[{html:`<h1>Copyright</h1>${rights.map(t=>`<p>${isolatedText(t)}</p>`).join("")}`,notes:[]},...sourceCredits,...copyrightColophon],
     }] : []),
     ...front.filter(p=>p !== title && p !== copyright).map(matter),
@@ -178,7 +181,7 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
   let articleOrdinal=0;
   const nextArticleMark=()=>`article-toc:${++articleOrdinal}`;
   {
-    const projectArticles = data.projectIntros ?? (data.projectIntro ? [data.projectIntro] : []);
+    const projectArticles = (data.projectIntros ?? (data.projectIntro ? [data.projectIntro] : [])).filter(article => !article.at_end);
     const title = "Project introduction";
     const tocArticles:NonNullable<PrintSection["tocArticles"]>=[];
     const blocks = articleGroup(title, projectArticles, "Introduction", true,tocArticles,nextArticleMark);
@@ -213,6 +216,7 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
       }else if (facing) addFacing(block,block,block.verse);
       else blocks.push(block);
     };
+    const separate = options.articlePlacement === "separate";
     let hasStandaloneArticles = false;
     const chapterTocArticles:NonNullable<PrintSection["tocArticles"]>=[];
 
@@ -222,7 +226,6 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
         ...(chapter.parshahArticleGroups ?? []).map(group => ({...group, fallback:"Parshah introduction"})),
         {title:`Chapter ${chapter.number}`, articles:chapter.chapterIntros ?? (chapter.chapterIntro ? [chapter.chapterIntro] : []), fallback:"Chapter introduction"},
       ];
-      const separate = options.articlePlacement === "separate";
       for (const group of groups) {
         const tocArticles:NonNullable<PrintSection["tocArticles"]>=[];
         const articles = articleGroup(group.title, group.articles, group.fallback, separate,tocArticles,nextArticleMark);
@@ -318,6 +321,16 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
         }
       }
     }
+    // Articles at the end: on the chapter's own last page, or on pages after it when articles or languages have their own.
+    const closing: PrintSection[] = [];
+    for (const group of chapter.endArticles ?? []) {
+      const tocArticles:NonNullable<PrintSection["tocArticles"]>=[];
+      const apart = separate || facing;
+      const articles = articleGroup(group.title, group.articles, group.scope === "book" ? "Book afterword" : group.scope === "chapter" ? "Chapter afterword" : "Portion afterword", apart, tocArticles, nextArticleMark);
+      if (!articles.length) continue;
+      if (apart) { closing.push({title:group.title, folio:"arabic", startOnRecto:false, blocks:articles, tocArticles}); hasStandaloneArticles = true; }
+      else { blocks.push(...articles); chapterTocArticles.push(...tocArticles); }
+    }
     // An articles-only chapter does not need an empty scripture page.
     if(studyFacing&&studyRows.length){
       for(const row of studyRows){
@@ -341,6 +354,13 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
     } else if (blocks.length > (facing ? 0 : 1) || (!hasStandaloneArticles&&!inlinePassages)) {
       sections.push({title:chapter.book.title, folio:"arabic",startOnRecto:false,chapter:chapter.number,blocks:blocks.length?blocks:[heading],tocArticles:chapterTocArticles,...(inlinePassages?{inlinePassages:true}:{})});
     }
+    sections.push(...closing);
+  }
+  {
+    // No shared heading: these may be an afterword, an appendix or anything else the author names.
+    const endings = (data.projectIntros ?? []).filter(article => article.at_end), tocArticles:NonNullable<PrintSection["tocArticles"]>=[];
+    const blocks = articleGroup("", endings, "Afterword", true, tocArticles, nextArticleMark);
+    if (blocks.length) sections.push({title:"Project articles", folio:"arabic", startOnRecto:true, blocks, tocArticles});
   }
   const research=data.researchAppendices??[];
   const heading=(tag:string,title:string)=>`<${tag}>${isolatedText(title)}</${tag}>`;

@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import { QuranSurahBrowser } from "@/app/components/quran-surah-browser";
 import { EmptyState } from "@/app/components/empty-state";
 import { pageFrame } from "@/app/components/page-frame";
@@ -177,6 +178,7 @@ const browseReligionOf:Partial<Record<string,BrowseReligion["id"]>>={Jewish:"jud
 
 async function TraditionIndex({searchParams}: Pick<Params, "searchParams">) {
   const works=await listSectionTraditionWorks();
+  await countFeatureUse("browse");
   const browseReligions:BrowseReligion[]=[...bibleBrowseReligions];
   const quran=works.find(w=>w.slug==="quran"),mormon=works.find(w=>w.slug==="book-of-mormon-1920");
   const islam=expansionBrowseReligions[0],lds=expansionBrowseReligions[1];

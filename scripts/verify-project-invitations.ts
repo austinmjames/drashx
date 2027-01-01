@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import {decodeEmailOutbox,decodeInboundInvitations,decodeInvitationLinkState,decodeUsernameOutbox,parseInviteIdentity,parseInviteId,parseInviteRevision,safeInviteCount} from "../lib/project-invitations";
+import {decodeEmailOutbox,decodeInboundInvitations,decodeInvitationLinkState,decodeUsernameOutbox,decodeInviteProjects,parseInviteIdentity,parseInviteId,parseInviteRevision,safeInviteCount} from "../lib/project-invitations";
 import { inviteMailConfig, inviteMailPayload, parseMailReservation,sendProjectInviteEmail } from "../lib/project-invite-mail";
 assert.deepEqual(parseInviteIdentity("@Writer-01"),{kind:"username",value:"writer-01"});
 assert.deepEqual(parseInviteIdentity("Member-0123456789abcdef"),{kind:"username",value:"member-0123456789abcdef"});
@@ -37,3 +37,5 @@ async function main(){
  console.log("Invitation identity, role/inbox decoding, gated email transport, no real sends and unconfirmed fallback PASS");
 }
 void main().catch(error=>{console.error(error);process.exitCode=1;});
+
+assert.deepEqual(decodeInviteProjects([{slug:"a-b",title:"A"},{slug:"../x",title:"B"},{slug:"c",title:" "},null]),[{slug:"a-b",title:"A"}]);assert.deepEqual(decodeInviteProjects(null),[]);

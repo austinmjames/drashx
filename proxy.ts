@@ -5,6 +5,7 @@ import { loadAcceptanceGateForNavigation } from "./lib/legal-gate";
 import { needsDetailsPrompt, pathAfterProfilePrompt } from "./lib/profile";
 import { loadOwnProfile } from "./lib/profile-db";
 import { releaseFeedPath } from "./lib/release-rss";
+import { isWorkEmbedPath } from "./lib/public-work-embed";
 import { supabaseEnv } from "./lib/supabase/env";
 import { recoveryConfiguration } from "./lib/password-recovery-settings";
 import { isPublicResearchRead } from "./lib/verse-research";
@@ -55,6 +56,8 @@ export async function proxy(request: NextRequest) {
   if (/^\/projects\/[^/]+\/import\/?$/.test(request.nextUrl.pathname) && process.env.DRASHX_PROJECT_IMPORT_PREVIEW_ENABLED !== "1") {
     return new NextResponse("Not found", { status: 404, headers: { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" } });
   }
+  // Framed by other sites: the same page for everyone, with no session read or cookie set.
+  if (isWorkEmbedPath(request.nextUrl.pathname)) return NextResponse.next();
   if (request.nextUrl.pathname === releaseFeedPath) return NextResponse.next();
   const { url, key, configured } = supabaseEnv();
   if (!configured) return forwardNavigationPath(request);

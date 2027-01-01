@@ -1,9 +1,10 @@
 "use client";
 
 import {useEffect,useRef,useState} from "react";
-import {Copy,Share2,ExternalLink,RotateCcw,Download,Image as ImageIcon} from "lucide-react";
+import {Code,Copy,Share2,ExternalLink,RotateCcw,Download,Image as ImageIcon} from "lucide-react";
 import {accountSecondaryButtonClass,accountControlClass,accountButtonClass} from "./account-fields";
 import {composePublicWorkShare,isShareKind,nativePublicWorkShare,xPublicWorkShareUrl,type PublicShareData,type ShareKind,type ShareVerseChoice,type ShareVerseText} from "@/lib/public-work-sharing";
+import {workEmbedCode} from "@/lib/public-work-embed";
 import {isPublicWorkId} from "@/lib/public-work-publication";
 import {actionButtonClass} from "./action-button";
 import {ModalDialog} from "./modal-dialog";
@@ -47,6 +48,7 @@ export function PublishedWorkShareDialog({url,onClose,shareData,workKind}:{url:s
  const close=useRef<HTMLButtonElement>(null),link=useRef<HTMLInputElement>(null),draftRef=useRef<HTMLTextAreaElement>(null);
  const cardOperation=useRef<AbortController|null>(null);
  const [cardBusy,setCardBusy]=useState(false);
+ const [embedShown,setEmbedShown]=useState(false);
  const [nativeFailed,setNativeFailed]=useState(false);
  const [message,setMessage]=useState(""),[data,setData]=useState<PublicShareData|null>(null),[loading,setLoading]=useState(true);
  const [religion,setReligion]=useState(""),[includeProject,setIncludeProject]=useState(true),[text,setText]=useState("");
@@ -126,6 +128,11 @@ export function PublishedWorkShareDialog({url,onClose,shareData,workKind}:{url:s
   if(result==="fallback"){setNativeFailed(true);setMessage("Use Copy share text or open the social composer.");}
   else if(result==="shared")onClose();
  }
+ const embed=data?.kind==="commentary"&&shareId(data.url)?.route==="published-works"?workEmbedCode(data.url,data.title):null;
+ async function copyEmbed(){
+  if(!embed)return;
+  try{await navigator.clipboard.writeText(embed);setMessage("Embed code copied.");}catch{setEmbedShown(true);setMessage("Select and copy the embed code.");}
+ }
  const kind=data?.kind??initialKind??"commentary";
  const nativeAvailable=Boolean(data&&!nativeFailed&&typeof navigator!=="undefined"&&typeof navigator.share==="function");
  return <ModalDialog title={linkOnly?"Share "+kind+" by link":"Share public "+kind} initialFocus={close} onClose={onClose}
@@ -143,7 +150,8 @@ export function PublishedWorkShareDialog({url,onClose,shareData,workKind}:{url:s
     <label className="grid min-w-0 gap-1 text-sm">{linkLabel}<input ref={link} value={data.url} readOnly className={accountControlClass+" min-w-0"} onFocus={e=>e.currentTarget.select()}/></label>
     <div className="flex flex-wrap gap-2"><button type="button" disabled={cardBusy} aria-busy={cardBusy} className={accountButtonClass} onClick={()=>void staticCard("copy")}><ImageIcon aria-hidden="true" className="size-4"/> Copy image + link</button><button type="button" disabled={cardBusy} className={accountSecondaryButtonClass} onClick={()=>void staticCard("download")}><Download aria-hidden="true" className="size-4"/> Download card</button></div>
     <p className="text-xs text-fg-secondary">The card uses the approved copy, not your edited post. If only one format pastes, download the card and copy the link separately.</p>
-    <div className="flex flex-wrap gap-2">{nativeAvailable&&<button type="button" className={accountSecondaryButtonClass} disabled={cardBusy} onClick={()=>void share()}><Share2 aria-hidden="true" className="size-4"/> Share</button>}<button type="button" className={accountSecondaryButtonClass} disabled={cardBusy} onClick={()=>void copy(text+"\n\n"+data.url,draftRef.current,"Share text")}><Copy aria-hidden="true" className="size-4"/> Copy share text</button><button type="button" className={accountSecondaryButtonClass} disabled={cardBusy} onClick={()=>void copy(data.url,link.current,linkLabel)}><Copy aria-hidden="true" className="size-4"/> Copy link</button><a className={accountSecondaryButtonClass} href={xPublicWorkShareUrl(data,text)} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden="true" className="size-4"/> Share on X</a></div>
+    <div className="flex flex-wrap gap-2">{nativeAvailable&&<button type="button" className={accountSecondaryButtonClass} disabled={cardBusy} onClick={()=>void share()}><Share2 aria-hidden="true" className="size-4"/> Share</button>}<button type="button" className={accountSecondaryButtonClass} disabled={cardBusy} onClick={()=>void copy(text+"\n\n"+data.url,draftRef.current,"Share text")}><Copy aria-hidden="true" className="size-4"/> Copy share text</button><button type="button" className={accountSecondaryButtonClass} disabled={cardBusy} onClick={()=>void copy(data.url,link.current,linkLabel)}><Copy aria-hidden="true" className="size-4"/> Copy link</button>{embed&&<button type="button" className={accountSecondaryButtonClass} disabled={cardBusy} onClick={()=>void copyEmbed()}><Code aria-hidden="true" className="size-4"/> Copy embed code</button>}<a className={accountSecondaryButtonClass} href={xPublicWorkShareUrl(data,text)} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden="true" className="size-4"/> Share on X</a></div>
+    {embed&&embedShown&&<label className="grid min-w-0 gap-1 text-sm">Embed code<textarea readOnly value={embed} rows={4} dir="ltr" className={accountControlClass+" min-w-0"} onFocus={e=>e.currentTarget.select()}/></label>}
   </>}
   <p role="status" className="text-sm text-fg-secondary">{message}</p></div>
  </ModalDialog>;

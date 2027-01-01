@@ -214,9 +214,7 @@ async function saveDraft(form:FormData):Promise<never> {
     return fail(result.error.code==="23505"?"handle":"save");
   }
   refreshSavedProfile(previous?.handle,handle);
-  // The private daily selection changes with this profile preference.
   revalidatePath("/browse/[[...path]]","page");revalidatePath("/research/resources");
-  revalidatePath("/browse/verse-of-the-day");revalidatePath("/browse/verse-of-the-day/[date]","page");
   if(oneName.name_revision!==undefined||form.has("project_bio_present")||form.has("public_bio_present"))revalidatePath("/projects","layout");
   if(saveBadges&&!await saveBadges())redirect("/profile?error=badges");
   if(showCounts&&!await showCounts())redirect("/profile?error=counts");

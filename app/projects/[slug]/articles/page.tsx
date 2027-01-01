@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import { pageFrame } from "@/app/components/page-frame";
 import { pageTitleClass, PageHeader } from "@/app/components/page-header";
 import { PageLoading } from "@/app/components/page-loading";
@@ -8,7 +9,7 @@ import { FilePlus2, FileUp, Pencil } from "lucide-react";
 import { Suspense } from "react";
 import { StatusNotice } from "@/app/components/status-notice";
 import { PageBackChevron, pageBackControlClass, pageBackTitleRowClass } from "@/app/components/page-back-link";
-import { managerArticleId, articleScopeLabel, projectArticlesHref } from "@/lib/article-manager";
+import { articlePeers, managerArticleId, articleScopeLabel, projectArticlesHref } from "@/lib/article-manager";
 import { introFootnotes, type IntroNode } from "@/lib/chapter-intro-document";
 import { commentaryDocument } from "@/lib/commentary-document";
 import { ArticleFootnotes } from "../commentary/[book]/[chapter]/introductions/article-footnotes";
@@ -25,6 +26,7 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
   const query=await searchParams;
   const ctx=await managerContext(slug);
   const listing=await managerList(ctx);
+  await countFeatureUse("articles");
   const manager=projectArticlesHref(slug);
   const id=managerArticleId(query.article);
   const selected=listing?.articles.find(a=>a.id===id);
@@ -34,7 +36,7 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
   const doc=row?(row.body_doc??commentaryDocument(row.body) as IntroNode):null;
   const footnotes=row?introFootnotes(row.body_doc):[];
   const editor=selected&&listing?managerEditorHref(slug,selected,listing.books):null;
-  const peers=selected&&listing?listing.articles.filter(a=>a.scope===selected.scope&&a.book_id===selected.book_id&&a.chapter_id===selected.chapter_id&&a.section_id===selected.section_id):[];
+  const peers=selected&&listing?articlePeers(listing.articles,selected):[];
   const position=peers.findIndex(a=>a.id===selected?.id);
   const portions=selected&&ctx.canEdit?await ctx.supabase.from("sections").select("id,title").eq("kind","parashah").order("title").limit(100):null;
   const initialLocation=selected&&listing?{
@@ -51,7 +53,7 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
             {listing.articles.map(a=><li key={a.id}><PendingRouteLink href={projectArticlesHref(slug,a.id)} aria-current={a.id===id?"page":undefined} prefetch={false}
               className="grid min-h-12 min-w-0 gap-0.5 rounded-xl px-3 py-2 text-sm hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring aria-[current=page]:bg-md-secondary-container">
               <span className="wrap-anywhere font-medium">{a.title||"Untitled article"}</span>
-              <span className="wrap-anywhere text-xs text-fg-secondary">{articleScopeLabel(a,listing.books)}</span>
+              <span className="wrap-anywhere text-xs text-fg-secondary">{articleScopeLabel(a,listing.books)}{a.at_end&&" · End"}</span>
             </PendingRouteLink></li>)}
           </ul>}
         </section>
@@ -66,11 +68,11 @@ async function ArticleManager({params,searchParams}:{params:Promise<{slug:string
                 </div>
                 {ctx.canEdit&&<div className="flex flex-wrap gap-1 items-start">
                   {editor&&<PendingRouteLink href={editor} title="Edit article" className={actionButtonClass("primary")} aria-label="Edit article"><Pencil aria-hidden="true" className="size-4 shrink-0"/> Edit</PendingRouteLink>}
-                  <ArticleActions key={selected.id} slug={slug} id={selected.id} canUp={position>0} canDown={position>=0&&position<peers.length-1}
+                  <ArticleActions key={selected.id} slug={slug} id={selected.id} canUp={position>0} canDown={position>=0&&position<peers.length-1} atEnd={selected.at_end===undefined?undefined:!!selected.at_end}
                   location={initialLocation?{initial:initialLocation,books:publicBooks().map(book=>({slug:book.slug,title:book.title,chapters:[...book.chapters]})),portions:portions?.data??[]}:undefined}/>
                 </div>}
               </header>
-              <p className="mb-3 text-xs text-fg-secondary">{articleScopeLabel(selected,listing.books)}</p>
+              <p className="mb-3 text-xs text-fg-secondary">{articleScopeLabel(selected,listing.books)}{selected.at_end&&" · End"}</p>
               {detail?.error||!doc?<StatusNotice tone="warning">This article could not be previewed.</StatusNotice>:
                 <article className="min-w-0 space-y-3 leading-relaxed [overflow-wrap:anywhere]">
                   <ArticleProse node={doc} project={slug} notes/>

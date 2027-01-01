@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import { pageFrame } from "@/app/components/page-frame";
 import { noindexPublicMetadata } from "@/lib/public-page-metadata";
 import type { Metadata } from "next";
@@ -29,6 +30,7 @@ export default function Page(props: Props) {
 }
 async function Search({ searchParams }: Props) {
   const query = parseWordQuery(await searchParams), state = wordQueryState(query), account = await loadAccountShell(), naming = account.readerNaming;
+  await countFeatureUse("words");
   const books = publicBooks().filter(book => book.work === (query.language === "he" ? "tanakh" : "nt"));
   const name = (slug: string, title: string) => { const book = findCatalogBook(slug); return book ? readerBookName(naming, book.slug, book.title) : title; };
   const { after, ...identity } = query, key = JSON.stringify(identity);

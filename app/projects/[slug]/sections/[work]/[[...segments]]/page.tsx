@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import { pageFrame } from "@/app/components/page-frame";
 import { pageTitleClass } from "@/app/components/page-header";
 import {RememberProject} from "@/app/components/remember-project";
@@ -30,6 +31,7 @@ async function Content({params,searchParams}:Props){
  const page=parseSectionPage((await searchParams).page);if(!page)notFound();
  const result=await readSection(work,segments,page);
  if(result.kind!=="ok")notFound();
+ if(result.texts.length||result.childTexts)await countFeatureUse("editor");
  const data=result.node?await supabase.rpc("my_project_section_translation",{p_project:found.data.id,p_section:result.node.id}):null;
  const state=data&&!data.error?decodeSectionTranslation(data.data):null;
  const sourceAvailable=result.node?await sectionTranslationAvailable(result.node.id):false;

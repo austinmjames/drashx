@@ -138,12 +138,37 @@ do $$ begin
   end if;
 end $$;
 
+-- A reply to the leaver's note is in their notifications until they leave.
+do $$ begin
+  if not exists (select from jsonb_array_elements(public.my_notifications(null,null,false,false,null,null,null,null,50)->'items') n
+      where (n->>'project_id')::bigint = current_setting('drashx.p_main')::bigint) then
+    raise exception 'The fixture has no notification to lose';
+  end if;
+end $$;
+
 -- Leaving succeeds and reports only that the member left.
 do $$
 declare r jsonb;
 begin
   r := public.leave_project(current_setting('drashx.p_main')::bigint);
   if r <> '{"left": true}'::jsonb then raise exception 'Unexpected result: %', r; end if;
+end $$;
+
+-- Trying again after a lost answer is refused, changes nothing, and the former member can see they are out.
+do $$ begin
+  perform public.leave_project(current_setting('drashx.p_main')::bigint);
+  raise exception 'Left twice';
+exception when insufficient_privilege then
+  if sqlerrm <> 'not a project member' then raise; end if;
+end $$;
+do $$ begin
+  if exists (select from public.project_members where project_id = current_setting('drashx.p_main')::bigint and user_id = auth.uid()) then
+    raise exception 'A former member still reads a membership';
+  end if;
+  if exists (select from jsonb_array_elements(public.my_notifications(null,null,false,false,null,null,null,null,50)->'items') n
+      where (n->>'project_id')::bigint = current_setting('drashx.p_main')::bigint) then
+    raise exception 'A former member kept notifications from the project';
+  end if;
 end $$;
 
 -- Access is gone: the former member can no longer read the project.

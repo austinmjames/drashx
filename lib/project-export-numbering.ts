@@ -43,6 +43,7 @@ const englishLabel = (value: VerseAddress, bucket: number, suffix: string) => va
 export function groupEnglishExport(source: PrintChapter[], range?: ChapterRange): { chapters: PrintChapter[]; withheld: number } {
   const books = new Map<number, Map<number, PrintChapter>>();
   const bookIntroductions = new Map<number, NonNullable<PrintChapter["bookIntros"]>>();
+  const bookEndings = new Map<number, NonNullable<PrintChapter["endArticles"]>>();
   let withheld = 0;
   for (const chapter of source) {
     let groups = books.get(chapter.book.id);
@@ -91,10 +92,26 @@ export function groupEnglishExport(source: PrintChapter[], range?: ChapterRange)
       const group = bucket(titleAnchor);
       group.chapterIntros = [...(group.chapterIntros ?? []), ...chapterArticles];
     }
+    const last = [...used].sort((a,b) => b-a)[0];
+    for (const ending of chapter.endArticles ?? []) {
+      if (ending.scope === "book") {
+        bookEndings.set(chapter.book.id, [...(bookEndings.get(chapter.book.id) ?? []), ending]);
+        // An articles-only book can have no verse or introductory bucket at all.
+        if (!groups.size) bucket(range ? Math.min(range.end, Math.max(range.start, titleAnchor)) : titleAnchor);
+        continue;
+      }
+      // A canonical chapter may span multiple English chapters.
+      const target = last ?? titleAnchor;
+      if (!contains(range, target)) continue;
+      const group = bucket(target);
+      group.endArticles = [...(group.endArticles ?? []), ...(ending.scope === "chapter" ? [{...ending, title: `Chapter ${target}`}] : [ending])];
+    }
   }
   const chapters = [...books.values()].flatMap(groups => {
     const ordered = [...groups.values()].sort((a,b) => a.number-b.number);
     if (ordered[0]) ordered[0].bookIntros = bookIntroductions.get(ordered[0].book.id);
+    const closing = ordered.at(-1), endings = closing && bookEndings.get(closing.book.id);
+    if (closing && endings) closing.endArticles = [...(closing.endArticles ?? []), ...endings];
     return ordered;
   });
   return {chapters, withheld};

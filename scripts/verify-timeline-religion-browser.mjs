@@ -61,6 +61,15 @@ try{
   const answer=await asked;assert.equal(new URL(answer.url()).searchParams.get("collection"),scope,label);const slugs=(await answer.json()).passages.map(p=>p.slug);assert.equal(slugs.some(slug=>["matthew","mark","luke","john"].includes(slug)),newTestament,label);assert.equal(slugs.length>0,scope!=="quran",label);
   await page.getByRole("complementary",{name:"Research panel"}).getByRole("button",{name:"Filter research"}).waitFor();await context.close();console.log("reader, "+label+": related passages PASS");
  }
+ // On a phone, the Research tab leaves out what only another religion believes, until the reader asks for it.
+ {religion="Christianity";const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,serviceWorkers:"block"});await context.addCookies([{name:"sb-127-auth-token",value:session,url:base}]);
+  await context.route("**/*",r=>new URL(r.request().url()).origin===base?r.continue():r.abort());await context.addInitScript(()=>localStorage.setItem("drashx:reader-panel-tab","research"));
+  const page=await context.newPage();page.setDefaultTimeout(15000);await page.goto(base+"/read/genesis/1");await page.locator('[id="Gen.1.5-commentary-trigger"]').click();
+  const research=page.getByRole("dialog",{name:"Research"}),timeline=research.getByRole("region",{name:"Timeline"}),filter=research.getByRole("button",{name:/^Filter research/}),other=research.getByRole("switch",{name:"Include other religions"});
+  await research.getByRole("region",{name:"Related passages"}).waitFor();assert.equal(await timeline.count(),0,"another religion's beliefs are shown");
+  await filter.click();assert.equal(await other.isChecked(),false);await other.check();await timeline.getByText("Council in heaven").waitFor();await timeline.getByText(/Traditional date · Jewish/).waitFor();assert.equal(await filter.getAttribute("aria-label"),"Filter research, 1 on");
+  if(process.env.DRASHX_SHOTS)await page.screenshot({path:process.env.DRASHX_SHOTS+"/research-religion-390.png"});
+  await other.uncheck();await timeline.waitFor({state:"detached"});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);await context.close();console.log("phone Research keeps to the religion until asked PASS");}
  religion="Islam";
  // It is only a starting point: all religions stay one choice away.
  {const {context,page}=await chosen("Islamic");await page.getByRole("button",{name:"Clear filters"}).click();await page.keyboard.press("Escape");const lookup=page.getByRole("searchbox",{name:"Find an event or year"});await lookup.fill("Fall of Samaria");await lookup.press("Enter");await page.getByRole("heading",{name:"Fall of Samaria"}).first().waitFor();await context.close();console.log("the default can be cleared PASS");}

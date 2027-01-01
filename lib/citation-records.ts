@@ -1,5 +1,5 @@
 // Claude (#156): first slice of the citation manager, a pure typed citation-record validator
-// and normalizer for book, article and web sources. No picker, editor integration, lookups,
+// and normalizer for books, essays in books, articles and web sources. No picker, editor integration, lookups,
 // schema or storage.
 //
 // Normalization is lossless for text: single-line fields only get trimmed and whitespace runs
@@ -8,7 +8,7 @@
 // (ISBN hyphens and spaces). The stable id comes from a separate comparison key, so spacing,
 // case, Unicode form and direction marks never change it.
 
-export type CitationKind = "book" | "article" | "web";
+export type CitationKind = "book" | "chapter" | "article" | "web";
 
 export type CitationRecord = {
   id: string;
@@ -16,8 +16,10 @@ export type CitationRecord = {
   title: string;
   authors: string[];
   year?: number;
-  publisher?: string; place?: string; edition?: string; isbn?: string;          // book
-  containerTitle?: string; volume?: string; issue?: string; pages?: string; doi?: string; // article
+  editors?: string[]; translators?: string[];                                     // book, chapter
+  publisher?: string; place?: string; edition?: string; series?: string; isbn?: string; // book, chapter
+  containerTitle?: string; pages?: string; doi?: string;                         // chapter (the book it is in), article (the journal)
+  volume?: string; issue?: string;                                               // article
   url?: string; accessed?: string; siteName?: string;                            // web
   note?: string;
 };
@@ -31,18 +33,27 @@ export type CitationIssue = { index: number; code: CitationIssueCode; field?: Ci
 // Recommended fields a record lacks. Missing ones make a record incomplete, not invalid.
 export type CitationResult = { record: CitationRecord | null; issues: CitationIssue[]; missing: CitationField[]; complete: boolean };
 
+/** Whether people can choose essays, editors, translators, series and SBL. While false, saved data that already has them is still read, shown, edited, printed and kept whole, so going back to this version loses nothing. */
+export const NEWER_SOURCES_OFFERED: boolean = true;
+
 export const CITATION_LIMITS = { title: 500, text: 250, name: 200, authors: 50, url: 2048, note: 2000, records: 5000 } as const;
 
 const KIND_FIELDS: Record<CitationKind, readonly CitationField[]> = {
-  book: ["publisher", "place", "edition", "isbn"],
+  book: ["editors", "translators", "publisher", "place", "edition", "series", "isbn"],
+  chapter: ["containerTitle", "editors", "translators", "pages", "publisher", "place", "edition", "series", "isbn", "doi"],
   article: ["containerTitle", "volume", "issue", "pages", "doi"],
   web: ["url", "accessed", "siteName"],
 };
 const RECOMMENDED: Record<CitationKind, readonly CitationField[]> = {
   book: ["authors", "publisher", "year"],
+  chapter: ["authors", "containerTitle", "publisher", "year"],
   article: ["authors", "containerTitle", "year"],
   web: ["url", "accessed"],
 };
+// A book is complete with an editor or translator in place of an author.
+const lacks = (record: Partial<CitationRecord>, field: CitationField) => field === "authors"
+  ? !record.authors?.length && !(record.kind === "book" && (record.editors?.length || record.translators?.length))
+  : record[field as keyof CitationRecord] === undefined;
 const ALL_KIND_FIELDS = new Set<string>(Object.values(KIND_FIELDS).flat());
 
 const CONTROL_LINE = /[\u0000-\u001f\u007f-\u009f]/u;
@@ -93,7 +104,7 @@ export function normalizeCitation(raw: unknown, index = 0): CitationResult {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) { bad("invalid-record", "record"); return fail(); }
   const r = raw as Record<string, unknown>;
   const kind = r.kind;
-  if (kind !== "book" && kind !== "article" && kind !== "web") { bad("invalid-kind", "kind"); return fail(); }
+  if (kind !== "book" && kind !== "chapter" && kind !== "article" && kind !== "web") { bad("invalid-kind", "kind"); return fail(); }
 
   // Single-line text. Blank optional values are absent.
   const line = (field: CitationField, max: number, required = false): string | undefined => {
@@ -109,21 +120,22 @@ export function normalizeCitation(raw: unknown, index = 0): CitationResult {
 
   const title = line("title", CITATION_LIMITS.title, true);
 
-  // Authors: names are kept as written (no splitting, inversion or case changes).
-  const authors: string[] = [];
-  if (r.authors !== undefined && r.authors !== null) {
-    if (!Array.isArray(r.authors)) bad("invalid-value", "authors");
-    else {
-      if (r.authors.length > CITATION_LIMITS.authors) bad("too-many-authors", "authors");
-      else for (const name of r.authors) {
-        if (typeof name !== "string") { bad("invalid-value", "authors"); break; }
-        if (CONTROL_LINE.test(name.replace(/\s/gu, " "))) { bad("control-characters", "authors"); break; }
-        const text = collapse(name);
-        if (text.length > CITATION_LIMITS.name) { bad("too-long", "authors"); break; }
-        if (text) authors.push(text);
-      }
+  // Names are kept as written (no splitting, inversion or case changes).
+  const people = (field: "authors" | "editors" | "translators"): string[] => {
+    const value = r[field], names: string[] = [];
+    if (value === undefined || value === null) return names;
+    if (!Array.isArray(value)) { bad("invalid-value", field); return names; }
+    if (value.length > CITATION_LIMITS.authors) { bad("too-many-authors", field); return names; }
+    for (const name of value) {
+      if (typeof name !== "string") { bad("invalid-value", field); break; }
+      if (CONTROL_LINE.test(name.replace(/\s/gu, " "))) { bad("control-characters", field); break; }
+      const text = collapse(name);
+      if (text.length > CITATION_LIMITS.name) { bad("too-long", field); break; }
+      if (text) names.push(text);
     }
-  }
+    return names;
+  };
+  const authors = people("authors");
 
   let year: number | undefined;
   if (r.year !== undefined && r.year !== null && r.year !== "") {
@@ -133,10 +145,12 @@ export function normalizeCitation(raw: unknown, index = 0): CitationResult {
 
   // Fields that belong to another kind are an error, never silently kept.
   for (const field of ALL_KIND_FIELDS) {
-    if (!KIND_FIELDS[kind].includes(field as CitationField) && r[field] !== undefined && r[field] !== null && r[field] !== "") bad("field-not-for-kind", field as CitationField);
+    if (!KIND_FIELDS[kind].includes(field as CitationField) && r[field] !== undefined && r[field] !== null && r[field] !== "" && !(Array.isArray(r[field]) && !(r[field] as unknown[]).length)) bad("field-not-for-kind", field as CitationField);
   }
   const values: Partial<Record<CitationField, string>> = {};
+  const helpers: Partial<Pick<CitationRecord, "editors" | "translators">> = {};
   for (const field of KIND_FIELDS[kind]) {
+    if (field === "editors" || field === "translators") { const names = people(field); if (names.length) helpers[field] = names; continue; }
     const text = line(field, field === "url" ? CITATION_LIMITS.url : CITATION_LIMITS.text);
     if (text === undefined) continue;
     if (field === "isbn") { const digits = isbn(text); if (digits) values.isbn = digits; else bad("invalid-isbn", "isbn"); }
@@ -154,19 +168,45 @@ export function normalizeCitation(raw: unknown, index = 0): CitationResult {
   }
   if (issues.length || title === undefined) return fail();
 
-  // Identity: kind, title, first author, year and the strongest identifier available.
+  // Identity: kind, title, first author (or a book's first editor), year and the strongest identifier available.
   const identifier = values.isbn ?? values.doi ?? values.url ?? "";
-  const key = [kind, comparable(title), authors[0] ? comparable(authors[0]) : "", year ?? "", comparable(identifier)].join("\u0000");
-  const assembled: Partial<CitationRecord> = { id: `cite-${hash53(key)}`, kind, title, authors, ...(year !== undefined ? { year } : {}), ...(values as Partial<CitationRecord>), ...(note !== undefined ? { note } : {}) };
+  const first = authors[0] ?? (kind === "book" ? helpers.editors?.[0] ?? helpers.translators?.[0] : undefined);
+  const key = [kind, comparable(title), first ? comparable(first) : "", year ?? "", comparable(identifier)].join("\u0000");
+  const assembled: Partial<CitationRecord> = { id: `cite-${hash53(key)}`, kind, title, authors, ...(year !== undefined ? { year } : {}), ...helpers, ...(values as Partial<CitationRecord>), ...(note !== undefined ? { note } : {}) };
   // Keys are assembled in a fixed order (id, kind, title, authors, year, kind fields, note).
   const record = assembled as CitationRecord;
-  const missing = RECOMMENDED[kind].filter(field => field === "authors" ? !authors.length : field === "year" ? year === undefined : values[field] === undefined);
+  const missing = missingCitationFields(record);
   return { record, issues, missing, complete: missing.length === 0 };
 }
 
 // Recommended fields an already-normalized record lacks, using the same rule as the validator.
 export function missingCitationFields(record: CitationRecord): CitationField[] {
-  return RECOMMENDED[record.kind].filter(field => field === "authors" ? !record.authors.length : record[field as keyof CitationRecord] === undefined);
+  return RECOMMENDED[record.kind].filter(field => lacks(record, field));
+}
+
+/** The same data whatever order its keys are in, since the database does not keep theirs. */
+const canonical = (value: unknown): string => JSON.stringify(value, (_, item) => item && typeof item === "object" && !Array.isArray(item) ? Object.fromEntries(Object.entries(item).sort(([a], [b]) => (a < b ? -1 : 1))) : item);
+
+/** Splits a stored list into the sources this version would save back exactly as they are, and the rest, as stored. Every save is normalized, so a stored source that normalizing would change (its id, a field, a value or how a value is written) came from elsewhere. It is held back whole instead of being rewritten. */
+export function readStoredCitations(input: readonly unknown[]): { records: CitationRecord[]; held: unknown[] } {
+  const records: CitationRecord[] = [], held: unknown[] = [], seen = new Set<string>();
+  for (const raw of input) {
+    const { record } = normalizeCitation(raw);
+    if (record && !seen.has(record.id) && canonical(record) === canonical(raw)) { seen.add(record.id); records.push(record); }
+    else held.push(raw);
+  }
+  return { records, held };
+}
+/** What to call held sources when telling someone about them. */
+export const heldSourceNames = (held: readonly unknown[]) => held.map(raw => {
+  const title = (raw as { title?: unknown } | null)?.title, text = typeof title === "string" ? collapse(title.replace(/\p{Cc}/gu, " ")) : "";
+  return text.length > 80 ? text.slice(0, 79).trimEnd() + "…" : text || "Untitled source";
+});
+
+/** Who a source is filed under: its authors, or for a book without one its editors, then its translators. */
+export function leadNames(source: CitationRecord): { names: string[]; role?: "editor" | "translator" } {
+  if (source.authors.length || source.kind !== "book") return { names: source.authors };
+  return source.editors?.length ? { names: source.editors, role: "editor" } : source.translators?.length ? { names: source.translators, role: "translator" } : { names: [] };
 }
 
 export function normalizeCitations(input: unknown): { records: CitationRecord[]; issues: CitationIssue[]; incomplete: { id: string; missing: CitationField[] }[] } {

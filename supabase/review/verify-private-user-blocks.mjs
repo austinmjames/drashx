@@ -14,7 +14,8 @@ const comment=(id,note,body,parent=null,mentions=[])=>actor(id,()=>first("insert
 const note=(id,article,body,parent=null,targets=[])=>actor(id,()=>first("insert into public.chapter_intro_notes(article_id,body,parent_id,mention_targets) values($1,$2,$3,$4::jsonb) returning id",[article,body,parent,JSON.stringify(targets)]));
 const block=(id,target,on=true)=>actor(id,()=>first("select public.set_profile_block($1,$2) blocked",[names.get(target),on]));
 const state=(id,target)=>actor(id,()=>first("select public.profile_block_state($1) blocked",[names.get(target)]));
-const activity=(id,p)=>actor(id,()=>q("select * from public.review_activity_page('activity',$1)",[p]));
+const activity=async(id,p)=>(await actor(id,()=>first("select public.my_notifications($1,null,false,false,null,null,null,null,50) as list",[p]))).list.items.filter(row=>row.reply_id);
+const open=(id,reply)=>actor(id,async()=>(await first("select public.open_my_notification($1) as opened",[`article:${reply}`])).opened);
 try{
  await db.exec(await readFile("supabase/tests/auth_stub.sql","utf8"));
  for(const f of (await readdir("supabase/migrations")).filter(x=>x.endsWith(".sql")).sort())await db.exec(await readFile("supabase/migrations/"+f,"utf8"));
@@ -52,8 +53,8 @@ try{
  const editorArticleRoot=await note(editor,a.id,"Editor note");
  const oldArticle=await note(editor,a.id,target(owner).label+" old article reply",ownerArticleRoot.id,[target(owner)]);
  const invite=await actor(owner,()=>first("insert into public.project_invites(project_id,email,invited_by,role) values($1,$2,$3,'editor') returning token",[other.id,email(editor),owner]));
- assert((await activity(owner,p.id)).some(r=>r.reply_id===oldArticle.id&&r.source_kind==="article"));
- assert((await activity(owner,p.id)).some(r=>r.reply_id===oldReply.id&&r.source_kind==="commentary"));
+ assert((await activity(owner,p.id)).some(r=>r.reply_id===oldArticle.id&&r.kind==="article"));
+ assert((await activity(owner,p.id)).some(r=>r.reply_id===oldReply.id&&r.kind==="commentary"));
 
  await q("update private.user_block_controls set enabled=true");
  assert.equal((await block(owner,owner)).blocked,null);
@@ -92,10 +93,9 @@ try{
  const third=await note(consultant,a.id,"Third party reply",ownerArticleRoot.id);
  assert(third.id);
  const nestedThird=await comment(editor,cOwner.id,"Allowed reply to other member",allowed.id);assert(nestedThird.id);
- assert(!(await activity(owner,p.id)).some(r=>r.reply_author_id===editor),"blocked historical and indirect activity hidden");
- assert(!(await actor(owner,()=>q("select * from public.personal_review_page('all',$1)",[p.id]))).some(r=>r.reply_author_id===editor),"legacy queue also blocked");
+ assert(!(await activity(owner,p.id)).some(r=>r.author_id===editor),"blocked historical and indirect activity hidden");
  assert.equal((await actor(owner,()=>first("select public.mark_review_reply_read($1) marked",[oldReply.id]))).marked,false);
- assert.equal((await actor(owner,()=>q("select * from public.open_review_activity('article',$1,$2)",[oldArticle.id,p.id]))).length,0);
+ assert.equal(await open(owner,oldArticle.id),null);
  assert.equal((await actor(editor,()=>q("select * from public.project_invites where token=$1",[invite.token]))).length,0);
  await assert.rejects(actor(editor,()=>q("select public.accept_project_invite($1)",[invite.token])),/invite not found/);
  assert.equal((await actor(editor,()=>first("select public.accept_my_invites() accepted"))).accepted,0);

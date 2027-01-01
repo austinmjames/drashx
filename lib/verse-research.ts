@@ -12,14 +12,14 @@ export const passageSources = {
   quotation: { label: "World English Bible notes (public domain)", url: "https://ebible.org/web/" },
   parallel: { label: "Robertson’s harmony, 1922 (public domain in U.S.)", url: "https://www.gutenberg.org/ebooks/36264" },
 } as const;
-/** `collection` limits the related passages. The answer depends on the address only, so it can be cached for everyone. */
+/** `collection` limits the events and the related passages to one religion. The answer depends on the address only, so it can be cached for everyone. */
 export const verseResearchHref = (book: string, chapter: number, verse: number, collection?: string) => `/api/research/verse?book=${encodeURIComponent(book)}&chapter=${chapter}&verse=${verse}${collection ? `&collection=${collection}` : ""}`;
 /** A chapter's places with a point on the map, in the order they are first named (AUS-298). */
 export type ChapterPlaces = { places: { id: string; name: string; description: string | null; verses: number[]; points: { modernId: string; name: string; longitude: number; latitude: number }[] }[] };
 /** Part of the timeline in date order; `earlier` and `later` say whether more follows on that side. */
 export type EventsAround = { earlier: boolean; later: boolean; events: { id: string; title: string; date: string; basis: string; text: string; refs: string[]; sources: { label: string; url: string }[] }[] };
 export const chapterPlacesHref = (book: string, chapter: number) => `/api/research/places?book=${encodeURIComponent(book)}&chapter=${chapter}`;
-export const eventsAroundHref = (id: string, side: "both" | "before" | "after" = "both") => `/api/research/events?event=${encodeURIComponent(id)}${side === "both" ? "" : `&side=${side}`}`;
+export const eventsAroundHref = (id: string, side: "both" | "before" | "after" = "both", collection?: string) => `/api/research/events?event=${encodeURIComponent(id)}${side === "both" ? "" : `&side=${side}`}${collection ? `&collection=${collection}` : ""}`;
 
 /** Only these exact account-independent read endpoints may skip auth refresh.
  * Never bypass server actions, other APIs, POST, or path prefix lookalikes. */

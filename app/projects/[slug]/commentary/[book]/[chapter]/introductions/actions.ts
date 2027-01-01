@@ -51,7 +51,7 @@ export async function saveIntro(route: CommentaryRoute, existing: number | null,
   const values = { title, body: parsed.body, body_doc: parsed.document };
   const listing=existing?null:await introList(ctx.supabase,ctx.project.id,tabs);
   if(listing?.error)return {error:"Article order could not be read."};
-  const order=(listing?.data??[]).filter(a=>a.scope===scope.kind && a.book_id===scope.book_id && a.chapter_id===scope.chapter_id && a.section_id===scope.section_id);
+  const order=(listing?.data??[]).filter(a=>!a.at_end && a.scope===scope.kind && a.book_id===scope.book_id && a.chapter_id===scope.chapter_id && a.section_id===scope.section_id);
   const position=(order.at(-1)?.position??-1)+1;
   const write = (withVisibility: boolean) => {
     const saved = withVisibility ? { ...values, hide_title: hideTitle } : values;
@@ -138,6 +138,16 @@ export async function moveIntro(route:CommentaryRoute,id:number,delta:-1|1|null,
   return {};
 }
 
+
+/** Puts an article before or after its project, book, chapter or portion (#220). */
+export async function placeIntro(route:CommentaryRoute,id:number,atEnd:boolean) {
+  const ctx=await commentaryContext(route);
+  if(!ctx.canEdit || !(await getIntro(ctx,id)))return {error:"Only project editors can move articles."};
+  const result=await ctx.supabase.rpc("place_intro_article",{p_id:id,p_at_end:atEnd===true});
+  if(result.error||result.data!==true)return {error:"The article could not be moved."};
+  revalidatePath(commentaryHref(route));revalidatePath(projectArticlesHref(route.slug));
+  return {};
+}
 
 export async function saveManagerIntro(route:CommentaryRoute,existing:number|null,key:string,input:FormData) {
   const result=await saveIntro(route,existing,key,input);

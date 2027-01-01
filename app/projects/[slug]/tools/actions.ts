@@ -2,7 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { currentUser } from "@/lib/supabase/server";
 import { normalizeStudioDocument, studioFootnotes } from "@/lib/studio-document";
-import { normalizeDocument, type DocumentKind } from "@/lib/project-tools";
+import { DOCUMENT_ITEM_LIMIT, normalizeDocument, type DocumentKind } from "@/lib/project-tools";
 import type { CitationRecord } from "@/lib/citation-records";
 import { listEntryRevisions, listRevisions, listVerseReviews, projectToolsAvailable, readProjectDocument, type ChapterReview, type RevisionItem, type VerseReview, type VerseReviews } from "@/lib/project-tools-server";
 import { revisionChanges, type EntryContent, type RevisionChanges } from "@/lib/revision-changes";
@@ -18,14 +18,24 @@ async function session(project: unknown) {
 }
 const unavailable = "Project tools are not available. Reload the page and try again.";
 
+const changed = "Someone else changed this list. Copy your changes, then reload the page.";
 export async function saveDocument(project: number, kind: DocumentKind, key: string, revision: number, body: unknown): Promise<{ revision?: number; body?: unknown[]; error?: string }> {
   if (!KINDS.includes(kind) || typeof key !== "string" || key.length > 40 || !revisionOk(revision)) return { error: "These changes could not be read." };
   const checked = normalizeDocument(kind, body);
   if (checked.problem) return { error: checked.problem };
   const ctx = await session(project);
   if (!ctx) return { error: unavailable };
-  const { data, error } = await ctx.supabase.rpc("save_project_document", { p_project: project, p_kind: kind, p_key: key, p_revision: revision, p_body: checked.body });
-  if (error?.code === "40001") return { error: "Someone else changed this list. Copy your changes, then reload the page." };
+  let stored = checked.body;
+  if (kind === "sources" && revision > 0) {
+    // Sources this version cannot read go back exactly as they were. The revision ties them to the list being replaced.
+    const now = await readProjectDocument(ctx.supabase, project, "sources", key);
+    if (!now) return { error: "Your changes were not saved. Try again." };
+    if (now.revision !== revision) return { error: changed };
+    stored = [...checked.body, ...now.held ?? []];
+    if (stored.length > DOCUMENT_ITEM_LIMIT.sources) return { error: `Keep this list to ${DOCUMENT_ITEM_LIMIT.sources.toLocaleString("en")} entries.` };
+  }
+  const { data, error } = await ctx.supabase.rpc("save_project_document", { p_project: project, p_kind: kind, p_key: key, p_revision: revision, p_body: stored });
+  if (error?.code === "40001") return { error: changed };
   if (error?.code === "42501") return { error: "Only project editors can make changes." };
   if (error?.code === "22023") return { error: "This list is too large to save. Shorten some notes and try again." };
   if (error || typeof data !== "number") return { error: "Your changes were not saved. Try again." };

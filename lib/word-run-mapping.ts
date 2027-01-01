@@ -26,7 +26,7 @@ export type WordRun =
   | { image: { id: number; widthEmu: number; heightEmu: number; alt: string } }
   | { text: string; bold?: true; italic?: true; underline?: true; rtl?: true; lang?: "he" | "grc" };
 
-export type WordParagraphStyle = "Heading1" | "Heading2" | "Normal" | "Quote" | "ScriptureQuote" | "BodyText";
+export type WordParagraphStyle = "Heading1" | "Heading2" | "Normal" | "Quote" | "ScriptureQuote" | "BodyText" | "Bibliography";
 // `id` tells separate lists apart (numbering restarts per list); `continued` marks a later
 // paragraph of the same list item, which must not get its own bullet or number.
 export type WordList = { id: number; kind: "bullet" | "number"; level: number; start?: number; format?: "decimal" | "lowerLetter" | "upperLetter"; continued?: true };
@@ -37,6 +37,8 @@ export type WordParagraph = {
   // Set on a section's title paragraph so a writer can start that section on a new page.
   startsSection?: true;
   list?: WordList;
+  // A second-level line of the contents page or an index.
+  indented?: true;
   // Paragraphs of one table follow each other, row by row. Every cell has at least one.
   cell?: { table: number; row: number; column: number; columns: number; heading: boolean; rtl: boolean };
   runs: WordRun[];
