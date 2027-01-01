@@ -11,7 +11,7 @@ export type WordListInstance = { numId: number; kind: WordList["kind"]; level: n
 export type WordDocumentXml = { xml: string; lists: WordListInstance[]; droppedCharacters: number };
 
 export const WORD_NAMESPACE = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
-const STYLES = { Heading1: "Heading1", Heading2: "Heading2", Quote: "Quote", ScriptureQuote: "ScriptureQuote", BodyText: "BodyText", Normal: null } as const;
+const STYLES = { Heading1: "Heading1", Heading2: "Heading2", Quote: "Quote", ScriptureQuote: "ScriptureQuote", BodyText: "BodyText", Bibliography: "Bibliography", Normal: null } as const;
 // Characters XML 1.0 cannot carry at all, even escaped: most controls, lone surrogates, U+FFFE/F.
 const ILLEGAL = /[^\t\n\r\u0020-\ud7ff\ue000-\ufffd\u{10000}-\u{10ffff}]/gu;
 const ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" };

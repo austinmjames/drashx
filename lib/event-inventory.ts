@@ -15,7 +15,7 @@ export type InventoryEvent = { id: string; tradition: (typeof EVENT_TRADITIONS)[
   /** The same event as others date it. */ differs?: string[] };
 /** Longer texts for events listed elsewhere, each with the verses or the words of a book that say so. */
 export type EventDetails = Record<string, { text: string; refs: string[]; evidence?: { source: string; text: string }[] }>;
-export type EventInventory = { sources: Record<string, { title: string; author: string; year: number; url: string; license: string; standpoint: string }>; events: InventoryEvent[] };
+export type EventInventory = { /** The edition the quoted verses come from, where a text has more than one. */ scripture?: string; sources: Record<string, { title: string; author: string; year: number; url: string; license: string; standpoint: string }>; events: InventoryEvent[] };
 
 /** A year of the Hebrew count runs from one autumn to the next. Creation is year 0, the start of the count. */
 export const commonYears = (hebrew: number): [number, number] => hebrew ? [hebrew < 3762 ? hebrew - 3762 : hebrew - 3761, hebrew < 3761 ? hebrew - 3761 : hebrew - 3760] : [-3761, -3761];
@@ -30,9 +30,10 @@ export function eventDetailIssues(details: EventDetails, known: ReadonlySet<stri
 }
 const filled = (value: unknown): value is string => typeof value === "string" && value.trim() !== "" && value.length <= 400;
 const year = (value: unknown) => Number.isInteger(value) && value !== 0;
-export function eventInventoryIssues({ sources, events }: EventInventory, verse: (osis: string) => string | undefined, others: readonly { id: string; startYear?: number | null; hebrewYear?: number }[] = []): string[] {
+export function eventInventoryIssues({ scripture, sources, events }: EventInventory, verse: (osis: string) => string | undefined, others: readonly { id: string; startYear?: number | null; hebrewYear?: number }[] = []): string[] {
   const issues: string[] = [], seen = new Set<string>();
   const byId = new Map([...others, ...events].map(event => [event.id, event]));
+  if (scripture !== undefined && !filled(scripture)) issues.push("unnamed scripture edition");
   for (const [id, source] of Object.entries(sources)) if (![source.title, source.author, source.license, source.standpoint].every(filled) || !source.url.startsWith("https://") || !year(source.year)) issues.push(`${id}: incomplete source`);
   for (const event of events) {
     const say = (text: string) => issues.push(`${event.id}: ${text}`);
