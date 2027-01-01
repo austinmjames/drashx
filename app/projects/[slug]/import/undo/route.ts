@@ -1,8 +1,9 @@
+import { sameOrigin } from "@/lib/same-origin";
 import { currentUser } from "@/lib/supabase/server";
 const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"private, no-store"}});
 export async function POST(request:Request,{params}:{params:Promise<{slug:string}>}){
  if(process.env.DRASHX_PROJECT_IMPORT_COMMIT_ENABLED!=="1")return reply({error:"Undo unavailable."},404);
- const origin=request.headers.get("origin");if(origin&&origin!==new URL(request.url).origin)return reply({error:"Undo unavailable."},403);
+ if(!sameOrigin(request))return reply({error:"Undo unavailable."},403);
  const {slug}=await params,batch=request.headers.get("x-import-batch");
  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||!batch||!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(batch))return reply({error:"Undo unavailable."},400);
  const {supabase,user}=await currentUser();if(!supabase||!user)return reply({error:"Sign in to undo."},401);

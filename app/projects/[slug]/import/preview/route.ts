@@ -1,3 +1,4 @@
+import { sameOrigin } from "@/lib/same-origin";
 import { currentUser } from "@/lib/supabase/server";
 import { loadProjectMembership } from "@/lib/project-membership";
 import { loadImportPro } from "@/lib/project-import-pro";
@@ -7,8 +8,8 @@ import { buildImportReview,readLimitedCsv } from "@/lib/project-import-review-se
 const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"private, no-store"}});
 export async function POST(request:Request,{params}:{params:Promise<{slug:string}>}){
  if(process.env.DRASHX_PROJECT_IMPORT_PREVIEW_ENABLED!=="1")return reply({error:"Import preview is unavailable."},404);
- const url=new URL(request.url),origin=request.headers.get("origin");
- if(origin&&origin!==url.origin)return reply({error:"Import preview is unavailable."},403);
+ const url=new URL(request.url);
+ if(!sameOrigin(request))return reply({error:"Import preview is unavailable."},403);
  const {slug}=await params;
  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug))return reply({error:"Project unavailable."},404);
  const {supabase,user}=await currentUser();if(!supabase||!user)return reply({error:"Sign in to preview an import."},401);
