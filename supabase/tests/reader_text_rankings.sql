@@ -1,5 +1,19 @@
 -- #60: a reading order belongs to one reader, and to a project only while they can read it.
 begin;
+-- Anonymous and ordinary signed-in callers cannot enumerate or advance the
+-- identity sequence; the database definer can still allocate IDs on saves.
+-- The service role is not an app-facing ranking mutation endpoint.
+do $$begin
+ if has_function_privilege('anon','public.save_my_text_ranking(bigint,text,text,text[],bigint)','EXECUTE')
+ or has_function_privilege('service_role','public.save_my_text_ranking(bigint,text,text,text[],bigint)','EXECUTE')
+ or not has_function_privilege('authenticated','public.save_my_text_ranking(bigint,text,text,text[],bigint)','EXECUTE') then
+  raise exception 'Reader ranking function grants differ from the authenticated-only interface';
+ end if;
+ if has_sequence_privilege('anon','public.reader_text_rankings_id_seq','USAGE,SELECT,UPDATE')
+ or has_sequence_privilege('authenticated','public.reader_text_rankings_id_seq','USAGE,SELECT,UPDATE') then
+  raise exception 'Reader ranking identity sequence exposed to ordinary callers';
+ end if;
+end$$;
 insert into public.projects(slug,title,owner_id) values('rank-one','Ranks','22222222-2222-4222-8222-222222222222'),('rank-two','Other','11111111-1111-4111-8111-111111111111');
 insert into public.project_members(project_id,user_id,role) select id,'44444444-4444-4444-8444-444444444444','viewer' from public.projects where slug='rank-one';
 select set_config('r.one',(select id::text from public.projects where slug='rank-one'),true),set_config('r.two',(select id::text from public.projects where slug='rank-two'),true);
@@ -38,7 +52,11 @@ select set_config('request.jwt.claim.sub','44444444-4444-4444-8444-444444444444'
 set local role authenticated;
 do $$begin if (select count(*) from public.reader_text_rankings)<>2 then raise exception 'A former member still reads the project order';end if;end$$;
 select pg_temp.refused(format('select public.save_my_text_ranking(%s,''tanakh'',''translation'',''{luther-1912}'',1)',current_setting('r.one')));
+select pg_temp.refused('select nextval(''public.reader_text_rankings_id_seq'')');
+reset role; set local role service_role;
+select pg_temp.refused('select public.save_my_text_ranking(null,''tanakh'',''translation'',''{asv}'',0)');
 reset role; set local role anon;
+select pg_temp.refused('select nextval(''public.reader_text_rankings_id_seq'')');
 select pg_temp.refused('select * from public.reader_text_rankings');
 select pg_temp.refused('select public.save_my_text_ranking(null,''tanakh'',''translation'',''{asv}'',0)');
 rollback;

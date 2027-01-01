@@ -26,6 +26,8 @@ fi
 for migration in "$ROOT"/supabase/migrations/*.sql; do
   # AUS-300: notes written before notebooks had a table must all come through the change.
   case "$migration" in *_notebook_containers.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/notebook_containers_before.sql" ;; *_article_end_placement.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/article_end_placement_before.sql" ;; esac
+  # Reproduce the exact hosted default grants before testing the additive repair.
+  case "$migration" in *_reader_text_ranking_grant_hardening.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/reader_text_ranking_grants_before.sql" ;; esac
   "${PSQL[@]}" -d "$DB" -f - < "$migration"
   case "$migration" in *_notebook_containers.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/notebook_containers_after.sql" ;; *_article_end_placement.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/article_end_placement_after.sql" ;; esac
 done
