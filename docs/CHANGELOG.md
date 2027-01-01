@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Voluntary feedback and reviews (off)
+AUS-278: Settings → Help → Send feedback takes one to five stars, an optional comment and what it is about. It is private unless the person ticks an empty box and types a display name; every save asks again. They can change it, stop sharing or erase it, also while feedback is closed. After a saved commentary or a finished export, a small card asks at most once in 45 days, with "Don’t ask again"; the time is kept on the device only and it never appears on page load or while writing. Admin → Feedback lists everything by date, account type and subject, and approves, hides with a reason or pins up to four. The homepage and /reviews show approved reviews only once there are five, and stay out of search results and structured data. Needs `20270101031100_voluntary_feedback.sql`, then `DRASHX_FEEDBACK_ENABLED=1` and `DRASHX_PUBLIC_REVIEWS_ENABLED=1` and both database switches; all are off. Pro 2.0; not run on staging.
+
 ### Keep word-card references focused on desktop (#351)
 Changing the book filter no longer switches the active word when a shorter result exposes scripture underneath the pointer. Explicit clicks, keyboard navigation, hover-only lookup and dismissal remain available. No database migration.
 

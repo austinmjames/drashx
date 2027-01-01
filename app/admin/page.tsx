@@ -19,10 +19,14 @@ import { AdminOverviewPanel } from "./overview";
 import { decodeInternalAccounts } from "@/lib/admin-internal-accounts";
 import {decodeWaitlistReport} from "@/lib/pro-waitlist";
 import {ProWaitlistSummary} from "./pro-waitlist-summary";
+import {feedbackEnabled} from "@/lib/feedback-server";
+import {decodeAdminFeedback,FEEDBACK_ADMIN_PAGE,feedbackSurfaces} from "@/lib/voluntary-feedback";
+import {FeedbackPanel} from "./feedback-panel";
+import type {FeedbackFilter} from "./feedback-filters";
 import { readFeatureAnalytics } from "@/lib/admin-analytics-server";
 
 export const metadata: Metadata = { title: "Admin · DrashX", robots: { index: false, follow: false } };
-type Props = { searchParams: Promise<{ tab?:string; show?: string; before?: string; from?:string; to?:string; period?:string; cohort?:string }> };
+type Props = { searchParams: Promise<{ tab?:string; show?: string; before?: string; from?:string; to?:string; period?:string; cohort?:string; surface?:string }> };
 const link = `${segmentClass} px-3 sm:px-5`;
 
 function Person({ person }: { person: MessagePerson }) {
@@ -34,15 +38,23 @@ async function Content({ searchParams }: Props) {
   const access = await readAdminAccess();
   if (!access) notFound();
   const vip=query.tab==="vip"||query.show==="vip";
-  const reportsTab=!vip&&(query.tab==="reports"||query.show==="closed"||query.show==="open"||query.before!==undefined);
-  const tabs=<nav aria-label="Admin sections" className={`${segmentTrackClass} flex w-fit max-w-full`}>
-    <Link prefetch={false} href="/admin" aria-current={!reportsTab&&!vip?"page":undefined} className={link}>Overview</Link>
+  const feedbackTab=feedbackEnabled()&&query.tab==="feedback";
+  const reportsTab=!vip&&!feedbackTab&&(query.tab==="reports"||query.show==="closed"||query.show==="open"||query.before!==undefined);
+  const tabs=<nav aria-label="Admin sections" className={`${segmentTrackClass} w-fit max-w-full`}><div className="flex overflow-x-auto [scrollbar-width:none] *:shrink-0">
+    <Link prefetch={false} href="/admin" aria-current={!reportsTab&&!vip&&!feedbackTab?"page":undefined} className={link}>Overview</Link>
     <Link prefetch={false} href="/admin?tab=reports" aria-current={reportsTab?"page":undefined} className={link}>Message reports{access.openReports>0&&` · ${access.openReports}`}</Link>
     <Link prefetch={false} href="/admin?show=vip" aria-current={vip?"page":undefined} className={link}>VIP</Link>
-  </nav>;
+    {feedbackEnabled()&&<Link prefetch={false} href="/admin?tab=feedback" aria-current={feedbackTab?"page":undefined} className={link}>Feedback</Link>}
+  </div></nav>;
   if(vip){
     const result=await supabase.rpc("admin_vip_accounts"),people=result.error?null:decodeVipAccounts(result.data);
     return <main className={pageFrame()}><PageHeader title="Admin" back={{href:"/settings",label:"Back to Settings"}}/>{tabs}<h2 className="sr-only">VIP accounts</h2>{people?<VipAccounts people={people}/>:<StatusNotice tone="error" retry>VIP accounts could not be loaded.</StatusNotice>}</main>;
+  }
+  if(feedbackTab){
+    const range=adminRange({period:query.period}),filter:FeedbackFilter={period:String(range.preset??30) as FeedbackFilter["period"],cohort:query.cohort==="external"||query.cohort==="internal"?query.cohort:"all",surface:feedbackSurfaces.find(one=>one===query.surface)??""};
+    const before=typeof query.before==="string"&&/^[1-9]\d{0,14}$/.test(query.before)?Number(query.before):null;
+    const {data,error}=await supabase.rpc("admin_feedback",{p_from:range.from,p_to:range.to,p_cohort:filter.cohort,p_before:before,p_limit:FEEDBACK_ADMIN_PAGE,p_surface:filter.surface||null});
+    return <main className={pageFrame()}><PageHeader title="Admin" back={{href:"/settings",label:"Back to Settings"}}/>{tabs}<FeedbackPanel rows={error?null:decodeAdminFeedback(data)} filter={filter}/></main>;
   }
   if(!reportsTab){
     const range=adminRange(query);

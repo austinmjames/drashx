@@ -13,6 +13,7 @@ import { NotConfigured } from "@/app/components/not-configured";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { AdminLink } from "./admin-link";
 import { ResetTips } from "./reset-tips";
+import { FeedbackRow } from "./feedback-row";
 import { Referrals } from "./referrals";
 import { AccountSettings, SecuritySettings } from "./account-settings";
 import { FollowConnections } from "./follow-connections";
@@ -63,5 +64,5 @@ const settingsLink = actionButtonClass("tonal");
 
 function HelpSettings(){
   const tools=[{href:"/help/user-guide",label:"User Guide",icon:BookOpen},{href:"/help/keyboard-shortcuts",label:"Keyboard shortcuts",icon:Keyboard},{href:PUBLIC_SUPPORT_MAILTO,label:"Email support",icon:Mail},{href:"/changelog",label:"Changelog",icon:ScrollText},{href:"/pricing",label:"Pricing",icon:Tag}];
-  return <ul className="divide-y divide-border-subtle">{tools.map(({href,label,icon:Icon})=><li key={href}><Link href={href} className="flex min-h-11 items-center gap-3 rounded-lg px-2 py-2 text-sm hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Icon className="size-4 shrink-0 text-fg-secondary" aria-hidden="true"/><span className="flex-1">{label}</span><ChevronRight className="size-4 shrink-0 text-fg-secondary rtl:rotate-180" aria-hidden="true"/></Link></li>)}<li><ResetTips/></li></ul>;
+  return <ul className="divide-y divide-border-subtle">{tools.map(({href,label,icon:Icon})=><li key={href}><Link href={href} className="flex min-h-11 items-center gap-3 rounded-lg px-2 py-2 text-sm hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Icon className="size-4 shrink-0 text-fg-secondary" aria-hidden="true"/><span className="flex-1">{label}</span><ChevronRight className="size-4 shrink-0 text-fg-secondary rtl:rotate-180" aria-hidden="true"/></Link></li>)}<Suspense fallback={null}><FeedbackRow/></Suspense><li><ResetTips/></li></ul>;
 }

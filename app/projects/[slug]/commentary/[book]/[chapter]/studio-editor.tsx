@@ -11,6 +11,7 @@ import { useContext,useEffect,useId,useLayoutEffect,useRef,useState,type ReactNo
 import { announceTranslationCoverage } from "@/lib/reader-coverage";
 import { accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { Skeleton } from "@/app/components/skeleton";
+import { workFinished } from "@/lib/feedback-prompt";
 import { showActionToast } from "@/app/components/action-toast";
 import { isolateWritingPane } from "@/lib/focus-writing";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -94,6 +95,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
     if (value.ok) {
       announceTranslationCoverage(value.translationCoverage);
       showActionToast(value.message);
+      workFinished();
       setState(undefined);
       setOpened(false);
       close(value);

@@ -5,6 +5,7 @@ import { connection } from "next/server";
 import {LandingReferralReminder} from "./components/landing-referral-reminder";
 import { Suspense } from "react";
 import {MarketingHeroPhoto, MarketingWorkflow, MarketingBookSample} from "./components/marketing-workflow";
+import { HomeReviews } from "./components/public-reviews";
 import { JsonLd } from "./components/json-ld";
 import { accountButtonClass, accountSecondaryButtonClass } from "./components/account-fields";
 import { NotConfigured } from "./components/not-configured";
@@ -120,6 +121,7 @@ function MarketingHome() {
 
       <MarketingBookSample/>
       <MarketingWorkflow/>
+      <Suspense fallback={null}><HomeReviews className={`${shell} pb-12 sm:pb-16`}/></Suspense>
 
       <section className={`${shell} pb-12 sm:pb-16`} aria-labelledby="faq-title">
         <h2 id="faq-title" className="font-display text-3xl font-semibold tracking-[-0.03em]">Common questions</h2>

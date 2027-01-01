@@ -24,6 +24,7 @@ import { accountButtonClass, accountSecondaryButtonClass } from "@/app/component
 import { ParagraphStyles } from "./paragraph-styles";
 import { Segmented } from "@/app/components/segmented";
 import { HelpPopover } from "@/app/components/help-popover";
+import { workFinished } from "@/lib/feedback-prompt";
 import { showActionToast } from "@/app/components/action-toast";
 import { StatusNotice } from "@/app/components/status-notice";
 import { ExportNotice } from "./preflight-notice";
@@ -157,6 +158,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       link.click();
       setTimeout(()=>URL.revokeObjectURL(url),60_000);
       showActionToast(`${fileFormats[format]} file ready.`);
+      workFinished();
       if (Array.isArray(checks) && checks.length && checks.every(isPreflightNotice)) setReport({format,warnings:checks,settings:JSON.stringify(outputSettings)});
     } catch (error) {
       if (!(error instanceof Error && error.name === "AbortError")) setMessage("The file did not finish. Try again.");
@@ -415,7 +417,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           <ExportOutline endpoint={endpoint} settings={preview.settings}/>
           {preview.url && <>
             <div className="flex flex-wrap gap-2">
-              <a className={`${button} w-fit`} href={preview.url} download={preview.filename ?? (preview.warning ? "drashx-print.pdf" : "drashx-kdp-hardcover.pdf")}><Download size={16} aria-hidden/>{preview.warning ? "Download standard PDF" : "Download KDP hardcover PDF"}</a>
+              <a className={`${button} w-fit`} href={preview.url} onClick={workFinished} download={preview.filename ?? (preview.warning ? "drashx-print.pdf" : "drashx-kdp-hardcover.pdf")}><Download size={16} aria-hidden/>{preview.warning ? "Download standard PDF" : "Download KDP hardcover PDF"}</a>
               {/* Phones have no inline preview: the same finished file opens in the browser's own viewer. */}
               <a className={`${button} w-fit md:hidden`} href={preview.url} target="_blank" rel="noopener"><ExternalLink size={16} aria-hidden/>Open PDF</a>
             </div>
