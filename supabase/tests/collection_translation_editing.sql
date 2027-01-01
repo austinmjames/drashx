@@ -59,6 +59,21 @@ end$$;
 reset role;
 
 -- On: edits start from this collection's own base, beside the Bible, and never touch the base.
+-- Exact rights evidence: an enabled candidate needs a matching, published reviewed edition and canonical base.
+insert into public.verse_translations(verse_id,translation_id,body) select v.id,t.id,'Synthetic translated text' from public.verses v,public.translations t where v.osis_id like 'TestNe.%' and t.slug='bom-1920' on conflict do nothing;
+insert into public.work_base_translations(work_id,translation_id) select w.id,t.id from public.works w,public.translations t where w.slug='book-of-mormon' and t.slug='bom-1920' on conflict(work_id) do update set translation_id=excluded.translation_id;
+insert into public.scripture_edition_collections(work_id,edition_slug,edition_title,license,attribution,source_url,source_sha256,expected_chapters,expected_units,expected_footnotes)
+ select w.id,'bom-1920','Synthetic rights source','cc-by-4.0','Test','https://example.com',repeat('a',64),1,(select count(*) from public.verses where osis_id like 'TestNe.%'),0 from public.works w where w.slug='book-of-mormon';
+insert into public.scripture_edition_chapters(edition_id,source_chapter_key,source_book_key,chapter_number,label)
+ select id,'test-1','test-nephi',1,'Chapter 1' from public.scripture_edition_collections where edition_slug='bom-1920';
+insert into public.scripture_edition_units(edition_id,source_unit_key,source_chapter_key,unit_number,source_ref,body,alignment_state)
+ select e.id,v.osis_id,'test-1',v.number,v.osis_id,'Synthetic text','mapped' from public.scripture_edition_collections e,public.verses v where e.edition_slug='bom-1920' and v.osis_id like 'TestNe.%';
+insert into public.scripture_edition_unit_anchors(edition_id,source_unit_key,verse_id,ordinal)
+ select e.id,v.osis_id,v.id,1 from public.scripture_edition_collections e,public.verses v where e.edition_slug='bom-1920' and v.osis_id like 'TestNe.%';
+-- Even an existing translation and mapping cannot be opened before review/publication.
+do $$begin begin update private.editable_translations set enabled=true,rights_state='cleared',reviewed_edition_id=(select id from public.scripture_edition_collections where edition_slug='bom-1920') where work_slug='book-of-mormon';raise exception 'unreviewed edition enabled';exception when invalid_parameter_value then null;end;end$$;
+update public.scripture_edition_collections set rights_reviewed=true,published_at=now() where edition_slug='bom-1920';
+update private.editable_translations set rights_state='cleared',reviewed_edition_id=(select id from public.scripture_edition_collections where edition_slug='bom-1920') where work_slug='book-of-mormon';
 update private.editable_translations set enabled=true where work_slug='book-of-mormon';
 set local role authenticated;
 do $$declare p bigint:=current_setting('dx.c.p')::bigint;w bigint:=current_setting('dx.c.w')::bigint;t bigint:=current_setting('dx.c.t')::bigint;v bigint:=current_setting('dx.c.v1')::bigint;g bigint:=current_setting('dx.c.g')::bigint;e bigint;ge bigint;s jsonb;r jsonb;begin

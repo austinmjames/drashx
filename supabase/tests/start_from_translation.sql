@@ -86,6 +86,21 @@ insert into public.verses(chapter_id,number,osis_id,original_text) select c.id,1
 insert into public.projects(slug,title,owner_id) values('qa-start-c','Collection source',pg_temp.u(1));
 insert into public.project_translation_settings(project_id,edition) select id,'standard' from public.projects where slug='qa-start-c' on conflict do nothing;
 insert into private.project_named_translation_editions(project_id,work_id,display_name,base_edition) select p.id,w.id,'My Nephi','standard' from public.projects p,public.works w where p.slug='qa-start-c' and w.slug='book-of-mormon';
+-- Exact rights evidence: an enabled candidate needs a matching, published reviewed edition and canonical base.
+insert into public.verse_translations(verse_id,translation_id,body) select v.id,t.id,'Synthetic translated text' from public.verses v,public.translations t where v.osis_id like 'QaStartNe.%' and t.slug='bom-1920' on conflict do nothing;
+insert into public.work_base_translations(work_id,translation_id) select w.id,t.id from public.works w,public.translations t where w.slug='book-of-mormon' and t.slug='bom-1920' on conflict(work_id) do update set translation_id=excluded.translation_id;
+insert into public.scripture_edition_collections(work_id,edition_slug,edition_title,license,attribution,source_url,source_sha256,expected_chapters,expected_units,expected_footnotes)
+ select w.id,'bom-1920','Synthetic rights source','cc-by-4.0','Test','https://example.com',repeat('a',64),1,(select count(*) from public.verses where osis_id like 'QaStartNe.%'),0 from public.works w where w.slug='book-of-mormon';
+insert into public.scripture_edition_chapters(edition_id,source_chapter_key,source_book_key,chapter_number,label)
+ select id,'test-1','qa-start-nephi',1,'Chapter 1' from public.scripture_edition_collections where edition_slug='bom-1920';
+insert into public.scripture_edition_units(edition_id,source_unit_key,source_chapter_key,unit_number,source_ref,body,alignment_state)
+ select e.id,v.osis_id,'test-1',v.number,v.osis_id,'Synthetic text','mapped' from public.scripture_edition_collections e,public.verses v where e.edition_slug='bom-1920' and v.osis_id like 'QaStartNe.%';
+insert into public.scripture_edition_unit_anchors(edition_id,source_unit_key,verse_id,ordinal)
+ select e.id,v.osis_id,v.id,1 from public.scripture_edition_collections e,public.verses v where e.edition_slug='bom-1920' and v.osis_id like 'QaStartNe.%';
+-- Even an existing translation and mapping cannot be opened before review/publication.
+do $$begin begin update private.editable_translations set enabled=true,rights_state='cleared',reviewed_edition_id=(select id from public.scripture_edition_collections where edition_slug='bom-1920') where work_slug='book-of-mormon';raise exception 'unreviewed edition enabled';exception when invalid_parameter_value then null;end;end$$;
+update public.scripture_edition_collections set rights_reviewed=true,published_at=now() where edition_slug='bom-1920';
+update private.editable_translations set rights_state='cleared',reviewed_edition_id=(select id from public.scripture_edition_collections where edition_slug='bom-1920') where work_slug='book-of-mormon';
 update private.editable_translations set enabled=true where work_slug='book-of-mormon';
 insert into public.project_verse_translations(project_id,verse_id,body,is_edited,updated_by,base_edition,base_translation_id) select p.id,v.id,'My wording',true,pg_temp.u(1),'standard',t.id from public.projects p,public.verses v,public.translations t where p.slug='qa-start-c' and v.osis_id='QaStartNe.1.1' and t.slug='bom-1920';
 update private.editable_translations set enabled=false where work_slug='book-of-mormon';
@@ -101,6 +116,26 @@ do $$ declare c jsonb:=pg_temp.collection();begin
  if (select string_agg(t.body||'|'||b.slug,',') from public.project_verse_translations t join public.projects q on q.id=t.project_id join public.translations b on b.id=t.base_translation_id where q.slug='qa-c1') is distinct from 'My wording|bom-1920' then raise exception 'collection copied from the wrong base';end if;
  perform set_config('dx.start.c',c::text,true);
 end $$;
+-- A direct write cannot substitute another edition, even with an open collection.
+select pg_temp.fails($q$update public.project_verse_translations set base_translation_id=(select id from public.translations where slug='web'),updated_by=pg_temp.u(1) where project_id=(select id from public.projects where slug='qa-c1')$q$,'42501');
+-- A correction to the edition's licence closes it immediately even if its switch stays on.
+reset role;update public.translations set license='cc-by-nd-4.0' where slug='bom-1920';set local role authenticated;
+do $$ declare c jsonb:=current_setting('dx.start.c')::jsonb;begin
+ if pg_temp.collection() is not null or exists(select 1 from jsonb_array_elements(public.editable_translation_works()) x where x->>'work'='book-of-mormon') then raise exception 'licence drift offered a closed text';end if;
+ if public.create_project_from_translation('qa-c-nd','Copy','',(select id from ce),(c->>'revision')::bigint,c->>'digest') is not null or exists(select 1 from public.projects where slug='qa-c-nd') then raise exception 'licence drift permitted a copy';end if;
+ perform pg_temp.fails($q$update public.project_verse_translations set body='Unlicensed change',updated_by=pg_temp.u(1) where project_id=(select id from public.projects where slug='qa-c1')$q$,'42501');
+ if not exists(select 1 from public.project_verse_translations t join public.projects q on q.id=t.project_id where q.slug='qa-c1' and t.body='My wording') then raise exception 'licence drift lost work';end if;
+end $$;
+reset role;update public.translations set license='cc-by-4.0' where slug='bom-1920';
+-- Source provenance drift is also a fail-closed condition, as is a rights hold.
+update public.translations set source_url='https://example.com/changed-source' where slug='bom-1920';set local role authenticated;
+do $$ begin if pg_temp.collection() is not null then raise exception 'source metadata drift offered an edition';end if;end $$;
+reset role;update public.translations set source_url='https://example.com' where slug='bom-1920';
+update private.editable_translations set rights_state='rights_hold' where work_slug='book-of-mormon';
+do $$ begin if (select enabled from private.editable_translations where work_slug='book-of-mormon') then raise exception 'rights hold did not revoke the switch';end if;end $$;
+select pg_temp.fails($q$update private.editable_translations set enabled=true where work_slug='book-of-mormon'$q$,'22023');
+set local role authenticated;do $$ begin if pg_temp.collection() is not null then raise exception 'rights hold offered an edition';end if;end $$;
+reset role;update private.editable_translations set rights_state='cleared',enabled=true where work_slug='book-of-mormon';set local role authenticated;
 -- Switched off again: the same choice creates nothing, and the first copy stays.
 reset role;update private.editable_translations set enabled=false where work_slug='book-of-mormon';set local role authenticated;
 do $$ declare c jsonb:=current_setting('dx.start.c')::jsonb;begin
