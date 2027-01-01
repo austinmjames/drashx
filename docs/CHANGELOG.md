@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### 201 more Book of Mormon events on the timeline (#695)
+The timeline now follows the Book of Mormon’s own story from 600 BCE to 400 CE, dated by the book’s own count of years as George Reynolds worked it out in 1888. Every event is marked as a traditional or approximate date, filed under Latter-day Saint, and linked to its verses. Needs migration 20270101032700.
+
 ### 106 more Christian events on the timeline (#695)
 The timeline gains 106 sourced events, most from 1602 to 1799, and seven from 1814 to 1850. This brings it to its goal of 2,300. Needs migration 20270101032600.
 
