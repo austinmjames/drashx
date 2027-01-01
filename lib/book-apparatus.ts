@@ -78,6 +78,7 @@ export function citedSources(sections: readonly PrintSection[], sources: readonl
     return false;
   };
   const cited = formatSources(sources, "author-date").filter(row => cites(citationKey(row.inText.slice(1, -1))) || cites(citationKey(row.work))).map(row => row.source.id);
+  for (const row of formatSources(sources, "sbl")) if (cites(citationKey(row.work))) cited.push(row.source.id);
   const kept = new Set(collectBibliography(sources, cited).entries.map(entry => entry.id));
   return sources.filter(source => kept.has(source.id));
 }
