@@ -34,7 +34,7 @@ export type CitationIssue = { index: number; code: CitationIssueCode; field?: Ci
 export type CitationResult = { record: CitationRecord | null; issues: CitationIssue[]; missing: CitationField[]; complete: boolean };
 
 /** Whether people can choose essays, editors, translators, series and SBL. While false, saved data that already has them is still read, shown, edited, printed and kept whole, so going back to this version loses nothing. */
-export const NEWER_SOURCES_OFFERED: boolean = false;
+export const NEWER_SOURCES_OFFERED: boolean = true;
 
 export const CITATION_LIMITS = { title: 500, text: 250, name: 200, authors: 50, url: 2048, note: 2000, records: 5000 } as const;
 

@@ -23,7 +23,7 @@ export const bookData: ExportData = {
       { label: "2", original: "וְהָאָ֗רֶץ", translation: "And the earth.", footnotes: [], notes: [] },
     ] },
     { book: genesis, number: 2, verses: [{ label: "1", original: "וַיְכֻלּ֛וּ", translation: "Finished.", footnotes: [], notes: [{ id: 2, kind: "sidenote", title: "Rest", lemma: null, body: "Shabbat again; Gen 2:1-3 and Exod 20:8.", commentary_footnotes: [] }] }] },
-    { book: matthew, number: 1, verses: [{ label: "1", original: "Βίβλος γενέσεως Ἰησοῦ Χριστοῦ", translation: "The genealogy.", footnotes: [], notes: [{ id: 3, kind: "note", title: null, lemma: null, body: "Buber cites Gen 5:1.", commentary_footnotes: [] }] }] },
+    { book: matthew, number: 1, verses: [{ label: "1", original: "Βίβλος γενέσεως Ἰησοῦ Χριστοῦ", translation: "The genealogy.", footnotes: [], notes: [{ id: 3, kind: "note", title: null, lemma: null, body: "Buber cites Gen 5:1 and Gen 1:31–2:3.", commentary_footnotes: [] }] }] },
   ],
 };
 export const bookOptions = {

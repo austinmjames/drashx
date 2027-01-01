@@ -10,7 +10,7 @@ import { hasPrintableChapter, type ExportOptions } from "./project-export-option
 import type { PageFinding } from "./project-export-pdf";
 import { projectPassageHref } from "./project-passage";
 import type { ParsedReference } from "./references";
-import { buildScriptureReferenceIndex } from "./scripture-reference-index";
+import { buildScriptureReferenceIndex, type IndexedReference } from "./scripture-reference-index";
 import { canonicalVerseAddresses, resolvesEnglishNumbering, type VerseNumbering } from "./verse-numbering";
 
 export type PreflightFinding =
@@ -80,6 +80,10 @@ export function impossibleReference(ref: ParsedReference, chapterCount: Readonly
   return [ref.verseStart, ref.verseEnd].some(verse => verse !== null && !exists(verse));
 }
 
+/** A passage across chapters is checked at each end, in that end's own chapter. */
+const passageEnds = (ref: IndexedReference): ParsedReference[] => ref.chapterEnd
+  ? [{ ...ref, verseEnd: ref.verseStart }, { ...ref, chapter: ref.chapterEnd, verseStart: ref.verseEnd }] : [ref];
+
 type Node = { type?: string; text?: string; attrs?: Record<string, unknown>; content?: Node[] };
 function nodes(node: unknown, visit: (node: Node) => void, depth = 0) {
   if (!node || typeof node !== "object" || depth > MAX_DEPTH) return;
@@ -134,7 +138,7 @@ export function contentPreflight(data: ExportData, context: PreflightContext, bo
   const known = data.articleIds && new Set(data.articleIds);
   const rows = writing(data, context);
   const printed = new Set(rows.flatMap(row => row.place.href?.match(/\/articles\/(\d+)$/u)?.slice(1).map(Number) ?? []));
-  const found = { reference: [], marker: [], deleted: [], left: [], image: [], page: [] } as Record<"reference" | "marker" | "deleted" | "left" | "image" | "page", PreflightPlace[]>;
+  const found = { reference: [], unread: [], marker: [], deleted: [], left: [], image: [], page: [] } as Record<"reference" | "unread" | "marker" | "deleted" | "left" | "image" | "page", PreflightPlace[]>;
   const at = (place: PreflightPlace, what: string): PreflightPlace => ({ ...place, label: `${place.label} (${clip(what, 40)})` });
   for (const row of rows) {
     const doc = isDocument(row.doc) ? row.doc : undefined;
@@ -155,13 +159,14 @@ export function contentPreflight(data: ExportData, context: PreflightContext, bo
     if (text.some(part => [...part.matchAll(/\{\{fn:(\d+)\}\}/gu)].some(([, n]) => !notes.has(Number(n))))) found.marker.push(row.place);
     if (row.translation) continue; // Scripture wording is not a citation.
     const index = buildScriptureReferenceIndex({ commentary: [{ lemma: row.lemma, title: row.title, body: row.body, body_doc: row.doc, commentary_footnotes: footnotes.map(body => ({ body })) }] });
-    for (const entry of index.entries) if (impossibleReference(entry.ref, chapterCount)) found.reference.push(at(row.place, entry.label));
-    for (const skipped of index.skipped) if (skipped.reason === "reversed-range") found.reference.push(at(row.place, skipped.text));
+    for (const entry of index.entries) if (passageEnds(entry.ref).some(ref => impossibleReference(ref, chapterCount))) found.reference.push(at(row.place, entry.label));
+    for (const skipped of index.skipped) found[skipped.reason === "unread-range" ? "unread" : "reference"].push(at(row.place, skipped.text));
   }
   if (found.image.length) throw new ExportProblem("Images cannot be exported yet. Remove the image from:", { places: found.image });
   if (found.page.length) throw new ExportProblem("Page links cannot be exported yet. Remove the link from:", { places: found.page });
   return [
     ...notice(found.reference, "These references point to verses that do not exist. Correct them in:"),
+    ...notice(found.unread, "These passages cannot be read in full, so the Scripture index leaves them out. Check them in:"),
     ...notice(found.deleted, "These links go to deleted articles. Remove or replace them in:"),
     ...notice(found.left, "These links go to articles left out of this export. Include the article, or remove the link in:"),
     ...notice(found.marker, "A footnote marker has no footnote, so the marker prints as typed. Fix it in:"),

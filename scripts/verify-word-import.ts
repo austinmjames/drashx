@@ -34,7 +34,7 @@ async function main() {
   ].join("")));
   assert.equal(book.title, "Notes on Genesis");
   assert.deepEqual(mainHeadings(book), { level: 1, count: 3 });
-  assert.deepEqual(book.notes, ["1 picture or text box was left out.", "1 table was turned into plain paragraphs, one for each cell paragraph.", "The contents page was left out.", "Tracked changes were accepted."]);
+  assert.deepEqual(book.notes, ["1 picture or text box was left out.", "The contents page was left out.", "Tracked changes were accepted."]);
   const articles = split(book), [before, light, mine, part] = articles;
   assert.deepEqual(articles.map(article => [article.title, article.problem]), [["Notes on Genesis", null], ["Light", null], ["My own style", null], ["Part Two", null]]);
   assert.equal(introDocumentText(before.document), "A word before.");
@@ -50,6 +50,45 @@ async function main() {
   assert.deepEqual(letters.map(list => list.attrs), [{ listStyle: "lower-alpha", start: 1 }, { listStyle: "decimal", start: 3 }, { listStyle: "decimal", start: 4 }], "a list goes on counting after a paragraph");
   assert.equal(introDocumentText(mine.document), "kept linked\nnext line\ncell A\ncell B");
   assert.equal(introDocumentText(part.document), "Part Two", "a bare heading keeps its words");
+
+  // Tables stay tables, with the same cells in every row (#167).
+  const cell = (text: string, props = "", run = "") => `<w:tc>${props ? `<w:tcPr>${props}</w:tcPr>` : ""}${p(text ? r(text, run) : "")}</w:tc>`;
+  const row = (cells: string, props = "") => `<w:tr>${props ? `<w:trPr>${props}</w:trPr>` : ""}${cells}</w:tr>`, tbl = (...rows: string[]) => `<w:tbl><w:tblPr/>${rows.join("")}</w:tbl>`;
+  const grid = (node: IntroNode) => node.content!.map(line => line.content!.map(box => `${box.type === "tableHeader" ? "#" : ""}${introDocumentText(box)}`));
+  const read = async (...parts: string[]) => { const manuscript = await open(file(parts.join(""))), [article] = wordArticles(manuscript, { split: false, fileName: "t.docx", limit: 50_000 }); assert.equal(article.problem, null); return { notes: manuscript.notes, types: article.document.content!.map(block => block.type), tables: find(article.document, "table").map(grid), article }; };
+  const merged = await read(item("a", 2), tbl(row(cell("Book", '<w:gridSpan w:val="2"/>') + cell("Year"), "<w:tblHeader/>"), row(cell(hebrew, "", "<w:rtl/>") + cell("", "<w:vMerge/>")), row(`<w:tc>${p(r("one") + ref(1))}${p("")}${p(r("two"))}</w:tc>` + cell("2") + cell("3")), row(cell("removed"), "<w:del/>")), item("b", 2));
+  assert.deepEqual(merged.tables, [[["#Book", "#", "#Year"], [hebrew, "", ""], ["one\ntwo", "2", "3"]]]);
+  assert.deepEqual([merged.types, merged.article.footnotes, merged.notes], [["orderedList", "table", "orderedList"], 1, ["Tracked changes were accepted."]]);
+  assert.equal(merged.article.document.content![2].attrs!.start, 4, "a list goes on counting after a table");
+  const bold = row(cell("A", "", "<w:b/>") + cell("B", "", "<w:b/>")), plainRow = row(cell("1") + cell("2"));
+  assert.deepEqual((await read(tbl(bold, plainRow))).tables, [[["#A", "#B"], ["1", "2"]]], "a bold first row is the heading row");
+  assert.deepEqual((await read(tbl(plainRow, bold))).tables, [[["1", "2"], ["A", "B"]]]);
+  const boxed = await read(tbl(row(`<w:tc>${heading("In a box")}${p(r("text"))}</w:tc>`)), tbl(row(cell("") + cell(""))), p(r("after")));
+  assert.deepEqual([boxed.types, boxed.tables], [["heading", "paragraph", "paragraph"], []], "a box is its text, and an empty table is nothing");
+  const inner = await read(tbl(row(`<w:tc>${tbl(row(cell("x") + cell("y")))}${p("")}</w:tc>` + cell("z"))));
+  assert.deepEqual(inner.tables, [[["x\ny", "z"]]], "a table in a cell becomes its paragraphs");
+  // Nothing deleted with tracked changes comes back from a table inside a table, or from a note.
+  const gone = (text: string) => row(cell(text) + cell("PRIVATE"), '<w:del w:id="7"/>'), cut = (text: string) => cell(text, '<w:cellDel w:id="8"/>');
+  const nested = tbl(gone("PRIVATE"), row(cell("kept") + cut("PRIVATE")));
+  for (const [name, parts, tables] of [
+    ["two cells", tbl(row(`<w:tc>${nested}${p(r("visible"))}</w:tc>` + cell("other"))), [[["kept\nvisible", "other"]]]],
+    ["a box", tbl(row(`<w:tc>${nested}${p(r("visible"))}</w:tc>`)), []],
+    ["a box in a box", tbl(row(`<w:tc>${tbl(gone("PRIVATE"), row(`<w:tc>${nested}</w:tc>`))}</w:tc>` + cell("other"))), [[["kept", "other"]]]],
+    ["a one-cell table in a cell", tbl(row(`<w:tc>${tbl(row(cell("PRIVATE"), "<w:del/>"))}${p(r("visible"))}</w:tc>` + cell("other"))), [[["visible", "other"]]]],
+    ["a deleted row with a note", tbl(row(`<w:tc>${tbl(row(`<w:tc>${p(r("PRIVATE") + ref(1))}</w:tc>`, "<w:del/>"))}</w:tc>` + cell("other"))), [[["", "other"]]]],
+  ] as [string, string, string[][][]][]) {
+    const found = await read(parts, p(r("after")));
+    assert(!JSON.stringify(found.article.document).includes("PRIVATE"), name); assert.deepEqual(found.tables, tables, name);
+    assert.equal(found.article.footnotes, 0, name); assert.deepEqual(found.notes, ["Tracked changes were accepted."], name);
+  }
+  const endnoted = await open(file(p(r("text") + '<w:r><w:endnoteReference w:id="5"/></w:r>'), [{ path: "word/endnotes.xml", data: `<w:endnotes ${ns}><w:endnote w:id="5">${tbl(row(`<w:tc>${nested}${p(r("seen"))}</w:tc>`))}</w:endnote></w:endnotes>` }]));
+  const ending = JSON.stringify(endnoted.blocks); assert(ending.includes("seen") && ending.includes("kept") && !ending.includes("PRIVATE"), ending); assert.deepEqual(endnoted.notes, ["Tracked changes were accepted."]);
+  const nine = Array.from({ length: 9 }, (_, i) => cell(String(i))).join("");
+  const wide = await read(tbl(row(nine)));
+  assert.deepEqual([wide.types.length, wide.notes], [9, ["1 table has more than 8 columns and became plain paragraphs, one for each cell paragraph."]]);
+  assert.deepEqual((await read(tbl(row(cell("a", '<w:gridSpan w:val="9"/>') + cell("b"))))).tables, [[["a", "b"]]], "columns with nothing in them do not count");
+  const tall = await read(tbl(...Array.from({ length: 101 }, (_, i) => row(cell(`r${i}`) + cell("")))));
+  assert.deepEqual([tall.tables.map(rows => rows.length), tall.tables[2], tall.notes], [[50, 50, 1], [["r100", ""]], ["1 table has more than 50 rows and became several tables."]]);
 
   const whole = wordArticles(book, { split: false, fileName: "My draft.docx", limit: 50_000 });
   assert.equal(whole.length, 1); assert.deepEqual(find(whole[0].document, "heading").map(node => node.attrs?.level), [2, 3, 3, 2, 2]);

@@ -10,7 +10,7 @@ import { normalizeStyleGuide, type StyleGuideEntry, type StyleGuideIssue } from 
 import { validateAlignmentFixture, type AlignmentLinkInput } from "./token-alignment";
 
 export const PROJECT_TOOLS = [
-  { key: "sources", name: "Sources", description: "Keep the books, articles and web pages you cite, and build a bibliography." },
+  { key: "sources", name: "Sources", description: "Keep the books, essays, articles and web pages you cite, and build a bibliography." },
   { key: "outline", name: "Outline", description: "Plan the parts and chapters of your book." },
   { key: "glossary", name: "Glossary", description: "Choose how each term should be translated." },
   { key: "style-guide", name: "Style guide", description: "Write down translation rules with examples." },

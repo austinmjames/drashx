@@ -11,6 +11,7 @@ import { once } from "node:events";
 import { setTimeout as sleep } from "node:timers/promises";
 import { normalizeCitation } from "../lib/citation-records.ts";
 import { formatSources } from "../lib/source-formatting.ts";
+import { selectMenuValue } from "./select-menu-test-helper.mjs";
 import bundled from "@sparticuz/chromium";
 import { chromium } from "playwright-core";
 
@@ -86,10 +87,12 @@ try {
     const errors = []; page.on("pageerror", error => errors.push(error.message));
     const picker = page.getByRole("dialog", { name: "Choose a source" });
     // Opens the picker from one editor, finds a source by its words and puts it in the text, by keyboard alone.
-    const cite = async (within, words) => {
+    const cite = async (within, words, footnoteStyle) => {
       const button = within.getByRole("button", { name: "Cite a source", exact: true }).filter({ visible: true });
       const box = await button.boundingBox(); assert.ok(box.width >= 44 && box.height >= 44, "44px target");
       await button.focus(); await page.keyboard.press("Enter"); await picker.waitFor();
+      const styles = picker.getByRole("combobox", { name: "Citation style", exact: true });
+      if (footnoteStyle) { await selectMenuValue(styles, footnoteStyle); await picker.getByRole("searchbox").focus(); }
       await page.keyboard.type(words); await picker.getByText("1 source", { exact: true }).waitFor();
       await picker.getByRole("radio").focus(); await page.keyboard.press("Space");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false, "no sideways scroll");
@@ -117,8 +120,8 @@ try {
     const footnote = page.getByRole("dialog", { name: "Add footnote" }), note = await writeIn(footnote, "See");
     await cite(footnote, "buber"); await holds(note, "See " + buber.reference);
     assert.ok(await footnote.isVisible(), "the footnote stays open");
-    // SBL chosen in a later version still writes its note, with the title in italics.
-    await page.evaluate(() => localStorage.setItem("drashx:footnote-citation-style", "sbl")); await cite(footnote, "buber"); await holds(note, buber.reference + " Martin Buber, Ich und Du (Insel, 1923).");
+    // The same source as an SBL note, its title in italics, and the choice is kept for the next one.
+    await cite(footnote, "buber", "sbl"); await holds(note, buber.reference + " Martin Buber, Ich und Du (Insel, 1923).");
     assert.equal(await note.locator("em").innerText(), "Ich und Du");
     await cite(footnote, "never"); await holds(note, "Ada Reed, Never cited (2010).");
     await context.clearCookies(); await page.close();

@@ -4,11 +4,14 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Sources stay whole when a release is rolled back (#156)
+Groundwork for essays, editors, translators, series and SBL style in project sources. This version reads, shows, edits, prints and keeps that data, and now offers it for new sources (`NEWER_SOURCES_OFFERED`). A stored source it cannot understand is named on the Sources page and in the export preview, and every save keeps it exactly as it was. No database change. Open.
+
+### Word imports keep their tables
+Importing a Word manuscript keeps tables as tables, up to 8 columns and 50 rows each; a longer table becomes several. Merged cells become separate cells, and footnotes, Hebrew and heading rows are kept. Linked to #167.
+
 ### Jaredites on the timeline (#695)
 The Book of Mormon set is complete at 300 events. It adds 67 events from the book of Ether, one about Coriantumr after the war, and 11 from Jesus’ visit to the Nephites. The Jaredite events say “Unknown” and use an approximate editorial 2200–600 BCE grouping, with the historical source’s differing period explained in Sources. The registry migration `20270101033200_timeline_jaredites.sql` must run before the release. Open.
-
-### Sources stay whole when a release is rolled back (#156)
-Groundwork for essays, editors, translators, series and SBL style in project sources. This version reads, shows, edits, prints and keeps that data, but does not offer it for new sources yet (`NEWER_SOURCES_OFFERED`). A stored source it cannot understand is named on the Sources page and in the export preview, and every save keeps it exactly as it was. No database change. Open.
 
 ### Retired notification functions
 Removed 15 superseded database notification functions and three unused private helpers. Current notification views and stored content are unchanged.
@@ -21,6 +24,24 @@ Sourced size ranges now show separate US and UK/metric units, distinguishing dry
 
 ### Reading edition order by collection (#59, #60, #61)
 Choose a reading edition and up to four fallbacks for each collection and, optionally, each project. These choices affect only your own reader view, never the manuscript or other readers. Signed-in ranking preferences require the new private account storage; without it, options explain that the order lasts only while the page remains open.
+
+### Copied bibliographies keep their italics
+Copy bibliography and Copy citation in Project tools > Sources now carry italics and hanging lines into Word, Google Docs and email, with plain text for everything else. Linked to #157 and #166.
+
+### Paste citations into Sources
+Project tools > Sources has Paste citations: add many sources at once from BibTeX or RIS, pasted or as a file, which Zotero, EndNote, Mendeley and library catalogs can export. Repeats are skipped, and entries or details that cannot be used are named before saving, and more than the list has room for is said at once. Linked to #156 and #332.
+
+### Essays, editors, translators and series in sources
+Project sources can be an essay in a book, with editors, translators and a series, and a book can be filed under its editor. All three citation styles print them. Less common fields sit under More details. Linked to #156, #166 and #332.
+
+### SBL citation style
+Project sources can be printed as an SBL bibliography in PDF, Word and EPUB: italic titles, hanging lines, a dash for a repeated author, and a city only for books up to 1900. Cite a source in a footnote can write the full SBL note. Hebrew names with a comma now print in the right order in every bibliography style. Saved sources and written text are not changed. Linked to #156 and #332.
+
+### Sub-terms in the subject index
+In Export, a line that starts with a hyphen puts a sub-term under the entry above it, and lists only places that mention both. Word now indents second-level lines in the contents page and indexes, as PDF and EPUB already did. Linked to #198 and #332.
+
+### Passages across chapters in the Scripture index
+The printed Scripture index now lists a passage that runs into a later chapter, such as Genesis 1:1-2:3, in PDF, Word and EPUB. Hebrew ranges like א:א–ב:ג are no longer listed as the wrong passage. The export check also reads both ends of such a passage. One it cannot read in full, such as Genesis 1:1-2:3a, is left out and named there, never listed as a shorter passage. Linked to #197.
 
 ### Unused planning code removed
 Six early planners that finished features replaced, the retired verse of the day's data, and a few exports nothing used are gone. Old verse-of-the-day links still open Resources.

@@ -107,6 +107,11 @@ assert.equal(check(written([note("Backwards Genesis 1:9-3.")])).length, 1, "a ba
 assert.equal(check(written([note("", undefined, { commentary_footnotes: [{ sort_order: 1, body: "Cf. Genesis 60:1" }] })])).length, 1, "footnotes are checked");
 assert.equal(check(written([note("", doc(words("Text"), { type: "footnoteReference", attrs: { body: "Cf. Genesis 60:1" } }))])).length, 1, "footnotes kept inside the text are checked");
 assert.deepEqual(check(written([note("Genesis 1:1-2:3 and the ratio 5:3 at 11:59")])), [], "a range across chapters is valid");
+for (const text of ["Genesis 1:1-2:26", "Genesis 1:32-2:3", "Genesis 49:1-51:2", "Genesis 2:3-1:1"]) assert.deepEqual(check(written([note(text)])).map(row => row.places?.[0].label), [`Genesis 1:3 (${text})`], `${text} is reported`);
+{ // A range that cannot be read is not called a wrong one.
+  const [row, ...more] = check(written([note("Gen 1:1-2:3a")]));
+  assert.match(row.text, /^These passages cannot be read in full/u); assert.equal(row.places?.[0].label, "Genesis 1:3 (Gen 1:1-2:3a)"); assert.equal(more.length, 0);
+}
 assert.deepEqual(check(written([note("See Genesis 1:99.")]), { commentary: false }), [], "commentary that is not printed is not checked");
 assert.deepEqual(check(written([note("See Genesis 1:99.", undefined, { kind: "sidenote" })]), { sidenotes: false }), [], "nor are sidenotes left out");
 const links = check(written([note("", doc(link(9, "Old essay"), link(6, "Other essay")))]));

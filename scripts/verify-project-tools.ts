@@ -4,7 +4,7 @@ import { heldSourceNames, NEWER_SOURCES_OFFERED, normalizeCitations } from "../l
 import { bibliographyNotice, citedSources, withBookApparatus } from "../lib/book-apparatus";
 import { defaultsForExport, parseExportOptions } from "../lib/project-export-options";
 import { applyLayout, layoutSettings, normalizeDocument, parseDocument, readingLanguage, textDirection, type DocumentKind } from "../lib/project-tools";
-import { bibliographySection, formatSources, stylesOffered } from "../lib/source-formatting";
+import { bibliographyHtml, bibliographySection, formatSources, noteHtml, stylesOffered } from "../lib/source-formatting";
 import { runsText, shortPages, sblCitation } from "../lib/sbl-citations";
 import { revisionChanges } from "../lib/revision-changes";
 import { compareRevisions } from "../lib/revision-comparison";
@@ -48,8 +48,7 @@ assert(normalizeDocument("sources", [samples.sources[0], samples.sources[0]]).pr
   for (const row of [...plain, ...newer]) assert.deepEqual(alone(Object.fromEntries(Object.entries(row).reverse())).body, [row], "key order is not a change");
   assert.deepEqual(heldSourceNames([...mixed.held!, { title: "x".repeat(90) }, { title: " a\u0007  b " }]), ["Later", "A film", "Bad year", "Untitled source", "Untitled source", plain[0].title, "Edited", "Edited", "x".repeat(79) + "…", "a b"]);
   assert.equal(parseDocument("sources", { canEdit: true, revision: 1, body: {} }), null); assert.equal(stored([]).held, undefined);
-  // The newer choices are not offered yet, but one already made stays.
-  if (!NEWER_SOURCES_OFFERED) assert.deepEqual([stylesOffered().map(s => s.value), stylesOffered("sbl").map(s => s.value)], [["author-date", "numeric"], ["author-date", "numeric", "sbl"]]);
+  assert.equal(NEWER_SOURCES_OFFERED, true); assert.deepEqual(stylesOffered().map(s => s.value), ["author-date", "numeric", "sbl"]);
 }
 
 // Templates change the page design and nothing else.
@@ -114,6 +113,9 @@ const sbl = normalizeCitations([
   { kind: "web", title: "Undated Page", authors: [], siteName: "Library", url: "https://example.org/u", accessed: "2026-03-01" },
   { kind: "book", title: "Old Book", authors: ["Keil, Carl"], publisher: "Clark", place: "Edinburgh", year: 1866 },
 ]).records;
+const copiedSbl = bibliographyHtml(sbl, "sbl");
+assert.equal(copiedSbl.match(/<p style="[^"]+">/gu)?.length, sbl.length); assert.match(copiedSbl, /<em>/u); assert(!/class=|<h1>/u.test(copiedSbl), "only the entries, styled for other programs");
+assert.match(noteHtml(formatSources(sbl, "sbl")[0])!, /<em>/u); assert.equal(noteHtml(formatSources(sbl, "numeric")[0]), null); assert.equal(bibliographyHtml([], "sbl"), "");
 const printedSbl = bibliographySection(sbl, "sbl")!.blocks.slice(1).map(row => row.html);
 assert.deepEqual(printedSbl, [
   "Keil, Carl. <em>Old Book</em>. Edinburgh: Clark, 1866.",
