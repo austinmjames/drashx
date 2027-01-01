@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Unused planning code removed
+Six early planners that finished features replaced, the retired verse of the day's data, and a few exports nothing used are gone. Old verse-of-the-day links still open Resources.
+
 ### 201 more Book of Mormon events on the timeline (#695)
 The timeline now follows the Book of Mormon’s own story from 600 BCE to 400 CE, dated by the book’s own count of years as George Reynolds worked it out in 1888. Every event is marked as a traditional or approximate date, filed under Latter-day Saint, and linked to its verses. Needs migration 20270101032700.
 
