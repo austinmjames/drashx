@@ -4,13 +4,14 @@ import { ButtonProgress } from "@/app/components/button-progress";
 import Link from "next/link";
 import { BookOpen, Info, Languages, ListTree } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { SelectMenu } from "@/app/components/select-menu";
 import { Skeleton } from "@/app/components/skeleton";
 import { StatusNotice } from "@/app/components/status-notice";
 import { projectVerseLabel, type VerseNumbering } from "@/lib/verse-numbering";
 import { readerBookName, type ReaderNaming } from "@/lib/reader-names";
 import { bookRef } from "@/lib/library";
 import { chapterDestination } from "@/lib/reader-navigation";
-import type { WordReferencePage } from "@/lib/word-references";
+import type { WordReferenceBook, WordReferencePage } from "@/lib/word-references";
 
 type Tab = "info" | "references";
 const tabs: Tab[] = ["info", "references"];
@@ -75,8 +76,8 @@ export function WordStudyTabs({ info, osis, position, project, naming, numbering
   );
 }
 
-async function requestPage(osis: string, position: number, after: number, signal?: AbortSignal) {
-  const response = await fetch(`/api/read/tokens/${encodeURIComponent(osis)}/references?position=${position}&after=${after}`, { signal });
+async function requestPage(osis: string, position: number, after: number, book: string, signal: AbortSignal) {
+  const response = await fetch(`/api/read/tokens/${encodeURIComponent(osis)}/references?position=${position}&after=${after}${book ? `&book=${book}` : ""}`, { signal });
   if (!response.ok) throw new Error("Could not load indexed references.");
   return response.json() as Promise<WordReferencePage>;
 }
@@ -87,29 +88,49 @@ function WordReferences({ osis, position, project, naming = "neutral", numbering
   const [failed, setFailed] = useState(false);
   const [loading, setLoading] = useState(true);
   const [attempt, setAttempt] = useState(0);
+  const [books, setBooks] = useState<WordReferenceBook[]>([]);
+  const [book, setBook] = useState("");
+  // The next page belongs to the word and book that asked for it. Changing either drops the answer.
+  const nextPage = useRef<AbortController | null>(null);
   useEffect(() => {
     const abort = new AbortController();
-    requestPage(osis, position, 0, abort.signal)
-      .then(result => { if (!abort.signal.aborted) setPage(result); })
+    requestPage(osis, position, 0, book, abort.signal)
+      .then(result => { if (abort.signal.aborted) return; setPage(result); if (result.books) setBooks(result.books); })
       .catch(() => { if (!abort.signal.aborted) setFailed(true); })
       .finally(() => { if (!abort.signal.aborted) setLoading(false); });
-    return () => abort.abort();
-  }, [osis, position, attempt]);
+    return () => { abort.abort(); nextPage.current?.abort(); };
+  }, [osis, position, attempt, book]);
 
   async function more() {
     if (!page?.next || loading) return;
+    const abort = nextPage.current = new AbortController();
     setLoading(true);
     setFailed(false);
     try {
-      const result = await requestPage(osis, position, page.next);
-      setPage({ ...result, matches: [...page.matches, ...result.matches] });
-    } catch { setFailed(true); }
-    finally { setLoading(false); }
+      const result = await requestPage(osis, position, page.next, book, abort.signal);
+      if (!abort.signal.aborted) setPage({ ...result, matches: [...page.matches, ...result.matches] });
+    } catch { if (!abort.signal.aborted) setFailed(true); }
+    finally { if (!abort.signal.aborted) setLoading(false); }
   }
+
+  function showBook(next: string) {
+    if (next === book) return;
+    setBook(next);
+    setPage(null);
+    setFailed(false);
+    setLoading(true);
+  }
+
+  const total = books.reduce((sum, item) => sum + item.times, 0);
+  const times = (count: number) => count === 1 ? "once" : `${count.toLocaleString("en")} times`;
+  const nameOf = (item: WordReferenceBook) => readerBookName(naming, item.book, item.title);
 
   return (
     <div className="grid min-w-0 gap-2 pt-2 text-sm" aria-busy={loading}>
       <p className="text-xs leading-relaxed text-fg-secondary">Matches from the Bible text indexed so far.</p>
+      {books.length === 1 && <p className="text-xs leading-relaxed text-fg-secondary">{nameOf(books[0])}, {times(total)}</p>}
+      {books.length > 1 && <SelectMenu quiet oneLine label="Book" value={book} onChange={showBook}
+        options={[{ value: "", label: `All books (${total.toLocaleString("en")})` }, ...books.map(item => ({ value: item.book, label: `${nameOf(item)} (${item.times.toLocaleString("en")})` }))]} />}
       {page?.indexed && page.matches.length > 0 && (
         <>
           <div role="group" aria-label="Reference text" className="flex flex-wrap items-center justify-start gap-x-1">

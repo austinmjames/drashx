@@ -1,0 +1,1092 @@
+{
+ "sources": {
+  "bede-731": {
+   "title": "Bede’s Ecclesiastical History of England",
+   "author": "Bede, translated by A. M. Sellar",
+   "year": 1907,
+   "url": "https://www.gutenberg.org/ebooks/38326",
+   "license": "Public domain in the United States",
+   "standpoint": "History by an English monk, finished in 731, with the translator’s notes"
+  },
+  "schaff-4": {
+   "title": "History of the Christian Church, Volume IV",
+   "author": "Philip Schaff",
+   "year": 1885,
+   "url": "https://www.ccel.org/ccel/schaff/hcc4",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  }
+ },
+ "events": [
+  {
+   "id": "event:bishops-for-london-and-rochester",
+   "tradition": "christian",
+   "title": "London and Rochester receive bishops",
+   "startYear": 604,
+   "endYear": 604,
+   "dating": "recorded",
+   "place": "Kent, England",
+   "description": "Augustine ordains Mellitus and Justus.",
+   "detail": "Mellitus went to the East Saxons, whose main town was London. Bede says that King Æthelberht of Kent supported the work.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "In the year of our Lord 604, Augustine, Archbishop of Britain, ordained two bishops, to wit, Mellitus and Justus"
+    },
+    {
+     "source": "bede-731",
+     "text": "when this province also received the word of truth, by the preaching of Mellitus"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-aethelberht",
+   "tradition": "christian",
+   "title": "Death of King Æthelberht of Kent",
+   "startYear": 616,
+   "endYear": 616,
+   "dating": "recorded",
+   "place": "Kent, England",
+   "description": "Bede calls him the first English king to enter heaven.",
+   "detail": "Bede reports that some kingdoms returned to older worship after his death. Two bishops left for the Continent for a time.",
+   "tags": [
+    "death",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "[II, 1.] In the year 616, Ethelbert, king of Kent died."
+    },
+    {
+     "source": "bede-731",
+     "text": "He was the third of the English kings who ruled over all the southern provinces that are divided from the northern by the river Humber and the borders contiguous to it;(190) but the first of all that ascended to the heavenly kingdom."
+    },
+    {
+     "source": "bede-731",
+     "text": "The death of Ethelbert in Kent (616 A.D.) and that of Sabert in Essex, soon after, lead to a pagan reaction in both provinces; Mellitus and Justus take refuge on the Continent; Laurentius, intending to follow them, is stopped by a vision which leads to the conversion of King Eadbald and the recovery of Kent for Christianity."
+    }
+   ]
+  },
+  {
+   "id": "event:edwin-baptized",
+   "tradition": "christian",
+   "title": "King Edwin is baptized at York",
+   "startYear": 627,
+   "endYear": 627,
+   "dating": "recorded",
+   "place": "York, England",
+   "description": "Bishop Paulinus baptizes him at Easter.",
+   "detail": "Edwin ruled Northumbria. Bede tells how the king first asked his advisers what they thought of the new faith.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "[Ib.] In the year 627, King Edwin was baptized, with his nation, at Easter."
+    },
+    {
+     "source": "bede-731",
+     "text": "Paulinus consenting, the king did as he said; for, holding a council with the wise men,(230) he asked of every one in particular what he thought of this doctrine hitherto unknown to them, and the new worship of God that was preached?"
+    }
+   ]
+  },
+  {
+   "id": "event:edwin-killed",
+   "tradition": "christian",
+   "title": "King Edwin is killed in battle",
+   "startYear": 633,
+   "endYear": 633,
+   "dating": "recorded",
+   "place": "England",
+   "description": "Paulinus leaves Northumbria for Kent.",
+   "detail": "Edwin fell in a battle against Penda of Mercia and a British king named Cadwallon. The mission in the north was interrupted.",
+   "tags": [
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "[II, 14.] In the year 633, King Edwin being killed, Paulinus returned to Kent."
+    },
+    {
+     "source": "bede-731",
+     "text": "Caedwalla,(270) king of the Britons, rebelled against him, being supported by the vigorous Penda, of the royal race of the Mercians, who from that time governed that nation for twenty-two years with varying success."
+    }
+   ]
+  },
+  {
+   "id": "event:aidan-at-lindisfarne",
+   "tradition": "christian",
+   "title": "Aidan settles at Lindisfarne",
+   "startYear": 635,
+   "endYear": 635,
+   "dating": "recorded",
+   "place": "Lindisfarne, England",
+   "description": "He comes from the monastery of Iona.",
+   "detail": "King Oswald had asked for a teacher. Bede praises Aidan’s way of life, although he disagreed with him about the date of Easter.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "Christianity is brought again to Northumbria (635 A.D.) by the Celtic Mission, sent from Iona at the request of Oswald, who nobly co-operates with Aidan in the work of evangelization. Aidan fixes his see at Lindisfarne."
+    },
+    {
+     "source": "bede-731",
+     "text": "they sent him Bishop Aidan, a man of singular gentleness, piety, and moderation; having a zeal of God, but not fully according to knowledge"
+    }
+   ]
+  },
+  {
+   "id": "event:kent-orders-idols-destroyed",
+   "tradition": "christian",
+   "title": "Kent acts against pagan worship",
+   "startYear": 640,
+   "endYear": 640,
+   "dating": "recorded",
+   "place": "Kent, England",
+   "description": "King Eorcenberht orders idols to be destroyed.",
+   "detail": "Bede says that he was the first English king to give such an order for his whole kingdom. The king also required people to keep the fast of Lent.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "In Kent, Earconbert succeeds Eadbald in 640 A.D., and takes vigorous measures for the suppression of idolatry."
+    },
+    {
+     "source": "bede-731",
+     "text": "He was the first of the English kings that of his supreme authority commanded the idols throughout his whole kingdom to be forsaken and destroyed, and the fast of forty days to be observed; and that the same might not be lightly neglected, he appointed fitting and condign punishments for the offenders."
+    }
+   ]
+  },
+  {
+   "id": "event:oswald-killed",
+   "tradition": "christian",
+   "title": "King Oswald is killed in battle",
+   "startYear": 642,
+   "endYear": 642,
+   "dating": "recorded",
+   "place": "England",
+   "description": "He was soon honored as a saint.",
+   "detail": "Oswald had supported Aidan’s mission in Northumbria. Bede collects stories of healing at the place where he died.",
+   "tags": [
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "[III, 8.] In the year 642, King Oswald was slain."
+    },
+    {
+     "source": "bede-731",
+     "text": "How miracles of healing have been frequently wrought in the place where King Oswald was killed; and how, first, a traveller’s horse was restored and afterwards a young girl cured of the palsy."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-aidan",
+   "tradition": "christian",
+   "title": "Death of Aidan of Lindisfarne",
+   "startYear": 651,
+   "endYear": 651,
+   "dating": "recorded",
+   "place": "Lindisfarne, England",
+   "description": "He had led the Northumbrian mission for about sixteen years.",
+   "detail": "He died in the same year as King Oswine, who had supported him. Bishop Finan followed him at Lindisfarne.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "[III, 14.] In the year 651, King Oswin was killed, and Bishop Aidan died."
+    }
+   ]
+  },
+  {
+   "id": "event:middle-angles-convert",
+   "tradition": "christian",
+   "title": "The Middle Angles accept Christianity",
+   "startYear": 653,
+   "endYear": 653,
+   "dating": "recorded",
+   "place": "England",
+   "description": "Their prince, Peada, is baptized.",
+   "detail": "He wished to marry a daughter of the king of Northumbria. Four priests went back with him to teach.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "In 653 the Middle Angles (who occupied a part of Mercia) are converted, their prince, Peada, being persuaded chiefly by his brother-in-law, Alchfrid, a son of Oswy."
+    },
+    {
+     "source": "bede-731",
+     "text": "requesting to have his daughter Alchfled(401) given him to wife; but he could not obtain his desire unless he would receive the faith of Christ, and be baptized, with the nation which he governed."
+    },
+    {
+     "source": "bede-731",
+     "text": "having received four priests, who by reason of their learning and good life were deemed proper to instruct and baptize his nation, he returned home with much joy."
+    }
+   ]
+  },
+  {
+   "id": "event:mercia-christian-rule",
+   "tradition": "christian",
+   "title": "Mercia comes under Christian rule",
+   "startYear": 655,
+   "endYear": 655,
+   "dating": "recorded",
+   "place": "England",
+   "description": "King Penda dies in battle against Northumbria.",
+   "detail": "Penda had kept the older religion. Bede says that he still allowed Christian preaching in his kingdom.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "[III, 21.] In the year 655, Penda was slain, and the Mercians became Christians."
+    },
+    {
+     "source": "bede-731",
+     "text": "Nor did King Penda forbid the preaching of the Word even among his people, the Mercians, if any were willing to hear it"
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-hertford",
+   "tradition": "christian",
+   "title": "The Council of Hertford",
+   "startYear": 673,
+   "endYear": 673,
+   "dating": "recorded",
+   "place": "Hertford, England",
+   "description": "English bishops meet under Archbishop Theodore.",
+   "detail": "They agreed on ten rules. These covered the date of Easter, the work of bishops and marriage.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "[IV, 5.] In the year 673, Egbert, king of Kent, died; and a synod was held at Hertford, in the presence of King Egfrid, Archbishop Theodore presiding: the synod was of great profit, and its decrees are contained in ten articles."
+    }
+   ]
+  },
+  {
+   "id": "event:wearmouth-and-jarrow",
+   "tradition": "christian",
+   "title": "Wearmouth and Jarrow are founded",
+   "startYear": 674,
+   "endYear": 682,
+   "dating": "approximate",
+   "place": "Northumbria, England",
+   "description": "Benedict Biscop builds two linked monasteries.",
+   "detail": "He brought books and craft workers from the Continent. Bede spent nearly all his life there.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "Wearmouth was founded in 674, Jarrow in 681 or 682."
+    },
+    {
+     "source": "bede-731",
+     "text": "The land on which Bede was born was granted by Egfrid to Benedict Biscop for the foundation of the monasteries a short time after the birth of Bede."
+    },
+    {
+     "source": "bede-731",
+     "text": "I was given, by the care of kinsmen, at seven years of age, to be educated by the most reverend Abbot Benedict,(1043) and afterwards by Ceolfrid,(1044) and spending all the remaining time of my life a dweller in that monastery, I wholly applied myself to the study of Scripture"
+    }
+   ]
+  },
+  {
+   "id": "event:wilfrid-expelled",
+   "tradition": "christian",
+   "title": "Bishop Wilfrid loses his post",
+   "startYear": 678,
+   "endYear": 678,
+   "dating": "recorded",
+   "place": "Northumbria, England",
+   "description": "King Ecgfrith sends him away.",
+   "detail": "Other bishops were appointed in his place. Wilfrid went to Rome to appeal.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "[IV, 12.] In the year 678, a comet appeared; Bishop Wilfrid was driven from his see by King Egfrid; and Bosa, Eata, and Eadhaed were consecrated bishops in his stead."
+    },
+    {
+     "source": "bede-731",
+     "text": "Afterwards, in the reign of Egfrid, he was expelled from his bishopric, and others were consecrated bishops in his stead, of whom mention has been made above.(910) Designing to go to Rome, to plead his cause before the Apostolic Pope, he took ship"
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-hatfield",
+   "tradition": "christian",
+   "title": "The Council of Hatfield",
+   "startYear": 680,
+   "endYear": 680,
+   "dating": "recorded",
+   "place": "Hatfield, England",
+   "description": "English bishops state their agreement with the wider church.",
+   "detail": "The dispute was about whether Christ had one will or two. A representative of the pope attended.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "In the Council of Hatfield (680 A.D.) the English Church asserts its orthodoxy and unites with the continental Churches in repudiating the heresy of the Monothelites."
+    },
+    {
+     "source": "bede-731",
+     "text": "[IV, 21.] In the year 680, a synod was held in the plain of Haethfelth, concerning the Catholic faith, Archbishop Theodore presiding; John, the Roman abbot, was also present."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-hilda",
+   "tradition": "christian",
+   "title": "Death of Hilda of Whitby",
+   "startYear": 680,
+   "endYear": 680,
+   "dating": "recorded",
+   "place": "Whitby, England",
+   "description": "She led a monastery of both men and women.",
+   "detail": "Kings and bishops asked for her advice. Bede says that five of her students became bishops.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "[614-680 A.D.] In the year after this, that is the year of our Lord 680, the most religious handmaid of Christ, Hilda,(681) abbess of the monastery that is called Streanaeshalch,(682) as we mentioned above, after having done many heavenly deeds on earth, passed thence to receive the rewards of the heavenly life, on the 17th of November, at the age of sixty-six years."
+    },
+    {
+     "source": "bede-731",
+     "text": "not only meaner men in their need, but sometimes even kings and princes, sought and received her counsel"
+    },
+    {
+     "source": "bede-731",
+     "text": "we have seen five from that monastery who afterwards became bishops, and all of them men of singular merit and sanctity, whose names were Bosa,(692) Aetla,(693) Oftfor,(694) John,(695) and Wilfrid"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-cuthbert",
+   "tradition": "christian",
+   "title": "Death of Cuthbert",
+   "startYear": 687,
+   "endYear": 687,
+   "dating": "recorded",
+   "place": "Lindisfarne, England",
+   "description": "He had been a monk, a bishop and a hermit.",
+   "detail": "Bede wrote his life in verse and in prose. He was buried at Lindisfarne, and his body was later moved to Durham.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Cuthbert (d. March 20, 687), whose life has been written by Bede, prior of the famous monastery of Mailros (Melrose), afterwards bishop of Lindisfarne, and last a hermit, is another legendary saint of Scotland"
+    },
+    {
+     "source": "bede-731",
+     "text": "I have written the Life of the Holy Father Cuthbert,(1054) who was both monk and bishop, first in heroic verse, and afterwards in prose."
+    }
+   ]
+  },
+  {
+   "id": "event:caedwalla-baptized-in-rome",
+   "tradition": "christian",
+   "title": "A West Saxon king is baptized in Rome",
+   "startYear": 689,
+   "endYear": 689,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "King Cædwalla dies a few days later.",
+   "detail": "He had given up his throne to make the journey. Pope Sergius baptized him at Easter.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "For coming to Rome, at the time that Sergius(795) was pope, he was baptized on the Holy Saturday before Easter Day,(796) in the year of our Lord 689, and being still in his white garments,(797) he fell sick, and was set free from the bonds of the flesh on the 20th of April, and obtained an entrance into the kingdom of the blessed in Heaven."
+    }
+   ]
+  },
+  {
+   "id": "event:iona-changes-easter",
+   "tradition": "christian",
+   "title": "Iona accepts the Roman date of Easter",
+   "startYear": 716,
+   "endYear": 716,
+   "dating": "recorded",
+   "place": "Iona, Scotland",
+   "description": "Ecgberht persuades the monks.",
+   "detail": "He was an English monk who had lived in Ireland. The Synod of Whitby had chosen the same date for Northumbria in 664.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "For in the year of our Lord 716, when Osred(988) was slain, and Coenred(989) took upon him the government of the kingdom of the Northumbrians, the father and priest,(990) Egbert, beloved of God, and worthy to be named with all honour, whom we have before often mentioned, came to them from Ireland, and was honourably and joyfully received."
+    },
+    {
+     "source": "bede-731",
+     "text": "In the year 716, Osred, king of the Northumbrians, was killed; and Ceolred, king of the Mercians, died; and the man of God, Egbert, brought the monks of Hii to observe the Catholic Easter and the ecclesiastical tonsure"
+    }
+   ]
+  },
+  {
+   "id": "event:boniface-made-bishop",
+   "tradition": "christian",
+   "title": "Boniface is made a mission bishop",
+   "startYear": 723,
+   "endYear": 723,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "Pope Gregory II sends him to the German lands.",
+   "detail": "He did not have a fixed diocese at first. Some historians place the event in 722.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "In 723 he paid, on invitation, a second visit to Rome, and was consecrated by Gregory II. as a missionary bishop without a diocese (episcopus regionarius)."
+    }
+   ]
+  },
+  {
+   "id": "event:bede-finishes-history",
+   "tradition": "christian",
+   "title": "Bede finishes his history of the English church",
+   "startYear": 731,
+   "endYear": 731,
+   "dating": "recorded",
+   "place": "Jarrow, England",
+   "description": "It covers the story of Britain up to his own day.",
+   "detail": "Bede names the people who gave him information. The work counts years from the birth of Christ.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "Then follows an account of the state of the English episcopate in 731, the year in which Bede finished the History."
+    },
+    {
+     "source": "bede-731",
+     "text": "My principal authority and aid in this work was the most learned and reverend Abbot Albinus;(7) who, educated in the Church of Canterbury by those venerable and learned men, Archbishop Theodore(8) of blessed memory, and the Abbot Hadrian,(9) transmitted to me by Nothelm,(10) the pious priest of the Church of London, either in writing, or by word of mouth"
+    }
+   ]
+  },
+  {
+   "id": "event:york-archbishopric",
+   "tradition": "christian",
+   "title": "York becomes the seat of an archbishop",
+   "startYear": 735,
+   "endYear": 735,
+   "dating": "recorded",
+   "place": "York, England",
+   "description": "Ecgberht receives the pallium from Rome.",
+   "detail": "The pallium is a band of wool worn by archbishops. England now had two archbishops, at Canterbury and York.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "bede-731",
+     "text": "In the year 735, Nothelm was ordained archbishop; and bishop Egbert, having received the pall from the Apostolic see, was the first to be established as archbishop(1060) after Paulinus"
+    }
+   ]
+  },
+  {
+   "id": "event:bavarian-dioceses",
+   "tradition": "christian",
+   "title": "Bavaria is divided into dioceses",
+   "startYear": 739,
+   "endYear": 739,
+   "dating": "recorded",
+   "place": "Bavaria",
+   "description": "Boniface works with Duke Odilo.",
+   "detail": "The four seats were Salzburg, Freising, Passau and Regensburg. All four still exist.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "On his return he founded, in concert with Duke Odilo, four Bavarian bishoprics at Salzburg, Freising, Passau, and Ratisbon or Regensburg (739)."
+    }
+   ]
+  },
+  {
+   "id": "event:john-of-damascus",
+   "tradition": "christian",
+   "title": "John of Damascus writes on faith and icons",
+   "startYear": 750,
+   "endYear": 750,
+   "dating": "approximate",
+   "place": "Mar Saba, near Bethlehem",
+   "description": "He writes from a land under Muslim rule.",
+   "detail": "Schaff dates him to about 750. He defended the use of icons and wrote the Fount of Knowledge, a long summary of Greek Christian teaching.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "John of Damascus (chief defender of image-worship, about 750)"
+    },
+    {
+     "source": "schaff-4",
+     "text": "His great work, the \"Fount of Knowledge,\" was not only the summary of the theological discussions of the ancient Eastern Church, which was then and is to-day accepted as authoritative in that communion"
+    }
+   ]
+  },
+  {
+   "id": "event:libri-carolini",
+   "tradition": "christian",
+   "title": "Charlemagne’s court answers the Council of Nicaea",
+   "startYear": 790,
+   "endYear": 790,
+   "dating": "approximate",
+   "place": "Aachen",
+   "description": "The Libri Carolini argue against honoring images.",
+   "detail": "The work allows images as decoration and for devotion. It disagrees with both the council of 754 and the council of 787.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Charlemagne, with the aid of his chaplains, especially Alcuin, prepared and published, three years after the Nicene Council, an important work on image-worship under the title Quatuor Libri Carolini (790)."
+    },
+    {
+     "source": "schaff-4",
+     "text": "[556] He decidedly rejects image-worship, but allows the use of images for ornament and devotion, and supports his view with Scripture passages and patristic quotations."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-alcuin",
+   "tradition": "christian",
+   "title": "Death of Alcuin",
+   "startYear": 804,
+   "endYear": 804,
+   "dating": "recorded",
+   "place": "Tours, France",
+   "description": "He was an English scholar at Charlemagne’s court.",
+   "detail": "Charlemagne called him his teacher. He corrected the text of the Latin Bible and later led the abbey of Saint Martin at Tours.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Alcuin (d. 804) brought some knowledge of it from his native England"
+    },
+    {
+     "source": "schaff-4",
+     "text": "He called Alcuin, whom he first met in Italy (781), his own \"beloved teacher,\" and he was himself his most docile pupil."
+    },
+    {
+     "source": "schaff-4",
+     "text": "Charlemagne felt the need of a revision of the corrupt text of the Vulgate, and entrusted Alcuin with the task."
+    }
+   ]
+  },
+  {
+   "id": "event:claudius-of-turin",
+   "tradition": "christian",
+   "title": "Claudius becomes bishop of Turin",
+   "startYear": 814,
+   "endYear": 814,
+   "dating": "approximate",
+   "place": "Turin, Italy",
+   "description": "He removes images from churches.",
+   "detail": "He came from Spain and had served at the court of Louis the Pious. He argued that honor given to images was wrong, and other churchmen wrote against him.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Claudius, bishop of Turin (814-839), was a native of Spain, but spent three years as chaplain at the court of Louis the Pious and was sent by him to the diocese of Turin."
+    },
+    {
+     "source": "schaff-4",
+     "text": "[566] He found the Italian churches full of pictures and picture-worshipers."
+    }
+   ]
+  },
+  {
+   "id": "event:paschasius-on-eucharist",
+   "tradition": "christian",
+   "title": "A book on the Lord’s Supper starts a debate",
+   "startYear": 831,
+   "endYear": 831,
+   "dating": "recorded",
+   "place": "Corbie, France",
+   "description": "Paschasius Radbertus writes about the bread and wine.",
+   "detail": "He taught that they become the body of Christ. Ratramnus, a monk of the same abbey, explained it in a different way.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "The fame of Paschasius Radbertus rests upon his treatise on The body and blood of the Lord, [1347] which appeared in 831, and in an improved form in 844."
+    },
+    {
+     "source": "schaff-4",
+     "text": "The chief opponent of transubstantiation was Ratramnus, [709] a contemporary monk at Corbie, and a man of considerable literary reputation."
+    }
+   ]
+  },
+  {
+   "id": "event:paulicians-persecuted",
+   "tradition": "christian",
+   "title": "Paulicians are persecuted in the Byzantine Empire",
+   "startYear": 844,
+   "endYear": 844,
+   "dating": "approximate",
+   "place": "Asia Minor",
+   "description": "Empress Theodora’s government acts against them.",
+   "detail": "The Paulicians were a Christian group that the imperial church called heretical. Schaff repeats a report of one hundred thousand deaths, a figure that cannot be confirmed.",
+   "tags": [
+    "religious",
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Theodora, who restored the worship of images, cruelly persecuted them, and under her short reign one hundred thousand Paulicians were put to death by the sword, the gibbet, or the flames (844)."
+    }
+   ]
+  },
+  {
+   "id": "event:rabanus-maurus-archbishop",
+   "tradition": "christian",
+   "title": "Rabanus Maurus becomes archbishop of Mainz",
+   "startYear": 847,
+   "endYear": 847,
+   "dating": "recorded",
+   "place": "Mainz, Germany",
+   "description": "He had been a teacher and abbot at Fulda.",
+   "detail": "He also wrote hymns in Latin. A chronicle says that he fed hundreds of people a day during a famine.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "[476] Rabanus Maurus, a native of Mainz (Mayence) on the Rhine, a pupil of Alcuin, monk and abbot in the convent of Fulda, archbishop of Mainz from 847 to 856, was the chief Poet of the Carolingian age, and the first German who wrote Latin hymns."
+    },
+    {
+     "source": "schaff-4",
+     "text": "In the Annals of Fulda begun by Enhard (not to be confounded with Einhard), and continued by Rudolf, it is gratefully recorded that during the great famine in Germany in 850 Raban fed more than 300 persons daily in the village of Winzel."
+    }
+   ]
+  },
+  {
+   "id": "event:eriugena-on-predestination",
+   "tradition": "christian",
+   "title": "Eriugena writes on predestination",
+   "startYear": 850,
+   "endYear": 850,
+   "dating": "approximate",
+   "place": "France",
+   "description": "Archbishop Hincmar had asked for his help.",
+   "detail": "He was an Irish scholar at the court of Charles the Bald. The book was part of a wider dispute about the teaching of Gottschalk.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "At the request of Hincmar, who was very anxious to secure learned aid, but mistook his man, John Scotus Erigena wrote a book on Predestination (in 850), and dedicated it to Hincmar and his friend Pardulus, Bishop of Laon."
+    }
+   ]
+  },
+  {
+   "id": "event:lothair-divorce",
+   "tradition": "christian",
+   "title": "Pope Nicholas I overrules a king’s divorce",
+   "startYear": 865,
+   "endYear": 865,
+   "dating": "recorded",
+   "place": "Lorraine",
+   "description": "King Lothair II takes back his wife, Teutberga.",
+   "detail": "Church councils in the kingdom had approved the divorce. The pope cancelled their decisions and removed two archbishops.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Lothair, after many equivocations, yielded at last (865)."
+    },
+    {
+     "source": "schaff-4",
+     "text": "Nicolas, being appealed to by the injured lady, defended fearlessly the sacredness of matrimony; he annulled the decisions of synods, and deposed the archbishops of Cologne and Treves for conniving at the immorality of their sovereign."
+    }
+   ]
+  },
+  {
+   "id": "event:slavonic-worship-approved",
+   "tradition": "christian",
+   "title": "The pope approves worship in Slavonic",
+   "startYear": 868,
+   "endYear": 868,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Cyril and Methodius explain their work to Adrian II.",
+   "detail": "Cyril died in Rome in 869. Methodius went back to Moravia as an archbishop.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "In 868 Cyrillus and Methodius went to Rome, and a perfect agreement was arrived at between them and Pope Adrian II., both with respect to the use of the Slavic language in religious service and with respect to the independent position of the Slavic church, subject only to the authority of the Pope."
+    },
+    {
+     "source": "schaff-4",
+     "text": "Cyrillus died in Rome, Feb. 14, 869, but Methodius returned to Moravia, having been consecrated archbishop of the Pannonian diocese."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-photius",
+   "tradition": "christian",
+   "title": "Death of Photius",
+   "startYear": 891,
+   "endYear": 891,
+   "dating": "approximate",
+   "place": "Constantinople",
+   "description": "He had served twice as patriarch of Constantinople.",
+   "detail": "He spent his last years in a monastery. His Library contains notes on 280 books.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Photius spent the last five years of his life in a cloister, and died 891."
+    },
+    {
+     "source": "schaff-4",
+     "text": "[909] The greatest of these was his so-called Library, [910] which is a unique work, being nothing less than notices, critiques and extracts of two hundred and eighty works of the most diverse kinds, which he had read."
+    }
+   ]
+  },
+  {
+   "id": "event:trial-of-formosus",
+   "tradition": "christian",
+   "title": "A dead pope is put on trial",
+   "startYear": 897,
+   "endYear": 897,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Pope Stephen condemns his predecessor Formosus.",
+   "detail": "The body was taken from its tomb for the trial. Stephen was killed the same year, and Pope John IX later restored the good name of Formosus.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "His second successor and bitter enemy, Stephen VII. (VI.), a creature of the party of Lambert, caused his corpse to be exhumed, clad in pontifical robes, arraigned in a mock trial, condemned and deposed"
+    },
+    {
+     "source": "schaff-4",
+     "text": "But the party of Berengar again obtained the ascendency; Stephen VII. was thrown into prison and strangled (897)."
+    },
+    {
+     "source": "schaff-4",
+     "text": "John IX. restored the character of Formosus."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-notker",
+   "tradition": "christian",
+   "title": "Death of Notker of Saint Gall",
+   "startYear": 912,
+   "endYear": 912,
+   "dating": "recorded",
+   "place": "Saint Gall, Switzerland",
+   "description": "He was a poet and teacher.",
+   "detail": "He wrote words for long melodies sung at Mass. His byname, Balbulus, means the little stammerer.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Notker Balbulus, the abbot (died 912), gave a lasting impulse to sacred poetry and music, as the inventor or chief promoter of the mediaeval Laudes or Prosae"
+    },
+    {
+     "source": "schaff-4",
+     "text": "Notker, surnamed the Older, or Balbulus (\"the little Stammerer, \"from a slight lisp in his speech)"
+    }
+   ]
+  },
+  {
+   "id": "event:dunstan-archbishop",
+   "tradition": "christian",
+   "title": "Dunstan becomes archbishop of Canterbury",
+   "startYear": 961,
+   "endYear": 961,
+   "dating": "approximate",
+   "place": "Canterbury, England",
+   "description": "He promotes the Benedictine rule in English monasteries.",
+   "detail": "He had been abbot of Glastonbury. He was also a leading adviser to King Edgar.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Dunstan (925-May 19, 988), first as abbot of Glastonbury, then as bishop of Winchester and London, and last as archbishop of Canterbury (961) and virtual ruler of the kingdom."
+    },
+    {
+     "source": "schaff-4",
+     "text": "he enforced the Benedictine rule, filled the leading sees and richer livings with Benedictines"
+    }
+   ]
+  },
+  {
+   "id": "event:otto-crowned-emperor",
+   "tradition": "christian",
+   "title": "Otto I is crowned emperor",
+   "startYear": 962,
+   "endYear": 962,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Pope John XII crowns the German king.",
+   "detail": "The two rulers soon fell out, and Otto had the pope removed in 963. The title of emperor stayed with German kings.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "He crossed the Alps, and was anointed Roman emperor by John XII. in 962."
+    },
+    {
+     "source": "schaff-4",
+     "text": "Hereafter the imperial crown of Rome was always held by the German nation, but the legal assumption of the titles of Emperor and Augustus depended on the act of coronation by the pope."
+    }
+   ]
+  },
+  {
+   "id": "event:poland-turns-to-christianity",
+   "tradition": "christian",
+   "title": "Poland’s ruling family turns to Christianity",
+   "startYear": 965,
+   "endYear": 965,
+   "dating": "recorded",
+   "place": "Poland",
+   "description": "Duke Mieszko marries Dobrawa of Bohemia.",
+   "detail": "She was a Christian and brought priests with her. Mieszko was baptized the next year.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Dombrowka brought a number of Bohemian priests with her to Poland, 965, and in the following year Mieczyslav himself was converted and baptized."
+    }
+   ]
+  },
+  {
+   "id": "event:magdeburg-archbishopric",
+   "tradition": "christian",
+   "title": "An archbishop’s seat is founded at Magdeburg",
+   "startYear": 968,
+   "endYear": 968,
+   "dating": "recorded",
+   "place": "Magdeburg, Germany",
+   "description": "It is meant for a mission to the Slavs.",
+   "detail": "Otto I had defeated the Wends, a Slavic people east of his kingdom. New dioceses followed his conquests.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Episcopal sees were founded at Havelberg in 946, at Altenburg or Oldenburg in 948, at Meissen, Merseburg, and Zeitz in 968, and in the last year an archiepiscopal see was founded at Magdeburg."
+    },
+    {
+     "source": "schaff-4",
+     "text": "The decisive victories which Otto I. gained over the Wends, gave him an opportunity to attempt, on a large scale, the establishment of the Christian church among them."
+    }
+   ]
+  },
+  {
+   "id": "event:ulrich-declared-saint",
+   "tradition": "christian",
+   "title": "The pope declares Ulrich of Augsburg a saint",
+   "startYear": 993,
+   "endYear": 993,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "It is the earliest known case of a pope doing this.",
+   "detail": "Ulrich had been bishop of Augsburg and died in 973. A report on his life was read at a council in Rome.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "The first known example of a papal canonization is the canonization of Ulrich, bishop of Augsburg (d. 973), by John XV. who, at a Lateran synod composed of nineteen dignitaries, in 993, declared him a saint"
+    }
+   ]
+  },
+  {
+   "id": "event:olaf-tryggvason",
+   "tradition": "christian",
+   "title": "Olaf Tryggvason rules Norway",
+   "startYear": 995,
+   "endYear": 995,
+   "dating": "recorded",
+   "place": "Norway",
+   "description": "He promotes Christianity, often by force.",
+   "detail": "Olaf had become a Christian in England. Norse sagas written much later describe threats and violence against those who refused baptism.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "he easily made himself master of the country, in 995, and immediately set about making Christianity its religion, \"punishing severely,\" as Snorre says, \"all who opposed him, killing some, mutilating others, and driving the rest into banishment"
+    },
+    {
+     "source": "schaff-4",
+     "text": "In England he became acquainted with Christianity and immediately embraced it, but he carried his viking-nature almost unchanged over into Christianity, and a fiercer knight of the cross was probably never seen."
+    }
+   ]
+  },
+  {
+   "id": "event:gerbert-becomes-pope",
+   "tradition": "christian",
+   "title": "Gerbert becomes Pope Sylvester II",
+   "startYear": 999,
+   "endYear": 999,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He was a scholar from France.",
+   "detail": "He was known for his work in mathematics and astronomy. He had taught Emperor Otto III.",
+   "tags": [
+    "religious",
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "After the sudden and probably violent death of Gregory V. (999), the emperor elected, with the assent of the clergy and the people, his friend and preceptor, Gerbert, archbishop of Rheims, and then of Ravenna, to the papal throne."
+    },
+    {
+     "source": "schaff-4",
+     "text": "Gerbert was the first French pope, a man of rare learning and ability, and moral integrity."
+    }
+   ]
+  }
+ ]
+}

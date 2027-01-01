@@ -1,0 +1,1500 @@
+{
+ "sources": {
+  "besant-palmer-1871": {
+   "title": "Jerusalem, the City of Herod and Saladin",
+   "author": "Walter Besant and E. H. Palmer",
+   "year": 1871,
+   "url": "https://www.gutenberg.org/ebooks/60319",
+   "license": "Public domain in the United States",
+   "standpoint": "A Western history of its time. It uses Arabic writers, and its judgements of Muslims are often unfair"
+  },
+  "rappoport-1904-xi": {
+   "title": "History of Egypt, Volume 11",
+   "author": "A. S. Rappoport",
+   "year": 1904,
+   "url": "https://www.gutenberg.org/ebooks/17331",
+   "license": "Public domain in the United States",
+   "standpoint": "A Western history of its time. It uses Arabic writers, and its judgements of Muslims are often unfair"
+  },
+  "scott-1904-i": {
+   "title": "History of the Moorish Empire in Europe, Volume 1",
+   "author": "S. P. Scott",
+   "year": 1904,
+   "url": "https://www.gutenberg.org/ebooks/73203",
+   "license": "Public domain in the United States",
+   "standpoint": "A Western history of its time. It uses Arabic writers, and its judgements of Muslims are often unfair"
+  },
+  "scott-1904-ii": {
+   "title": "History of the Moorish Empire in Europe, Volume 2",
+   "author": "S. P. Scott",
+   "year": 1904,
+   "url": "https://www.gutenberg.org/ebooks/73214",
+   "license": "Public domain in the United States",
+   "standpoint": "A Western history of its time. It uses Arabic writers, and its judgements of Muslims are often unfair"
+  }
+ },
+ "events": [
+  {
+   "id": "event:umar-ii-temple-mount-lamps",
+   "tradition": "islamic",
+   "title": "Umar II changes who lights the Jerusalem sanctuary",
+   "startYear": 717,
+   "endYear": 717,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Jewish workers had looked after its lamps until then.",
+   "detail": "The story is told by later writers. The work passed to men who had been bought as slaves for the sanctuary.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "He died at Jerusalem, after a short reign of three years, and was succeeded (A.D. 717) by ‘Omar ibn Abd el ‘Aziz, surnamed El Mehdí."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "It is related that this prince dismissed the Jews who had been hitherto employed in lighting up the sanctuary, and put in their places some of the slaves before-mentioned as having been purchased by ‘Abd el Melik, at the price of a fifth of the treasury (El Khums)."
+    }
+   ]
+  },
+  {
+   "id": "event:nilometer-on-rawda",
+   "tradition": "islamic",
+   "title": "A new Nilometer is built on Rawda island",
+   "startYear": 718,
+   "endYear": 718,
+   "dating": "approximate",
+   "place": "Fustat",
+   "description": "It measures the height of the Nile’s flood.",
+   "detail": "An older gauge at Helwan had fallen in. The height of the flood helped officials set the year’s taxes.",
+   "tags": [
+    "science & tech",
+    "economic & trade"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904-xi",
+     "text": "In the year 718 he learned that the Nilometer established at Helwan, a little below Fostat, had fallen in, and hastened to report the fact to the caliph."
+    },
+    {
+     "source": "rappoport-1904-xi",
+     "text": "By the orders of this prince the ruined Nilometer was abandoned, and a new one built at the meridional point of the island now called Rhodha, just between Fostat and Gizeh."
+    }
+   ]
+  },
+  {
+   "id": "event:jerusalem-earthquake-al-aqsa-doors",
+   "tradition": "islamic",
+   "title": "Gold doors pay to repair the Jerusalem mosque",
+   "startYear": 755,
+   "endYear": 755,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "An earthquake has damaged the south of the sanctuary.",
+   "detail": "The caliph al-Mansur had the gold and silver stripped from the doors and made into coins. The rebuilt part later fell and was built again to a new plan.",
+   "tags": [
+    "disasters & crisis",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "In the reign of the second ‘Abbasside caliph, Abu Ja‘afer Mansúr (A.D. 755), a severe earthquake shook Jerusalem; and the southern portion of the Haram es Sheríf, standing as it did upon an artificially-raised platform, suffered most severely from the shock."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "In order to meet the expense of repairing the breaches thus made, the caliph ordered the gold and silver plates, with which the munificence of ‘Abd el Melik had covered the doors of the Masjid, to be stripped off, converted into coin, and applied to the restoration of the edifice."
+    }
+   ]
+  },
+  {
+   "id": "event:palestine-tribal-war-796",
+   "tradition": "islamic",
+   "title": "Tribal war damages towns in Palestine",
+   "startYear": 796,
+   "endYear": 796,
+   "dating": "recorded",
+   "place": "Palestine",
+   "description": "Towns in the west of the land are sacked and roads are unsafe.",
+   "detail": "The fighting was between two groups of border tribes. Places that escaped attack were cut off for a long time.",
+   "tags": [
+    "military & conflict",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "In the year 796 new and unexpected troubles came upon Palestine."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "A civil war broke out between two of the border-tribes—the Beni Yoktán and the Ismaelíyeh,—and the country was devastated by hordes of savage Bedawín."
+    }
+   ]
+  },
+  {
+   "id": "event:asad-ibn-al-furat-sails-to-sicily",
+   "tradition": "islamic",
+   "title": "Asad ibn al-Furat leads an army to Sicily",
+   "startYear": 827,
+   "endYear": 827,
+   "dating": "recorded",
+   "place": "Mazara, Sicily",
+   "description": "A judge and scholar of law commands the fleet from Tunisia.",
+   "detail": "A rebel Byzantine officer had asked for help. The army landed at Mazara and began a conquest that took decades.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "scott-1904-ii",
+     "text": "The supreme command was intrusted to Asad-Ibn-Forat, Kadi of Tunis, a personage more renowned as a jurist and a theologian than as a master of the art of war, and who, like Musa, had already passed the ordinary limit of manly vigor and military ambition."
+    },
+    {
+     "source": "scott-1904-ii",
+     "text": "A fleet of a hundred vessels, exclusive of the squadron of the rebels, was equipped, and sailed from Susa on the thirteenth of June, 827."
+    }
+   ]
+  },
+  {
+   "id": "event:second-fleet-for-sicily",
+   "tradition": "islamic",
+   "title": "A larger fleet sails for Sicily",
+   "startYear": 830,
+   "endYear": 830,
+   "dating": "recorded",
+   "place": "Sicily",
+   "description": "Three hundred ships bring new troops from North Africa.",
+   "detail": "The Aghlabid ruler had put down a revolt at home and could now send help. Palermo fell the next year.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "scott-1904-ii",
+     "text": "An imposing fleet of three hundred ships, transporting an army of twenty thousand men, sailed in the year 830 from the harbors of Africa."
+    }
+   ]
+  },
+  {
+   "id": "event:al-mamun-restores-dome-of-the-rock",
+   "tradition": "islamic",
+   "title": "Al-Ma’mun repairs the Dome of the Rock",
+   "startYear": 831,
+   "endYear": 831,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "His name is placed on the building’s doors and walls.",
+   "detail": "The builder’s name, Abd al-Malik, was changed to al-Ma’mun in the inscription inside. The original date was left, which gives the change away.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "Jerusalem also profited by Mamún’s peaceful rule and æsthetic tastes, and the Haram buildings were thoroughly restored."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "The servant of God ‘Abdallah, the Imám al Mamún [_read_ ‘Abd el Melik], Commander of the Faithful, built this dome in the year 72 (A.D. 691)."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "Executed by Sáleh ibn Yahyah, one of the slaves of the Commander of the Faithful, in the month Rabí‘ el Ákhir, in the year 216.” (May, A.D. 831.)"
+    }
+   ]
+  },
+  {
+   "id": "event:al-mutasim-becomes-caliph",
+   "tradition": "islamic",
+   "title": "Al-Mu‘tasim becomes caliph",
+   "startYear": 833,
+   "endYear": 833,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "He builds up a guard of Turkish soldiers.",
+   "detail": "He was the first caliph to add the name of God to his throne name, and those after him did the same. The guard later grew strong enough to choose caliphs.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904-xi",
+     "text": "In the year 218 of the Hegira (a. d. 833), Muhammed el-Mutasim succeeded his brother el-Mamun."
+    },
+    {
+     "source": "rappoport-1904-xi",
+     "text": "On ascending the throne, he assumed the title el-Mutasim b'lllah, that is \"strengthened by God,\" and his example was followed by all his successors."
+    },
+    {
+     "source": "rappoport-1904-xi",
+     "text": "Ever anxious to augment his own body-guard, and finding the number of Turks he annually received as tribute insufficient, el-Mutasim purchased a great many for the purpose of training them for that particular service."
+    }
+   ]
+  },
+  {
+   "id": "event:tamim-abu-harb-holds-jerusalem",
+   "tradition": "islamic",
+   "title": "Rebels hold Jerusalem for a short time",
+   "startYear": 842,
+   "endYear": 842,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "Tamim Abu Harb leads a revolt in Palestine.",
+   "detail": "The Christian patriarch paid a large sum to save the churches. The caliph’s army defeated the rebels soon after.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "In the year 842 a fanatical chieftain, named Temím Abu Háreb, headed a large army of desperadoes, and, after some temporary successes in Syria, made himself master of Jerusalem."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "The churches and other Christian edifices were only saved from destruction on the payment of a large ransom by the patriarch; on receiving this, the insurgents vacated the city, and were shortly afterwards entirely defeated by the caliph’s forces."
+    }
+   ]
+  },
+  {
+   "id": "event:jerusalem-dome-story-846",
+   "tradition": "islamic",
+   "title": "A story of the dome that moved by itself",
+   "startYear": 846,
+   "endYear": 846,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "Guards at the Dome of the Rock are said to have seen it shift in an earthquake.",
+   "detail": "They told of seeing stars and feeling rain, and of a voice that ordered the dome back into place. It is told as a wonder, not as a record of damage.",
+   "tags": [
+    "disasters & crisis",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "A wonderful story is told of the great earthquake which took place in the year 846 A.D.: namely, that in the night, the guards of the Cubbet es Sakhrah were suddenly astonished to find the dome itself displaced, so that they could see the stars and feel the rain splashing upon their faces."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "Then they heard a low voice saying gently, “Put it straight again,” and gradually it settled down into its ordinary state."
+    }
+   ]
+  },
+  {
+   "id": "event:soldiers-choose-al-mutazz",
+   "tradition": "islamic",
+   "title": "Turkish soldiers put al-Mu‘tazz on the throne",
+   "startYear": 866,
+   "endYear": 866,
+   "dating": "recorded",
+   "place": "Samarra",
+   "description": "They have turned against the caliph al-Musta‘in.",
+   "detail": "The new caliph was the brother of the man they removed, according to this account; others call them cousins. The army now decided who ruled.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904-xi",
+     "text": "During his brief reign the Moslems were defeated by the Byzantines at Awasia, and in 866 the Turkish soldiers revolted against the caliph and elected his brother Mutazz in his place."
+    }
+   ]
+  },
+  {
+   "id": "event:ibn-tulun-arrives-in-egypt",
+   "tradition": "islamic",
+   "title": "Ahmad ibn Tulun arrives to govern Egypt",
+   "startYear": 868,
+   "endYear": 868,
+   "dating": "recorded",
+   "place": "Fustat",
+   "description": "He comes as deputy for his stepfather.",
+   "detail": "He soon ruled in his own right and kept Egypt’s taxes. His mosque still stands in Cairo.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904-xi",
+     "text": "In the meantime the mother of Ahmed had married the influential General Baik-Bey, and when the latter was given the rulership of Egypt in the year 868 a. d. (254 a.h.), he sent his stepson as proxy, according to the custom of the time."
+    },
+    {
+     "source": "rappoport-1904-xi",
+     "text": "On the 23d Ramadhan 254 (15th September, 868), Ahmed ibn Tulun arrived at Fostat."
+    }
+   ]
+  },
+  {
+   "id": "event:malta-comes-under-muslim-rule",
+   "tradition": "islamic",
+   "title": "Malta comes under Muslim rule",
+   "startYear": 870,
+   "endYear": 870,
+   "dating": "recorded",
+   "place": "Malta",
+   "description": "The island is held until the Normans arrive in 1090.",
+   "detail": "The language of Malta still goes back to the Arabic spoken there. Muslims lived on the island long after the Normans took it.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "scott-1904-ii",
+     "text": "Taken by the Moslems in 870, it was occupied by the Norman troops, led by Count Roger in person, in 1090."
+    }
+   ]
+  },
+  {
+   "id": "event:qarmatian-movement-begins",
+   "tradition": "islamic",
+   "title": "The Qarmatian movement begins",
+   "startYear": 877,
+   "endYear": 877,
+   "dating": "approximate",
+   "place": "Iraq",
+   "description": "Hamdan Qarmat gives the Quran a hidden meaning.",
+   "detail": "It grew from the Ismaili Shia mission and spread through Iraq and Syria. Most of what is known comes from its opponents.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "The power of the caliphs was now upon the wane: the disorders consequent upon the introduction of Turkish guards at Baghdád by El Mo‘tassem first weakened their authority; but the revolt of the Carmathians in 877, during the reign of El Mo‘tammed Billah, struck the first fatal blow against the House of Abbas."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "The sect of the Carmathians was founded by a certain Hamdán, surnamed Carmat."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "His doctrines consisted in allegorising the text of the Cor’án and the precepts of Islamism, and in substituting for their exterior observance other and fanciful duties."
+    }
+   ]
+  },
+  {
+   "id": "event:ibn-tuluns-son-rebels",
+   "tradition": "islamic",
+   "title": "Ibn Tulun’s son is defeated in North Africa",
+   "startYear": 880,
+   "endYear": 880,
+   "dating": "recorded",
+   "place": "Barca, Libya",
+   "description": "Al-Abbas had fled Egypt with money and troops.",
+   "detail": "He attacked the Aghlabids, who drove him back with Berber help. His father’s army then captured him.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904-xi",
+     "text": "One of his sons, El-Abbas, had quarrelled with his father, and had marched to Barca, with troops which he led afterwards to disaster, and had taken with him money to the amount of 1,000,000 dinars ($2,530,000)."
+    },
+    {
+     "source": "rappoport-1904-xi",
+     "text": "The neighbouring Berbers gave Ibrahim their assistance, and Abbas was defeated and retreated to Barca in 880."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-ibn-tulun",
+   "tradition": "islamic",
+   "title": "Death of Ahmad ibn Tulun",
+   "startYear": 884,
+   "endYear": 884,
+   "dating": "recorded",
+   "place": "Fustat",
+   "description": "His son Khumarawayh rules Egypt and Syria after him.",
+   "detail": "He had spent money on hospitals, schools and a large mosque. He fell ill on campaign near Tarsus.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904-xi",
+     "text": "He obeyed his doctor's orders as little as the caliph's, and his malady, aggravated by improper diet, caused his death in his fifty-first year at Fostat in 884, whither he had withdrawn."
+    },
+    {
+     "source": "rappoport-1904-xi",
+     "text": "He gave large sums not only for the erection of palaces and barracks, but also for hospitals and educational advancement."
+    }
+   ]
+  },
+  {
+   "id": "event:muslim-base-in-provence",
+   "tradition": "islamic",
+   "title": "Sailors from Spain set up a base in Provence",
+   "startYear": 889,
+   "endYear": 889,
+   "dating": "approximate",
+   "place": "Provence",
+   "description": "About twenty men land in a storm and stay.",
+   "detail": "Others joined them, and the base was used for raids into France and the Alps. The account of the first landing comes from Christian writers.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "scott-1904-i",
+     "text": "In the year 889, a band of twenty Moorish pirates were driven by a tempest into the Gulf of Grimaud, which washes the shores of Lower Provence."
+    },
+    {
+     "source": "scott-1904-i",
+     "text": "Their predatory habits tempted them to explore the adjacent country; a village was surprised and plundered; and further investigation convinced them of the advantages which chance had thrown in their way for the foundation of a permanent colony."
+    }
+   ]
+  },
+  {
+   "id": "event:khumarawayh-offers-his-daughter",
+   "tradition": "islamic",
+   "title": "Egypt’s ruler offers his daughter to the caliph’s family",
+   "startYear": 892,
+   "endYear": 892,
+   "dating": "approximate",
+   "place": "Baghdad",
+   "description": "She is known as Qatr al-Nada, or Dewdrop.",
+   "detail": "The offer was meant to settle a long quarrel between Egypt and Baghdad. The caliph married her himself.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904-xi",
+     "text": "When Muatadid became caliph in 892, he offered his daughter Katr en-Neda (Dewdrop) in marriage to the caliph's son."
+    }
+   ]
+  },
+  {
+   "id": "event:tulunid-rule-ends",
+   "tradition": "islamic",
+   "title": "Tulunid rule in Egypt ends",
+   "startYear": 904,
+   "endYear": 904,
+   "dating": "recorded",
+   "place": "Fustat",
+   "description": "Harun ibn Khumarawayh is killed in a quarrel among his guards.",
+   "detail": "A caliph’s army and fleet were already close to the city. Egypt went back to governors sent from Baghdad.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904-xi",
+     "text": "At the close of the year he was before Fostat, and at the same time a fleet appeared at Damietta."
+    },
+    {
+     "source": "rappoport-1904-xi",
+     "text": "A quarrel arose amongst Harun's body-guard, in which the unlucky prince was killed (904)."
+    }
+   ]
+  },
+  {
+   "id": "event:black-stone-taken-from-mecca",
+   "tradition": "islamic",
+   "title": "Qarmatians take the Black Stone from Mecca",
+   "startYear": 929,
+   "endYear": 929,
+   "dating": "approximate",
+   "place": "Mecca",
+   "description": "They attack during the pilgrimage and kill many pilgrims.",
+   "detail": "The stone was given back about twenty years later. The count of thirty thousand dead comes from later writers.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "In 929 Mecca itself was pillaged, thirty thousand pilgrims slain, and the black stone, the special object of adoration to the true believer, was carried off."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "A few years later the “black stone” was restored and the Ka‘abah and Mecca were once more opened for the Mohammedan pilgrims."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-abdallah-al-mahdi",
+   "tradition": "islamic",
+   "title": "Death of the first Fatimid caliph",
+   "startYear": 934,
+   "endYear": 934,
+   "dating": "recorded",
+   "place": "Mahdia, Tunisia",
+   "description": "Abdallah al-Mahdi had ruled from North Africa.",
+   "detail": "He claimed descent from Fatima, the Prophet’s daughter, and the right to lead all Muslims. His son al-Qa’im followed him.",
+   "tags": [
+    "religious",
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "After a series of romantic adventures, he made himself master of Africa (A.D. 910), where he assumed the title and authority of Caliph, and gave himself out to be the Mehdí, or last of the Imáms, foretold by Mohammed."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "At his death, which happened in A.D. 934, he was succeeded by his son, Al Cáïm bi Amr Illah, who reigned until A.D. 946."
+    }
+   ]
+  },
+  {
+   "id": "event:ikhshid-rules-egypt",
+   "tradition": "islamic",
+   "title": "Al-Ikhshid takes over Egypt",
+   "startYear": 936,
+   "endYear": 936,
+   "dating": "approximate",
+   "place": "Fustat",
+   "description": "A Turkish commander starts a new ruling family.",
+   "detail": "He governed in the caliph’s name and gained Syria too. His family held Egypt until the Fatimids came.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "This state of things, however, continued but for a short time, and in 936 the government of Egypt was again usurped by a Turk named Ikhshíd, who, after some opposition from the troops of the Er Rádhí Billah (the last of the caliphs who enjoyed the authority or deserved the name), obtained undisputed possession of Syria."
+    }
+   ]
+  },
+  {
+   "id": "event:jerusalem-churches-attacked-937",
+   "tradition": "islamic",
+   "title": "Churches in Jerusalem are attacked",
+   "startYear": 937,
+   "endYear": 937,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "The church buildings at the tomb of Jesus are damaged.",
+   "detail": "The buildings had been damaged and repaired before. They were restored again in the years that followed.",
+   "tags": [
+    "religious",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "we learn that in 937 the church of Constantine was destroyed, and the churches of Calvary and the Resurrection once more ruined and despoiled."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-al-ikhshid",
+   "tradition": "islamic",
+   "title": "Death of al-Ikhshid",
+   "startYear": 946,
+   "endYear": 946,
+   "dating": "recorded",
+   "place": "Damascus",
+   "description": "His young sons follow him in name.",
+   "detail": "The real ruler was Kafur, a Black official who had been enslaved as a boy. He later ruled Egypt himself.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904-xi",
+     "text": "Thus we see that the year 334 of the Hegira (a. d. 946) was full of important events, to which was soon added the death of Muhammed el-Ikshid."
+    }
+   ]
+  },
+  {
+   "id": "event:al-muizz-becomes-caliph",
+   "tradition": "islamic",
+   "title": "Al-Mu‘izz becomes Fatimid caliph",
+   "startYear": 953,
+   "endYear": 953,
+   "dating": "recorded",
+   "place": "Mansuriyya, Tunisia",
+   "description": "He will send the army that takes Egypt.",
+   "detail": "He moved his court to the new city of Cairo. An Egyptian account praises him for justice and love of learning.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904-xi",
+     "text": "Dying in 953, he was succeeded by Muiz ad-Din."
+    },
+    {
+     "source": "rappoport-1904-xi",
+     "text": "He is described as a warlike and ambitious prince, but, notwithstanding, he was especially distinguished for justice and was fond of learning."
+    }
+   ]
+  },
+  {
+   "id": "event:crete-returns-to-byzantium",
+   "tradition": "islamic",
+   "title": "Byzantium retakes Crete",
+   "startYear": 961,
+   "endYear": 961,
+   "dating": "recorded",
+   "place": "Crete",
+   "description": "Refugees from Muslim Spain had held the island.",
+   "detail": "They had been driven out of Cordoba and then Alexandria. Their state on Crete lasted for more than a century.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "scott-1904-ii",
+     "text": "Crete, captured by refugees from Spain, who, exiled from that country for treason during the reign of Al-Hakem I., were subsequently driven from Alexandria by the infuriated populace, whose hospitality they had abused, remained in the hands of the Moslems until 961, when it was reconquered by the Greeks."
+    }
+   ]
+  },
+  {
+   "id": "event:al-hakim-becomes-caliph",
+   "tradition": "islamic",
+   "title": "Al-Hakim becomes caliph as a boy",
+   "startYear": 996,
+   "endYear": 996,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "He is eleven years old.",
+   "detail": "His reign is remembered for sudden and harsh laws. The Druze hold him in special honour.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "His death happened in October, A.D. 996; and the caliphate then passed to El Hakem bi Amr Illah, about whom it will be necessary to speak more in detail."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "Hakem was born at Cairo on the 23rd of August, 985 A.D., and was consequently only eleven years and five months old when he ascended the throne."
+    }
+   ]
+  },
+  {
+   "id": "event:al-hakim-kills-his-guardian",
+   "tradition": "islamic",
+   "title": "Al-Hakim has his guardian killed",
+   "startYear": 999,
+   "endYear": 999,
+   "dating": "approximate",
+   "place": "Cairo",
+   "description": "Barjawan had held power in his name.",
+   "detail": "The young caliph sent for him with a message about a lizard that had grown into a dragon. He then ruled alone.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "One morning (on the 15th of April, 999 A.D.) he sent a message to his guardian, couched in the following words: “The little lizard has become a huge dragon, and calls for thee!” Barjewán hastened, all trembling, into the presence of Hakem, who then and there ordered him to be beheaded."
+    }
+   ]
+  },
+  {
+   "id": "event:cairo-public-lessons",
+   "tradition": "islamic",
+   "title": "Public teaching sessions open in Cairo",
+   "startYear": 1004,
+   "endYear": 1004,
+   "dating": "approximate",
+   "place": "Cairo",
+   "description": "They cover mathematics and other sciences.",
+   "detail": "Some students went on to learn Ismaili teaching. They are linked with the House of Knowledge that al-Hakim founded.",
+   "tags": [
+    "religious",
+    "science & tech",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "In the year 1004, they held public assemblies in Cairo under the presidency of the last-mentioned officer."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "These meetings were called _mejális el hikmeh_, or “scientific meetings,” and were devoted to instructing those present in the mathematical and other sciences; but such as were considered worthy, were admitted to a more intimate participation in their mysteries, and were taught the secret doctrines of the sect, consisting of a strange _mélange_ of Persian and Gnostic ideas."
+    }
+   ]
+  },
+  {
+   "id": "event:church-of-holy-sepulchre-destroyed",
+   "tradition": "islamic",
+   "title": "Al-Hakim orders the Church of the Holy Sepulchre destroyed",
+   "startYear": 1009,
+   "endYear": 1009,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "The church marks the place honoured as the tomb of Jesus.",
+   "detail": "A Byzantine emperor paid for its rebuilding under a later caliph. News of the destruction spread through Europe.",
+   "tags": [
+    "religious",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "Three years later, Hakem gave the order for the destruction of the Church of the Holy Sepulchre at Jerusalem."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "“In the year 1009,” he says, though his date appears to be wrong by one year, “the Church of the Sepulchre was entirely destroyed by order of the prince of Babylon...."
+    }
+   ]
+  },
+  {
+   "id": "event:women-of-cairo-confined",
+   "tradition": "islamic",
+   "title": "Al-Hakim orders women in Cairo to stay indoors",
+   "startYear": 1014,
+   "endYear": 1014,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "Shoemakers are told not to make shoes for them.",
+   "detail": "The order is said to have lasted until he died, more than seven years later. The accounts come from writers hostile to him.",
+   "tags": [
+    "law",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "In 1014 he ordered all the women of Cairo to confine themselves rigorously to their houses, and forbade them even to appear at the doors or windows, and shoemakers were forbidden to make shoes for them."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "This state of constraint they were compelled to endure until his death,—that is, for more than seven years and a half."
+    }
+   ]
+  },
+  {
+   "id": "event:dome-of-the-rock-falls",
+   "tradition": "islamic",
+   "title": "The dome of the Dome of the Rock falls",
+   "startYear": 1016,
+   "endYear": 1016,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "An earthquake brings it down.",
+   "detail": "The foundations were not badly hurt. The caliph al-Zahir’s name appears on the repairs.",
+   "tags": [
+    "disasters & crisis",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "In the year 1016 a fresh earthquake occurred, and the great cupola over the Sakhrah fell down, though without much injury happening to the foundations of the building."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "The same prince also restored the cupola itself, as we learn from another inscription, engraved upon the wooden framework of the cupola, and repeated at each of the four points of the compass."
+    }
+   ]
+  },
+  {
+   "id": "event:dome-of-the-rock-repaired",
+   "tradition": "islamic",
+   "title": "The dome of the Dome of the Rock is repaired",
+   "startYear": 1022,
+   "endYear": 1022,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "An inscription gives the date and the name of the official in charge.",
+   "detail": "It was written on the wooden frame of the dome. The caliph al-Zahir paid for the work.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "The same prince also restored the cupola itself, as we learn from another inscription, engraved upon the wooden framework of the cupola, and repeated at each of the four points of the compass."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "The work was executed by the servant of God, the Emír, the confidant of the Imáms, the prop of the empire, ‘Alí ibn Ahmed Ináhet Allah, in the year 413 (A.D. 1022)."
+    }
+   ]
+  },
+  {
+   "id": "event:mirdasids-take-aleppo",
+   "tradition": "islamic",
+   "title": "The Mirdasids take Aleppo",
+   "startYear": 1023,
+   "endYear": 1023,
+   "dating": "approximate",
+   "place": "Aleppo, Syria",
+   "description": "An Arab tribe drives out the Fatimid governor.",
+   "detail": "They held the city against a Byzantine attack in 1030. Aleppo changed hands several times in this century.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904-xi",
+     "text": "One of the former's slaves conspired against his master, and gave Aleppo into the hands of the Fatimites, whose governor maintained himself there till 1023."
+    },
+    {
+     "source": "rappoport-1904-xi",
+     "text": "In this year, however, Aleppo fell into the power of the Benu Kilab, who defended the town with great success against Romanus in 1030."
+    }
+   ]
+  },
+  {
+   "id": "event:earthquakes-of-1034",
+   "tradition": "islamic",
+   "title": "Earthquakes strike Syria and Egypt",
+   "startYear": 1034,
+   "endYear": 1034,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "Part of Jerusalem’s wall falls.",
+   "detail": "A large part of the citadel, known as David’s prayer place, also came down. The city’s mosque needed new repairs.",
+   "tags": [
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "In 1034 fresh earthquakes devastated Syria and Egypt; some of the walls of Jerusalem were destroyed, and a large portion of the Mihráb Dá‘úd (that is, the building now called the Cala‘at Jálút) fell to the ground."
+    }
+   ]
+  },
+  {
+   "id": "event:yahya-ibn-ibrahim-pilgrimage",
+   "tradition": "islamic",
+   "title": "A Sahara chief goes on pilgrimage to Mecca",
+   "startYear": 1036,
+   "endYear": 1036,
+   "dating": "approximate",
+   "place": "Mecca",
+   "description": "Yahya ibn Ibrahim returns looking for a teacher for his people.",
+   "detail": "He found one in Abdallah ibn Yasin, whose followers became the Almoravids. They went on to rule Morocco and much of Spain.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "scott-1904-ii",
+     "text": "A certain chieftain, Yahya-Ibn-Ibrahim, belonging to the tribe of Djidala, a subdivision of the Lamtounah, and a zealous but ignorant Moslem, performed, through motives of curiosity and devotion, about the year 1036, the pilgrimage to the Holy Cities of Arabia enjoined upon his sect, but rare among his countrymen."
+    },
+    {
+     "source": "scott-1904-ii",
+     "text": "Inspired by the fervent zeal of a proselyte, Yahya requested of his teacher that one of his followers might be selected to accompany him to expound to the benighted tribes of the Sahara the doctrines and the duties of Islam."
+    }
+   ]
+  },
+  {
+   "id": "event:normans-land-in-sicily",
+   "tradition": "islamic",
+   "title": "Normans cross to Muslim Sicily",
+   "startYear": 1061,
+   "endYear": 1061,
+   "dating": "recorded",
+   "place": "Messina, Sicily",
+   "description": "Roger lands at night with a small force.",
+   "detail": "Muslim rulers on the island were fighting each other, and one of them had asked for help. The conquest took thirty years.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "scott-1904-ii",
+     "text": "The attempt was resolved upon; the assistance of Robert, Duke of Calabria, was secured, and, in the spring of 1061, Roger, with a small detachment of soldiers, crossed the Strait by night, and at daybreak, through the timely assistance of the conspirators, was introduced into the fortifications of Messina."
+    }
+   ]
+  },
+  {
+   "id": "event:palestine-earthquake-1068",
+   "tradition": "islamic",
+   "title": "An earthquake shakes Palestine",
+   "startYear": 1068,
+   "endYear": 1068,
+   "dating": "recorded",
+   "place": "Palestine",
+   "description": "People say the rock under the Dome split and closed again.",
+   "detail": "Much of the town of Ramla was destroyed. The story about the rock is told as a wonder.",
+   "tags": [
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "This period seems to have been especially fertile in volcanic disturbances, for again, in the year 1068, a fearful earthquake convulsed all Palestine."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "On this occasion, the Sakhrah is said to have been rent asunder by the shock, and the cleft miraculously reclosed."
+    }
+   ]
+  },
+  {
+   "id": "event:badr-al-jamali-takes-charge",
+   "tradition": "islamic",
+   "title": "Badr al-Jamali takes charge of Egypt",
+   "startYear": 1075,
+   "endYear": 1075,
+   "dating": "approximate",
+   "place": "Cairo",
+   "description": "The caliph al-Mustansir has asked him for help.",
+   "detail": "Soldiers had been fighting over the capital and had robbed the palace library. Badr had rival officers killed and then restored order.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904-xi",
+     "text": "Bedr proceeded to Acre with his best Syrian troops, landed in the neighbourhood of Damietta and proceeded towards the capital, which he entered without difficulty (January, 1075)."
+    },
+    {
+     "source": "rappoport-1904-xi",
+     "text": "He was appointed general and first vizier, so that he now held both the highest military and civil authority."
+    },
+    {
+     "source": "rappoport-1904-xi",
+     "text": "Under his rule, peace and order were at last restored to Egypt, and the income of the state was increased under his excellent government."
+    }
+   ]
+  },
+  {
+   "id": "event:atsiz-retakes-jerusalem",
+   "tradition": "islamic",
+   "title": "The Turkish commander Atsiz takes Jerusalem",
+   "startYear": 1077,
+   "endYear": 1077,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "The city passes from Cairo’s caliph to Baghdad’s.",
+   "detail": "A revolt against him was put down, and three thousand people are said to have been killed. Some accounts date his first capture of the city a few years earlier.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "In the year 1077 the city had been taken, after holding out till the defenders were in danger of starvation, by Atsiz the Kharesmian, and transferred from the Fatemite Caliph of Egypt to the Abbaside Khalif."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "After the defeat of Atsiz at Gaza, a rebellion was attempted in Jerusalem, which resulted in the massacre of three thousand of the people."
+    }
+   ]
+  },
+  {
+   "id": "event:hasan-i-sabbah-takes-alamut",
+   "tradition": "islamic",
+   "title": "Hasan-i Sabbah takes the castle of Alamut",
+   "startYear": 1090,
+   "endYear": 1090,
+   "dating": "recorded",
+   "place": "Alamut, Iran",
+   "description": "It becomes the centre of the Nizari Ismaili state.",
+   "detail": "Their enemies called them Assassins, and told stories about them that are not trusted today. The castle had its own water, farmland and stores.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "In 1090, he made himself master of the fortress of Alamút, built on the summit of a lofty mountain, with steep escarpments, a little distance from Casbín in the Persian province of ‘Irák."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "This castle he fortified and supplied with water, partly from artificial and partly from natural springs, and, by compelling the inhabitants to cultivate the surrounding land and store the produce in the subterranean granaries of the castle, he rendered it capable of sustaining a protracted siege."
+    }
+   ]
+  },
+  {
+   "id": "event:last-muslim-towns-in-sicily",
+   "tradition": "islamic",
+   "title": "The last Muslim towns in Sicily surrender",
+   "startYear": 1091,
+   "endYear": 1091,
+   "dating": "recorded",
+   "place": "Noto, Sicily",
+   "description": "Butera and Noto make terms with the Normans.",
+   "detail": "Many Muslims stayed on the island under Norman kings. Some served in the Norman army.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "scott-1904-ii",
+     "text": "In 1091 the cities of Butera and Noto, the last possessions of the Moslems in the island, were transferred by peaceful negotiation to the Normans, who now became the masters of Sicily."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-al-mustansir",
+   "tradition": "islamic",
+   "title": "Death of the caliph al-Mustansir",
+   "startYear": 1094,
+   "endYear": 1094,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "He had reigned for about sixty years.",
+   "detail": "His sons disputed the throne. Those who followed the elder son, Nizar, became the Nizari Ismailis.",
+   "tags": [
+    "religious",
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904-xi",
+     "text": "Upon the death of Mustanssir (1094), his successor El-Mustali Abu'l Kasim retained El-Afdhal in office."
+    },
+    {
+     "source": "rappoport-1904-xi",
+     "text": "His reign, which lasted sixty years, offers a constant alternation of success and defeat."
+    }
+   ]
+  },
+  {
+   "id": "event:valencia-surrenders-to-the-cid",
+   "tradition": "islamic",
+   "title": "Valencia surrenders to the Cid",
+   "startYear": 1094,
+   "endYear": 1094,
+   "dating": "recorded",
+   "place": "Valencia, Spain",
+   "description": "The terms let Muslims keep their mosques and laws.",
+   "detail": "The city had been starved during a long siege. The source says that the promises were later broken.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "scott-1904-ii",
+     "text": "A truce for fifteen days was agreed upon, followed on June fifteenth, 1094, by a capitulation, whose terms, under the circumstances, were most favorable to the Moors."
+    },
+    {
+     "source": "scott-1904-ii",
+     "text": "The authority, both civil and military, was, by its provisions, vested in the Moslem partisans of the Cid; the existing laws were to be preserved; the mosques were to remain in possession of the votaries of Islam, who were guaranteed the unmolested exercise of their worship;"
+    },
+    {
+     "source": "scott-1904-ii",
+     "text": "But, as soon as he felt himself secure, the contract--which had been concluded with the sanction of the clergy and confirmed by the solemn ceremonies of religion--was repudiated, and the open infraction of its provisions became notorious."
+    }
+   ]
+  },
+  {
+   "id": "event:al-afdal-is-murdered",
+   "tradition": "islamic",
+   "title": "The vizier al-Afdal is murdered",
+   "startYear": 1121,
+   "endYear": 1121,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "He had run Egypt for the Fatimid caliphs.",
+   "detail": "Some said that he was killed for his religious views, and others that the caliph wanted his wealth. He had held power since 1094.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904-xi",
+     "text": "He was afterwards murdered under Emir (December, 1121) because, according to some, he was not a zealous enough Shiite, but, according to others, because the caliph wished to gain possession of the enormous treasures of the vizier and to be absolutely independent."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-hasan-i-sabbah",
+   "tradition": "islamic",
+   "title": "Death of Hasan-i Sabbah",
+   "startYear": 1124,
+   "endYear": 1124,
+   "dating": "recorded",
+   "place": "Alamut, Iran",
+   "description": "Buzurg-Ummid leads the Nizari Ismailis after him.",
+   "detail": "He had led them from the castle for more than thirty years. Leadership later passed from father to son.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "Hassan died in 1124, after having chosen for his successor Kia Buzurgumíd, one of the most strenuous of his _dá‘ís_; and the dignity of grand master became ultimately hereditary in his family."
+    }
+   ]
+  },
+  {
+   "id": "event:caliph-al-amir-is-murdered",
+   "tradition": "islamic",
+   "title": "The caliph al-Amir is murdered",
+   "startYear": 1130,
+   "endYear": 1130,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "His cousin al-Hafiz takes the throne.",
+   "detail": "Many Ismailis in Yemen and India did not accept al-Hafiz. They held that al-Amir had left an infant son, al-Tayyib.",
+   "tags": [
+    "religious",
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904-xi",
+     "text": "Emir was also murdered (October 7, 1130), and was succeeded by his cousin, who ascended the throne under the name of Hafiz, and appointed a son of El-Afdhal as vizier, who, just as his father had done, soon became the real ruler, and did not even allow the caliph's name to be mentioned in the prayers; whereupon he also was murdered at the caliph's instigation."
+    }
+   ]
+  },
+  {
+   "id": "event:caliph-al-zafir-is-murdered",
+   "tradition": "islamic",
+   "title": "The caliph al-Zafir is murdered",
+   "startYear": 1154,
+   "endYear": 1154,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "His five-year-old son is made caliph.",
+   "detail": "The vizier Abbas was behind the killing. The Fatimid caliphs had little power in these last years.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "rappoport-1904-xi",
+     "text": "The last vizier, Abbas, murdered the caliph (March-April, 1154), and placed El-Faiz, the five-year-old son of the dead caliph, on the throne, but the child died in his eleventh year (July, 1160)."
+    }
+   ]
+  },
+  {
+   "id": "event:siege-of-damietta-1169",
+   "tradition": "islamic",
+   "title": "Saladin holds Damietta against a siege",
+   "startYear": 1169,
+   "endYear": 1169,
+   "dating": "recorded",
+   "place": "Damietta, Egypt",
+   "description": "The king of Jerusalem’s army gives up and goes home.",
+   "detail": "Saladin had just become vizier of Egypt. Nur al-Din attacked the crusaders in Syria at the same time.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "In 1169 the Franks made their final effort for the possession of Egypt, and besieged Damietta; but Saladin had garrisoned and provisioned the town so well that it was enabled to hold out until a fresh attack by Nûr-ed-dín upon the Syrian possessions of the Christians compelled them to abandon the attempt and return home bootless."
+    }
+   ]
+  },
+  {
+   "id": "event:saladin-enters-damascus",
+   "tradition": "islamic",
+   "title": "Nur al-Din dies and Saladin enters Damascus",
+   "startYear": 1174,
+   "endYear": 1174,
+   "dating": "recorded",
+   "place": "Damascus",
+   "description": "He takes the city without a fight.",
+   "detail": "Aleppo stayed loyal to Nur al-Din’s young son. The two sides agreed to keep what they held.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "But Saladin was flying at higher game; and when news reached him of the death of Nûr-ed-dín, in August 1174, he at once set out for Damascus."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "El Melik es Sálíh Ismáìl, who had succeeded his father upon the throne, was absent at Aleppo when Saladin arrived, and the latter established himself without opposition in the government of the town."
+    }
+   ]
+  },
+  {
+   "id": "event:crusader-raid-toward-medina",
+   "tradition": "islamic",
+   "title": "A crusader raid heads for Medina",
+   "startYear": 1182,
+   "endYear": 1182,
+   "dating": "recorded",
+   "place": "Red Sea",
+   "description": "Reynald of Kerak has ships carried over land to the Red Sea.",
+   "detail": "Husam al-Din Lu’lu’ caught the raiders a day’s march from the city. Most of the prisoners were put to death.",
+   "tags": [
+    "military & conflict",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "It was in this same year, 1182, that the Frank occupants of Kerek and Shobek determined to make an expedition against Medinah itself, and thus to attack the Mohammedans in the very birthplace and stronghold of their faith."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "That this was no idle threat was clear from the fact that the Prince Renaud of Kerek had caused ships to be constructed and carried over land to the Red Sea, and that troops had been transported in these vessels, and were actually on their way to Medinah."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "The Franks, rather more than three hundred in number, besides a body of rebellious Bedawín which had joined their ranks, had advanced within a day’s march of Medinah when Lúlú caught them up."
+    }
+   ]
+  },
+  {
+   "id": "event:saladin-takes-aleppo",
+   "tradition": "islamic",
+   "title": "Saladin takes Aleppo",
+   "startYear": 1183,
+   "endYear": 1183,
+   "dating": "recorded",
+   "place": "Aleppo, Syria",
+   "description": "He now rules both Egypt and most of Syria.",
+   "detail": "He gave its ruler the district of Sinjar in return. A Damascus poet said that it was a good sign for Jerusalem.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "In 1183 Saladin obtained possession of Hums, Amed, ‘Aintáb, and other places."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "He next besieged Aleppo, which he took after a short siege; though, to compensate the sovereign of that place, ‘Emád-ed-dín ibn Maudúd, for its loss, he bestowed upon him the territory of Sanjár."
+    }
+   ]
+  },
+  {
+   "id": "event:truce-of-saladin-and-richard",
+   "tradition": "islamic",
+   "title": "Saladin and Richard I agree a truce",
+   "startYear": 1192,
+   "endYear": 1192,
+   "dating": "recorded",
+   "place": "Jaffa",
+   "description": "Jerusalem stays under Muslim rule.",
+   "detail": "Unarmed Christian pilgrims could visit the city. The crusaders kept the coast between Tyre and Jaffa.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "A truce of three years and eight months, both by land and sea, was ultimately agreed upon, commencing 2nd of September, 1192."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-saladin",
+   "tradition": "islamic",
+   "title": "Death of Saladin",
+   "startYear": 1193,
+   "endYear": 1193,
+   "dating": "recorded",
+   "place": "Damascus",
+   "description": "He falls ill with a fever in February.",
+   "detail": "He was buried in Damascus, where his tomb can still be visited. His brother and sons divided his lands.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "But their joy was short-lived, for on the 21st of February, 1193, he was seized with a bilious fever, and after lingering for twelve days he expired, and was buried in the citadel of Damascus, in the apartments in which he died."
+    }
+   ]
+  },
+  {
+   "id": "event:al-muazzam-founds-a-law-college",
+   "tradition": "islamic",
+   "title": "Al-Mu‘azzam rules Syria from Damascus",
+   "startYear": 1218,
+   "endYear": 1218,
+   "dating": "recorded",
+   "place": "Damascus",
+   "description": "Saladin’s nephew founds a Hanafi college at the Jerusalem sanctuary.",
+   "detail": "The rest of his family followed the Shafi‘i school. He also built the Dome of the Grammarians for the study of Arabic.",
+   "tags": [
+    "religious",
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "El Melik el Moa̔zzem was a son of El ‘Ádil, Saladin’s brother, and succeeded his father in the government of Syria, in August, 1218, A.D."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "He was a Hanefite (departing in this from the traditions of his house, which had all along professed the doctrines of Es Shafí‘i), and founded a college for the sect in the Masjid el Aksa."
+    }
+   ]
+  },
+  {
+   "id": "event:majorca-falls-to-aragon",
+   "tradition": "islamic",
+   "title": "Aragon attacks Muslim Majorca",
+   "startYear": 1229,
+   "endYear": 1229,
+   "dating": "recorded",
+   "place": "Majorca",
+   "description": "King James I sails with a large fleet.",
+   "detail": "The capital fell on the last day of the year. Many people were killed or sold as slaves, and others fled to the mountains.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "scott-1904-ii",
+     "text": "A number of French and Genoese vessels, whose crews were more eager for Moorish spoil than for the triumph of the Cross, joined the forces of Aragon; and in the autumn of 1229 a flotilla of nearly two hundred ships set sail from the harbor of Salou for the island of Majorca."
+    },
+    {
+     "source": "scott-1904-ii",
+     "text": "On the last day of the year, before dawn, the Christian camp was under arms."
+    },
+    {
+     "source": "scott-1904-ii",
+     "text": "Fifty thousand persons perished; thirty thousand were sold as slaves, and a great number found a temporary asylum in the mountains among the hospitable and sympathetic peasantry."
+    }
+   ]
+  },
+  {
+   "id": "event:cordoba-falls-to-castile",
+   "tradition": "islamic",
+   "title": "Cordoba falls to Castile",
+   "startYear": 1236,
+   "endYear": 1236,
+   "dating": "recorded",
+   "place": "Cordoba",
+   "description": "It had been the capital of Muslim Spain.",
+   "detail": "A few hundred men climbed the wall at night in January, and King Ferdinand III came to help them. The city surrendered in the summer.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "scott-1904-ii",
+     "text": "During a stormy night in the month of January, 1236, the assailing party, numbering but a few hundred, advanced in silence to scale the walls"
+    },
+    {
+     "source": "scott-1904-ii",
+     "text": "The knights of Calatrava and Alcantara responded with eagerness to the call to arms, and with these and a considerable body of militia, to whom were confided the patrol and defence of the border, the Castilian general hastened to Cordova."
+    }
+   ]
+  },
+  {
+   "id": "event:baybars-visits-jerusalem",
+   "tradition": "islamic",
+   "title": "Baybars restores the sanctuary in Jerusalem",
+   "startYear": 1269,
+   "endYear": 1269,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "The sultan of Egypt stops there after his pilgrimage to Mecca.",
+   "detail": "He repaired al-Aqsa and the Dome of the Rock. He also put up a building at the place Muslims honour as the grave of Moses.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "besant-palmer-1871",
+     "text": "El Melik ed Dhaher Beybers, Sultan of Egypt, visited Jerusalem in 1269, on his return from a pilgrimage to Mecca."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "Passing by the “Red Hill,” between Jericho and Jerusalem, which is, according to the Muslims, the traditional site of Moses’ grave, he erected the building to which devotees yearly flock in crowds, to the present day."
+    },
+    {
+     "source": "besant-palmer-1871",
+     "text": "He repaired the Mosque El Aksa, and the Cubbet es Silsilah, and completely renovated the interior of the Cubbet es Sakhrah, which was in a very dilapidated condition."
+    }
+   ]
+  }
+ ]
+}

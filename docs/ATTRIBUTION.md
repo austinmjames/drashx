@@ -11,6 +11,8 @@ DrashX shows the Hebrew Bible and the Greek New Testament, then a lexicon popove
 | JPS 1917 | Sefaria | Public domain. |
 | World English Bible | [TehShrike/world-english-bible](https://github.com/TehShrike/world-english-bible) | Public domain. |
 
+Verse alignment: DrashX retains the original wording of the imported editions but presents it at the corresponding Greek-base verse anchors. The WEB's printed Matthew 23:13–14 and Philippians 1:16–17 have a different order; these four passages are mapped to the matching Greek-base verse numbers, not retranslated. The same Philippians alignment applies to Luther 1912, Reina-Valera 1909 and Van Dyck; Segond 1910 already has the Greek order. Source references: [WEB Matthew 23](https://ebible.org/engwebp/MAT23.htm), [WEB Philippians 1](https://ebible.org/engwebp/PHP01.htm), [Luther Philippians 1](https://ebible.org/deu1912/PHP01.htm), [Reina-Valera Philippians 1](https://ebible.org/spaRV1909/PHP01.htm), [Van Dyck Philippians 1](https://ebible.org/arb-vd/PHP01.htm), [Segond Philippians 1](https://ebible.org/fraLSG/PHP01.htm).
+
 The reading-text credit also lives in `data/texts/NOTICE.md`.
 
 ## Word study

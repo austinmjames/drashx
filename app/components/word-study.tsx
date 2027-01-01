@@ -65,6 +65,7 @@ type WordStudyApi = {
   scheduleClose: () => void;
   cancelClose: () => void;
   restoringFocus: () => boolean;
+  interacting: () => boolean;
 };
 
 const WordStudyContext = createContext<WordStudyApi | null>(null);
@@ -145,10 +146,17 @@ export function WordStudy({ children, project, naming, numbering }: { children: 
     setActive(null);
   }, [cancelClose]);
 
+  // A focused control owns the desktop card. Closing a top-layer select or
+  // shrinking loading/results can expose a word beneath a stationary pointer.
+  // Only an explicit click or keyboard focus may change the word in that state.
+  const interacting = useCallback(() => !!popoverRef.current?.contains(document.activeElement), []);
   const scheduleClose = useCallback(() => {
     cancelClose();
-    closeTimer.current = window.setTimeout(() => setActive(null), 220);
-  }, [cancelClose]);
+    if (interacting()) return;
+    closeTimer.current = window.setTimeout(() => {
+      if (!interacting()) setActive(null);
+    }, 220);
+  }, [cancelClose, interacting]);
 
   useEffect(() => {
     if (active) return;
@@ -242,6 +250,7 @@ export function WordStudy({ children, project, naming, numbering }: { children: 
     scheduleClose,
     cancelClose,
     restoringFocus: () => restoringFocus.current,
+    interacting,
   };
 
   return (
@@ -385,6 +394,7 @@ function WordButton({
       className={`inline cursor-pointer border-0 p-0 text-inherit font-[inherit] text-[length:inherit] leading-[inherit] touch-manipulation focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring ${selected ? "rounded-sm bg-highlight-selection" : "bg-transparent"}`}
       onPointerEnter={(event) => {
         if (study.sheet || event.pointerType !== "mouse" || !finePointer()) return;
+        if (study.interacting()) { study.cancelClose(); return; }
         openFrom(event.currentTarget);
       }}
       onPointerLeave={(event) => {
@@ -773,7 +783,8 @@ function WordSheet({
             }
           />
         </div>
-        <div ref={scrollerRef} className="dx-scroll min-h-0 flex-1 overflow-auto overscroll-contain px-4 pt-1 pb-4">
+        {/* At half height the sheet hangs below the screen. Room for that part lets the last lines scroll into view. */}
+        <div ref={scrollerRef} className="dx-scroll min-h-0 flex-1 overflow-auto overscroll-contain px-4 pt-1" style={{ paddingBottom: resting + 16 }}>
           <WordStudyTabs osis={word.osisId} position={word.position} project={study.project} naming={study.naming} numbering={study.numbering} onFollow={study.close}
             info={<StudyCard word={word} token={token} status={status} onRetry={onRetry} section="details" />} />
         </div>
