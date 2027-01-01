@@ -12,9 +12,12 @@ export type PastedCitations = {
 };
 type Draft = { label: string; kind: CitationKind | null; fields: Record<string, unknown> };
 
+/** A lookup for names read from a file, where a word such as "constructor" finds nothing. */
+const names = <T>(known: Record<string, T> = {}): Partial<Record<string, T>> => Object.assign(Object.create(null), known);
+
 // ---- LaTeX text
 const MARKS: Record<string, string> = { "`": "\u0300", "'": "\u0301", "^": "\u0302", "~": "\u0303", "=": "\u0304", u: "\u0306", ".": "\u0307", '"': "\u0308", r: "\u030a", H: "\u030b", v: "\u030c", d: "\u0323", c: "\u0327", k: "\u0328", b: "\u0331" };
-const LETTERS: Record<string, string> = { ss: "ß", ae: "æ", AE: "Æ", oe: "œ", OE: "Œ", aa: "å", AA: "Å", o: "ø", O: "Ø", l: "ł", L: "Ł", i: "i", j: "j", dh: "ð", DH: "Ð", th: "þ", TH: "Þ", textendash: "–", textemdash: "—", textquoteright: "’", textquoteleft: "‘", textquotedblleft: "“", textquotedblright: "”", textasciitilde: "~", textbackslash: "\\" };
+const LETTERS = names<string>({ ss: "ß", ae: "æ", AE: "Æ", oe: "œ", OE: "Œ", aa: "å", AA: "Å", o: "ø", O: "Ø", l: "ł", L: "Ł", i: "i", j: "j", dh: "ð", DH: "Ð", th: "þ", TH: "Þ", textendash: "–", textemdash: "—", textquoteright: "’", textquoteleft: "‘", textquotedblleft: "“", textquotedblright: "”", textasciitilde: "~", textbackslash: "\\" });
 function latex(text: string): string {
   return text
     .replace(/\\([`'^~=."])\s*(?:\{\s*(?:\\([ij])|(\p{L}))\s*\}|\\([ij])(?![A-Za-z])|(\p{L}))/gu, (_, mark, a, b, c, d) => (a ?? b ?? c ?? d) + MARKS[mark])
@@ -52,17 +55,36 @@ function bibName(raw: string): string {
 }
 const bibNames = (text = "") => splitOutside(text, /\s+and\s+/iuy).filter(name => name.trim() && name.trim().toLowerCase() !== "others").map(bibName);
 
-type BibEntry = { type: string; key: string; fields: Record<string, string>; broken?: true };
+/** Where a comment ends, past the braces inside it. Nothing in a comment is an entry. Returns -1 when it never closes. */
+function commentEnd(text: string, from: number, close: string): number {
+  let braces = 0, rounds = 0;
+  for (let i = from; i < text.length; i++) {
+    const c = text[i];
+    if (c === "\\") i++;
+    else if (!braces && !rounds && c === close) return i + 1;
+    else if (c === "{") braces++;
+    else if (c === "}") { if (braces) braces--; }
+    else if (close === ")" && !braces) { if (c === "(") rounds++; else if (c === ")") rounds--; }
+  }
+  return -1;
+}
+type BibEntry = { type: string; key: string; fields: Partial<Record<string, string>>; broken?: true };
 const BROKEN_LIMIT = 20;
 function bibEntries(text: string): BibEntry[] {
-  const entries: BibEntry[] = [], macros: Record<string, string> = {};
+  const entries: BibEntry[] = [], macros = names<string>();
   const start = /@\s*([A-Za-z]+)\s*([{(])/gu;
   let broken = 0;
   for (let match; (match = start.exec(text));) {
     const type = match[1].toLowerCase(), close = match[2] === "{" ? "}" : ")";
     let at = start.lastIndex, unclosed = false;
     const after = at;
-    if (type === "comment" || type === "preamble") continue;
+    if (type === "comment") {
+      const end = commentEnd(text, at, close);
+      // What follows may still be part of the comment, so none of it is read, and the comment is named as unreadable.
+      if (end < 0) { entries.push({ type, key: `Everything after an @${type} that never closes`, fields: {}, broken: true }); break; }
+      start.lastIndex = end;
+      continue;
+    }
     const space = () => { while (/[\s,]/u.test(text[at] ?? "")) at++; };
     const value = (): string => {
       let out = "";
@@ -75,7 +97,7 @@ function bibEntries(text: string): BibEntry[] {
           for (; at < text.length; at++) {
             if (text[at] === "\\") { at++; continue; }
             if (!depth && text[at] === (open === "{" ? "}" : '"')) break;
-            if (text[at] === "{") depth++; else if (text[at] === "}") depth--;
+            if (text[at] === "{") depth++; else if (text[at] === "}" && depth) depth--;
           }
           if (at >= text.length) unclosed = true;
           out += text.slice(from, at++);
@@ -89,7 +111,16 @@ function bibEntries(text: string): BibEntry[] {
         at++;
       }
     };
-    const fields: Record<string, string> = {};
+    if (type === "preamble") {
+      value();
+      while (/\s/u.test(text[at] ?? "")) at++;
+      // Not written as a preamble should be: pass over it as if it were a comment.
+      const end = !unclosed && text[at] === close ? at + 1 : commentEnd(text, after, close);
+      if (end < 0) { entries.push({ type, key: `Everything after an @${type} that never closes`, fields: {}, broken: true }); break; }
+      start.lastIndex = end;
+      continue;
+    }
+    const fields = names<string>();
     let key = "";
     if (type !== "string") { const name = /\s*([^\s,{}()=]*)\s*,/uy; name.lastIndex = at; const found = name.exec(text); if (found) { key = found[1]; at = name.lastIndex; } }
     for (space(); at < text.length && text[at] !== close; space()) {
@@ -112,13 +143,13 @@ function bibEntries(text: string): BibEntry[] {
   }
   return entries;
 }
-const BIB_KINDS: Record<string, CitationKind> = {
+const BIB_KINDS = names<CitationKind>({
   book: "book", mvbook: "book", booklet: "book", collection: "book", mvcollection: "book", proceedings: "book", reference: "book", phdthesis: "book", mastersthesis: "book", thesis: "book", techreport: "book", report: "book",
   inbook: "chapter", incollection: "chapter", inproceedings: "chapter", conference: "chapter", inreference: "chapter", article: "article", online: "web", electronic: "web", www: "web", webpage: "web",
-};
+});
 function fromBib({ type, key, fields: f, broken }: BibEntry): Draft {
   if (broken) return { label: key || type, kind: null, fields: {} };
-  const get = (...names: string[]) => { for (const name of names) { const text = f[name] && latex(f[name]); if (text) return text; } return undefined; };
+  const get = (...options: string[]) => { for (const name of options) { const text = f[name] && latex(f[name]); if (text) return text; } return undefined; };
   const titled = (main?: string, sub?: string) => main && sub ? `${main}${/[?!:]$/u.test(main) ? "" : ":"} ${sub}` : main;
   const title = titled(get("title"), get("subtitle")), series = get("series"), number = get("number");
   const kind = BIB_KINDS[type] ?? (type === "misc" || type === "unpublished" ? get("url", "howpublished")?.includes("http") ? "web" : null : null);
@@ -133,13 +164,13 @@ function fromBib({ type, key, fields: f, broken }: BibEntry): Draft {
 }
 
 // ---- RIS
-const RIS_KINDS: Record<string, CitationKind> = { BOOK: "book", EBOOK: "book", EDBOOK: "book", THES: "book", RPRT: "book", CHAP: "chapter", ECHAP: "chapter", CPAPER: "chapter", JOUR: "article", EJOUR: "article", MGZN: "article", NEWS: "article", ELEC: "web", BLOG: "web", WEB: "web" };
+const RIS_KINDS = names<CitationKind>({ BOOK: "book", EBOOK: "book", EDBOOK: "book", THES: "book", RPRT: "book", CHAP: "chapter", ECHAP: "chapter", CPAPER: "chapter", JOUR: "article", EJOUR: "article", MGZN: "article", NEWS: "article", ELEC: "web", BLOG: "web", WEB: "web" });
 function risEntries(text: string): Draft[] {
   const drafts: Draft[] = [];
-  let type = "", tags: Record<string, string[]> = {}, last = "";
+  let type = "", tags = names<string[]>(), last = "";
   const finish = () => {
     if (!type) return;
-    const all = (...names: string[]) => names.flatMap(name => tags[name] ?? []), one = (...names: string[]) => all(...names)[0];
+    const all = (...options: string[]) => options.flatMap(name => tags[name] ?? []), one = (...options: string[]) => all(...options)[0];
     const kind = RIS_KINDS[type] ?? null, title = one("TI", "T1", "CT"), from = one("SP"), to = one("EP");
     const day = /^(\d{4})[/-](\d{2})[/-](\d{2})/u.exec(one("Y2") ?? "");
     drafts.push({ label: title ?? one("ID") ?? type, kind, fields: {
@@ -148,11 +179,11 @@ function risEntries(text: string): Draft[] {
       containerTitle: kind === "article" ? one("T2", "JF", "JO", "JA") : one("T2", "BT"), volume: one("VL"), issue: one("IS"),
       pages: from && to && !/[-–]/u.test(from) && from !== to ? `${from}-${to}` : from, doi: one("DO"), url: one("UR"), accessed: day ? day.slice(1).join("-") : undefined, siteName: one("T2", "PB"),
     } });
-    type = ""; tags = {}; last = "";
+    type = ""; tags = names(); last = "";
   };
   for (const line of text.split(/\r\n|[\n\r]/u)) {
     const match = /^\s*([A-Z][A-Z0-9]) {1,2}-(?: (.*)|\s*)$/u.exec(line);
-    if (!match) { if (last && type && line.trim()) tags[last][tags[last].length - 1] += ` ${line.trim()}`; continue; }
+    if (!match) { if (last && type && line.trim()) tags[last]![tags[last]!.length - 1] += ` ${line.trim()}`; continue; }
     const [, tag, raw = ""] = match, value = raw.trim();
     if (tag === "TY") { finish(); type = value.toUpperCase() || "GEN"; }
     else if (tag === "ER") finish();

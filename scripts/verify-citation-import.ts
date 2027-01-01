@@ -32,8 +32,23 @@ assert.equal(mixed.records.length, 1);
 assert.deepEqual(read('@misc{x, title = {Bad}, url = {javascript:alert(1)}}'), { records: [], skipped: ["Bad"], dropped: [] }, "only web addresses are links");
 for (const text of ["", "Only words, a@b.com", "@book{", "@book{a, title = {never closed", "@string{a = a # a}", "TY  - "]) assert.deepEqual(read(text).records, [], text);
 assert.deepEqual([read("@book{one, title = {Never closed\n@book{two, title = {Fine}}")].map(({ records, skipped }) => [records.map(item => item.title), skipped])[0], [["Fine"], ["one"]], "an entry that never closes does not hide the next");
+// Words every object knows are not types, macros or letters, and never stop the entries after them.
+const ok = "\n@book{valid, title = {Visible}}", titles = (text: string) => { const { records, skipped } = read(text); return [records.map(item => item.title), skipped]; };
+for (const word of ["constructor", "toString", "hasOwnProperty", "valueOf", "__proto__"]) {
+  assert.deepEqual(titles(`@${word}{x, title = {Invalid}}${ok}`), [["Visible"], /^[a-z]+$/iu.test(word) ? ["Invalid"] : []], word);
+  assert.deepEqual(titles(`@book{x, title = {A \\${word} B} # ${word}, ${word} = {c}}`)[0].length, 1, word);
+}
+assert.deepEqual(titles("@book{x, title = {A \\constructor B}}"), [["A B"], []]);
+assert.deepEqual(titles(`TY  - constructor\nTI  - Invalid\nER  - \nTY  - BOOK\nTI  - Visible\nER  - `), [["Visible"], ["Invalid"]]);
+// Nothing inside a comment or a preamble is an entry.
+const draft = "@book{private, title = {Do not import}}";
+for (const hidden of [`@comment{old draft ${draft}}`, `@Comment {a {b {c}} ${draft} \\} \\{ d}`, `@comment{5" wide, it's ${draft}}`, `@comment(see (old) (x) ${draft})`, `@comment{${draft}\n${draft}}`, `@comment{}`,
+  `@preamble{"text ${draft}"}`, `@preamble{"a } b" # {${draft}} # macro}`, `@preamble("a ) b ${draft}")`, `@preamble{old draft ${draft}}`, `@preamble{"say {"}hi{"} \\" ${draft}"}`])
+  assert.deepEqual(titles(hidden + ok), [["Visible"], []], hidden);
+// One that never closes could hold anything after it, so it is named and the rest is left alone.
+for (const type of ["comment", "preamble"]) assert.deepEqual(titles(`@book{a, title = {Before}}\n@${type}{old {draft ${draft}${ok}`), [["Before"], [`Everything after an @${type} that never closes`]]);
 // Damaged or hostile text ends quickly.
 const begun = Date.now();
-for (const text of ["@book{a,".repeat(100_000), "{".repeat(900_000), "@book{a, title={" + "\\'".repeat(400_000), "@book{a, author={" + "a ".repeat(400_000) + "}, title={t}}", "TY  - BOOK\n" + "AU  - a\n".repeat(100_000)]) read(text);
+for (const text of ["@comment{".repeat(100_000), "@preamble{".repeat(100_000), "@comment{}".repeat(90_000), "@preamble{\"".repeat(90_000), "@book{a,".repeat(100_000), "{".repeat(900_000), "@book{a, title={" + "\\'".repeat(400_000), "@book{a, author={" + "a ".repeat(400_000) + "}, title={t}}", "TY  - BOOK\n" + "AU  - a\n".repeat(100_000)]) read(text);
 assert(Date.now() - begun < 8000, "large input stays quick");
 console.log("Pasted citations verified.");
