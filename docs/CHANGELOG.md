@@ -91,6 +91,8 @@ Project owners see Invite to project on a public profile. It lists only projects
 
 ### Resolved notifications (#65)
 The filter on Notifications has a Resolved only switch, so settled replies can be found again. Needs `20270101032100_notifications_resolved_filter.sql`; the switch stays hidden without it.
+### A shorter profile editor
+AUS-239 (#574): the profile editor has fewer sections. Language, religion and interests are together under "About you". Everything that decides what others see is now one list in Privacy, "Show on my profile", including religion, bookstore and project titles, which used to be in other sections. Project names to choose from open only when project titles are on. Clearing a religion or tradition also ends its public choice, so one added later stays private until it is shown again; other saved choices do not change. No migration. Open: QA and release.
 
 ### Keep word-card references focused on desktop (#351)
 Changing the book filter no longer switches the active word when a shorter result exposes scripture underneath the pointer. Explicit clicks, keyboard navigation, hover-only lookup and dismissal remain available. No database migration.
