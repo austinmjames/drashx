@@ -39,10 +39,14 @@ assert(normalizeDocument("sources", [samples.sources[0], samples.sources[0]]).pr
   assert.equal(newer.length, 2); const plain = normalizeCitations(samples.sources).records;
   const stored = (body: unknown[]) => parseDocument("sources", { canEdit: true, revision: 2, body: JSON.parse(JSON.stringify(body)) })!;
   assert.deepEqual(stored([...plain, ...newer]), { canEdit: true, revision: 2, body: [...plain, ...newer] });
-  const future = [{ ...newer[0], id: "cite-x", title: "Later", chapterTitle: "?" }, { kind: "film", title: "A film" }, { kind: "book", title: "Bad year", year: 99999 }, { kind: "book", title: 7 }, null, { ...plain[0] }];
+  const future = [{ ...newer[0], id: "cite-x", title: "Later", chapterTitle: "?" }, { kind: "film", title: "A film" }, { kind: "book", title: "Bad year", year: 99999 }, { kind: "book", title: 7 }, null, { ...plain[0] }, { ...newer[1], id: "cite-future-key" }, { ...newer[1], series: null }];
   const mixed = stored([future[0], plain[0], ...future.slice(1), ...newer]);
   assert.deepEqual(mixed.body, [plain[0], ...newer]); assert.deepEqual(mixed.held, future, "held sources are untouched and in order, a repeat included");
-  assert.deepEqual(heldSourceNames([...mixed.held!, { title: "x".repeat(90) }, { title: " a\u0007  b " }]), ["Later", "A film", "Bad year", "Untitled source", "Untitled source", plain[0].title, "x".repeat(79) + "…", "a b"]);
+  // Anything a save would rewrite is held: another id, or a known field written another way. Key order alone is not a change.
+  const [one] = plain, alone = (row: object) => stored([row]);
+  for (const row of [{ ...one, id: "cite-future-integrity-key" }, { ...one, series: null }, { ...one, note: "" }, { ...one, authors: { names: one.authors } }, { ...one, title: ` ${one.title}` }, { ...newer[1], year: "1999" }, { ...newer[1], editors: [" Lee, Sam"] }, { ...newer[1], isbn: "978-0-306-40615-7" }]) assert.deepEqual([alone(row).body, alone(row).held], [[], [row]], JSON.stringify(row));
+  for (const row of [...plain, ...newer]) assert.deepEqual(alone(Object.fromEntries(Object.entries(row).reverse())).body, [row], "key order is not a change");
+  assert.deepEqual(heldSourceNames([...mixed.held!, { title: "x".repeat(90) }, { title: " a\u0007  b " }]), ["Later", "A film", "Bad year", "Untitled source", "Untitled source", plain[0].title, "Edited", "Edited", "x".repeat(79) + "…", "a b"]);
   assert.equal(parseDocument("sources", { canEdit: true, revision: 1, body: {} }), null); assert.equal(stored([]).held, undefined);
   assert.equal(NEWER_SOURCES_OFFERED, true); assert.deepEqual(stylesOffered().map(s => s.value), ["author-date", "numeric", "sbl"]);
 }
