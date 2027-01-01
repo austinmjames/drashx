@@ -4,7 +4,7 @@ The owner approved likes on published work on 2027-01-01. They stay off until th
 
 ## Draft text (not published)
 
-> **Likes.** If you like a published commentary or article, we keep a record that your account liked it, so you can take it back and nobody counts twice. Authors see only a total, never who liked their work, and choose whether readers see it on the work or on their profile. We also keep the number of likes you gave on the last day you liked something, to apply a daily limit. Your like is deleted when you take it back, when the work changes, is unpublished or its project is hidden, or when you delete your account.
+> **Likes.** If you like a published commentary or article, we keep a record that your account liked it, so you can take it back and nobody counts twice. We show authors a total and not who liked their work, though a very small total can make that easy to guess. Authors choose whether readers see the total on works published under their name, or on their profile. We also keep the number of likes you gave on the last day you liked something, to apply a daily limit. Your like is deleted when you take it back, when the work changes, is unpublished or its project is hidden, or when you delete your account.
 
 ## Before switching on
 

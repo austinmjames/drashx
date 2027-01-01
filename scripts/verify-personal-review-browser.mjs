@@ -1157,9 +1157,9 @@ try{
     await p.goto(base+"/published-works/"+articleId);await p.getByText("1 like",{exact:true}).waitFor();assert.equal(await like(p).count(),0,"no heart on your own work");
     await g.goto(base+"/published-works/"+articleId);assert.match(await g.getByRole("link",{name:"Sign in to like",exact:true}).getAttribute("href"),/^\/login\?next=%2Fpublished-works%2F/);
     await p.goto(base+"/profile/publications");const panel=p.getByRole("region",{name:"Likes",exact:true});await panel.waitFor();await p.waitForTimeout(600);
-    for(const [name,key] of [["Show likes on my works","show_on_works"],["Show total on my profile","show_on_profile"]]){await panel.getByRole("switch",{name}).click();for(let i=0;i<40&&!(await serial(()=>first(`select ${key} shown from private.work_like_preferences where user_id=$1`,[owner])))?.shown;i++)await p.waitForTimeout(100);}
+    for(const [name,key] of [["Show likes on works under my name","show_on_works"],["Show total on my profile","show_on_profile"]]){await panel.getByRole("switch",{name}).click();for(let i=0;i<40&&!(await serial(()=>first(`select ${key} shown from private.work_like_preferences where user_id=$1`,[owner])))?.shown;i++)await p.waitForTimeout(100);}
     if(process.env.DRASHX_SHOTS)await panel.screenshot({path:`${process.env.DRASHX_SHOTS}/likes-settings-${width}.png`});
-    await p.reload();await panel.waitFor();for(const name of ["Show likes on my works","Show total on my profile"])assert(await panel.getByRole("switch",{name}).isChecked());
+    await p.reload();await panel.waitFor();for(const name of ["Show likes on works under my name","Show total on my profile"])assert(await panel.getByRole("switch",{name}).isChecked());
     await g.reload();await g.getByRole("link",{name:"Sign in to like, 1 like",exact:true}).waitFor();await g.goto(base+"/people/"+handle);await g.getByText("Like",{exact:true}).waitFor();
     assert(!(await g.content()).includes(viewer),"nobody learns who liked it");
     await v.reload();await like(v).waitFor();await v.waitForTimeout(500);assert.equal(await like(v).getAttribute("aria-label"),"Like, 1 like");assert(await v.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

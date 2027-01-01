@@ -19,7 +19,7 @@ export function LikeSettings({initial}:{initial:WorkLikePreferences}){
  }
  return <section aria-labelledby="like-settings" className="grid min-w-0 gap-1 rounded-2xl bg-md-surface-container p-4">
   <h2 id="like-settings" className="text-lg font-semibold">Likes</h2><p className="text-sm text-fg-secondary">You always see your own totals. Nobody sees who liked a work.</p>
-  <Switch grouped label="Show likes on my works" checked={value.works} onChange={works=>void change({...value,works})}/>
+  <Switch grouped label="Show likes on works under my name" checked={value.works} onChange={works=>void change({...value,works})}/>
   <Switch grouped label="Show total on my profile" checked={value.profile} onChange={profile=>void change({...value,profile})}/>
  </section>;
 }

@@ -50,15 +50,16 @@ create trigger clear_work_likes after update on private.work_publications for ea
 create trigger clear_work_likes after update or delete on private.project_publications for each row execute function private.clear_work_likes();
 create trigger discount_blocked_likes after insert on private.user_blocks for each row execute function private.discount_blocked_likes();
 
--- What one reader may see. The author always sees their own total; everyone else only if the author shows it.
+-- What one reader may see. The author always sees their own total; everyone else only if the author shows it, and never
+-- on a work published without a name: a blocked reader's total could otherwise tell them who wrote it.
 create function public.work_like_state(p_public_id uuid) returns jsonb language plpgsql stable security definer set search_path='' as $$
-declare caller uuid:=auth.uid();author uuid;own private.work_likes%rowtype;active boolean:=private.work_likes_enabled();shown boolean;total bigint;
+declare caller uuid:=auth.uid();author uuid;named boolean;own private.work_likes%rowtype;active boolean:=private.work_likes_enabled();shown boolean;total bigint;
 begin
- select s.author_id into author from private.visible_public_works w join private.work_publications s on s.id=w.id where w.id=p_public_id;
+ select s.author_id,w.byline is not null into author,named from private.visible_public_works w join private.work_publications s on s.id=w.id where w.id=p_public_id;
  if author is null then return null;end if;
  select * into own from private.work_likes where work_id=p_public_id and user_id=caller;
  if not active and own.user_id is null then return null;end if;
- shown:=active and (author=caller or coalesce((select show_on_works from private.work_like_preferences where user_id=author),false));
+ shown:=active and (author=caller or named and coalesce((select show_on_works from private.work_like_preferences where user_id=author),false));
  if shown then select count(*) into total from private.work_likes where work_id=p_public_id and (counted or user_id=caller);end if;
  return jsonb_build_object('liked',own.user_id is not null,'mine',caller is not null and author=caller,
   'can_like',active and caller is not null and author<>caller and private.publication_actor_eligible(caller) and public.has_current_legal_acceptance(caller),'count',total);
@@ -73,6 +74,10 @@ begin
   delete from private.work_likes where work_id=p_public_id and user_id=caller;
   return coalesce(public.work_like_state(p_public_id),jsonb_build_object('liked',false,'mine',false,'can_like',false,'count',null));
  end if;
+ -- Nothing is stored for a request that cannot become a like: switched off, no such work, or a reader who may not like it.
+ state:=public.work_like_state(p_public_id);
+ if state is null or (state->>'liked')::boolean then return state;end if;
+ if not (state->>'can_like')::boolean then return null;end if;
  insert into private.work_like_days(user_id,day,used) values(caller,today,0)
   on conflict(user_id) do update set day=today,used=case when private.work_like_days.day=today then private.work_like_days.used else 0 end returning used into spent;
  -- Unpublishing and hiding wait for this, so none can leave a like behind.
@@ -102,6 +107,10 @@ declare caller uuid:=auth.uid();
 begin
  if caller is null or p_works is null or p_profile is null then return null;end if;
  if (p_works or p_profile) and not (private.work_likes_enabled() and private.publication_actor_eligible(caller) and public.has_current_legal_acceptance(caller)) then return null;end if;
+ if not (p_works or p_profile) then
+  update private.work_like_preferences set show_on_works=false,show_on_profile=false where user_id=caller;
+  return jsonb_build_object('works',false,'profile',false);
+ end if;
  insert into private.work_like_preferences(user_id,show_on_works,show_on_profile) values(caller,p_works,p_profile)
   on conflict(user_id) do update set show_on_works=excluded.show_on_works,show_on_profile=excluded.show_on_profile;
  return jsonb_build_object('works',p_works,'profile',p_profile);
