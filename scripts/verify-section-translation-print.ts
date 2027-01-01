@@ -1,8 +1,9 @@
 import {projectNavigationGroups} from "../lib/project-navigation";
+import {projectCreationHref} from "../lib/project-passage";
 import assert from "node:assert/strict";
 import {decodeSectionExport,sectionExportFontCoverage,sectionTranslationPrint} from "../lib/section-translation-print";
 import {defaultsForExport} from "../lib/project-export-options";
-import {parseSectionTarget,decodeSectionTranslation,sectionProjectHref} from "../lib/project-section-translation";
+import {parseSectionTarget,decodeSectionTranslation,sectionProjectCreationHref,sectionProjectHref} from "../lib/project-section-translation";
 const fixture={title:"Arabic source",license:"public-domain",attribution:"Synthetic attribution",sourceUrl:"https://example.invalid",items:[
  {title:"One",trail:["One"],language:"ar",direction:"rtl",original:"العربية اختبار",translations:[{language:"en",body:"Private translation <script>"}]},
  {title:"Two",trail:["Two"],language:"ar",direction:"rtl",original:"نص ثان",translations:[]},
@@ -23,3 +24,8 @@ console.log("Original-only PDF data, escaped exact source/translation, font guar
 
 const sectionStart="/projects/project/sections/source/root/chapter";
 for(const pathname of [sectionStart,"/projects/project"]){const reader=projectNavigationGroups({slug:"project",pathname,canPublish:true,resumeHref:sectionStart})[0].destinations.find(item=>item.id==="reader");assert.equal(reader?.href,sectionStart);assert.equal(Boolean(reader?.current),pathname===sectionStart);}
+
+// A project that could not be saved carries the marker that brings the message into view, from a passage or from a section.
+const marker=(href:string)=>new URL(href,"http://localhost").searchParams.get("saveFailed");
+assert.equal(marker(projectCreationHref({error:"save",flash:true})),"1");assert.equal(marker(sectionProjectCreationHref("source",["root","chapter"],"save")),"1");
+assert.equal(marker(sectionProjectCreationHref("source",["root","chapter"],"invalid")),null);assert.equal(marker(sectionProjectCreationHref("source",["root","chapter"])),null);

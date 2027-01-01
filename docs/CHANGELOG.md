@@ -4,6 +4,12 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### A failed project save from a section is brought into view
+#332: when a project started from a section cannot be saved, the page now scrolls to the message and focuses it, as it already did for a project started from a passage. Found by the review of #925. No migration.
+
+### Footnotes in commentary no longer move the reader
+#332: choosing a footnote number in the commentary panel moves that panel only and highlights the note. Before, it also moved the reader, by about 370 pixels on desktop and 310 on tablet. Footnotes in the reader's own text work as before. No migration.
+
 ### Suggested edits to commentary (#154) — switched off
 - A project member who can reply, but not change someone else's commentary, can choose **Suggest an edit** and send new wording with an optional reason. The author or a project admin sees the changes marked and accepts or declines them. The note never changes until then.
 - Accepting is refused if the note changed or its suggestion was resolved in between. Withdrawal only removes your still-waiting suggestion, never an ordinary reply or a settled edit. The replaced wording stays in version history.

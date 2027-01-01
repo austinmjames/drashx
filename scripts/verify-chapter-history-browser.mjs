@@ -27,7 +27,7 @@ function session(id){
   return "base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:id,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user:makeUser(id)});
 }
 
-const lists=[],restores=[];let slow=0;let toolsOn=true;
+const lists=[],restores=[];let slow=0;let toolsOn=true,noted=null;
 const doc=text=>({type:"doc",content:[{type:"paragraph",content:[{type:"text",text}]}]});
 const words=(body,extra={})=>({title:null,body,document:doc(body),style:"note",end:null,notes:[],...extra});
 // What each entry says now, and its earlier versions, newest first.
@@ -76,7 +76,7 @@ const api=createServer(async(req,res)=>{
     case "verses": return send(Array.from({length:[0,20,27,5,21][n]??1},(_,i)=>({id:n*100+i+1,number:i+1,suffix:"",osis_id:`Joel.${n}.${i+1}`,original_text:"בראשית",verse_translations:[{body:n===3&&i===0?"SPIRIT BOUNDARY TEXT":("Sample verse text "+(i+1)),translation_id:1}]})));
     case "work_base_translations": return send([{work_id:1,translation_id:1}]);
     case "translations": return send([{id:1,slug:"jps-1917",title:"JPS 1917"}]);
-    case "commentaries": return send(authorized?[{id:22,verse_id:301,title:"בְּרֵאשִׁית λόγος Fixture commentary",kind:"note",body:"The matching private commentary. בְּרֵאשִׁית λόγος %_",sort_order:0,author_id:id,project_commentary_discussions:[],commentary_footnotes:[]}]:[]);
+    case "commentaries": return send(authorized?[{id:22,verse_id:301,title:"בְּרֵאשִׁית λόγος Fixture commentary",kind:"note",body:noted?noted.body:"The matching private commentary. בְּרֵאשִׁית λόγος %_",sort_order:0,author_id:id,project_commentary_discussions:[],commentary_footnotes:noted?.notes??[]}]:[]);
     case "chapter_intro_articles": return send(authorized?[{id:18,scope:"chapter",book_id:null,section_id:null,chapter_id:3,project_id:10,title:"Fixture article",body:"The matching private article.",body_doc:null,position:0}]:[]);
     case "accept_project_invite": return send(null);
     case "read_public_profile": return send(null);
@@ -231,4 +231,21 @@ try{
   assert.deepEqual(errors,[]);await c.close();
  }
  console.log("Verse actions and the commentary editor name their passage across chapters PASS");
+ // A footnote number in the commentary moves the commentary only: the reader beside it, or behind the phone sheet, stays put.
+ noted={body:"Abraham was before Adam {{fn:4}}\n"+"A long line of commentary.\n".repeat(60)+"See {{fn:1}} too.",notes:[1,2,3,4].map(sort_order=>({sort_order,body:"Note "+sort_order}))};
+ for(const width of [390,768,1280]){
+  const {c,page,errors}=await open(width,jewish);await page.setViewportSize({width,height:600});await page.goto(root+"/commentary/joel/3");await page.waitForTimeout(700);
+  await page.getByRole("button",{name:"Open commentary for Joel 3:1",exact:true}).click();
+  const pane=page.locator(".studio-commentary-surface:visible"),link=pane.getByRole("link",{name:"Footnote 4"}),note=pane.getByRole("list",{name:"Footnotes"}).getByRole("listitem").filter({hasText:"Note 4"});
+  await pane.getByRole("button",{name:/^View more/}).click();await link.waitFor();await page.waitForTimeout(500);
+  const read=()=>page.evaluate(()=>[scrollY,document.querySelector(".studio-commentary-surface:is(aside,:popover-open,[open])")?.getBoundingClientRect().top]),inPane=target=>target.evaluate(el=>{const box=el.getBoundingClientRect(),view=el.closest(".studio-commentary-surface").getBoundingClientRect();return box.top>=view.top&&box.bottom<=Math.min(view.bottom,innerHeight)+1;});
+  // Neighbouring chapters load as the page moves; wait until they have.
+  let place=await read();for(let still=0;still<4;){await page.waitForTimeout(250);const next=await read();still=String(next)===String(place)?still+1:0;place=next;}const address=page.url();
+  assert(!await inPane(note),"the note starts out of sight");
+  await link.click();await page.waitForTimeout(400);assert(await inPane(note),"the note is shown "+width);assert.deepEqual(await read(),place,"the reader stays where it was "+width);assert(await note.evaluate(el=>el===document.activeElement));assert.equal(page.url(),address);
+  if(shots)await page.screenshot({path:`${shots}/footnote-${width}.png`});
+  await pane.getByRole("link",{name:"Footnote 1"}).press("Enter");await page.waitForTimeout(200);assert.match(await page.evaluate(()=>document.activeElement.textContent),/Note 1/);assert.deepEqual(await read(),place,"nor by keyboard "+width);
+  await fits(page);assert.deepEqual(errors,[]);await c.close();
+ }
+ noted=null;console.log("Commentary footnotes move the commentary panel only PASS");
 }finally{await browser?.close();app.kill();api.close();}

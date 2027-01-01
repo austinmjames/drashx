@@ -3,6 +3,7 @@ import { nodeDirection } from "@/lib/prose-direction";
 import { IconAction } from "@/app/components/icon-action";
 import { translationEditingBlockedMessage } from "@/lib/project-translation-display";
 import { FootnoteText } from "@/app/components/footnote-text";
+import { FootnoteMarker } from "./footnote-marker";
 import {namedComparisonChoice,namedComparisonCells} from "@/lib/named-translation-comparison";
 import {readProjectTranslationFamilies} from "@/lib/project-translation-families-server";
 import {reuseChoices} from "@/lib/project-translation-families";
@@ -183,11 +184,6 @@ function Intro({ intro, action, kind, label, section, canEdit, project }: { intr
   </div>;
 }
 
-function FootnoteMarker({ anchor, number }: { anchor: string; number: number }) {
-  return <a href={`#${anchor}-fn-${number}`} aria-label={`Footnote ${number}`}
-    className="mx-0.5 whitespace-nowrap rounded bg-surface-elevated px-1 font-mono text-sm font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring">{`{${number}}`}</a>;
-}
-
 function Avatar({ id, me, initials, name, style, username }: { id: string; me: string; initials?: string; name?:string; style?:Avatar; username?:string }) {
   return <div className={`${commentaryAuthorClass} min-w-0`}>
     {style?<ProfileAvatar style={style}/>:initials ? <ProfileInitials initials={initials} /> :
@@ -215,7 +211,7 @@ function ReplyCard({ action, reply, commentary, verse, me, access, initials, nam
 function Footnotes({ notes, anchor }: { notes: Footnote[]; anchor: string }) {
   if (!notes.length) return null;
   return <ol aria-label="Footnotes" className="space-y-1 text-sm text-fg-secondary">{[...notes].sort(ascending).map((note) =>
-    <li key={note.sort_order} id={`${anchor}-fn-${note.sort_order}`} className="scroll-mt-24 whitespace-pre-wrap break-words"><span className="rounded bg-surface-elevated px-1 font-mono font-semibold">{`{${note.sort_order}}`}</span> <FootnoteText body={note.body}/></li>
+    <li key={note.sort_order} id={`${anchor}-fn-${note.sort_order}`} tabIndex={-1} className="scroll-mt-24 whitespace-pre-wrap break-words rounded outline-none focus:bg-md-surface-high"><span className="rounded bg-surface-elevated px-1 font-mono font-semibold">{`{${note.sort_order}}`}</span> <FootnoteText body={note.body}/></li>
   )}</ol>;
 }
 
