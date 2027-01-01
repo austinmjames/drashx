@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Copied bibliographies keep their italics
+Copy bibliography and Copy citation in Project tools > Sources now carry italics and hanging lines into Word, Google Docs and email, with plain text for everything else. Linked to #157 and #166.
+
 ### Paste citations into Sources
 Project tools > Sources has Paste citations: add many sources at once from BibTeX or RIS, pasted or as a file, which Zotero, EndNote, Mendeley and library catalogs can export. Repeats are skipped, and entries or details that cannot be used are named before saving. Linked to #156 and #332.
 

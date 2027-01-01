@@ -16,7 +16,7 @@ import { citationSearchKey } from "@/lib/citation-picker";
 import { CITATION_LIMITS, missingCitationFields, type CitationKind, type CitationRecord } from "@/lib/citation-records";
 import { GLOSSARY_NOTE_LIMIT, splitTags, type GlossaryEntry } from "@/lib/glossary-entries";
 import { languageName, normalizeDocument, TERM_LANGUAGES, textDirection, type DocumentBodies, type ProjectDocument } from "@/lib/project-tools";
-import { BIBLIOGRAPHY_STYLES, formatSources, type CitationStyle } from "@/lib/source-formatting";
+import { BIBLIOGRAPHY_STYLES, bibliographyHtml, formatSources, noteHtml, type CitationStyle } from "@/lib/source-formatting";
 import type { StyleGuideEntry } from "@/lib/style-guide-entries";
 import { saveDocument } from "./actions";
 import { PasteSources } from "./paste-sources";
@@ -130,8 +130,13 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
   async function remove(index: number, name: string) {
     if (await confirm({ title: `Delete this ${words.one}?`, description: name, action: `Delete ${words.one}`, destructive: true }) && await save(saved.body.filter((_, i) => i !== index), `${words.one[0].toUpperCase()}${words.one.slice(1)} deleted.`)) addButton.current?.focus({ preventScroll: true });
   }
-  async function copy(value: string, message: string) {
-    try { await navigator.clipboard.writeText(value); showActionToast(message); } catch { showActionToast("Copying is blocked in this browser.", "error"); }
+  async function copy(value: string, message: string, html?: string | null) {
+    try {
+      // Some browsers can only copy plain text.
+      if (html && typeof ClipboardItem !== "undefined" && navigator.clipboard.write) await navigator.clipboard.write([new ClipboardItem({ "text/plain": new Blob([value], { type: "text/plain" }), "text/html": new Blob([html], { type: "text/html" }) })]);
+      else await navigator.clipboard.writeText(value);
+      showActionToast(message);
+    } catch { showActionToast("Copying is blocked in this browser.", "error"); }
   }
   const set = (key: string, value: string) => { setEditing(now => now && { ...now, values: { ...now.values, [key]: value } }); setError(""); };
   const language = editing ? (kind === "glossary" ? editing.values.locale : editing.values.language) ?? "" : "";
@@ -192,7 +197,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
             <div className="min-w-0 flex-[1_1_14rem] py-2 wrap-anywhere"><p dir="auto">{row.runs ? row.runs.map((run, i) => run.italic ? <em key={i}>{run.text}</em> : run.text) : row.reference}</p>
               {missing.length > 0 && <p className="text-sm text-fg-secondary">Missing: {missing.map(field => ({ authors: "author", publisher: "publisher", year: "year", containerTitle: row.source.kind === "chapter" ? "book title" : "journal", url: "web address", accessed: "date accessed" } as Record<string, string>)[field] ?? field).join(", ")}</p>}
               {row.source.note && <p dir="auto" className="text-sm whitespace-pre-wrap text-fg-secondary">{row.source.note}</p>}</div>
-            <div className="ms-auto flex shrink-0"><button type="button" className={actionButtonClass("quiet", true)} aria-label={`Copy citation for ${row.source.title}`} title="Copy citation" onClick={() => void copy(row.inText, "Citation copied.")}><Copy aria-hidden="true" className="size-4" /></button>{actions(index, row.source.title)}</div>
+            <div className="ms-auto flex shrink-0"><button type="button" className={actionButtonClass("quiet", true)} aria-label={`Copy citation for ${row.source.title}`} title="Copy citation" onClick={() => void copy(row.inText, "Citation copied.", noteHtml(row))}><Copy aria-hidden="true" className="size-4" /></button>{actions(index, row.source.title)}</div>
           </li>;
         }
         const term = saved.body[index] as GlossaryEntry | StyleGuideEntry, lang = "locale" in term ? term.locale : term.language, tags = "locale" in term ? term.tags ?? [] : [], extra = "locale" in term ? [term.context, term.note, term.caseRule === "exact" && "Capital letters must match"] : [term.example, term.note];
@@ -206,7 +211,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
       })}
     </ul>}
     {kind === "sources" && saved.body.length > 0 && <div className="flex min-w-0 flex-wrap items-center gap-2">
-      <button type="button" className={actionButtonClass("tonal")} onClick={() => void copy(formatted.map(row => row.reference).join("\n"), "Bibliography copied.")}><Copy aria-hidden="true" className="size-4" />Copy bibliography</button>
+      <button type="button" className={actionButtonClass("tonal")} onClick={() => void copy(formatted.map(row => row.reference).join("\n"), "Bibliography copied.", bibliographyHtml(saved.body as CitationRecord[], style))}><Copy aria-hidden="true" className="size-4" />Copy bibliography</button>
       <p className="text-sm text-fg-secondary">To print it, turn on a bibliography in Export.</p>
     </div>}
   </section>;

@@ -4,7 +4,7 @@ import { normalizeCitations } from "../lib/citation-records";
 import { bibliographyNotice, citedSources, withBookApparatus } from "../lib/book-apparatus";
 import { defaultsForExport, parseExportOptions } from "../lib/project-export-options";
 import { applyLayout, layoutSettings, normalizeDocument, parseDocument, readingLanguage, textDirection, type DocumentKind } from "../lib/project-tools";
-import { bibliographySection, formatSources } from "../lib/source-formatting";
+import { bibliographyHtml, bibliographySection, formatSources, noteHtml } from "../lib/source-formatting";
 import { runsText, shortPages, sblCitation } from "../lib/sbl-citations";
 import { revisionChanges } from "../lib/revision-changes";
 import { compareRevisions } from "../lib/revision-comparison";
@@ -94,6 +94,9 @@ const sbl = normalizeCitations([
   { kind: "web", title: "Undated Page", authors: [], siteName: "Library", url: "https://example.org/u", accessed: "2026-03-01" },
   { kind: "book", title: "Old Book", authors: ["Keil, Carl"], publisher: "Clark", place: "Edinburgh", year: 1866 },
 ]).records;
+const copiedSbl = bibliographyHtml(sbl, "sbl");
+assert.equal(copiedSbl.match(/<p style="[^"]+">/gu)?.length, sbl.length); assert.match(copiedSbl, /<em>/u); assert(!/class=|<h1>/u.test(copiedSbl), "only the entries, styled for other programs");
+assert.match(noteHtml(formatSources(sbl, "sbl")[0])!, /<em>/u); assert.equal(noteHtml(formatSources(sbl, "numeric")[0]), null); assert.equal(bibliographyHtml([], "sbl"), "");
 const printedSbl = bibliographySection(sbl, "sbl")!.blocks.slice(1).map(row => row.html);
 assert.deepEqual(printedSbl, [
   "Keil, Carl. <em>Old Book</em>. Edinburgh: Clark, 1866.",
