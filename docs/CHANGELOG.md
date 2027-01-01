@@ -6,6 +6,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ### Leave a shared project
 AUS-240, #278: a collaborator can leave a project under People. A confirmation says that access ends and that their work stays with their name. Owners do not see it, and the database refuses them until ownership can be handed over (#236). Removing one's own work while leaving waits for the policy wording (#281). If the answer is lost, the page says it could not confirm, never that the person is still a member; trying again settles it. Leaving also clears the project as the active one and ends its notifications. Migration `20270101031000_leave_project.sql`, to be renumbered for its release. Open: migration, QA and release.
+
 ### Guide previews can show a picture
 AUS-307: when a guide has its own picture, its link preview shows that picture beside the title, category and DX mark. Guides without one keep the plain card. Pictures go in `public/guide-pictures` and are listed in `lib/guide-pictures.ts` with a description; a test checks their size and shape. No picture is added yet. No migration. Open: pictures, QA and release.
 
