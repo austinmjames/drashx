@@ -6,7 +6,7 @@ import { ButtonProgress } from "@/app/components/button-progress";
 import { ExportCreditsFields } from "./credits-fields";
 import { LayoutTemplates } from "./layout-templates";
 import { EditionRecords } from "./edition-records";
-import { BIBLIOGRAPHY_STYLES } from "@/lib/source-formatting";
+import { stylesOffered } from "@/lib/source-formatting";
 import { textDirection, type LayoutTemplate, type ProjectDocument } from "@/lib/project-tools";
 import type { RecordedEdition } from "@/lib/project-tools-server";
 import { SelectMenu } from "@/app/components/select-menu";
@@ -343,7 +343,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           </div>
           {(tools||values.bibliography)&&<div className={field}><span>Bibliography</span>
             <SelectMenu fullWidth label="Bibliography" value={values.bibliography??"none"} descriptionId={`${numberingId}-bibliography`}
-              options={[{value:"none",label:"None"},...BIBLIOGRAPHY_STYLES] as const} onChange={value=>set("bibliography",value==="none"?undefined:value)}/>
+              options={[{value:"none",label:"None"},...stylesOffered(values.bibliography)]} onChange={value=>set("bibliography",value==="none"?undefined:value)}/>
             <span id={`${numberingId}-bibliography`} className="text-xs font-normal text-fg-secondary">Uses the sources saved in Project tools.</span>
           </div>}
           {values.bibliography&&<div className={field}><span>Sources to list</span>

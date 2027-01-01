@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Sources stay whole when a release is rolled back (#156)
+Groundwork for essays, editors, translators, series and SBL style in project sources. This version reads, shows, edits, prints and keeps that data, but does not offer it for new sources yet (`NEWER_SOURCES_OFFERED`). A stored source it cannot understand is named on the Sources page and in the export preview, and every save keeps it exactly as it was. No database change. Open.
+
 ### Word imports keep their tables
 Importing a Word manuscript keeps tables as tables, up to 8 columns and 50 rows each; a longer table becomes several. Merged cells become separate cells, and footnotes, Hebrew and heading rows are kept. Linked to #167.
 

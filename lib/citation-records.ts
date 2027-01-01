@@ -33,6 +33,9 @@ export type CitationIssue = { index: number; code: CitationIssueCode; field?: Ci
 // Recommended fields a record lacks. Missing ones make a record incomplete, not invalid.
 export type CitationResult = { record: CitationRecord | null; issues: CitationIssue[]; missing: CitationField[]; complete: boolean };
 
+/** Whether people can choose essays, editors, translators, series and SBL. While false, saved data that already has them is still read, shown, edited, printed and kept whole, so going back to this version loses nothing. */
+export const NEWER_SOURCES_OFFERED: boolean = true;
+
 export const CITATION_LIMITS = { title: 500, text: 250, name: 200, authors: 50, url: 2048, note: 2000, records: 5000 } as const;
 
 const KIND_FIELDS: Record<CitationKind, readonly CitationField[]> = {
@@ -52,6 +55,8 @@ const lacks = (record: Partial<CitationRecord>, field: CitationField) => field =
   ? !record.authors?.length && !(record.kind === "book" && (record.editors?.length || record.translators?.length))
   : record[field as keyof CitationRecord] === undefined;
 const ALL_KIND_FIELDS = new Set<string>(Object.values(KIND_FIELDS).flat());
+
+const KNOWN_KEYS = new Set<string>(["id", "kind", "title", "authors", "year", "note", ...ALL_KIND_FIELDS]);
 
 const CONTROL_LINE = /[\u0000-\u001f\u007f-\u009f]/u;
 const CONTROL_FREE = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/u;
@@ -180,6 +185,22 @@ export function normalizeCitation(raw: unknown, index = 0): CitationResult {
 export function missingCitationFields(record: CitationRecord): CitationField[] {
   return RECOMMENDED[record.kind].filter(field => lacks(record, field));
 }
+
+/** Splits a stored list into the sources this version fully understands and the rest, exactly as stored. A source with an unknown type, field or value is held back whole, so saving never drops part of it. */
+export function readStoredCitations(input: readonly unknown[]): { records: CitationRecord[]; held: unknown[] } {
+  const records: CitationRecord[] = [], held: unknown[] = [], seen = new Set<string>();
+  for (const raw of input) {
+    const { record } = normalizeCitation(raw);
+    if (record && !seen.has(record.id) && Object.keys(raw as object).every(key => KNOWN_KEYS.has(key))) { seen.add(record.id); records.push(record); }
+    else held.push(raw);
+  }
+  return { records, held };
+}
+/** What to call held sources when telling someone about them. */
+export const heldSourceNames = (held: readonly unknown[]) => held.map(raw => {
+  const title = (raw as { title?: unknown } | null)?.title, text = typeof title === "string" ? collapse(title.replace(/\p{Cc}/gu, " ")) : "";
+  return text.length > 80 ? text.slice(0, 79).trimEnd() + "…" : text || "Untitled source";
+});
 
 /** Who a source is filed under: its authors, or for a book without one its editors, then its translators. */
 export function leadNames(source: CitationRecord): { names: string[]; role?: "editor" | "translator" } {

@@ -1,12 +1,14 @@
 // Formats stored sources (#156, #157, #166) as in-text citations and a printable bibliography.
 import { collectBibliography } from "./bibliography-collection";
 import { formatCitation, type CitationName, type CitationStyle as PlainStyle } from "./citation-formatting";
-import { leadNames, type CitationRecord } from "./citation-records";
+import { leadNames, NEWER_SOURCES_OFFERED, type CitationRecord } from "./citation-records";
 import { escapePrint, isolatedText, type PrintSection } from "./project-export-content";
 import { nameList, naturalName, runsText, sblCitation, sblOrder, type CitationRun } from "./sbl-citations";
 
 export type CitationStyle = PlainStyle | "sbl";
 export const BIBLIOGRAPHY_STYLES = [{ value: "author-date", label: "Author and date" }, { value: "numeric", label: "Numbered" }, { value: "sbl", label: "SBL" }] as const;
+/** The styles to choose from. One that is already chosen always stays in the list. */
+export const stylesOffered = (chosen?: CitationStyle) => BIBLIOGRAPHY_STYLES.filter(({ value }) => value !== "sbl" || NEWER_SOURCES_OFFERED || chosen === "sbl");
 
 // "Buber, Martin" has a family name. A name with no comma is printed exactly as written.
 function name(text: string): CitationName {
