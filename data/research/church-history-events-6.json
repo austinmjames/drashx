@@ -1,0 +1,2750 @@
+{
+ "sources": {
+  "schaff-7": {
+   "title": "History of the Christian Church, Volume VII",
+   "author": "Philip Schaff",
+   "year": 1888,
+   "url": "https://www.ccel.org/ccel/schaff/hcc7",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "schaff-8": {
+   "title": "History of the Christian Church, Volume VIII",
+   "author": "Philip Schaff",
+   "year": 1892,
+   "url": "https://www.ccel.org/ccel/schaff/hcc8",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  }
+ },
+ "events": [
+  {
+   "id": "event:luther-before-cajetan",
+   "tradition": "christian",
+   "title": "Luther refuses to take back his views at Augsburg",
+   "startYear": 1518,
+   "endYear": 1518,
+   "dating": "recorded",
+   "place": "Augsburg, Germany",
+   "description": "Cardinal Cajetan questions him for the pope.",
+   "detail": "They met three times in October. The cardinal asked for full submission, and Luther answered that he could not act against his conscience.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "He arrived Oct. 7, 1518, and was kindly received by Dr. Conrad Peutinger and two counselors of the Elector, who advised him to behave with prudence, and to observe the customary rules of etiquette."
+    },
+    {
+     "source": "schaff-7",
+     "text": "They had three interviews (Oct. 12, 13, 14). Cajetan treated Luther with condescending courtesy, and assured him of his friendship."
+    },
+    {
+     "source": "schaff-7",
+     "text": "But he demanded retraction of his errors, and absolute submission to the Pope. Luther resolutely refused, and declared that he could do nothing against his conscience ; that one must obey God rather than man ; that he had the Scripture on his side; that even Peter was once reproved by Paul for misconduct (Gal. 2:11), and that surely his successor was not infallible."
+    }
+   ]
+  },
+  {
+   "id": "event:tetzel-dies",
+   "tradition": "christian",
+   "title": "Death of Johann Tetzel",
+   "startYear": 1519,
+   "endYear": 1519,
+   "dating": "recorded",
+   "place": "Leipzig",
+   "description": "His preaching of indulgences had drawn Luther’s protest.",
+   "detail": "The pope’s envoy had blamed him sharply a few months before. Luther wrote him a letter of comfort, which is lost.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "He heard bad reports about Tetzel, and summoned him; but Tetzel was afraid to travel, and died a few months afterwards (Aug. 7, 1519), partly, perhaps, in consequence of the severe censure from the papal delegate. Luther wrote to his opponent a letter of comfort, which is no more extant."
+    }
+   ]
+  },
+  {
+   "id": "event:maximilian-i-dies",
+   "tradition": "christian",
+   "title": "Death of Emperor Maximilian I",
+   "startYear": 1519,
+   "endYear": 1519,
+   "dating": "recorded",
+   "place": "Wels, Austria",
+   "description": "His grandson Charles V follows him.",
+   "detail": "Maximilian had worn the German crown for 26 years. The change of ruler came in the first years of Luther’s protest.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "In the midst of the early conflicts of the Reformation, the Emperor Maximilian I. died at Wels, Jan. 12, 1519. He had worn the German crown twenty-six years, and is called \"the last Knight.\" With him the middle ages were buried, and the modern era dawned on Europe."
+    }
+   ]
+  },
+  {
+   "id": "event:address-to-the-nobility",
+   "tradition": "christian",
+   "title": "Luther calls on Germany’s nobles to reform the church",
+   "startYear": 1520,
+   "endYear": 1520,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "Some 4,000 copies are out by mid-August.",
+   "detail": "The book was written in German for princes and nobles, who held the power to act. Reprints soon came out in Leipzig and Strasbourg.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "John the Baptist (June 23), 1520; the book was hastily completed July 20,"
+    },
+    {
+     "source": "schaff-7",
+     "text": "and before Aug. 18 no less than four thousand copies--an enormous number for those days--were published, and a new edition called for, besides reprints which soon appeared in Leipzig and Strassburg. The book is a most stirring appeal to the German nobles, who, through Hutten and Sickingen, had recently offered their armed assistance to Luther."
+    }
+   ]
+  },
+  {
+   "id": "event:babylonian-captivity",
+   "tradition": "christian",
+   "title": "Luther questions the seven sacraments",
+   "startYear": 1520,
+   "endYear": 1520,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "On the Babylonian Captivity of the Church is written for scholars.",
+   "detail": "He wrote it in Latin, for the clergy. It argued that Rome had taken the sacraments captive.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "This new song, or second war-trumpet, was the book on the, \"Babylonian Captivity of the Church,\" published in the beginning of October, 1520."
+    },
+    {
+     "source": "schaff-7",
+     "text": "He intended it for scholars and the clergy, and therefore wrote in Latin."
+    }
+   ]
+  },
+  {
+   "id": "event:exsurge-domine",
+   "tradition": "christian",
+   "title": "The pope orders Luther’s books burned",
+   "startYear": 1520,
+   "endYear": 1520,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "The letter of June 15 threatens to put him out of the church.",
+   "detail": "Archbishop Albrecht of Mainz had already brought in book censorship in 1517. Luther answered in December by burning the letter itself.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "Archbishop and Elector Albrecht of Mainz was the first, and it seems the only, German prince who gave force to this bull for his own large diocese by a mandate of May 17, 1517, a few months before the outbreak of the Reformation. The papal bull of excommunication, June 15, 1520, consistently ordered the burning of, all the books of Luther.\""
+    },
+    {
+     "source": "schaff-7",
+     "text": "But he laughed it to scorn, and burned in revenge the pope's bull, with all his decretals, Dec. 10, 1520."
+    }
+   ]
+  },
+  {
+   "id": "event:edict-of-worms",
+   "tradition": "christian",
+   "title": "The Edict of Worms bans Luther",
+   "startYear": 1521,
+   "endYear": 1521,
+   "dating": "recorded",
+   "place": "Worms",
+   "description": "The emperor signs it after many of the princes have gone home.",
+   "detail": "It was passed on May 26 but carried the date of May 8. The pope’s envoy called it harsher than any edict before it.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "The edict was passed May 26, 1521, but dated back May 8."
+    },
+    {
+     "source": "schaff-7",
+     "text": "The edict appeared in print on the following Thursday, May 30, and on Friday the Emperor left Worms."
+    },
+    {
+     "source": "schaff-7",
+     "text": "Aleander himself calls it more terrible than any previous edict (cosi horribile quanto mai altro editto), June 27, 1521."
+    }
+   ]
+  },
+  {
+   "id": "event:loci-communes",
+   "tradition": "christian",
+   "title": "Melanchthon writes a first handbook of Protestant belief",
+   "startYear": 1521,
+   "endYear": 1521,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "It gathers his teaching under common topics.",
+   "detail": "He finished it in April and sent the proof sheets to Luther at the Wartburg. Lutheran universities later used it as their textbook of theology.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "Melanchthon finished his \"Theological Common-Places or Ground-Thoughts (Loci Communes or Loci Theologici), in April, 1521, and sent the proof-sheets to Luther on the Wartburg."
+    },
+    {
+     "source": "schaff-7",
+     "text": "The Loci became the text-book of Lutheran theology in the universities, and took the place of Peter Lombard's Sentences."
+    }
+   ]
+  },
+  {
+   "id": "event:wittenberg-monks-leave",
+   "tradition": "christian",
+   "title": "Thirty monks walk out of Luther’s monastery",
+   "startYear": 1521,
+   "endYear": 1521,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "Forty had lived there.",
+   "detail": "One of them wanted to become a cabinet maker and marry. Three priests in the region had already married that year.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "In the beginning of November, 1521, thirty of the forty monks left the Augustinian convent of Wittenberg in a rather disorderly manner. One wished to engage in cabinet making, and to marry."
+    },
+    {
+     "source": "schaff-7",
+     "text": "Bartholomäus Bernhardi of Feldkirchen, a Wittenberg licentiate and newly elected Probst at Kemberg, and two other priests of less reputable character, had preceded him in 1521."
+    }
+   ]
+  },
+  {
+   "id": "event:leo-x-dies",
+   "tradition": "christian",
+   "title": "Death of Pope Leo X",
+   "startYear": 1521,
+   "endYear": 1521,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "A Dutch scholar, Adrian VI, is chosen after him.",
+   "detail": "Adrian was born in Utrecht and had taught the future emperor. He was not in Rome when the cardinals elected him.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "Leo X. died Dec. 1, 1521; and Adrian VI. (1459-1523) was unexpectedly elected in his absence, perhaps by the indirect influence of the Emperor, his former pupil."
+    },
+    {
+     "source": "schaff-7",
+     "text": "He was a Dutchman, born at Utrecht, a learned professor of theology in Louvain, then administrator and inquisitor of Spain, and a man of unblemished character."
+    }
+   ]
+  },
+  {
+   "id": "event:zwingli-fasting",
+   "tradition": "christian",
+   "title": "Zwingli defends eating meat in Lent",
+   "startYear": 1522,
+   "endYear": 1522,
+   "dating": "recorded",
+   "place": "Zurich",
+   "description": "Friends of his, among them the printer Froschauer, have broken the fast.",
+   "detail": "The city council upheld the fast and threatened to punish offenders. Zwingli answered with a tract, his first printed book.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "During Lent, 1522, Zwingli preached a sermon in which he showed that the prohibition of meat in Lent had no foundation in Scripture. Several of his friends, including his publisher, Froschauer, made practical use of their liberty."
+    },
+    {
+     "source": "schaff-8",
+     "text": "The magistracy prohibited the violation, and threatened to punish the offenders (April 9, 1522)."
+    },
+    {
+     "source": "schaff-8",
+     "text": "Zwingli defended himself in a tract on the free use of meats (April 16)."
+    },
+    {
+     "source": "schaff-8",
+     "text": "It is his first printed book."
+    }
+   ]
+  },
+  {
+   "id": "event:swiss-priests-petition",
+   "tradition": "christian",
+   "title": "Eleven Swiss priests ask to be allowed to marry",
+   "startYear": 1522,
+   "endYear": 1522,
+   "dating": "recorded",
+   "place": "Zurich",
+   "description": "Zwingli and ten others write to the bishop and to the Swiss Diet.",
+   "detail": "They also asked to preach the gospel freely. The letter to the bishop was in Latin and the one to the Diet in German.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "In July of the same year (1522), Zwingli, with ten other priests, sent a Latin petition to the bishop, and a German petition to the Swiss Diet, to permit the free preaching of the gospel and the marriage of the clergy as the only remedy against the evils of enforced celibacy."
+    },
+    {
+     "source": "schaff-8",
+     "text": "He quotes the Scriptures for the divine institution and right of marriage, and begs the confederates to permit what God himself has sanctioned."
+    }
+   ]
+  },
+  {
+   "id": "event:hans-sachs-nightingale",
+   "tradition": "christian",
+   "title": "A shoemaker praises Luther in verse",
+   "startYear": 1523,
+   "endYear": 1523,
+   "dating": "recorded",
+   "place": "Nuremberg, Germany",
+   "description": "Hans Sachs calls him the nightingale of Wittenberg.",
+   "detail": "The poem ran to 700 verses. Sachs had met Luther in 1518 and had collected forty of his books.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "In a different spirit Hans Sachs, the pious poet-shoemaker of Nürnberg,"
+    },
+    {
+     "source": "schaff-7",
+     "text": "wrote many ephemeral compositions in prose and poetry for the cause of Luther and the gospel."
+    },
+    {
+     "source": "schaff-7",
+     "text": "He met Luther at Augsburg in 1518, collected till 1522 forty books in his favor, and published in 1523 a poem of seven hundred verses under the title: \"Die Wittenbergisch Nachtigall, Die man jetzt hört überall,\""
+    }
+   ]
+  },
+  {
+   "id": "event:hutten-dies",
+   "tradition": "christian",
+   "title": "Death of Ulrich von Hutten",
+   "startYear": 1523,
+   "endYear": 1523,
+   "dating": "recorded",
+   "place": "Ufnau, Switzerland",
+   "description": "The knight and poet had written for Luther’s cause.",
+   "detail": "He had fled to Zurich, where Zwingli gave him books and money. He died on an island in the lake at the age of 35.",
+   "tags": [
+    "death",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "He then went to Zürich, and was kindly and generously treated by Zwingli, who provided him with books and money, and sent him first to the hot bath of Pfeffers, and then to a quiet retreat on the island of Ufnau in the Lake of Zürich, under medical care."
+    },
+    {
+     "source": "schaff-7",
+     "text": "But he soon died there, of the incurable disease of his youth, in August, 1523, in the Prime of life (thirty-five years and four months of age), leaving nothing but his pen and sword, and the lesson: \"Not by might, nor by power, but by my Spirit, saith the Lord of hosts\" (Zech. 4:6)."
+    }
+   ]
+  },
+  {
+   "id": "event:reformation-book-trade",
+   "tradition": "christian",
+   "title": "Most new books in Germany back the Reformation",
+   "startYear": 1523,
+   "endYear": 1523,
+   "dating": "approximate",
+   "place": "Germany",
+   "description": "Schaff counts more than four-fifths of the year’s books on that side.",
+   "detail": "About twenty books were clearly Roman Catholic. Erasmus complained that people would read and buy nothing but Luther’s.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "In the year 1523 more than four-fifths of all the books published were on the side of the Reformation, while only about twenty books were decidedly Roman Catholic. Erasmus, hitherto the undisputed monarch in the realm of letters, complained that the people would read and buy no other books than Luther's."
+    }
+   ]
+  },
+  {
+   "id": "event:adrian-vi-admits-abuses",
+   "tradition": "christian",
+   "title": "A pope admits wrongs at the church’s head",
+   "startYear": 1523,
+   "endYear": 1523,
+   "dating": "recorded",
+   "place": "Nuremberg, Germany",
+   "description": "Adrian VI’s letter is read to the German princes.",
+   "detail": "Adrian still asked them to carry out the ban on Luther. The princes declined, and asked for a free council in Germany within a year.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "\"We know,\" wrote the Pope in the instruction to his legate, Francesco Chieregati, \"that for some time many abominations, abuses in ecclesiastical affairs, and violations of rights have taken place in the holy see; and that all things have been perverted into bad."
+    },
+    {
+     "source": "schaff-7",
+     "text": "The Diet, in the answer to the Pope (framed Feb. 8 and published as an edict March 6, 1523), refused to execute the Edict of Worms, and demanded the calling of a free general council in Germany within a year."
+    }
+   ]
+  },
+  {
+   "id": "event:first-zurich-disputation",
+   "tradition": "christian",
+   "title": "Zurich holds a public debate on Zwingli’s preaching",
+   "startYear": 1523,
+   "endYear": 1523,
+   "dating": "recorded",
+   "place": "Zurich",
+   "description": "About 600 people fill the city hall in January.",
+   "detail": "The debate was in German, so that townspeople could follow it. All the clergy of the canton had been called.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "The first disputation was held in the city hall on Thursday, Jan. 29, 1523, in the German language, before about six hundred persons, including all the clergy and members of the small and large Councils of Zurich."
+    }
+   ]
+  },
+  {
+   "id": "event:second-zurich-disputation",
+   "tradition": "christian",
+   "title": "Zurich debates images and the mass",
+   "startYear": 1523,
+   "endYear": 1523,
+   "dating": "recorded",
+   "place": "Zurich",
+   "description": "Citizens have pulled down a large wooden cross.",
+   "detail": "Zwingli opposed the images but wanted the council to remove them in an orderly way. Bishops and the other cantons were asked to send scholars.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Consequently, a second disputation was arranged for October 26, 1523, to settle the question of images and of the mass. All the ministers of the city and canton were ordered to attend; the twelve other cantons, the bishops of Constance, Coire and Basle, and the University of Basle were urgently requested to send learned delegates."
+    },
+    {
+     "source": "schaff-8",
+     "text": "A band of citizens, under the lead of a shoemaker, Klaus Hottinger, overthrew the great wooden crucifix in Stadelhofen, near the city, and committed other lawless acts."
+    }
+   ]
+  },
+  {
+   "id": "event:nuns-leave-nimbschen",
+   "tradition": "christian",
+   "title": "Nine nuns escape to Wittenberg",
+   "startYear": 1523,
+   "endYear": 1523,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "They ask Luther to protect them.",
+   "detail": "They had fled a convent near Grimma. One of them, Katharina von Bora, married Luther two years later.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "In April, 1523, nine nuns escaped from the convent of Nimptsch near Grimma, fled to Wittenberg, and appealed to Luther for protection and aid."
+    },
+    {
+     "source": "schaff-7",
+     "text": "Among them was Catharina von Bora,"
+    },
+    {
+     "source": "schaff-7",
+     "text": "a virgin of noble birth, but poor, fifteen years younger than Luther,"
+    },
+    {
+     "source": "schaff-7",
+     "text": "not remarkable for beauty or culture, but healthy, strong, frank, intelligent, and high-minded."
+    }
+   ]
+  },
+  {
+   "id": "event:first-lutheran-hymnbook",
+   "tradition": "christian",
+   "title": "The first German Protestant hymnbook",
+   "startYear": 1524,
+   "endYear": 1524,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "It holds only eight hymns.",
+   "detail": "Four were by Luther and three by Paul Speratus. A book printed at Erfurt the same year had twenty-five.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "The first German evangelical hymn-book, the so-called \"Wittenberg Enchiridion.\" was printed in the year 1524, and contained eight hymns, four of them by Luther, three by Speratus, one by an unknown author. The \"Erfurt Enchiridion\" of the same year numbered twenty-five hymns, of which eighteen were from Luther."
+    }
+   ]
+  },
+  {
+   "id": "event:luther-on-schools",
+   "tradition": "christian",
+   "title": "Luther urges cities to open schools for boys and girls",
+   "startYear": 1524,
+   "endYear": 1524,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "Convents that once taught children are emptying.",
+   "detail": "He wrote to the councils of all the cities of Germany. He suggested paying for the schools with church and convent property.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "In 1524 he wrote a special book in which he urged the civil magistrates of all the cities of Germany to improve their schools, or to establish new ones for boys and girls; this all the more since the zeal for monastic institutions had declined, and the convents were fast getting empty."
+    },
+    {
+     "source": "schaff-7",
+     "text": "He wisely recommended that a portion of the property of churches and convents be devoted to this purpose, instead of being wasted on secular objects, or on avaricious princes and noblemen."
+    }
+   ]
+  },
+  {
+   "id": "event:caspar-tauber-executed",
+   "tradition": "christian",
+   "title": "Caspar Tauber is beheaded in Vienna",
+   "startYear": 1524,
+   "endYear": 1524,
+   "dating": "recorded",
+   "place": "Vienna, Austria",
+   "description": "The citizen had denied purgatory.",
+   "detail": "He had also denied that the bread of communion changes into Christ’s body. His body was burned.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "In Vienna a citizen, Caspar Tauber, was beheaded and burnt, because he denied purgatory and transubstantiation, Sept. 17, 1524."
+    }
+   ]
+  },
+  {
+   "id": "event:erasmus-on-free-will",
+   "tradition": "christian",
+   "title": "Erasmus writes against Luther on free will",
+   "startYear": 1524,
+   "endYear": 1524,
+   "dating": "recorded",
+   "place": "Basel, Switzerland",
+   "description": "He argues that people can do something toward their own salvation.",
+   "detail": "Henry VIII and friends in England had urged him to write. He wrote mildly, and said grace mattered most.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "In September, 1524, Erasmus appeared on the field with his work on the \"Freedom of the Will.\" It is a defence of freedom as an indispensable condition of moral responsibility, without which there can be no meaning in precept, repentance, and reward."
+    },
+    {
+     "source": "schaff-7",
+     "text": "Provoked by Hutten, and urged by King Henry and English friends, he declared open war against Luther, and broke with the Reformation."
+    },
+    {
+     "source": "schaff-7",
+     "text": "\"I approve,\" he says, \"of those who ascribe something to free-will, but rely most upon grace.\""
+    }
+   ]
+  },
+  {
+   "id": "event:luther-bondage-of-the-will",
+   "tradition": "christian",
+   "title": "Luther answers Erasmus on the will",
+   "startYear": 1525,
+   "endYear": 1525,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "He argues that the will cannot turn to God by itself.",
+   "detail": "Luther took a year to reply. He thanked Erasmus for going to the root of the matter instead of arguing about the pope and indulgences.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "He waited a whole year before he published his reply on the \"Slavery of the Will\" (December, 1525)."
+    },
+    {
+     "source": "schaff-7",
+     "text": "He thanked Erasmus for going to the root of the controversy instead of troubling him \"about the papacy, purgatory, indulgences, and other fooleries.\""
+    }
+   ]
+  },
+  {
+   "id": "event:zurich-orders-infant-baptism",
+   "tradition": "christian",
+   "title": "Zurich orders all children to be baptized",
+   "startYear": 1525,
+   "endYear": 1525,
+   "dating": "recorded",
+   "place": "Zurich",
+   "description": "Parents have eight days or must leave.",
+   "detail": "The order followed a debate in the council hall on January 17. Conrad Grebel and Felix Manz had argued there against baptizing infants.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "on the eighteenth of January, 1525, the Council, after a disputation with the Anabaptists, commanded the baptism of all unbaptized children within eight days, on pain of the banishment of the parents."
+    },
+    {
+     "source": "schaff-8",
+     "text": "Then followed a public disputation, which took place by order of the magistracy in the council hall, Jan. 17, 1525. Grebel was opposed to it, but appeared, together with Manz and Reubli."
+    }
+   ]
+  },
+  {
+   "id": "event:teutonic-order-prussia",
+   "tradition": "christian",
+   "title": "Prussia’s order of knights becomes a duchy",
+   "startYear": 1525,
+   "endYear": 1525,
+   "dating": "recorded",
+   "place": "Cracow",
+   "description": "Albrecht receives it from the king of Poland.",
+   "detail": "Luther had advised him two years before to drop the order’s rule and marry. Two Prussian bishops also supported the change.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "On April 10, 1525, Albrecht was solemnly invested at Crakow with the rule of Prussia as a fief of Poland."
+    },
+    {
+     "source": "schaff-7",
+     "text": "Two bishops of Prussia, differing from their brethren in Germany, favored the movement, George von Polenz of Samland, and Erhard von Queiss of Pomesania."
+    }
+   ]
+  },
+  {
+   "id": "event:frederick-the-wise-dies",
+   "tradition": "christian",
+   "title": "Death of Frederick the Wise",
+   "startYear": 1525,
+   "endYear": 1525,
+   "dating": "recorded",
+   "place": "Lochau, Saxony",
+   "description": "The ruler of Saxony had protected Luther.",
+   "detail": "He died in May, near the end of the Peasants’ War. His brother John followed him.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "Shortly before the close of the Peasants' War, Frederick III., surnamed the Wise, Elector of Saxony (1486-1525), died peacefully as he had lived, in his sixty-third year, May 5, 1525."
+    }
+   ]
+  },
+  {
+   "id": "event:luther-ordains-rorer",
+   "tradition": "christian",
+   "title": "Luther ordains a deacon himself",
+   "startYear": 1525,
+   "endYear": 1525,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "Georg Rörer is ordained without a bishop.",
+   "detail": "Luther laid hands on him on May 14. Rörer later helped with the German Bible and the first edition of Luther’s works.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "He set the first example of a Presbyterian ordination by laying hands on his amanuensis, Georg Rörer (Rorarius), and making him deacon at Wittenberg, May 14, 1525. Rörer is favorably known by his assistance in the Bible Version and the first edition of Luther's works."
+    }
+   ]
+  },
+  {
+   "id": "event:zurich-carolinum",
+   "tradition": "christian",
+   "title": "Zurich opens a school for Bible study",
+   "startYear": 1525,
+   "endYear": 1525,
+   "dating": "recorded",
+   "place": "Zurich",
+   "description": "It is paid for from the Great Minster’s funds.",
+   "detail": "Students learned Hebrew, Greek and Latin. The scriptures were explained every day, and pastors then retold the lessons to the people.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "A theological college, called Carolinum, was established from the funds of the Great Minster, and opened June 19, 1525."
+    },
+    {
+     "source": "schaff-8",
+     "text": "It consisted of the collegium humanitatis, for the study of the ancient languages, philosophy and mathematics, and the Carolinum proper, for the study of the Holy Scriptures, which were explained in daily lectures, and popularized by the pastors for the benefit of the congregation."
+    }
+   ]
+  },
+  {
+   "id": "event:ilanz-disputation",
+   "tradition": "christian",
+   "title": "A Swiss mountain town debates the new teaching",
+   "startYear": 1526,
+   "endYear": 1526,
+   "dating": "recorded",
+   "place": "Ilanz, Switzerland",
+   "description": "The local diet orders it over the bishop’s objection.",
+   "detail": "The talks began on January 7 and lasted several days. The civil authorities presided, not the church.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "The Diet, in spite of the remonstrance of the bishop, ordered a public disputation at Ilanz, the first town on the Rhine. The disputation was begun on Sunday after Epiphany, Jan. 7, 1526, under the presidency of the civil authorities, and lasted several days."
+    }
+   ]
+  },
+  {
+   "id": "event:baden-disputation",
+   "tradition": "christian",
+   "title": "Catholics and reformers debate at Baden",
+   "startYear": 1526,
+   "endYear": 1526,
+   "dating": "recorded",
+   "place": "Baden, Switzerland",
+   "description": "It lasts eighteen days.",
+   "detail": "The cantons and four bishops sent deputies. Zurich’s council kept Zwingli at home because his life had been threatened.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "The disputation was opened in the Catholic city of Baden, in Aargau, May 21, 1526, and lasted eighteen days, till the 8th of June. The cantons and four bishops sent deputies, and many foreign divines were present."
+    },
+    {
+     "source": "schaff-8",
+     "text": "Zwingli, who foresaw the political aim and result of the disputation, was prevented by the Council of Zurich from leaving home, because his life was threatened; but he influenced the proceedings by daily correspondence and secret messengers."
+    }
+   ]
+  },
+  {
+   "id": "event:torgau-league",
+   "tradition": "christian",
+   "title": "Hesse and Saxony form a Protestant league",
+   "startYear": 1526,
+   "endYear": 1526,
+   "dating": "recorded",
+   "place": "Torgau, Germany",
+   "description": "Luther and his colleagues advise against it.",
+   "detail": "Catholic princes had made a league of their own. The reformers feared that mixing politics with religion would do harm.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "The Romish league called forth a Protestant counter-league of Philip of Hesse and John of Saxony, at Torgau in June, 1526, although against the advice of the Wittenberg Reformers, who feared more evil than good from a union of politics with religion and trusted to the power of the Word of God without any carnal weapons."
+    }
+   ]
+  },
+  {
+   "id": "event:first-diet-of-speyer",
+   "tradition": "christian",
+   "title": "German states may handle religion themselves for now",
+   "startYear": 1526,
+   "endYear": 1526,
+   "dating": "recorded",
+   "place": "Speyer",
+   "description": "The Diet leaves it to each ruler until a council meets.",
+   "detail": "The decision was meant as a pause, not as freedom of religion. Protestant rulers used it to set up their own churches.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "The Diet came with the consent of Ferdinand to the unanimous conclusion, Aug. 27, that a general or national council should be convened for the settlement of the church question, and that in the mean time, in matters concerning the Edict of Worms, \"every State shall so live, rule, and believe as it may hope and trust to answer before God and his imperial Majesty.\""
+    },
+    {
+     "source": "schaff-7",
+     "text": "It was, as indicated by the terms, only an armistice, or temporary suspension of the Edict of Worms till the meeting of a general council, and within the limits of obedience to the Catholic Emperor who had no idea of granting religious liberty, or even toleration, to Protestants. But in its practical effect the resolution of 1526 went far beyond its intention."
+    }
+   ]
+  },
+  {
+   "id": "event:homberg-synod",
+   "tradition": "christian",
+   "title": "Hesse holds a synod to reform its church",
+   "startYear": 1526,
+   "endYear": 1526,
+   "dating": "recorded",
+   "place": "Homberg, Hesse",
+   "description": "Clergy, nobles and towns meet for three days in October.",
+   "detail": "Landgrave Philip called the synod and attended it. He relied on the decision at Speyer that August.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "The Landgrave was the first prince who took advantage of the recess of the Diet of Speier, Aug. 27, 1526, and construed it into a legal permission for the introduction of the Reformation into his own territory. For this purpose he convened a synod in the little Hessian town of Homberg."
+    },
+    {
+     "source": "schaff-7",
+     "text": "It consisted of the clergy, the nobility, and the representatives of cities, and was held Oct. 20-22, 1526."
+    },
+    {
+     "source": "schaff-7",
+     "text": "He himself was present, and his chancellor Feige presided over the deliberations."
+    }
+   ]
+  },
+  {
+   "id": "event:felix-manz-drowned",
+   "tradition": "christian",
+   "title": "Felix Manz is drowned in Zurich",
+   "startYear": 1527,
+   "endYear": 1527,
+   "dating": "recorded",
+   "place": "Zurich",
+   "description": "He is the first Anabaptist the city puts to death.",
+   "detail": "He was bound and thrown from a boat into the Limmat. The preacher Bullinger wrote down an account of his death.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Manz was the first victim. He was bound, carried to a boat, and thrown into the river Limmat near the lake, Jan. 5, 1527. He praised God that he was about to die for the truth, and prayed with a loud voice, \"Into thy hands, O Lord, I commend my spirit!\" Bullinger describes his heroic death."
+    }
+   ]
+  },
+  {
+   "id": "event:sack-of-rome-1527",
+   "tradition": "christian",
+   "title": "The emperor’s soldiers sack Rome",
+   "startYear": 1527,
+   "endYear": 1527,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Pope Clement VII flees to Castel Sant’Angelo.",
+   "detail": "An army of 20,000 took the city on May 6 and plundered it for eight days. Its commander, Bourbon, had been killed on the wall.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "The Spanish and German troops of the Emperor, under the lead of Constable Charles de Bourbon, and the old warrior Frundsberg (both enemies of the Pope), marched to Rome with an army of twenty thousand men, and captured the city, May 6, 1527."
+    },
+    {
+     "source": "schaff-7",
+     "text": "Bourbon, the ablest general of Charles, but a traitor to his native France, was struck by a musket-ball in climbing a ladder, and fell dead in the moment of victory. The pope fled to the castle St. Angelo."
+    },
+    {
+     "source": "schaff-7",
+     "text": "For eight days they plundered the papal treasury, the churches, libraries, and palaces, to the extent of ten millions of gold; they did not spare even the tomb of St. Peter and the corpse of Julius II., and committed nameless outrages upon defenseless priests, monks, and nuns."
+    }
+   ]
+  },
+  {
+   "id": "event:marburg-university",
+   "tradition": "christian",
+   "title": "A Protestant university opens at Marburg",
+   "startYear": 1527,
+   "endYear": 1527,
+   "dating": "recorded",
+   "place": "Marburg",
+   "description": "Landgrave Philip of Hesse founds it.",
+   "detail": "It became the second main school for Protestant ministers after Wittenberg. Francis Lambert was among its first teachers.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "the founding of the University of Marburg, which was opened July 1, 1527, with a hundred and four students."
+    },
+    {
+     "source": "schaff-7",
+     "text": "It became the second nursery of the Protestant ministry, next to Wittenberg, and remains to this day an important institution. Francis Lambert, Adam Kraft, Erhard Schnepf, and Hermann Busch were its first theological professors."
+    }
+   ]
+  },
+  {
+   "id": "event:saxon-visitation",
+   "tradition": "christian",
+   "title": "Saxony inspects its churches and schools",
+   "startYear": 1527,
+   "endYear": 1527,
+   "dating": "recorded",
+   "place": "Saxony",
+   "description": "The elector orders the visits in July.",
+   "detail": "Melanchthon wrote a guide to teaching and worship for the visitors. The order rested on the Speyer decision of the year before.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "The Elector, after considerable delay, resolved upon the visitation in July, 1527, on the quasi-legal basis of the Diet of Speier, which a year before had temporarily suspended, but by no means abolished, the Edict of Worms. He directed Melanchthon to prepare a \"formula of doctrine and rites\" for the instruction of the visitors."
+    }
+   ]
+  },
+  {
+   "id": "event:patrick-hamilton-burned",
+   "tradition": "christian",
+   "title": "Patrick Hamilton is burned at St Andrews",
+   "startYear": 1528,
+   "endYear": 1528,
+   "dating": "recorded",
+   "place": "St Andrews, Scotland",
+   "description": "Schaff calls him the first martyr of Scotland’s Reformation.",
+   "detail": "He had studied at Marburg the year before under Francis Lambert. Two other Scots were entered there with him.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "For among his pupils was Patrick Hamilton, the proto-martyr of the Scotch Reformation, who was burned at St. Andrews, Feb. 29, 1528."
+    },
+    {
+     "source": "schaff-7",
+     "text": "His name is entered on the University Album of the year 1527, together with two other Scotchmen, John Hamilton and Gilbert Winram."
+    }
+   ]
+  },
+  {
+   "id": "event:hubmaier-burned",
+   "tradition": "christian",
+   "title": "Balthasar Hubmaier is burned in Vienna",
+   "startYear": 1528,
+   "endYear": 1528,
+   "dating": "recorded",
+   "place": "Vienna, Austria",
+   "description": "He had led the Anabaptists of Moravia.",
+   "detail": "He taught that heretics should be won by teaching and never by force. His wife was drowned in the Danube three days later.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "But when Moravia, after the death of Louis of Hungary, fell into the possession of King Ferdinand of Austria, Huebmaier was arrested with his wife, sent to Vienna, charged with complicity in the Peasants' War, and burned to death, March 10, 1528."
+    },
+    {
+     "source": "schaff-7",
+     "text": "Heretics, he maintained, are those only who wickedly oppose the Holy Sciptures, and should be won by instruction and persuasion. To use force is to deny Christ, who came to save, not to destroy."
+    },
+    {
+     "source": "schaff-8",
+     "text": "Three days afterwards his faithful wife, whom he had married in Waldshut, was drowned in the Danube."
+    }
+   ]
+  },
+  {
+   "id": "event:pack-forgery",
+   "tradition": "christian",
+   "title": "A forged treaty almost starts a war in Germany",
+   "startYear": 1528,
+   "endYear": 1528,
+   "dating": "recorded",
+   "place": "Dresden",
+   "description": "Otto von Pack sells Philip of Hesse false proof of a Catholic plot.",
+   "detail": "Hesse and Saxony armed themselves in March. The Wittenberg reformers advised them to hold back, and the forgery came to light.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "He procured at Dresden a sealed copy of the forged document, for which he paid Pack four thousand guilders. He persuaded the Elector John of Saxony of its genuineness, and concluded with him, in all haste, a counter-league, March 9, 1528. They secured aid from other princes, and made expensive military preparations, to anticipate by a masterstroke an attack of the enemy."
+    },
+    {
+     "source": "schaff-7",
+     "text": "Fortunately, the Reformers of Wittenberg were consulted, and prevented an open outbreak by their advice."
+    }
+   ]
+  },
+  {
+   "id": "event:ferdinand-book-order",
+   "tradition": "christian",
+   "title": "Austria threatens printers of banned books with drowning",
+   "startYear": 1528,
+   "endYear": 1528,
+   "dating": "recorded",
+   "place": "Austria",
+   "description": "King Ferdinand’s order also has the books burned.",
+   "detail": "It covered sellers as well as printers. The order was given on July 24.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "King Ferdinand of Austria ordered, July 24, 1528, all printers and sellers of sectarian books to be drowned, and their books to be burnt."
+    }
+   ]
+  },
+  {
+   "id": "event:zurich-synod",
+   "tradition": "christian",
+   "title": "Zurich’s first church synod",
+   "startYear": 1528,
+   "endYear": 1528,
+   "dating": "recorded",
+   "place": "Zurich",
+   "description": "Each congregation sends its minister and two lay people.",
+   "detail": "The city had already set up new laws on marriage. It had also organized care for the poor.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "The matrimonial legislation was reconstructed, and the care of the poor organized. In 1528 a synod assembled for the first time, to which each congregation sent its minister and two lay delegates."
+    }
+   ]
+  },
+  {
+   "id": "event:small-catechism",
+   "tradition": "christian",
+   "title": "Luther’s Small Catechism",
+   "startYear": 1529,
+   "endYear": 1529,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "His larger one had grown too long for children.",
+   "detail": "It is written as short questions and answers. Luther kept the Ten Commandments, the Creed and the Lord’s Prayer.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "The \"Great Catechism\" is a continuous exposition, and not divided into questions and answers; moreover, it grew so much under his hands, that it became unsuitable for the instruction of the young, which he had in view from the beginning. Hence he prepared soon afterwards (in July, 1529) a short or little Catechism under the name Enchiridion."
+    },
+    {
+     "source": "schaff-7",
+     "text": "With his conservative instinct, Luther retained the three essential parts of a catechism,--the Decalogue, the Creed, and the Lord's Prayer."
+    }
+   ]
+  },
+  {
+   "id": "event:basel-reformation-order",
+   "tradition": "christian",
+   "title": "Basel sets up a Reformed church",
+   "startYear": 1529,
+   "endYear": 1529,
+   "dating": "recorded",
+   "place": "Basel, Switzerland",
+   "description": "The council publishes an order of worship on April 1.",
+   "detail": "Johannes Oecolampadius led the city’s clergy. The order’s main points later went into the Basel Confession of 1534.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Oecolampadius became the chief preacher of the Minster and Antistes, or superintendent, of the clergy of Basel. On the 1st of April, 1529, an order of liturgical service and church discipline was published by the Council, which gave a solid foundation to the Reformed Church of the city of Basel and the surrounding villages."
+    },
+    {
+     "source": "schaff-8",
+     "text": "This document breathes the spirit of enthusiasm for the revival of apostolic Christianity, and aims at a reformation of faith and morals. It contains the chief articles which were afterwards formulated in the Confession of Basel (1534), and rules for a corresponding discipline."
+    }
+   ]
+  },
+  {
+   "id": "event:lubeck-reformation",
+   "tradition": "christian",
+   "title": "Lübeck changes sides",
+   "startYear": 1529,
+   "endYear": 1529,
+   "dating": "recorded",
+   "place": "Lübeck",
+   "description": "The city brings back the Lutheran preachers it had thrown out.",
+   "detail": "It was the leading city of the Hanseatic League. Johannes Bugenhagen then wrote its new church order.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "Lübeck, a rich commercial city, and capital of the Hanseatic League, expelled the first Lutheran preachers, but recalled them, and removed the priests in 1529."
+    },
+    {
+     "source": "schaff-7",
+     "text": "Bugenhagen completed the work."
+    }
+   ]
+  },
+  {
+   "id": "event:speyer-decree-on-anabaptists",
+   "tradition": "christian",
+   "title": "The empire orders death for Anabaptists",
+   "startYear": 1529,
+   "endYear": 1529,
+   "dating": "recorded",
+   "place": "Speyer",
+   "description": "The law covers anyone baptized a second time.",
+   "detail": "It applied to men and women alike. Strasbourg and Hesse treated them more mildly.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "The Diet of Speier, in April, 1529, decreed that \"every Anabaptist and rebaptized person of either sex be put to death by sword, or fire, or otherwise.\" The decree was severely carried out, except in Strassburg and the domain of Philip of Hesse, where the heretics were treated more leniently."
+    }
+   ]
+  },
+  {
+   "id": "event:jacob-kaiser-burned",
+   "tradition": "christian",
+   "title": "Jacob Kaiser is burned in Schwyz",
+   "startYear": 1529,
+   "endYear": 1529,
+   "dating": "recorded",
+   "place": "Schwyz, Switzerland",
+   "description": "The Zurich minister was seized on a preaching journey.",
+   "detail": "Schwyz was a Catholic canton and banned Protestant preaching. His death helped start the first Swiss war over religion.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "They strictly prohibited Protestant preaching within their own jurisdiction, and even began bloody persecution. Jacob Kaiser (or Schlosser), a Zürich minister, was seized on a preaching expedition, and publicly burnt at the stake in the town of Schwyz (May, 1529)."
+    },
+    {
+     "source": "schaff-8",
+     "text": "His martyrdom was the signal of war."
+    }
+   ]
+  },
+  {
+   "id": "event:first-peace-of-kappel",
+   "tradition": "christian",
+   "title": "Swiss cantons agree to live with two faiths",
+   "startYear": 1529,
+   "endYear": 1529,
+   "dating": "recorded",
+   "place": "Kappel, Switzerland",
+   "description": "The first Peace of Kappel ends a war almost before it starts.",
+   "detail": "Each canton could keep its own faith. Lands they ruled together would decide by majority.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "After several negotiations, a treaty of Peace was concluded June 25, 1529, between Zürich, Bern, Basel, St. Gall, and the cities of Mühlhausen and Biel on the one hand, and the five Catholic Cantons on the other."
+    },
+    {
+     "source": "schaff-8",
+     "text": "That article guarantees to the Reformed and Roman Catholic Cantons religious freedom in the form of mutual toleration, and to the common bailiwicks the right to decide by majority the question whether they would remain Catholics or become Protestants."
+    }
+   ]
+  },
+  {
+   "id": "event:charles-v-crowned-at-bologna",
+   "tradition": "christian",
+   "title": "The pope crowns Charles V",
+   "startYear": 1530,
+   "endYear": 1530,
+   "dating": "recorded",
+   "place": "Bologna, Italy",
+   "description": "He is the last German emperor a pope crowns.",
+   "detail": "The two had made peace in 1529. Three years before, the emperor’s troops had held the pope in Castel Sant’Angelo.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "Charles was crowned Roman emperor, Feb. 24, 1530, at Bologna, the only emperor crowned outside of St. Peter's at Rome, and the last German emperor crowned by the Pope."
+    },
+    {
+     "source": "schaff-7",
+     "text": "For a while Clement distrusted the Emperor, and continued his Franco-Italian policy; but at last they definitely made peace, June 29, 1529."
+    }
+   ]
+  },
+  {
+   "id": "event:luther-at-coburg",
+   "tradition": "christian",
+   "title": "Luther waits at Coburg castle",
+   "startYear": 1530,
+   "endYear": 1530,
+   "dating": "recorded",
+   "place": "Coburg, Germany",
+   "description": "Under the emperor’s ban, he cannot attend the Diet of Augsburg.",
+   "detail": "He stayed from April to October. He wrote letters to Melanchthon and the other Lutherans who were speaking there.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "During the Diet of Augsburg, from April till October, 1530, Luther was an honorable prisoner in the electoral castle of Coburg."
+    },
+    {
+     "source": "schaff-7",
+     "text": "From that watch-tower on the frontier of Saxony and Bavaria, he exerted a powerful influence, by his letters, upon Melanchthon and the Lutheran confessors at the Diet. His sojourn there is a striking parallel to his ten months' sojourn at the Wartburg, and forms the last romantic chapter in his eventful life."
+    }
+   ]
+  },
+  {
+   "id": "event:servetus-errors-of-the-trinity",
+   "tradition": "christian",
+   "title": "Michael Servetus questions the Trinity in print",
+   "startYear": 1531,
+   "endYear": 1531,
+   "dating": "recorded",
+   "place": "Hagenau, Alsace",
+   "description": "No one knows at first where the book was printed.",
+   "detail": "It appeared in July under his own name. Bucer and Capito in Strasbourg had tried to change his mind.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "In the beginning of 1531, he secured a publisher for his book on the \"Errors of the Trinity,\" Conrad Koenig, who had shops at Basel and Strassburg, and who sent the manuscript to Secerius, a printer at Hagenau in Alsace. Servetus went to that place to read the proof."
+    },
+    {
+     "source": "schaff-8",
+     "text": "He also visited Bucer and Capito at Strassburg, who received him with courtesy and kindness and tried to convert him, but in vain. In July, 1531, the book appeared under the name of the author, and was furnished to the trade at Strassburg, Frankfort, and Basel, but nobody knew where and by whom it was published."
+    }
+   ]
+  },
+  {
+   "id": "event:bullinger-in-zurich",
+   "tradition": "christian",
+   "title": "Heinrich Bullinger follows Zwingli in Zurich",
+   "startYear": 1531,
+   "endYear": 1531,
+   "dating": "recorded",
+   "place": "Zurich",
+   "description": "The council and citizens choose him in December.",
+   "detail": "Zwingli had died in battle that October. Bullinger took in refugees and made sure Zwingli’s widow had a pension.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "After the disaster at Cappel, he removed to Zürich, and was unanimously elected by the Council and the citizens preacher of the Great Minster, Dec. 9, 1531. It was rumored that Zwingli himself, in the presentiment of his death, had designated him as his successor."
+    },
+    {
+     "source": "schaff-8",
+     "text": "He secured a decent pension for the widow of Zwingli, and educated two of his children with his own. He entertained persecuted brethren for weeks and months in his own house, or procured them places and means of travel."
+    },
+    {
+     "source": "schaff-8",
+     "text": "He paid great attention to education, as superintendent of the schools in Zürich."
+    }
+   ]
+  },
+  {
+   "id": "event:waldensians-join-the-reformation",
+   "tradition": "christian",
+   "title": "The Waldensians join the Reformation",
+   "startYear": 1532,
+   "endYear": 1532,
+   "dating": "recorded",
+   "place": "Piedmont, Italy",
+   "description": "Their synod meets in September in a mountain valley.",
+   "detail": "The movement was more than three hundred years old. Two of its preachers had invited William Farel, who advised them to set up schools.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "In 1532 Farel with his friend Saunier visited the Waldenses in Piedmont at the request of Georg Morel and Peter Masson, two Waldensian preachers, who were returning from a visit to Strassburg and the Reformed Churches of Switzerland. He attended the Synod which met at Chanforans in the valley of Angrogne, Sept. 12, 1532, and resolved to adopt the doctrines of the Reformation."
+    },
+    {
+     "source": "schaff-8",
+     "text": "He advised them to establish schools."
+    }
+   ]
+  },
+  {
+   "id": "event:nicolas-cop-address",
+   "tradition": "christian",
+   "title": "A university speech in Paris is condemned",
+   "startYear": 1533,
+   "endYear": 1533,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "The rector, Nicolas Cop, calls for reform.",
+   "detail": "Schaff says his friend John Calvin had prepared the speech. The Sorbonne and the Parliament had it burned.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Nicolas Cop, the son of a distinguished royal physician (William Cop of Basel), and a friend of Calvin, was elected Rector of the University, Oct. 10, 1533, and delivered the usual inaugural oration on All Saint's Day, Nov. 1, before a large assembly in the Church of the Mathurins."
+    },
+    {
+     "source": "schaff-8",
+     "text": "This oration, at the request of the new Rector, had been prepared by Calvin."
+    },
+    {
+     "source": "schaff-8",
+     "text": "It was a plea for a reformation on the basis of the New Testament, and a bold attack on the scholastic theologians of the day, who were represented as a set of sophists, ignorant of the Gospel."
+    },
+    {
+     "source": "schaff-8",
+     "text": "The Sorbonne and the Parliament regarded this academic oration as a manifesto of war upon the Catholic Church, and condemned it to the flames."
+    }
+   ]
+  },
+  {
+   "id": "event:affair-of-the-placards",
+   "tradition": "christian",
+   "title": "Posters against the mass appear across Paris",
+   "startYear": 1534,
+   "endYear": 1534,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "Mass arrests and burnings follow.",
+   "detail": "One was put up at the king’s own door. Twenty-four Protestants were burned between November and the next May.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "placarded a tract \"on the horrible, great, intolerable abuses of the popish mass,\" throughout Paris and even at the door of the royal chamber at Fontainebleau, where the king was then residing, in the night of Oct. 18, 1534."
+    },
+    {
+     "source": "schaff-8",
+     "text": "The king was highly and justly incensed, and ordered the imprisonment of all suspected persons. The prisons were soon filled."
+    },
+    {
+     "source": "schaff-8",
+     "text": "Twenty-four innocent Protestants were burned alive in public places of the city from Nov. 10, 1534, till May 5, 1535."
+    }
+   ]
+  },
+  {
+   "id": "event:geneva-disputation-1534",
+   "tradition": "christian",
+   "title": "William Farel debates a Catholic preacher in Geneva",
+   "startYear": 1534,
+   "endYear": 1534,
+   "dating": "recorded",
+   "place": "Geneva",
+   "description": "The bishop has banned preaching without his leave.",
+   "detail": "Bern protected Farel and sent delegates to the debate. His opponent was the preacher Guy Furbity.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "In Jan. 1, 1534, the bishop forbade all preaching without his permission. Farel returned under the protection of Bern, and held a public disputation with Furbity, Jan. 29, 1534, in the presence of the Great and Small Councils and the delegates of Bern."
+    }
+   ]
+  },
+  {
+   "id": "event:geneva-ends-the-mass",
+   "tradition": "christian",
+   "title": "Geneva ends the mass",
+   "startYear": 1535,
+   "endYear": 1535,
+   "dating": "recorded",
+   "place": "Geneva",
+   "description": "The Council of Two Hundred orders it in August.",
+   "detail": "Images and relics were taken out of the churches. The city also set up a school in a former convent.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "In Aug. 27, 1535, the Great Council of Two Hundred issued an edict of the Reformation, which was followed by another, May 21, 1536."
+    },
+    {
+     "source": "schaff-8",
+     "text": "The mass was abolished and forbidden, images and relics were removed from the churches. The citizens pledged themselves by an oath to live according to the precepts of the Gospel. A school was established for the elementary religious education of the young at the Convent de Rive, under the direction of Saunier."
+    }
+   ]
+  },
+  {
+   "id": "event:brussels-edict-on-heretics",
+   "tradition": "christian",
+   "title": "An edict in Brussels condemns all heretics to death",
+   "startYear": 1535,
+   "endYear": 1535,
+   "dating": "recorded",
+   "place": "Brussels",
+   "description": "Taking back one’s beliefs changes only the way of dying.",
+   "detail": "The edict was the emperor’s. It and others like it stayed in force in the Low Countries for some twenty years.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "In 1535, an imperial edict was issued at Brussels, condemning all heretics to death; repentant males to be executed with the sword, repentant females to be buried alive, the obstinate, of both sexes, to be burned."
+    },
+    {
+     "source": "schaff-7",
+     "text": "This and similar edicts were the law of the land for twenty years, and rigidly enforced.\""
+    }
+   ]
+  },
+  {
+   "id": "event:olivetan-bible",
+   "tradition": "christian",
+   "title": "A French Bible is printed for the Waldensians",
+   "startYear": 1535,
+   "endYear": 1535,
+   "dating": "recorded",
+   "place": "Neuchâtel, Switzerland",
+   "description": "Calvin’s cousin Olivetan makes the translation.",
+   "detail": "William Farel had urged him to do it. Calvin helped with the work and wrote a preface.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Robert Olivetan, Calvin's cousin, published the first edition of his French translation of the Bible at Neuchâtel in 1535."
+    },
+    {
+     "source": "schaff-8",
+     "text": "He also aided Olivetan in the revision and completion of the French translation of the Bible, which appeared at Neuchâtel in June, 1535, with a preface of Calvin."
+    }
+   ]
+  },
+  {
+   "id": "event:erasmus-dies",
+   "tradition": "christian",
+   "title": "Death of Erasmus",
+   "startYear": 1536,
+   "endYear": 1536,
+   "dating": "recorded",
+   "place": "Basel, Switzerland",
+   "description": "He had edited the Greek New Testament.",
+   "detail": "He was in his seventieth year. He had wanted reform but stayed in the Roman church.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "He fell sick, and died in his seventieth year, July 12, 1536, of his old enemies, the stone and the gout, to which was added dysentery. He retained his consciousness and genial humor to the last."
+    }
+   ]
+  },
+  {
+   "id": "event:first-helvetic-confession",
+   "tradition": "christian",
+   "title": "Swiss Reformed churches write a shared confession",
+   "startYear": 1536,
+   "endYear": 1536,
+   "dating": "recorded",
+   "place": "Basel, Switzerland",
+   "description": "It is meant for a council the pope has called.",
+   "detail": "Bullinger was one of five men chosen to write it. It came out in Latin, and Leo Jud put it into German.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Bullinger, Myconius, Grynaeus, Leo Judae, and Megander were selected as a commission to draw up a Confession of the faith of the Helvetic Churches, which might be used at the proposed General Council. It was examined and signed by all the clerical and lay delegates, February, 1536, and first published in Latin."
+    },
+    {
+     "source": "schaff-8",
+     "text": "Leo Judae prepared the German translation, which is fuller than the Latin text, and of equal authority."
+    }
+   ]
+  },
+  {
+   "id": "event:lausanne-disputation",
+   "tradition": "christian",
+   "title": "A debate brings the Reformation to Lausanne",
+   "startYear": 1536,
+   "endYear": 1536,
+   "dating": "recorded",
+   "place": "Lausanne, Switzerland",
+   "description": "Bern, which has just taken the region, orders it.",
+   "detail": "It ran from October 1 to 10. Farel, Viret and the young Calvin spoke for the reformers.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "By order of the government of Bern a public disputation was held Oct. 1 to 10, 1536."
+    },
+    {
+     "source": "schaff-8",
+     "text": "Viret, Farel, Calvin, Fabri, Marcourt, and Caroli were called to defend the Reformed doctrines. Several priests and monks were present, as Drogy, Mimard, Michod, Loys, Berilly, and a French physician, Claude Blancherose."
+    }
+   ]
+  },
+  {
+   "id": "event:geneva-oath",
+   "tradition": "christian",
+   "title": "Geneva asks every citizen to accept a confession",
+   "startYear": 1537,
+   "endYear": 1537,
+   "dating": "recorded",
+   "place": "Geneva",
+   "description": "The order covers men and women.",
+   "detail": "Many did so in St Peter’s church. The year before, the citizens had sworn to live by the gospel.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "On July 29, 1537, the Council of the Two Hundred ordered all the citizens, male and female, to assent to the Confession of Faith in the Church of St. Peter."
+    },
+    {
+     "source": "schaff-8",
+     "text": "It was done by a large number."
+    }
+   ]
+  },
+  {
+   "id": "event:calvin-banished",
+   "tradition": "christian",
+   "title": "Geneva sends Calvin and Farel away",
+   "startYear": 1538,
+   "endYear": 1538,
+   "dating": "recorded",
+   "place": "Geneva",
+   "description": "They have refused to give communion at Easter.",
+   "detail": "The council gave them three days to leave. Farel went to Neuchâtel and Calvin to Strasbourg.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "They preached before large audiences, but declared that they could not administer the communion to the rebellious city, lest the sacrament be desecrated."
+    },
+    {
+     "source": "schaff-8",
+     "text": "On the next two days, April 22 and 23, the great Council of the Two Hundred assembled in the cloisters of St. Peter's, deposed Farel and Calvin, without a trial, and ordered them to leave the city within three days."
+    },
+    {
+     "source": "schaff-8",
+     "text": "They received the news with great composure."
+    },
+    {
+     "source": "schaff-8",
+     "text": "the sentence of banishment of April 23, 1538, and solemnly declared that every citizen considered Calvin, Farel, and Saunier to be honorable men, and true servants of God."
+    }
+   ]
+  },
+  {
+   "id": "event:calvin-in-strasbourg",
+   "tradition": "christian",
+   "title": "Calvin settles in Strasbourg",
+   "startYear": 1538,
+   "endYear": 1538,
+   "dating": "recorded",
+   "place": "Strasbourg",
+   "description": "He teaches there for three years.",
+   "detail": "Bucer and the city’s other church leaders welcomed him. The council gave him a modest salary.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Calvin arrived at Strassburg in the first days of September, 1538."
+    },
+    {
+     "source": "schaff-8",
+     "text": "He spent there three years in useful labors."
+    },
+    {
+     "source": "schaff-8",
+     "text": "He was received with open arms by Bucer, Capito, Hedio, Sturm, and Niger, the leading men in the Church, and appointed by the Council professor of theology, with a moderate salary."
+    }
+   ]
+  },
+  {
+   "id": "event:calvin-marries",
+   "tradition": "christian",
+   "title": "John Calvin marries",
+   "startYear": 1540,
+   "endYear": 1540,
+   "dating": "recorded",
+   "place": "Strasbourg",
+   "description": "His wife is Idelette de Bure, a widow with children.",
+   "detail": "Calvin had known her as her pastor. He had waited until he was over thirty to marry.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "The most important event in Calvin's private life during his sojourn in Germany was his marriage, which took place early in August, 1540."
+    },
+    {
+     "source": "schaff-8",
+     "text": "She lived in retirement, devoted to the education of her children, and enjoyed the esteem of her friends for her good qualities of head and heart. Calvin visited her frequently as pastor, and was attracted by her quiet, modest, gentle character."
+    }
+   ]
+  },
+  {
+   "id": "event:geneva-church-ordinances",
+   "tradition": "christian",
+   "title": "Geneva adopts Calvin’s church rules",
+   "startYear": 1542,
+   "endYear": 1542,
+   "dating": "recorded",
+   "place": "Geneva",
+   "description": "A meeting of the citizens approves them on January 2.",
+   "detail": "Calvin had asked for them when he came back in 1541. Many Reformed and Presbyterian churches later followed the same pattern.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "The document was prepared under his directing influence, submitted to the Councils, slightly altered, and solemnly ratified by a general assembly of citizens (the Conseil général), Jan. 2, 1542, as the fundamental church law of the Republic of Geneva."
+    },
+    {
+     "source": "schaff-8",
+     "text": "Its essential features have passed into the constitution and discipline of most of the Reformed and Presbyterian Churches of Europe"
+    }
+   ]
+  },
+  {
+   "id": "event:naumburg-bishop",
+   "tradition": "christian",
+   "title": "A Lutheran is made bishop of Naumburg",
+   "startYear": 1542,
+   "endYear": 1542,
+   "dating": "recorded",
+   "place": "Naumburg, Germany",
+   "description": "Luther leads the service.",
+   "detail": "Saxony’s ruler had seized the diocese and put in Nicolaus von Amsdorf. About 5,000 people were there.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "The Elector John Frederick, by an illegal use of power, confiscated the property of the diocese, and appointed a counter-bishop in the person of Nicolaus von Amsdorf, Luther's most devoted friend, who was unmarried and a nobleman, and at that time superintendent at Magdeburg."
+    },
+    {
+     "source": "schaff-7",
+     "text": "The consecration took place on June 20, 1542, in the dome of Naumburg, in the presence of the Elector, the Protestant clergy, and a congregation of about five thousand people."
+    }
+   ]
+  },
+  {
+   "id": "event:copernicus-published",
+   "tradition": "christian",
+   "title": "Copernicus’s book on the heavens is printed",
+   "startYear": 1543,
+   "endYear": 1543,
+   "dating": "recorded",
+   "place": "Nuremberg, Germany",
+   "description": "It says that the earth goes around the sun.",
+   "detail": "He dedicated it to the pope. Andreas Osiander saw it through the press and called the idea only a theory in the preface.",
+   "tags": [
+    "science & tech",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Copernicus finished his work De Orbium colestium Revolutionibus in 1530, and dedicated it to the pope; but it was not published till 1543, by Osiander of Nürnberg, to whom he had given the manuscript, and who announced the discovery in the preface as a mere hypothesis."
+    },
+    {
+     "source": "schaff-8",
+     "text": "He received a copy on his death-bed at Frauenburg on the borders of Prussia and Poland."
+    }
+   ]
+  },
+  {
+   "id": "event:luther-against-the-jews",
+   "tradition": "christian",
+   "title": "Luther calls for Jews to be driven out",
+   "startYear": 1543,
+   "endYear": 1543,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "He also urges that synagogues and Jewish books be burned.",
+   "detail": "Twenty years before, he had protested against the persecution of Jews. He repeated the call in his last sermon.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "His opinions on the treatment of the Jews changed for the worse. In 1523 he had vigorously protested against the cruel persecution of the Jews, but in 1543 he counselled their expulsion from Christian lands, and the burning of their books, synagogues, and private houses in which they blaspheme our Saviour and the Holy Virgin."
+    },
+    {
+     "source": "schaff-8",
+     "text": "He repeated this advice in his last sermon, preached at Eisleben a few days before his death."
+    }
+   ]
+  },
+  {
+   "id": "event:etienne-dolet-executed",
+   "tradition": "christian",
+   "title": "The printer Étienne Dolet is executed",
+   "startYear": 1546,
+   "endYear": 1546,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "He is accused of denying life after death.",
+   "detail": "He was put to death on the Place Maubert in August. Denying the soul’s immortality was then a capital crime.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "This was a heresy punishable by death. Etienne Dolet was executed on the place Maubert at Paris, Aug. 2, 1546, for this denial."
+    }
+   ]
+  },
+  {
+   "id": "event:jacques-gruet-beheaded",
+   "tradition": "christian",
+   "title": "Jacques Gruet is beheaded in Geneva",
+   "startYear": 1547,
+   "endYear": 1547,
+   "dating": "recorded",
+   "place": "Geneva",
+   "description": "A threat against the ministers had been found on Calvin’s pulpit.",
+   "detail": "He was tortured every day for a month. Papers in his house mocked the Bible, and a book of his was burned in 1550.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Gruet was tortured every day for a month, after the inhuman fashion of that age."
+    },
+    {
+     "source": "schaff-8",
+     "text": "He confessed that he had affixed the libel, and that the papers found in his house belonged to him; but he refused to name any accomplices."
+    },
+    {
+     "source": "schaff-8",
+     "text": "He was condemned for religious, moral, and political offences; being found guilty of expressing contempt for religion; of declaring that laws, both human and divine, were but the work of man's caprice; and that fornication was not criminal when both parties were consenting; and of threatening the clergy and the Council itself."
+    },
+    {
+     "source": "schaff-8",
+     "text": "He was beheaded on the 26th of July, 1547."
+    },
+    {
+     "source": "schaff-8",
+     "text": "Gruet's book was, at Calvin's advice, publicly burnt by the hangman before Gruet's house, May 22, 1550."
+    }
+   ]
+  },
+  {
+   "id": "event:zurich-agreement",
+   "tradition": "christian",
+   "title": "Zurich and Geneva agree about communion",
+   "startYear": 1549,
+   "endYear": 1549,
+   "dating": "recorded",
+   "place": "Zurich",
+   "description": "Bullinger and Calvin write the text together.",
+   "detail": "It was printed in 1551. All the Reformed cantons but Bern accepted it.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "He and Calvin brought about a complete agreement on the sacramental question in the Consensus Tigurinus, which was adopted in 1549 at Zürich, in the presence of some members of the Council, and afterwards received the approval of the other Swiss Reformed churches."
+    },
+    {
+     "source": "schaff-8",
+     "text": "This document was published in 1551, and adopted by all the Reformed Cantons, except Bern, which cherished a strong dislike to Calvin's rigorism."
+    }
+   ]
+  },
+  {
+   "id": "event:vergerio-deposed",
+   "tradition": "christian",
+   "title": "An Italian bishop flees to the Swiss mountains",
+   "startYear": 1549,
+   "endYear": 1549,
+   "dating": "recorded",
+   "place": "Graubünden, Switzerland",
+   "description": "The pope has put Pier Paolo Vergerio out of office.",
+   "detail": "He crossed the Alps by way of Bergamo. He preached there and wrote against Rome until 1553.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "He was deposed and excommunicated by the pope, July 3, 1549, and fled over Bergamo to the Grisons. He remained there till 1553, with occasional journeys to the Valtellina, Chiavenna, Zürich, Bern, and Basel. He was hospitably received, and developed great activity in preaching and writing."
+    }
+   ]
+  },
+  {
+   "id": "event:locarno-disputation",
+   "tradition": "christian",
+   "title": "Protestants in Locarno must defend their beliefs",
+   "startYear": 1549,
+   "endYear": 1549,
+   "dating": "recorded",
+   "place": "Locarno, Switzerland",
+   "description": "The presiding official rules against them.",
+   "detail": "Nearly two hundred people belonged to the group. Many later walked over the snow to Zurich rather than give up their faith.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "A religious disputation was held there in 1549, about the authority of the pope, the merit of good works, justification, auricular confession, and purgatory."
+    },
+    {
+     "source": "schaff-8",
+     "text": "It ended in a tumult. Wirz, the presiding bailiff, who knew neither Latin nor Italian, gave a decision in favor of the Roman party."
+    },
+    {
+     "source": "schaff-8",
+     "text": "The faithful Protestants of Locarno, who preferred emigration to submission, wandered with wives and children on foot and on horseback over snow and ice to Graubünden and Zürich, in 1556."
+    }
+   ]
+  },
+  {
+   "id": "event:joan-bocher-burned",
+   "tradition": "christian",
+   "title": "Joan Bocher is burned in England",
+   "startYear": 1550,
+   "endYear": 1550,
+   "dating": "recorded",
+   "place": "England",
+   "description": "She is an Anabaptist from Kent.",
+   "detail": "Schaff says that Archbishop Cranmer persuaded the young king to sign the warrant. George van Parris, from Holland, was burned the next year.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Several years before the execution of Servetus, Archbishop Cranmer had persuaded the reluctant young King Edward VI. to sign the death-warrant of two Anabaptists--one a woman, called Joan Becher of Kent, and the other a foreigner from Holland, George Van Pare; the former was burnt May 2, 1550, the latter, April 6, 1551."
+    }
+   ]
+  },
+  {
+   "id": "event:numbered-verses-new-testament",
+   "tradition": "christian",
+   "title": "The New Testament is printed with numbered verses",
+   "startYear": 1551,
+   "endYear": 1551,
+   "dating": "recorded",
+   "place": "Geneva",
+   "description": "Robert Estienne’s edition has the Greek and two Latin versions.",
+   "detail": "Estienne had left Paris after scholars there condemned his work. Schaff calls it the first edition with the verse numbers used today.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "The famous Robert Stephen (Etienne, 1503-1559), being censured by the Sorbonne of Paris, settled in Geneva after the death of his father, Henri, as a professed Protestant, and printed there two editions of the Hebrew Bible, and an edition of the Greek Testament, with the Vulgate and Erasmian versions, in 1551, which for the first time contains the versicular division of the text"
+    }
+   ]
+  },
+  {
+   "id": "event:bolsec-banished",
+   "tradition": "christian",
+   "title": "Geneva banishes Jérôme Bolsec",
+   "startYear": 1551,
+   "endYear": 1551,
+   "dating": "recorded",
+   "place": "Geneva",
+   "description": "He had argued against Calvin’s teaching on predestination.",
+   "detail": "Other Swiss churches had advised Geneva to be gentle. He later returned to the Roman church.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "It is much easier to win a man back by gentleness than to compel him by severity."
+    },
+    {
+     "source": "schaff-8",
+     "text": "He was banished for life from the territory of Geneva for exciting sedition and for Pelagianism, under pain of being whipped if he should ever return. The judgment was announced Dec. 23, 1551, with the sound of the trumpet."
+    },
+    {
+     "source": "schaff-8",
+     "text": "He left for France, and sought admission into the ministry of the Reformed Church, but returned at last to the Roman communion."
+    }
+   ]
+  },
+  {
+   "id": "event:treaty-of-passau",
+   "tradition": "christian",
+   "title": "A treaty gives Lutherans some legal protection",
+   "startYear": 1552,
+   "endYear": 1552,
+   "dating": "recorded",
+   "place": "Passau, Germany",
+   "description": "Maurice of Saxony has turned against the emperor.",
+   "detail": "He had fought on the emperor’s side only a few years before. The Peace of Augsburg followed in 1555.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "The same Saxon Elector, Moritz, who had aided him against the Protestant princes, turned against him in 1552, and secured in the treaty of Passau, for the first time, some degree of legal toleration to the Lutherans in Germany."
+    }
+   ]
+  },
+  {
+   "id": "event:katharina-von-bora-dies",
+   "tradition": "christian",
+   "title": "Death of Katharina von Bora",
+   "startYear": 1552,
+   "endYear": 1552,
+   "dating": "recorded",
+   "place": "Torgau, Germany",
+   "description": "Luther’s widow was fleeing the plague with her children.",
+   "detail": "She was thrown from the wagon on the way from Wittenberg and fell ill. She died on December 20.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "When the pestilence broke out at Wittenberg in 1552, and the university was moved to Torgau, she followed with her children; but on the journey she was thrown from the wagon into a ditch, and contracted a cold which soon passed into consumption. She died Dec. 20, 1552, at Torgau; her last prayer was for her children and the Lutheran Church."
+    }
+   ]
+  },
+  {
+   "id": "event:five-students-of-lyon",
+   "tradition": "christian",
+   "title": "Five students are burned at Lyon",
+   "startYear": 1553,
+   "endYear": 1553,
+   "dating": "recorded",
+   "place": "Lyon, France",
+   "description": "They had trained as preachers at Lausanne.",
+   "detail": "They were arrested when they came home to France. Swiss cantons asked King Henry II to spare them.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Five young Frenchmen who were trained by them for the ministry, and had returned to their native land to preach the gospel, were seized at Lyons and burned, May 16, 1553, notwithstanding the intercession of the Reformed Cantons with King Henry II."
+    }
+   ]
+  },
+  {
+   "id": "event:castellio-on-heretics",
+   "tradition": "christian",
+   "title": "A book argues against killing heretics",
+   "startYear": 1554,
+   "endYear": 1554,
+   "dating": "recorded",
+   "place": "Basel, Switzerland",
+   "description": "It comes out under a false name.",
+   "detail": "It answered Calvin’s defense of the death penalty. Calvin suspected Sebastian Castellio, whom scholars usually name as the main author.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "A month after Calvin's defence of the death penalty of heretics, there appeared at Basel a pseudonymous book in defence of religious liberty, dedicated to Duke Christopher of Würtemberg."
+    },
+    {
+     "source": "schaff-8",
+     "text": "It was edited and prefaced professedly by Martinus Bellius, whose real name has never been discovered with certainty."
+    },
+    {
+     "source": "schaff-8",
+     "text": "Calvin at once suspected the true authors, and wrote to Bullinger, March 28, 1554: \"A book has just been clandestinely printed at Basel under false names, in which Castellio and Curio pretend to prove that heretics should not be repressed by the sword."
+    }
+   ]
+  },
+  {
+   "id": "event:libertine-revolt-fails",
+   "tradition": "christian",
+   "title": "Calvin’s opponents lose their hold on Geneva",
+   "startYear": 1555,
+   "endYear": 1555,
+   "dating": "recorded",
+   "place": "Geneva",
+   "description": "Ami Perrin and others flee after a riot.",
+   "detail": "Five were sentenced to death while absent. Calvin’s friends then held the council.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "When the rioters were to be tried before the Council of the Two Hundred, Perrin and several other ringleaders had the audacity to take their places as judges; but when he saw that matters were taking a serious turn in favor of law and order, he fled from Geneva, together with Vandel and Berthelier."
+    },
+    {
+     "source": "schaff-8",
+     "text": "On the day appointed for the trial five of the fugitives were condemned to death; Perrin, moreover, to have his right hand cut off, with which he had seized the bâton of the Syndic at the riot. The sentence was executed in effigy in June, 1555."
+    },
+    {
+     "source": "schaff-8",
+     "text": "Their estates were confiscated, and their wives banished from Geneva."
+    }
+   ]
+  },
+  {
+   "id": "event:charles-v-at-yuste",
+   "tradition": "christian",
+   "title": "Charles V retires beside a monastery",
+   "startYear": 1557,
+   "endYear": 1557,
+   "dating": "recorded",
+   "place": "Yuste, Spain",
+   "description": "He has handed his crowns to his son and his brother.",
+   "detail": "He had told his court that illness left him too weak to rule. He died at Yuste in September 1558.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "After a boisterous voyage, and a tedious land-journey, he arrived, Feb. 3, 1557, at the Convent of St. Gerome in Yuste, which he had previously selected for his retreat."
+    },
+    {
+     "source": "schaff-7",
+     "text": "He had shrunk from no toil; but a cruel malady now deprived him of strength to endure the cares of government, and this was his only motive for carrying out a long-cherished wish of resigning the scepter."
+    },
+    {
+     "source": "schaff-7",
+     "text": "He died Sept. 21, 1558, a consistent Catholic as be had lived."
+    }
+   ]
+  },
+  {
+   "id": "event:index-of-forbidden-books",
+   "tradition": "christian",
+   "title": "Rome publishes a list of banned books",
+   "startYear": 1559,
+   "endYear": 1559,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Pope Paul IV’s list is the first official Roman Index.",
+   "detail": "An early version had come out in 1557. A longer one, ordered by the Council of Trent, followed in 1564.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "Pope Paul IV. published in 1557 and 1559 the first official Index Librorum prohibitorum; Pius IV. in 1564, an enlarged edition, generally known as Index Tridentinus, as it was made by order of the Council of Trent."
+    }
+   ]
+  },
+  {
+   "id": "event:geneva-academy",
+   "tradition": "christian",
+   "title": "Calvin opens an academy in Geneva",
+   "startYear": 1559,
+   "endYear": 1559,
+   "dating": "recorded",
+   "place": "Geneva",
+   "description": "Theodore Beza is its first rector.",
+   "detail": "Schaff reports that six hundred students were at the opening in June. It trained ministers for many countries.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "The Academy was solemnly dedicated on June 5, 1559, in the church of St. Peter, in the presence of the whole Council, the ministers, and six hundred students."
+    },
+    {
+     "source": "schaff-8",
+     "text": "Theodore Beza was proclaimed rector and delivered an inaugural address in Latin."
+    }
+   ]
+  },
+  {
+   "id": "event:french-reformed-synod",
+   "tradition": "christian",
+   "title": "France’s Protestants hold their first national synod",
+   "startYear": 1559,
+   "endYear": 1559,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "They agree on a confession and a form of church government.",
+   "detail": "Calvin had written the first draft of the confession. It gave scattered congregations one organization.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "In 1559, the first national synod was held in Paris and gave the Reformed congregations a compact organization by the adoption of the Gallican Confession and the Presbyterian form of government."
+    },
+    {
+     "source": "schaff-8",
+     "text": "The Gallican Confession of 1559, also called the Confession of Rochelle, was, in its first draft, his work, and his pupil Antoine de la Roche Chandieu (also called Sadeel) brought it into its present enlarged shape, in which it was presented by Beza to Charles IX."
+    }
+   ]
+  },
+  {
+   "id": "event:anne-du-bourg-executed",
+   "tradition": "christian",
+   "title": "A French judge dies for his Protestant faith",
+   "startYear": 1559,
+   "endYear": 1559,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "Anne du Bourg had spoken openly before the king.",
+   "detail": "The elector Palatine had offered him a teaching post at Heidelberg to save him. He was executed on December 23.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Anne Du Bourg, president of the Parliament of Paris, boldly avowed his Protestantism before Henry II., and was arrested."
+    },
+    {
+     "source": "schaff-8",
+     "text": "The result of his mission was a call on Du Bourg from the Elector to become professor of law in his university at Heidelberg. But the intervention availed nothing. Du Bourg was tried, and executed Dec. 23, 1559."
+    }
+   ]
+  },
+  {
+   "id": "event:melanchthon-dies",
+   "tradition": "christian",
+   "title": "Death of Philip Melanchthon",
+   "startYear": 1560,
+   "endYear": 1560,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "He had worked beside Luther for 28 years.",
+   "detail": "His last advice on the dispute over communion was to keep to the Bible’s simple words. He asked for moderation and peace.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Melanchthon warned against scholastic subtleties and commended moderation, peace, biblical simplicity, and the use of Paul's words that \"the bread which we break is the communion of the body of Christ \" (1 Cor. 10:16), not \"changed into,\" nor the \"substantial,\" nor the \"true\" body. He gave this counsel on the first of November, 1559. A few months afterwards he died (April 17, 1560)."
+    }
+   ]
+  },
+  {
+   "id": "event:romansh-new-testament",
+   "tradition": "christian",
+   "title": "The New Testament is printed in Romansh",
+   "startYear": 1560,
+   "endYear": 1560,
+   "dating": "recorded",
+   "place": "Basel, Switzerland",
+   "description": "The lawyer Jacob Bifrun translates it for his mountain region.",
+   "detail": "He had published a catechism in the language in 1552. A contemporary described the response of people who knew only Romansh.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Jacob Biveroni, a lawyer of Samaden, published a translation of Comander's Catechism, which was printed at Poschiavo, 1552, and (with the aid of Gallicius and Campell) the entire New Testament, which appeared first in 1560 at Basel, and became the chief agency in promoting the evangelical faith in those regions."
+    },
+    {
+     "source": "schaff-8",
+     "text": "The people, who knew only the Romansh language, says a contemporary, \"were amazed like the lsraelites of old at the sight of the manna.\""
+    }
+   ]
+  },
+  {
+   "id": "event:colloquy-of-poissy",
+   "tradition": "christian",
+   "title": "Catholics and Protestants debate before France’s court",
+   "startYear": 1561,
+   "endYear": 1561,
+   "dating": "recorded",
+   "place": "Poissy, France",
+   "description": "The queen mother, Catherine de’ Medici, insists that both sides be heard.",
+   "detail": "Theodore Beza spoke for the Protestants. His words about the bread of communion set off an uproar, and no agreement came.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "On Tuesday, Sept. 9, 1561, the parties to the Colloquy assembled in the nuns' refectory at Poissy, some three miles away."
+    },
+    {
+     "source": "schaff-8",
+     "text": "He then addressed the assembly upon the points of agreement and of disagreement between them, and was quietly listened to until he made the assertion that the Body of Christ was as far removed from the bread of the Eucharist as the heavens are from the earth."
+    },
+    {
+     "source": "schaff-8",
+     "text": "Then the prelates broke out with the cry \"Blasphemavit! blasphemavit!\" (\"he has blasphemed\"), and for a while there was much confusion."
+    },
+    {
+     "source": "schaff-8",
+     "text": "the queen-mother insisted that Beza should be heard out, and he finished his speech."
+    }
+   ]
+  },
+  {
+   "id": "event:massacre-of-vassy",
+   "tradition": "christian",
+   "title": "Protestants are killed at worship in Vassy",
+   "startYear": 1562,
+   "endYear": 1562,
+   "dating": "recorded",
+   "place": "Wassy, France",
+   "description": "The Duke of Guise and his men attack a barn on March 1.",
+   "detail": "A January edict had allowed Protestant worship. France’s wars of religion began within weeks.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "It was January, 1562, before it convened."
+    },
+    {
+     "source": "schaff-8",
+     "text": "the news that on March 1 the Duke of Guise had massacred hundreds of defenceless Protestants, in a barn at Vassy, while engaged in peaceful worship, spread consternation far and wide."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-dreux",
+   "tradition": "christian",
+   "title": "The Battle of Dreux",
+   "startYear": 1562,
+   "endYear": 1562,
+   "dating": "recorded",
+   "place": "Dreux, France",
+   "description": "The Protestant leader Condé is captured.",
+   "detail": "Theodore Beza rode with the army in charge of its alms and money. He denied that he had struck a blow.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "He acted as almoner and treasurer. He followed Condé to the battle of Dreux, Dec. 19, 1562, at which Condé was taken prisoner. It was made a matter of reproach that he took an active part in the battle. He did indeed ride in the front rank, but he denied that he struck a blow. He was in citizen's dress."
+    }
+   ]
+  },
+  {
+   "id": "event:duke-of-guise-killed",
+   "tradition": "christian",
+   "title": "The Duke of Guise is assassinated",
+   "startYear": 1563,
+   "endYear": 1563,
+   "dating": "recorded",
+   "place": "Orléans, France",
+   "description": "A Protestant shoots the Catholic commander.",
+   "detail": "Under torture the killer accused Theodore Beza, then took it back. Beza published a denial.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "On the 18th of February, 1563, the Duke of Guise was assassinated by a poor fanatical Huguenot wretch, who, under torture, accused Beza of having instigated him by promising him Paradise and a high place among the saints if he died for his deed."
+    },
+    {
+     "source": "schaff-8",
+     "text": "The calumny was afterwards denied by the man who had made it, but Beza considered himself obligated to make a formal reply."
+    }
+   ]
+  },
+  {
+   "id": "event:edict-of-amboise",
+   "tradition": "christian",
+   "title": "The Edict of Amboise ends France’s first religious war",
+   "startYear": 1563,
+   "endYear": 1563,
+   "dating": "recorded",
+   "place": "Amboise, France",
+   "description": "Condé is set free in March.",
+   "detail": "Protestants could worship, but only within limits. The peace lasted four years.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "But the Pacification Edict of March 12, 1563 freed Condé and ended hostilities, and Beza did not make his contemplated English journey."
+    }
+   ]
+  },
+  {
+   "id": "event:ochino-expelled",
+   "tradition": "christian",
+   "title": "Zurich expels Bernardino Ochino",
+   "startYear": 1563,
+   "endYear": 1563,
+   "dating": "recorded",
+   "place": "Zurich",
+   "description": "A dialogue on polygamy has cost the old preacher his post.",
+   "detail": "He had once led the Capuchin friars in Italy. He asked in vain to stay through the winter with his four children.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "The dialogue on polygamy caused the unceremonious deposition and expulsion of the old man from Zürich by the Council, in December, 1563. In vain did he protest against misinterpreta-tion, and beg to be allowed to remain during the cold winter with his four children."
+    }
+   ]
+  },
+  {
+   "id": "event:poland-expels-foreigners",
+   "tradition": "christian",
+   "title": "Poland expels foreigners who are not Catholic",
+   "startYear": 1564,
+   "endYear": 1564,
+   "dating": "recorded",
+   "place": "Poland",
+   "description": "The king’s order comes in August.",
+   "detail": "A cardinal and the pope’s envoy had asked for action against Bernardino Ochino. He had been preaching to Italians in Cracow.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Ochino found a temporary hiding-place in Nürnberg, and sent from there in self-defence an ill-tempered attack upon Zürich, to which the ministers of that city replied."
+    },
+    {
+     "source": "schaff-8",
+     "text": "Being obliged to leave Nürnberg, he turned his weary steps to Poland, and was allowed to preach to his countrymen at Cracow. But Cardinal Hosius and the papal nuncio denounced him as an atheist, and induced the king to issue an edict by which all non-Catholic foreigners were expelled from Poland (Aug. 6, 1564)."
+    }
+   ]
+  },
+  {
+   "id": "event:second-helvetic-confession",
+   "tradition": "christian",
+   "title": "The Second Helvetic Confession",
+   "startYear": 1566,
+   "endYear": 1566,
+   "dating": "recorded",
+   "place": "Zurich",
+   "description": "Heinrich Bullinger first wrote it for himself.",
+   "detail": "Reformed churches in France, Hungary and Poland later approved it. It became one of their most widely used statements of belief.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "The new Confession was published at Zürich, March 12, 1566, in both languages, at public expense, and was forwarded to the Elector of the Palatinate and to Philip of Hesse."
+    },
+    {
+     "source": "schaff-8",
+     "text": "It was sanctioned in Zürich and the Palatinate (1566), Neuchâtel (1568), by the Reformed Churches of France (at the Synod of La Rochelle, 1571), Hungary (at the Synod of Debreczin, 1567), and Poland (1571 and 1578)."
+    },
+    {
+     "source": "schaff-8",
+     "text": "Bullinger prepared this Confession in 1562 for his private use, as a testimony of the faith in which he had lived and wished to die."
+    }
+   ]
+  },
+  {
+   "id": "event:valentino-gentile-beheaded",
+   "tradition": "christian",
+   "title": "Valentino Gentile is beheaded in Bern",
+   "startYear": 1566,
+   "endYear": 1566,
+   "dating": "recorded",
+   "place": "Bern, Switzerland",
+   "description": "He had rejected the usual teaching on the Trinity.",
+   "detail": "He had been driven out of Poland by an order against people of his views. He said he died for the honor of the one supreme God.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "After the royal edict, which expelled all the Antitrinitarians, he returned to Switzerland, was apprehended by the authorities of Bern, convicted of heresies, deceits, and evasions, and beheaded on the tenth of September, 1566."
+    },
+    {
+     "source": "schaff-8",
+     "text": "On the way to the place of execution, he declared that he died a martyr for the honor of the supreme God, and charged the ministers who accompanied him with Sabellianism."
+    }
+   ]
+  },
+  {
+   "id": "event:la-rochelle-synod",
+   "tradition": "christian",
+   "title": "French Protestants confirm their confession at La Rochelle",
+   "startYear": 1571,
+   "endYear": 1571,
+   "dating": "recorded",
+   "place": "La Rochelle, France",
+   "description": "Queen Jeanne of Navarre signs it.",
+   "detail": "Theodore Beza came from Geneva to attend. The confession dated from 1559.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "In 1571, after an absence of some eight years, he was again summoned to France, this time by Coligny and the young Prince de Béarn, to attend the seventh national Synod of the Reformed Church of France convened in La Rochelle."
+    },
+    {
+     "source": "schaff-8",
+     "text": "signed at the Synod of La Rochelle, 1571, by the Queen Jeanne d'Albret of Navarre; her son, Prince Henry of Navarre (Henry IV.); Prince Condé; Prince Louis, Count of Nassau; Admiral Coligny; Chatillon; several nobles, and all the preachers present."
+    }
+   ]
+  },
+  {
+   "id": "event:bullinger-dies",
+   "tradition": "christian",
+   "title": "Death of Heinrich Bullinger",
+   "startYear": 1575,
+   "endYear": 1575,
+   "dating": "recorded",
+   "place": "Zurich",
+   "description": "He had led the city’s church for 44 years.",
+   "detail": "He took leave of the ministers with tears before he died. He was buried in the Great Minster.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Then he took each by the hand and took leave of them with tears, as Paul did from the elders at Ephesus. A few weeks afterwards he died, after reciting several Psalms (51, 16, and 42), the Lord's Prayer, and other prayers, peacefully, in the presence of his family, Sept. 17, 1575. He was buried in the Great Minster, at the side of his beloved wife and his dear friend, Peter Martyr."
+    }
+   ]
+  },
+  {
+   "id": "event:archbishop-carranza-dies",
+   "tradition": "christian",
+   "title": "Archbishop Carranza dies after years as a prisoner",
+   "startYear": 1576,
+   "endYear": 1576,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He had been Archbishop of Toledo.",
+   "detail": "He had prayed beside Charles V as the emperor died. The Inquisition held him in Spain and Rome, and judged some of his writings to be Lutheran.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "Bartolomé de Carranza was seven years imprisoned in Spain, then sent to Rome, lodged in the Castle of St. Angelo, after long delay found guilty of sixteen Lutheranizing propositions in his writings, suspended from the exercise of his episcopal functions, and sentenced to be shut up for five years in a convent of his order."
+    },
+    {
+     "source": "schaff-7",
+     "text": "He died sixteen days after the judgment, in the Convent Sopra Minerva, May 2, 1576, \"declaring his innocence with tears in his eyes, and yet with strange inconsistency admitting the justice of his sentence.\""
+    },
+    {
+     "source": "schaff-7",
+     "text": "The Archbishop of Toledo, Bartolomé de Carranza, read the one hundred and thirtieth Psalm, and, holding up a crucifix, said: \"Behold Him who answers for all."
+    }
+   ]
+  },
+  {
+   "id": "event:codex-bezae-to-cambridge",
+   "tradition": "christian",
+   "title": "Beza gives Cambridge an ancient Bible manuscript",
+   "startYear": 1581,
+   "endYear": 1581,
+   "dating": "recorded",
+   "place": "Cambridge, England",
+   "description": "It holds the Gospels and Acts in Greek and Latin.",
+   "detail": "It had been found in a monastery at Lyon when the city was sacked in 1562. Beza noticed how far its text differed from others.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-8",
+     "text": "Irenaeus, at Lyons, when the city was sacked by Des Adrets, in 1562, but did not use it in his edition of the Greek Testament, because it departed so widely from the other manuscripts, which departures are often supported by the ancient Latin and Syriac versions."
+    },
+    {
+     "source": "schaff-8",
+     "text": "He presented it to the University of Cambridge in 1581, and it is now shown in the library among the great treasures."
+    }
+   ]
+  },
+  {
+   "id": "event:browne-treatise-of-reformation",
+   "tradition": "christian",
+   "title": "Robert Browne argues for churches free of the state",
+   "startYear": 1582,
+   "endYear": 1582,
+   "dating": "recorded",
+   "place": "Middelburg",
+   "description": "His Treatise of Reformation is printed in the Netherlands.",
+   "detail": "He held that rulers had no say over the church’s faith. Later writers counted him among the first to argue this in English.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-7",
+     "text": "Dexter asserts (p. 101) that \"Robert Browne is entitled to the proud pre-eminence of having been the first writer clearly to state and defend in the English tongue the true and now accepted doctrine of the relation of the magistrate to the church,\" in his Treatise of Reformation, published in 1582."
+    }
+   ]
+  }
+ ]
+}

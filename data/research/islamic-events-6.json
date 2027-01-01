@@ -1,0 +1,2013 @@
+{
+ "sources": {
+  "eversley-1917": {
+   "title": "The Turkish Empire: Its Growth and Decay",
+   "author": "Lord Eversley",
+   "year": 1917,
+   "url": "https://www.gutenberg.org/ebooks/46481",
+   "license": "Public domain in the United States",
+   "standpoint": "British liberal history, often critical of Ottoman rule"
+  },
+  "lane-poole-1890": {
+   "title": "The Story of the Barbary Corsairs",
+   "author": "Stanley Lane-Poole",
+   "year": 1890,
+   "url": "https://www.gutenberg.org/ebooks/22169",
+   "license": "Public domain in the United States",
+   "standpoint": "British popular history of the North African corsairs"
+  },
+  "keene-1887": {
+   "title": "The Fall of the Moghul Empire of Hindustan",
+   "author": "H. G. Keene",
+   "year": 1887,
+   "url": "https://www.gutenberg.org/ebooks/1470",
+   "license": "Public domain in the United States",
+   "standpoint": "British colonial-era history of Mughal India"
+  }
+ },
+ "events": [
+  {
+   "id": "event:battle-of-zonchio",
+   "tradition": "islamic",
+   "title": "An Ottoman fleet beats Venice at Zonchio",
+   "startYear": 1499,
+   "endYear": 1499,
+   "dating": "recorded",
+   "place": "Navarino, Greece",
+   "description": "Large ships armed with cannon fight at close range.",
+   "detail": "The way to the port of Lepanto was then open. Venice gave up several of its harbours in Greece in the years that followed.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "Towards the end of July, 1499, they sighted the Venetian fleet, which was on the look-out for them, off Modon."
+    },
+    {
+     "source": "lane-poole-1890",
+     "text": "To the Christians the action was known as \"the deplorable battle of Zonchio,\" from the name of the old castle of Navarino, beneath which it was fought."
+    }
+   ]
+  },
+  {
+   "id": "event:oruc-attacks-bejaia",
+   "tradition": "islamic",
+   "title": "Oruç Barbarossa tries to take back Béjaïa",
+   "startYear": 1512,
+   "endYear": 1512,
+   "dating": "recorded",
+   "place": "Béjaïa, Algeria",
+   "description": "Its Muslim king has asked him for help against Spain.",
+   "detail": "Oruç lost an arm in the attack, which failed. He later made Algiers his base.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "In 1512 the opportunity he sought arrived."
+    },
+    {
+     "source": "lane-poole-1890",
+     "text": "Three years before, the Mohammedan King of Buj[=e]ya had been driven out of his city by the Spaniards, and the exiled potentate appealed to the Corsair to come and restore him, coupling the petition with promises of the free use of Buj[=e]ya port, whence the command of the Spanish sea was easily to be held."
+    }
+   ]
+  },
+  {
+   "id": "event:fall-of-rhodes",
+   "tradition": "islamic",
+   "title": "Rhodes surrenders to Suleiman",
+   "startYear": 1522,
+   "endYear": 1522,
+   "dating": "recorded",
+   "place": "Rhodes",
+   "description": "The Knights of St. John leave the island after months of siege.",
+   "detail": "Suleiman let them go with their belongings. They later settled in Malta.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "Rhodes fell, after an heroic defence, at the close of 1522."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "Under the terms of capitulation, the survivors of the garrison with all their personal property were to be conveyed to Crete, after twelve days, in their own galleys."
+    }
+   ]
+  },
+  {
+   "id": "event:moriscos-carried-from-oliva",
+   "tradition": "islamic",
+   "title": "Algerian ships carry Moriscos out of Spain",
+   "startYear": 1529,
+   "endYear": 1529,
+   "dating": "recorded",
+   "place": "Oliva, Spain",
+   "description": "Two hundred families escape by night.",
+   "detail": "Moriscos were Muslims who had been made to become Christians, and their descendants. Eight Spanish ships gave chase, and most were captured.",
+   "tags": [
+    "cultural & social",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "One day in 1529 Kheyr-ed-d[=i]n despatched his trusty lieutenant \"Drub-Devil\" with fourteen galleots to make a descent upon Majorca and the neighbouring islands."
+    },
+    {
+     "source": "lane-poole-1890",
+     "text": "Tidings reaching them of a party of Moriscos who were eager to make their escape from their Spanish masters, and were ready to pay handsomely for a passage to Barbary."
+    },
+    {
+     "source": "lane-poole-1890",
+     "text": "landed by night near Oliva, embarked two hundred families and much treasure"
+    }
+   ]
+  },
+  {
+   "id": "event:execution-of-ibrahim-pasha",
+   "tradition": "islamic",
+   "title": "Suleiman’s closest minister is killed",
+   "startYear": 1536,
+   "endYear": 1536,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Ibrahim Pasha is found dead in the palace.",
+   "detail": "He had been grand vizier for thirteen years and a friend of the sultan since youth. His great wealth went to the state.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "He was rapidly promoted, and in 1523 was appointed Grand Vizier."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "Entering the palace one day in 1536 to dine with the Sultan as usual, he was never seen alive again."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "The next morning his body was found in the palace."
+    }
+   ]
+  },
+  {
+   "id": "event:ottoman-fleet-at-toulon",
+   "tradition": "islamic",
+   "title": "An Ottoman fleet spends the winter in France",
+   "startYear": 1543,
+   "endYear": 1543,
+   "dating": "recorded",
+   "place": "Toulon, France",
+   "description": "The French king is the sultan’s ally against the emperor.",
+   "detail": "Hayreddin Barbarossa had first helped the French to attack Nice. Many Christians in Europe were shocked by the alliance.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "To make amends for the coldness of Henry VIII., Francis I. was allied with the other great maritime power, Turkey, against the Emperor, in 1543; and the old sea rover actually brought his fleet of one hundred and fifty ships to Marseilles."
+    },
+    {
+     "source": "lane-poole-1890",
+     "text": "The people of Toulon beheld a strange spectacle that winter."
+    },
+    {
+     "source": "lane-poole-1890",
+     "text": "The beautiful harbour of Provence was allotted to the Turkish admiral for his winter quarters."
+    }
+   ]
+  },
+  {
+   "id": "event:spain-takes-mahdia",
+   "tradition": "islamic",
+   "title": "A Christian fleet takes Mahdia",
+   "startYear": 1550,
+   "endYear": 1550,
+   "dating": "recorded",
+   "place": "Mahdia, Tunisia",
+   "description": "The sea captain Dragut loses his main port.",
+   "detail": "Suleiman protested, and gave Dragut twenty ships. The next year an Ottoman fleet took Tripoli.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "After much delay and consultation a large body of troops was conveyed to Mahd[=i]ya, and disembarked on June 28, 1550."
+    },
+    {
+     "source": "lane-poole-1890",
+     "text": "A vigorous assault on the 8th of September carried the walls, a brisk street fight ensued, and the strong city of \"Africa\" was in the hands of the Christians."
+    }
+   ]
+  },
+  {
+   "id": "event:execution-of-sehzade-mustafa",
+   "tradition": "islamic",
+   "title": "Suleiman has his son Mustafa killed",
+   "startYear": 1553,
+   "endYear": 1553,
+   "dating": "recorded",
+   "place": "Ereğli, Turkey",
+   "description": "He has been told that the prince plans to take the throne.",
+   "detail": "Mustafa was popular with the army, and poets mourned him openly. His half-brother Selim became the next sultan.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "Without a word of warning or any opportunity of defending himself, Mustapha, in the course of the second Persian campaign in 1553, on entering his father’s tent, was seized by the mutes and was strangled while Solyman looked on at the foul deed."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-djerba",
+   "tradition": "islamic",
+   "title": "The Battle of Djerba",
+   "startYear": 1560,
+   "endYear": 1560,
+   "dating": "recorded",
+   "place": "Djerba, Tunisia",
+   "description": "An Ottoman fleet surprises Spain and its allies.",
+   "detail": "Dozens of Christian ships were lost in a few hours. The victory left the Ottomans strong in the central Mediterranean.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "On rowed the Turks; galleys and galleons to the number of fifty-six fell into their hands; eighteen thousand Christians bowed down before their scimitars; the beach, on that memorable 11th of May, 1560, was a confused medley of stranded ships, helpless prisoners, Turks busy in looting men and galleys--and a hideous heap of mangled bodies."
+    },
+    {
+     "source": "lane-poole-1890",
+     "text": "The fleet and the army which had sailed from Messina but three months ago in such gallant array were absolutely lost."
+    }
+   ]
+  },
+  {
+   "id": "event:don-volga-canal-plan",
+   "tradition": "islamic",
+   "title": "The Ottomans try to join two great rivers",
+   "startYear": 1568,
+   "endYear": 1568,
+   "dating": "approximate",
+   "place": "Astrakhan, Russia",
+   "description": "A canal from the Don to the Volga would let ships reach the Caspian Sea.",
+   "detail": "The army that was sent with the diggers failed to take Astrakhan. The plan was dropped, along with one for a canal at Suez.",
+   "tags": [
+    "political",
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "In this view, Sokolli, in 1568, sent an army of twenty-five thousand Janissaries and Spahis by sea to Azoff."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "They were there joined by thirty thousand Tartars from the Crimea, and the combined force marched thence to Astrakan, at the mouth of the Volga."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "The project of a Don and Volga canal was consequently abandoned."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "That for a canal across the Isthmus of Suez was also indefinitely adjourned, owing to an outbreak of the Arabs in the province of Yemen, which necessitated sending an army there under Sinan Pasha."
+    }
+   ]
+  },
+  {
+   "id": "event:cervantes-taken-to-algiers",
+   "tradition": "christian",
+   "title": "Cervantes is captured at sea",
+   "startYear": 1575,
+   "endYear": 1575,
+   "dating": "recorded",
+   "place": "Algiers",
+   "description": "The future author of Don Quixote is held in Algiers for ransom.",
+   "detail": "He tried to escape several times. His letters from Spanish leaders made his captors think that he was worth a high price.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "In 1575, Cervantes[73] was returning from Naples--after serving for six years in the regiment of Figueroa, and losing the use of his left arm at Lepanto--to revisit his own country"
+    },
+    {
+     "source": "lane-poole-1890",
+     "text": "Cervantes thus became the captive of a renegade Greek, one Deli Memi, a Corsair reïs, who, finding upon him letters of recommendation from persons of the highest consequence, Don John of Austria among them, concluded that he was a prisoner of rank, for whom a heavy ransom might be asked."
+    }
+   ]
+  },
+  {
+   "id": "event:cervantes-is-ransomed",
+   "tradition": "christian",
+   "title": "Friars buy Cervantes’s freedom",
+   "startYear": 1580,
+   "endYear": 1580,
+   "dating": "recorded",
+   "place": "Algiers",
+   "description": "He has been a captive for five years.",
+   "detail": "The Trinitarian order raised money to free Christians held in North Africa. He later used his time there in his plays and in Don Quixote.",
+   "tags": [
+    "cultural & social",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "At last, in 1580, just as he was being taken off, laden with chains, to Constantinople, whither Hasan Pasha had been recalled, Father Juan Gil effected his ransom for about £100 of English money of the time, and Miguel de Cervantes, after five years of captivity, was once more free."
+    }
+   ]
+  },
+  {
+   "id": "event:murad-reis-lanzarote",
+   "tradition": "islamic",
+   "title": "Algerian ships raid the Canary Islands",
+   "startYear": 1585,
+   "endYear": 1585,
+   "dating": "approximate",
+   "place": "Lanzarote",
+   "description": "Murad Reis carries off about three hundred people.",
+   "detail": "It was one of the first times that ships from Algiers sailed far into the Atlantic. The governor and other leading families bought their relatives back.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "In 1585 Mur[=a]d ventured out into the Atlantic out of sight of land, which no Algerine had ever dared to do before, and picking up a reinforcement of small brigantines at Sal[=e], descended at daybreak upon Lanzarote, one of the Canary Islands, sacked the town without opposition, and carried off the governor's family and three hundred captives."
+    },
+    {
+     "source": "lane-poole-1890",
+     "text": "This done, he unblushingly ran up a flag of truce, and permitted the Count and the chief families to come on board and buy back their relations."
+    }
+   ]
+  },
+  {
+   "id": "event:english-consul-in-algiers",
+   "tradition": "islamic",
+   "title": "England has a consul in Algiers",
+   "startYear": 1585,
+   "endYear": 1585,
+   "dating": "recorded",
+   "place": "Algiers",
+   "description": "John Tipton speaks for English merchants there.",
+   "detail": "England had just begun trading directly with the Ottoman Empire. Queen Elizabeth and Sultan Murad III also wrote to each other.",
+   "tags": [
+    "political",
+    "economic & trade"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "Master John Tipton was the first Englishman to become consul anywhere, and he was consul at Algiers, first appointed by the newly-formed Turkey Company about 1580, and in 1585 officially named consul of the British nation by Mr."
+    }
+   ]
+  },
+  {
+   "id": "event:peace-of-zsitvatorok",
+   "tradition": "islamic",
+   "title": "The Ottomans and Austria make peace",
+   "startYear": 1606,
+   "endYear": 1606,
+   "dating": "recorded",
+   "place": "Komárno, Slovakia",
+   "description": "Austria no longer has to pay a yearly tribute.",
+   "detail": "The treaty of Zsitvatorok ended thirteen years of war in Hungary. The sultan now treated the emperor as an equal.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "In 1606 peace was arrived at."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "A treaty was concluded between the two Powers at Silvatorok, which was, on the whole, unfavourable to the Ottomans."
+    }
+   ]
+  },
+  {
+   "id": "event:ottoman-throne-passes-to-brother",
+   "tradition": "islamic",
+   "title": "An Ottoman sultan is followed by his brother",
+   "startYear": 1617,
+   "endYear": 1617,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Mustafa I comes to the throne instead of the late sultan’s son.",
+   "detail": "For centuries a new sultan had often had his brothers killed. From this time the oldest man of the family usually ruled next.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "On the death of Achmet, in 1617, he was succeeded not by his eldest son but by his brother Mustapha, a lunatic."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "Achmet had spared his brother’s life on account of his lunacy."
+    }
+   ]
+  },
+  {
+   "id": "event:raid-on-madeira",
+   "tradition": "islamic",
+   "title": "Algerian ships raid Madeira",
+   "startYear": 1617,
+   "endYear": 1617,
+   "dating": "recorded",
+   "place": "Madeira",
+   "description": "About 1,200 people are taken to Algiers.",
+   "detail": "Churches were robbed, including on the nearby island of Porto Santo. Ships from Christian ports also seized Muslims and sold them as slaves.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "In 1617 they passed the Straits with eight well-armed vessels and bore down upon Madeira, where they landed eight hundred Turks."
+    },
+    {
+     "source": "lane-poole-1890",
+     "text": "Twelve hundred men, women, and children were brought back to Algiers, with much firing of guns, and other signals of joy, in which the whole city joined."
+    }
+   ]
+  },
+  {
+   "id": "event:raid-on-iceland",
+   "tradition": "islamic",
+   "title": "Ships from North Africa reach Iceland",
+   "startYear": 1627,
+   "endYear": 1627,
+   "dating": "recorded",
+   "place": "Iceland",
+   "description": "Hundreds of people are carried off to be sold.",
+   "detail": "One captive, the pastor Ólafur Egilsson, wrote about it after he was sent home to raise a ransom. Icelanders still call it the Turkish Raid.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "In 1627 Mur[=a]d--a German renegade--took three Algerine ships as far north as Denmark and Iceland, whence he carried off four hundred, some say eight hundred, captives;"
+    }
+   ]
+  },
+  {
+   "id": "event:murad-iv-takes-power",
+   "tradition": "islamic",
+   "title": "Murad IV takes control of the empire",
+   "startYear": 1632,
+   "endYear": 1632,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "He puts down soldiers who have forced their will on the palace.",
+   "detail": "He had been sultan since he was a boy, while his mother ruled for him. He later banned coffee houses, tobacco and wine.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "In 1632, Murad, on reaching the age of twenty-one, took command of the State, and soon showed that he was of very different fibre from his six incapable predecessors."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "He gathered round him a faithful band of Spahis, and suddenly, when it was least expected, dealt with the leaders of the Janissaries by putting them to death."
+    }
+   ]
+  },
+  {
+   "id": "event:father-dan-in-algiers",
+   "tradition": "christian",
+   "title": "French priests go to Algiers to free captives",
+   "startYear": 1634,
+   "endYear": 1634,
+   "dating": "recorded",
+   "place": "Algiers",
+   "description": "Father Pierre Dan hopes to exchange prisoners.",
+   "detail": "The talks failed. His book about the journey became a well-known account of slavery in North Africa, told from one side.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "Father Pierre Dan and his colleagues of the Order of the Redemption set out from Marseilles, in 1634, in the suite of Sanson le Page, premier herald of France, and conversant in the Turkish tongue, to arrange for the exchange of captives."
+    },
+    {
+     "source": "lane-poole-1890",
+     "text": "On July 15, 1634, Sanson and the priests arrived at Algiers."
+    }
+   ]
+  },
+  {
+   "id": "event:murad-iv-returns-from-baghdad",
+   "tradition": "islamic",
+   "title": "Murad IV comes home after taking Baghdad",
+   "startYear": 1639,
+   "endYear": 1639,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "He has won the city back from Persia.",
+   "detail": "Many people were killed when it fell. The peace made that year drew a border that is close to the one between Iraq and Iran today.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "In the second he recaptured the city of Bagdad, after a most desperate resistance by the Persians."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "On his return to the capital after the second campaign, in 1639, Murad received a great popular ovation."
+    }
+   ]
+  },
+  {
+   "id": "event:ottomans-land-in-crete",
+   "tradition": "islamic",
+   "title": "An Ottoman army lands in Crete",
+   "startYear": 1645,
+   "endYear": 1645,
+   "dating": "recorded",
+   "place": "Crete",
+   "description": "It takes Chania from Venice.",
+   "detail": "Ships from Malta had robbed an Ottoman convoy and sheltered on the island. The war for its main city, Candia, went on until 1669.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "It appears that a fleet of merchant vessels, on their way from Constantinople to Egypt, was captured by corsairs from Malta, who sought shelter for a time for themselves and their prizes in one of the ports of Crete."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "A fleet was thereupon fitted out, in 1645, ostensibly to attack Malta, but with sealed orders to divert its course when at sea to Crete."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "The fleet, under the above orders, steered for Crete, and made a sudden attack on Canea, one of the chief ports of the island."
+    }
+   ]
+  },
+  {
+   "id": "event:end-of-devshirme",
+   "tradition": "islamic",
+   "title": "The Janissaries take in the sons of Muslims",
+   "startYear": 1648,
+   "endYear": 1648,
+   "dating": "approximate",
+   "place": "Constantinople",
+   "description": "They have been formed from Christian boys taken from their families.",
+   "detail": "The boys had been made to become Muslims and trained as soldiers or officials. The practice had already been fading for years.",
+   "tags": [
+    "political",
+    "cultural & social",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "In 1648, under Mahomet IV, the restriction of the force to Christian children was removed, and the sons of Janissaries and other Moslems were admitted."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-saint-gotthard",
+   "tradition": "islamic",
+   "title": "The Battle of Saint Gotthard",
+   "startYear": 1664,
+   "endYear": 1664,
+   "dating": "recorded",
+   "place": "Szentgotthárd, Hungary",
+   "description": "Austria and its allies stop an Ottoman army at the river Raab.",
+   "detail": "A peace was signed within days. It let the Ottomans keep most of what they had won that year.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "On August 1, 1664, the two armies met near to the Convent of St."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "Gotthard, which gave its name to a memorable battle."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "In spite of their great numerical superiority, the Ottomans met with a severe defeat, largely due to the charge of heavy cavalry of the Austrians, under the command of Prince Charles of Lorraine, soon to become famous as a general."
+    }
+   ]
+  },
+  {
+   "id": "event:algiers-chooses-a-dey",
+   "tradition": "islamic",
+   "title": "Algiers begins to choose its own ruler",
+   "startYear": 1671,
+   "endYear": 1671,
+   "dating": "recorded",
+   "place": "Algiers",
+   "description": "He is called the dey.",
+   "detail": "Algiers still honoured the Ottoman sultan but made its own wars and treaties. Deys ruled there until France invaded in 1830.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "in 1671 the Janissaries first elected a Dey out of their own number, every soldier being eligible"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-fazil-ahmed-pasha",
+   "tradition": "islamic",
+   "title": "Death of Köprülü Fazıl Ahmed Pasha",
+   "startYear": 1676,
+   "endYear": 1676,
+   "dating": "recorded",
+   "place": "Edirne",
+   "description": "He has run the Ottoman government for fifteen years.",
+   "detail": "A treaty signed days before gave the empire Podolia, in today’s Ukraine. He had been trained as a scholar and founded a library in Istanbul.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "He ruled the Empire for fifteen years, until his death in 1676."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "Under the treaty of Zurawna (October 27, 1676) terms rather more favourable than those under the repudiated treaty of Bucsacs were conceded to the Ottomans."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "Podolia was ceded to them."
+    }
+   ]
+  },
+  {
+   "id": "event:france-shells-algiers",
+   "tradition": "islamic",
+   "title": "France shells Algiers",
+   "startYear": 1683,
+   "endYear": 1683,
+   "dating": "recorded",
+   "place": "Algiers",
+   "description": "The city’s leaders kill the French consul, the priest Jean Le Vacher.",
+   "detail": "He had spent many years helping Christian captives. The shelling destroyed homes and mosques.",
+   "tags": [
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "When the French shelled Algiers in 1683, the Vicar Apostolic, Jean de Vacher, who was acting as consul, and had worked untiringly among the poor captives for thirty-six years"
+    }
+   ]
+  },
+  {
+   "id": "event:buda-taken-from-ottomans",
+   "tradition": "islamic",
+   "title": "Buda is taken from the Ottomans",
+   "startYear": 1686,
+   "endYear": 1686,
+   "dating": "recorded",
+   "place": "Budapest",
+   "description": "It had been under Ottoman rule for 145 years.",
+   "detail": "Many Muslims and Jews were killed when the city fell. Most of its mosques were later pulled down or turned into churches.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "In 1686 the siege of Buda was renewed."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "After six weeks of siege the Austrians assaulted and captured the city."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "The city had been in possession of the Turks for a hundred and forty-five years, and during this time had resisted successfully six sieges."
+    }
+   ]
+  },
+  {
+   "id": "event:parthenon-explosion",
+   "tradition": "islamic",
+   "title": "The Parthenon is blown apart",
+   "startYear": 1687,
+   "endYear": 1687,
+   "dating": "recorded",
+   "place": "Athens",
+   "description": "A Venetian shell hits gunpowder that the Ottomans have stored there.",
+   "detail": "The ancient temple had been a church and then a mosque. It had been almost whole until then.",
+   "tags": [
+    "military & conflict",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "In 1687 they attacked and captured the Piræus and Athens."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "The Turks had made use of it as a powder magazine, thinking probably that it was safe from attack."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "A bomb from the Venetian batteries exploded there, whether purposely or not, and converted the temple into a ruin as we now see it."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-fazil-mustafa-pasha",
+   "tradition": "islamic",
+   "title": "Death of Köprülü Fazıl Mustafa Pasha",
+   "startYear": 1691,
+   "endYear": 1691,
+   "dating": "recorded",
+   "place": "Stari Slankamen, Serbia",
+   "description": "The grand vizier is killed while leading a charge.",
+   "detail": "He had won back Belgrade the year before. He had also lowered taxes and let Christians repair their churches.",
+   "tags": [
+    "political",
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "He was commonly called ‘Kiuprili the Virtuous.’ Unfortunately for his country, he held the post of Grand Vizier for less than two years, for it will be seen that he was killed in battle in 1691."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "The Grand Vizier, in the hope of restoring the fortunes of the day, rushed into the mêlée, sword in hand, and was killed while hewing his way through the Austrian ranks."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-zenta",
+   "tradition": "islamic",
+   "title": "The Battle of Zenta",
+   "startYear": 1697,
+   "endYear": 1697,
+   "dating": "recorded",
+   "place": "Senta, Serbia",
+   "description": "Prince Eugene of Savoy attacks an Ottoman army as it crosses a river.",
+   "detail": "The defeat led to the Treaty of Karlowitz in 1699. The Ottomans gave up most of Hungary.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "In the following year, 1697, Mustapha again marched with his army from Belgrade into Hungary, without any definite plans as to what he proposed to do."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "The two armies met at Zenta on the River Theiss, about sixty miles above its junction with the Danube."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "Prince Eugène with his army, coming suddenly upon them, caught the Turkish army _in flagrante delicto_, divided by the river."
+    }
+   ]
+  },
+  {
+   "id": "event:ottomans-retake-morea",
+   "tradition": "islamic",
+   "title": "The Ottomans take back southern Greece",
+   "startYear": 1715,
+   "endYear": 1715,
+   "dating": "recorded",
+   "place": "Corinth",
+   "description": "They drive Venice out of the Morea.",
+   "detail": "Many people were killed after Corinth surrendered. Byron later wrote a poem about the siege.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "It commenced with the siege of Corinth, which, after a brave defence of three weeks, capitulated on July 7, 1715, on favourable terms."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "After the capture of Corinth the Ottoman army, in two divisions, invaded the Morea, and had no difficulty in capturing all the Venetian fortresses there, such as Modon, Coron, and Navarino."
+    }
+   ]
+  },
+  {
+   "id": "event:austria-takes-belgrade-1717",
+   "tradition": "islamic",
+   "title": "Austria takes Belgrade",
+   "startYear": 1717,
+   "endYear": 1717,
+   "dating": "recorded",
+   "place": "Belgrade",
+   "description": "Prince Eugene defeats a much larger Ottoman army outside the city.",
+   "detail": "Many of its Muslims left. The Ottomans won the city back in 1739.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "With greatly inferior force, the Austrians stormed the Turkish lines on August 16, 1717, little more than a year from the day on which the battle of Peterwardein had been fought."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "The Ottomans gave way along their whole line."
+    }
+   ]
+  },
+  {
+   "id": "event:britain-and-morocco-treaty",
+   "tradition": "islamic",
+   "title": "Britain and Morocco make a treaty",
+   "startYear": 1721,
+   "endYear": 1721,
+   "dating": "recorded",
+   "place": "Meknes, Morocco",
+   "description": "Morocco sets 296 captives free.",
+   "detail": "Sultan Moulay Ismail received the British visitors at Meknes. They toured the huge palace that captives and other workers were building.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "the embassy of Commodore Stewart to Morocco, in 1721, when two hundred and ninety-six English slaves were freed, and a treaty repudiating piracy and the right of search was concluded."
+    }
+   ]
+  },
+  {
+   "id": "event:partition-of-persia",
+   "tradition": "islamic",
+   "title": "Russia and the Ottomans agree to divide north Persia",
+   "startYear": 1723,
+   "endYear": 1723,
+   "dating": "approximate",
+   "place": "Persia",
+   "description": "The Safavid dynasty has almost collapsed.",
+   "detail": "Afghans had taken its capital, Isfahan, the year before. Nadir Shah later won most of the land back.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "An agreement was arrived at, in 1723, between the two Powers for the partition between them of the greater part of North Persia."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "The Porte was to have as its share the provinces of Georgia, Erivan, Tabriz, and Baku."
+    }
+   ]
+  },
+  {
+   "id": "event:nadir-regains-persian-lands",
+   "tradition": "islamic",
+   "title": "Nadir wins back Persia’s lost provinces",
+   "startYear": 1735,
+   "endYear": 1735,
+   "dating": "approximate",
+   "place": "Persia",
+   "description": "The Ottomans agree to return the land that they had taken.",
+   "detail": "Nadir was then the most powerful general in Persia. The next year he made himself shah and tried to end the split between Sunnis and Shi‘is there.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "He declared war against the Turks in 1733-5 and, after defeating them in several engagements, compelled them to sue for terms of peace."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "A treaty of peace was therefore agreed to with Nadir in 1735, under which all the provinces which were the subject of the partition treaty with Russia were restored to Persia."
+    }
+   ]
+  },
+  {
+   "id": "event:nadir-shah-invades-india",
+   "tradition": "islamic",
+   "title": "Nadir Shah of Persia invades India",
+   "startYear": 1738,
+   "endYear": 1738,
+   "dating": "approximate",
+   "place": "Delhi",
+   "description": "He goes on to defeat the Mughal emperor and enter Delhi.",
+   "detail": "His soldiers killed many thousands of people in the city in 1739. He took the Peacock Throne home with him.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "are believed to have in 1738 addressed the Persian monarch in a joint letter which had the result of bringing him to India"
+    },
+    {
+     "source": "keene-1887",
+     "text": "The Persians, as is well-known, advanced on Dehli, massacred some 100,000 of the inhabitants, held the survivors to ransom, and ultimately retired to their own country, with plunder that has been estimated at eighty millions sterling, and included the famous Peacock Throne."
+    }
+   ]
+  },
+  {
+   "id": "event:mughal-provinces-break-away",
+   "tradition": "islamic",
+   "title": "Provinces break away from the Mughal empire",
+   "startYear": 1745,
+   "endYear": 1745,
+   "dating": "approximate",
+   "place": "Bengal",
+   "description": "Bengal and Rohilkhand are ruled by their own leaders.",
+   "detail": "They still named the emperor as their ruler. Hyderabad and Awadh had already gone much the same way.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "In 1745 the Province of Rohelkhand became independent, as did the Eastern Subahs of Bengal, Bihar, and Orissa."
+    }
+   ]
+  },
+  {
+   "id": "event:mughals-stop-ahmad-shah",
+   "tradition": "islamic",
+   "title": "A Mughal army turns back Ahmad Shah",
+   "startYear": 1748,
+   "endYear": 1748,
+   "dating": "recorded",
+   "place": "Sirhind, India",
+   "description": "He has led an Afghan army into India for the first time.",
+   "detail": "Ahmad Shah had founded a new Afghan kingdom the year before. He came back several times and took the Punjab.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "Shortly after, a fresh invader from the north appeared in the person of Ahmad Khan Abdali, leader of the Daurani Afghans, who had obtained possession of the frontier provinces during the confusion in Persian politics that succeeded the assassination of Nadir."
+    },
+    {
+     "source": "keene-1887",
+     "text": "The decisive action was fought near Sirhind, and began on the 3rd March, 1748."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-muhammad-shah",
+   "tradition": "islamic",
+   "title": "Death of Muhammad Shah",
+   "startYear": 1748,
+   "endYear": 1748,
+   "dating": "recorded",
+   "place": "Delhi",
+   "description": "He was Mughal emperor for almost thirty years.",
+   "detail": "Music, painting and Urdu poetry did well at his court. The empire lost much of its land and wealth in the same years.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "A round shot killed him as he was praying in his tent; and the news of the death of this old and constant servant, who had been Mohammad's personal friend through all the pleasures and cares of his momentous reign, proved too much for the Emperor's exhausted constitution."
+    },
+    {
+     "source": "keene-1887",
+     "text": "He was seized by a strong convulsion as he sate administering justice in his despoiled palace at Dehli, and expired almost immediately, about the 16th of April, A.D. 1748."
+    }
+   ]
+  },
+  {
+   "id": "event:ahmad-shah-bahadur-deposed",
+   "tradition": "islamic",
+   "title": "A minister removes the Mughal emperor",
+   "startYear": 1754,
+   "endYear": 1754,
+   "dating": "recorded",
+   "place": "Delhi",
+   "description": "Ahmad Shah Bahadur is blinded and put in prison.",
+   "detail": "The minister, Imad-ul-Mulk, chose an older prince to rule as Alamgir II. The emperors now had little power of their own.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "The latter then invested himself with the official robes of the Vazirate (5th June, 1754) and convened the Moghul Darbar, from which, with his usual address, he contrived to obtain as a vote of the cabinet what was doubtless the suggestion of his own unprincipled ambition."
+    },
+    {
+     "source": "keene-1887",
+     "text": "the unfortunate monarch was blinded and consigned to the State prison of Salim Garh, adjoining the palace;"
+    }
+   ]
+  },
+  {
+   "id": "event:murder-of-alamgir-ii",
+   "tradition": "islamic",
+   "title": "The Mughal emperor Alamgir II is murdered",
+   "startYear": 1759,
+   "endYear": 1759,
+   "dating": "recorded",
+   "place": "Delhi",
+   "description": "He is told that a holy man wants to meet him.",
+   "detail": "His own minister had planned the killing. His son was away in Bihar and declared himself emperor there as Shah Alam II.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "The date of this tragic event is between the 10th and 30th of November, 1759 (the latter being the day given by Dowson, vol. viii. p. 243)."
+    },
+    {
+     "source": "keene-1887",
+     "text": "The Prince immediately assumed the succession, and, as a high aim leads to high shooting, his title was to be nothing short of \"sovereign of the known world,\" or SHAH ALAM."
+    }
+   ]
+  },
+  {
+   "id": "event:diwani-of-bengal",
+   "tradition": "islamic",
+   "title": "The Mughal emperor gives Britain’s company the taxes of Bengal",
+   "startYear": 1765,
+   "endYear": 1765,
+   "dating": "recorded",
+   "place": "Prayagraj, India",
+   "description": "The East India Company will collect them in his name.",
+   "detail": "In return he got a yearly payment. It turned a trading company into the ruler of millions of people.",
+   "tags": [
+    "political",
+    "economic & trade",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "By the negotiations which ultimately ensued, the British at last obtained a legal position as administrators of the three Subahs, with the further grant of the Benares and Ghazipur sarkars as fiefs of the Empire."
+    },
+    {
+     "source": "keene-1887",
+     "text": "returned to the conflict. 1765.  It may be easily imagined that what he failed to do with the aid of Mir Kasim and his own territory, he did not effect with his present friends as an exile; and Kasim having fled, and Sumroo having entered the service of the Jats of Bhartpur, the Vazir consented to negotiate with the English;"
+    },
+    {
+     "source": "keene-1887",
+     "text": "they were to support the Nawab's (Nizamat) expenses, and to pay the tribute (Nazarana) in his name."
+    }
+   ]
+  },
+  {
+   "id": "event:ahmad-shah-last-march-to-delhi",
+   "tradition": "islamic",
+   "title": "Ahmad Shah comes to Panipat for the last time",
+   "startYear": 1767,
+   "endYear": 1767,
+   "dating": "recorded",
+   "place": "Panipat, India",
+   "description": "He has been fighting the Sikhs in the Punjab.",
+   "detail": "He soon went home to Afghanistan. Sikh groups took control of most of the Punjab in the years after.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "Fortunately for the minister, his old patron, the Abdali, was able to come to his assistance; and in April, 1767, having defeated the Sikhs in several actions, Ahmad once more appeared in the neighbourhood of Panipat, at the head of 50,000 Afghan horse."
+    },
+    {
+     "source": "keene-1887",
+     "text": "This he soon after did, and appeared no more on the troubled scene of Hindustan."
+    }
+   ]
+  },
+  {
+   "id": "event:shah-alam-returns-to-delhi",
+   "tradition": "islamic",
+   "title": "Shah Alam II sets out for Delhi",
+   "startYear": 1771,
+   "endYear": 1771,
+   "dating": "recorded",
+   "place": "Delhi",
+   "description": "He has lived for years under British protection in the east.",
+   "detail": "The Marathas had offered to put him back in his capital. He entered it in January 1772.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "Early in the year 1771 the Emperor had sent to the authorities in Calcutta, to consult them on his proposed movements; and they had strongly expressed their disapprobation."
+    },
+    {
+     "source": "keene-1887",
+     "text": "The Emperor set out in the month of May, at the head of a small but well-appointed army, amongst whom was a body of sepoys drilled after the European fashion, and commanded by a Frenchman named Medoc, an illiterate man, but a good soldier."
+    }
+   ]
+  },
+  {
+   "id": "event:rohilla-war",
+   "tradition": "islamic",
+   "title": "The Rohilla War",
+   "startYear": 1774,
+   "endYear": 1774,
+   "dating": "recorded",
+   "place": "Bareilly, India",
+   "description": "The nawab of Awadh and British troops defeat the Rohilla Afghans.",
+   "detail": "Their leader, Hafiz Rahmat Khan, was killed. People in Britain attacked Warren Hastings for hiring out the army.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "And in January, 1774, the allied armies moved forward."
+    },
+    {
+     "source": "keene-1887",
+     "text": "On the 23rd of the same month (April) the British army completely surprised the camp of the Protector, who was defeated and slain, after a brave but brief resistance at Kattra."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-shuja-ud-daula",
+   "tradition": "islamic",
+   "title": "Death of Shuja-ud-Daula",
+   "startYear": 1775,
+   "endYear": 1775,
+   "dating": "recorded",
+   "place": "Faizabad, India",
+   "description": "The nawab had made Awadh one of north India’s richest states.",
+   "detail": "He built much of the city of Faizabad. His son moved the capital to Lucknow.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "Shujaa-ud-daulah died in January, 1775; and as it was not possible for so conspicuous a public character to pass away without exciting popular notice"
+    }
+   ]
+  },
+  {
+   "id": "event:begum-samru-becomes-a-catholic",
+   "tradition": "christian",
+   "title": "Begum Samru becomes a Catholic",
+   "startYear": 1781,
+   "endYear": 1781,
+   "dating": "recorded",
+   "place": "Sardhana, India",
+   "description": "She rules a small state and leads her own army.",
+   "detail": "She had been born into a Muslim family. The church that she built at Sardhana still draws pilgrims.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "In 1781  under what influence is not recorded  she embraced Christianity, and was baptized, according to the ritual of the Latin Church, by the name of Johanna."
+    },
+    {
+     "source": "keene-1887",
+     "text": "She founded a Christian Mission, which grew by degrees into a convent, a cathedral, and a college; and to this day there are some 1,500 native and Anglo-Indian Christians resident at Sardhana."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-mirza-najaf-khan",
+   "tradition": "islamic",
+   "title": "Death of Mirza Najaf Khan",
+   "startYear": 1782,
+   "endYear": 1782,
+   "dating": "recorded",
+   "place": "Delhi",
+   "description": "He had won back land around Delhi for the Mughal emperor.",
+   "detail": "He had come to India from Persia as a young man. After him rival nobles fought over the government.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "1782. - On the 26th April died Mirza Najaf Khan, after a residence in India of about forty-two years, so that he must have been aged at least sixty."
+    }
+   ]
+  },
+  {
+   "id": "event:chalisa-famine",
+   "tradition": "islamic",
+   "title": "A great famine strikes north India",
+   "startYear": 1783,
+   "endYear": 1783,
+   "dating": "recorded",
+   "place": "Agra, India",
+   "description": "The rains have failed.",
+   "detail": "People called it the Chalisa, after the year 1840 in the Hindu calendar. It lasted into 1784, and whole villages were left empty.",
+   "tags": [
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "In 1783, when Afrasyab Khan was distracting the country by his ambitious attempts, occurred a failure of the periodical rains, followed by one of those tremendous famines which form such a fearful feature of Indian life."
+    },
+    {
+     "source": "keene-1887",
+     "text": "The famine of 1783-4 has made a peculiarly deep impression upon the popular mind, under the name of the \"Chalisa,\" in reference to the Sambat date 1840, of the era of Vikram Adit."
+    }
+   ]
+  },
+  {
+   "id": "event:fleet-attacks-algiers-1784",
+   "tradition": "islamic",
+   "title": "Four countries send ships against Algiers",
+   "startYear": 1784,
+   "endYear": 1784,
+   "dating": "recorded",
+   "place": "Algiers",
+   "description": "They leave after about two weeks.",
+   "detail": "Spain had led other attacks in the years before. It made peace with Algiers soon after and paid a large sum.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "Spain, Portugal, Naples, and Malta sent a combined fleet in 1784 to punish the Algerines, but the vessels were all small and such as the Corsairs could tackle, and so feeble and desultory was the attack that, after a fortnight's fooling, the whole fleet sailed away."
+    }
+   ]
+  },
+  {
+   "id": "event:algiers-takes-american-ships",
+   "tradition": "islamic",
+   "title": "Algiers captures American ships",
+   "startYear": 1785,
+   "endYear": 1785,
+   "dating": "recorded",
+   "place": "Algiers",
+   "description": "Britain’s navy no longer protects them.",
+   "detail": "Sailors were held for up to eleven years. The captures were one reason why the United States built a navy.",
+   "tags": [
+    "political",
+    "economic & trade"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "As early as 1785 the Dey of Algiers found in American commerce a fresh field for his ploughing; and of all traders, none proved so welcome as that which boasted of its shipping, yet carried not an ounce of shot to defend it."
+    },
+    {
+     "source": "lane-poole-1890",
+     "text": "Hesitating protests and negotiations were essayed in vain; until at last public opinion was so aroused by the sufferings of the captives as to demand of Congress the immediate construction of a fleet."
+    }
+   ]
+  },
+  {
+   "id": "event:morocco-and-united-states-treaty",
+   "tradition": "islamic",
+   "title": "Morocco makes a treaty with the United States",
+   "startYear": 1786,
+   "endYear": 1786,
+   "dating": "recorded",
+   "place": "Marrakesh",
+   "description": "Sultan Mohammed III wants more trade.",
+   "detail": "His country had been one of the first to welcome American ships. The treaty is still in force.",
+   "tags": [
+    "political",
+    "economic & trade"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "agreed to ratify the treaty made by his father in 1786, and added that \"his friendship for America should last for ever.\""
+    }
+   ]
+  },
+  {
+   "id": "event:shah-alam-is-blinded",
+   "tradition": "islamic",
+   "title": "A rebel blinds Shah Alam II",
+   "startYear": 1788,
+   "endYear": 1788,
+   "dating": "recorded",
+   "place": "Delhi",
+   "description": "Ghulam Qadir seizes the palace and looks for treasure.",
+   "detail": "He tortured the emperor’s family for weeks. The Marathas drove him out, and put him to death the next year.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "when one of the princes who were tortured on the 10th of August, 1788"
+    },
+    {
+     "source": "keene-1887",
+     "text": "The Emperor was, however, completely blinded by the Pathans, and removed to Salimgarh, amid the shrill lamentations of women, and the calmer, but not less passionate curses of men, who were not scourged into silence without some difficulty and delay."
+    }
+   ]
+  },
+  {
+   "id": "event:fall-of-izmail",
+   "tradition": "islamic",
+   "title": "Russia storms the Ottoman fortress of Izmail",
+   "startYear": 1790,
+   "endYear": 1790,
+   "dating": "recorded",
+   "place": "Izmail, Ukraine",
+   "description": "Most of the garrison is killed.",
+   "detail": "Many of the people who lived there died too. Lord Byron later wrote about it in Don Juan.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "Their chief operation in 1790 was the capture of Ismail, a most important fortress on the northern affluent of the Danube, about forty miles from the Black Sea."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "At a terrible cost of life the city was taken by storm."
+    }
+   ]
+  },
+  {
+   "id": "event:treaty-of-jassy",
+   "tradition": "islamic",
+   "title": "The Treaty of Jassy",
+   "startYear": 1792,
+   "endYear": 1792,
+   "dating": "recorded",
+   "place": "Iași, Romania",
+   "description": "The Ottomans accept that Crimea is Russian.",
+   "detail": "The river Dniester became the border. Sultan Selim III then began to build a new army on European lines.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "XVII TO THE TREATY OF JASSY 1774-92 EIGHTEEN years elapsed between the peace of Kainardji, 1774, and the treaty of Jassy, 1792, the next conspicuous event in the downward course of the Ottoman Empire."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "Under this treaty the River Dniester was the new boundary of the Russian Empire, and all conquests west of it were restored to the Turks."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-timur-shah",
+   "tradition": "islamic",
+   "title": "Death of Timur Shah Durrani",
+   "startYear": 1793,
+   "endYear": 1793,
+   "dating": "recorded",
+   "place": "Kabul",
+   "description": "He had moved the Afghan capital from Kandahar to Kabul.",
+   "detail": "He left many sons and had not named the next ruler. Their quarrels weakened the kingdom.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "Timur Shah, the kinsman to whom Shah Alam alludes in his poem, had died in June, 1793; and after a certain amount of domestic disturbance, one of his sons had succeeded under the title of Zaman Shah."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-asaf-ud-daula",
+   "tradition": "islamic",
+   "title": "Death of Asaf-ud-Daula",
+   "startYear": 1797,
+   "endYear": 1797,
+   "dating": "recorded",
+   "place": "Lucknow, India",
+   "description": "The nawab had filled Lucknow with great buildings.",
+   "detail": "His Bara Imambara is a hall where Shi‘i Muslims mourn Husayn. It is said that he began it to give people work during a famine.",
+   "tags": [
+    "death",
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "At this crisis 'Asaf-ud-daulah, the then holder of this title, died at Lucknow, 21st September, 1797"
+    }
+   ]
+  },
+  {
+   "id": "event:siege-of-acre-1799",
+   "tradition": "islamic",
+   "title": "Acre holds out against Napoleon",
+   "startYear": 1799,
+   "endYear": 1799,
+   "dating": "recorded",
+   "place": "Acre",
+   "description": "Ottoman and British forces defend the city.",
+   "detail": "On the way there Napoleon had ordered thousands of prisoners killed at Jaffa. He gave up after two months and went back to Egypt.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "Bonaparte left Egypt in January, 1799, with an army of twenty-five thousand, made up in part by sailors of his sunken fleet, and in part by recruits from the Mamelukes."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "In disregard of this they were marched down to the beach and, by order of Bonaparte, were slaughtered in cold blood because it was inconvenient to encumber his army with prisoners."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "In the sixty days of siege there were forty assaults and twenty sorties of the garrison."
+    }
+   ]
+  },
+  {
+   "id": "event:fall-of-tipu-sultan",
+   "tradition": "islamic",
+   "title": "Tipu Sultan is killed",
+   "startYear": 1799,
+   "endYear": 1799,
+   "dating": "recorded",
+   "place": "Srirangapatna, India",
+   "description": "British troops and their allies storm his capital.",
+   "detail": "He had ruled Mysore and fought the British for years. Historians still disagree about how he treated Hindus and Christians.",
+   "tags": [
+    "political",
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "Tippu Sultan, who was the hereditary opponent of the British, and who soon after lost his kingdom and his life before the Mahrattas could decide upon an open espousal of his cause. 1799.  The glory of the coming conquerors now began to light up the politics of Hindustan."
+    }
+   ]
+  },
+  {
+   "id": "event:tunis-and-united-states-treaty",
+   "tradition": "islamic",
+   "title": "The United States pays Tunis for a treaty",
+   "startYear": 1799,
+   "endYear": 1799,
+   "dating": "recorded",
+   "place": "Tunis",
+   "description": "The price is money, cannon and jewels.",
+   "detail": "Many countries paid the rulers of North Africa to leave their ships alone. The payments soon became unpopular in America.",
+   "tags": [
+    "political",
+    "economic & trade"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "in 1799 the United States bought a commercial treaty for fifty thousand dollars down, eight thousand for secret service, twenty-eight cannon, ten thousand balls, and quantities of powder, cordage, and jewels."
+    }
+   ]
+  },
+  {
+   "id": "event:french-army-leaves-egypt",
+   "tradition": "islamic",
+   "title": "The French army gives up Egypt",
+   "startYear": 1801,
+   "endYear": 1801,
+   "dating": "recorded",
+   "place": "Cairo",
+   "description": "British and Ottoman troops have landed.",
+   "detail": "The French had held the country for three years. The Rosetta Stone, which their soldiers had found, went to Britain.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "Early in March 1801 a British army of fifteen thousand men, under Sir Ralph Abercromby, landed in Egypt, and later another contingent, under General Baird, coming from India, also arrived there."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "It was defeated in detail and ultimately surrendered."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "Egypt was restored to the Sultan, freed not only from the French but also from the Mamelukes, and for a time Turkish pashas, appointed by the Porte, ruled the country."
+    }
+   ]
+  },
+  {
+   "id": "event:awadh-gives-up-half-its-land",
+   "tradition": "islamic",
+   "title": "Awadh has to give Britain half of its land",
+   "startYear": 1801,
+   "endYear": 1801,
+   "dating": "recorded",
+   "place": "Lucknow, India",
+   "description": "The nawab signs under pressure.",
+   "detail": "The land was meant to pay for British troops in his state. The British took over the rest in 1856.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "the famous treaty of the 10th November, 1801, by which British rule was introduced into Gorakpur, the Eastern and Central Doab, and a large part of Rohilkand."
+    }
+   ]
+  },
+  {
+   "id": "event:british-take-delhi",
+   "tradition": "islamic",
+   "title": "The British take Delhi from the Marathas",
+   "startYear": 1803,
+   "endYear": 1803,
+   "dating": "recorded",
+   "place": "Delhi",
+   "description": "Shah Alam II, old and blind, comes under their protection.",
+   "detail": "He kept his title and his court. A British official now held the real power in the city.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "keene-1887",
+     "text": "This decisive victory was gained on the 11th September, 1803; when on the 14th the army crossed the Jamna, and General Bourquien, with four other French officers, threw themselves upon British protection."
+    },
+    {
+     "source": "keene-1887",
+     "text": "The Emperor was only sovereign in the city and small surrounding district; and even that sovereignty was to be exercised under the control of a British Resident, who was to pay his Majesty the net proceeds, besides a monthly stipend of 90,000 rupees."
+    }
+   ]
+  },
+  {
+   "id": "event:burning-of-the-philadelphia",
+   "tradition": "islamic",
+   "title": "American sailors burn a ship in Tripoli harbour",
+   "startYear": 1804,
+   "endYear": 1804,
+   "dating": "recorded",
+   "place": "Tripoli",
+   "description": "The Philadelphia had run aground and been captured.",
+   "detail": "Stephen Decatur led the raid and lost no men. The ship’s crew stayed prisoners in Tripoli until the peace of 1805.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "After taking on board a load of combustibles, the _Intrepid_ sailed from Syracuse for Tripoli upon the 3rd of February, 1804."
+    },
+    {
+     "source": "lane-poole-1890",
+     "text": "On the afternoon of the 16th Tripoli was once more made out; and as the wind was light, the weather pleasant, and the sea smooth, Decatur determined to attack that night."
+    },
+    {
+     "source": "lane-poole-1890",
+     "text": "Finally the choice fell upon Lieutenant Stephen Decatur."
+    }
+   ]
+  },
+  {
+   "id": "event:british-fleet-at-the-dardanelles",
+   "tradition": "islamic",
+   "title": "A British fleet threatens Istanbul",
+   "startYear": 1807,
+   "endYear": 1807,
+   "dating": "recorded",
+   "place": "Dardanelles",
+   "description": "The people of the city build up its defences while talks go on.",
+   "detail": "The ships turned back and were hit by huge stone cannonballs on the way out. Britain was then an ally of Russia.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "This fleet, favoured by a fair wind, then forced the Dardanelles against the Turkish batteries on February 19, 1807, with little damage, and made its appearance in the Sea of Marmora."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "A thousand guns and a hundred mortars were mounted on its batteries."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "Some of the ships were struck by the enormous stone balls fired from the Turkish batteries."
+    }
+   ]
+  },
+  {
+   "id": "event:treaty-of-bucharest-1812",
+   "tradition": "islamic",
+   "title": "The Treaty of Bucharest",
+   "startYear": 1812,
+   "endYear": 1812,
+   "dating": "recorded",
+   "place": "Bucharest, Romania",
+   "description": "The Ottomans give Bessarabia to Russia.",
+   "detail": "Russia needed peace because Napoleon was about to invade. Most of that land is now the country of Moldova.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "Negotiations were commenced in 1811, and they resulted in the treaty of Bucharest of May 28, 1812."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "It was agreed that the River Pruth was to be the new boundary between the two Empires."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "Bessarabia and a part of Moldavia were ceded to Russia."
+    }
+   ]
+  },
+  {
+   "id": "event:algiers-and-united-states-peace",
+   "tradition": "islamic",
+   "title": "Algiers stops taking payments from America",
+   "startYear": 1815,
+   "endYear": 1815,
+   "dating": "recorded",
+   "place": "Algiers",
+   "description": "An American fleet has sailed into the bay.",
+   "detail": "The treaty also freed prisoners on both sides. Britain sent its own fleet the next year.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "The result was that after only two days a Treaty was concluded on June 30, 1815, by which all money payment was abolished, all captives and property were restored, and the United States were placed on the footing of the most favoured nation."
+    }
+   ]
+  },
+  {
+   "id": "event:fall-of-missolonghi",
+   "tradition": "islamic",
+   "title": "Missolonghi falls in the Greek war",
+   "startYear": 1826,
+   "endYear": 1826,
+   "dating": "recorded",
+   "place": "Missolonghi, Greece",
+   "description": "Ottoman and Egyptian troops have cut the town off for a year.",
+   "detail": "Many people died as they tried to break out. The news moved people across Europe to support the Greeks.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "In April, 1826, the Egyptian army captured Missolonghi, causing a loss to the Greeks of four thousand men."
+    }
+   ]
+  },
+  {
+   "id": "event:fly-whisk-incident",
+   "tradition": "islamic",
+   "title": "The dey of Algiers strikes the French consul",
+   "startYear": 1827,
+   "endYear": 1827,
+   "dating": "recorded",
+   "place": "Algiers",
+   "description": "They argue over money that France owes.",
+   "detail": "He hit him with a fan or fly whisk. France blockaded the port, and in 1830 it used the insult as a reason to invade.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "A dispute in April, 1827, between the French consul and the Dey, in which the former forgot the decencies of diplomatic language, and the latter lost his temper and struck the offender with the handle of his fan, led to an ineffectual blockade of Algiers by a French squadron for two years"
+    }
+   ]
+  },
+  {
+   "id": "event:treaty-of-adrianople",
+   "tradition": "islamic",
+   "title": "The Treaty of Adrianople",
+   "startYear": 1829,
+   "endYear": 1829,
+   "dating": "recorded",
+   "place": "Edirne",
+   "description": "Russia’s army has come close to Istanbul.",
+   "detail": "The Ottomans agreed that Greece and Serbia would govern themselves. Greece became fully independent soon after.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "In the history of war there has never been a more successful case of ‘bluff.’ The Porte gave in to unreasoning and ill-informed fear, and on September 19th peace was concluded between the two Powers and the treaty of Adrianople was signed."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "As regards Greece, the treaty embodied and made obligatory on the Sultan the provisions of the treaty of London of July, 1827, between the three Powers, and the further protocol between them of March 1829, which defined the future limits of Greece."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "The same privileges were secured for Serbia, with the exception that the Porte was to be permitted to garrison the fortresses of Belgrade and Orsova."
+    }
+   ]
+  },
+  {
+   "id": "event:battle-of-nezib",
+   "tradition": "islamic",
+   "title": "Egypt defeats the Ottomans at Nezib",
+   "startYear": 1839,
+   "endYear": 1839,
+   "dating": "recorded",
+   "place": "Nizip, Turkey",
+   "description": "Sultan Mahmud II dies days later.",
+   "detail": "European powers then stepped in to stop Egypt’s army. They made Muhammad Ali give up Syria.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "The army which invaded Syria met the Egyptians, again under command of Ibrahim, at Nazeb on June 25, 1839."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "The Turks were completely defeated."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "He died on July 1, 1839, some writers allege from the effect of alcohol, though this is doubtful."
+    }
+   ]
+  },
+  {
+   "id": "event:bulgarian-exarchate",
+   "tradition": "christian",
+   "title": "The sultan recognises a Bulgarian church",
+   "startYear": 1870,
+   "endYear": 1870,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Bulgarian Christians have been under the Greek patriarch.",
+   "detail": "The patriarch’s council condemned the new church in 1872. The split was not healed until 1945.",
+   "tags": [
+    "religious",
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "Previous to that year the Christian Slav populations of the Balkans, such as the Bulgarians, Bosnians, and others, were under the spiritual jurisdiction of the Greek Ecumenical Patriarch and were regarded as Greeks."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "On March 10, 1870, Abdul Aziz, under pressure from Russia, backed by its able ambassador, General Ignatief, issued a firman recognizing the separate existence of Bulgaria, and creating for it a national Church independent of the Greek Church, though differing in no important respect in point of doctrine or ritual."
+    }
+   ]
+  },
+  {
+   "id": "event:ottoman-debt-default",
+   "tradition": "islamic",
+   "title": "The Ottoman state cannot pay its debts",
+   "startYear": 1874,
+   "endYear": 1874,
+   "dating": "approximate",
+   "place": "Constantinople",
+   "description": "It cuts the interest that it pays, and then stops.",
+   "detail": "It had borrowed heavily in Europe for twenty years. From 1881 a council run by foreign lenders collected some of its taxes.",
+   "tags": [
+    "political",
+    "economic & trade"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "But the credit of the Turkish Empire was exhausted in 1874."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "A repudiation of half of the interest was then announced, and in the following year the remaining half was repudiated."
+    }
+   ]
+  },
+  {
+   "id": "event:abdulhamid-suspends-parliament",
+   "tradition": "islamic",
+   "title": "The sultan sends the Ottoman parliament home",
+   "startYear": 1877,
+   "endYear": 1877,
+   "dating": "approximate",
+   "place": "Constantinople",
+   "description": "Its members have been criticising the government.",
+   "detail": "The parliament met again that winter and was closed in 1878. The constitution was not used again until 1908.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "In May, 1877, Abdul Hamid suspended it and dismissed the National Assembly which had been convoked."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "During the two months of its existence its members had shown a determination to expose the scandalous abuses of the Hamidian system."
+    }
+   ]
+  },
+  {
+   "id": "event:siege-of-plevna",
+   "tradition": "islamic",
+   "title": "Ottoman troops hold out at Plevna",
+   "startYear": 1877,
+   "endYear": 1877,
+   "dating": "recorded",
+   "place": "Pleven, Bulgaria",
+   "description": "Osman Pasha delays the Russian army for about five months.",
+   "detail": "His men gave up in December, when their food ran out. He was treated with honour by the Russians and became a hero at home.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "eversley-1917",
+     "text": "It was a strong natural position, where the Turks entrenched their army behind earthworks and redoubts with great engineering skill, and where they maintained an obstinate and memorable defence for nearly five months, the most striking incident of the campaign of 1877."
+    },
+    {
+     "source": "eversley-1917",
+     "text": "As a result, after five months of heroic resistance, Osman Pasha found himself in great straits for want of food for his army."
+    }
+   ]
+  },
+  {
+   "id": "event:france-occupies-tunisia",
+   "tradition": "islamic",
+   "title": "France occupies Tunisia",
+   "startYear": 1881,
+   "endYear": 1881,
+   "dating": "recorded",
+   "place": "Tunis",
+   "description": "The bey is made to sign a treaty.",
+   "detail": "He kept his title, but France held the power. Tunisia became independent in 1956.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "lane-poole-1890",
+     "text": "when the French army had taken Kef and Tabarka (April 26, 1881)"
+    },
+    {
+     "source": "lane-poole-1890",
+     "text": "The Bey had been captured--he and since his death Sidi 'Al[=i] Bey have continued to be the figureheads of the French Protectorate"
+    }
+   ]
+  }
+ ]
+}
