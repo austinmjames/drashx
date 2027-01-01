@@ -5,7 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## Not yet released
 
 ### Unknown dates in their own time on the timeline (#695)
-An event whose year is unknown still says Unknown, but now stands inside the period it belongs to instead of at the bottom of every page. Opened, it names that period. Bava ben Buta and Herod now comes after Herod takes the crown and before he rebuilds the Temple.
+An event whose year is unknown still says Unknown, but now stands inside the period it belongs to instead of at the bottom of every page. Opened, it names that period. Bava ben Buta and Herod now comes after Herod takes the crown and before he rebuilds the Temple. Where no source gives a latest year, as for the death of Tatian, the card says so ("172 CE or later") and follows that first year.
 
 ### Unused planning code removed
 Six early planners that finished features replaced, the retired verse of the day's data, and a few exports nothing used are gone. Old verse-of-the-day links still open Resources.

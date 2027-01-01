@@ -27,7 +27,7 @@ assert.equal(eventDate(neutral.find(e=>e.id==="event:world-newgrange-atlantic-me
 assert.equal(eventDate(neutral.find(e=>e.id==="event:world-dholavira-water-reservoirs-2400bce")!,"common"),"c. 3000–1500 BCE");
 const near=(text:string,calendar:"common"|"hebrew"="common")=>nearestEvent(events,parseYear(text,calendar)!)?.id;
 // Order: by year. An unknown year stands just before the last year it can belong to, and one with no period comes last.
-const yearOf=(e:TimelineEvent)=>e.startYear??e.around?.[1]??Infinity;assert(events.slice(1).every((e,i)=>yearOf(e)>=yearOf(events[i])));
+const yearOf=(e:TimelineEvent)=>e.startYear??e.around?.[1]??e.around?.[0]??Infinity;assert(events.slice(1).every((e,i)=>yearOf(e)>=yearOf(events[i])));
 assert.deepEqual(inDateOrder([{id:1,startYear:null,endYear:null},{id:2,startYear:5,endYear:5},{id:3,startYear:null,endYear:null,around:[1,5] as [number,number]},{id:4,startYear:4,endYear:9}]).map(e=>e.id),[4,3,2,1]);
 // Years.
 for(const text of ["0","","70 CE CE","BCE 70 CE","year","12345","-5"])assert.equal(parseYear(text,"common"),null,text);
@@ -51,7 +51,7 @@ assert.equal(findEvents(all,"before creation").length,4);assert.equal(findEvents
 assert.equal(nearestEvent(all,parseYear("2449","hebrew")!)?.id,"event:tabernacle-raised","its own Hebrew year, not the one beside it");
 // Thousands of events stay quick to search.
 // Filters (#695): time keeps anything that touches it and drops unknown years; beliefs can be left out.
-for(const time of timelineTimes){const found=findEvents(all,"",{...everyEvent,time:time.value});assert(found.every(e=>{const from=e.startYear??e.around?.[0],to=e.endYear??e.around?.[1];return from!==undefined&&to!>=time.span[0]&&from<=time.span[1];}),time.label);}
+for(const time of timelineTimes){const found=findEvents(all,"",{...everyEvent,time:time.value});assert(found.every(e=>{const from=e.startYear??e.around?.[0],to=e.endYear??e.around?.[1]??e.around?.[0];return from!==undefined&&to!>=time.span[0]&&from<=time.span[1];}),time.label);}
 assert.equal(new Set(timelineTimes.flatMap(t=>findEvents(all,"",{...everyEvent,time:t.value}).map(e=>e.id))).size,all.filter(isPlacedEvent).length,"every event with a place in the order has a time");
 assert(findEvents(all,"",{...everyEvent,beliefs:false}).every(e=>!("theology" in e&&e.theology))&&all.some(e=>"theology" in e&&e.theology));
 assert.equal(filtersOn(everyEvent),0);assert.equal(filtersOn({...everyEvent,traditions:["Jewish"],time:"bce",beliefs:false}),3);
@@ -143,8 +143,8 @@ const orderedDates=current.filter(isPlacedEvent);
 // An unknown year stays "Unknown" and sits inside its own period (#695); only events from before creation have no place.
 const unknown=orderedDates.filter(e=>!isDatedEvent(e)),unplaced=current.filter(e=>!isPlacedEvent(e));
 for(const id of ["event:alexander-greets-the-high-priest","event:bava-ben-buta-and-herod","event:first-revelation","event:night-journey","event:quran-collected"])assert(unknown.some(e=>e.id===id),id);assert(unplaced.every(e=>e.beforeCreation));
-for(const e of unknown){const at=orderedDates.indexOf(e),[from,to]=e.around!;assert.equal(eventDate(e,"common"),"Unknown");assert.equal(eventDate(e,"hebrew"),"Unknown");
- assert(orderedDates.slice(0,at).every(x=>(x.startYear??x.around![1])<to));assert(orderedDates.slice(at+1).every(x=>(x.startYear??x.around![1])>=to));assert(orderedDates[at-1].startYear!>=from,`${e.id} follows its period's start`);}
+for(const e of unknown){const at=orderedDates.indexOf(e),[from,latest]=e.around!,to=latest??from+1;assert.equal(eventDate(e,"common"),"Unknown");assert.equal(eventDate(e,"hebrew"),"Unknown");
+ assert(orderedDates.slice(0,at).every(x=>yearOf(x)<to));assert(orderedDates.slice(at+1).every(x=>yearOf(x)>=to));if(latest!==null)assert(orderedDates[at-1].startYear!>=from,`${e.id} follows its period's start`);}
 // Everything counted is on the page once, and can be found by its own title, also an event without a period.
 const stray:TimelineEvent={...unknown[0],id:"event:stray",around:undefined};
 {const {dated,before,undated}=timelineGroups([...current,stray]);assert.equal(new Set([...dated,...before,...undated].map(e=>e.id)).size,current.length+1);assert.equal(dated.length+before.length+undated.length,current.length+1);assert.deepEqual(undated.map(e=>e.id),["event:stray"]);assert.equal(timelineGroups(current).undated.length,0);}
@@ -152,7 +152,10 @@ for(const e of current)assert(findEvents([e],e.title).length===1,e.id);
 const row=(title:string)=>orderedDates.findIndex(e=>e.title===title);
 assert(row("First revelation at Hira")<row("Night Journey and Ascension")&&row("Yamama and the wars of Abu Bakr")<row("Quran collected under Abu Bakr"));
 assert(row("Herod takes Jerusalem")<row("Herod keeps his crown")&&row("Herod keeps his crown")<row("Bava ben Buta and Herod")&&row("Bava ben Buta and Herod")<row("Herod rebuilds the Temple"));
-assert.equal(eventPeriod(unknown.find(e=>e.id==="event:bava-ben-buta-and-herod")!,"common"),"Between 37 BCE and 20 BCE");assert.equal(eventPeriod(orderedDates[0],"common"),null);
+assert.equal(eventPeriod(unknown.find(e=>e.id==="event:bava-ben-buta-and-herod")!,"common"),"Between 37 BCE and 20 BCE");
+// The sources give no latest year for Tatian's death, so none is shown: it follows the earliest year they suggest.
+const tatian=unknown.find(e=>e.id==="event:tatian-dies")!;assert.deepEqual(tatian.around,[172,null]);assert.equal(eventPeriod(tatian,"common"),"172 CE or later");assert.equal(findEvents(current,"Death of Tatian")[0].id,tatian.id);
+assert.equal(eventPeriod(orderedDates[0],"common"),null);
 const allWindows=Array.from({length:Math.ceil(orderedDates.length/timelinePageSize)},(_,i)=>timelineDateWindow(orderedDates,i));
 assert(allWindows.every(w=>w.items.length<=timelinePageSize));
 assert.deepEqual(allWindows.flatMap(w=>w.items.map(e=>e.id)),orderedDates.map(e=>e.id));
