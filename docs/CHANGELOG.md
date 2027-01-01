@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Two free PDF exports a month, ready for the Pro launch, off (#806)
+When switched on, a Free account can download two finished 7 × 10 inch book PDFs each calendar month with a Created with DrashX line on the copyright or title page. Previews, failed builds, the same unchanged book again, Word and EPUB are not counted, and Pro is unlimited. Off until the Pro launch is approved. Needs migration 20270101032900.
+
 ### Compare plans beside collaborator invites (#230)
 Once someone has joined a project, its owner sees a Compare Free and Pro link under the invitation form. It is information only: invitations and access stay the same, and owners with Pro do not see it.
 

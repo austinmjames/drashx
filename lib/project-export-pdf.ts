@@ -63,7 +63,7 @@ let active = 0;
 export class ExportCapacityError extends Error {}
 /** Something measured while laying out pages. `start` is the opening words when there is no verse. */
 export type PageFinding = { kind: "overflow" | "long-note" | "gap"; title: string; chapter?: number; verse?: string; start?: string; page: number };
-export async function composeProjectPdf(sections: PrintSection[], options: ExportOptions, allowOutOfRange = false) {
+export async function composeProjectPdf(sections: PrintSection[], options: ExportOptions, allowOutOfRange = false, markPreview = false) {
   if (active >= 1) throw new ExportCapacityError("Another export is running. Try again shortly.");
   active++;
   let browser: Awaited<ReturnType<typeof chromium.launch>> | undefined;
@@ -106,7 +106,7 @@ html,body{margin:0;padding:0;color:#000;background:#fff;font:10.5pt/14.5pt "Lati
 .sheet{width:calc(${size.widthIn}in - 1px);height:calc(${size.heightIn}in - 1px);padding:${size.topIn}in ${size.outsideIn}in ${size.bottomIn}in ${size.gutterIn}in;display:flex;flex-direction:column;break-after:page;overflow:hidden}
 .sheet.even{padding-left:${size.outsideIn}in;padding-right:${size.gutterIn}in}
 .sheet:last-child{break-after:auto}
-.flow{flex:1;min-height:0;overflow-wrap:anywhere}
+${markPreview?'.sheet{position:relative}.sheet:after{content:"Preview";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 72pt/1 "Latin",serif;color:#000;opacity:.12;transform:rotate(-35deg);pointer-events:none}\n':""}.flow{flex:1;min-height:0;overflow-wrap:anywhere}
 .running,.folio{font-size:8.5pt;line-height:11.5pt;flex-shrink:0}
 .running{font-variant:small-caps;display:flex;justify-content:space-between;margin-bottom:6pt}
 .folio{text-align:center;margin-top:6pt}

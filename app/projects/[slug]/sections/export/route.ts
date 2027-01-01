@@ -3,6 +3,8 @@ import {loadProjectCredits} from "@/lib/publication-credit-data";
 import {restoreContributorCredits,resolveCurrentCredits,sameCreditChoices} from "@/lib/publication-credits";
 import {defaultsForExport,parseExportOptions} from "@/lib/project-export-options";
 import {decodeSectionExport,sectionExportFontCoverage,sectionTranslationPrint} from "@/lib/section-translation-print";
+import {freePdfOptions,pdfAllowanceText,withFreePdfCredit} from "@/lib/pdf-export-limit";
+import {countedPdfExport,loadPdfAllowance,PdfLimitReached} from "@/lib/pdf-export-limit-server";
 import {composeProjectPdf,ExportCapacityError} from "@/lib/project-export-pdf";
 
 export const maxDuration=60;
@@ -33,8 +35,14 @@ export async function GET(request:Request,{params}:{params:Promise<{slug:string}
   // Recheck current credit consent immediately before composition.
   const latest=resolveCurrentCredits(checked,await loadProjectCredits(access.supabase,access.project.id),true);
   if(typeof latest==="string")return fail(latest,409);
-  const pdf=await composeProjectPdf(sectionTranslationPrint(data,latest),latest,true);
-  if(!pdf.pdf||pdf.pdf.byteLength>4250000)return fail("Choose a smaller range to export.",413);
-  return new Response(new Uint8Array(pdf.pdf),{headers:{...headers,"Content-Type":"application/pdf","Content-Disposition":`attachment; filename="${slug.replace(/[^a-z0-9-]/gi,"").slice(0,100)}-sections.pdf"`}});
- }catch(error){return fail(error instanceof ExportCapacityError?error.message:"Section PDF could not be built. Try a smaller range.",error instanceof ExportCapacityError?429:500);}
+  // #806: a whole work is a book PDF and counts toward the Free limit. One section on its own does not.
+  const allowance=await loadPdfAllowance(access.supabase,access.project.id),printOptions=allowance?freePdfOptions(latest):latest;
+  const printed=sectionTranslationPrint(data,printOptions),sections=allowance?withFreePdfCredit(printed):printed;
+  const build=async()=>{
+    const pdf=await composeProjectPdf(sections,printOptions,true);
+    if(!pdf.pdf||pdf.pdf.byteLength>4250000)return fail("Choose a smaller range to export.",413);
+    return new Response(new Uint8Array(pdf.pdf),{headers:{...headers,"Content-Type":"application/pdf","Content-Disposition":`attachment; filename="${slug.replace(/[^a-z0-9-]/gi,"").slice(0,100)}-sections.pdf"`}});
+  };
+  return allowance&&section===null?await countedPdfExport(access.supabase,access.project.id,sections,printOptions,build):await build();
+ }catch(error){if(error instanceof PdfLimitReached)return fail(pdfAllowanceText(error.allowance),403);return fail(error instanceof ExportCapacityError?error.message:"Section PDF could not be built. Try a smaller range.",error instanceof ExportCapacityError?429:500);}
 }
