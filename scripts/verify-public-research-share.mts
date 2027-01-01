@@ -1,9 +1,10 @@
 // Share cards and share text for published maps and timelines (AUS-363). DRASHX_SHOTS=dir also saves the cards.
 import assert from "node:assert/strict";
 import {writeFile} from "node:fs/promises";
-import {approvedResearchShareData,researchHighlights,researchSummary} from "../lib/public-research-share";
+import {approvedResearchShareData,researchHighlights,researchSummary,timelineCardEvents} from "../lib/public-research-share";
 import {composePublicWorkShare,isShareKind} from "../lib/public-work-sharing";
 import {publicResearchPreviewImage} from "../app/share/public-research-card";
+import {shapedArabic,shareImageTitleLines} from "../lib/share-image-bidi";
 import type {ResearchSnapshot} from "../lib/public-research";
 
 const id="18217220-0000-4000-8000-000000000011",origin="https://www.drashx.com";
@@ -15,6 +16,11 @@ const timeline:ResearchSnapshot={kind:"timeline",title:"Kings of Judah",sourceRe
 assert.equal(researchSummary(map),"4 places, 1 route");
 assert.equal(researchSummary({...timeline,events:timeline.events.slice(0,1)}),"1 event");
 assert.deepEqual(researchHighlights(timeline,3).map(row=>row.label),["Battle of Qarqar","Hezekiah's tunnel","Fall of Jerusalem"],"events are in date order");
+const years=(list:number[])=>({...timeline,events:list.map(year=>event("Year "+year,year))});
+assert.deepEqual(timelineCardEvents(years([9,1,2,3,4,5,6,7,8,10]),4).map(row=>row.label),["Year 1","Year 4","Year 7","Year 10"],"the card runs from the first event to the last");
+assert.deepEqual(timelineCardEvents(timeline,4).map(row=>row.date),["853 BCE","c. 705–701 BCE","586 BCE"],"undated events have no place on the line");
+assert.equal(timelineCardEvents(years([5]),4).length,1);assert.equal(timelineCardEvents(years([]),4).length,0);
+assert.deepEqual(shareImageTitleLines("مجمع نيقية الأول",40).lines.map(shapedArabic),["الأول نيقية مجمع"],"Arabic words run right to left, each with its letters in reading order");
 const share=approvedResearchShareData(id,timeline,origin,"Kings Project")!;
 assert.equal(share.url,`${origin}/published-research/${id}`);
 assert.equal(share.projectTag,"#KingsProject");
@@ -31,7 +37,7 @@ const cards:[string,ResearchSnapshot][]=[["map",map],["timeline",timeline],
  ["map-one-place",{...map,title:"ירושלים",points:[point("Jerusalem",31.78,35.23)],routes:[]}],
  ["map-off-map",{...map,title:"Voyages far beyond the mapped regions",points:[point("Lima",-12.05,-77.04)],routes:[]}],
  ["map-empty",{...map,points:[],routes:[]}],["timeline-empty",{...timeline,events:[]}],
- ["timeline-long",{...timeline,title:"W".repeat(120),events:[event("A long event name ".repeat(8).trim(),-1000,-900,true),event("مجمع نيقية",325)]}]];
+ ["timeline-undated",{...timeline,events:[event("Undated tradition",null)]}],["timeline-one",{...timeline,title:"Council of Nicaea",events:[event("Council of Nicaea",325)]}],["timeline-long",{...timeline,title:"W".repeat(120),events:[event("A long event name ".repeat(8).trim(),-1000,-900,true),event("مجمع نيقية",325)]}]];
 for(const [name,snapshot] of cards){
  const response=publicResearchPreviewImage(snapshot),bytes=Buffer.from(await response.arrayBuffer());
  assert.match(response.headers.get("cache-control")??"",/no-store/);assert.match(response.headers.get("x-robots-tag")??"",/noindex/);

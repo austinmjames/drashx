@@ -16,6 +16,12 @@ export function researchHighlights(snapshot:ResearchSnapshot,max:number):{label:
  if(snapshot.kind==="map")return snapshot.points.slice(0,max).map(point=>({label:point.label,date:""}));
  return sortedTimeline(snapshot.events.map(event=>event.value)).slice(0,max).map(event=>({label:event.title,date:printedTimelineDates(event).modern}));
 }
+/** Up to `max` dated events to draw on a timeline's card, in date order: the first, the last and others spread between them.
+ * Undated events have no place on the line, so they are only in the count. */
+export function timelineCardEvents(snapshot:Extract<ResearchSnapshot,{kind:"timeline"}>,max:number):{label:string;date:string}[]{
+ const dated=sortedTimeline(snapshot.events.map(event=>event.value)).filter(event=>event.startYear!==null&&event.endYear!==null),shown=Math.min(max,dated.length);
+ return Array.from({length:shown},(_,i)=>dated[shown<2?0:Math.round(i*(dated.length-1)/(shown-1))]).map(event=>({label:event.title,date:printedTimelineDates(event).modern}));
+}
 export function approvedResearchShareData(id:string,snapshot:ResearchSnapshot,origin:string,approvedProjectTitle?:string|null):PublicShareData|null{
  if(!isPublicWorkId(id))return null;
  let url:URL;try{const parsed=new URL(origin);if(!["https:","http:"].includes(parsed.protocol)||parsed.username||parsed.password)return null;url=new URL(publicResearchPath(id),parsed.origin);}catch{return null;}

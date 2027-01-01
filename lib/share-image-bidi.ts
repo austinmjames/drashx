@@ -29,3 +29,6 @@ export function shareImageTitleLines(logical:string,maxPerLine=20):{lines:string
  }
  return{lines,rtl};
 }
+/** The card renderer joins Arabic letters itself, so each word goes back to reading order. The words keep the visual order
+ * `shareImageTitleLines` gave them, because the renderer places words from left to right. */
+export const shapedArabic=(visual:string)=>visual.replace(/\p{Script=Arabic}[\p{Script=Arabic}\p{M}]*/gu,word=>[...segmenter.segment(word)].map(part=>part.segment).reverse().join(""));
