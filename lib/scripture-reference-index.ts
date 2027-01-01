@@ -15,7 +15,9 @@
 //    the shared parser reads both ends. A reversed range (`1:5-3`, `2:3-1:1`)
 //    is not indexed; it is listed in `skipped`.
 //  - A bare `v. 3` or `2:3` after an earlier book name has no book of its own
-//    and is ignored. Verse suffixes such as `1:1a` are ignored.
+//    and is ignored. Verse suffixes such as `1:1a` are ignored. A range that goes
+//    on in a way not read here (`1:1-2:3a`, `1:1-2:3-4`) is listed in `skipped`,
+//    never indexed as the shorter passage it starts with.
 //  - Latin-script book names must start with a capital letter. Several real
 //    aliases are common words ("is", "am", "ex"), so "the ratio is 5:3" must not
 //    become Isaiah 5:3. Hebrew and Greek names have no such requirement.
@@ -51,7 +53,7 @@ export type ReferenceIndexEntry = {
   count: number;
   sources: Record<ReferenceSourceKind, number>;
 };
-export type SkippedReference = { text: string; reason: "reversed-range"; source: ReferenceSourceKind };
+export type SkippedReference = { text: string; reason: "reversed-range" | "unread-range"; source: ReferenceSourceKind };
 export type ScriptureReferenceIndex = { entries: ReferenceIndexEntry[]; skipped: SkippedReference[] };
 
 type RichNode = { type?: string; text?: string; content?: RichNode[] };
@@ -73,7 +75,9 @@ const CANDIDATE = new RegExp(
   "gu",
 );
 const CROSS_CHAPTER_TAIL = new RegExp(String.raw`^\s*${DASH}\s*((?:\d{1,3}\s*:\s*\d{1,3}|${HEBREW_NUMBER}\s*:\s*${HEBREW_NUMBER}))(?![\p{L}\p{M}\d])`, "u");
-const ARABIC_PAIR = /^(\d+)\s*:\s*(\d+)(?:\s*[-\u2010-\u2015]\s*(\d+))?$/u;
+/** A dash and another number: the range goes on. "1:1 - 3rd" and "1:1 - 2026" do not. */
+const GOES_ON = new RegExp(String.raw`^\s*${DASH}\s*(?:\d{1,3}\p{L}?(?![\p{L}\d])|${HEBREW_NUMBER}\s*:)|^${DASH}${HEBREW_NUMBER}(?![\p{L}\p{M}])`, "u");
+const ONE_CHAPTER = new RegExp(String.raw`^(.+?:)\s*.+?${DASH}\s*(.+)$`, "u");
 
 type Found = { ref: IndexedReference } | { skipped: { text: string; reason: SkippedReference["reason"] } };
 
@@ -101,10 +105,11 @@ function scanLine(line: string, out: Found[]) {
       if (!ref || ref.verseStart == null) continue;
       const rest = line.slice(match.index + tail.length);
       const across = CROSS_CHAPTER_TAIL.exec(rest), last = across && parseReference(`${window} ${across[1]}`);
-      const numbers = ARABIC_PAIR.exec(tail.replace(/\s+/g, ""));
-      const order = last ? last.chapter! - ref.chapter! || last.verseStart! - ref.verseStart
-        : numbers?.[3] ? Number(numbers[3]) - Number(numbers[2]) : 0;
-      if (order < 0 || (across && !last)) out.push({ skipped: { text: `${window} ${tail}${across?.[0] ?? ""}`.replace(/\s+/g, " "), reason: "reversed-range" } });
+      // Both ends are read by the shared parser, so Hebrew numerals compare as Arabic ones do.
+      const within = ONE_CHAPTER.exec(tail), end = within ? parseReference(`${window} ${within[1]}${within[2]}`) : last;
+      const order = end ? end.chapter! - ref.chapter! || end.verseStart! - ref.verseStart : 0;
+      const more = GOES_ON.exec(rest.slice(across?.[0].length ?? 0)), unread = Boolean(more || across && !last || within && !end);
+      if (unread || order < 0) out.push({ skipped: { text: `${window} ${tail}${unread ? /^\s*\S+(?:\s*:\s*\S+)?/u.exec(rest)?.[0] ?? "" : across?.[0] ?? ""}`.replace(/\s+/g, " "), reason: unread ? "unread-range" : "reversed-range" } });
       // "1:1-1:5" is the same passage as "1:1-5".
       else out.push({ ref: last ? { ...ref, verseEnd: last.verseStart, ...(last.chapter !== ref.chapter ? { chapterEnd: last.chapter! } : {}) } : ref });
       break;

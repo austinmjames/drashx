@@ -117,6 +117,12 @@ assert.deepEqual(scanKeys("see Gen\r\n1:1"), []);
   assert.equal(merged.entries[2].key, "Gen|1|1|3|2");
   assert.deepEqual(labels([note("Gen 1:1-1:5 and 1 Kgs 2:46–3:1, then Gen 1:1–2:3.")]), ["Genesis 1:1-5", "Genesis 1:1-2:3", "I Kings 2:46-3:1"]);
   assert.deepEqual(same("Gen 2:3-1:1").skipped.map(row => row.text), ["Gen 2:3-1:1"]);
+  // A range that goes on is never cut short, and Hebrew numerals are compared as numbers.
+  const left = (body: string) => { const found = same(body); return [found.entries.map(entry => entry.label), found.skipped.map(row => [row.text, row.reason])]; };
+  for (const body of ["Gen 1:1-2:3a", "Gen 1:1-2:3-4", "Gen 1:1-3-4", "Gen 1:1-2a", "Gen 1:1–2:3–3:4", "בראשית א:א-ב:ג-ד", "בראשית א:א-ב:ג-ג:ד"]) assert.deepEqual(left(`See ${body} there.`), [[], [[body, "unread-range"]]], body);
+  for (const body of ["בראשית א:ה-ג", "בראשית ב:ג-א:א", "Gen 2:3-1:1", "Gen 1:5-3"]) assert.deepEqual(left(body), [[], [[body, "reversed-range"]]], body);
+  assert.deepEqual(left("בראשית א:ט-יא, בראשית א:ט״ו-ט״ז"), [["Genesis 1:9-11", "Genesis 1:15-16"], []]);
+  assert.deepEqual(left("Gen 1:1 - 3rd day; Gen 1:2 - 2026; Gen 1:3 – see; Gen 1:4-"), [["Genesis 1:1", "Genesis 1:2", "Genesis 1:3", "Genesis 1:4"], []]);
   assert.deepEqual(labels([note("Genesis 1:1 - Exodus 2:3; בראשית א:א-ב: וכן")]), ["Genesis 1:1", "Genesis 1:1-2", "Exodus 2:3"]);
 }
 

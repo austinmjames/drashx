@@ -29,7 +29,7 @@ Choose a reading edition and up to four fallbacks for each collection and, optio
 Copy bibliography and Copy citation in Project tools > Sources now carry italics and hanging lines into Word, Google Docs and email, with plain text for everything else. Linked to #157 and #166.
 
 ### Paste citations into Sources
-Project tools > Sources has Paste citations: add many sources at once from BibTeX or RIS, pasted or as a file, which Zotero, EndNote, Mendeley and library catalogs can export. Repeats are skipped, and entries or details that cannot be used are named before saving. Linked to #156 and #332.
+Project tools > Sources has Paste citations: add many sources at once from BibTeX or RIS, pasted or as a file, which Zotero, EndNote, Mendeley and library catalogs can export. Repeats are skipped, and entries or details that cannot be used are named before saving, and more than the list has room for is said at once. Linked to #156 and #332.
 
 ### Essays, editors, translators and series in sources
 Project sources can be an essay in a book, with editors, translators and a series, and a book can be filed under its editor. All three citation styles print them. Less common fields sit under More details. Linked to #156, #166 and #332.
@@ -41,7 +41,7 @@ Project sources can be printed as an SBL bibliography in PDF, Word and EPUB: ita
 In Export, a line that starts with a hyphen puts a sub-term under the entry above it, and lists only places that mention both. Word now indents second-level lines in the contents page and indexes, as PDF and EPUB already did. Linked to #198 and #332.
 
 ### Passages across chapters in the Scripture index
-The printed Scripture index now lists a passage that runs into a later chapter, such as Genesis 1:1-2:3, in PDF, Word and EPUB. Hebrew ranges like א:א–ב:ג are no longer listed as the wrong passage. The export check also reads both ends of such a passage. Linked to #197.
+The printed Scripture index now lists a passage that runs into a later chapter, such as Genesis 1:1-2:3, in PDF, Word and EPUB. Hebrew ranges like א:א–ב:ג are no longer listed as the wrong passage. The export check also reads both ends of such a passage. One it cannot read in full, such as Genesis 1:1-2:3a, is left out and named there, never listed as a shorter passage. Linked to #197.
 
 ### Unused planning code removed
 Six early planners that finished features replaced, the retired verse of the day's data, and a few exports nothing used are gone. Old verse-of-the-day links still open Resources.

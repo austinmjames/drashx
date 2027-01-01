@@ -678,6 +678,9 @@ try{
    // Pasted citations (#156): counted before saving, repeats and unreadable entries are named, focus returns to the button.
    const paste=admin.getByRole("button",{name:"Paste citations",exact:true});await paste.click();const box=admin.getByRole("textbox",{name:/^BibTeX or RIS/}),entries="@book{a, title={Pasted "+width+"}, author={Martin Buber}, publisher={East}, year=1946, isbn={123}}\n@article{b, title={Study "+width+"}, author={Lee, Ann}, journal={Journal}, year=2001}\n@patent{c, title={Widget}}\n@comment{@book{d, title={Draft "+width+"}}}";
    await box.fill("just words");await admin.getByText("No citations found. Copy them as BibTeX or RIS.",{exact:true}).waitFor();assert.equal(await admin.getByRole("button",{name:"Add sources",exact:true}).getAttribute("aria-disabled"),"true");
+   // More than the list holds is said before saving, and nothing is cut.
+   await box.fill(Array.from({length:2001},(_,i)=>`@book{n${i}, title={Number ${i}}}`).join("\n"));await admin.getByText(/This list has room for [\d,]+ more sources?\. Paste fewer at a time\./).waitFor();assert.equal(await admin.getByRole("button",{name:"Add sources",exact:true}).getAttribute("aria-disabled"),"true");await fits(admin);
+   if(process.env.DRASHX_TOOLS_SHOTS)await admin.screenshot({path:process.env.DRASHX_TOOLS_SHOTS+"/room-"+width+".png"});
    await box.fill(entries);await admin.getByText("2 new sources.",{exact:true}).waitFor();await admin.getByText("Widget",{exact:true}).waitFor();await admin.getByText("Pasted "+width+": ISBN",{exact:true}).waitFor();await fits(admin);
    if(process.env.DRASHX_TOOLS_SHOTS)await admin.screenshot({path:process.env.DRASHX_TOOLS_SHOTS+"/paste-"+width+".png",fullPage:true});
    await admin.getByRole("button",{name:"Add 2 sources",exact:true}).click();await admin.getByRole("listitem").filter({hasText:"Pasted "+width}).waitFor();assert(await paste.evaluate(node=>node===document.activeElement),"focus returns to Paste citations");

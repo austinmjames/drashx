@@ -16,14 +16,14 @@ function Names({ items }: { items: readonly string[] }) {
 }
 
 /** Adds many sources at once from a reference manager. The text is read on this device; only the sources are saved. */
-export function PasteSources({ existing, pending, error, onChange, onCancel, onSave }: { existing: readonly CitationRecord[]; pending: boolean; error: string; onChange: () => void; onCancel: () => void; onSave: (records: CitationRecord[]) => void }) {
+export function PasteSources({ existing, room, pending, error, onChange, onCancel, onSave }: { existing: readonly CitationRecord[]; /** How many more the list holds. */ room: number; pending: boolean; error: string; onChange: () => void; onCancel: () => void; onSave: (records: CitationRecord[]) => void }) {
   const [text, setText] = useState(""), [problem, setProblem] = useState(""), read = useDeferredValue(text);
   const found = useMemo(() => {
     const pasted = readPastedCitations(read), seen = new Set(existing.map(item => item.id));
     const fresh = pasted.records.filter(item => !seen.has(item.id) && seen.add(item.id));
     return { ...pasted, fresh, repeated: pasted.records.length - fresh.length };
   }, [read, existing]);
-  const ready = read === text && found.fresh.length > 0;
+  const over = found.fresh.length > room, ready = read === text && found.fresh.length > 0 && !over;
   const summary = !read.trim() ? "" : !found.records.length && !found.skipped.length ? "No citations found. Copy them as BibTeX or RIS."
     : [count(found.fresh.length, "new source"), found.repeated && `${found.repeated.toLocaleString("en")} already in the list`].filter(Boolean).join(", ") + ".";
   const change = (value: string, trouble = "") => { setText(value); setProblem(trouble); onChange(); };
@@ -42,6 +42,7 @@ export function PasteSources({ existing, pending, error, onChange, onCancel, onS
     <p role="status" className="text-sm font-medium empty:hidden">{summary}</p>
     {found.skipped.length > 0 && <div className="grid gap-1 text-sm"><p>{count(found.skipped.length, "entry", "entries")} cannot be added. Use Add source for {found.skipped.length === 1 ? "it" : "these"}:</p><Names items={found.skipped} /></div>}
     {found.dropped.length > 0 && <div className="grid gap-1 text-sm"><p>These details are not valid and will be left out:</p><Names items={found.dropped.map(({ title, fields }) => `${title}: ${fields.map(field => names[field] ?? field).join(", ")}`)} /></div>}
+    {over && <StatusNotice tone="warning">{room > 0 ? `This list has room for ${count(room, "more source")}. Paste fewer at a time.` : "This list is full. Delete sources you no longer need first."}</StatusNotice>}
     {(problem || error) && <StatusNotice tone="error">{problem || error}</StatusNotice>}
     <div className="flex flex-wrap justify-end gap-2">
       <button type="button" className={actionButtonClass("quiet")} disabled={pending} onClick={onCancel}>Cancel</button>

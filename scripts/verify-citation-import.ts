@@ -45,10 +45,20 @@ const draft = "@book{private, title = {Do not import}}";
 for (const hidden of [`@comment{old draft ${draft}}`, `@Comment {a {b {c}} ${draft} \\} \\{ d}`, `@comment{5" wide, it's ${draft}}`, `@comment(see (old) (x) ${draft})`, `@comment{${draft}\n${draft}}`, `@comment{}`,
   `@preamble{"text ${draft}"}`, `@preamble{"a } b" # {${draft}} # macro}`, `@preamble("a ) b ${draft}")`, `@preamble{old draft ${draft}}`, `@preamble{"say {"}hi{"} \\" ${draft}"}`])
   assert.deepEqual(titles(hidden + ok), [["Visible"], []], hidden);
+// Quoted text may hold the closing sign. An entry on a line of its own there is not read, and that is said.
+for (const hidden of [`@comment("text ) ${draft}")`, `@comment{"text } ${draft}"}`, `@comment{a "say \\" } ${draft}" b}`, `@comment{"x {"} } ${draft}", "}"}`, `@preamble{old "text } ${draft}"}`, `@preamble(old "text ) ${draft}" )`, `@comment{5" } `, `% ${draft}`, `  %${draft} ${draft}`, `% @book{private,\n% title = {Do not import}\n% }`, `% @comment{`])
+  for (const line of ["\n", "\r\n"]) assert.deepEqual(titles((hidden + ok).replaceAll("\n", line)), [["Visible"], []], hidden);
+assert.deepEqual(titles(`@comment{say "hi}\n@book{a, title = "Seen"}${ok}`), [["Seen", "Visible"], []]);
+assert.deepEqual(titles(`@comment{"text }\n${draft}"}${ok}`), [["Visible"], ["Entries between quotation marks in an @comment"]]);
+// What comes first decides the format, so a RIS record inside BibTeX is not read, and BibTeX inside RIS is not either.
+const record = "TY  - BOOK\nTI  - Do not import\nER  -\n";
+for (const hidden of [`@comment{\n${record}}`, `@preamble{"\n${record}"}`]) assert.deepEqual(titles(hidden + ok), [["Visible"], []], hidden);
+assert.deepEqual(titles(`@book{a, title = {Seen}, abstract = {\n${record}}}`), [["Seen"], []]);
+for (const before of ["", "From me@example (today)\n", `% ${draft}\n`]) assert.deepEqual(titles(`${before}TY  - BOOK\nTI  - Seen\nN2  - ${draft}\nER  -`), [["Seen"], []], before);
 // One that never closes could hold anything after it, so it is named and the rest is left alone.
 for (const type of ["comment", "preamble"]) assert.deepEqual(titles(`@book{a, title = {Before}}\n@${type}{old {draft ${draft}${ok}`), [["Before"], [`Everything after an @${type} that never closes`]]);
 // Damaged or hostile text ends quickly.
 const begun = Date.now();
-for (const text of ["@comment{".repeat(100_000), "@preamble{".repeat(100_000), "@comment{}".repeat(90_000), "@preamble{\"".repeat(90_000), "@book{a,".repeat(100_000), "{".repeat(900_000), "@book{a, title={" + "\\'".repeat(400_000), "@book{a, author={" + "a ".repeat(400_000) + "}, title={t}}", "TY  - BOOK\n" + "AU  - a\n".repeat(100_000)]) read(text);
+for (const text of ["@comment{".repeat(100_000), "@preamble{".repeat(100_000), "@comment{}".repeat(90_000), "@preamble{\"".repeat(90_000), "@comment{\"}".repeat(80_000), "@comment{ \"}\n".repeat(70_000), "@preamble{x \"}".repeat(60_000), "%@book{a}".repeat(90_000), "\n".repeat(900_000) + "@book{", "@book{a,".repeat(100_000), "{".repeat(900_000), "@book{a, title={" + "\\'".repeat(400_000), "@book{a, author={" + "a ".repeat(400_000) + "}, title={t}}", "TY  - BOOK\n" + "AU  - a\n".repeat(100_000)]) read(text);
 assert(Date.now() - begun < 8000, "large input stays quick");
 console.log("Pasted citations verified.");

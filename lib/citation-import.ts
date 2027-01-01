@@ -55,12 +55,18 @@ function bibName(raw: string): string {
 }
 const bibNames = (text = "") => splitOutside(text, /\s+and\s+/iuy).filter(name => name.trim() && name.trim().toLowerCase() !== "others").map(bibName);
 
-/** Where a comment ends, past the braces inside it. Nothing in a comment is an entry. Returns -1 when it never closes. */
-function commentEnd(text: string, from: number, close: string): number {
-  let braces = 0, rounds = 0;
+/** Where a comment ends, past the braces inside it, and past quoted text when `quotes` is set. Returns -1 when it never closes.
+ * A quotation opens after a space or sign and closes before one, so the mark in 5" wide is neither. */
+function commentEnd(text: string, from: number, close: string, quotes = false): number {
+  let braces = 0, rounds = 0, quoted = -1;
   for (let i = from; i < text.length; i++) {
     const c = text[i];
     if (c === "\\") i++;
+    else if (quoted >= 0) {
+      if (c === "{") quoted++; else if (c === "}" && quoted) quoted--;
+      else if (c === '"' && !quoted && /^[\s,#})]?$/u.test(text[i + 1] ?? "")) quoted = -1;
+    }
+    else if (quotes && c === '"' && /[\s,#{(]/u.test(text[i - 1])) quoted = 0;
     else if (!braces && !rounds && c === close) return i + 1;
     else if (c === "{") braces++;
     else if (c === "}") { if (braces) braces--; }
@@ -68,22 +74,55 @@ function commentEnd(text: string, from: number, close: string): number {
   }
   return -1;
 }
+/** For places asked about in order: where the line ends if it starts with %, which many programs write for a comment, else 0. */
+function commentedLines(text: string): (at: number) => number {
+  let end = -1, commented = false;
+  return at => {
+    while (end < at) { const from = end + 1, next = text.indexOf("\n", from), sign = /[ \t]*%/uy; sign.lastIndex = from; commented = sign.test(text); end = next < 0 ? text.length : next; }
+    return commented ? end : 0;
+  };
+}
+/** Which format the text is in, by what comes first. A BibTeX comment or abstract can hold a whole RIS record. */
+function isRis(text: string): boolean {
+  const ris = text.search(/^[^\S\n]*TY {1,2}-/mu), commented = commentedLines(text);
+  if (ris < 0) return false;
+  for (const { index } of text.slice(0, ris).matchAll(/(?<![\w.+-])@\s*[A-Za-z]+\s*[{(]/gu)) if (!commented(index)) return false;
+  return true;
+}
 type BibEntry = { type: string; key: string; fields: Partial<Record<string, string>>; broken?: true };
 const BROKEN_LIMIT = 20;
+/** How far quoted comments may be searched in all. Text that needs more is damaged. */
+const QUOTE_SEARCH = 20_000_000;
 function bibEntries(text: string): BibEntry[] {
   const entries: BibEntry[] = [], macros = names<string>();
   const start = /@\s*([A-Za-z]+)\s*([{(])/gu;
-  let broken = 0;
+  let broken = 0, search = QUOTE_SEARCH;
+  const never = (type: string) => entries.push({ type, key: `Everything after an @${type} that never closes`, fields: {}, broken: true });
+  /** Passes over a comment. BibTeX ends it at the first closing brace, other programs at the end of its quoted text: the later one counts, so nothing in it is read. */
+  const pass = (type: string, from: number, close: string): boolean => {
+    const plain = commentEnd(text, from, close);
+    let end = plain;
+    if (text.slice(from, plain < 0 ? undefined : plain).includes('"')) {
+      if (search < 0) end = -1;
+      else { const later = commentEnd(text, from, close, true); search -= (later < 0 ? text.length : later) - from; end = Math.max(plain, later); }
+    }
+    if (end < 0) { never(type); return false; }
+    // A quotation left open may have taken in a real entry, so one on a line of its own is mentioned.
+    if (plain >= 0 && /\n[ \t]*@\s*[A-Za-z]+\s*[{(]/u.test(text.slice(plain, end))) entries.push({ type, key: `Entries between quotation marks in an @${type}`, fields: {}, broken: true });
+    start.lastIndex = end;
+    return true;
+  };
+  const commented = commentedLines(text);
   for (let match; (match = start.exec(text));) {
+    const line = commented(match.index);
+    if (line) { start.lastIndex = line; continue; }
     const type = match[1].toLowerCase(), close = match[2] === "{" ? "}" : ")";
     let at = start.lastIndex, unclosed = false;
     const after = at;
     if (type === "comment") {
-      const end = commentEnd(text, at, close);
-      // What follows may still be part of the comment, so none of it is read, and the comment is named as unreadable.
-      if (end < 0) { entries.push({ type, key: `Everything after an @${type} that never closes`, fields: {}, broken: true }); break; }
-      start.lastIndex = end;
-      continue;
+      // After one that never closes anything may still be part of it, so none of it is read.
+      if (pass(type, at, close)) continue;
+      break;
     }
     const space = () => { while (/[\s,]/u.test(text[at] ?? "")) at++; };
     const value = (): string => {
@@ -115,10 +154,9 @@ function bibEntries(text: string): BibEntry[] {
       value();
       while (/\s/u.test(text[at] ?? "")) at++;
       // Not written as a preamble should be: pass over it as if it were a comment.
-      const end = !unclosed && text[at] === close ? at + 1 : commentEnd(text, after, close);
-      if (end < 0) { entries.push({ type, key: `Everything after an @${type} that never closes`, fields: {}, broken: true }); break; }
-      start.lastIndex = end;
-      continue;
+      if (!unclosed && text[at] === close) { start.lastIndex = at + 1; continue; }
+      if (pass(type, after, close)) continue;
+      break;
     }
     const fields = names<string>();
     let key = "";
@@ -201,8 +239,8 @@ const KEPT: Record<CitationKind, readonly string[]> = {
   web: ["url", "accessed", "siteName"],
 };
 export function readPastedCitations(input: string): PastedCitations {
-  const text = input.slice(0, PASTE_LIMIT).replace(/^\ufeff/u, ""), result: PastedCitations = { records: [], skipped: [], dropped: [] };
-  const drafts = /^\s*TY {1,2}-/mu.test(text) ? risEntries(text) : bibEntries(text).map(fromBib);
+  const text = input.slice(0, PASTE_LIMIT).replace(/^\ufeff/u, "").replace(/\r\n?/gu, "\n"), result: PastedCitations = { records: [], skipped: [], dropped: [] };
+  const drafts = isRis(text) ? risEntries(text) : bibEntries(text).map(fromBib);
   for (const { label, kind, fields } of drafts) {
     if (!kind) { result.skipped.push(label); continue; }
     const raw: Record<string, unknown> = { kind, ...Object.fromEntries(["title", "authors", "year", ...KEPT[kind]].map(name => [name, fields[name]])) };

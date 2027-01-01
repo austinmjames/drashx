@@ -15,7 +15,7 @@ import { StatusNotice } from "@/app/components/status-notice";
 import { citationSearchKey } from "@/lib/citation-picker";
 import { CITATION_LIMITS, heldSourceNames, missingCitationFields, NEWER_SOURCES_OFFERED, type CitationKind, type CitationRecord } from "@/lib/citation-records";
 import { GLOSSARY_NOTE_LIMIT, splitTags, type GlossaryEntry } from "@/lib/glossary-entries";
-import { languageName, normalizeDocument, TERM_LANGUAGES, textDirection, type DocumentBodies, type ProjectDocument } from "@/lib/project-tools";
+import { DOCUMENT_ITEM_LIMIT, languageName, normalizeDocument, TERM_LANGUAGES, textDirection, type DocumentBodies, type ProjectDocument } from "@/lib/project-tools";
 import { bibliographyHtml, formatSources, noteHtml, stylesOffered, type CitationStyle } from "@/lib/source-formatting";
 import type { StyleGuideEntry } from "@/lib/style-guide-entries";
 import { saveDocument } from "./actions";
@@ -189,7 +189,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
       </div>}
     </div>
     {editing?.index === null && form}
-    {pasting && <PasteSources existing={saved.body as CitationRecord[]} pending={pending} error={error} onChange={() => setError("")} onCancel={() => { setPasting(false); setError(""); }} onSave={records => void add(records)} />}
+    {pasting && <PasteSources existing={saved.body as CitationRecord[]} room={DOCUMENT_ITEM_LIMIT.sources - saved.body.length - (initial.held?.length ?? 0)} pending={pending} error={error} onChange={() => setError("")} onCancel={() => { setPasting(false); setError(""); }} onSave={records => void add(records)} />}
     {!editing && !pasting && error && <StatusNotice tone="error">{error}</StatusNotice>}
     {initial.held && <StatusNotice tone="warning">{initial.held.length === 1 ? "One source can’t be shown here. It is kept exactly as it was saved:" : `${initial.held.length} sources can’t be shown here. They are kept exactly as they were saved:`} {heldSourceNames(initial.held).slice(0, 5).map((name, i) => <Fragment key={i}>{i > 0 && "; "}<bdi>{name}</bdi></Fragment>)}{initial.held.length > 5 && `; and ${initial.held.length - 5} more`}</StatusNotice>}
     {saved.body.length > (kind === "glossary" ? 1 : 8) && <SearchField live label={words.search} value={query} onChange={event => setQuery(event.target.value)} />}
