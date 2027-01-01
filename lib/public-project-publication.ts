@@ -2,7 +2,6 @@ import {decodeScopeSnapshot,type ScopeSnapshot} from "./project-public-scope";
 import {projectSupportUrl} from "./project-support";
 import { parseProjectBadge,type ProjectBadgeStyle } from "./project-badge";
 export const publicProjectIdPattern=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
-export const privateProjectPreviewPath="/published-projects/private";
 export function publicProjectPath(id:string){return publicProjectIdPattern.test(id)?"/published-projects/"+id:null;}
 export type ProjectPublicProgress={verses:number;commentary:number;articles:number};
 export type PublishedProject={publicId:string;title:string;about:string;badge:ProjectBadgeStyle|null;startDate:string|null;collaboratorCount:number|null;progress:ProjectPublicProgress|null;showPublicWorks:boolean;supportUrl?:string;scopeSummary?:ScopeSnapshot};
