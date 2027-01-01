@@ -81,8 +81,8 @@ async function main() {
     assert(!JSON.stringify(found.article.document).includes("PRIVATE"), name); assert.deepEqual(found.tables, tables, name);
     assert.equal(found.article.footnotes, 0, name); assert.deepEqual(found.notes, ["Tracked changes were accepted."], name);
   }
-  const noted = await open(file(p(r("text") + '<w:r><w:endnoteReference w:id="5"/></w:r>'), [{ path: "word/endnotes.xml", data: `<w:endnotes ${ns}><w:endnote w:id="5">${tbl(row(`<w:tc>${nested}${p(r("seen"))}</w:tc>`))}</w:endnote></w:endnotes>` }]));
-  const ending = JSON.stringify(noted.blocks); assert(ending.includes("seen") && ending.includes("kept") && !ending.includes("PRIVATE"), ending); assert.deepEqual(noted.notes, ["Tracked changes were accepted."]);
+  const endnoted = await open(file(p(r("text") + '<w:r><w:endnoteReference w:id="5"/></w:r>'), [{ path: "word/endnotes.xml", data: `<w:endnotes ${ns}><w:endnote w:id="5">${tbl(row(`<w:tc>${nested}${p(r("seen"))}</w:tc>`))}</w:endnote></w:endnotes>` }]));
+  const ending = JSON.stringify(endnoted.blocks); assert(ending.includes("seen") && ending.includes("kept") && !ending.includes("PRIVATE"), ending); assert.deepEqual(endnoted.notes, ["Tracked changes were accepted."]);
   const nine = Array.from({ length: 9 }, (_, i) => cell(String(i))).join("");
   const wide = await read(tbl(row(nine)));
   assert.deepEqual([wide.types.length, wide.notes], [9, ["1 table has more than 8 columns and became plain paragraphs, one for each cell paragraph."]]);
