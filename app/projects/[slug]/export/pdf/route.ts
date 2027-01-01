@@ -21,6 +21,8 @@ import { composeProjectWord } from "@/lib/word-export";
 import { ExchangeWriteError, writeScriptureExchange } from "@/lib/scripture-exchange";
 import { writeZip } from "@/lib/zip-writer";
 import { composeProjectPdf, ExportCapacityError, type PageFinding } from "@/lib/project-export-pdf";
+import { freePdfOptions, pdfAllowanceText, withFreePdfCredit } from "@/lib/pdf-export-limit";
+import { countedPdfExport, loadPdfAllowance, PdfBuildsBusy, PdfLimitReached } from "@/lib/pdf-export-limit-server";
 
 export const maxDuration = 60;
 
@@ -37,7 +39,7 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
   let body: {intent?: unknown; options?: unknown};
   try {
     body = await readSmallJson(request,96000) as typeof body;
-    if (!body || typeof body !== "object" || !["save","preview","outline","docx","epub","usfm","usx"].includes(String(body.intent))) throw new Error();
+    if (!body || typeof body !== "object" || !["save","preview","pdf","outline","docx","epub","usfm","usx"].includes(String(body.intent))) throw new Error();
   } catch (error) {
     if (error instanceof RequestBodyTooLarge) return reply({error:"Export settings are too large."},413);
     return reply({error:"Choose valid export settings."},400);
@@ -99,6 +101,9 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
     const resolved=resolveCurrentCredits(options,catalog,true);
     if(typeof resolved==="string")return reply({error:resolved},409);
     options=resolved;
+    // #806: null unless the Free limit is switched on and applies here. Word, EPUB, USFM and USX are never limited.
+    const allowance = ["preview","pdf","outline"].includes(String(body.intent)) ? await loadPdfAllowance(access.supabase,access.project.id) : null;
+    if (allowance) options = freePdfOptions(options);
     // An e-reader page is never turned on its side.
     if(body.intent==="epub"&&options.researchMapSize==="sideways")options={...options,researchMapSize:"page"};
     const naming = options.bookNaming ?? await defaultNaming();
@@ -141,28 +146,34 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
     }
     const printed = sectionsForPrint(project,options), listed = bibliographyNotice(printed,options,sources);
     if (listed) project.notices.push(listed);
-    const result = await composeProjectPdf(withBookApparatus(printed,options,sources),options,true);
-    if(project.researchAppendices?.length&&!await researchAppendicesUnchanged(access.supabase,access.project.id,project.researchAppendices))return reply({error:"A selected research artifact changed during preview. Build the preview again."},409);
-    const placeOf = (finding: PageFinding) => pagePlace(finding, project, context);
-    const overflow = overflowProblem(result.findings, placeOf);
-    if (overflow) throw overflow;
-    const warnings = [...advice.warnings, ...contentWarnings, ...pageNotices(result.findings, placeOf)];
-    if (!result.pdf) return reply({pageCount:result.pageCount,warning:result.warning,notices:project.notices,warnings});
-    if (result.pdf.byteLength > 4_250_000) return reply({error:"The PDF is too large for one download. Export a smaller range.",pageCount:result.pageCount},413);
-    return new Response(new Uint8Array(result.pdf),{headers:{
-      ...privateHeaders, "Content-Type":"application/pdf", "Content-Disposition":`inline; filename="${file}-${result.warning ? "print" : "kdp"}.pdf"`,
-      "X-DrashX-Pages":String(result.pageCount),
-      ...(result.warning ? {"X-DrashX-KDP-Warning":encodeURIComponent(result.warning)} : {}),
-      "X-DrashX-Export-Notices":encodeURIComponent(JSON.stringify(project.notices)),
-      "X-DrashX-Export-Warnings":encodeNotices(warnings),
-    }});
+    const sections = withBookApparatus(allowance ? withFreePdfCredit(printed) : printed,options,sources);
+    const finished = async (marked: boolean) => {
+      const result = await composeProjectPdf(sections,options,true,marked);
+      if(project.researchAppendices?.length&&!await researchAppendicesUnchanged(access.supabase,access.project.id,project.researchAppendices))return reply({error:"A selected research artifact changed during preview. Build the preview again."},409);
+      const placeOf = (finding: PageFinding) => pagePlace(finding, project, context);
+      const overflow = overflowProblem(result.findings, placeOf);
+      if (overflow) throw overflow;
+      const warnings = [...advice.warnings, ...contentWarnings, ...pageNotices(result.findings, placeOf)];
+      if (!result.pdf) return reply({pageCount:result.pageCount,warning:result.warning,notices:project.notices,warnings});
+      if (result.pdf.byteLength > 4_250_000) return reply({error:"The PDF is too large for one download. Export a smaller range.",pageCount:result.pageCount},413);
+      return new Response(new Uint8Array(result.pdf),{headers:{
+        ...privateHeaders, "Content-Type":"application/pdf", "Content-Disposition":`inline; filename="${file}-${result.warning ? "print" : "kdp"}.pdf"`,
+        "X-DrashX-Pages":String(result.pageCount),
+        ...(result.warning ? {"X-DrashX-KDP-Warning":encodeURIComponent(result.warning)} : {}),
+        "X-DrashX-Export-Notices":encodeURIComponent(JSON.stringify(project.notices)),
+        "X-DrashX-Export-Warnings":encodeNotices(warnings),
+      }});
+    };
+    // A Free preview is marked and never counted. The finished file counts once it is ready to send.
+    return allowance && body.intent === "pdf" ? await countedPdfExport(access.supabase,access.project.id,sections,options,()=>finished(false)) : await finished(!!allowance);
   } catch(error) {
     if (error instanceof ExchangeWriteError) return reply({error:error.message},422);
     if (error instanceof ExportProblem) {
       const places = error.details.places?.map(place => ({...place,...(place.href && !place.href.startsWith("/") ? {href:`/projects/${encodeURIComponent(slug)}/${place.href}`} : {})}));
       return reply({error:error.message,...problemPlaces(places),...(error.details.unavailable ? {unavailable:error.details.unavailable} : {})},error.details.status ?? 422);
     }
-    if (error instanceof ExportCapacityError) return reply({error:error.message},429);
+    if (error instanceof PdfLimitReached) return reply({error:pdfAllowanceText(error.allowance),allowance:error.allowance},403);
+    if (error instanceof ExportCapacityError || error instanceof PdfBuildsBusy) return reply({error:error.message},429);
     if (error instanceof Error && /^(?:A book page reference|A selected book page)/.test(error.message)) return reply({error:error.message},422);
     return reply({error:"The export could not be built. Try a smaller range or try again later."},500);
   }

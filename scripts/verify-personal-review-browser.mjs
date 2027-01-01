@@ -44,6 +44,7 @@ const singleUseFixture=process.env.DRASHX_SINGLE_USE_INVITE_FIXTURE==="1";
 const singleUseDisabledFixture=process.env.DRASHX_SINGLE_USE_INVITE_DISABLED_FIXTURE==="1";
 const singleUseLegacyFixture=process.env.DRASHX_SINGLE_USE_INVITE_LEGACY_FIXTURE==="1";
 const projectBioFixture=process.env.DRASHX_PROJECT_BIO_FIXTURE==="1";
+const featureCounts=[];
 let failPromptAnswer=false;const promptAnswers=[];
 const profilePromptFixture=process.env.DRASHX_PROFILE_PROMPT_FIXTURE==="1";
 const profileSectionsFixture=process.env.DRASHX_PROFILE_SECTIONS_FIXTURE==="1"||profilePromptFixture;
@@ -309,6 +310,7 @@ const api=createServer(async(req,res)=>{
   if(oldThreadSchema&&name==="commentaries"&&url.searchParams.get("select")?.includes("reply_to_id"))return send({code:"42703",message:"thread column unavailable"},400);
   if(oldSchema&&name==="commentaries"&&url.searchParams.get("select")?.includes("mention_targets"))return send({code:"42703",message:"mention column unavailable"},400);
   const chunks=[];for await(const chunk of req)chunks.push(chunk);const info=chunks.length?JSON.parse(Buffer.concat(chunks)):{};
+  if(name==="count_feature_use"){featureCounts.push(info.p_area);return send(null);}
   if(socialFixture&&name==="token"&&url.searchParams.get("grant_type")==="pkce"){
    const entry=socialCodes.get(info.auth_code);if(!entry||entry.used||typeof info.code_verifier!=="string"||createHash("sha256").update(info.code_verifier).digest("base64url")!==entry.challenge)return send({code:"bad_code_verifier",message:"Fixture PKCE refused"},400);
    entry.used=true;socialExchanges++;
@@ -420,6 +422,9 @@ const api=createServer(async(req,res)=>{
 
     if(name==="my_work_publications")return portfolioFixture?(await first("select public.my_work_publications() data")).data:[];
     if(name==="withdraw_work_publication")return (await first("select public.withdraw_work_publication($1,$2) data",[info.p_public_id,info.p_revision])).data;
+    if(["work_like_state","set_work_like","my_work_like_preferences","set_my_work_like_preferences","profile_like_total"].includes(name)){if(!portfolioFixture)return null;
+     const args=name==="work_like_state"?[info.p_public_id]:name==="set_work_like"?[info.p_public_id,info.p_liked]:name==="set_my_work_like_preferences"?[info.p_works,info.p_profile]:name==="profile_like_total"?[info.p_handle]:[];
+     const value=(await first(`select public.${name}(${args.map((_,i)=>"$"+(i+1)).join(",")}) data`,args)).data;return name==="profile_like_total"&&value!==null?Number(value):value;}
     if(name==="read_published_work")return portfolioFixture?(await first("select public.read_published_work($1) data",[info.p_public_id])).data:null;
     if(name==="read_public_profile")return (await first("select public.read_public_profile($1) data",[info.p_handle])).data;
     if(name==="resolve_public_username_alias")return (await first("select public.resolve_public_username_alias($1) data",[info.p_handle])).data;
@@ -1181,7 +1186,36 @@ try{
   const privateNote=await q("insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,title,body) values($1,$2,$3,19,'note','PRIVATE ONLY NOTE','Private body') returning id",[project.id,verse.id,owner]);
   const linkState=(await serial(()=>actor(owner,()=>first("select public.my_link_share($1,'commentary',$2) data",[project.id,privateNote[0].id])))).data;
   const unlisted=(await serial(()=>actor(owner,()=>first("select public.submit_link_share($1,'commentary',$2,0,$3,null,null,null,true) data",[project.id,privateNote[0].id,linkState.source_hash])))).data;assert(unlisted);
-  for(const width of (process.env.DRASHX_PORTFOLIO_WIDTH?[Number(process.env.DRASHX_PORTFOLIO_WIDTH)]:[320,390,1280])){
+  // #271: likes on these works. The whole flow, from both sides.
+  if(process.env.DRASHX_WORK_LIKES_ONLY==="1"){
+   const like=p=>p.getByRole("button",{name:/^Like/}),saved=()=>serial(()=>first("select count(*)::int n from private.work_likes where work_id=$1",[articleId]));
+   {const c=await make(viewer,390),p=await c.newPage();await p.goto(base+"/published-works/"+articleId);await p.getByRole("button",{name:"Share article"}).waitFor();await p.waitForTimeout(800);assert.equal(await like(p).count(),0,"off: no heart");await p.close();await c.close();}
+   await serial(()=>q("update private.work_like_controls set enabled=true"));
+   for(const [width,colorScheme] of [[320,"dark"],[390,"light"],[768,"light"],[1280,"dark"]]){
+    await serial(()=>q("delete from private.work_like_preferences"));
+    const c=await make(owner,width),p=await c.newPage(),r=await make(viewer,width),v=await r.newPage(),guest=await make(null,width),g=await guest.newPage();
+    for(const page of [p,v,g]){page.setDefaultTimeout(20000);await page.emulateMedia({colorScheme});}
+    await v.goto(base+"/published-works/"+articleId);await like(v).waitFor();assert.equal(await like(v).getAttribute("aria-label"),"Like");assert.equal(await like(v).getAttribute("aria-pressed"),"false");
+    const box=await like(v).boundingBox();assert(box.width>=44&&box.height>=44);await v.waitForTimeout(600);await like(v).focus();await v.keyboard.press("Enter");await like(v).and(v.locator('[aria-pressed="true"]')).waitFor();
+    for(let i=0;i<40&&(await saved()).n!==1;i++)await v.waitForTimeout(100);assert.equal((await saved()).n,1);assert(await like(v).evaluate(el=>el===document.activeElement));
+    await p.goto(base+"/published-works/"+articleId);await p.getByText("1 like",{exact:true}).waitFor();assert.equal(await like(p).count(),0,"no heart on your own work");
+    await g.goto(base+"/published-works/"+articleId);assert.match(await g.getByRole("link",{name:"Sign in to like",exact:true}).getAttribute("href"),/^\/login\?next=%2Fpublished-works%2F/);
+    await p.goto(base+"/profile/publications");const panel=p.getByRole("region",{name:"Likes",exact:true});await panel.waitFor();await p.waitForTimeout(600);
+    for(const [name,key] of [["Show likes on works under my name","show_on_works"],["Show total on my profile","show_on_profile"]]){await panel.getByRole("switch",{name}).click();for(let i=0;i<40&&!(await serial(()=>first(`select ${key} shown from private.work_like_preferences where user_id=$1`,[owner])))?.shown;i++)await p.waitForTimeout(100);}
+    if(process.env.DRASHX_SHOTS)await panel.screenshot({path:`${process.env.DRASHX_SHOTS}/likes-settings-${width}.png`});
+    await p.reload();await panel.waitFor();for(const name of ["Show likes on works under my name","Show total on my profile"])assert(await panel.getByRole("switch",{name}).isChecked());
+    await g.reload();await g.getByRole("link",{name:"Sign in to like, 1 like",exact:true}).waitFor();await g.goto(base+"/people/"+handle);await g.getByText("Like",{exact:true}).waitFor();
+    assert(!(await g.content()).includes(viewer),"nobody learns who liked it");
+    await v.reload();await like(v).waitFor();await v.waitForTimeout(500);assert.equal(await like(v).getAttribute("aria-label"),"Like, 1 like");assert(await v.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    if(process.env.DRASHX_SHOTS){await like(v).scrollIntoViewIfNeeded();await v.screenshot({path:`${process.env.DRASHX_SHOTS}/likes-${width}.png`});}
+    await like(v).click();await v.getByRole("button",{name:"Like, 0 likes",exact:true}).waitFor();for(let i=0;i<40&&(await saved()).n!==0;i++)await v.waitForTimeout(100);assert.equal((await saved()).n,0);
+    // The day's limit and a failed save both put the heart back as it was.
+    await serial(()=>q("update private.work_like_days set used=30"));await like(v).click();await v.getByText("You can like 30 works a day.").waitFor();assert.equal(await like(v).getAttribute("aria-pressed"),"false");
+    await r.setOffline(true);await like(v).click();await v.getByText("Like not saved. Try again.").waitFor();assert.equal(await like(v).getAttribute("aria-pressed"),"false");await r.setOffline(false);
+    await serial(()=>q("update private.work_like_days set used=0"));
+    await c.close();await r.close();await guest.close();console.log(width,colorScheme,"likes: reader, author, signed out, switches, limit, offline PASS");
+   }
+  }else for(const width of (process.env.DRASHX_PORTFOLIO_WIDTH?[Number(process.env.DRASHX_PORTFOLIO_WIDTH)]:[320,390,1280])){
    const c=await make(owner,width),p=await c.newPage();p.setDefaultTimeout(20000);
    const guest=await make(null,width),g=await guest.newPage();g.setDefaultTimeout(20000);
    if(width===390){await p.goto(base+"/profile");await p.getByRole("link",{name:"Published works",exact:true}).click();}else await p.goto(base+"/profile/publications");
@@ -1398,7 +1432,7 @@ try{
     const extracted=spawnSync("pdftotext",["-","-"],{input:bytes,encoding:"utf8"});assert.equal(extracted.status,0);assert.match(extracted.stdout,/My private Arabic translation/);assert.match(extracted.stdout,/No project translation saved/);assert.match(extracted.stdout,/Synthetic Arabic attribution/);assert.match(extracted.stdout,/\p{Script=Arabic}/u);
     const fonts=spawnSync("pdffonts",["-"],{input:bytes,encoding:"utf8"});assert.equal(fonts.status,0);assert.match(fonts.stdout,/NotoNaskhArabic/i);
     await serial(()=>q("update private.publication_credit_controls set enabled=true"));
-    const reviewCredits=await ctx.request.get(base+"/projects/original-translation-fixture/sections/export?work="+arabicWork.id);
+    const reviewCredits=await ctx.request.post(base+"/projects/original-translation-fixture/sections/export?work="+arabicWork.id);
     assert.equal(reviewCredits.status(),409);assert.match((await reviewCredits.json()).error,/Review and save credits/);
     await serial(()=>q("update private.publication_credit_controls set enabled=false"));
     await serial(()=>q("update private.section_translation_controls set enabled=false"));
@@ -1407,8 +1441,18 @@ try{
     await page.getByRole("button",{name:"Export section (PDF)",exact:true}).waitFor();
     const other=await make(viewer,1280),outside=await other.newPage();await outside.goto(base+"/projects/original-translation-fixture/sections/qa-arabic-work/first");
     assert(!((await outside.locator("body").innerText()).includes("My private Arabic translation")));
-    const forbidden=await other.request.get(base+"/projects/original-translation-fixture/sections/export?work="+arabicWork.id);assert.notEqual(forbidden.status(),200);
+    const forbidden=await other.request.post(base+"/projects/original-translation-fixture/sections/export?work="+arabicWork.id);assert.notEqual(forbidden.status(),200);
     await other.close();await ctx.close();
+    // #812: needs a server with VERCEL_ENV=production and DRASHX_FEATURE_USE_KEY. Section works count like chapters; lists of sections do not.
+    if(process.env.DRASHX_FEATURE_USE_KEY){
+     const reader=await browser.newContext({userAgent:"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36",viewport:{width:1280,height:860}});
+     await reader.addCookies([{name:"sb-127-auth-token",value:session(owner),url:base},{name:"dx_analytics",value:`${process.env.DRASHX_NOTICE_VERSION}.basic.${Date.now()-1000}`,url:base}]);
+     const view=await reader.newPage(),project="/projects/original-translation-fixture";
+     for(const [path,area] of [[project+"/export","export"],[project+"/export?mode=verses","export"],[project+"/sections/qa-arabic-work/first","editor"],[project+"/sections/qa-arabic-work",null],["/read/sections/qa-arabic-work/first","reader"],["/read/sections/qa-arabic-work",null],["/projects/no-such-project/export",null]]){
+      featureCounts.length=0;await view.goto(base+path);await view.waitForTimeout(1500);assert.deepEqual(featureCounts,area?[area]:[],path);
+     }
+     await reader.close();console.log("Section works: export, editor and reader each count once per opening, lists and missing projects do not PASS");
+    }
     console.log("Real SQL project creation/start, private translation save, correct Arabic PDF glyphs/coverage/attribution, outsider denial PASS");
   }
  }else if(comparisonFixture){

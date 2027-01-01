@@ -19,14 +19,16 @@ for(const modeled of [false,true]){
   if(modeled)await db.exec("alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;");
   for(const f of files.slice(0,index))await db.exec(await readFile("supabase/migrations/"+f,"utf8"));
   const before=await audit(db);
-  if(!modeled){normal=before;await db.exec(fixture);}else{
+  // The historical migration predates several currently reviewed endpoints.
+  // Compare its exact explicit vs hosted-default catalogs here; use the latest
+  // allowlist only after ALL migrations have been applied.
+  if(!modeled){normal=before;}else{
    assert.deepEqual(before.filter(row=>row.service&&!normal.find(ref=>ref.signature===row.signature)?.service).map(row=>row.signature).sort(),changed);
-   await expectRejected(db,"Unexpected SECURITY DEFINER service grants");
   }
   await db.exec(await readFile("supabase/migrations/"+migration,"utf8"));
-  const after=await audit(db);assert.deepEqual(after,normal,"Every role and fixed path must equal the explicit normal baseline");await db.exec(fixture);
+  const after=await audit(db);assert.deepEqual(after,normal,"Every role and fixed path must equal the explicit normal baseline");
   for(const f of files.slice(index+1))await db.exec(await readFile("supabase/migrations/"+f,"utf8"));
-  if(index+1<files.length)await db.exec(fixture);
+  await db.exec(fixture);
   for(const [mutation,revert,expected] of [
    ["grant execute on function public.accept_my_invites() to public","revoke execute on function public.accept_my_invites() from public","SECURITY DEFINER PUBLIC EXECUTE"],
    ["grant execute on function public.seed_project_book(bigint,bigint) to anon","revoke execute on function public.seed_project_book(bigint,bigint) from anon","Unexpected SECURITY DEFINER anon grants"],
@@ -34,7 +36,8 @@ for(const modeled of [false,true]){
    ["alter function public.accept_my_invites() set search_path=public,pg_temp","alter function public.accept_my_invites() set search_path=''","SECURITY DEFINER search path not fixed"],
    ["revoke execute on function public.search_public_profiles(text) from anon","grant execute on function public.search_public_profiles(text) to anon","Unexpected SECURITY DEFINER anon grants"],
    ["grant execute on function private.reserve_public_metrics_attempt() to service_role","revoke execute on function private.reserve_public_metrics_attempt() from service_role","Unexpected SECURITY DEFINER service grants"],
+   ["grant execute on function public.save_my_text_ranking(bigint,text,text,text[],bigint) to service_role","revoke execute on function public.save_my_text_ranking(bigint,text,text,text[],bigint) from service_role","Unexpected SECURITY DEFINER service grants"],
   ]){await db.exec(mutation);await expectRejected(db,expected);await db.exec(revert);}
-  await db.exec(fixture);console.log(modeled?"Modeled default grants":"Explicit normal grants",after.length,"definer functions, fixed paths, exact role grants, dedicated auth/metrics, six mutation checks PASS");
+  await db.exec(fixture);console.log(modeled?"Modeled default grants":"Explicit normal grants",after.length,"definer functions, fixed paths, exact role grants, dedicated auth/metrics, seven mutation checks PASS");
  }finally{await db.close();}
 }

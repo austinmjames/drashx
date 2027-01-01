@@ -13,6 +13,8 @@ export type PrintStudySpreadRow = { left: PrintBlock; right: PrintBlock; comment
 export type PrintFacingRow = { left?: PrintBlock; right?: PrintBlock; verse?: string };
 export type PrintSection = {
   title: string; folio: "none" | "roman" | "arabic"; startOnRecto: boolean; chapter?: number; blocks: PrintBlock[]; mark?: string;
+  /** Which opening page this is, so a credit can name its page instead of guessing by position. */
+  opening?: "title" | "copyright";
   tocArticles?: {label: string; mark: string}[];
   inlinePassages?: boolean;
   facing?: { rows: PrintFacingRow[] };
@@ -162,16 +164,16 @@ export function sectionsForPrint(data: ExportData, options: ExportOptions): Prin
   const titleColophon = !copyright&&!rights.length&&!sourceCredits.length?colophon:[];
   const copyrightColophon=titleColophon.length?[]:colophon;
   const sections: PrintSection[] = [
-    title ? {...matter(title), folio:"none", startOnRecto:true, blocks:[...matter(title).blocks,
+    title ? {...matter(title), opening:"title" as const, folio:"none", startOnRecto:true, blocks:[...matter(title).blocks,
       ...(contributed ?? []).map(credit => ({html:`<p>${isolatedText(credit)}</p>`,notes:[]})),...titleColophon]} : {
-      title:titleText, folio:"none", startOnRecto:true,
+      title:titleText, opening:"title" as const, folio:"none", startOnRecto:true,
       blocks: contributed
         ? [titleMain([f.subtitle]), ...[...contributed,f.edition,f.year].filter(Boolean).map(titleLine),...titleColophon]
         : [titleMain([f.subtitle,f.author,f.translator && `Translated by ${f.translator}`,f.edition,f.publisher,f.year]),...titleColophon],
     },
     // A heading with nothing under it is not a page worth printing.
-    ...(copyright ? [{...matter(copyright), folio:"none" as const, startOnRecto:false, blocks:[...matter(copyright).blocks,...sourceCredits,...copyrightColophon]}] : rights.length || sourceCredits.length ? [{
-      title:"Copyright", folio:"none" as const, startOnRecto:false,
+    ...(copyright ? [{...matter(copyright), opening:"copyright" as const, folio:"none" as const, startOnRecto:false, blocks:[...matter(copyright).blocks,...sourceCredits,...copyrightColophon]}] : rights.length || sourceCredits.length ? [{
+      title:"Copyright", opening:"copyright" as const, folio:"none" as const, startOnRecto:false,
       blocks:[{html:`<h1>Copyright</h1>${rights.map(t=>`<p>${isolatedText(t)}</p>`).join("")}`,notes:[]},...sourceCredits,...copyrightColophon],
     }] : []),
     ...front.filter(p=>p !== title && p !== copyright).map(matter),

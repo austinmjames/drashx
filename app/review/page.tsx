@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import { AtSign, ChevronRight, Megaphone, MessageCircle, Reply, UserRound } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -40,6 +41,7 @@ export default function NotificationsPage({ searchParams }: { searchParams: Sear
 async function Notifications({ searchParams }: { searchParams: Search }) {
   const [params, { supabase, user }, projects, resume, messages] = await Promise.all([searchParams, currentUser(), currentReaderProjects(), currentProjectResume(), readMessageSettings()]);
   if (!supabase || !user) redirect("/login?next=%2Freview");
+  await countFeatureUse("review");
   const asked = parseNotificationQuery(params), mine = projects.find(project => project.slug === asked.project);
   // The Project tab stays on the current project; one the person has left falls back to the one in use.
   const current = mine ?? projects.find(project => project.slug === resume?.project.slug) ?? projects[0];

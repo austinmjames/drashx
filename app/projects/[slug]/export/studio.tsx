@@ -29,6 +29,8 @@ import { StatusNotice } from "@/app/components/status-notice";
 import { ExportNotice } from "./preflight-notice";
 import { isPreflightNotice, type PreflightNotice } from "@/lib/export-problem";
 import { Skeleton } from "@/app/components/skeleton";
+import { freePdfOptions, pdfAllowanceHeader, pdfAllowanceText, readPdfAllowance, type PdfAllowance } from "@/lib/pdf-export-limit";
+import Link from "next/link";
 import { KDP_HARDCOVER_TRIMS } from "@/lib/print";
 import { exportLastChapter, VERSE_NUMBERINGS, verseNumberingName, type VerseNumbering } from "@/lib/verse-numbering";
 import { effectiveVerseLayout, inlineAnnotatedScripture, verseRangeInOrder, type ExportBook, type ExportOptions } from "@/lib/project-export-options";
@@ -82,7 +84,7 @@ type Preview = { url?: string; filename?: string; count: number; warning?: strin
 const fileFormats = { docx: "Word", epub: "EPUB", usfm: "USFM", usx: "USX" } as const;
 type FileFormat = keyof typeof fileFormats;
 const printsCredits = (format: FileFormat) => format === "docx" || format === "epub";
-export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, projectNamingInherited=false, canEdit, endpoint, articlePicker,creditCatalog,researchPicker:savedResearch=[],isOwner=true,tools=null}: {
+export function ExportStudio({options, books, projectNumbering, taxonomy, coverage, readerNaming, projectNamingInherited=false, canEdit, endpoint, articlePicker,creditCatalog,researchPicker:savedResearch=[],isOwner=true,tools=null,pdfAllowance=null}: {pdfAllowance?:PdfAllowance|null;
   options:ExportOptions; books:(ExportBook & {slug:string})[]; projectNumbering:VerseNumbering;
   taxonomy:BookChoiceNode[]; coverage:ExportBookCoverage|null; readerNaming:ReaderNaming; projectNamingInherited?:boolean; canEdit:boolean; endpoint:string; articlePicker?:{rows:ExportArticle[];referencesComplete:boolean}|null;creditCatalog?:CreditCatalog|null;researchPicker?:{key:string;title:string;kind:"map"|"timeline"}[];isOwner?:boolean;tools?:ExportTools|null;
 }) {
@@ -95,14 +97,16 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   const inlinePassages=inlineAnnotatedScripture(values);
   const naming = values.bookNaming ?? readerNaming;
   // The display and generated files use the same snapshot; a saved inherited setting stays unset.
-  const outputSettings = {...values,bookNaming:naming};
+  const [allowance,setAllowance] = useState(pdfAllowance);
+  // #806: a limited PDF has one size and its own credit. The project's saved choices stay as they are.
+  const outputSettings = {...(allowance?freePdfOptions(values):values),bookNaming:naming};
   const credits = values.credits ?? legacyExportCredits(values.fields);
   const validCredits = parseExportCredits(credits) !== null;
   const pendingCredit=credits.some(row=>row.contributorId&&!row.name);
   const printCreditsReady=validCredits&&!pendingCredit&&!creditCatalog?.unavailable;
   const canManageCredits=!(creditCatalog?.enabled||credits.some(c=>c.contributorId))||isOwner;
   const [preview,setPreview] = useState<Preview>();
-  const [pending,setPending] = useState<"save"|"preview"|FileFormat>();
+  const [pending,setPending] = useState<"save"|"preview"|"pdf"|FileFormat>();
   const [message,setMessage] = useState("");
   // Where to fix a blocked export, and maps or timelines deleted since this page opened.
   const [problem,setProblem] = useState<PreflightNotice>();
@@ -160,6 +164,37 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
       if (Array.isArray(checks) && checks.length && checks.every(isPreflightNotice)) setReport({format,warnings:checks,settings:JSON.stringify(outputSettings)});
     } catch (error) {
       if (!(error instanceof Error && error.name === "AbortError")) setMessage("The file did not finish. Try again.");
+    } finally {
+      if (requestRef.current === controller) requestRef.current = undefined;
+      if (!controller.signal.aborted) setPending(undefined);
+    }
+  }
+  // With a monthly limit the preview is marked, and the finished file is built and counted only when it is asked for.
+  async function downloadPdf() {
+    if (!current || requestRef.current) return;
+    const controller = new AbortController();
+    requestRef.current = controller;
+    setPending("pdf"); setMessage(""); setProblem(undefined);
+    try {
+      countEvent("export_started");
+      const response = await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({intent:"pdf",options:outputSettings}),signal:controller.signal});
+      if (!response.ok || !response.headers.get("content-type")?.startsWith("application/pdf")) {
+        const result = await response.json();
+        const left = readPdfAllowance(JSON.stringify(result.allowance ?? null));
+        if (left) { setAllowance(left); showActionToast("No PDF exports left this month.","error"); } else refuse(result,"The PDF could not be built.");
+        return;
+      }
+      const left = readPdfAllowance(response.headers.get(pdfAllowanceHeader));
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = /filename="([a-z0-9-]+\.pdf)"/i.exec(response.headers.get("Content-Disposition") ?? "")?.[1] ?? "drashx.pdf";
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),60_000);
+      if (left) setAllowance(left);
+      showActionToast("PDF file ready.");
+    } catch (error) {
+      if (!(error instanceof Error && error.name === "AbortError")) setMessage("The PDF did not finish. Try again. The same book is never counted twice.");
     } finally {
       if (requestRef.current === controller) requestRef.current = undefined;
       if (!controller.signal.aborted) setPending(undefined);
@@ -314,9 +349,10 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           </fieldset>}
           <div className={fields}>
             <div className={field}><span>Trim size</span>
+              {allowance?<p className="flex min-h-11 items-center font-normal">{KDP_HARDCOVER_TRIMS[outputSettings.trim].widthIn} × {KDP_HARDCOVER_TRIMS[outputSettings.trim].heightIn} in. Pro adds other sizes.</p>:
               <SelectMenu fullWidth label="Trim size" value={String(values.trim)}
                 options={KDP_HARDCOVER_TRIMS.map((trim,i)=>({value:String(i),label:`${trim.widthIn} × ${trim.heightIn} in`}))}
-                onChange={value=>set("trim",Number(value))}/>
+                onChange={value=>set("trim",Number(value))}/>}
             </div>
             <div className={field}><span>No-bleed margins</span>
               <SelectMenu fullWidth label="No-bleed margins" value={values.margins}
@@ -366,11 +402,11 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           <label className={field}>{keys.rights}
             <textarea className={inputClass} rows={3} value={values.fields.rights} maxLength={2000} onChange={e=>set("fields",{...values.fields,rights:e.target.value})}/>
           </label>
-          <label className="flex min-h-11 items-center gap-2 text-sm font-medium">
+          {allowance?<p className="text-sm text-fg-secondary">Free PDFs say “Created with DrashX” on the copyright or title page.</p>:<><label className="flex min-h-11 items-center gap-2 text-sm font-medium">
             <input className="size-5 shrink-0" type="checkbox" checked={!!values.drashxColophon} onChange={e=>set("drashxColophon",e.target.checked||undefined)} aria-describedby="drashx-colophon-help"/>
             Add a “Typeset with DrashX” link
           </label>
-          <p id="drashx-colophon-help" className="text-xs text-fg-secondary">Optional website credit on an existing PDF title or copyright page. Does not change source credits or editable exports.</p>
+          <p id="drashx-colophon-help" className="text-xs text-fg-secondary">Optional website credit on an existing PDF title or copyright page. Does not change source credits or editable exports.</p></>}
         </ExportSection>
         <ExportSection label="Credits" icon={UsersRound} detail={credits.length?`${credits.length} added`:undefined} open={active==="credits"} onToggle={show("credits")}>
           <ExportCreditsFields credits={credits} onChange={rows=>set("credits",rows)} catalog={creditCatalog} canManage={canManageCredits}
@@ -415,10 +451,11 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
           <ExportOutline endpoint={endpoint} settings={preview.settings}/>
           {preview.url && <>
             <div className="flex flex-wrap gap-2">
-              <a className={`${button} w-fit`} href={preview.url} download={preview.filename ?? (preview.warning ? "drashx-print.pdf" : "drashx-kdp-hardcover.pdf")}><Download size={16} aria-hidden/>{preview.warning ? "Download standard PDF" : "Download KDP hardcover PDF"}</a>
+              {allowance?<button type="button" className={button} aria-disabled={!!pending||undefined} aria-busy={pending==="pdf"||undefined} onClick={()=>{if(!pending)void downloadPdf();}}><ButtonProgress pending={pending==="pdf"}><Download size={16} aria-hidden/>Download PDF</ButtonProgress></button>:<a className={`${button} w-fit`} href={preview.url} download={preview.filename ?? (preview.warning ? "drashx-print.pdf" : "drashx-kdp-hardcover.pdf")}><Download size={16} aria-hidden/>{preview.warning ? "Download standard PDF" : "Download KDP hardcover PDF"}</a>}
               {/* Phones have no inline preview: the same finished file opens in the browser's own viewer. */}
-              <a className={`${button} w-fit md:hidden`} href={preview.url} target="_blank" rel="noopener"><ExternalLink size={16} aria-hidden/>Open PDF</a>
+              <a className={`${button} w-fit md:hidden`} href={preview.url} target="_blank" rel="noopener"><ExternalLink size={16} aria-hidden/>{allowance?"Open preview":"Open PDF"}</a>
             </div>
+            {allowance&&<p role="status" className="text-sm text-fg-secondary">{pdfAllowanceText(allowance)} Previews, Word, EPUB and downloading the same unchanged book again are not counted. <Link href="/pricing" prefetch={false} className="text-md-primary underline">Compare Free and Pro</Link></p>}
             <iframe src={preview.url} className="hidden h-[62vh] w-full rounded-xl border border-border-control md:block" title={preview.warning ? "Standard PDF preview" : "KDP hardcover print preview"}/>
           </>}
         </div>}
