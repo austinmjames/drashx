@@ -5,7 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## Not yet released
 
 ### US sizes and drawings for weights and measures (#789)
-Each weight, length and measure of capacity now gives its US size on one line and its UK and metric size on another, both worked out from the same range. Lengths and vessels have a small drawing to scale, beside a person or a one-liter bottle. Weights, coins and distances show a plain sign; no coin photos yet. Ezekiel's cubit now has a size: a cubit and a handbreadth added together. No migration.
+Each weight, length and measure of capacity now gives its US size on one line and its UK and metric size on another, both worked out from the same range. Grain and flour measures use US dry units; oil and wine measures use US liquid ones. Lengths and vessels have a small drawing to scale, beside a person or a one-liter bottle. Weights, coins and distances show a plain sign; no coin photos yet. Ezekiel's cubit now has a size: a cubit and a handbreadth added together. No migration.
 
 ### Articles at the beginning or end (#220)
 An article can now sit at the beginning or the end of its project, book, chapter or portion, from the article's options. Exports follow it: project articles at the end print after the last book. Article headings stay with their text in PDFs, and the article options menu is no longer cut off in the side panel.

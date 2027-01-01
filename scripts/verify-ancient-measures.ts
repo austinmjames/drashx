@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync } from "node:fs";
 import { ancientMeasures, findMeasure, measureGroups, measureHref, measureSources, measureSpan, measuresNamed, searchMeasures } from "../lib/ancient-measures";
-import { sizeIsMetric, ukEquivalent, usEquivalent } from "../lib/measure-equivalents";
+import { dryMeasures, sizeIsMetric, ukEquivalent, usEquivalent } from "../lib/measure-equivalents";
 import { resourceSearch } from "../lib/resource-search";
 
 // Every linked verse exists in the bundled texts.
@@ -45,15 +45,23 @@ for (const [small, count, large, scale] of [["shekel", 3000, "talent", 1000], ["
 }
 assert.equal(range("long-cubit").low, range("cubit").low + range("handbreadth").low); assert.equal(range("long-cubit").high, range("cubit").high + range("handbreadth").high);
 // US and British figures come from the same range. Nothing is given where no size is known.
-const both = (id: string) => [usEquivalent(range(id)), ukEquivalent(range(id))];
+const both = (id: string) => [usEquivalent(findMeasure(id)!), ukEquivalent(findMeasure(id)!)];
 assert.deepEqual(both("cubit"), ["17–22 in", "44–56 cm"]);
-assert.deepEqual(both("bath"), ["5.5–11 US gallons", "21–40 L, or 4.6–8.8 imperial gallons"]);
-assert.deepEqual(both("omer"), ["2.2–4.2 US quarts", "2.1–4 L, or 3.7–7 imperial pints"]);
+assert.deepEqual(both("bath"), ["5.5–11 US liquid gallons", "21–40 L, or 4.6–8.8 imperial gallons"]);
+assert.deepEqual(both("omer"), ["1.9–3.6 US dry quarts", "2.1–4 L, or 3.7–7 imperial pints"]);
+// Dry goods use American dry units and liquids liquid ones. Every volume is one or the other, and says which.
+const liquid = ["bath", "hin", "log", "metretes"];
+for (const entry of ancientMeasures.filter(item => item.range?.unit === "L")) {
+  assert.notEqual(dryMeasures.has(entry.id), liquid.includes(entry.id), entry.id);
+  assert.match(usEquivalent(entry)!, dryMeasures.has(entry.id) ? /US (bushels|pecks|dry quarts)$/ : /US (liquid gallons|liquid quarts|fl oz)$/, entry.id);
+}
+for (const id of dryMeasures) assert.equal(range(id).unit, "L", id);
+assert.deepEqual(["ephah", "homer", "modius", "choenix", "kab", "seah"].map(id => both(id)[0]), ["2.4–4.5 US pecks", "6–11 US bushels", "7.9–8.3 US dry quarts", "0.82–1 US dry quarts", "1.1–2.1 US dry quarts", "6.4–12 US dry quarts"]);
 assert.deepEqual(both("log"), ["9.8–20 US fl oz", "0.29–0.58 L, or 10–20 imperial fl oz"]);
 assert.deepEqual(both("talent"), ["75–100 lb", "34–47 kg, or 5.4–7.4 stone"]);
 assert.deepEqual(both("denarius"), ["About 0.13 oz", "3.66–3.8 g"]);
 assert.deepEqual(both("reed"), ["10–13 ft", "3.1–4 m"]); assert.deepEqual(both("mile"), ["0.91–0.93 mi", "1.47–1.5 km"]);
-for (const entry of ancientMeasures) assert.equal(Boolean(usEquivalent(entry.range)) && Boolean(ukEquivalent(entry.range)), Boolean(entry.range), entry.id);
+for (const entry of ancientMeasures) assert.equal(Boolean(usEquivalent(entry)) && Boolean(ukEquivalent(entry)), Boolean(entry.range), entry.id);
 assert(sizeIsMetric(findMeasure("bath")!) && !sizeIsMetric(findMeasure("denarius")!) && !sizeIsMetric(findMeasure("beka")!) && !sizeIsMetric(findMeasure("kesitah")!));
 // A shared name finds every unit that carries it.
 const ids = (list: readonly { id: string }[]) => list.map(entry => entry.id).sort();

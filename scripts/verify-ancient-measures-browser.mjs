@@ -51,7 +51,7 @@ try {
     const line = async name => (await main.locator("dl div").filter({ has: page.locator("dt", { hasText: new RegExp(`^${name}$`) }) }).locator("dd").allTextContents()).join();
     await page.goto(`${site}/research/measures/bath`);
     await main.getByText("To scale, beside a person 170 cm (5 ft 7 in) tall. The vessel is only an example.").waitFor();
-    assert.equal(await line("US"), "5.5–11 US gallons"); assert.equal(await line("UK and metric"), "21–40 L, or 4.6–8.8 imperial gallons"); assert.equal(await line("Size"), "");
+    assert.equal(await line("US"), "5.5–11 US liquid gallons"); assert.equal(await line("UK and metric"), "21–40 L, or 4.6–8.8 imperial gallons"); assert.equal(await line("Size"), "");
     assert.equal(await main.locator("figure [data-vessel]").getAttribute("data-vessel"), "56");
     await fits(); await shot("bath");
     await page.goto(`${site}/research/measures/cubit`); await main.getByText("From the elbow to the fingertip.").waitFor();

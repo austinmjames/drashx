@@ -29,7 +29,7 @@ async function Measure({ params, searchParams }: Props) {
   const [{ q, group }, { readerNaming }] = await Promise.all([searchParams, loadAccountShell()]);
   const back = typeof q === "string" && q.trim() ? `?q=${encodeURIComponent(q.trim().slice(0, 100))}`
     : typeof group === "string" && measureGroups.some(item => item.id === group) ? `?group=${group}` : "";
-  const us = usEquivalent(entry.range), uk = ukEquivalent(entry.range);
+  const us = usEquivalent(entry), uk = ukEquivalent(entry);
   const facts = [
     ...(sizeIsMetric(entry) ? [] : [[entry.kind === "month" ? "Season" : entry.basis === "calendar" ? "When" : "Size", entry.size]]),
     ...(us && uk ? [["US", us], ["UK and metric", uk]] : []),
