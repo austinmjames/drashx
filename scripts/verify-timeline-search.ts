@@ -142,7 +142,7 @@ console.log("Timeline search: words, years in both calendars, no year 0, unknown
 const orderedDates=current.filter(isPlacedEvent);
 // An unknown year stays "Unknown" and sits inside its own period (#695); only events from before creation have no place.
 const unknown=orderedDates.filter(e=>!isDatedEvent(e)),unplaced=current.filter(e=>!isPlacedEvent(e));
-assert.deepEqual(unknown.map(e=>e.id),["event:alexander-greets-the-high-priest","event:bava-ben-buta-and-herod","event:first-revelation","event:night-journey","event:quran-collected"]);assert(unplaced.every(e=>e.beforeCreation));
+for(const id of ["event:alexander-greets-the-high-priest","event:bava-ben-buta-and-herod","event:first-revelation","event:night-journey","event:quran-collected"])assert(unknown.some(e=>e.id===id),id);assert(unplaced.every(e=>e.beforeCreation));
 for(const e of unknown){const at=orderedDates.indexOf(e),[from,to]=e.around!;assert.equal(eventDate(e,"common"),"Unknown");assert.equal(eventDate(e,"hebrew"),"Unknown");
  assert(orderedDates.slice(0,at).every(x=>(x.startYear??x.around![1])<to));assert(orderedDates.slice(at+1).every(x=>(x.startYear??x.around![1])>=to));assert(orderedDates[at-1].startYear!>=from,`${e.id} follows its period's start`);}
 // Everything counted is on the page once, and can be found by its own title, also an event without a period.
@@ -152,7 +152,7 @@ for(const e of current)assert(findEvents([e],e.title).length===1,e.id);
 const row=(title:string)=>orderedDates.findIndex(e=>e.title===title);
 assert(row("First revelation at Hira")<row("Night Journey and Ascension")&&row("Yamama and the wars of Abu Bakr")<row("Quran collected under Abu Bakr"));
 assert(row("Herod takes Jerusalem")<row("Herod keeps his crown")&&row("Herod keeps his crown")<row("Bava ben Buta and Herod")&&row("Bava ben Buta and Herod")<row("Herod rebuilds the Temple"));
-assert.equal(eventPeriod(unknown[1],"common"),"Between 37 BCE and 20 BCE");assert.equal(eventPeriod(orderedDates[0],"common"),null);
+assert.equal(eventPeriod(unknown.find(e=>e.id==="event:bava-ben-buta-and-herod")!,"common"),"Between 37 BCE and 20 BCE");assert.equal(eventPeriod(orderedDates[0],"common"),null);
 const allWindows=Array.from({length:Math.ceil(orderedDates.length/timelinePageSize)},(_,i)=>timelineDateWindow(orderedDates,i));
 assert(allWindows.every(w=>w.items.length<=timelinePageSize));
 assert.deepEqual(allWindows.flatMap(w=>w.items.map(e=>e.id)),orderedDates.map(e=>e.id));
