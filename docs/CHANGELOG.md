@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### 106 more Christian events on the timeline (#695)
+The timeline gains 106 sourced events, most from 1602 to 1799, and seven from 1814 to 1850. This brings it to its goal of 2,300. Needs migration 20270101032600.
+
 ### 65 more early church events on the timeline (#695)
 The timeline gains 65 sourced events, most from 95 to 324, and a few on the later discovery of early Christian books and art. Uncertain dates and legends are marked as such. Needs migration 20270101032500.
 
