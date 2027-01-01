@@ -73,7 +73,7 @@ for server-side validation; do not parse/render unknown payload as HTML.
   Compare latest authorized server history side by side; explicit
   human-reviewed resolution creates a fresh operation with new baseline,
   never overwrites automatically. Blocked access does not bypass permissions.
-- **Server adapter:** migration `20261231115800_offline_edit_receipts.sql`
+- **Server adapter:** migration `20270101031200_offline_edit_receipts.sql`
   adds private RLS-protected controls/receipts and public invoker wrappers
   `offline_edit_snapshot(p_project,p_kind,p_verse,p_entry,p_edition,p_draft)`
   and `apply_offline_edit(p_project,p_operation,p_kind,p_verse,p_entry,p_edition,p_draft,p_base,p_payload)`.

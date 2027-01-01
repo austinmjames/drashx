@@ -9,12 +9,13 @@ import type {ReplaceOptions} from '@/lib/find-replace';
 import {projectPassageHref} from '@/lib/project-passage';
 import {revalidatePath} from 'next/cache';
 import catalog from '@/data/texts/catalog.json';
+import {asvMatchingVerses,asvSource,withAsvBody} from '@/lib/asv-replace-source';
 
 export type ReplaceRequest={workId:number;editionId:number|null;revision:number;baseEdition:ProjectTranslationBase;bookId:number|null;scope:ReplaceScope;query:string;replacement:string;options:ReplaceOptions};
 export type ReplaceReceiptRequest={workId:number;editionId:number};
 export type PreviewMatch={id:string;kind:StoredReplaceRow['kind'];place:string;field:string;context:string;before:string;after:string;href:string};
-export type PreviewResult={ok:true;matches:PreviewMatch[];digest:string;truncated:boolean;editedOnly:boolean}|{ok:false;error:string};
-const MAX_MATCHES=4000, MAX_RECORDS=2000, PAGE_SIZE=600, MAX_PAGES=200;
+export type PreviewResult={ok:true;matches:PreviewMatch[];digest:string;truncated:boolean;editedOnly:boolean;asvMissing:number}|{ok:false;error:string};
+const MAX_MATCHES=4000, MAX_RECORDS=2000, PAGE_SIZE=600, MAX_PAGES=200, ASV_BATCH=500;
 const kinds:ReplaceKind[]=['article','commentary','translation'];
 const hash=(data:unknown)=>createHash('sha256').update(JSON.stringify(data)).digest('hex');
 const positive=(n:unknown):n is number=>typeof n==='number'&&Number.isSafeInteger(n)&&n>0;
@@ -33,23 +34,39 @@ async function makePreview(slug:string,p:ReplaceRequest){
  const edition=await readNamedProjectTranslations(supabase,project.id,p.workId);
  const selected=edition.state==='ready'&&edition.items.find(e=>e.workId===p.workId&&e.editionId===p.editionId&&e.revision===p.revision&&e.baseEdition===p.baseEdition&&e.consistent);
  if(!selected||edition.state!=='ready')throw Error('Selected translation changed. Reload and preview again.');
- if(p.editionId===null&&(p.scope!=='translation'||p.baseEdition!=='standard'||!edition.editable))throw Error('Start a new translation from the standard base before replacing text.');
+ if(p.editionId===null&&(p.scope!=='translation'||!['standard','asv-1901'].includes(p.baseEdition)||!edition.editable))throw Error('Start a new translation from the standard base before replacing text.');
  if(p.scope==='translation'&&!edition.editable)throw Error('You cannot edit this translation.');
  const searchedKinds=p.scope==='all'?kinds.filter(k=>k!=='translation'||edition.editable):[p.scope];
- const editedOnly=p.baseEdition==='asv-1901'&&searchedKinds.includes('translation');
- let expectedSourceCount:number|null=null;
- if(p.baseEdition==='standard'&&searchedKinds.includes('translation')){
+ const searchesAsv=p.baseEdition==='asv-1901'&&searchedKinds.includes('translation');
+ let editedOnly=false,expectedSourceCount:number|null=null,asv:ReturnType<typeof asvSource>=null;
+ if((p.baseEdition==='standard'||searchesAsv)&&searchedKinds.includes('translation')){
   const sourceBooks=catalog.books.filter(b=>b.work===selected.workSlug);
-  if(p.bookId===null)expectedSourceCount=sourceBooks.reduce((sum,b)=>sum+b.verses,0);
+  if(p.bookId===null){expectedSourceCount=sourceBooks.reduce((sum,b)=>sum+b.verses,0);if(searchesAsv)asv=asvSource(selected.workSlug,null);}
   else{
    const {data:book,error}=await supabase.from('books').select('slug,work_id').eq('id',p.bookId).eq('work_id',p.workId).maybeSingle();
    const native=!error&&book&&sourceBooks.find(b=>b.slug===book.slug);
    if(!native)throw Error('Selected book unavailable.');
-   expectedSourceCount=native.verses;
+   expectedSourceCount=native.verses;if(searchesAsv)asv=asvSource(selected.workSlug,native.slug);
   }
+  // The ASV is counted against its own copy, not against a database edition.
+  if(searchesAsv){expectedSourceCount=null;if(!asv)throw Error('The original ASV text could not be read. No text was replaced.');}
  }
  const matches:PreviewMatch[]=[], located=new Map<string,{row:StoredReplaceRow;match:LocatedMatch}>();
  let truncated=false,records=0;
+ /** False once the review is full. */
+ function addMatches(row:StoredReplaceRow){
+  const found=rowMatches(row,p.query,p.replacement,p.options);
+  if(!found.length)return true;
+  if(records>=MAX_RECORDS)return false;
+  records++;
+  for(const m of found){
+   if(matches.length>=MAX_MATCHES)return false;
+   const id=hash([project.id,p,row.record,row.kind,row.id,m]);
+   const href=row.kind==='article'?`/projects/${encodeURIComponent(slug)}/articles?article=${row.id}`:projectPassageHref(slug,row.book_slug,row.chapter??1,row.verse??undefined);
+   matches.push({id,kind:row.kind,place:row.place,field:m.field==='body_doc'?'body':m.field,context:m.context,before:m.before,after:m.after,href});located.set(id,{row,match:m});
+  }
+  return true;
+ }
  outer:for(const kind of searchedKinds){
   let after:number|null=null;
   for(let page=0;page<MAX_PAGES;page++){
@@ -61,16 +78,7 @@ async function makePreview(slug:string,p:ReplaceRequest){
    for(const row of rows){
     if(!row||row.kind!==kind||!positive(row.id)||row.id<=last||!row.record||typeof row.record.body!=='string')throw Error('Incomplete preview. Try again.');
     last=row.id;
-    const found=rowMatches(row,p.query,p.replacement,p.options);
-    if(!found.length)continue;
-    if(records>=MAX_RECORDS){truncated=true;break outer;}
-    records++;
-    for(const m of found){
-     if(matches.length>=MAX_MATCHES){truncated=true;break outer;}
-     const id=hash([project.id,p,row.record,row.kind,row.id,m]);
-     const href=row.kind==='article'?`/projects/${encodeURIComponent(slug)}/articles?article=${row.id}`:projectPassageHref(slug,row.book_slug,row.chapter??1,row.verse??undefined);
-     matches.push({id,kind:row.kind,place:row.place,field:m.field==='body_doc'?'body':m.field,context:m.context,before:m.before,after:m.after,href});located.set(id,{row,match:m});
-    }
+    if(!addMatches(row)){truncated=true;break outer;}
    }
    if(data.next===null)break;
    if(!positive(data.next)||data.next!==last||!rows.length)throw Error('Incomplete preview. Try again.');
@@ -78,10 +86,29 @@ async function makePreview(slug:string,p:ReplaceRequest){
    if(page===MAX_PAGES-1)throw Error('The search could not be completed. Select one book and try again.');
   }
  }
- return {supabase,project,matches,located,truncated,editedOnly,metadataAvailable:selected.metadataAvailable===true,digest:hash([project.id,p,matches.map(m=>m.id),truncated,editedOnly])};
+ // Verses still in their original ASV wording. The app has the text; the database has each verse's current state.
+ if(asv&&!truncated){
+  const wanted=asvMatchingVerses(asv.bodies,p.query,p.replacement,p.options);
+  // Asked even with no match, so an older database is reported instead of looking like a complete search.
+  asvRows:for(let start=0;start===0||start<wanted.length;start+=ASV_BATCH){
+   const osis=wanted.slice(start,start+ASV_BATCH);
+   const {data,error}:{data:unknown;error:{code?:string}|null}=await supabase.rpc('manuscript_replace_asv_rows',{p_project:project.id,p_work:p.workId,p_edition:p.editionId,p_revision:p.revision,p_book:p.bookId,p_osis:osis});
+   if(error?.code==='PGRST202'&&p.editionId!==null){editedOnly=true;break;}
+   if(error||!Array.isArray(data)||data.length>osis.length)throw Error('The original ASV text cannot be searched right now. No text was replaced.');
+   for(const value of data){
+    const row=withAsvBody(value,asv.bodies);
+    if(!row)throw Error('Incomplete preview. Try again.');
+    if(!addMatches(row)){truncated=true;break asvRows;}
+   }
+  }
+  const order=(m:PreviewMatch)=>kinds.indexOf(m.kind)*1e12+located.get(m.id)!.row.id;
+  matches.sort((a,b)=>order(a)-order(b));
+ }
+ const asvMissing=asv&&!editedOnly?asv.missing:0;
+ return {supabase,project,matches,located,truncated,editedOnly,asvMissing,metadataAvailable:selected.metadataAvailable===true,digest:hash([project.id,p,matches.map(m=>m.id),truncated,editedOnly])};
 }
 export async function previewManuscriptReplacement(slug:string,p:ReplaceRequest):Promise<PreviewResult>{
- try{const {matches,digest,truncated,editedOnly}=await makePreview(slug,p);return {ok:true,matches,digest,truncated,editedOnly};}catch(e){return {ok:false,error:e instanceof Error?e.message:'Preview unavailable'};}
+ try{const {matches,digest,truncated,editedOnly,asvMissing}=await makePreview(slug,p);return {ok:true,matches,digest,truncated,editedOnly,asvMissing};}catch(e){return {ok:false,error:e instanceof Error?e.message:'Preview unavailable'};}
 }
 export async function commitManuscriptReplacement(slug:string,p:ReplaceRequest,digest:string,selected:string[],name:string|null=null,metadata?:NamedTranslationMetadata){
  let uncertain=false;

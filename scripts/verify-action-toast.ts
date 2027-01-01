@@ -210,6 +210,12 @@ async function run() {
   assert.equal(mod.getActionToastSnapshot()?.dismissible, true);
   mod.dismissActionToast();
 
+  // A stale notice can be withdrawn by its id without touching a newer one (#969).
+  const stale = mod.showActionToast("Old offer", "error"), newer = mod.showActionToast("Not saved", "error");
+  mod.withdrawActionToast(stale); mod.withdrawActionToast(null);
+  assert.equal(mod.getActionToastSnapshot()?.message, "Not saved");
+  mod.withdrawActionToast(newer); assert.equal(mod.getActionToastSnapshot(), null);
+
   // 8. Source invariants for accessibility, dialog cancel interception, forced-colors, safe areas, and no raw color literals.
   const src = fs.readFileSync(path.join(process.cwd(), "app/components/action-toast.tsx"), "utf8");
   assert.match(src, /role=\{current\.tone === "success" \? "status" : "alert"\}/);
