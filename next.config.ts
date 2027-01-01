@@ -95,8 +95,6 @@ const nextConfig: NextConfig = {
     "/research/people-places/\\[entityId\\]": ["./data/research/entities.json.gz","./data/texts/catalog.json"],
     "/api/read/tokens/[osis]/references": ["./data/texts/**/*"],
     "/share/[book]/[chapter]/card.png": ["./data/texts/**/*"],
-    "/browse/verse-of-the-day": ["./data/texts/**/*"],
-    "/browse/verse-of-the-day/[date]": ["./data/texts/**/*"],
     "/read/[book]/[chapter]/[verse]": ["./data/texts/**/*"],
     "/share/[book]/[chapter]/[verse]/card.png": ["./data/texts/**/*"],
   },

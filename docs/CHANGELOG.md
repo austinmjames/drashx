@@ -7,6 +7,18 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### US sizes and drawings for weights and measures (#789)
 Each weight, length and measure of capacity now gives its US size on one line and its UK and metric size on another, both worked out from the same range. Grain and flour measures use US dry units; oil and wine measures use US liquid ones. Lengths and vessels have a small drawing to scale, beside a person or a one-liter bottle. Weights, coins and distances show a plain sign; no coin photos yet. Ezekiel's cubit now has a size: a cubit and a handbreadth added together. No migration.
 
+### Unused planning code removed
+Six early planners that finished features replaced, the retired verse of the day's data, and a few exports nothing used are gone. Old verse-of-the-day links still open Resources.
+
+### 201 more Book of Mormon events on the timeline (#695)
+The timeline now follows the Book of Mormon’s own story from 600 BCE to 400 CE, dated by the book’s own count of years as George Reynolds worked it out in 1888. Every event is marked as a traditional or approximate date, filed under Latter-day Saint, and linked to its verses. Needs migration 20270101032700.
+
+### 105 more Christian events on the timeline (#695)
+The timeline gains 105 sourced events, most from 1602 to 1799, and seven from 1814 to 1850. One specific attack entry is withheld pending a broader contextual treatment. Needs migration 20270101032600.
+
+### 65 more early church events on the timeline (#695)
+The timeline gains 65 sourced events, most from 95 to 324, and a few on the later discovery of early Christian books and art. Uncertain dates and legends are marked as such. Needs migration 20270101032500.
+
 ### Articles at the beginning or end (#220)
 An article can now sit at the beginning or the end of its project, book, chapter or portion, from the article's options. Exports follow it: project articles at the end print after the last book. Article headings stay with their text in PDFs, and the article options menu is no longer cut off in the side panel.
 
