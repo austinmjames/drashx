@@ -43,11 +43,18 @@ async function main() {
   const rows = (title: string) => titled(title).blocks.slice(1).map(block => /<span>(.*?)<\/span>/u.exec(block.html)![1]);
   assert.equal(sections.findIndex(section => section.title === "Contents"), 2, "contents follow the title and copyright pages");
   assert.deepEqual(rows("Contents"), ["Dedication", "Project introduction", "Genesis", "Genesis 1", "Genesis 2", "Matthew", "Matthew 1", "Scripture index", "Subject index", "Author index"]);
-  assert.deepEqual(rows("Scripture index"), ["Genesis 2:1-3", "Genesis 5:1", "Exodus 20:8", "John 1:1"], "canonical order; footnotes count, verse headings do not");
+  assert.deepEqual(rows("Scripture index"), ["Genesis 1:31-2:3", "Genesis 2:1-3", "Genesis 5:1", "Exodus 20:8", "John 1:1"], "canonical order; footnotes count, verse headings do not");
   assert.deepEqual(rows("Subject index"), ["Rest", "Sabbath"], "aliases merge, pointed Hebrew matches, unused terms are left out");
   assert.deepEqual(rows("Author index"), ["Buber, Martin"]);
   assert.deepEqual(parseIndexTerms(" A ; b;; \n\na\nC"), [{ label: "A", aliases: ["A", "b"] }, { label: "C", aliases: ["C"] }]);
   assert.deepEqual(rows("Subject index").length, 2);
+  // Sub-terms sit under their own term and list only what mentions both.
+  const subs = parseIndexTerms("- Loose\nSabbath; Shabbat\n- rest\n– Sabbath theme\n- REST\nRest\nsabbath\n- again");
+  assert.deepEqual(subs.map(term => [term.label, term.parent]), [["Loose", undefined], ["Sabbath", undefined], ["rest", 1], ["Sabbath theme", 1], ["Rest", undefined], ["again", 1]]);
+  const nested = withBookApparatus(plain, { subjectTerms: "Sabbath; Shabbat\n- theme\n- again\n- Buber\nMatthew\n- again" }).at(-1)!;
+  assert.deepEqual(nested.blocks.slice(1).map(block => /depth-(\d)"><span>(.*?)<\/span>/u.exec(block.html)!.slice(1)), [["1", "Sabbath"], ["2", "again"], ["2", "theme"]], "a sub-term elsewhere in the book is not listed");
+  const nestedWord = unzip(await composeProjectWord(withBookApparatus(plain, { subjectTerms: "Sabbath; Shabbat\n- again" }), bookOptions, "Synthetic")).get("word/document.xml")!.toString();
+  assert.match(nestedWord, /<w:ind w:left="360"\/><\/w:pPr><w:r><w:t xml:space="preserve">again: Genesis 2/u);
   // Terms are literal text, never patterns, and never match inside words.
   const odd = withBookApparatus(plain, { subjectTerms: "Rea\n(.*)\nplainly" });
   assert.deepEqual(odd.at(-1)!.blocks.slice(1).map(b => /<span>(.*?)<\/span>/u.exec(b.html)![1]), ["plainly"]);

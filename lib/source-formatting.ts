@@ -73,3 +73,9 @@ export function bibliographySection(sources: readonly CitationRecord[], style: C
     ...rows.map((row, i) => ({ html: `<p${style === "numeric" ? "" : ' class="source"'}>${row.runs ? runsHtml(repeated(row, rows[i - 1])) : rowHtml(row.reference)}</p>`, notes: [] })),
   ] } : null;
 }
+
+/** For pasting into Word, Google Docs or email: italics and hanging lines, as the bibliography prints them. */
+export const bibliographyHtml = (sources: readonly CitationRecord[], style: CitationStyle) =>
+  (bibliographySection(sources, style)?.blocks.slice(1) ?? []).map(block => block.html.replace('<p class="source">', '<p style="margin:0 0 6pt 0.5in;text-indent:-0.5in">')).join("");
+/** One citation with its italics, or null where the style has none. */
+export const noteHtml = (row: FormattedSource) => row.note ? runsHtml(row.note) : null;

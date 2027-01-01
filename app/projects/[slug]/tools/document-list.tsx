@@ -15,10 +15,11 @@ import { StatusNotice } from "@/app/components/status-notice";
 import { citationSearchKey } from "@/lib/citation-picker";
 import { CITATION_LIMITS, heldSourceNames, missingCitationFields, NEWER_SOURCES_OFFERED, type CitationKind, type CitationRecord } from "@/lib/citation-records";
 import { GLOSSARY_NOTE_LIMIT, splitTags, type GlossaryEntry } from "@/lib/glossary-entries";
-import { languageName, normalizeDocument, TERM_LANGUAGES, textDirection, type DocumentBodies, type ProjectDocument } from "@/lib/project-tools";
-import { formatSources, stylesOffered, type CitationStyle } from "@/lib/source-formatting";
+import { DOCUMENT_ITEM_LIMIT, languageName, normalizeDocument, TERM_LANGUAGES, textDirection, type DocumentBodies, type ProjectDocument } from "@/lib/project-tools";
+import { bibliographyHtml, formatSources, noteHtml, stylesOffered, type CitationStyle } from "@/lib/source-formatting";
 import type { StyleGuideEntry } from "@/lib/style-guide-entries";
 import { saveDocument } from "./actions";
+import { PasteSources } from "./paste-sources";
 
 type Kind = "sources" | "glossary" | "style_guide";
 type Entry = CitationRecord | GlossaryEntry | StyleGuideEntry;
@@ -88,6 +89,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
   const [saved, setSaved] = useState({ body: initial.body as Entry[], revision: initial.revision });
   const [editing, setEditing] = useState<{ index: number | null; values: Values } | null>(null);
   const [query, setQuery] = useState(""), [style, setStyle] = useState<CitationStyle>("author-date");
+  const [pasting, setPasting] = useState(false), pasteButton = useRef<HTMLButtonElement>(null), pasted = useRef(false);
   const [pending, setPending] = useState(false), [error, setError] = useState("");
   const { confirm, confirmationDialog } = useActionConfirmation();
   const addButton = useRef<HTMLButtonElement>(null), list = useRef<HTMLElement>(null), words = labels[kind];
@@ -100,6 +102,10 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
     opener.current = undefined;
     (edit ?? addButton.current)?.focus({ preventScroll: true });
   }, [editing]);
+  useEffect(() => {
+    if (!pasting && pasted.current) pasteButton.current?.focus({ preventScroll: true });
+    pasted.current = pasting;
+  }, [pasting]);
   const formatted = useMemo(() => kind === "sources" ? formatSources(saved.body as CitationRecord[], style) : [], [kind, saved.body, style]);
   const order = kind === "sources" ? formatted.map(row => saved.body.indexOf(row.source)) : saved.body.map((_, i) => i);
   const wanted = citationSearchKey(query).split(" ").filter(Boolean);
@@ -123,11 +129,19 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
     const next = editing.index === null ? [...saved.body, entry] : saved.body.map((item, i) => i === editing.index ? entry : item);
     if (await save(next, `${words.one[0].toUpperCase()}${words.one.slice(1)} saved.`)) setEditing(null);
   }
+  async function add(records: CitationRecord[]) {
+    if (await save([...saved.body, ...records], records.length === 1 ? "Source added." : `${records.length.toLocaleString("en")} sources added.`)) setPasting(false);
+  }
   async function remove(index: number, name: string) {
     if (await confirm({ title: `Delete this ${words.one}?`, description: name, action: `Delete ${words.one}`, destructive: true }) && await save(saved.body.filter((_, i) => i !== index), `${words.one[0].toUpperCase()}${words.one.slice(1)} deleted.`)) addButton.current?.focus({ preventScroll: true });
   }
-  async function copy(value: string, message: string) {
-    try { await navigator.clipboard.writeText(value); showActionToast(message); } catch { showActionToast("Copying is blocked in this browser.", "error"); }
+  async function copy(value: string, message: string, html?: string | null) {
+    try {
+      // Some browsers can only copy plain text.
+      if (html && typeof ClipboardItem !== "undefined" && navigator.clipboard.write) await navigator.clipboard.write([new ClipboardItem({ "text/plain": new Blob([value], { type: "text/plain" }), "text/html": new Blob([html], { type: "text/html" }) })]);
+      else await navigator.clipboard.writeText(value);
+      showActionToast(message);
+    } catch { showActionToast("Copying is blocked in this browser.", "error"); }
   }
   const set = (key: string, value: string) => { setEditing(now => now && { ...now, values: { ...now.values, [key]: value } }); setError(""); };
   const language = editing ? (kind === "glossary" ? editing.values.locale : editing.values.language) ?? "" : "";
@@ -161,7 +175,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
   </form>;
 
   const actions = (index: number, name: string) => initial.canEdit && <div className="flex shrink-0">
-    <button type="button" className={actionButtonClass("quiet", true)} data-edit-item={index} aria-label={`Edit ${name}`} title={`Edit ${words.one}`} disabled={pending} onClick={() => { setError(""); setEditing({ index, values: toValues(kind, saved.body[index]) }); }}><Pencil aria-hidden="true" className="size-4" /></button>
+    <button type="button" className={actionButtonClass("quiet", true)} data-edit-item={index} aria-label={`Edit ${name}`} title={`Edit ${words.one}`} disabled={pending} onClick={() => { setError(""); setPasting(false); setEditing({ index, values: toValues(kind, saved.body[index]) }); }}><Pencil aria-hidden="true" className="size-4" /></button>
     <button type="button" className={actionButtonClass("quiet", true)} aria-label={`Delete ${name}`} title={`Delete ${words.one}`} disabled={pending} onClick={() => void remove(index, name)}><Trash2 aria-hidden="true" className="size-4" /></button>
   </div>;
 
@@ -169,10 +183,14 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
     {confirmationDialog}
     <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
       {kind === "sources" && saved.body.length > 0 ? <div className={`${fieldClass} w-52 max-w-full`}><span>Citation style</span><SelectMenu fullWidth label="Citation style" value={style} options={stylesOffered()} onChange={setStyle} /></div> : <p className="text-sm text-fg-secondary">{saved.body.length ? `${saved.body.length} ${words.one}${saved.body.length === 1 ? "" : "s"}` : initial.held ? "" : words.empty}</p>}
-      {initial.canEdit && !editing && <AddAction ref={addButton} label={words.add} variant="primary" disabled={pending} onClick={() => { setError(""); setEditing({ index: null, values: toValues(kind, null) }); }} />}
+      {initial.canEdit && !editing && !pasting && <div className="ms-auto flex flex-wrap justify-end gap-2">
+        {kind === "sources" && <button ref={pasteButton} type="button" className={actionButtonClass("quiet")} disabled={pending} onClick={() => { setError(""); setPasting(true); }}>Paste citations</button>}
+        <AddAction ref={addButton} label={words.add} variant="primary" disabled={pending} onClick={() => { setError(""); setEditing({ index: null, values: toValues(kind, null) }); }} />
+      </div>}
     </div>
     {editing?.index === null && form}
-    {!editing && error && <StatusNotice tone="error">{error}</StatusNotice>}
+    {pasting && <PasteSources existing={saved.body as CitationRecord[]} room={DOCUMENT_ITEM_LIMIT.sources - saved.body.length - (initial.held?.length ?? 0)} pending={pending} error={error} onChange={() => setError("")} onCancel={() => { setPasting(false); setError(""); }} onSave={records => void add(records)} />}
+    {!editing && !pasting && error && <StatusNotice tone="error">{error}</StatusNotice>}
     {initial.held && <StatusNotice tone="warning">{initial.held.length === 1 ? "One source can’t be shown here. It is kept exactly as it was saved:" : `${initial.held.length} sources can’t be shown here. They are kept exactly as they were saved:`} {heldSourceNames(initial.held).slice(0, 5).map((name, i) => <Fragment key={i}>{i > 0 && "; "}<bdi>{name}</bdi></Fragment>)}{initial.held.length > 5 && `; and ${initial.held.length - 5} more`}</StatusNotice>}
     {saved.body.length > (kind === "glossary" ? 1 : 8) && <SearchField live label={words.search} value={query} onChange={event => setQuery(event.target.value)} />}
     {saved.body.length > 0 && !shown.length && <p role="status" className="text-sm text-fg-secondary">Nothing matches your search.</p>}
@@ -185,7 +203,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
             <div className="min-w-0 flex-[1_1_14rem] py-2 wrap-anywhere"><p dir="auto">{row.runs ? row.runs.map((run, i) => run.italic ? <em key={i}>{run.text}</em> : run.text) : row.reference}</p>
               {missing.length > 0 && <p className="text-sm text-fg-secondary">Missing: {missing.map(field => ({ authors: "author", publisher: "publisher", year: "year", containerTitle: row.source.kind === "chapter" ? "book title" : "journal", url: "web address", accessed: "date accessed" } as Record<string, string>)[field] ?? field).join(", ")}</p>}
               {row.source.note && <p dir="auto" className="text-sm whitespace-pre-wrap text-fg-secondary">{row.source.note}</p>}</div>
-            <div className="ms-auto flex shrink-0"><button type="button" className={actionButtonClass("quiet", true)} aria-label={`Copy citation for ${row.source.title}`} title="Copy citation" onClick={() => void copy(row.inText, "Citation copied.")}><Copy aria-hidden="true" className="size-4" /></button>{actions(index, row.source.title)}</div>
+            <div className="ms-auto flex shrink-0"><button type="button" className={actionButtonClass("quiet", true)} aria-label={`Copy citation for ${row.source.title}`} title="Copy citation" onClick={() => void copy(row.inText, "Citation copied.", noteHtml(row))}><Copy aria-hidden="true" className="size-4" /></button>{actions(index, row.source.title)}</div>
           </li>;
         }
         const term = saved.body[index] as GlossaryEntry | StyleGuideEntry, lang = "locale" in term ? term.locale : term.language, tags = "locale" in term ? term.tags ?? [] : [], extra = "locale" in term ? [term.context, term.note, term.caseRule === "exact" && "Capital letters must match"] : [term.example, term.note];
@@ -199,7 +217,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
       })}
     </ul>}
     {kind === "sources" && saved.body.length > 0 && <div className="flex min-w-0 flex-wrap items-center gap-2">
-      <button type="button" className={actionButtonClass("tonal")} onClick={() => void copy(formatted.map(row => row.reference).join("\n"), "Bibliography copied.")}><Copy aria-hidden="true" className="size-4" />Copy bibliography</button>
+      <button type="button" className={actionButtonClass("tonal")} onClick={() => void copy(formatted.map(row => row.reference).join("\n"), "Bibliography copied.", bibliographyHtml(saved.body as CitationRecord[], style))}><Copy aria-hidden="true" className="size-4" />Copy bibliography</button>
       <p className="text-sm text-fg-secondary">To print it, turn on a bibliography in Export.</p>
     </div>}
   </section>;

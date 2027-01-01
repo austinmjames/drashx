@@ -116,8 +116,8 @@ try {
       await page.getByRole("button", { name: "Download Word", exact: true }).and(page.locator(":not([aria-disabled=true])")).waitFor();
     }
     // SBL: italic titles and hanging lines, in all three files, with nothing in the project changed.
-    // A project that saved SBL in a later version keeps it, and its other settings, though it is not offered yet.
-    await style.click(); assert.deepEqual((await page.getByRole("option").filter({ visible: true }).allInnerTexts()).map(name => name.trim()), ["None", "Author and date", "Numbered"]); await page.keyboard.press("Escape");
+    // A project that saved SBL in a later version keeps it, and its other settings.
+    await style.click(); assert.deepEqual((await page.getByRole("option").filter({ visible: true }).allInnerTexts()).map(name => name.trim()), ["None", "Author and date", "Numbered", "SBL"]); await page.keyboard.press("Escape");
     project.export_settings = { ...sent, bibliography: "sbl" }; await page.goto(url); await page.getByRole("button", { name: /^Contents and indexes/ }).click();
     assert.match(await style.innerText(), /SBL/u); assert.match(await which.innerText(), /Only sources cited/u, "other settings are kept");
     const inSbl = await build();

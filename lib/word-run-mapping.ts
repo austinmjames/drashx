@@ -37,6 +37,8 @@ export type WordParagraph = {
   // Set on a section's title paragraph so a writer can start that section on a new page.
   startsSection?: true;
   list?: WordList;
+  // A second-level line of the contents page or an index.
+  indented?: true;
   // Paragraphs of one table follow each other, row by row. Every cell has at least one.
   cell?: { table: number; row: number; column: number; columns: number; heading: boolean; rtl: boolean };
   runs: WordRun[];
