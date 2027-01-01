@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Reading edition order by collection (#59, #60, #61)
+Choose a reading edition and up to four fallbacks for each collection and, optionally, each project. These choices affect only your own reader view, never the manuscript or other readers. Signed-in ranking preferences require the new private account storage; without it, options explain that the order lasts only while the page remains open.
+
 ### Unused planning code removed
 Six early planners that finished features replaced, the retired verse of the day's data, and a few exports nothing used are gone. Old verse-of-the-day links still open Resources.
 
