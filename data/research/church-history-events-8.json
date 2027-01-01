@@ -47,6 +47,14 @@
    "url": "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/87001785_text#page=11",
    "license": "Original DrashX factual summary; linked source not reproduced",
    "standpoint": "National Register of Historic Places historical documentation"
+  },
+  "tcd-1641-depositions": {
+   "title": "The 1641 Depositions (MSS 809–841)",
+   "author": "Trinity College Dublin Library",
+   "year": 2010,
+   "url": "https://www.tcd.ie/library/research-collections/subject-strengths/1641-depositions.php",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Primary-document archival collection description"
   }
  },
  "events": [
@@ -670,13 +678,13 @@
   {
    "id": "event:irish-rising-of-1641",
    "tradition": "christian",
-   "title": "A Catholic uprising in Ireland",
+   "title": "The Irish rebellion begins",
    "startYear": 1641,
    "endYear": 1641,
    "dating": "recorded",
    "place": "Ireland",
-   "description": "Many Protestants are killed or driven from their homes.",
-   "detail": "Limits on Catholics had built up great anger. Estimates of the dead varied widely, from 40,000 to 400,000.",
+   "description": "The uprising intensifies religious and political conflict in Ireland.",
+   "detail": "Witness accounts describe violence and displacement during the rebellion. Historians dispute the scope and interpretation of some of these reports.",
    "tags": [
     "religious",
     "military & conflict"
@@ -685,11 +693,13 @@
    "evidence": [
     {
      "source": "kurtz-3",
-     "text": "In October, A.D. 1641, a desperate outbreak of the Catholics took place throughout the country."
+     "text": "A.D. 1641, a desperate outbreak of the Catholics took place throughout the country."
     },
     {
-     "source": "kurtz-3",
-     "text": "The number of those who suffered is variously estimated from 40,000 to 400,000."
+     "source": "tcd-1641-depositions",
+     "kind": "factual-summary",
+     "text": "The archive contains testimony collected after the 1641 rebellion, including disputed accounts of violence against Protestant settlers.",
+     "locator": "Collection overview, manuscripts 809–841"
     }
    ]
   },
