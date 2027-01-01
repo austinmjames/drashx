@@ -44,7 +44,9 @@ const singleUseFixture=process.env.DRASHX_SINGLE_USE_INVITE_FIXTURE==="1";
 const singleUseDisabledFixture=process.env.DRASHX_SINGLE_USE_INVITE_DISABLED_FIXTURE==="1";
 const singleUseLegacyFixture=process.env.DRASHX_SINGLE_USE_INVITE_LEGACY_FIXTURE==="1";
 const projectBioFixture=process.env.DRASHX_PROJECT_BIO_FIXTURE==="1";
-const profileSectionsFixture=process.env.DRASHX_PROFILE_SECTIONS_FIXTURE==="1";
+let failPromptAnswer=false;const promptAnswers=[];
+const profilePromptFixture=process.env.DRASHX_PROFILE_PROMPT_FIXTURE==="1";
+const profileSectionsFixture=process.env.DRASHX_PROFILE_SECTIONS_FIXTURE==="1"||profilePromptFixture;
 const integratedProfileFixture=process.env.DRASHX_INTEGRATED_PROFILE_FIXTURE==="1";
 const originalSourceProjectFixture=process.env.DRASHX_ORIGINAL_SOURCE_PROJECT_FIXTURE==="1";
 const scriptureSearchProjectFixture=process.env.DRASHX_SCRIPTURE_SEARCH_PROJECT_FIXTURE==="1";
@@ -128,6 +130,7 @@ if(projectBioFixture)await db.exec("update private.project_bio_controls set enab
 if(articleLimitFixture)await db.exec("update private.article_limit_controls set enabled=true");
 if(integratedProfileFixture||identityFixture||badgeFixture)await db.exec("update private.custom_avatar_controls set enabled=true");
 if(badgeFixture)await db.exec("update private.project_publication_controls set enabled=true");
+if(profilePromptFixture)await db.exec("update private.profile_publish_prompt_controls set enabled=true");
 if(profileSectionsFixture)await db.exec("update private.user_follow_controls set enabled=true;update private.user_block_controls set enabled=true");
 if(discussionFixture||notificationsFixture)await db.exec("update private.project_publication_controls set enabled=true;update private.project_community_controls set enabled=true;update private.project_discussion_controls set enabled=true");
 if(portfolioFixture)await db.exec("update private.project_publication_controls set enabled=true;update private.work_publication_controls set enabled=true;update private.profile_portfolio_controls set enabled=true;update private.link_share_controls set enabled=true");
@@ -400,7 +403,10 @@ const api=createServer(async(req,res)=>{
     if(name==="my_project_bio_visibility")return projectBioFixture||profileSectionsFixture?(await first("select public.my_project_bio_visibility() data")).data:null;
     if(name==="studio_member_bios")return projectBioFixture?rows("select * from public.studio_member_bios($1)",[info.p_project]):[];
     if(name==="my_profile_contribution_totals")return portfolioFixture?(await first("select public.my_profile_contribution_totals() data")).data:null;
-    if(name==="my_profile_portfolio")return portfolioFixture?(await first("select public.my_profile_portfolio($1) data",[info.p_query??""])).data:null;
+    if(name==="my_profile_publish_prompt")return profilePromptFixture?(await first("select public.my_profile_publish_prompt() data")).data:null;
+    if(name==="answer_my_profile_publish_prompt"){promptAnswers.push(info.p_choice);if(failPromptAnswer)throw new Error("Synthetic failure");return (await first("select public.answer_my_profile_publish_prompt($1,$2) data",[info.p_version,info.p_choice])).data;}
+    if(name==="my_profile_badges")return profilePromptFixture?(await first("select public.my_profile_badges() data")).data:[];
+    if(name==="my_profile_portfolio")return portfolioFixture||profilePromptFixture?(await first("select public.my_profile_portfolio($1) data",[info.p_query??""])).data:null;
     if(name==="read_public_profile_portfolio")return portfolioFixture?(await first("select public.read_public_profile_portfolio($1) data",[info.p_handle])).data:null;
     if(name==="save_my_profile_portfolio")return (await first("select public.save_my_profile_portfolio($1,$2::uuid[],$3,$4,$5,$6) data",[info.p_revision,info.p_selected,info.p_show_works,info.p_show_project_count,info.p_show_commentary_count,info.p_show_article_count])).data;
     if(name==="work_publication_available")return portfolioFixture?(await first("select public.work_publication_available() data")).data:false;
@@ -2102,6 +2108,58 @@ try{
    const v=await open(viewer,390,href+longId);await v.p.getByRole("heading",{name:"Concurrent change",exact:true}).waitFor();assert.equal(await body(v.p).count(),0);assert.equal(await v.p.getByRole("button",{name:"Edit article",exact:true}).count(),0);await v.c.close();
    console.log("1280 expired Pro non-growth, persisted limit, CAS draft retention and viewer protection PASS");
    }
+  }
+ }else if(profilePromptFixture){
+  const axeSource=await readFile("node_modules/axe-core/axe.min.js","utf8");
+  const privacyVersion=(await first("select version from public.legal_documents where slug='privacy' and requires_acceptance order by published_at desc,version desc limit 1")).version;
+  await q("insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) select version,published_at,title,encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version=$1 on conflict(version) do nothing",[privacyVersion]);
+  await q("update public.profiles set collaboration_name='Prompt fixture' where id=$1",[recipient]);
+  const handle=(await serial(()=>actor(recipient,()=>first("select public.my_username_status() data")))).data.handle;
+  const reset=(withDraft=false)=>serial(async()=>{
+   await q("delete from public.public_profile_drafts where user_id=$1",[recipient]);await q("delete from private.profile_publish_prompt_answers where user_id=$1",[recipient]);
+   await q("update private.username_reservations set was_public=false where user_id=$1",[recipient]);promptAnswers.length=0;failPromptAnswer=false;
+   if(withDraft)await actor(recipient,()=>q("insert into public.public_profile_drafts(user_id,handle,public_name,bio,status,show_bio_public,religion) values($1,$2,'Draft name','Shown bio','Hidden status',true,'Hidden religion')",[recipient,handle]));
+  });
+  const state=()=>serial(()=>first("select published,search_discoverable,public_name,show_bio_public,show_status_public from public.public_profile_drafts where user_id=$1",[recipient]));
+  const answer=()=>serial(async()=>(await first("select choice from private.profile_publish_prompt_answers where user_id=$1",[recipient]))?.choice??null);
+  const anyone=()=>serial(()=>actor(null,()=>first("select public.read_public_profile($1) data",[handle]))).then(row=>row.data);
+  for(const [width,scheme] of [[320,"dark"],[390,"light"],[768,"light"],[1280,"dark"]]){
+   await reset(true);
+   const c=await make(recipient,width),p=await c.newPage();p.setDefaultTimeout(15000);await p.emulateMedia({colorScheme:scheme});
+   const dialog=p.getByRole("dialog",{name:"Publish your profile?",exact:true}),keep=dialog.getByRole("button",{name:"Keep private",exact:true}),publish=dialog.getByRole("button",{name:"Publish & show in search",exact:true});
+   const quiet=async why=>{await p.goto(base+"/profile/view");await p.getByText("Only you can see this.",{exact:true}).waitFor();await sleep(900);assert.equal(await dialog.count(),0,why);};
+   await p.goto(base+"/profile/view");await dialog.waitFor();await sleep(300);
+   // Says exactly what becomes public, and nothing that stays hidden.
+   await dialog.getByText("Draft name",{exact:true}).waitFor();await dialog.getByText("@"+handle,{exact:true}).waitFor();
+   assert.deepEqual(await dialog.getByRole("list",{name:"Also shown"}).getByRole("listitem").allInnerTexts(),["Join date","Bio"]);
+   const [a,b]=[await keep.boundingBox(),await publish.boundingBox()];
+   assert(a.height>=44&&b.height>=44&&Math.abs(a.width-b.width)<1,"the two answers are not equal");assert.equal(await keep.getAttribute("class"),await publish.getAttribute("class"));
+   assert(a.x>=0&&b.x+b.width<=width&&Math.max(a.y+a.height,b.y+b.height)<=860);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   await p.evaluate(axeSource);assert.deepEqual(await p.evaluate(async()=>(await window.axe.run(document.querySelector("dialog[open]"))).violations.map(v=>v.id)),[]);
+   if(process.env.DRASHX_SHOTS)await p.screenshot({path:process.env.DRASHX_SHOTS+"/prompt-"+width+".png"});
+   // Escape keeps it private, is remembered, and is never asked again.
+   await p.keyboard.press("Escape");await dialog.waitFor({state:"detached"});for(let i=0;i<40&&!await answer();i++)await sleep(50);
+   assert.equal(await answer(),"private");assert.equal((await state()).published,false);assert.equal(await anyone(),null);await quiet("asked twice");
+   // The Keep private button and a tap outside do the same; a lost answer says so and asks again.
+   await reset(true);failPromptAnswer=true;await p.goto(base+"/profile/view");await keep.click();await p.getByText("Still private. Your answer wasn’t saved.",{exact:true}).waitFor();assert.equal((await state()).published,false);
+   failPromptAnswer=false;await p.goto(base+"/profile/view");await dialog.waitFor();await sleep(300);await p.mouse.click(width/2,20);await dialog.waitFor({state:"detached"});for(let i=0;i<40&&!await answer();i++)await sleep(50);assert.equal(await answer(),"private");
+   // Details changed in another tab: nothing is published until they are shown.
+   await reset(true);await p.goto(base+"/profile/view");await dialog.waitFor();await sleep(300);
+   await serial(()=>actor(recipient,()=>q("update public.public_profile_drafts set show_status_public=true where user_id=$1",[recipient])));
+   await publish.click();await dialog.getByRole("alert").filter({hasText:"Not published. Reload to review your current details."}).waitFor();assert.equal((await state()).published,false);assert.equal(await answer(),null);
+   if(process.env.DRASHX_SHOTS&&width===320)await p.screenshot({path:process.env.DRASHX_SHOTS+"/prompt-changed.png"});
+   await p.reload();await dialog.waitFor();await sleep(300);await c.setOffline(true);await publish.click();await dialog.getByRole("alert").filter({hasText:"Could not reach DrashX"}).waitFor();await c.setOffline(false);
+   await p.reload();await dialog.getByText("Status update",{exact:true}).waitFor();await sleep(300);
+   await publish.focus();await p.keyboard.press("Enter");await p.waitForURL(u=>u.pathname==="/people/"+handle);await p.getByRole("heading",{name:"Draft name",exact:true}).waitFor();
+   assert.deepEqual(await state(),{published:true,search_discoverable:true,public_name:"Draft name",show_bio_public:true,show_status_public:true});
+   const shown=await anyone();assert.equal(shown.bio,"Shown bio");assert.equal(shown.status,"Hidden status");assert.equal(shown.religion,"");
+   // Going private again later is not asked about, even if the answer itself was lost.
+   await serial(async()=>{await q("delete from private.profile_publish_prompt_answers where user_id=$1",[recipient]);await actor(recipient,()=>q("update public.public_profile_drafts set published=false where user_id=$1",[recipient]));});await quiet("asked after unpublishing");
+   // No saved profile yet: publishing shows the name and username only.
+   await reset();await p.goto(base+"/profile/view");await dialog.getByText("Prompt fixture",{exact:true}).waitFor();await sleep(300);await publish.click();await p.waitForURL(u=>u.pathname==="/people/"+handle);
+   assert.deepEqual(await state(),{published:true,search_discoverable:true,public_name:"Prompt fixture",show_bio_public:false,show_status_public:false});
+   await reset(true);await serial(()=>q("update private.profile_publish_prompt_controls set enabled=false"));await quiet("asked while switched off");await serial(()=>q("update private.profile_publish_prompt_controls set enabled=true"));
+   await c.close();console.log(width,"publish question: disclosure, equal answers, Escape, outside tap, lost answer, changed details, offline, publish, once only and axe PASS");
   }
  }else if(profileSectionsFixture){
   const privacyVersion=(await first("select version from public.legal_documents where slug='privacy' and requires_acceptance order by published_at desc,version desc limit 1")).version;
