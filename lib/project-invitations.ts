@@ -79,3 +79,10 @@ export function decodeEmailOutbox(value:unknown):EmailInvitation[]{
     return [{id,email:row.email,role:row.role,access_level:row.access_level as ProjectAccessLevel|null|undefined,token:state==="expired"||state==="declined"?null:token,expires_at:row.expires_at,state,...(revision!==null&&p?{revision,permissions:p}:{})}];
   });
 }
+
+/** The projects offered on someone's public profile (#71). Anything unreadable offers none. */
+export type InviteProject={slug:string;title:string};
+export function decodeInviteProjects(value:unknown):InviteProject[]{
+  if(!Array.isArray(value))return [];
+  return value.flatMap(row=>typeof row?.slug==="string"&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(row.slug)&&typeof row.title==="string"&&row.title.trim()?[{slug:row.slug,title:row.title}]:[]);
+}

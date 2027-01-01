@@ -51,7 +51,7 @@ function subscribe(cb: () => void) {
   return () => m.removeEventListener("change", cb);
 }
 const screen = () => window.matchMedia(query).matches;
-export type IntroductionPanelData = { /** Version history for this chapter, for editors while project tools are on. */ history?:string; tabs:IntroPanelTab[]; initial?:string; canEdit:boolean; move:(id:number,delta:-1|1|null,target:number|null)=>Promise<{error?:string}>; remove:(id:number)=>Promise<{error?:string}> };
+export type IntroductionPanelData = { /** Version history for this chapter, for editors while project tools are on. */ history?:string; tabs:IntroPanelTab[]; initial?:string; canEdit:boolean; move:(id:number,delta:-1|1|null,target:number|null)=>Promise<{error?:string}>; place:(id:number,atEnd:boolean)=>Promise<{error?:string}>; remove:(id:number)=>Promise<{error?:string}> };
 type ChapterRegistration = { panels:Record<string,ReactNode>; panelRevisions:Record<string,string>; introductionPanel?:IntroductionPanelData };
 const RegisterChapter = createContext<(key:string,value:ChapterRegistration)=>void>(()=>{});
 export const useChapterRegistration = () => useContext(RegisterChapter);
@@ -395,7 +395,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
     {!intro && <div data-writing-beside="" hidden={!research} id={`${tabsId}-research`} role="tabpanel" aria-labelledby={`${tabsId}-research-tab`}>{(research || covering && !panes && usual === "research") && <VerseResearchTab passage={selected} collection={researchScope} onStudy={openStudy} onLeave={mobile ? () => sheet.current?.close() : undefined}/>}</div>}
     {!intro && notebook && <div data-writing-beside="" hidden={!notes} id={`${tabsId}-notes`} role="tabpanel" aria-labelledby={`${tabsId}-notes-tab`}>{notes && <NotebookTab key={notebook} actor={notebook} passage={selected} importProject={guestDrafts?importProject:undefined} onLeave={mobile ? () => sheet.current?.close() : undefined}/>}</div>}
     {!intro && guest && <div data-writing-beside="" hidden={!notes} id={`${tabsId}-notes`} role="tabpanel" aria-labelledby={`${tabsId}-notes-tab`}>{notes && <GuestWriting kind="note" passage={selected}/>}</div>}
-    {intro && activeIntro && <IntroPanel tabs={activeIntro.tabs} current={intro.tab} onSelect={tab=>setIntro({chapter:intro.chapter,tab})} onNavigate={mobile ? () => sheet.current?.close() : undefined} canEdit={activeIntro.canEdit} move={activeIntro.move} remove={activeIntro.remove}/>}
+    {intro && activeIntro && <IntroPanel tabs={activeIntro.tabs} current={intro.tab} onSelect={tab=>setIntro({chapter:intro.chapter,tab})} onNavigate={mobile ? () => sheet.current?.close() : undefined} canEdit={activeIntro.canEdit} move={activeIntro.move} place={activeIntro.place} remove={activeIntro.remove}/>}
   </>;
   const showTabs=!intro&&!apart;
   const chooseInView=()=>[...readerShell.current?.querySelectorAll<HTMLElement>("[data-studio-verse-card]")??[]].find(card=>card.getBoundingClientRect().bottom>200)?.querySelector<HTMLButtonElement>(".verse-commentary-trigger")?.click();

@@ -4,8 +4,8 @@ import { findCatalogBook } from "@/lib/scripture";
 import { projectArticlesHref, parseArticleMove } from "@/lib/article-manager";
 import { managerContext } from "./manager-data";
 
-export async function changeManagedArticle(slug:string,id:number,kind:"delete"|"up"|"down") {
-  if(!Number.isSafeInteger(id)||id<1||!["delete","up","down"].includes(kind))return {error:"Unknown article action."};
+export async function changeManagedArticle(slug:string,id:number,kind:"delete"|"up"|"down"|"start"|"end") {
+  if(!Number.isSafeInteger(id)||id<1||!["delete","up","down","start","end"].includes(kind))return {error:"Unknown article action."};
   const ctx=await managerContext(slug);
   if(!ctx.canEdit)return {error:"Only project editors can change articles."};
   const article=await ctx.supabase.from("chapter_intro_articles").select("id").eq("project_id",ctx.project.id).eq("id",id).maybeSingle();
@@ -13,6 +13,9 @@ export async function changeManagedArticle(slug:string,id:number,kind:"delete"|"
   if(kind==="delete") {
     const result=await ctx.supabase.from("chapter_intro_articles").delete().eq("project_id",ctx.project.id).eq("id",id).select("id").maybeSingle();
     if(result.error||!result.data)return {error:"The article could not be deleted."};
+  } else if(kind==="start"||kind==="end") {
+    const result=await ctx.supabase.rpc("place_intro_article",{p_id:id,p_at_end:kind==="end"});
+    if(result.error||result.data!==true)return {error:"The article could not be moved."};
   } else {
     const result=await ctx.supabase.rpc("move_intro_article",{p_id:id,p_step:kind==="up"?-1:1,p_target:null});
     if(result.error)return {error:"The article could not be moved."};

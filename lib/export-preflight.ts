@@ -106,6 +106,7 @@ function writing(data: ExportData, { slug, numbering, options }: PreflightContex
     (chapter.bookIntros ?? (chapter.bookIntro ? [chapter.bookIntro] : [])).forEach(article);
     for (const group of chapter.parshahArticleGroups ?? []) group.articles.forEach(article);
     (chapter.chapterIntros ?? (chapter.chapterIntro ? [chapter.chapterIntro] : [])).forEach(article);
+    for (const group of chapter.endArticles ?? []) group.articles.forEach(article);
     for (const verse of chapter.verses) {
       const place = versePlace(slug, numbering, chapter.book, chapter.number, verse.label, verse.reference);
       if (options.translation && verse.translation) found.push({ place, body: verse.translation, notes: verse.footnotes, translation: true });
