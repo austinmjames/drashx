@@ -3,6 +3,8 @@ import {PublicResearchList} from "@/app/components/public-research-list";
 import {PublishedProjectScope} from "@/app/components/project-public-scope";
 import {ProjectCommunity,PublicProjectFollow,PublicProjectWritingPrompt} from "@/app/components/project-community";
 import {listProjectPreviews,listPublicProjectWorks,readPublishedProjectIdentity} from "@/lib/public-work-data";
+import {PublicBook} from "@/app/components/public-book";
+import {readPublicProjectBook} from "@/lib/published-books-server";
 import {ProjectRecommendations} from "@/app/components/public-recommendations";
 import {PreviewWork} from "@/app/components/preview-work";
 import {PublicWorkList} from "@/app/components/public-work-list";
@@ -30,7 +32,7 @@ async function ManagerEdit({publicId}:{publicId:string}){
  return !error&&typeof data==="string"&&data?<PublicEditLink href={`/projects/${encodeURIComponent(data)}#project-details`} label="Edit project"/>:null;
 }
 async function PublicProject({params}:Props){
- const {publicId}=await params,project=await readPublishedProjectIdentity(publicId);
+ const {publicId}=await params,[project,book]=await Promise.all([readPublishedProjectIdentity(publicId),readPublicProjectBook(publicId)]);
  if(!project)return <main className="mx-auto grid w-full max-w-3xl place-content-center justify-items-center gap-3 px-4 py-12 text-center"><LockKeyhole className="size-8 text-fg-secondary" aria-hidden="true"/><h1 className="text-lg font-medium">This project is private.</h1></main>;
  // A one-line description sits in the header; a longer one keeps its own section. Never both.
  const brief=project.about.length<=140&&!/\n/.test(project.about.trim()),about=brief?"":project.about;
@@ -44,6 +46,7 @@ async function PublicProject({params}:Props){
   {(about||project.supportUrl)&&<section aria-label={about?"About project":"Support project"} className="grid min-w-0 gap-2 border-b border-border-subtle pb-3">{about&&<><h2 className="text-base font-semibold">About</h2><p dir="auto" className="whitespace-pre-wrap wrap-anywhere text-sm leading-relaxed">{about}</p></>}
    {project.supportUrl&&<a href={project.supportUrl} target="_blank" rel="noopener noreferrer nofollow ugc" referrerPolicy="no-referrer" className={accountSecondaryButtonClass+" w-fit max-w-full justify-self-start"} aria-label={`Support project (opens ${new URL(project.supportUrl).hostname} in a new tab)`}><HeartHandshake className="size-4 shrink-0" aria-hidden="true"/>Support project<ExternalLink className="size-4 shrink-0" aria-hidden="true"/></a>}
   </section>}
+  {book&&<PublicBook book={book}/>}
   {project.scopeSummary&&<PublishedProjectScope summary={project.scopeSummary}/>}
   {project.progress&&<section className="grid gap-2 rounded-2xl bg-md-surface-container p-4"><h2 className="text-lg font-semibold">Project progress</h2><dl className="grid grid-cols-3 gap-2"><div><dt className="text-sm text-fg-secondary">Verses worked on</dt><dd className="font-medium">{project.progress.verses}</dd></div><div><dt className="text-sm text-fg-secondary">Commentary entries</dt><dd className="font-medium">{project.progress.commentary}</dd></div><div><dt className="text-sm text-fg-secondary">Articles</dt><dd className="font-medium">{project.progress.articles}</dd></div></dl></section>}
   {project.showPublicWorks&&<PreviewWork works={await listProjectPreviews(publicId)}/>}

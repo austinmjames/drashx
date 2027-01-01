@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Published books (off)
+AUS-284: a project owner can list one published book with a plain Amazon link, a site administrator reviews that exact version, and the reviewed book shows on the public project page. A Published books page and its footer link appear only once three reviewed books are public. Everything is off by default; an owner can still remove a listing while it is off. No affiliate tags, search indexing, export or billing changes.
+
 ### Keep word-card references focused on desktop (#351)
 Changing the book filter no longer switches the active word when a shorter result exposes scripture underneath the pointer. Explicit clicks, keyboard navigation, hover-only lookup and dismissal remain available. No database migration.
 

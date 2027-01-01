@@ -15,6 +15,9 @@ import { AccountPrefsSync } from "./components/account-prefs-sync";
 import { PageScrollbar } from "./components/page-scrollbar";
 import { ReaderPrefsSync } from "./components/reader-prefs-sync";
 import { SiteFooter } from "./components/site-footer";
+import { PublishedBooksLink } from "./components/published-books-link";
+import { publishedBooksEnabled } from "@/lib/published-books-server";
+import { showWorkspaceFooter } from "@/lib/workspace-footer";
 import { SiteHeader } from "./components/site-header";
 import { SiteHeaderPlaceholder } from "./components/site-header-placeholder";
 import { GlobalNavigation } from "./components/global-navigation";
@@ -53,7 +56,9 @@ export const metadata: Metadata = {
 async function FooterWithVerifiedMetrics() {
   const [metrics,{user},requestHeaders]=await Promise.all([analyticsControls(),currentUser(),headers()]);
   const visitor=metrics.shown?await analyticsVisitor():null;
-  return <><WorkspaceFooter signedIn={Boolean(user)} initialPath={requestHeaders.get("x-drashx-navigation-path")??"/"}><SiteFooter metrics={metrics.shown} metricsVerified={metrics.verified}/></WorkspaceFooter>{visitor && <AnalyticsConsent {...visitor} verified={metrics.verified && visitor.known} />}</>;
+  const path=requestHeaders.get("x-drashx-navigation-path")??"/";
+  const extra=publishedBooksEnabled()&&showWorkspaceFooter(path,Boolean(user))?<Suspense fallback={null}><PublishedBooksLink/></Suspense>:null;
+  return <><WorkspaceFooter signedIn={Boolean(user)} initialPath={path}><SiteFooter metrics={metrics.shown} metricsVerified={metrics.verified} extra={extra}/></WorkspaceFooter>{visitor && <AnalyticsConsent {...visitor} verified={metrics.verified && visitor.known} />}</>;
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
