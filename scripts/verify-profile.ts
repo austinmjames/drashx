@@ -10,7 +10,9 @@ import {
 } from "../lib/profile";
 import {
   DEFAULT_READER_PREFS,
+  accountReaderPrefs,
   readerPrefsFromStored,
+  withDevicePrefs,
   resolveAccountPrefs,
   sameReaderPrefs,
 } from "../lib/reader-prefs";
@@ -68,6 +70,11 @@ function main() {
   assert(sameReaderPrefs(remote, readerPrefsFromStored(remote) ?? DEFAULT_READER_PREFS), "stored prefs did not round-trip");
   assert(readerPrefsFromStored(null) === null, "a missing prefs column was treated as defaults");
   assert(readerPrefsFromStored(["dark"]) === null, "an array of prefs was accepted");
+  const both = accountReaderPrefs(remote);
+  assert(both !== null && sameReaderPrefs(both.phone, both.computer), "an older save did not reach both devices");
+  const split = accountReaderPrefs(JSON.parse(JSON.stringify(withDevicePrefs(remote, "phone", { ...DEFAULT_READER_PREFS, theme: "sepia" }))));
+  assert(split?.phone.theme === "sepia" && split.computer.theme === remote.theme, "a phone change reached the computer");
+  assert(accountReaderPrefs(null) === null, "an account with nothing saved got settings");
   assert(readerPrefsFromStored({ theme: "nope" })?.theme === "system", "an unknown theme was kept");
 
   const registerPage = readFileSync("app/register/page.tsx", "utf8");

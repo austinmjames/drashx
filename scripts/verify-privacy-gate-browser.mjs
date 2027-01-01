@@ -21,13 +21,13 @@ const enc=v=>Buffer.from(JSON.stringify(v)).toString("base64url");
 const exp=Math.floor(Date.now()/1000)+3600;
 const session="base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:user.id,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user});
 let mode="current",published=true,profileComplete=true,failAcceptances=0;
-// Holds the agreement, acceptance and profile reads until all three have been asked for. One that has to be let go early was waiting for the others.
+// Holds the acceptance and profile reads until both have been asked for. The published document is remembered for a minute. One that has to be let go early was waiting for the others.
 const asked=[],together=new Set();let holding=false,early=0,letGo=()=>{},allThere=Promise.resolve();
 const hold=()=>{together.clear();early=0;holding=true;allThere=new Promise(done=>{letGo=()=>{holding=false;done();};});};
 const api=createServer(async(req,res)=>{
  const name=new URL(req.url,"http://localhost").pathname.split("/").at(-1);
  asked.push(name);
- if(holding&&["legal_documents","legal_acceptances","profiles"].includes(name)){together.add(name);if(together.size===3)letGo();else await Promise.race([allThere,sleep(3000).then(()=>{if(holding)early++;})]);}
+ if(holding&&["legal_acceptances","profiles"].includes(name)){together.add(name);if(together.size===2)letGo();else await Promise.race([allThere,sleep(3000).then(()=>{if(holding)early++;})]);}
  const signedIn=req.headers.authorization?.split(".").length===3;
  const send=(value,status=200)=>{if(req.headers.accept?.includes("object")&&Array.isArray(value))value=value[0]??null;res.writeHead(status,{"Content-Type":"application/json"}).end(JSON.stringify(value));};
  if(name==="user")return signedIn?send(user):send({message:"Not signed in"},401);
@@ -110,7 +110,7 @@ try{
    }else if(m==="transient"){
     await page.goto(base+"/projects");await page.getByRole("heading",{name:"Projects",exact:true}).waitFor();assert.equal(failAcceptances,0);assert.equal(documentRequests.includes("/legal/accept"),false);
    }else if(m==="current"||m==="both"){
-    hold();await page.goto(base+"/projects");assert.equal(early,0,"the page checks wait for each other");assert.equal(together.size,3);await page.getByRole("heading",{name:"Projects",exact:true}).waitFor();assert.equal(new URL(page.url()).pathname,"/projects");
+    hold();await page.goto(base+"/projects");assert.equal(early,0,"the page checks wait for each other");assert.equal(together.size,2);await page.getByRole("heading",{name:"Projects",exact:true}).waitFor();assert.equal(new URL(page.url()).pathname,"/projects");
     await page.goto(base+"/legal/accept?next=%2Fprojects");await page.getByRole("heading",{name:"Projects",exact:true}).waitFor();
    }else{
     await page.goto(base+"/projects");await page.getByRole("heading",{name:m==="unavailable"?"Privacy check unavailable":"Accept the terms",exact:true}).waitFor();
@@ -160,7 +160,8 @@ try{
   const reads=async path=>{asked.length=0;const answer=await proxy(new NextRequest(base+path,{headers:{cookie:"sb-127-auth-token="+session}}));const to=answer.headers.get("location");return [to&&new URL(to).pathname+new URL(to).search,[...asked].sort()];};
   for(const path of ["/join","/legal/privacy","/legal/accept?next=%2Fprojects","/login","/register","/auth/confirmed","/api/health"])assert.deepEqual(await reads(path),[null,["user"]],path);
   assert.deepEqual(await reads(details),[null,["legal_acceptances","legal_documents","user"]]);
-  assert.deepEqual(await reads("/projects"),[details,["legal_acceptances","legal_documents","profiles","user"]]);
+  assert.deepEqual(await reads("/projects"),[details,["legal_acceptances","profiles","user"]],"the document read a moment ago is remembered");
+  mode="legacy";assert.deepEqual(await reads("/projects"),[accept,["legal_acceptances","legal_acceptances","legal_documents","profiles","user"]],"a missing agreement is confirmed with a fresh document");mode="current";
   console.log("exempt paths read no agreement or profile, the details page reads no profile PASS");
  }
 }finally{await browser?.close();app.kill();api.close();}

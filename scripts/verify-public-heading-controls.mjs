@@ -90,7 +90,7 @@ try {
         const sections = page.getByRole("link", { name: "Works by section", exact: true });
         const box = await sections.boundingBox();
         assert.ok(box && box.height >= 44 && box.width >= 44, "Works by section link must remain an accessible touch target");
-        assert.equal(await sections.count(),1);assert.equal(await sections.getAttribute("title"),"Works by section");
+        assert.equal(await sections.count(),1);assert.equal((await sections.innerText()).trim(),viewport.width<640?"Sections":"Works by section");
         assert.equal(await sections.locator("svg").count(), 1);
         await sections.focus();
         assert.ok(await sections.evaluate(element => element.matches(":focus-visible")));
@@ -104,7 +104,7 @@ try {
       }
 
       if (item.kind === "sections") {
-        const back = page.getByRole("link", { name: "Back to Browse texts", exact: true });
+        const back = page.getByRole("link", { name: "Back to Books", exact: true });
         assert.equal(await back.getAttribute("href"), "/browse");
         const box = await back.boundingBox();
         assert.ok(box && box.width >= 44 && box.height >= 44);
@@ -134,7 +134,7 @@ try {
           assert.ok(box && box.width >= 44 && box.height >= 44, `${label} must be a 44px touch target`);
           await link.focus();
           assert.ok(await link.evaluate(element => element.matches(":focus-visible")), `${label} must show keyboard focus`);
-          assert.ok(await link.evaluate(element => getComputedStyle(element).outlineStyle !== "none"), `${label} must have a visible focus outline`);
+          assert.ok(await link.evaluate(element => [getComputedStyle(element),getComputedStyle(element,"::before")].some(style=>style.outlineStyle!=="none"&&parseFloat(style.outlineWidth)>=2)), `${label} must have a visible focus outline`);
         }
       }
     }
@@ -142,7 +142,7 @@ try {
     if(faithSession&&viewport.width===1280){
       await page.context().addCookies([{name:"sb-127-auth-token",value:faithSession,url:base}]);
       await page.goto(base+"/read/genesis/50");
-      await page.getByRole("heading",{name:"Bereishit 50",exact:true}).waitFor();
+      await page.getByRole("heading",{name:"Bereishit 50",exact:true,level:1}).waitFor();
       const nav=page.getByRole("navigation",{name:"Chapters around Bereishit 50",exact:true});
       const next=nav.getByRole("link",{name:"Next chapter: Shemot 1",exact:true});
       await next.waitFor();assert.equal(await next.getAttribute("href"),"/read/exodus/1");

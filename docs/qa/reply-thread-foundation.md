@@ -86,7 +86,7 @@ remain a subsequent integration; the gate stays off.
 The early database prototype for reply activity was never released. Replies,
 mentions and thread activity now reach people through `my_notifications` and
 `open_my_notification`. The prototype and the functions it fed were removed in
-`20261231130000_retired_notification_functions.sql`.
+`20270101031600_retired_notification_functions.sql`.
 
 ## Unified Review UI integration (unreleased and protected-QA gated)
 

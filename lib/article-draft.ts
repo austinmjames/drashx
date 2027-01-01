@@ -1,9 +1,10 @@
 import {ARTICLE_DOCUMENT_BYTES} from "./article-length";
+import {isTagList} from "./entry-tags";
 import {inspectIntroDraftDocument,type IntroNode} from "./chapter-intro-document";
 import {articleDraftPrefix} from "./commentary-draft";
 import type {ScopeChoice} from "./introduction-scope";
 export type ArticleDraftScope={accountId:string;projectId:number;entryId:number|null;newTarget:string|null};
-export type ArticleDraft={baseline:string;title:string;hideTitle:boolean;document:IntroNode;possiblySubmitted?:boolean};
+export type ArticleDraft={baseline:string;title:string;hideTitle:boolean;document:IntroNode;tags?:string[];possiblySubmitted?:boolean};
 type DraftStorage=Pick<Storage,"getItem"|"setItem"|"removeItem">;
 const maxBytes=ARTICLE_DOCUMENT_BYTES+4096,maxAge=24*60*60*1000;
 const positive=(n:unknown):n is number=>typeof n==="number"&&Number.isSafeInteger(n)&&n>0;
@@ -32,7 +33,7 @@ function clean(value:unknown):ArticleDraft|null{
  if(typeof row.baseline!=="string"||!row.baseline||row.baseline.length>128||/[\u0000-\u001f\u007f]/u.test(row.baseline)||typeof row.title!=="string"||row.title.length>200||typeof row.hideTitle!=="boolean")return null;
  try{
   const result=inspectIntroDraftDocument(JSON.stringify(row.document));
-  return result.ok?{baseline:row.baseline,title:row.title,hideTitle:row.hideTitle,document:result.document,...(row.possiblySubmitted===true?{possiblySubmitted:true}:{})}:null;
+  return result.ok?{baseline:row.baseline,title:row.title,hideTitle:row.hideTitle,document:result.document,...(isTagList(row.tags)?{tags:row.tags}:{}),...(row.possiblySubmitted===true?{possiblySubmitted:true}:{})}:null;
  }catch{return null;}
 }
 export function keepArticleDraft(storage:DraftStorage,scope:ArticleDraftScope,value:ArticleDraft,now=Date.now()){

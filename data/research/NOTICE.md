@@ -37,6 +37,12 @@ Built by `scripts/import-related-passages.ts` from files downloaded 24 December 
 
 Changes: links with fewer than 3 votes were dropped, at most 12 are kept for each verse, and English verse numbers were converted to DrashX numbering. Topics are a chosen list; five passages voted into topics they do not speak to were removed (`scripts/topic-choices.ts`). Robertson's section titles and notes are not used. He died in 1934.
 
+## Weights, money and calendar (`ancient-measures.json`)
+
+Entries and explanations are original DrashX summaries. Quoted words come from William Smith, *A Dictionary of the Bible* (1884 edition) and M. G. Easton, *Illustrated Bible Dictionary* (third edition, 1897), both public domain, in the transcriptions of the [Christian Classics Ethereal Library](https://www.ccel.org/). Their money values in the prices of their own day are left out. Newer measurements are short factual summaries that link to where they were read; those pages are not reproduced.
+
+Ranges run from the lowest to the highest figure in the sources for an entry. Where only a relation is known, the range follows from that relation. `scripts/verify-ancient-measures.ts` checks that related units agree and that every verse exists.
+
 ## Terrain (`public/maps/terrain/v1/`)
 
 Built by `scripts/build-map-terrain.py` on 26 December 2026 from SRTM 1 arc-second heights (NASA/USGS, public domain, [doi:10.5066/F7PR7TFT](https://doi.org/10.5066/F7PR7TFT)), received through the [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) open data set. SHA-256 sums of the 15 source files are in `terrain.json`.
