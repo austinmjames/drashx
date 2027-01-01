@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Import spreadsheet requests use the shared same-site check
+#444: preview, import and undo had their own older copy, which refused real requests when the server sees a different address from the browser. They now use the same check as exports and reading marks. The browser test for importing matches the current buttons and the Past imports list. No migration. Open: QA and release.
+
 ### Two free PDF exports a month, ready for the Pro launch, off (#806)
 When switched on, a Free account can download two finished 7 × 10 inch book PDFs each calendar month with a Created with DrashX line on the copyright or title page. Previews, failed builds, the same unchanged book again, Word and EPUB are not counted, and Pro is unlimited. Off until the Pro launch is approved. Each build holds its own place, a whole section-based work is counted only for a request from a DrashX page, and a daily fingerprint-removal job is scheduled only on databases where the scheduler is installed. Needs migration 20270101033500.
 
