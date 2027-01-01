@@ -26,6 +26,8 @@ fi
 for migration in "$ROOT"/supabase/migrations/*.sql; do
   # AUS-300: notes written before notebooks had a table must all come through the change.
   case "$migration" in *_notebook_containers.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/notebook_containers_before.sql" ;; *_article_end_placement.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/article_end_placement_before.sql" ;; esac
+  # Reproduce the exact hosted default grants before testing the additive repair.
+  case "$migration" in *_reader_text_ranking_grant_hardening.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/reader_text_ranking_grants_before.sql" ;; esac
   "${PSQL[@]}" -d "$DB" -f - < "$migration"
   case "$migration" in *_notebook_containers.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/notebook_containers_after.sql" ;; *_article_end_placement.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/article_end_placement_after.sql" ;; esac
 done
@@ -97,6 +99,8 @@ bash "$ROOT/scripts/test-timeline-event-concurrency.sh"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_import_pro.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_import_replace.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/translation_matches.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/public_work_likes.sql"
+bash "$ROOT/scripts/test-work-likes-concurrency.sh"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/reader_text_rankings.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/article_end_placement.sql"
 # The WEB verse-order migration, run twice over the real wording, then once over wording it does not know.
@@ -104,7 +108,11 @@ ANCHORS="$ROOT/supabase/migrations/20270101031800_web_verses_beside_their_greek.
 cat "$ROOT/supabase/tests/web_greek_anchors_setup.sql" "$ANCHORS" "$ANCHORS" "$ROOT/supabase/tests/web_greek_anchors.sql" | "${PSQL[@]}" -d "$DB" -f -
 if { cat "$ROOT/supabase/tests/web_greek_anchors_setup.sql"; echo "update public.verse_translations set body='Other wording' where verse_id=(select id from public.verses where osis_id='Phil.1.16');"; cat "$ANCHORS"; } | "${PSQL[@]}" -d "$DB" -f - >/dev/null 2>&1; then echo "The WEB verse-order migration accepted wording it does not know."; exit 1; fi
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/word_reference_books.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/feature_use_counts.sql"
+bash "$ROOT/scripts/test-feature-use-concurrency.sh"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/profile_invite_projects.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/free_pdf_exports.sql"
+bash "$ROOT/scripts/test-pdf-export-concurrency.sh"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_languages.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/back_translations.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_public_scope.sql"

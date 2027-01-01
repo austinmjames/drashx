@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import { notificationReturn } from "@/lib/notifications";
 import { validReviewId } from "@/lib/personal-review";
 import { loadAccountShell } from "@/lib/account-shell";
@@ -29,6 +30,7 @@ export default function ProjectCommentaryPage(props:{params:Promise<CommentaryRo
 async function ProjectCommentary({params,searchParams}:{params:Promise<CommentaryRoute>;searchParams:Promise<ChapterQuery>}) {
   const [route,query]=await Promise.all([params,searchParams]);
   const [data, account, {user},projects,resume,tradition] = await Promise.all([loadProjectChapterContent(route,query),loadAccountShell(),currentUser(),currentReaderProjects(),currentProjectResume(),loadOpeningTradition(relatedTraditions,route.slug)]);
+  await countFeatureUse("editor");
   const requestedCommentary = typeof query.commentary === "string" && /^[1-9]\d{0,14}$/.test(query.commentary) ? query.commentary : undefined;
   const requestedReply=requestedCommentary?validReviewId(query.reply):null;
   const reviewReturn=requestedReply?notificationReturn(query.reviewReturn,"commentary",requestedReply):undefined;

@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import { pageFrame } from "@/app/components/page-frame";
 import {Suspense} from 'react';
 import {notFound,redirect} from 'next/navigation';
@@ -12,6 +13,7 @@ async function Content({params}:{params:Promise<{slug:string}>}){
  if(process.env.DRASHX_PROJECT_TIMELINES_ENABLED!=='1')notFound();const {slug}=await params,{supabase,user}=await currentUser();if(!supabase||!user)redirect(`/login?next=/projects/${encodeURIComponent(slug)}/timelines`);
  const {data:project}=await supabase.from('projects').select('id,title').eq('slug',slug).maybeSingle();if(!project)notFound();
  const {data,error}=await supabase.rpc('my_project_timelines',{p_project:project.id});const timelines=error?null:decodeTimelineData(data);if(!timelines)notFound();
+ await countFeatureUse("timeline");
  const canPublish=process.env.DRASHX_PROJECT_RESEARCH_PUBLICATION_ENABLED==="1"&&(await supabase.rpc("project_research_publication_available",{p_project:project.id})).data===true;
  return <main className={pageFrame("split")}><TimelineEditor slug={slug} initial={timelines} research={usedResearch(timelines.items)} canPublish={canPublish}/></main>;
 }

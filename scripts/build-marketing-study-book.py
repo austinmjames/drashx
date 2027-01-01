@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Reproduce the approved three-spread sampler from its authorized proof files."""
+"""Reproduce the legacy Genesis sampler and hero/device assets.
+
+The current Job sample is a different approved proof; verify its six published
+images with scripts/verify-approved-job-sampler.py instead.
+"""
 import argparse
 from pathlib import Path
 import subprocess

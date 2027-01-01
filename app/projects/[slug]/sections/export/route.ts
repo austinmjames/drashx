@@ -3,13 +3,23 @@ import {loadProjectCredits} from "@/lib/publication-credit-data";
 import {restoreContributorCredits,resolveCurrentCredits,sameCreditChoices} from "@/lib/publication-credits";
 import {defaultsForExport,parseExportOptions} from "@/lib/project-export-options";
 import {decodeSectionExport,sectionExportFontCoverage,sectionTranslationPrint} from "@/lib/section-translation-print";
+import {freePdfOptions,pdfAllowanceText,withFreePdfCredit} from "@/lib/pdf-export-limit";
+import {countedPdfExport,loadPdfAllowance,PdfBuildsBusy,PdfLimitReached} from "@/lib/pdf-export-limit-server";
+import {sameOrigin} from "@/lib/same-origin";
 import {composeProjectPdf,ExportCapacityError} from "@/lib/project-export-pdf";
 
 export const maxDuration=60;
 const headers={"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff","X-Robots-Tag":"noindex"};
 const fail=(message:string,status:number)=>Response.json({error:message},{status,headers});
-export async function GET(request:Request,{params}:{params:Promise<{slug:string}>}){
- const {slug}=await params;
+type Props={params:Promise<{slug:string}>};
+/** Reads only: one section, or a whole work where nothing is counted. */
+export async function GET(request:Request,{params}:Props){return exportSections(request,(await params).slug,false);}
+/** A whole work on Free uses one of the month's exports, so it needs a deliberate request from this site (#806). */
+export async function POST(request:Request,{params}:Props){
+ if(!sameOrigin(request))return fail("Use the export button on DrashX to download this work.",403);
+ return exportSections(request,(await params).slug,true);
+}
+async function exportSections(request:Request,slug:string,mayCount:boolean){
  const url=new URL(request.url);
  const work=Number(url.searchParams.get("work")),rawSection=url.searchParams.get("section"),section=rawSection?Number(rawSection):null;
  if(!Number.isSafeInteger(work)||work<1||section!==null&&(!Number.isSafeInteger(section)||section<1))return fail("Choose a valid work or section.",400);
@@ -33,8 +43,15 @@ export async function GET(request:Request,{params}:{params:Promise<{slug:string}
   // Recheck current credit consent immediately before composition.
   const latest=resolveCurrentCredits(checked,await loadProjectCredits(access.supabase,access.project.id),true);
   if(typeof latest==="string")return fail(latest,409);
-  const pdf=await composeProjectPdf(sectionTranslationPrint(data,latest),latest,true);
-  if(!pdf.pdf||pdf.pdf.byteLength>4250000)return fail("Choose a smaller range to export.",413);
-  return new Response(new Uint8Array(pdf.pdf),{headers:{...headers,"Content-Type":"application/pdf","Content-Disposition":`attachment; filename="${slug.replace(/[^a-z0-9-]/gi,"").slice(0,100)}-sections.pdf"`}});
- }catch(error){return fail(error instanceof ExportCapacityError?error.message:"Section PDF could not be built. Try a smaller range.",error instanceof ExportCapacityError?429:500);}
+  // #806: a whole work is a book PDF and counts toward the Free limit. One section on its own does not.
+  const allowance=await loadPdfAllowance(access.supabase,access.project.id),counted=!!allowance&&section===null,printOptions=allowance?freePdfOptions(latest):latest;
+  if(counted&&!mayCount)return Response.json({error:"Use the export button to download this whole work."},{status:405,headers:{...headers,Allow:"POST"}});
+  const printed=sectionTranslationPrint(data,printOptions),sections=allowance?withFreePdfCredit(printed):printed;
+  const build=async()=>{
+    const pdf=await composeProjectPdf(sections,printOptions,true);
+    if(!pdf.pdf||pdf.pdf.byteLength>4250000)return fail("Choose a smaller range to export.",413);
+    return new Response(new Uint8Array(pdf.pdf),{headers:{...headers,"Content-Type":"application/pdf","Content-Disposition":`attachment; filename="${slug.replace(/[^a-z0-9-]/gi,"").slice(0,100)}-sections.pdf"`}});
+  };
+  return counted?await countedPdfExport(access.supabase,access.project.id,sections,printOptions,build):await build();
+ }catch(error){if(error instanceof PdfLimitReached)return fail(pdfAllowanceText(error.allowance),403);return fail(error instanceof ExportCapacityError||error instanceof PdfBuildsBusy?error.message:"Section PDF could not be built. Try a smaller range.",error instanceof ExportCapacityError||error instanceof PdfBuildsBusy?429:500);}
 }

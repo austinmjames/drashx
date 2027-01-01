@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import { pageFrame } from "@/app/components/page-frame";
 import {Suspense} from "react";
 import {Skeleton} from "@/app/components/skeleton";
@@ -15,6 +16,7 @@ import {MapsTimelines} from "./workspace";
 type Props={searchParams:Promise<{place?:string|string[];view?:string|string[]}>;resource?:"map"|"timeline"};
 async function Content({searchParams,resource}:Props){
  const [query,account]=await Promise.all([searchParams,loadAccountShell()]);
+ await countFeatureUse(resource==="timeline"||!resource&&query.view==="timeline"?"timeline":"maps");
  const place=typeof query.place==="string"?entityIdFromSlug(query.place):null;
  // The Maps page opens on its first places; the rest follow in the background.
  if(resource==="map"){

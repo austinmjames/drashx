@@ -1,3 +1,4 @@
+import {countFeatureUse} from "@/lib/feature-use-server";
 import {withOpenCommentary} from "@/lib/public-writing-return";
 import { loadAccountShell } from "@/lib/account-shell";
 import type { Metadata } from "next";
@@ -83,6 +84,7 @@ async function Chapter({
     }
     return <main data-dx-public-reader className={`flex flex-1 flex-col ${readerFontClass}`}><OpenInProject project={workspace.slug} book={seo.book.slug} chapter={number} /><ReaderSkeleton /></main>;
   }
+  await countFeatureUse("reader");
   const [loaded, account, { user, supabase }, projects, resume, requestHeaders, tradition] = await Promise.all([loadChapter(book, number),loadAccountShell(),currentUser(),currentReaderProjects(),currentProjectResume(),headers(),loadOpeningTradition(relatedTraditions)]);
   if (!loaded) notFound();
   const study = chapterStudy(seo.book.slug, number);

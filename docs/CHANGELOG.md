@@ -4,6 +4,19 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Two free PDF exports a month, ready for the Pro launch, off (#806)
+When switched on, a Free account can download two finished 7 × 10 inch book PDFs each calendar month with a Created with DrashX line on the copyright or title page. Previews, failed builds, the same unchanged book again, Word and EPUB are not counted, and Pro is unlimited. Off until the Pro launch is approved. Each build holds its own place, a whole section-based work is counted only for a request from a DrashX page, and a daily fingerprint-removal job is scheduled only on databases where the scheduler is installed. Needs migration 20270101033500.
+
+### Counts of how often each area is opened, off (#812)
+Site admins will be able to see which broad areas, such as the Reader or Maps, are opened most, from daily totals our own server keeps. No cookie, outside service or details about readers, and refusals are respected. Nothing is counted until the privacy text in docs/feature-use-counts.md is reviewed and approved. Needs migration 20270101033400.
+
+After Dot's review: only people with a current yes to analytics are counted, and only in production. Works read by section, such as the Quran, count in Reader, Project editor and Export like works read by chapter. A daily job can delete old days even when counting is off, once the database scheduler is installed and verified. A week under 10 is left out of every sum, so comparing reports cannot reveal it.
+
+### Likes on published work (#271)
+Readers can like a published commentary or article once and take it back. Authors see their own totals and choose whether others do. Nobody sees who liked a work. Limited to 30 a day, cleared when the work changes or is unpublished, and switched off until approved.
+
+After Dot's review: a request made while likes are off, or that cannot become a like, stores nothing. Works published without a name never show a total to anyone but their author. A like or a setting also waits for any of the three switches, so none is saved after one goes off.
+
 ### Phone reader and Research follow your place and your religion
 On a phone, the text above the half-open commentary sheet scrolls, on into the next chapter, and closing the sheet keeps the place reached. Verse text in a project no longer touches the right edge of its card. The Research tab and its timeline keep to the religion of the project or the reader: a Christian project keeps Tanakh and Jewish history and leaves out beliefs only another religion holds. Include other religions, in the Research filter, shows them all.
 
