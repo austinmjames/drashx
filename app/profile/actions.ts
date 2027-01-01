@@ -11,7 +11,7 @@ import { profileRevisionMatches } from "@/lib/profile-editor-revision";
 import { redirect } from "next/navigation";
 import sharp from "sharp";
 import { currentUser } from "@/lib/supabase/server";
-import { languageLabel, profileTradition } from "@/lib/profile-options";
+import { languageLabel, profileTradition, profileTraditionVisibility } from "@/lib/profile-options";
 import { currentPrivacyPublication, legacyPrivacyVersion } from "@/lib/privacy-publication";
 import { profilePublicationIntent, matchesPublicationChoice, profileColumnUnavailable } from "@/lib/profile-publication-intent.mjs";
 import {parseAvatar} from "@/lib/avatar";
@@ -183,9 +183,9 @@ async function saveDraft(form:FormData):Promise<never> {
   }
   const fields = {
     ...sectionFields,...projectBioFields,...bookstoreFields,...oneName,
-    user_id:user.id,public_name,handle:handle||null,bio,status,religion,show_religion:form.has("show_religion"),
+    user_id:user.id,public_name,handle:handle||null,bio,status,religion,...profileTraditionVisibility(form,tradition),
     author_url,organization_name,organization_url,project_titles,show_projects:form.has("show_projects"),
-    denomination,show_denomination:form.has("show_denomination"),interests,primary_language,
+    denomination,interests,primary_language,
     published:intent.published,
     ...(hasDiscovery ? {search_discoverable:intent.discoverable} : {}),
     ...(!intent.published ? {publication_consent_at:null} : intent.firstPublication ? {publication_consent_at:new Date().toISOString()} : {}),

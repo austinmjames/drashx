@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { XMLParser, XMLValidator } from "fast-xml-parser";
 import { GET } from "../app/changelog/rss.xml/route";
 import { publicReleases } from "../data/public-releases";
@@ -8,9 +9,15 @@ import { siteUrl } from "../lib/site-url";
 /** The day in Chicago, where releases are dated: a late one is already the next day in UTC. */
 const chicagoDay = (moment: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago", year: "numeric", month: "2-digit", day: "2-digit" }).format(moment);
 /** Releases already in people's feed readers. Weekly Wednesdays are the plan, not a rule for these. */
-const announced = new Map([["v0.5", "2026-12-17T18:00:00Z"], ["v0.6", "2026-12-25T23:52:29Z"]]);
+const announced = new Map([["v0.5", "2026-12-17T18:00:00Z"], ["v0.6", "2026-12-25T23:52:29Z"], ["v1.0.0", "2026-12-27T20:15:00Z"], ["v1.0.12", "2026-12-30T18:00:15Z"]]);
 
 async function verify() {
+  // Build metadata and the public weekly manifest are separate from deployment tags.
+  const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+  const lock = JSON.parse(readFileSync(new URL("../package-lock.json", import.meta.url), "utf8"));
+  assert.match(pkg.version, /^\d+\.\d+\.\d+$/);
+  assert.equal(lock.version, pkg.version, "root lock version must match package metadata");
+  assert.equal(lock.packages[""].version, pkg.version, "lock package version must match package metadata");
   assert.equal(chicagoDay(new Date("2027-01-07T03:30:00Z")), "2027-01-06");
   const response = GET();
   assert.equal(response.status, 200);

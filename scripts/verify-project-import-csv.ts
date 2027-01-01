@@ -41,4 +41,10 @@ const noGaps = previewProjectImport(csv("commentary","Gen,1,1,3,,body,lemma,,ran
 assert.equal(noGaps.errors[0].code,"range");
 const oversizedRows = csv("translation",Array.from({length:10_001},(_,i)=>`Gen,1,1,body,en,a${i}`).join("\n"));
 assert.equal(previewProjectImport(oversizedRows,"translation","hebrew",catalog).errors[0].code,"csv");
+// Every import request that carries a sign-in uses the shared same-site check.
+for(const route of ["preview","apply","undo"]){
+  const source=readFileSync(`app/projects/[slug]/import/${route}/route.ts`,"utf8");
+  assert.match(source,/if\(!sameOrigin\(request\)\)return reply\(\{error:"[^"]+"\},403\)/);
+  assert(source.indexOf("sameOrigin(request)")<source.indexOf("await currentUser()"),route+" checks the site before reading the account");
+}
 console.log("Project import CSV templates and read-only validation passed.");

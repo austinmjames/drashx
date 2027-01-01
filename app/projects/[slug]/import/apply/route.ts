@@ -1,3 +1,4 @@
+import { sameOrigin } from "@/lib/same-origin";
 import { createHash } from "node:crypto";
 import { currentUser } from "@/lib/supabase/server";
 import { loadProjectMembership } from "@/lib/project-membership";
@@ -10,8 +11,8 @@ const reply=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cach
 const uuid=/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export async function POST(request:Request,{params}:{params:Promise<{slug:string}>}){
  if(process.env.DRASHX_PROJECT_IMPORT_PREVIEW_ENABLED!=="1"||process.env.DRASHX_PROJECT_IMPORT_COMMIT_ENABLED!=="1")return reply({error:"Importing is unavailable."},404);
- const url=new URL(request.url),origin=request.headers.get("origin");
- if(origin&&origin!==url.origin)return reply({error:"Importing is unavailable."},403);
+ const url=new URL(request.url);
+ if(!sameOrigin(request))return reply({error:"Importing is unavailable."},403);
  const {slug}=await params,requestId=request.headers.get("x-import-request"),digest=request.headers.get("x-import-review");
  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)||!requestId||!uuid.test(requestId)||!digest||!/^[a-f0-9]{64}$/.test(digest))return reply({error:"Review the file again."},400);
  const replaceLines=readImportLines(request.headers.get("x-import-replace"),PROJECT_IMPORT_MAX_COMMIT_ROWS);if(!replaceLines)return reply({error:"Review the file again."},400);
