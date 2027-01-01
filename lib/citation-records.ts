@@ -56,8 +56,6 @@ const lacks = (record: Partial<CitationRecord>, field: CitationField) => field =
   : record[field as keyof CitationRecord] === undefined;
 const ALL_KIND_FIELDS = new Set<string>(Object.values(KIND_FIELDS).flat());
 
-const KNOWN_KEYS = new Set<string>(["id", "kind", "title", "authors", "year", "note", ...ALL_KIND_FIELDS]);
-
 const CONTROL_LINE = /[\u0000-\u001f\u007f-\u009f]/u;
 const CONTROL_FREE = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/u;
 const BIDI = /[\u200e\u200f\u202a-\u202e\u2066-\u2069]/gu;
@@ -186,12 +184,15 @@ export function missingCitationFields(record: CitationRecord): CitationField[] {
   return RECOMMENDED[record.kind].filter(field => lacks(record, field));
 }
 
-/** Splits a stored list into the sources this version fully understands and the rest, exactly as stored. A source with an unknown type, field or value is held back whole, so saving never drops part of it. */
+/** The same data whatever order its keys are in, since the database does not keep theirs. */
+const canonical = (value: unknown): string => JSON.stringify(value, (_, item) => item && typeof item === "object" && !Array.isArray(item) ? Object.fromEntries(Object.entries(item).sort(([a], [b]) => (a < b ? -1 : 1))) : item);
+
+/** Splits a stored list into the sources this version would save back exactly as they are, and the rest, as stored. Every save is normalized, so a stored source that normalizing would change (its id, a field, a value or how a value is written) came from elsewhere. It is held back whole instead of being rewritten. */
 export function readStoredCitations(input: readonly unknown[]): { records: CitationRecord[]; held: unknown[] } {
   const records: CitationRecord[] = [], held: unknown[] = [], seen = new Set<string>();
   for (const raw of input) {
     const { record } = normalizeCitation(raw);
-    if (record && !seen.has(record.id) && Object.keys(raw as object).every(key => KNOWN_KEYS.has(key))) { seen.add(record.id); records.push(record); }
+    if (record && !seen.has(record.id) && canonical(record) === canonical(raw)) { seen.add(record.id); records.push(record); }
     else held.push(raw);
   }
   return { records, held };
