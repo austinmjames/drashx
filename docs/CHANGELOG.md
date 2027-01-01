@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Sub-terms in the subject index
+In Export, a line that starts with a hyphen puts a sub-term under the entry above it, and lists only places that mention both. Word now indents second-level lines in the contents page and indexes, as PDF and EPUB already did. Linked to #198 and #332.
+
 ### Passages across chapters in the Scripture index
 The printed Scripture index now lists a passage that runs into a later chapter, such as Genesis 1:1-2:3, in PDF, Word and EPUB. Hebrew ranges like א:א–ב:ג are no longer listed as the wrong passage. The export check also reads both ends of such a passage. Linked to #197.
 

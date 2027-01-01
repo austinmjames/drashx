@@ -26,6 +26,7 @@ export async function composeProjectWord(sections: readonly PrintSection[], opti
   const textWidth = page.widthIn - page.outsideIn - page.gutterIn;
   const located = locateMarks(sections);
   let listId = 0, tableId = 0;
+  let indented = false;
   let base: WordFormat = {}, cell: WordParagraph["cell"];
 
   const inline = (nodes: readonly MarkupNode[], notes: readonly string[], format: WordFormat = base): WordRun[] => {
@@ -55,7 +56,7 @@ export async function composeProjectWord(sections: readonly PrintSection[], opti
     let opened = false;
     const add = (style: WordParagraphStyle, runs: WordRun[], list?: WordList) => {
       if (!runs.length && !cell) return;
-      paragraphs.push({ sectionIndex, style, direction: paragraphDirection(runs), ...(opened ? {} : { startsSection: true as const }), ...(list ? { list } : {}), ...(cell ? { cell } : {}), runs });
+      paragraphs.push({ sectionIndex, style, direction: paragraphDirection(runs), ...(opened ? {} : { startsSection: true as const }), ...(list ? { list } : {}), ...(cell ? { cell } : {}), ...(indented ? { indented: true as const } : {}), runs });
       opened = true;
     };
     const walk = async (nodes: readonly MarkupNode[], notes: readonly string[], style: WordParagraphStyle, list?: WordList, item?: { marked: boolean }, lead: WordRun[] = []): Promise<WordRun[]> => {
@@ -82,7 +83,7 @@ export async function composeProjectWord(sections: readonly PrintSection[], opti
         switch (node.tag) {
           case "h1": place(inline(node.children, notes), "Heading1"); break;
           case "h2": case "h3": case "h4": place(inline(node.children, notes), "Heading2"); break;
-          case "p": place(inline(node.children, notes), style === "Normal" && node.attrs.class === "prose" ? "BodyText" : style); break;
+          case "p": indented = Boolean(node.attrs.class?.split(" ").includes("depth-2")); place(inline(node.children, notes), style === "Normal" && node.attrs.class === "prose" ? "BodyText" : style); indented = false; break;
           case "blockquote": lead = await walk(node.children, notes, node.attrs.class?.split(" ").includes("inline-passage")?"ScriptureQuote":"Quote", list, item, lead); break;
           case "ul": case "ol": {
             const start = Number(node.attrs.start), level = Math.min(list ? list.level + 1 : 0, 8);

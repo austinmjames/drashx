@@ -13,17 +13,27 @@ import { collectTocEntries } from "./toc-entries";
 export const MAX_INDEX_TERMS = 500;
 const MAX_CHAPTER_ENTRIES = 160;
 
-export type IndexTerm = { label: string; aliases: string[] };
+/** `parent` is the place in the list of the term a sub-term belongs to. */
+export type IndexTerm = { label: string; aliases: string[]; parent?: number };
 // One term per line. Other spellings follow after semicolons: "Sabbath; Shabbat; שבת".
+// A line that starts with a hyphen belongs to the term above it: "- rest".
 export function parseIndexTerms(text: string): IndexTerm[] {
   const seen = new Set<string>();
-  return text.split(/\r?\n/u).flatMap(line => {
-    const names = line.split(";").map(part => part.replace(/\s+/gu, " ").trim()).filter(Boolean);
-    const key = fold(names[0] ?? "").text;
-    if (!key || seen.has(key)) return [];
+  const terms: IndexTerm[] = [];
+  let parent: number | undefined;
+  for (const line of text.split(/\r?\n/u)) {
+    if (terms.length >= MAX_INDEX_TERMS) break;
+    const under = /^\s*[-\u2010-\u2015•]\s*/u.exec(line);
+    const names = line.slice(under?.[0].length ?? 0).split(";").map(part => part.replace(/\s+/gu, " ").trim()).filter(Boolean);
+    const name = fold(names[0] ?? "").text, at = under ? parent : undefined, key = `${at ?? ""}|${name}`;
+    if (!name) continue;
+    // A term written twice is one term, so what follows the second still belongs to it.
+    if (seen.has(key)) { if (at === undefined) parent = terms.findIndex(term => term.parent === undefined && fold(term.label).text === name); continue; }
     seen.add(key);
-    return [{ label: names[0], aliases: names }];
-  }).slice(0, MAX_INDEX_TERMS);
+    if (at === undefined) parent = terms.length;
+    terms.push({ label: names[0], aliases: names, ...(at === undefined ? {} : { parent: at }) });
+  }
+  return terms;
 }
 
 // Case, accents, vowel points and direction marks do not affect matching.
@@ -31,9 +41,15 @@ function fold(text: string) {
   return { text: text.normalize("NFKD").replace(/[\p{M}\p{Cf}]/gu, "").toLocaleLowerCase("und").replace(/ς/gu, "σ").replace(/[\s\u05be]+/gu, " ").trim() };
 }
 
+/** Terms in a piece of text. A sub-term counts only where its own term is mentioned too. */
 function termMatcher(terms: readonly IndexTerm[]) {
+  // Matched apart, so "Sabbath rest" under "Sabbath" never hides the main term.
+  const main = aliasMatcher(terms, term => term.parent === undefined), sub = aliasMatcher(terms, term => term.parent !== undefined);
+  return (text: string) => { const found = main(text); return found.length ? [...found, ...sub(text).filter(i => found.includes(terms[i].parent!))] : found; };
+}
+function aliasMatcher(terms: readonly IndexTerm[], wanted: (term: IndexTerm) => boolean) {
   const byAlias = new Map<string, number[]>();
-  terms.forEach((term, i) => term.aliases.forEach(alias => {
+  terms.forEach((term, i) => wanted(term) && term.aliases.forEach(alias => {
     const key = fold(alias).text;
     if (key && !byAlias.get(key)?.includes(i)) byAlias.set(key, [...(byAlias.get(key) ?? []), i]);
   }));
@@ -128,9 +144,9 @@ export function withBookApparatus(input: readonly PrintSection[], options: Pick<
   const backOfBook = (title: string, rows: PrintBlock[]) => { if (rows.length) sections.push({ title, folio: "arabic", startOnRecto: false, blocks: [heading(title), ...rows] }); };
   backOfBook("Scripture index", [...refs.entries()].sort(([ka, a], [kb, b]) => compareIndexedReferences(a, b, ka, kb))
     .map(([key, ref]) => row(indexedReferenceLabel(ref), `ref:${key}`)));
-  const alphabetical = (terms: IndexTerm[], used: Set<number>, kind: string) => [...used]
+  const alphabetical = (terms: IndexTerm[], used: Set<number>, kind: string, parent?: number): PrintBlock[] => [...used].filter(i => terms[i].parent === parent)
     .sort((a, b) => { const x = fold(terms[a].label).text, y = fold(terms[b].label).text; return x < y ? -1 : x > y ? 1 : a - b; })
-    .map(i => row(terms[i].label, `${kind}:${i}`));
+    .flatMap(i => [row(terms[i].label, `${kind}:${i}`, parent === undefined ? 1 : 2), ...(parent === undefined ? alphabetical(terms, used, kind, i) : [])]);
   backOfBook("Subject index", alphabetical(subjects, usedSubjects, "subject"));
   backOfBook("Author index", alphabetical(authors, usedAuthors, "author"));
 

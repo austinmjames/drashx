@@ -48,6 +48,13 @@ async function main() {
   assert.deepEqual(rows("Author index"), ["Buber, Martin"]);
   assert.deepEqual(parseIndexTerms(" A ; b;; \n\na\nC"), [{ label: "A", aliases: ["A", "b"] }, { label: "C", aliases: ["C"] }]);
   assert.deepEqual(rows("Subject index").length, 2);
+  // Sub-terms sit under their own term and list only what mentions both.
+  const subs = parseIndexTerms("- Loose\nSabbath; Shabbat\n- rest\n– Sabbath theme\n- REST\nRest\nsabbath\n- again");
+  assert.deepEqual(subs.map(term => [term.label, term.parent]), [["Loose", undefined], ["Sabbath", undefined], ["rest", 1], ["Sabbath theme", 1], ["Rest", undefined], ["again", 1]]);
+  const nested = withBookApparatus(plain, { subjectTerms: "Sabbath; Shabbat\n- theme\n- again\n- Buber\nMatthew\n- again" }).at(-1)!;
+  assert.deepEqual(nested.blocks.slice(1).map(block => /depth-(\d)"><span>(.*?)<\/span>/u.exec(block.html)!.slice(1)), [["1", "Sabbath"], ["2", "again"], ["2", "theme"]], "a sub-term elsewhere in the book is not listed");
+  const nestedWord = unzip(await composeProjectWord(withBookApparatus(plain, { subjectTerms: "Sabbath; Shabbat\n- again" }), bookOptions, "Synthetic")).get("word/document.xml")!.toString();
+  assert.match(nestedWord, /<w:ind w:left="360"\/><\/w:pPr><w:r><w:t xml:space="preserve">again: Genesis 2/u);
   // Terms are literal text, never patterns, and never match inside words.
   const odd = withBookApparatus(plain, { subjectTerms: "Rea\n(.*)\nplainly" });
   assert.deepEqual(odd.at(-1)!.blocks.slice(1).map(b => /<span>(.*?)<\/span>/u.exec(b.html)![1]), ["plainly"]);
