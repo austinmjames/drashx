@@ -115,6 +115,16 @@ try {
       // The file is saved before the next one may start.
       await page.getByRole("button", { name: "Download Word", exact: true }).and(page.locator(":not([aria-disabled=true])")).waitFor();
     }
+    // SBL: italic titles and hanging lines, in all three files, with nothing in the project changed.
+    await selectMenuValue(style, "sbl"); const inSbl = await build();
+    assert.ok(/Buber, Martin\. Ich und Du\. Insel, 1923\./u.test(inSbl), "SBL entry in the PDF");
+    if (shots) await page.getByRole("heading", { name: "PDF preview", exact: true }).locator("xpath=..").screenshot({ path: `${shots}/bibliography-sbl-${width}.png` });
+    for (const [name, entry, wanted] of [["Download Word", "word/document.xml", /<w:pStyle w:val="Bibliography"\/>/u], ["Download EPUB", null, /<p class="source"[^>]*>[^<]*(?:<bdi[^>]*>[^<]*<\/bdi>[^<]*)*<em>/u]]) {
+      const [answer] = await Promise.all([page.waitForResponse(r => r.url() === url + "/pdf" && r.request().method() === "POST"), page.getByRole("button", { name, exact: true }).click()]);
+      assert.equal(answer.status(), 200, name); const inside = unzip(await answer.body(), entry); assert.match(inside, wanted, name); assert.ok(inside.includes(">כהן, דוד<"), name + " keeps a Hebrew name in one piece");
+      await page.getByRole("button", { name: "Download Word", exact: true }).and(page.locator(":not([aria-disabled=true])")).waitFor();
+    }
+    await selectMenuValue(style, "author-date");
     noteText = "A note."; articleText = "An essay.";
     const none = await build(); assert.ok(!none.includes("Bibliography"), "no empty page");
     await page.getByText("No saved source is cited in this export, so there is no bibliography.", { exact: true }).waitFor();

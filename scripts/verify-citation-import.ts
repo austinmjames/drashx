@@ -1,0 +1,39 @@
+// Pasted citations (#156): BibTeX and RIS become sources, and nothing is invented or lost silently.
+import assert from "node:assert/strict";
+import { readPastedCitations as read } from "../lib/citation-import";
+import { normalizeDocument } from "../lib/project-tools";
+
+const plain = (text: string) => read(text).records.map(({ id, ...rest }) => { assert(id); return rest; });
+const bib = String.raw`Anything before an entry is ignored.
+@string{jbl = "Journal of Biblical Literature"} @comment{not an entry} @preamble{"x"}
+@book{buber, author = {Martin Buber}, title = {{Moses}: The Revelation \& the Covenant}, year = 1946, publisher = "East and West Library", address = {Oxford}, isbn = {978-0-06-061027-2 (cloth), 0060610271}, abstract = {Ignored {nested} text}}
+@Article{m, author = {M{\"u}ller, Hans and Ludwig van Beethoven and others}, title = {On {\'E}mile}, journal = "The " # jbl, volume = 12, number = {3}, pages = {10--22}, date = {1999-04}, doi = {https://doi.org/10.2307/123},}
+@incollection(c, author = {{Barnes and Noble, Inc.}}, title = {An Essay}, subtitle = {Notes}, booktitle = {Big Book}, editor = {King, Jr., Martin Luther}, year = {2001}, pages = {1--5}, series = {AB}, number = 3, publisher = {Brill})
+@misc{w, title = {Site}, url = {https://example.org/a\_b}, urldate = {2024-01-02}}`;
+assert.deepEqual(plain(bib), [
+  { kind: "book", title: "Moses: The Revelation & the Covenant", authors: ["Buber, Martin"], year: 1946, publisher: "East and West Library", place: "Oxford", isbn: "9780060610272" },
+  { kind: "article", title: "On Émile", authors: ["Müller, Hans", "van Beethoven, Ludwig"], year: 1999, containerTitle: "The Journal of Biblical Literature", volume: "12", issue: "3", pages: "10-22", doi: "10.2307/123" },
+  { kind: "chapter", title: "An Essay: Notes", authors: ["Barnes and Noble Inc."], year: 2001, editors: ["King, Martin Luther, Jr."], containerTitle: "Big Book", pages: "1-5", publisher: "Brill", series: "AB 3" },
+  { kind: "web", title: "Site", authors: [], url: "https://example.org/a_b", accessed: "2024-01-02" },
+]);
+assert.equal(normalizeDocument("sources", read(bib).records).problem, null, "every source passes the same checks as a typed one");
+
+const ris = "TY  - JOUR\r\nAU  - Smith, Jane\r\nAU  - Lee, Ann\r\nTI  - A study\r\nof words\r\nT2  - Vetus Testamentum\r\nVL  - 4\r\nIS  - 2\r\nSP  - 10\r\nEP  - 20\r\nPY  - 2003/01//\r\nN2  - Ignored\r\nER  - \r\n\r\nTY  - CHAP\r\nAU  - כהן, דוד\r\nA2  - Levi, Dan\r\nTI  - פרק\r\nT2  - Book\r\nT3  - Series 3\r\nPY  - 2010\r\nER  -";
+assert.deepEqual(plain(ris), [
+  { kind: "article", title: "A study of words", authors: ["Smith, Jane", "Lee, Ann"], year: 2003, containerTitle: "Vetus Testamentum", volume: "4", issue: "2", pages: "10-20" },
+  { kind: "chapter", title: "פרק", authors: ["כהן, דוד"], year: 2010, editors: ["Levi, Dan"], containerTitle: "Book", series: "Series 3" },
+]);
+
+// What cannot be used is named, never dropped in silence.
+const mixed = read("@patent{p1, title = {Widget}}\n@book{k2, year = 2000}\n@book{b, title = {Bad}, author = {Doe, A}, isbn = {123}, year = 2000}");
+assert.deepEqual(mixed.skipped, ["Widget", "k2"]);
+assert.deepEqual(mixed.dropped, [{ title: "Bad", fields: ["isbn"] }]);
+assert.equal(mixed.records.length, 1);
+assert.deepEqual(read('@misc{x, title = {Bad}, url = {javascript:alert(1)}}'), { records: [], skipped: ["Bad"], dropped: [] }, "only web addresses are links");
+for (const text of ["", "Only words, a@b.com", "@book{", "@book{a, title = {never closed", "@string{a = a # a}", "TY  - "]) assert.deepEqual(read(text).records, [], text);
+assert.deepEqual([read("@book{one, title = {Never closed\n@book{two, title = {Fine}}")].map(({ records, skipped }) => [records.map(item => item.title), skipped])[0], [["Fine"], ["one"]], "an entry that never closes does not hide the next");
+// Damaged or hostile text ends quickly.
+const begun = Date.now();
+for (const text of ["@book{a,".repeat(100_000), "{".repeat(900_000), "@book{a, title={" + "\\'".repeat(400_000), "@book{a, author={" + "a ".repeat(400_000) + "}, title={t}}", "TY  - BOOK\n" + "AU  - a\n".repeat(100_000)]) read(text);
+assert(Date.now() - begun < 8000, "large input stays quick");
+console.log("Pasted citations verified.");
