@@ -1,0 +1,2554 @@
+{
+ "sources": {
+  "kurtz-2": {
+   "title": "Church History, Volume 2 (John Macpherson translation, second edition)",
+   "author": "J. H. Kurtz",
+   "year": 1892,
+   "url": "https://www.gutenberg.org/ebooks/51490",
+   "license": "Public domain in the United States",
+   "standpoint": "German Lutheran academic history"
+  },
+  "kurtz-3": {
+   "title": "Church History, Volume 3 (John Macpherson translation, second edition)",
+   "author": "J. H. Kurtz",
+   "year": 1893,
+   "url": "https://www.gutenberg.org/ebooks/37404",
+   "license": "Public domain in the United States",
+   "standpoint": "German Lutheran academic history, critical of the Roman Catholic Church, with a dated table"
+  },
+  "vatican-mary-ward": {
+   "title": "Without religious habit or cloister",
+   "author": "L’Osservatore Romano",
+   "year": 2021,
+   "url": "https://www.osservatoreromano.va/en/news/2021-05/ing-022/without-religious-habit-or-cloister.html",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Catholic institutional history"
+  },
+  "dbs-elzevir": {
+   "title": "Textus Receptus Elzevir 1624 (edition catalog)",
+   "author": "Digital Bible Society",
+   "year": 1624,
+   "url": "https://arc.dbs.org/data/scripture/GRCTRE/",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Scripture edition catalog"
+  },
+  "temple-jane-lead": {
+   "title": "Review of Jane Lead and her Transnational Legacy",
+   "author": "Liam Peter Temple",
+   "year": 2016,
+   "url": "https://reviews.history.ac.uk/review/2019/",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Academic historical review"
+  },
+  "nps-shakers-1987": {
+   "title": "Tyringham Shaker Settlement Historic District nomination",
+   "author": "United States National Park Service",
+   "year": 1987,
+   "url": "https://npgallery.nps.gov/NRHP/GetAsset/NRHP/87001785_text#page=11",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "National Register of Historic Places historical documentation"
+  }
+ },
+ "events": [
+  {
+   "id": "event:lippe-turns-calvinist",
+   "tradition": "christian",
+   "title": "Lippe turns from Lutheran to Calvinist",
+   "startYear": 1602,
+   "endYear": 1602,
+   "dating": "recorded",
+   "place": "Germany",
+   "description": "Count Simon VI changes worship in his lands step by step.",
+   "detail": "Feasts of Mary and the apostles were dropped, and so was Luther’s catechism. The town of Lemgo held out until 1617.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "His dominions were thoroughly Lutheran, but from A.D. 1602 Calvinism was gradually introduced under the patronage of the prince."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "The city Lemgo stood out longest, and persevered in its adherence to the Lutheran confession during an eleven years’ struggle with its prince, from A.D. 1606 to 1617."
+    }
+   ]
+  },
+  {
+   "id": "event:arminius-becomes-professor-at-leiden",
+   "tradition": "christian",
+   "title": "Jacob Arminius becomes a professor in Leiden",
+   "startYear": 1603,
+   "endYear": 1603,
+   "dating": "recorded",
+   "place": "Leiden, Netherlands",
+   "description": "He soon argues with Francis Gomarus about predestination.",
+   "detail": "Arminius had come to doubt the strict teaching on whom God chooses. The dispute spread from the lecture halls to the churches.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "In A.D. 1603 he was made theological professor of Leyden, where he found a bitter opponent in his supralapsarian colleague, Francis Gomarus."
+    }
+   ]
+  },
+  {
+   "id": "event:rakow-catechism",
+   "tradition": "christian",
+   "title": "The Racovian Catechism is published",
+   "startYear": 1605,
+   "endYear": 1605,
+   "dating": "recorded",
+   "place": "Poland",
+   "description": "It sets out the beliefs of Poland’s Socinians.",
+   "detail": "They did not accept the Trinity. Fausto Sozzini had helped prepare the book and died the year before it came out.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "He died in A.D. 1604.--The chief symbol of the Socinian denomination is the Racovian Catechism, published in the Polish language in A.D. 1605."
+    }
+   ]
+  },
+  {
+   "id": "event:vienna-peace-hungary",
+   "tradition": "christian",
+   "title": "Hungary’s Protestants win religious freedom",
+   "startYear": 1606,
+   "endYear": 1606,
+   "dating": "recorded",
+   "place": "Hungary",
+   "description": "The Peace of Vienna follows a revolt led by Stephen Bocskai.",
+   "detail": "King Rudolf II had tried to hold back the Reformation by force. The peace made him grant freedom of religion.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "when Rudolph II. attempted to interfere with violent measures, the Protestants rose in revolt under Stephen Bocskai, and compelled the king to grant them complete religious liberty by the Vienna Peace of A.D. 1606."
+    }
+   ]
+  },
+  {
+   "id": "event:venice-banishes-the-jesuits",
+   "tradition": "christian",
+   "title": "Venice banishes the Jesuits",
+   "startYear": 1606,
+   "endYear": 1606,
+   "dating": "recorded",
+   "place": "Venice",
+   "description": "The city is in a dispute with Pope Paul V over church property.",
+   "detail": "Venice had limited gifts of land to the church. The pope put the city under an interdict, which banned church services there.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "He then put Venice under an interdict."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "The Jesuits sought to excite the people against the government, and for this were banished in A.D. 1606."
+    }
+   ]
+  },
+  {
+   "id": "event:roberto-de-nobili-in-india",
+   "tradition": "christian",
+   "title": "A Jesuit in India lives like a Brahmin",
+   "startYear": 1606,
+   "endYear": 1606,
+   "dating": "recorded",
+   "place": "India",
+   "description": "Roberto de Nobili changes his dress and customs to reach the upper castes.",
+   "detail": "He avoided contact with low-caste converts. Kurtz says he made a strong impression on the highest castes.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "In A.D. 1606, in order to make way among the Brahmans, the Jesuit Rob. Nobili assumed their dress, avoided all contact with even the converts of low caste, giving them the communion elements not directly, but by an instrument, or laying them down for them outside the door, and as a Christian Brahman made a considerable impression upon the most exclusive classes."
+    }
+   ]
+  },
+  {
+   "id": "event:attack-on-paolo-sarpi",
+   "tradition": "christian",
+   "title": "Attackers stab Paolo Sarpi in Venice",
+   "startYear": 1607,
+   "endYear": 1607,
+   "dating": "recorded",
+   "place": "Venice",
+   "description": "The friar had defended the city against the pope.",
+   "detail": "Sarpi survived and went on writing. His best-known work is a critical history of the Council of Trent.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "When in A.D. 1607 he refused a citation of Inquisition, he was dangerously wounded by three dagger stabs, inflicted by hired bandits, in whose stilettos he recognised the stilum curiæ."
+    }
+   ]
+  },
+  {
+   "id": "event:bohemian-letter-of-majesty",
+   "tradition": "christian",
+   "title": "Bohemia’s Protestants win religious freedom",
+   "startYear": 1609,
+   "endYear": 1609,
+   "dating": "recorded",
+   "place": "Bohemia",
+   "description": "Emperor Rudolf II signs the promise under pressure.",
+   "detail": "Protestants could have their own church council and a school in Prague. Rudolf’s successor did not keep the promise.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "But when, after Maximilian’s death, Rudolph II. proceeded more and more rigorously in his efforts to completely suppress all heresy, the Bohemians rose with one heart, and at last, in A.D. 1609, extorted from him the rescript which gave them absolute religious liberty according to the Bohemian Confession, a common consistory of their own, and an academy at Prague."
+    }
+   ]
+  },
+  {
+   "id": "event:remonstrance-of-1610",
+   "tradition": "christian",
+   "title": "Dutch followers of Arminius publish five articles",
+   "startYear": 1610,
+   "endYear": 1610,
+   "dating": "recorded",
+   "place": "The Netherlands",
+   "description": "They teach that God’s grace is for everyone.",
+   "detail": "The paper was called a Remonstrance, so its supporters were known as Remonstrants. Their opponents were the Contra-Remonstrants.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "When denounced by the Gomarists as Pelagians, they addressed to the provincial parliament of Holland and West Friesland, in A.D. 1610, a remonstrance, which in five articles repudiates supralapsarianism and infralapsarianism, and the doctrines of the irresistibility of grace, and of the impossibility of the elect finally falling away from it, and boldly asserts the universality of grace."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "They were hence called Remonstrants and their opponents Contraremonstrants."
+    }
+   ]
+  },
+  {
+   "id": "event:henry-iv-assassinated",
+   "tradition": "christian",
+   "title": "King Henry IV of France is assassinated",
+   "startYear": 1610,
+   "endYear": 1610,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "He had protected Protestants through the Edict of Nantes.",
+   "detail": "François Ravaillac stabbed him on May 14. Under the next king, Louis XIII, Protestants came under pressure again.",
+   "tags": [
+    "religious",
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "On 14th May, A.D. 1610, he was struck down by the dagger of the Feuillant Ravaillac,"
+    },
+    {
+     "source": "kurtz-3",
+     "text": "but under Louis XIII., A.D. 1610-1643, the oppressions of the Huguenots were renewed, and led to fresh outbreaks."
+    }
+   ]
+  },
+  {
+   "id": "event:visitation-nuns-founded",
+   "tradition": "christian",
+   "title": "The Order of the Visitation is founded",
+   "startYear": 1610,
+   "endYear": 1610,
+   "dating": "recorded",
+   "place": "Annecy, France",
+   "description": "Francis de Sales and Jane de Chantal begin it together.",
+   "detail": "The nuns first visited poor and sick people. From 1618 their main work was teaching girls.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "5. The Order of the Visitation of Mary, or Salesian Nuns, instituted in A.D. 1610 by the mystic Francis de Sales and Francisca Chantal (§ 157, 1)."
+    }
+   ]
+  },
+  {
+   "id": "event:french-oratory-founded",
+   "tradition": "christian",
+   "title": "Pierre de Bérulle founds the French Oratory",
+   "startYear": 1611,
+   "endYear": 1611,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "The priests follow the example of Philip Neri in Rome.",
+   "detail": "Nicolas Malebranche and Richard Simon later belonged to it. It became known for its scholars.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Peter of Barylla, son of a member of parliament, founded it in A.D. 1611 by building an oratory at Paris."
+    }
+   ]
+  },
+  {
+   "id": "event:brandenburg-elector-becomes-calvinist",
+   "tradition": "christian",
+   "title": "The ruler of Brandenburg becomes a Calvinist",
+   "startYear": 1613,
+   "endYear": 1613,
+   "dating": "recorded",
+   "place": "Berlin",
+   "description": "Most of John Sigismund’s subjects stay Lutheran.",
+   "detail": "He made the change on Christmas Day. When images were taken out of Berlin’s churches, a riot broke out in 1615.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "On Christmas Day, A.D. 1613, he went over to the Reformed church."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "But when altars, images, and baptismal fonts were thrown out of the Berlin churches, a tumult arose, in A.D. 1615, which was not suppressed without bloodshed."
+    }
+   ]
+  },
+  {
+   "id": "event:japan-sends-missionaries-away",
+   "tradition": "christian",
+   "title": "Japan sends Christian missionaries away",
+   "startYear": 1614,
+   "endYear": 1614,
+   "dating": "recorded",
+   "place": "Japan",
+   "description": "Shiploads of Jesuits, friars and local priests must leave.",
+   "detail": "Kurtz links the order to the plot of a Christian lord. Many of those sent away came back in secret.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "When the conspiracy of a Christian daimio was discovered, he caused, in A.D. 1614, whole shiploads of Jesuits, mendicants, and native priests to be sent out of the country."
+    }
+   ]
+  },
+  {
+   "id": "event:rosicrucian-book-in-kassel",
+   "tradition": "christian",
+   "title": "A book about a secret “Rosicrucian” order appears",
+   "startYear": 1614,
+   "endYear": 1614,
+   "dating": "recorded",
+   "place": "Kassel",
+   "description": "Kurtz credits it to Johann Valentin Andreae and calls it a satire.",
+   "detail": "It told of a hidden brotherhood. Kurtz says it made fun of astrology and alchemy.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "His “Order of Rosicrucians,” published at Cassel in A.D. 1614, ridiculed the absurdities of astrology and alchemy in the form of a satirical romance."
+    }
+   ]
+  },
+  {
+   "id": "event:maurists-founded",
+   "tradition": "christian",
+   "title": "The Benedictines of Saint-Maur are founded",
+   "startYear": 1618,
+   "endYear": 1618,
+   "dating": "recorded",
+   "place": "France",
+   "description": "The French monks become known for their learning.",
+   "detail": "Jean Mabillon was one of them. They published careful editions of early Christian writers.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Much more important for the promotion of theological science, especially for patristics and church history, was another Benedictine congregation founded in France in A.D. 1618 by Laurence Bernard, that of St."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "The editions of the most celebrated Fathers issued by them are the best of the kind, and this may also be said of the great historical collections which we owe to their diligence."
+    }
+   ]
+  },
+  {
+   "id": "event:moravia-banishes-anabaptists",
+   "tradition": "christian",
+   "title": "Moravia’s Anabaptists are ordered to leave",
+   "startYear": 1622,
+   "endYear": 1622,
+   "dating": "recorded",
+   "place": "Moravia",
+   "description": "The order follows a Protestant defeat near Prague in 1620.",
+   "detail": "They had built up busy communities there. War and new laws now drove them from their homes.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "In A.D. 1622 a decree for their banishment was issued, and these quiet, inoffensive men were again homeless fugitives."
+    }
+   ]
+  },
+  {
+   "id": "event:teresa-of-avila-canonized",
+   "tradition": "christian",
+   "title": "Teresa of Ávila is made a saint",
+   "startYear": 1622,
+   "endYear": 1622,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Ignatius of Loyola is made a saint in the same year.",
+   "detail": "Pope Gregory XV also named Francis Xavier and Philip Neri as saints. Teresa had reformed the Carmelite order.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "Theresa was canonized in A.D. 1622, Peter of Alcantara in A.D. 1669, and John of the Cross in A.D. 1726."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "His successor, Gregory XV., A.D. 1621-1623, founded the Propaganda, prescribed a secret scrutiny in papal elections, and canonized Loyola, Xavier, and Neri."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-jakob-boehme",
+   "tradition": "christian",
+   "title": "Death of Jakob Böhme",
+   "startYear": 1624,
+   "endYear": 1624,
+   "dating": "recorded",
+   "place": "Görlitz, Germany",
+   "description": "The shoemaker had written about his visions of God.",
+   "detail": "His writings were much disputed by Lutheran pastors. They later influenced readers in Germany and England.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Boehme died in A.D. 1624, in retirement at Görlitz, in the arms of his family."
+    }
+   ]
+  },
+  {
+   "id": "event:elzevir-greek-new-testament",
+   "tradition": "christian",
+   "title": "The Elzevirs print a Greek New Testament",
+   "startYear": 1624,
+   "endYear": 1624,
+   "dating": "recorded",
+   "place": "Leiden, Netherlands",
+   "description": "The Leiden printing is the first Elzevir edition.",
+   "detail": "The second edition appeared in 1633. Its preface supplied the phrase that later gave the Textus Receptus its name.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "issued a textus receptus of the N.T. in A.D. 1624."
+    },
+    {
+     "source": "dbs-elzevir",
+     "kind": "factual-summary",
+     "text": "The catalog identifies the 1624 edition as the first and the 1633 edition as the origin of the familiar name.",
+     "locator": "Edition description"
+    }
+   ]
+  },
+  {
+   "id": "event:edict-of-restitution",
+   "tradition": "christian",
+   "title": "The Edict of Restitution",
+   "startYear": 1629,
+   "endYear": 1629,
+   "dating": "recorded",
+   "place": "Germany",
+   "description": "Emperor Ferdinand II takes back church property from Protestants.",
+   "detail": "Catholic nobles could now stop Protestant worship in their lands. Sweden’s king Gustavus Adolphus then joined the war.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Ferdinand now issued his Restitution Edict of A.D. 1629, which deprived Protestants of their privileges, and gave to Catholic nobles unrestricted liberty to suppress the evangelical faith in their dominions."
+    }
+   ]
+  },
+  {
+   "id": "event:peace-of-ales",
+   "tradition": "christian",
+   "title": "French Protestants lose their political rights",
+   "startYear": 1629,
+   "endYear": 1629,
+   "dating": "recorded",
+   "place": "Nîmes, France",
+   "description": "Cardinal Richelieu still lets them worship.",
+   "detail": "Fresh fighting had broken out under Louis XIII. Kurtz calls the settlement the Edict of Nîmes.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Richelieu withdrew their political privileges, but granted them religious toleration in the Edict of Nismes, A.D. 1629."
+    }
+   ]
+  },
+  {
+   "id": "event:paris-polyglot-bible",
+   "tradition": "christian",
+   "title": "The Paris Polyglot Bible is printed",
+   "startYear": 1629,
+   "endYear": 1645,
+   "dating": "approximate",
+   "place": "Paris",
+   "description": "It prints the Bible side by side in several languages.",
+   "detail": "Guy Michel Le Jay, a lawyer, paid for all ten volumes. They include Syriac, Arabic and Samaritan texts.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The parliamentary advocate, Mich. le Jay, published at his own expense the Parisian Polyglott in ten folio vols., A.D. 1629-1645, which, besides complete Syriac and Arabic translations, included also the Samaritan."
+    }
+   ]
+  },
+  {
+   "id": "event:mary-ward-schools-closed",
+   "tradition": "christian",
+   "title": "Pope Urban VIII suppresses Mary Ward’s teaching institute",
+   "startYear": 1631,
+   "endYear": 1631,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Mary Ward is held by the Inquisition and later released.",
+   "detail": "The Vatican account dates the suppression to 1631; Kurtz dates the dissolution to 1630. Ward had founded communities devoted to educating girls.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "It did not obtain papal confirmation, and in A.D. 1630 Urban VIII., giving heed to the calumnies of enemies, formally dissolved it on account of arrogance, insubordination, and heresy."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "Her scattered nuns were now collected again, but succeeded only in A.D. 1703 in obtaining confirmation from Clement XI."
+    },
+    {
+     "source": "vatican-mary-ward",
+     "kind": "factual-summary",
+     "text": "The Vatican newspaper places the papal suppression of Ward’s work in 1631.",
+     "locator": "29 May 2021, Mary Ward historical account"
+    }
+   ]
+  },
+  {
+   "id": "event:peter-heyling-in-ethiopia",
+   "tradition": "christian",
+   "title": "A German Protestant goes to Ethiopia",
+   "startYear": 1635,
+   "endYear": 1635,
+   "dating": "recorded",
+   "place": "Abyssinia",
+   "description": "Peter Heyling of Lübeck travels at his own cost.",
+   "detail": "An Ethiopian abbot later told Europeans that Heyling had served at the king’s court. Nobody knows how his life ended.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "A German, Peter Heyling of Lübeck, went on his own account as a missionary to Abyssinia in A.D. 1635, while several of his friends at the same time went to other eastern lands."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "What finally came of him and his work is unknown."
+    }
+   ]
+  },
+  {
+   "id": "event:cyril-lucaris-killed",
+   "tradition": "christian",
+   "title": "Patriarch Cyril Lucaris is killed",
+   "startYear": 1638,
+   "endYear": 1638,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "The sultan’s government treats him as a traitor.",
+   "detail": "He had tried to bring the Greek and Reformed churches together. He had been removed from office four times.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Four times the sultan deposed and banished him, and at last, in A.D. 1638, he was strangled as a traitor and cast into the sea."
+    }
+   ]
+  },
+  {
+   "id": "event:irish-rising-of-1641",
+   "tradition": "christian",
+   "title": "A Catholic uprising in Ireland",
+   "startYear": 1641,
+   "endYear": 1641,
+   "dating": "recorded",
+   "place": "Ireland",
+   "description": "Many Protestants are killed or driven from their homes.",
+   "detail": "Limits on Catholics had built up great anger. Estimates of the dead varied widely, from 40,000 to 400,000.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "In October, A.D. 1641, a desperate outbreak of the Catholics took place throughout the country."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "The number of those who suffered is variously estimated from 40,000 to 400,000."
+    }
+   ]
+  },
+  {
+   "id": "event:ernestine-bible",
+   "tradition": "christian",
+   "title": "Duke Ernest’s Bible with notes is published",
+   "startYear": 1641,
+   "endYear": 1641,
+   "dating": "recorded",
+   "place": "Weimar, Germany",
+   "description": "It is made for ordinary people during the Thirty Years’ War.",
+   "detail": "Johann Gerhard and other scholars in Jena worked on it. Fourteen large editions had appeared by 1768.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "For the Christian instruction of his people he issued, in the midst of the confusion and horrors of the war, the famous Weimar or Ernestine exposition of the Bible, upon which John Gerhard wrought diligently, along with other distinguished Jena theologians."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "It appeared first in A.D. 1641, and by A.D. 1768 had gone through fourteen large editions."
+    }
+   ]
+  },
+  {
+   "id": "event:acta-sanctorum-begins",
+   "tradition": "christian",
+   "title": "The Bollandists begin publishing the lives of the saints",
+   "startYear": 1643,
+   "endYear": 1643,
+   "dating": "recorded",
+   "place": "Antwerp, Belgium",
+   "description": "The work follows the order of the church year.",
+   "detail": "Jesuits in Belgium carried it on for generations. It was named after Jean Bolland.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The Antwerp Jesuits Bolland, Henschen, Papebroch started, in A.D. 1643, the gigantic work “Acta Sanctorum,” carried on by the learned members of their order in Belgium, known as Bollandists."
+    }
+   ]
+  },
+  {
+   "id": "event:confession-of-peter-mogila",
+   "tradition": "christian",
+   "title": "Orthodox patriarchs approve Peter Mogila’s confession",
+   "startYear": 1643,
+   "endYear": 1643,
+   "dating": "recorded",
+   "place": "Kiev",
+   "description": "The metropolitan of Kyiv wrote it as questions and answers.",
+   "detail": "He wanted to guard Orthodox teaching against both Catholic and Protestant plans for union. It was put into Greek.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The dangers to the Orthodox faith threatened by schemes of union with Catholics and Protestants induced the learned metropolitan, Peter Mogilas of Kiev, to compose a new confession in catechetical form, which, in A.D. 1643, was formally authorized by the Orthodox patriarchs"
+    }
+   ]
+  },
+  {
+   "id": "event:colloquy-of-thorn",
+   "tradition": "christian",
+   "title": "Three churches meet in Toruń to seek peace",
+   "startYear": 1645,
+   "endYear": 1645,
+   "dating": "recorded",
+   "place": "Toruń, Poland",
+   "description": "Catholic, Lutheran and Reformed leaders fail to agree.",
+   "detail": "King Władysław IV of Poland called the meeting. Kurtz says it left the sides further apart.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "King Wladislaus [Wladislaw] IV. of Poland thought a union of Protestants and Catholics in his dominions not impossible, and with this end in view arranged the Religious Conference of Thorn in A.D. 1645."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "The result was to increase the split on all sides."
+    }
+   ]
+  },
+  {
+   "id": "event:treaty-of-linz-1645",
+   "tradition": "christian",
+   "title": "The Treaty of Linz protects Hungary’s Protestants",
+   "startYear": 1645,
+   "endYear": 1645,
+   "dating": "recorded",
+   "place": "Linz, Austria",
+   "description": "George Rákóczi of Transylvania wins the promise.",
+   "detail": "Protestants in Hungary had lost 400 churches. Only 90 were given back.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Rakoczy of Transylvania, in the Treaty of Linz of A.D. 1645, concluded a league offensive and defensive with Sweden and France, which secured political and religious liberty for Hungary; but of the 400 churches of which the Protestants had been robbed only ninety were given back."
+    }
+   ]
+  },
+  {
+   "id": "event:execution-of-charles-i",
+   "tradition": "christian",
+   "title": "King Charles I of England is executed",
+   "startYear": 1649,
+   "endYear": 1649,
+   "dating": "recorded",
+   "place": "London",
+   "description": "Parliament had tried him for treason.",
+   "detail": "Archbishop William Laud had been put to death in 1645. Many strict Protestants had opposed both men over how the church was run.",
+   "tags": [
+    "religious",
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "On January 30th, A.D. 1649, he mounted the scaffold, on which Archbishop Laud had preceded him in A.D. 1645, and fell under the executioner’s axe."
+    }
+   ]
+  },
+  {
+   "id": "event:five-jansenist-statements-condemned",
+   "tradition": "christian",
+   "title": "The pope condemns five Jansenist statements",
+   "startYear": 1653,
+   "endYear": 1653,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Jansen’s followers say the statements are not really his.",
+   "detail": "The dispute was about grace and free will. In 1656 the Sorbonne in Paris expelled Antoine Arnauld over it.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "in A.D. 1653 Innocent X. condemned five Jansenist propositions in it as heretical."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "The Sorbonne, now greatly changed in composition and character, expelled him on account of this position from its corporation in A.D. 1656."
+    }
+   ]
+  },
+  {
+   "id": "event:james-nayler-punished",
+   "tradition": "christian",
+   "title": "The Quaker James Nayler is punished for blasphemy",
+   "startYear": 1656,
+   "endYear": 1656,
+   "dating": "recorded",
+   "place": "Bristol, England",
+   "description": "He had acted out Jesus’s ride into Jerusalem.",
+   "detail": "He was whipped, branded and jailed. Three years later he publicly said that he had been wrong.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "In A.D. 1656 James Naylor, one of their most famous leaders, celebrated at Bristol the second coming of Christ “in the Spirit,” by enacting the scene of Christ’s triumphal entry into Jerusalem."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "Naylor himself, in A.D. 1659, issued a recantation, addressed “to all the people of the Lord,” in which he made the confession, “My judgment was turned away, and I was a captive under the power of darkness.”"
+    }
+   ]
+  },
+  {
+   "id": "event:london-polyglot-bible",
+   "tradition": "christian",
+   "title": "The London Polyglot Bible is completed",
+   "startYear": 1657,
+   "endYear": 1657,
+   "dating": "recorded",
+   "place": "London",
+   "description": "Brian Walton and other English scholars edit six volumes.",
+   "detail": "It sets out old versions of the Bible next to each other. Kurtz ranks it far above the earlier ones.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Brian Walton, who died A.D. 1661, aided by the English scholars, issued an edition of the “London Polyglott” in six vols., in A.D. 1657, which, in completeness of material and apparatus, as well as in careful textual criticism, leaves earlier editions far behind."
+    }
+   ]
+  },
+  {
+   "id": "event:poland-banishes-the-socinians",
+   "tradition": "christian",
+   "title": "Poland banishes the Socinians",
+   "startYear": 1658,
+   "endYear": 1658,
+   "dating": "recorded",
+   "place": "Warsaw",
+   "description": "Parliament forbids their teaching on pain of death.",
+   "detail": "They did not accept the Trinity, so the law called them Arians. Their school and press in Raków had already been closed.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "And the Jesuits did not rest until the Reichstag at Warsaw in 1658 issued decrees of banishment against “all Arians,” and forbad the profession of “Arianism” under pain of death."
+    }
+   ]
+  },
+  {
+   "id": "event:john-bunyan-imprisoned",
+   "tradition": "christian",
+   "title": "John Bunyan is sent to prison",
+   "startYear": 1660,
+   "endYear": 1660,
+   "dating": "recorded",
+   "place": "Bedford, England",
+   "description": "The Baptist preacher is held for about twelve years.",
+   "detail": "He was freed under a royal order in 1672. Kurtz says he wrote The Pilgrim’s Progress in prison.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "In A.D. 1660 he was thrown into prison, from which he was released by the Indulgence of A.D. 1672 (§ 155, 3)."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "“The Pilgrim’s Progress” was written by him in prison."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-vincent-de-paul",
+   "tradition": "christian",
+   "title": "Death of Vincent de Paul",
+   "startYear": 1660,
+   "endYear": 1660,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "He had spent his life serving poor and sick people.",
+   "detail": "He founded a group of mission priests. Together with Louise de Marillac he also set up the Sisters of Charity.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The Priests of the Missions and Sisters of Charity were both founded by Vincent de Paul."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "Vincent died in A.D. 1660, and was subsequently canonized."
+    }
+   ]
+  },
+  {
+   "id": "event:act-of-uniformity-1662",
+   "tradition": "christian",
+   "title": "About 2,000 ministers leave England’s church",
+   "startYear": 1662,
+   "endYear": 1662,
+   "dating": "recorded",
+   "place": "England",
+   "description": "The Act of Uniformity makes all clergy use the new prayer book.",
+   "detail": "Ministers also had to be ordained by a bishop. Those who would not agree lost their churches.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The Act of Uniformity of May, A.D. 1662, was still more oppressive."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "More than 2,000 Puritan ministers, who could not conscientiously submit to those terms, were driven out of their churches."
+    }
+   ]
+  },
+  {
+   "id": "event:trappist-reform",
+   "tradition": "christian",
+   "title": "A strict reform begins at La Trappe",
+   "startYear": 1665,
+   "endYear": 1665,
+   "dating": "recorded",
+   "place": "La Trappe, France",
+   "description": "Abbot de Rancé asks the monks to live in silence.",
+   "detail": "They spoke only in prayer, in song and in one short greeting. Their way of life gave the Trappists their name.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Amid many difficulties he succeeded, in A.D. 1665, in thoroughly reforming the wild monks, who were called “the bandits of La Trappe.” His rule enjoined on the monks perpetual silence, only broken in public prayer and singing and in uttering the greeting as they met, Memento mori."
+    }
+   ]
+  },
+  {
+   "id": "event:new-testament-of-mons",
+   "tradition": "christian",
+   "title": "A French New Testament by Jansenists",
+   "startYear": 1667,
+   "endYear": 1667,
+   "dating": "recorded",
+   "place": "France",
+   "description": "The pope condemns it, but many people read it.",
+   "detail": "The De Sacy brothers did most of the work. It is called the Bible of Mons, though Mons was not really where it was printed.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The Jansenists produced a French translation of the Bible with practical notes, condemned by the pope, but much read by the people."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "The New Testament was issued in A.D. 1667 and the Old Testament somewhat later, called the Bible of Mons from the fictitious name of the place of publication."
+    }
+   ]
+  },
+  {
+   "id": "event:labadie-community-amsterdam",
+   "tradition": "christian",
+   "title": "Jean de Labadie starts a community in Amsterdam",
+   "startYear": 1669,
+   "endYear": 1669,
+   "dating": "recorded",
+   "place": "Amsterdam",
+   "description": "Members share a house and live by strict rules.",
+   "detail": "Labadie had once been a Jesuit. The scholar Anna Maria van Schurman joined the group.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The people of Veere were ready to defy this order, but Labadie thought it better to avoid the risk of a civil war by voluntary withdrawal; and so he went, in August, A.D. 1669, with about forty followers, to Amsterdam, where he laid the foundations of an apostolic church."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "The most important gain to the party was the adhesion of Anna Maria von Schürman,"
+    }
+   ]
+  },
+  {
+   "id": "event:philadelphian-society-london",
+   "tradition": "christian",
+   "title": "Jane Lead’s London spiritual circle develops",
+   "startYear": 1670,
+   "endYear": 1697,
+   "dating": "approximate",
+   "place": "London",
+   "description": "After becoming a widow, she joins a circle associated with John Pordage.",
+   "detail": "Kurtz dates the Philadelphian Society to 1670, when Lead’s spiritual activity intensified. The group’s public gathering developed in 1697.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "She spread her Gnostic revelations in numerous tracts, founded in A.D. 1670 the Philadelphian Society in London, and died in A.D. 1704, at the age of eighty-one."
+    },
+    {
+     "source": "temple-jane-lead",
+     "kind": "factual-summary",
+     "text": "Temple distinguishes Lead’s spiritual community after her widowhood in 1670 from formation of the public Philadelphian Society in 1697.",
+     "locator": "Opening biographical paragraph"
+    }
+   ]
+  },
+  {
+   "id": "event:test-act-1673",
+   "tradition": "christian",
+   "title": "England’s Test Act shuts Catholics out of office",
+   "startYear": 1673,
+   "endYear": 1673,
+   "dating": "recorded",
+   "place": "London",
+   "description": "Officials must take communion in the Church of England.",
+   "detail": "They also had to reject key Catholic teachings on oath. The law covered both civil and military posts.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "To counterbalance the Catholic proclivities of Charles II. (§ 155, 3), the English Parliament of A.D. 1673 passed the Test Act, which required every civil and military officer to take the test oaths, condemning transubstantiation and the worship of the saints, and to receive the communion according to the Anglican rite as members of the State church."
+    }
+   ]
+  },
+  {
+   "id": "event:sacred-heart-visions",
+   "tradition": "christian",
+   "title": "Margaret Mary Alacoque’s visions of the Sacred Heart",
+   "startYear": 1675,
+   "endYear": 1675,
+   "dating": "approximate",
+   "place": "Paray-le-Monial, France",
+   "description": "She says Jesus asked for a feast in honor of his heart.",
+   "detail": "Her adviser, the Jesuit Claude La Colombière, helped spread the devotion. After his death other Jesuits took it up.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "She took the Jesuit La Colombière as her spiritual adviser in A.D. 1675."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "In a third vision he enjoined the observance of a special “Devotion of the Sacred Heart” by all Christendom on the Friday after the octave of the Corpus Christi festival and on the first Friday of every month."
+    }
+   ]
+  },
+  {
+   "id": "event:helvetic-consensus",
+   "tradition": "christian",
+   "title": "Swiss cantons adopt a strict Calvinist statement",
+   "startYear": 1675,
+   "endYear": 1675,
+   "dating": "recorded",
+   "place": "Zurich",
+   "description": "It even says the Hebrew vowel marks are inspired.",
+   "detail": "Johann Heinrich Heidegger wrote it. It answered milder views of predestination taught in France.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Genuine Calvinism was best represented in Switzerland, as finally expressed in the Formula Consensus Helvetica of Heidegger of Zürich, adopted in A.D. 1675 by most of the cantons."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "In opposition to Amyrault and De la Place, it set forth a strict theory of predestination and original sin, and maintained with the Buxtorfs, against Cappellus of Saumur, the inspiration of the Hebrew vowel points."
+    }
+   ]
+  },
+  {
+   "id": "event:robert-barclay-apology",
+   "tradition": "christian",
+   "title": "Robert Barclay defends the Quakers in a book",
+   "startYear": 1676,
+   "endYear": 1676,
+   "dating": "recorded",
+   "place": "Scotland",
+   "description": "His Apology explains what Friends believe.",
+   "detail": "He had already written a Quaker catechism in 1673. The book was first written in Latin.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Robert Barclay, by his “Catechesis et Fidei Confessio,” of A.D. 1673, gave a sort of symbolic expression to their belief, and vindicated his doctrinal positions in his “Theologiæ vere Christianæ Apologia” of A.D. 1676."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-paul-gerhardt",
+   "tradition": "christian",
+   "title": "Death of the hymn writer Paul Gerhardt",
+   "startYear": 1676,
+   "endYear": 1676,
+   "dating": "recorded",
+   "place": "Lübben, Germany",
+   "description": "Kurtz ranks him second only to Luther among Protestant hymn writers.",
+   "detail": "Gerhardt had lost his post in Berlin. He would not stop preaching against Reformed teaching.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "He was soon appointed pastor at Lübben in Lusatia, where he died in A.D. 1676."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "On refusing to abstain from attacks on the Reformed doctrine he was deposed from his office."
+    }
+   ]
+  },
+  {
+   "id": "event:popish-plot",
+   "tradition": "christian",
+   "title": "A false story of a Catholic plot shakes England",
+   "startYear": 1678,
+   "endYear": 1678,
+   "dating": "recorded",
+   "place": "London",
+   "description": "Titus Oates claims that Jesuits plan to kill the king.",
+   "detail": "Riots and executions followed. Kurtz says the reports seem to have had no basis.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The statements of a certain Titus Oates, that the Jesuits had organized a plot for murdering the king and restoring the papacy, led to fearful riots in A.D. 1678 and many executions."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "But the reports were seemingly unfounded, and were probably the fruit of an intrigue to deprive the king’s Catholic brother, James II., of the right of succession."
+    }
+   ]
+  },
+  {
+   "id": "event:dragonnades-in-france",
+   "tradition": "christian",
+   "title": "Soldiers are used to force French Protestants to convert",
+   "startYear": 1681,
+   "endYear": 1681,
+   "dating": "recorded",
+   "place": "France",
+   "description": "These raids are known as the dragonnades.",
+   "detail": "Bribes and royal favors had already been tried. Four years later the king ended the Edict of Nantes.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "When bribery and court favour had done all that they could do in the way of conversions, the fearful dragonnades began, A.D. 1681."
+    }
+   ]
+  },
+  {
+   "id": "event:four-gallican-articles",
+   "tradition": "christian",
+   "title": "French bishops set limits on the pope’s power",
+   "startYear": 1682,
+   "endYear": 1682,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "Bishop Bossuet writes their four articles.",
+   "detail": "They say popes have no power over kings in worldly matters. They also rank church councils above the pope.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The king then had an assembly of the French called together in Paris on March 19th, A.D. 1682, which issued the famous Four Propositions of the Gallican Clergy, drawn up by Bishop Bossuet of Meaux."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "In secular affairs the pope has no jurisdiction over princes and kings, and cannot release their subjects from their allegiance; 2. The spiritual power of the pope is subject to the higher authority of the general councils;"
+    }
+   ]
+  },
+  {
+   "id": "event:molinos-condemned",
+   "tradition": "christian",
+   "title": "Miguel de Molinos is condemned in Rome",
+   "startYear": 1687,
+   "endYear": 1687,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "His book on quiet prayer had been widely loved.",
+   "detail": "The Inquisition condemned 68 statements drawn from him and his followers. He spent the rest of his life shut in a monastery.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "at last confirmed the decree of the Inquisition of August 28th, A.D. 1687, by which Molinos was found guilty of spreading godless doctrine, and sixty-eight propositions, partly from his own writings, partly from the utterances of his adherents, were condemned as heretical and blasphemous."
+    }
+   ]
+  },
+  {
+   "id": "event:glorious-revolution",
+   "tradition": "christian",
+   "title": "England replaces its Catholic king",
+   "startYear": 1688,
+   "endYear": 1688,
+   "dating": "recorded",
+   "place": "England",
+   "description": "Protestants ask William of Orange to take the throne.",
+   "detail": "James II had filled many offices with Catholics. He fled, and Parliament declared William king.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "At the invitation of the Protestants, the king’s son-in-law, William III. of Orange, landed in England in A.D. 1688, and on James’ flight was declared king by the Parliament."
+    }
+   ]
+  },
+  {
+   "id": "event:waldensians-return-home",
+   "tradition": "christian",
+   "title": "The Waldensians fight their way home",
+   "startYear": 1689,
+   "endYear": 1689,
+   "dating": "recorded",
+   "place": "Piedmont, Italy",
+   "description": "Their pastor Henri Arnaud leads them back from Switzerland.",
+   "detail": "Many had been jailed and then sent out of the country. They held on to their valleys from then on.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "These last, aided by Swiss troops, and led by their own pastor, Henry Arnaud, made an attack upon Piedmont in A.D. 1689, and conquered again their own country. They continued in possession, notwithstanding all attempts to dislodge them."
+    }
+   ]
+  },
+  {
+   "id": "event:boyle-lectures",
+   "tradition": "christian",
+   "title": "The Boyle Lectures are founded",
+   "startYear": 1691,
+   "endYear": 1691,
+   "dating": "recorded",
+   "place": "London",
+   "description": "The scientist Robert Boyle leaves money for talks defending the faith.",
+   "detail": "Eight talks were to be given each year. They would answer deists and people who did not believe in God.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The pious Irish scientist, Robert Boyle, founded in London, in A.D. 1691, a lectureship of £40 a year for eight discourses against deistic and atheistic unbelief."
+    }
+   ]
+  },
+  {
+   "id": "event:university-of-halle",
+   "tradition": "christian",
+   "title": "The University of Halle opens",
+   "startYear": 1694,
+   "endYear": 1694,
+   "dating": "recorded",
+   "place": "Halle, Germany",
+   "description": "It becomes the center of the Pietist movement.",
+   "detail": "Pietists wanted a warm and active faith. August Hermann Francke set up homes and schools for orphans in the city.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "By means of the founding of the University of Halle in A.D. 1694 a fresh impulse was given to the pietist movement,"
+    },
+    {
+     "source": "kurtz-3",
+     "text": "but Francke made his orphanages, training colleges and centres from which the German Lutheran missions to the heathens were vigorously organized and successfully wrought."
+    }
+   ]
+  },
+  {
+   "id": "event:saxony-elector-becomes-catholic",
+   "tradition": "christian",
+   "title": "The ruler of Saxony becomes a Catholic",
+   "startYear": 1697,
+   "endYear": 1697,
+   "dating": "recorded",
+   "place": "Saxony",
+   "description": "It lets Frederick Augustus become king of Poland.",
+   "detail": "Saxony was the home of the Reformation. Its people were promised that they could stay Protestant.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The Elector of Saxony, Frederick Augustus II., passed over to the Roman Catholic church in A.D. 1697, in order to qualify himself for the Polish crown; but the rights of his Protestant subjects were carefully guarded."
+    }
+   ]
+  },
+  {
+   "id": "event:fenelon-book-condemned",
+   "tradition": "christian",
+   "title": "The pope condemns a book by Archbishop Fénelon",
+   "startYear": 1699,
+   "endYear": 1699,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "It defends the prayer life taught by Madame Guyon.",
+   "detail": "Fénelon gave way at once. Bishop Bossuet had pressed the king and the pope to act.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Bossuet and the all-powerful Maintenon wished no reconciliation, but condemnation, and gave the king and pope no rest till very reluctantly he prohibited the objectionable book by a brief in A.D. 1699, and condemned twenty-three propositions from it as heretical."
+    }
+   ]
+  },
+  {
+   "id": "event:arnold-history-of-heretics",
+   "tradition": "christian",
+   "title": "Gottfried Arnold publishes a history of churches and dissenters",
+   "startYear": 1699,
+   "endYear": 1699,
+   "dating": "recorded",
+   "place": "Germany",
+   "description": "His account examines Christian movements outside established churches.",
+   "detail": "Arnold wrote from a Pietist perspective and challenged conventional accounts of orthodoxy. His history prompted debate among scholars.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Calixt awakened a new enthusiasm for historical studies, and Gottfried Arnold (§ 159, 2), pietist, chiliast, and theosophist, bitterly opposed to every form of orthodoxy, and finding true Christianity only in sects, separatists, and heretics, set the whole theological world astir by his “Unparteiische Kirchen- und Ketzer-historie,” in A.D. 1699 (§ 5, 3)."
+    }
+   ]
+  },
+  {
+   "id": "event:protestant-germany-changes-calendar",
+   "tradition": "christian",
+   "title": "Protestant Germany changes its calendar",
+   "startYear": 1700,
+   "endYear": 1700,
+   "dating": "recorded",
+   "place": "Germany",
+   "description": "It takes up the dates that Pope Gregory XIII set in 1582.",
+   "detail": "Protestants had held back because the change came from a pope. England followed in 1752 and Sweden in 1753.",
+   "tags": [
+    "religious",
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "The evangelical governments of Germany introduced it only in A.D. 1700, England in A.D. 1752, and Sweden in A.D. 1753; while Russia and all the countries under the dominion of the Greek church continue to this day their adherence to the old Julian Calendar."
+    }
+   ]
+  },
+  {
+   "id": "event:camisard-revolt",
+   "tradition": "christian",
+   "title": "The Camisards revolt in southern France",
+   "startYear": 1702,
+   "endYear": 1702,
+   "dating": "recorded",
+   "place": "Cévennes, France",
+   "description": "Protestant country people fight the king’s army.",
+   "detail": "It began when a hated church official, the Abbé du Chaila, was killed. Jean Cavalier, a young peasant, led the fighters.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The struggle reached the utmost intensity of bitterness on both sides in A.D. 1702, when the fanatical and inhumanly cruel inquisitor, the Abbé du Chaila, was slain."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "At the head of the Camisard army was a young peasant, Jean Cavalier, who by his energetic and skilful conduct of the campaign astonished the world."
+    }
+   ]
+  },
+  {
+   "id": "event:protestants-of-silesia-regain-churches",
+   "tradition": "christian",
+   "title": "Silesia’s Protestants get churches back",
+   "startYear": 1707,
+   "endYear": 1707,
+   "dating": "recorded",
+   "place": "Silesia",
+   "description": "Sweden’s king Charles XII forces the emperor to agree.",
+   "detail": "In the same year children met in open fields to pray for their churches. Some leaders praised them, and others were alarmed.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Charles XII. of Sweden, in A.D. 1707, forced the Emperor Joseph I. to give the Protestants of Silesia the benefits of the Westphalian Peace and to restore their churches."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "Children of four years old and upward gathered in open fields for singing and prayer, and called for the restoration of churches taken away by the Catholics."
+    }
+   ]
+  },
+  {
+   "id": "event:schwarzenau-brethren",
+   "tradition": "christian",
+   "title": "A new group begins baptizing adults in Germany",
+   "startYear": 1708,
+   "endYear": 1708,
+   "dating": "approximate",
+   "place": "Wittgenstein, Germany",
+   "description": "Its members practice foot washing and a holy kiss.",
+   "detail": "They dipped people fully under water. In 1719 some of them moved to Pennsylvania.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "In Wetterau about A.D. 1708 an anabaptist sect arose called Dippers, because they did not recognise infant baptism and insisted upon the complete immersion of adult believers."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "They appeared in Pennsylvania in A.D. 1719, and founded settlements in other states."
+    }
+   ]
+  },
+  {
+   "id": "event:port-royal-closed",
+   "tradition": "christian",
+   "title": "The convent of Port-Royal is closed",
+   "startYear": 1709,
+   "endYear": 1709,
+   "dating": "recorded",
+   "place": "Port-Royal-des-Champs, France",
+   "description": "Its nuns had supported the Jansenists.",
+   "detail": "The pope ordered it closed after they refused to sign a statement. The next year the buildings were pulled down.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "and when the nuns refused, the pope, in A.D. 1708, declared this convent an irredeemable nest of heresy, and ordered its suppression, which was carried out in A.D. 1709."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "In A.D. 1710 cloister and church were levelled to the ground,"
+    }
+   ]
+  },
+  {
+   "id": "event:antoine-court-rebuilds-french-church",
+   "tradition": "christian",
+   "title": "Antoine Court rebuilds France’s hidden Protestant church",
+   "startYear": 1715,
+   "endYear": 1715,
+   "dating": "recorded",
+   "place": "Nîmes, France",
+   "description": "Worship is against the law, so people meet in secret.",
+   "detail": "Court brought scattered groups together again. He later started a school for pastors in Lausanne.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The first rank belongs to Anton Court, pastor at Nismes from A.D. 1715; he died at Lausanne A.D. 1760, where he had founded a theological seminary."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "He laboured unweariedly and successfully in gathering and organizing the scattered members of the Reformed church, and in overcoming fanaticism by imparting sound instruction."
+    }
+   ]
+  },
+  {
+   "id": "event:mekhitarists-settle-in-venice",
+   "tradition": "christian",
+   "title": "Armenian Catholic monks settle on a Venice island",
+   "startYear": 1717,
+   "endYear": 1717,
+   "dating": "recorded",
+   "place": "Venice",
+   "description": "Mekhitar had started the group in Constantinople.",
+   "detail": "They printed Armenian books and shared them with the West. Their island is San Lazzaro.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "In A.D. 1712 the pope confirmed the congregation, which, during the war with the Turks was transferred to Venice, and in A.D. 1717 settled on the island St. Lazaro [Lazzaro]."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "Its members spread Roman Catholic literature in Armenia and Armenian literature in the West."
+    }
+   ]
+  },
+  {
+   "id": "event:bibliotheca-orientalis",
+   "tradition": "christian",
+   "title": "Assemani begins publishing old Syriac writings",
+   "startYear": 1719,
+   "endYear": 1719,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He is a Maronite scholar in the Vatican Library.",
+   "detail": "His four volumes opened up Syriac books that few in Europe knew. He also edited the works of Ephrem.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The uncle, Joseph Simon, librarian at the Vatican, wrote “Bibliotheca Orientalis,” in four vols., A.D. 1719 ff., and edited Ephraem’s [Ephraim’s] works in six vols."
+    }
+   ]
+  },
+  {
+   "id": "event:utrecht-elects-own-archbishop",
+   "tradition": "christian",
+   "title": "Dutch Catholics choose an archbishop without Rome",
+   "startYear": 1723,
+   "endYear": 1723,
+   "dating": "recorded",
+   "place": "Utrecht, Netherlands",
+   "description": "Their church stays apart from the pope after this.",
+   "detail": "The pope did not answer their request for approval. A French bishop named Varlet consecrated the new archbishop.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Finally, in A.D. 1723, the Utrecht chapter took courage and chose a new archbishop in the person of Cornelius Steenowen."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "Receiving no answer to their request for papal confirmation, the chapter, after waiting a year and a half, had him and also his three successors consecrated by a French missionary bishop, Varlet, who had been driven away by the Jesuits."
+    }
+   ]
+  },
+  {
+   "id": "event:tumult-of-thorn",
+   "tradition": "christian",
+   "title": "Religious unrest in Toruń ends in bloodshed",
+   "startYear": 1724,
+   "endYear": 1724,
+   "dating": "recorded",
+   "place": "Toruń, Poland",
+   "description": "Trouble between Jesuits and Protestants had set off a riot.",
+   "detail": "Protestants in Poland had just lost the right to build churches. In 1733 they were also shut out of public office.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "In the Protestant city of Thorn the insolence of the Jesuits roused a rebellion which led to a fearful massacre in A.D. 1724."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "But in Poland in A.D. 1717, the Protestants lost the right of building new churches, and in A.D. 1733 were declared disqualified for civil offices and places in the diet."
+    }
+   ]
+  },
+  {
+   "id": "event:herrnhut-brotherhood-rules",
+   "tradition": "christian",
+   "title": "The Moravians at Herrnhut agree on shared rules",
+   "startYear": 1727,
+   "endYear": 1727,
+   "dating": "recorded",
+   "place": "Herrnhut, Germany",
+   "description": "Count Zinzendorf writes them for a mixed group of settlers.",
+   "detail": "He used old forms and names from the Moravian church. They called themselves the United Brotherhood.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Thus Zinzendorf drew up a constitution with old Moravian forms and names, on the basis of which the colony was established, August 13th, A.D. 1727, under the name of the United Brotherhood."
+    }
+   ]
+  },
+  {
+   "id": "event:john-nepomuk-canonized",
+   "tradition": "christian",
+   "title": "John of Nepomuk is made a saint",
+   "startYear": 1729,
+   "endYear": 1729,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He is honored in Bohemia as the patron of bridges.",
+   "detail": "Kurtz argues that the story of this saint was made up. Catholics told of a priest who would not reveal a queen’s confession.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "Benedict XIII. (§ 164, 1) was just the pope to aid such a device by sanctioning, as he did in A.D. 1729, the canonization of a purely fictitious saint-confessor John Nepomuk."
+    },
+    {
+     "source": "kurtz-2",
+     "text": "He is patron saint of bridges, whose image in Bohemia, and other strictly Catholic lands, is met with at almost every bridge, and is reverenced as the protector from unjust accusations, as well as the dispenser of rain in seasons of great drought."
+    }
+   ]
+  },
+  {
+   "id": "event:first-moravian-missionaries",
+   "tradition": "christian",
+   "title": "The first Moravian missionaries sail to the Caribbean",
+   "startYear": 1732,
+   "endYear": 1732,
+   "dating": "recorded",
+   "place": "Saint Thomas, Caribbean",
+   "description": "Leonhard Dober and David Nitschmann go to the island of Saint Thomas.",
+   "detail": "Missions to Greenland and North America soon followed. Most of the workers were craftsmen.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "He laid the matter before the church, and in A.D. 1732 the first Herrnhut missionaries, Dober and Nitschmann, went out to St. Thomas, and in the following year missions were established in Greenland, North America, almost all the West Indian islands, South America, among the Hottentots at the Cape, the East Indies, among the Eskimos of Labrador, etc."
+    }
+   ]
+  },
+  {
+   "id": "event:redemptorists-founded",
+   "tradition": "christian",
+   "title": "Alphonsus Liguori founds the Redemptorists",
+   "startYear": 1732,
+   "endYear": 1732,
+   "dating": "recorded",
+   "place": "Naples, Italy",
+   "description": "Its priests are to serve poor people.",
+   "detail": "Liguori had been a lawyer before he became a priest. He was made a saint in 1839.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The Liguorians or Redemptorists, founded in A.D. 1732 by Liguori, an advocate, who became Bishop of Naples in A.D. 1762."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "His new order was to minister to the poor."
+    }
+   ]
+  },
+  {
+   "id": "event:wesley-chapel-in-bristol",
+   "tradition": "christian",
+   "title": "John Wesley opens a chapel in Bristol",
+   "startYear": 1739,
+   "endYear": 1739,
+   "dating": "recorded",
+   "place": "Bristol, England",
+   "description": "Churches had closed their doors to him.",
+   "detail": "He set up societies and classes so members could help each other. Lay preachers joined the work.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The first was opened in Bristol, in A.D. 1739."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "When his ordained associates were too few for the work, he obtained the assistance of lay preachers."
+    }
+   ]
+  },
+  {
+   "id": "event:swedenborg-turns-to-visions",
+   "tradition": "christian",
+   "title": "Emanuel Swedenborg turns from science to visions",
+   "startYear": 1743,
+   "endYear": 1743,
+   "dating": "recorded",
+   "place": "Stockholm",
+   "description": "He believes that he can speak with spirits.",
+   "detail": "He had been a mining expert for the state. He said he was called to begin the church of the New Jerusalem.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "After long examination of the secrets of nature, in a condition of magnetic ecstasy, in which he thought that he had intercourse with spirits, sometimes in heaven, sometimes in hell, he became convinced, in A.D. 1743, that he was called by these revelations to restore corrupted Christianity by founding a church of the New Jerusalem as the finally perfected church."
+    }
+   ]
+  },
+  {
+   "id": "event:first-methodist-conference",
+   "tradition": "christian",
+   "title": "Methodist leaders begin meeting every year",
+   "startYear": 1744,
+   "endYear": 1744,
+   "dating": "recorded",
+   "place": "London",
+   "description": "John Wesley guides the yearly conference.",
+   "detail": "Members also had weekly classes and monthly night services. Charles Wesley wrote hymns for them.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Wesley superintended all the departments of oversight, administration, and arrangement, supported from A.D. 1744 by an annual conference."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "Charles Wesley composed hymns for their services."
+    }
+   ]
+  },
+  {
+   "id": "event:parliament-recognizes-moravians",
+   "tradition": "christian",
+   "title": "Britain recognizes the Moravian Church",
+   "startYear": 1749,
+   "endYear": 1749,
+   "dating": "recorded",
+   "place": "London",
+   "description": "Parliament treats it as an old church with its own bishops.",
+   "detail": "In the same year Saxony accepted the group too. It had once banished their leader, Count Zinzendorf.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "In this same year, A.D. 1749, an English act of parliament recognised it as a church with a pure episcopal succession on equal terms with the Anglican episcopal church."
+    }
+   ]
+  },
+  {
+   "id": "event:nun-burned-as-a-witch-in-wurzburg",
+   "tradition": "christian",
+   "title": "An elderly nun is burned as a witch",
+   "startYear": 1749,
+   "endYear": 1749,
+   "dating": "recorded",
+   "place": "Würzburg, Germany",
+   "description": "It happens late in the age of witch trials.",
+   "detail": "Christian Thomasius had already written against such trials in 1701. Belief in witches was slow to fade.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "The writings of the Halle jurist Thomasius in A.D. 1701, 1704, were the first to tell powerfully in favour of liberal views."
+    },
+    {
+     "source": "kurtz-2",
+     "text": "In A.D. 1749 a nun of seventy years old was burnt at Würzburg as a witch."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-johann-sebastian-bach",
+   "tradition": "christian",
+   "title": "Death of Johann Sebastian Bach",
+   "startYear": 1750,
+   "endYear": 1750,
+   "dating": "recorded",
+   "place": "Leipzig",
+   "description": "He had written much of his music for Lutheran worship.",
+   "detail": "Kurtz says his work gave voice to the deepest ideas of German Protestants. He had led church music in Leipzig.",
+   "tags": [
+    "religious",
+    "death",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "1750. Sebastian Bach dies, § 167, 7."
+    }
+   ]
+  },
+  {
+   "id": "event:wettstein-new-testament",
+   "tradition": "christian",
+   "title": "Wettstein publishes his Greek New Testament",
+   "startYear": 1751,
+   "endYear": 1751,
+   "dating": "recorded",
+   "place": "Amsterdam",
+   "description": "It becomes well known among Bible scholars.",
+   "detail": "He had lost his church post in 1730 because of his views. He then taught at the Remonstrant school in Amsterdam.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Wettstein was in A.D. 1730 deposed for heresy, and died in A.D. 1754 as professor at the Remonstrant seminary at Amsterdam."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "His critical edition of the N.T. of A.D. 1751 had a great reputation."
+    }
+   ]
+  },
+  {
+   "id": "event:jean-astruc-on-genesis",
+   "tradition": "christian",
+   "title": "A doctor looks for older sources behind Genesis",
+   "startYear": 1753,
+   "endYear": 1753,
+   "dating": "recorded",
+   "place": "Brussels",
+   "description": "Jean Astruc thinks Moses used earlier writings.",
+   "detail": "Astruc taught medicine in Paris. Kurtz calls him the founder of modern study of how the Torah was written.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "And, finally, the Parisian professor of medicine, Jean Astruc, deserves to be named as the founder of the modern Pentateuch criticism, whose “Conjectures sur les Mémoires Originaux,” etc., appeared in Brussels A.D. 1753."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-handel",
+   "tradition": "christian",
+   "title": "Death of George Frideric Handel",
+   "startYear": 1759,
+   "endYear": 1759,
+   "dating": "recorded",
+   "place": "London",
+   "description": "He is best known for his oratorio Messiah.",
+   "detail": "He was born in Halle and lived mostly in England. In his later years he turned from operas to works on Bible themes.",
+   "tags": [
+    "religious",
+    "death",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Handel of Halle, who, from A.D. 1710 till his death in A.D. 1759, lived mostly in England."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "His most perfect work is the “Messiah,” which Herder describes as a Christian epic in music."
+    }
+   ]
+  },
+  {
+   "id": "event:france-bans-the-jesuits",
+   "tradition": "christian",
+   "title": "France bans the Jesuits",
+   "startYear": 1764,
+   "endYear": 1764,
+   "dating": "recorded",
+   "place": "France",
+   "description": "A Jesuit trader’s failed business sets off the case.",
+   "detail": "Courts held the whole order responsible for his debts. Nine years later the pope ended the order everywhere.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "For the enormous financial failure of the Jesuit La Valette, the whole order was made responsible, and at last, in A.D. 1764, banished from France as dangerous to the state."
+    }
+   ]
+  },
+  {
+   "id": "event:trevecca-college",
+   "tradition": "christian",
+   "title": "A school for preachers opens in Wales",
+   "startYear": 1768,
+   "endYear": 1768,
+   "dating": "recorded",
+   "place": "Trevecca, Wales",
+   "description": "The Countess of Huntingdon pays for it.",
+   "detail": "She supported George Whitefield and built 66 chapels. John Fletcher led the school.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "She built sixty-six chapels, and in A.D. 1768 founded a seminary for training preachers at Trevecca in Wales, under the oversight of the able and gentle John Fletcher, reserving supreme control to herself."
+    }
+   ]
+  },
+  {
+   "id": "event:shakers-come-to-america",
+   "tradition": "christian",
+   "title": "Ann Lee and the Shakers come to America",
+   "startYear": 1774,
+   "endYear": 1774,
+   "dating": "recorded",
+   "place": "New York",
+   "description": "She sails from England with a small group of followers.",
+   "detail": "The settlers went on to form Shaker communities in New York. Their communal religious life emphasized celibacy and shared labor.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Maltreated by the mob, she emigrated to America, along with thirty companions, in A.D. 1774."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "Though persecuted here also, the sect increased and formed in the State of New York the Millennial Church or United Society of Believers."
+    },
+    {
+     "source": "nps-shakers-1987",
+     "kind": "factual-summary",
+     "text": "The National Register nomination records Ann Lee and a small party of followers traveling to America in 1774.",
+     "locator": "Statement of Significance, p. 11"
+    }
+   ]
+  },
+  {
+   "id": "event:unitarian-congregation-in-london",
+   "tradition": "christian",
+   "title": "A Unitarian church opens in London",
+   "startYear": 1774,
+   "endYear": 1774,
+   "dating": "recorded",
+   "place": "London",
+   "description": "Theophilus Lindsey had left the Church of England.",
+   "detail": "Clergy had asked Parliament to free them from signing the Thirty-nine Articles. The House of Commons said no.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Lindsey now resigned his clerical office, announced his withdrawal from the Anglican church, founded and presided over a Unitarian congregation in London from A.D. 1774, and published a large number of controversial Unitarian tracts."
+    }
+   ]
+  },
+  {
+   "id": "event:basel-christian-society",
+   "tradition": "christian",
+   "title": "A Christian society begins in Basel",
+   "startYear": 1780,
+   "endYear": 1780,
+   "dating": "recorded",
+   "place": "Basel",
+   "description": "It brings together Protestants from many places.",
+   "detail": "Johann Urlsperger had traveled through Europe to gain support. Branches opened in Switzerland and southern Germany.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The Basel Society for Spreading Christian Truth, founded in A.D. 1780, was the firstfruits of his zeal, and branches were soon established throughout Switzerland and Southern Germany."
+    }
+   ]
+  },
+  {
+   "id": "event:pope-visits-vienna",
+   "tradition": "christian",
+   "title": "Pope Pius VI travels to Vienna",
+   "startYear": 1782,
+   "endYear": 1782,
+   "dating": "recorded",
+   "place": "Vienna",
+   "description": "He hopes to change Emperor Joseph II’s church reforms.",
+   "detail": "Joseph had limited the pope’s power in his lands. He received the pope with honor but gave up nothing.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The pope even went to Vienna in A.D. 1782; but though received with great respect, he could make nothing of the emperor."
+    }
+   ]
+  },
+  {
+   "id": "event:glarus-witch-execution",
+   "tradition": "christian",
+   "title": "A servant is executed for witchcraft in Switzerland",
+   "startYear": 1782,
+   "endYear": 1782,
+   "dating": "recorded",
+   "place": "Glarus, Switzerland",
+   "description": "Kurtz calls her the last victim in German Switzerland.",
+   "detail": "Her name was Anna Göldi. Such trials had already become rare in Europe.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-2",
+     "text": "In German Switzerland a servant girl at Glarus in A.D. 1782 was the last victim."
+    }
+   ]
+  },
+  {
+   "id": "event:punctation-of-ems",
+   "tradition": "christian",
+   "title": "German archbishops ask for freedom from Rome",
+   "startYear": 1786,
+   "endYear": 1786,
+   "dating": "recorded",
+   "place": "Ems, Germany",
+   "description": "Four of them meet in the town of Ems.",
+   "detail": "They wanted a German Catholic church that ran its own affairs. Other bishops sided with the pope, and the plan failed.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The episcopal electors of Mainz, Cologne, and Treves, and the Archbishop of Salzburg, seeing their archiepiscopal rights in danger, met in congress at Ems in A.D. 1786, and there, on the basis of the Febronian proofs, claimed, in the so called Punctation of Ems, practical independence of the pope and the restoration of an independent German national Catholic church."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "But the German bishops found it easier to obey the distant pope than the near archbishops."
+    }
+   ]
+  },
+  {
+   "id": "event:edict-of-versailles-1787",
+   "tradition": "christian",
+   "title": "France gives Protestants legal rights again",
+   "startYear": 1787,
+   "endYear": 1787,
+   "dating": "recorded",
+   "place": "Versailles, France",
+   "description": "Louis XVI signs the Edict of Versailles.",
+   "detail": "The Calas case had turned many people against the old laws. Napoleon confirmed these rights in 1802.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "This incident improved the position of the Protestants, and in A.D. 1787 Louis XVI. issued the Edict of Versailles, by which not only complete religious freedom but even a legal civil existence was secured them, which was confirmed by a law of Napoleon in A.D. 1802."
+    }
+   ]
+  },
+  {
+   "id": "event:france-closes-monasteries",
+   "tradition": "christian",
+   "title": "France closes its monasteries",
+   "startYear": 1790,
+   "endYear": 1790,
+   "dating": "recorded",
+   "place": "France",
+   "description": "Even the great abbey of Cluny is later torn down.",
+   "detail": "The town of Cluny bought the abbey and its church. Many religious houses had grown rich, and some were badly run.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "When, in A.D. 1790, all cloisters in France were suppressed, the city of Clugny bought the cloister and church for £4,000, and had them both pulled down."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-john-wesley",
+   "tradition": "christian",
+   "title": "Death of John Wesley",
+   "startYear": 1791,
+   "endYear": 1791,
+   "dating": "recorded",
+   "place": "London",
+   "description": "He liked to say that the world was his parish.",
+   "detail": "Methodists had 313 preachers in Britain at his last yearly meeting. There were 198 more in the United States.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Wesley, who survived his younger companion by twenty-one years, dying in A.D. 1791, and was wont to say the world was his parish, delivered still more."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "At the last conference presided over by Wesley, A.D. 1790, it was announced that they had in Britain 119 circuits, 313 preachers, and in the United States 97 circuits and 198 preachers."
+    }
+   ]
+  },
+  {
+   "id": "event:french-clergy-oath",
+   "tradition": "christian",
+   "title": "French priests must swear to support the new constitution",
+   "startYear": 1791,
+   "endYear": 1791,
+   "dating": "recorded",
+   "place": "France",
+   "description": "The pope forbids it, and the church splits.",
+   "detail": "About 40,000 priests refused the oath. Most of them left the country.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The legislative National Assembly, A.D. 1791, 1792, made all the clergy take an oath to the constitution on pain of deposition."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "Some 40,000 priests who refused the oath mostly quitted the country."
+    }
+   ]
+  },
+  {
+   "id": "event:festival-of-the-supreme-being",
+   "tradition": "christian",
+   "title": "France celebrates a Festival of the Supreme Being",
+   "startYear": 1794,
+   "endYear": 1794,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "Robespierre wants belief in God without the church.",
+   "detail": "He had the assembly declare that the soul lives forever. The year before, Christian worship had been widely shut down.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "passed in A.D. 1794 the resolution, Le peuple français reconnait l’Être suprême et l’immortalité de l’âme, and issued an order to celebrate the fête de l’Être suprême."
+    }
+   ]
+  },
+  {
+   "id": "event:hans-nielsen-hauge-preaches",
+   "tradition": "christian",
+   "title": "Hans Nielsen Hauge starts a revival in Norway",
+   "startYear": 1796,
+   "endYear": 1796,
+   "dating": "recorded",
+   "place": "Norway",
+   "description": "He is a farmer with no church office.",
+   "detail": "He traveled and preached although the law forbade it. He was put in prison ten times.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "But in 1796, a simple unlearned peasant Hans Nielsen Hauge, then in his twenty-fifth year, made his appearance as a revival preacher, creating a mighty spiritual movement that spread among the masses throughout the whole land."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "From 1799 he continued itinerating for five years,"
+    }
+   ]
+  },
+  {
+   "id": "event:church-missionary-society",
+   "tradition": "christian",
+   "title": "The Church Missionary Society is founded",
+   "startYear": 1799,
+   "endYear": 1799,
+   "dating": "recorded",
+   "place": "London",
+   "description": "It is a mission society within the Church of England.",
+   "detail": "Scottish and Dutch groups had begun in the years before. It sent workers to Africa and Asia.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The example of the London Society was followed by the founding of two Scottish societies in A.D. 1796 and a Dutch society in A.D. 1797, and the Church Missionary Society in London in A.D. 1799, for the English possessions in Africa, Asia, etc."
+    }
+   ]
+  },
+  {
+   "id": "event:mission-to-new-zealand",
+   "tradition": "christian",
+   "title": "A Christian mission begins in New Zealand",
+   "startYear": 1814,
+   "endYear": 1814,
+   "dating": "recorded",
+   "place": "New Zealand",
+   "description": "Samuel Marsden leads it for the Church Missionary Society.",
+   "detail": "Kurtz calls him the apostle of New Zealand. He describes the work there as hard at first.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The work was more difficult in New Zealand, where the Church Missionary Society, represented by Samuel Marsden, the apostle of New Zealand, began operations in A.D. 1814."
+    }
+   ]
+  },
+  {
+   "id": "event:prussian-church-union",
+   "tradition": "christian",
+   "title": "Prussia’s king calls for one Protestant church",
+   "startYear": 1817,
+   "endYear": 1817,
+   "dating": "recorded",
+   "place": "Berlin",
+   "description": "Lutherans and Calvinists are to share one church.",
+   "detail": "He chose the 300th year since the Reformation began. Some Lutherans refused, and the two sides split over it.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "And so a general accord was given to the king’s proposal, at the Reformation centenary of A.D. 1817, to fortify the Protestant church by means of a Union of Lutherans and Calvinists."
+    }
+   ]
+  },
+  {
+   "id": "event:rauhes-haus-hamburg",
+   "tradition": "christian",
+   "title": "Johann Wichern opens a home for children near Hamburg",
+   "startYear": 1833,
+   "endYear": 1833,
+   "dating": "recorded",
+   "place": "Hamburg",
+   "description": "It is known as the Rauhes Haus.",
+   "detail": "Wichern later traveled through Germany to win support for such work. He led a yearly meeting about it until he died in 1881.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "One of the most famous of these institutions was the Rauhe Haus of Wichern, at Horn, near Hamburg, A.D. 1833."
+    },
+    {
+     "source": "kurtz-3",
+     "text": "Till his death in A.D. 1881, Wichern continued to direct this congress and further the interests which it represented."
+    }
+   ]
+  },
+  {
+   "id": "event:first-german-baptist-church",
+   "tradition": "christian",
+   "title": "The first Baptist church in Germany",
+   "startYear": 1834,
+   "endYear": 1834,
+   "dating": "recorded",
+   "place": "Hamburg",
+   "description": "Johann Oncken, a merchant, starts it.",
+   "detail": "An American Baptist had baptized him that year. He sent workers and tracts across Germany and Scandinavia.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "a Hamburg merchant, Oncken, who had been convinced by his private Bible reading of the untenableness of infant baptism, was baptized by an American baptist in 1834, and now not only founded the first German baptist congregation in Hamburg,"
+    }
+   ]
+  },
+  {
+   "id": "event:zillertal-protestants-leave",
+   "tradition": "christian",
+   "title": "Protestants leave the Ziller Valley in Austria",
+   "startYear": 1837,
+   "endYear": 1837,
+   "dating": "recorded",
+   "place": "Silesia",
+   "description": "Prussia’s king gives 399 of them a new home.",
+   "detail": "They named their new village Zillerthal after their old valley. They had not been allowed to worship freely in Tyrol.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "There now the exiles, 399 in number, settled in 1837, and, largely aided by the royal munificence, founded a new Zillerthal."
+    }
+   ]
+  },
+  {
+   "id": "event:protestant-bishopric-in-jerusalem",
+   "tradition": "christian",
+   "title": "A Protestant bishopric is set up in Jerusalem",
+   "startYear": 1841,
+   "endYear": 1841,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "It gives new energy to Protestant missions in the region.",
+   "detail": "Britain and Prussia set it up together. Kurtz says some of the new work was later given up.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "The founding of the Jerusalem bishopric in A.D. 1841, and the issuing of the Hatti-Humayun in A.D. 1856 (§ 207, 2), induced the Church Missionary Society to make more vigorous efforts which, however, were afterwards abandoned for want of success."
+    }
+   ]
+  },
+  {
+   "id": "event:catholic-bishops-return-to-england",
+   "tradition": "christian",
+   "title": "The pope appoints Catholic bishops for England again",
+   "startYear": 1850,
+   "endYear": 1850,
+   "dating": "recorded",
+   "place": "England",
+   "description": "An archbishop of Westminster leads them.",
+   "detail": "Twelve other bishops were to serve under the archbishop. Nicholas Wiseman was the first to hold the post.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "kurtz-3",
+     "text": "Led by the numerous accessions of Puseyites to entertain the most extravagant hopes, Pius IX. in 1850 issued a bull, by which the Roman Catholic hierarchy in England was reinstituted with twelve suffragan bishoprics under one archbishop of Westminster."
+    }
+   ]
+  }
+ ]
+}
