@@ -1,0 +1,1694 @@
+{
+ "sources": {
+  "schaff-2": {
+   "title": "History of the Christian Church, Volume II",
+   "author": "Philip Schaff",
+   "year": 1889,
+   "url": "https://www.ccel.org/ccel/schaff/hcc2",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  }
+ },
+ "events": [
+  {
+   "id": "event:flavius-clemens-killed",
+   "tradition": "christian",
+   "title": "A Roman consul is killed on a charge of atheism",
+   "startYear": 95,
+   "endYear": 95,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Flavius Clemens was the emperor’s own cousin.",
+   "detail": "Domitian also banished the consul’s wife, Domitilla. Schaff reads “atheism” here as the Christian faith.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "The Consul Flavius Clemens, Domitian's cousin, who was put to death by him for \"atheism\" i.e. the Christian faith, a.d. 95, while his wife Domitilla (who founded the oldest Christian cemetery in Rome) was banished to an island."
+    }
+   ]
+  },
+  {
+   "id": "event:nerva-recalls-the-banished",
+   "tradition": "christian",
+   "title": "Emperor Nerva calls the banished home",
+   "startYear": 96,
+   "endYear": 98,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "Following Christ is no longer treated as a political crime.",
+   "detail": "His short rule ended in 98. He did not make Christianity a legally approved religion.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "His humane and justice-loving successor, Nerva (96-98), recalled the banished, and refused to treat the confession of Christianity as a political crime, though he did not recognise the new religion as a religio licita."
+    }
+   ]
+  },
+  {
+   "id": "event:hadrian-letter-minucius-fundanus",
+   "tradition": "christian",
+   "title": "Hadrian answers a governor about Christians",
+   "startYear": 124,
+   "endYear": 128,
+   "dating": "approximate",
+   "place": "Asia Minor",
+   "description": "The emperor’s letter goes to Minucius Fundanus.",
+   "detail": "Schaff gives two possible years, 124 or 128. Eusebius kept it in Greek, and some scholars doubt that it is real.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "The rescript of Hadrian to Minucius Fundanus (124 or 128), preserved by Eusebius in a Greek translation, (H. H. E., IV. V. 8, 9), is almost an edict of toleration,"
+    }
+   ]
+  },
+  {
+   "id": "event:basilides-in-alexandria",
+   "tradition": "christian",
+   "title": "Basilides teaches in Alexandria",
+   "startYear": 125,
+   "endYear": 125,
+   "dating": "approximate",
+   "place": "Alexandria",
+   "description": "He leads one of the largest Gnostic schools.",
+   "detail": "Schaff names three leading Gnostic teachers: Basilides, Valentinus and Marcion. They lived at nearly the same time.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Basilides flourished in Alexandria a.d. 125; Valentine came to Rome in 140; Marcion taught in Rome between 140 and 150."
+    },
+    {
+     "source": "schaff-2",
+     "text": "The most important and influential of these systems bear the names of Basilides, Valentinus, and Marcion."
+    }
+   ]
+  },
+  {
+   "id": "event:polycarp-visits-rome",
+   "tradition": "christian",
+   "title": "Polycarp visits Rome to talk about Easter",
+   "startYear": 150,
+   "endYear": 155,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "He and Bishop Anicetus do not agree on the day.",
+   "detail": "The two parted in peace all the same. Anicetus asked his guest to lead communion in his church.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "The difference came into discussion first on a visit of Polycarp, bishop of Smyrna, to Anicetus, bishop of Rome, between a.d. 150 and 155."
+    },
+    {
+     "source": "schaff-2",
+     "text": "It was not settled; yet the two bishops parted in peace, after the latter had charged his venerable guest to celebrate the holy communion in his church"
+    }
+   ]
+  },
+  {
+   "id": "event:king-lucius-of-britain",
+   "tradition": "christian",
+   "title": "A story of a British king who asks for teachers",
+   "startYear": 167,
+   "endYear": 167,
+   "dating": "traditional",
+   "place": "Britain",
+   "description": "Bede says that King Lucius wrote to the bishop of Rome.",
+   "detail": "Bede wrote this down in 735, more than 500 years later. It is a later story, not a record from the time.",
+   "tags": [
+    "traditional date",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "The venerable Bede (735) says, that the British king Lucius (about 167) applied to the Roman bishop Eleutherus for missionaries."
+    }
+   ]
+  },
+  {
+   "id": "event:dionysius-of-corinth-letters",
+   "tradition": "christian",
+   "title": "Dionysius of Corinth writes to many churches",
+   "startYear": 170,
+   "endYear": 170,
+   "dating": "approximate",
+   "place": "Corinth",
+   "description": "His letters reach Athens, Crete, Rome and beyond.",
+   "detail": "All are lost but for a summary and four short pieces. He led the church in Corinth until about 170.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Dionysius was bishop of Corinth (probably the successor of Primus) in the third quarter of the second century, till about a.d. 170."
+    },
+    {
+     "source": "schaff-2",
+     "text": "He wrote a number of pastoral letters to the congregations of Lacedaemon, Athens, Nicomedia, Rome, Gortyna in Crete, and other cities."
+    },
+    {
+     "source": "schaff-2",
+     "text": "They are all lost, with the exception of a summary of their contents given by Eusebius, and four fragments of the letter to Soter and the Roman church."
+    }
+   ]
+  },
+  {
+   "id": "event:tatian-dies",
+   "tradition": "christian",
+   "title": "Death of Tatian",
+   "startYear": 172,
+   "endYear": 172,
+   "dating": "approximate",
+   "place": "Syria",
+   "description": "He wove the four Gospels into one story.",
+   "detail": "He had learned the faith from Justin in Rome and later taught a very strict way of life. The dates of his life are not certain.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Tatian, a rhetorician of Syria, was converted to Catholic Christianity by Justin Martyr in Rome, but afterwards strayed into Gnosticism and died a.d. 172."
+    },
+    {
+     "source": "schaff-2",
+     "text": "The chronology, is not certain."
+    },
+    {
+     "source": "schaff-2",
+     "text": "But his extant apologetic treatise against the Gentiles, and his Gospel-Harmony (recently recovered), which were written between 153 and 170, show no clear traces of Gnosticism, unless it be the omission of the genealogies of Jesus in the \"Diatessaron.\""
+    }
+   ]
+  },
+  {
+   "id": "event:melito-of-sardis-defense",
+   "tradition": "christian",
+   "title": "Melito of Sardis writes to the emperor for Christians",
+   "startYear": 177,
+   "endYear": 177,
+   "dating": "approximate",
+   "place": "Sardis",
+   "description": "He hopes that Marcus Aurelius will step in.",
+   "detail": "He wrote it, Schaff thinks, as violent attacks broke out in 177. He named Nero and Domitian as the only emperors who had persecuted Christians.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "The Apology of Melito was addressed to Marcus Aurelius, and written probably at the outbreak of the violent persecutions in 177, which, however, were of a local or provincial character, and not sanctioned by the general government."
+    },
+    {
+     "source": "schaff-2",
+     "text": "He remarks that Nero and Domitian were the only imperial persecutors, and expresses the hope that, Aurelius, if properly informed, would interfere in behalf of the innocent Christians."
+    }
+   ]
+  },
+  {
+   "id": "event:school-at-alexandria-pantaenus",
+   "tradition": "christian",
+   "title": "Pantaenus leads a Christian school in Alexandria",
+   "startYear": 180,
+   "endYear": 180,
+   "dating": "approximate",
+   "place": "Alexandria",
+   "description": "He had been a Stoic thinker before he believed.",
+   "detail": "He is the first head of the school whose name we know. Clement and Origen led it after him.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "The first superintendent of this school known to us was Pantaenus, a converted Stoic philosopher, about a.d. 180."
+    },
+    {
+     "source": "schaff-2",
+     "text": "He was followed by Clement, to a.d. 202 and Clement, by Origen, to 232, who raised the school to the summit of its prosperity, and founded a similar one at Caesarea in Palestine."
+    }
+   ]
+  },
+  {
+   "id": "event:hegesippus-dies",
+   "tradition": "christian",
+   "title": "Death of Hegesippus, who gathered church memories",
+   "startYear": 180,
+   "endYear": 180,
+   "dating": "approximate",
+   "place": null,
+   "description": "He was a Jewish Christian who traveled from church to church.",
+   "detail": "He used written sources and spoken stories from Syria, Greece and Italy. His book is lost, but Eusebius copied parts of it.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Contemporary with the Apologists, though not of their class, were Hegesippus (d. about 180), and Dionysius of Corinth (about 170)."
+    },
+    {
+     "source": "schaff-2",
+     "text": "He travelled extensively through Syria, Greece, and Italy, and was in Rome during the episcopate of Anicetus."
+    },
+    {
+     "source": "schaff-2",
+     "text": "He used written sources and oral traditions."
+    }
+   ]
+  },
+  {
+   "id": "event:theophilus-of-antioch-dies",
+   "tradition": "christian",
+   "title": "Death of Theophilus of Antioch",
+   "startYear": 181,
+   "endYear": 181,
+   "dating": "approximate",
+   "place": "Antioch",
+   "description": "Three books to his friend Autolycus are all that is left of his work.",
+   "detail": "He came to faith by studying the Scriptures. He was the sixth bishop of Antioch after the apostles.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Theophilus was converted from heathenism by the study of the Scriptures, and occupied the episcopal see at Antioch, the sixth from the Apostles, during the later part of the reign of Marcus Aurelius."
+    },
+    {
+     "source": "schaff-2",
+     "text": "He died about a.d. 181."
+    }
+   ]
+  },
+  {
+   "id": "event:pantaenus-goes-to-india",
+   "tradition": "christian",
+   "title": "Pantaenus travels to India to teach",
+   "startYear": 190,
+   "endYear": 190,
+   "dating": "approximate",
+   "place": "India",
+   "description": "He had led the Christian school in Alexandria.",
+   "detail": "Schaff finds this report easier to believe than the legend of Thomas and Bartholomew in India. Churches were found there in the fourth century.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "There is a legend, that the apostles Thomas and Bartholomew carried the gospel to India."
+    },
+    {
+     "source": "schaff-2",
+     "text": "But a more credible statement is, that the Christian teacher Pantaeus of Alexandria journeyed to that country about 190, and that in the fourth century churches were found there."
+    }
+   ]
+  },
+  {
+   "id": "event:tertullian-sides-with-montanists",
+   "tradition": "christian",
+   "title": "Tertullian sides with the Montanists",
+   "startYear": 201,
+   "endYear": 202,
+   "dating": "approximate",
+   "place": "Carthage",
+   "description": "He is drawn to their strict way of life.",
+   "detail": "Schaff dates the change to 201 or 202. In his view Tertullian did not formally leave the wider church and went on defending its teaching.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "He became in the year 201 or 202, from ascetic sympathies, a most energetic and influential advocate of Montanism, and helped its dark feeling towards a twilight of philosophy, without, however, formally seceding from the Catholic Church, whose doctrines he continued to defend against the heretics."
+    }
+   ]
+  },
+  {
+   "id": "event:clement-leaves-alexandria",
+   "tradition": "christian",
+   "title": "Clement flees from Alexandria",
+   "startYear": 202,
+   "endYear": 202,
+   "dating": "recorded",
+   "place": "Alexandria",
+   "description": "Persecution under Septimius Severus ends twelve years of teaching.",
+   "detail": "He had taught both new believers and people outside the church. Origen soon took up the work.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Here he labored benignly some twelve years for the conversion of heathens and the education of the Christians, until, as it appears, the persecution under Septimius Severus in 202 compelled him to flee."
+    }
+   ]
+  },
+  {
+   "id": "event:tertullian-against-marcion",
+   "tradition": "christian",
+   "title": "Tertullian writes five books against Marcion",
+   "startYear": 207,
+   "endYear": 208,
+   "dating": "approximate",
+   "place": "Carthage",
+   "description": "Part of the work is dated to the emperor’s 15th year.",
+   "detail": "That year fell in 207 or 208. Marcion had taught in Rome some 60 years earlier.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Marcionem (5 books, composed in part at least in the 15th year of the Emperor Septimius Severus, i.e. a.d. 207 or 208; comp."
+    },
+    {
+     "source": "schaff-2",
+     "text": "Basilides flourished in Alexandria a.d. 125; Valentine came to Rome in 140; Marcion taught in Rome between 140 and 150."
+    }
+   ]
+  },
+  {
+   "id": "event:origen-visits-rome",
+   "tradition": "christian",
+   "title": "Origen visits Rome",
+   "startYear": 211,
+   "endYear": 211,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He meets the scholar Hippolytus there.",
+   "detail": "He also traveled to Arabia, Palestine and Greece. He learned Hebrew to study the Bible.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "He learned also the Hebrew language, and made journeys to Rome (211), Arabia, Palestine (215), and Greece."
+    },
+    {
+     "source": "schaff-2",
+     "text": "In Rome he became slightly acquainted with Hippolytus, the author of the Philosophumena, who was next to himself the most learned man of his age."
+    }
+   ]
+  },
+  {
+   "id": "event:callistus-bishop-of-rome",
+   "tradition": "christian",
+   "title": "Callistus becomes bishop of Rome",
+   "startYear": 218,
+   "endYear": 218,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "His rival Hippolytus writes harshly about him.",
+   "detail": "Hippolytus said that he had once been a slave who ran away. Schaff warns that the account comes from an opponent.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "After the death of Callistus, who occupied the papal chair between 218 and 223 or 224, Patripassianism disappeared from the Roman church."
+    },
+    {
+     "source": "schaff-2",
+     "text": "Calixtus I., 218-223), from his own observation, though not without partisan feeling, in a most unfavorable light;"
+    }
+   ]
+  },
+  {
+   "id": "event:julia-mammaea-hears-origen",
+   "tradition": "christian",
+   "title": "Julia Mammaea asks Origen to teach her",
+   "startYear": 218,
+   "endYear": 218,
+   "dating": "recorded",
+   "place": "Antioch",
+   "description": "She has him brought to Antioch.",
+   "detail": "Her son was Alexander Severus, a later emperor. An Arabian prince also visited Origen to learn about the faith.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Julia Mammaea, mother of the Emperor Alexander Severus, brought him to Antioch in 218, to learn from him the doctrines of Christianity."
+    },
+    {
+     "source": "schaff-2",
+     "text": "An Arabian prince honored him with a visit for the same purpose."
+    }
+   ]
+  },
+  {
+   "id": "event:julius-africanus-chronicle",
+   "tradition": "christian",
+   "title": "Julius Africanus writes a history of the world",
+   "startYear": 221,
+   "endYear": 221,
+   "dating": "recorded",
+   "place": "Emmaus",
+   "description": "His five books run from creation to the year 221.",
+   "detail": "It was the first try at setting Bible events and world events side by side. Eusebius later drew on it heavily.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "C. 5499) and came down to the year 221, the fourth year of Elagabalus."
+    },
+    {
+     "source": "schaff-2",
+     "text": "But Africanus made the first attempt at a systematic chronicle of sacred and profane history."
+    }
+   ]
+  },
+  {
+   "id": "event:elxai-book-reaches-rome",
+   "tradition": "christian",
+   "title": "A new book of revelation is brought to Rome",
+   "startYear": 222,
+   "endYear": 222,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "Alcibiades carries the Book of Elxai from Syria.",
+   "detail": "It promised a new way to have sins forgiven. It also claimed to date from about 101, in the days of Trajan.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "A copy of that book was brought to Rome from Syria by a certain Alcibiades about a.d. 222, and excited attention by announcing a new method of forgiveness of sins."
+    },
+    {
+     "source": "schaff-2",
+     "text": "It claims to date from the third year of Trajan (101)."
+    }
+   ]
+  },
+  {
+   "id": "event:bardaisan-dies",
+   "tradition": "christian",
+   "title": "Death of Bardaisan, the Syrian poet and thinker",
+   "startYear": 223,
+   "endYear": 223,
+   "dating": "recorded",
+   "place": "Edessa",
+   "description": "His son Harmonius follows in his steps.",
+   "detail": "He was about 68. Writers have long differed over how far he had moved from common Christian belief.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Abbeloos and Lamy, 1872, p. 79) he died in 223, aged 68 years."
+    },
+    {
+     "source": "schaff-2",
+     "text": "His son Harmonius, of Edessa, followed in his steps."
+    }
+   ]
+  },
+  {
+   "id": "event:hippolytus-refutation",
+   "tradition": "christian",
+   "title": "Hippolytus writes against all heresies",
+   "startYear": 225,
+   "endYear": 225,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "The book also attacks two bishops of Rome.",
+   "detail": "It was long lost, and scholars first thought that Origen had written it. Most now credit Hippolytus.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Hippolytus, in his Philosophumena, written about 225, even presents two contemporaneous popes, St."
+    },
+    {
+     "source": "schaff-2",
+     "text": "It is now almost universally acknowledged that this work comes not from Origen, who never was a bishop, nor from the antimontanistic and antichiliastic presbyter Caius, but from Hippolytus;"
+    }
+   ]
+  },
+  {
+   "id": "event:origen-ordained-at-caesarea",
+   "tradition": "christian",
+   "title": "Origen is made a priest at Caesarea",
+   "startYear": 228,
+   "endYear": 228,
+   "dating": "recorded",
+   "place": "Caesarea",
+   "description": "The bishop of his own city had not been asked.",
+   "detail": "Two friendly bishops, Alexander of Jerusalem and Theoctistus of Caesarea, ordained him. Demetrius of Alexandria took offense.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Nevertheless, a long time afterwards, in 228, he was ordained presbyter by two friendly bishops, Alexander of Jerusalem, and Theoctistus of Caesarea in Palestine, who had, even before this, on a former visit of his, invited him while a layman, to teach publicly in their churches, and to expound the Scriptures to their people."
+    },
+    {
+     "source": "schaff-2",
+     "text": "But this foreign ordination itself, and the growing reputation of Origen among heathens and Christians, stirred the jealousy of the bishop Demetrius of Alexandria, who charged him besides, and that not wholly without foundation, with corrupting Christianity by foreign speculations."
+    }
+   ]
+  },
+  {
+   "id": "event:origen-removed-at-alexandria",
+   "tradition": "christian",
+   "title": "Two councils in Alexandria put Origen out",
+   "startYear": 231,
+   "endYear": 232,
+   "dating": "approximate",
+   "place": "Alexandria",
+   "description": "He moves to Caesarea and opens a new school.",
+   "detail": "Rome agreed with the ruling, but churches in Palestine, Arabia, Phoenicia and Greece did not. Origen asked people to pray for his opponents, not curse them.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "This bishop held two councils, A.D. 231 and 232, against the great theologian, and enacted, that he, for his false doctrine, his self-mutilation, and his violation of the church laws, be deposed from his offices of presbyter and catechist, and excommunicated."
+    },
+    {
+     "source": "schaff-2",
+     "text": "The Roman church, always ready to anathematize, concurred without further investigation; while the churches of Palestine, Arabia, Phoenicia, and Achaia, which were better informed, decidedly disapproved it."
+    },
+    {
+     "source": "schaff-2",
+     "text": "\"We must pity them,\" said he of his enemies, \"rather than hate them; pray for them, rather than curse them; for we are made for blessing, and not for cursing.\""
+    }
+   ]
+  },
+  {
+   "id": "event:heraclas-bishop-of-alexandria",
+   "tradition": "christian",
+   "title": "Heraclas becomes bishop of Alexandria",
+   "startYear": 233,
+   "endYear": 233,
+   "dating": "recorded",
+   "place": "Alexandria",
+   "description": "He had been Origen’s student and helper.",
+   "detail": "He led the church there until 248. He did not call his old teacher back.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "D. 233-248)."
+    },
+    {
+     "source": "schaff-2",
+     "text": "After the death of Demetrius, the jealous enemy of Origen, Heraclas was elected bishop of Alexandria and continued in that high office sixteen years (A."
+    }
+   ]
+  },
+  {
+   "id": "event:mani-receives-his-message",
+   "tradition": "christian",
+   "title": "Mani says that God has given him a new faith",
+   "startYear": 238,
+   "endYear": 238,
+   "dating": "approximate",
+   "place": "Babylonia",
+   "description": "He is in his twenty-fourth year.",
+   "detail": "He joined Persian and Christian ideas and sent out followers. He called himself the last and highest prophet.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Baptists); but in his nineteenth and again in his twenty-fourth year (238) a new religion was divinely revealed to him."
+    },
+    {
+     "source": "schaff-2",
+     "text": "In his thirtieth year he began to preach his syncretistic creed, undertook long journeys and sent out disciples."
+    },
+    {
+     "source": "schaff-2",
+     "text": "He proclaimed himself to be the last and highest prophet of God and the Paraclete promised by Christ (as Mohammed did six hundred years later)."
+    }
+   ]
+  },
+  {
+   "id": "event:beryllus-changes-his-mind",
+   "tradition": "christian",
+   "title": "Origen wins over Bishop Beryllus at a council",
+   "startYear": 244,
+   "endYear": 244,
+   "dating": "recorded",
+   "place": "Bostra, Arabia",
+   "description": "They had differed over the nature of Christ.",
+   "detail": "Beryllus is said to have thanked Origen afterward. Schaff counts it among the few such debates that ended in agreement.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "At an Arabian council, for example, be convinced the bishop Beryllus of his christological error, and persuaded him to retract (A."
+    },
+    {
+     "source": "schaff-2",
+     "text": "D. 244)."
+    },
+    {
+     "source": "schaff-2",
+     "text": "He is said to have thanked Origen afterwards for his instruction."
+    },
+    {
+     "source": "schaff-2",
+     "text": "Here we have one of the very few theological disputations which have resulted in unity instead of greater division."
+    }
+   ]
+  },
+  {
+   "id": "event:gregory-the-wonder-worker",
+   "tradition": "christian",
+   "title": "Gregory the Wonder-worker begins to lead his church",
+   "startYear": 244,
+   "endYear": 244,
+   "dating": "recorded",
+   "place": "Neocaesarea, Pontus",
+   "description": "He finds only seventeen Christians there, by his own count.",
+   "detail": "He had studied with Origen for eight years. Stories of his miracles were written down about a century after his time.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Gregory, surnamed Thaumaturgus, \"the wonder-worker,\" was converted from heathenism in his youth by Origen at Caesarea, in Palestine, spent eight years in his society, and then, after a season of contemplative retreat, labored as bishop of Neo-Caesarea in Pontus from 244 to 270 with extraordinary success."
+    },
+    {
+     "source": "schaff-2",
+     "text": "He could thank God on his death-bed, that he had left to his successor no more unbelievers in his diocese than he had found Christians in it at his accession; and those were only seventeen."
+    },
+    {
+     "source": "schaff-2",
+     "text": "But these are not mentioned till a century after his time, by Gregory of Nyssa and Basil, who made him also a champion of the Nicene orthodoxy before the Council of Nicaea."
+    }
+   ]
+  },
+  {
+   "id": "event:cyprian-is-baptized",
+   "tradition": "christian",
+   "title": "Cyprian is baptized",
+   "startYear": 245,
+   "endYear": 246,
+   "dating": "approximate",
+   "place": "Carthage",
+   "description": "He sells his lands to help the poor.",
+   "detail": "He took the name Caecilius in thanks to the man who had taught him. Within a few years he was bishop of Carthage.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "After long resistance Cyprian forsook the world, entered the class of catechumens, sold his estates for the benefit of the poor,"
+    },
+    {
+     "source": "schaff-2",
+     "text": "in 245 or 246 received baptism, adopting, out of gratitude to his spiritual father, the name of Caecilius."
+    }
+   ]
+  },
+  {
+   "id": "event:cyprian-bishop-of-carthage",
+   "tradition": "christian",
+   "title": "Cyprian is chosen as bishop of Carthage",
+   "startYear": 248,
+   "endYear": 248,
+   "dating": "recorded",
+   "place": "Carthage",
+   "description": "The people choose him very soon after his baptism.",
+   "detail": "Five priests objected that it had been rushed. The quarrel grew into a split around the year 250.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "The schism of Felicississimus, at Carthage, about the year 250, originated in the personal dissatisfaction of five presbyters with the hasty and irregular election of Cyprian to the bishopric, by the voice of the congregation, very soon after his baptism, a.d. 248."
+    }
+   ]
+  },
+  {
+   "id": "event:bishops-die-under-decius",
+   "tradition": "christian",
+   "title": "Three leading bishops die under Emperor Decius",
+   "startYear": 250,
+   "endYear": 250,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Rome, Antioch and Jerusalem all lose their bishops.",
+   "detail": "The bishops were Fabian, Babylas and Alexander. Governors had been told to bring everyone back to the state religion.",
+   "tags": [
+    "religious",
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Fabianus of Rome, Babylas of Antioch, and Alexander of Jerusalem, perished in this persecution."
+    },
+    {
+     "source": "schaff-2",
+     "text": "Decius Trajan (249-251), an earnest and energetic emperor, in whom the old Roman spirit once more awoke, resolved to root out the church as an atheistic and seditious sect, and in the year 250 published an edict to all the governors of the provinces, enjoining return to the pagan state religion under the heaviest penalties."
+    }
+   ]
+  },
+  {
+   "id": "event:paul-of-thebes",
+   "tradition": "christian",
+   "title": "Paul of Thebes goes to live alone in the desert",
+   "startYear": 250,
+   "endYear": 250,
+   "dating": "traditional",
+   "place": "Egypt",
+   "description": "Tradition calls him the first Christian hermit.",
+   "detail": "He was said to be a teenager fleeing the persecution of Decius. Schaff treats most of his story as legend.",
+   "tags": [
+    "traditional date",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Paul of Thebes withdrew in his sixteenth year, under the Decian persecution (250), to a cavern in the lower Thebais,"
+    },
+    {
+     "source": "schaff-2",
+     "text": "The first Christian hermit, Paul of Thebes, is traced back to the middle of the third century, but is lost in the mist of fable;"
+    }
+   ]
+  },
+  {
+   "id": "event:carthage-council-on-the-fallen",
+   "tradition": "christian",
+   "title": "A council at Carthage takes back those who gave in",
+   "startYear": 251,
+   "endYear": 251,
+   "dating": "recorded",
+   "place": "Carthage",
+   "description": "Many had denied their faith under pressure.",
+   "detail": "People who were truly sorry could return. Those who asked only from fear of death could not.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "When the bishop returned, after Easter, 251, he held a council at Carthage, which, though it condemned the party of Felicissimus, took a middle course on the point in dispute."
+    },
+    {
+     "source": "schaff-2",
+     "text": "It therefore decided for the restoration of those who proved themselves truly penitent, but against restoring the careless, who asked the communion merely from fear of death."
+    }
+   ]
+  },
+  {
+   "id": "event:cyprian-on-unity",
+   "tradition": "christian",
+   "title": "Cyprian writes On the Unity of the Church",
+   "startYear": 251,
+   "endYear": 251,
+   "dating": "recorded",
+   "place": "Carthage",
+   "description": "He writes as the church is splitting over Novatian.",
+   "detail": "It became a lasting statement of the idea of one church under its bishops. Cyprian wrote that the bishop is in the church and the church in the bishop.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "De Unitate Eccelesiae, written in the year 251, amidst the distractions of the Novatian schism, and not without an intermixture of hierarchical pride and party spirit, has most distinctly and most forcibly developed the old catholic doctrine of the church, her unity, universality, and exclusiveness."
+    },
+    {
+     "source": "schaff-2",
+     "text": "\"The bishop,\" says he, \"is in the church, and the church in the bishop, and if any one is not with the bishop he is not in the church.\""
+    }
+   ]
+  },
+  {
+   "id": "event:plague-in-carthage",
+   "tradition": "christian",
+   "title": "Christians nurse the sick in a plague at Carthage",
+   "startYear": 252,
+   "endYear": 252,
+   "dating": "recorded",
+   "place": "Carthage",
+   "description": "Cyprian’s letters describe the care they give.",
+   "detail": "The church was being persecuted under Emperor Gallus at the time. Alexandria saw the same kind of care in its own plague.",
+   "tags": [
+    "religious",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "The same self-denying charity in contrast with heathen selfishness manifested itself at Carthage during the raging of a pestilence, under the persecuting reign of Gallus (252), as we learn from Cyprian."
+    }
+   ]
+  },
+  {
+   "id": "event:origen-dies",
+   "tradition": "christian",
+   "title": "Death of Origen",
+   "startYear": 253,
+   "endYear": 254,
+   "dating": "approximate",
+   "place": "Tyre, Lebanon",
+   "description": "He had been jailed and tortured under Emperor Decius.",
+   "detail": "He was freed when the emperor died but never fully recovered, Schaff believes. He was 69 and was buried at Tyre.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "But in the Decian persecution he was cast into prison, cruelly tortured, and condemned to the stake; and though he regained his liberty by the death of the emperor, yet he died some time after, at the age of sixty-nine, in the year 253 or 254, at Tyre, probably in consequence of that violence."
+    },
+    {
+     "source": "schaff-2",
+     "text": "He was buried at Tyre."
+    }
+   ]
+  },
+  {
+   "id": "event:lawrence-of-rome",
+   "tradition": "christian",
+   "title": "The death of Lawrence of Rome",
+   "startYear": 258,
+   "endYear": 258,
+   "dating": "traditional",
+   "place": "Rome",
+   "description": "He is said to call the poor the church’s treasure.",
+   "detail": "The story that he was roasted to death first appears about a century later. Schaff calls its details hardly reliable.",
+   "tags": [
+    "traditional date",
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Laurentius of Rome, who pointed the avaricious magistrates to the poor and sick of the congregation as the richest treasure of the church, and is said to have been slowly roasted to death (Aug. 10, 258) is scarcely reliable in its details, being first mentioned by Ambrose a century later, and then glorified by the poet Prudentius."
+    }
+   ]
+  },
+  {
+   "id": "event:council-at-rome-on-the-trinity",
+   "tradition": "christian",
+   "title": "A council at Rome weighs how to speak of God as three",
+   "startYear": 262,
+   "endYear": 262,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Bishop Dionysius of Rome also writes on the question.",
+   "detail": "People had complained about the words of another Dionysius, the bishop of Alexandria. He gladly took them back, and the quarrel eased.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "This led the Sabellians to complain of that bishop to Dionysius of Rome, who held a council in 262, and in a special treatise controverted Sabellianism, as well as subordinatianism and tritheism, with nice orthodox tact."
+    },
+    {
+     "source": "schaff-2",
+     "text": "Thus the strife was for a while allayed, to be renewed with still greater violence by Arius half a century later."
+    }
+   ]
+  },
+  {
+   "id": "event:plague-in-alexandria",
+   "tradition": "christian",
+   "title": "War, hunger and plague strike Alexandria",
+   "startYear": 263,
+   "endYear": 263,
+   "dating": "recorded",
+   "place": "Alexandria",
+   "description": "“There is not a house in which there is not one dead.”",
+   "detail": "Bishop Dionysius described it in his Easter letter. He said that Christians nursed the sick and often died themselves.",
+   "tags": [
+    "religious",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "His last years were disturbed by war, famine and pestilence, of which he gives a lively account in the Easter encyclical of the year 263."
+    },
+    {
+     "source": "schaff-2",
+     "text": "There is not a house in which there is not one dead"
+    },
+    {
+     "source": "schaff-2",
+     "text": "Most of our brethren by their exceeding great love and affection not sparing themselves and adhering to one another, were constantly superintending the sick, ministering to their wants without fear and cessation, and healing them in Christ.\""
+    }
+   ]
+  },
+  {
+   "id": "event:dionysius-of-alexandria-dies",
+   "tradition": "christian",
+   "title": "Death of Dionysius of Alexandria",
+   "startYear": 265,
+   "endYear": 265,
+   "dating": "recorded",
+   "place": "Alexandria",
+   "description": "He had led the church there through two persecutions.",
+   "detail": "He studied under Origen and stayed loyal to him. He was sent away under one emperor and allowed home under the next.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "He died in the year 265."
+    },
+    {
+     "source": "schaff-2",
+     "text": "On the accession of Gallienus he was allowed to return (260)."
+    },
+    {
+     "source": "schaff-2",
+     "text": "In the persecution under Valerian (247), he was brought before the praefect and banished, but he continued to direct his church from exile."
+    }
+   ]
+  },
+  {
+   "id": "event:aurelian-and-the-church-at-antioch",
+   "tradition": "christian",
+   "title": "Paul of Samosata is forced out with an emperor’s help",
+   "startYear": 272,
+   "endYear": 272,
+   "dating": "recorded",
+   "place": "Antioch",
+   "description": "Queen Zenobia had protected him until Aurelian beat her.",
+   "detail": "A council had already removed Paul from his post. It took effect only after Aurelian consulted the bishops of Italy.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "But as Paul was favored by the queen Zenobia of Palmyra, the deposition could not be executed till after her subjection by the emperor Aurelian in 272, and after consultation with the Italian bishops."
+    }
+   ]
+  },
+  {
+   "id": "event:mani-is-killed",
+   "tradition": "christian",
+   "title": "Mani is put to death in Persia",
+   "startYear": 277,
+   "endYear": 277,
+   "dating": "approximate",
+   "place": "Gundeshapur, Persia",
+   "description": "King Bahram I orders it after a debate with the priests.",
+   "detail": "Accounts differ on how he died. His followers were cruelly persecuted, yet his faith spread to Central Asia, North Africa and Spain.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "But in a disputation with the Magians, he was convicted of corrupting the old religion, and thereupon was crucified, or flayed alive by order of king Behram I. (Veranes) about 277; his skin was stuffed and hung up for a terror at the gate of the city Djondishapur"
+    },
+    {
+     "source": "schaff-2",
+     "text": "Soon after Mani's horrible death his sect spread in Turkistan, Mesopotamia, North Africa, Sicily, Italy and Spain."
+    }
+   ]
+  },
+  {
+   "id": "event:victorinus-of-pettau-killed",
+   "tradition": "christian",
+   "title": "Victorinus of Pettau is killed",
+   "startYear": 303,
+   "endYear": 303,
+   "dating": "recorded",
+   "place": "Ptuj, Slovenia",
+   "description": "He had written notes on many books of the Bible.",
+   "detail": "Jerome said that he knew Greek better than Latin. Only pieces of his work are left.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "He died a martyr in the Diocletian persecution (303)."
+    },
+    {
+     "source": "schaff-2",
+     "text": "Jerome says that he understood Greek better than Latin, and that his works are excellent for the sense, but mean as to the style."
+    },
+    {
+     "source": "schaff-2",
+     "text": "We have only fragments of his writings, and they are not of much importance, except for the age to which they belong."
+    }
+   ]
+  },
+  {
+   "id": "event:meletian-split",
+   "tradition": "christian",
+   "title": "A split opens in the church of Egypt",
+   "startYear": 305,
+   "endYear": 305,
+   "dating": "approximate",
+   "place": "Egypt",
+   "description": "Bishop Meletius acts in place of Peter of Alexandria.",
+   "detail": "Peter had fled the persecution and removed Meletius when he came back. The split lasted more than a hundred years.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "The Meletian schism in Egypt arose in the Diocletian persecution, about 305, and lasted more than a century, but, owing to the contradictory character of our accounts, it is not so well understood."
+    },
+    {
+     "source": "schaff-2",
+     "text": "Peter warned his people against him, and, on returning from his flight, deposed him as a disturber of the peace of the church."
+    }
+   ]
+  },
+  {
+   "id": "event:diocletian-retires",
+   "tradition": "christian",
+   "title": "Emperor Diocletian gives up his throne",
+   "startYear": 305,
+   "endYear": 305,
+   "dating": "recorded",
+   "place": "Salona, Dalmatia",
+   "description": "He goes home to grow cabbages.",
+   "detail": "His persecution of Christians went on without him. It lasted longest in the East, under Galerius and Maximin.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Diocletian retired into private life in 305, under the curse of the Christians; he found greater pleasure in planting cabbages at Salona in his native Dalmatia, than in governing a vast empire, but his peace was disturbed by the tragical misfortunes of his wife and daughter, and in 313, when all the achievements of his reign were destroyed, he destroyed himself."
+    },
+    {
+     "source": "schaff-2",
+     "text": "The persecution raged longest and most fiercely in the East under the rule of Galerius and his barbarous nephew Maximin Daza, who was intrusted by Diocletian before his retirement with the dignity of Caesar and the extreme command of Egypt and Syria"
+    }
+   ]
+  },
+  {
+   "id": "event:fifth-edict-of-persecution",
+   "tradition": "christian",
+   "title": "A new order makes everyone sacrifice",
+   "startYear": 308,
+   "endYear": 308,
+   "dating": "recorded",
+   "place": "Egypt",
+   "description": "Even food in the markets is sprinkled with sacrificial wine.",
+   "detail": "The order covered men, wives, servants and children. Schaff says that it brought two years of terror.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "He issued in autumn, 308, a fifth edict of persecution, which commanded that all males with their wives and servants, and even their children, should sacrifice and actually taste the accursed offerings, and that all provisions in the markets should be sprinkled with sacrificial wine."
+    },
+    {
+     "source": "schaff-2",
+     "text": "This monstrous law introduced a reign of terror for two years,"
+    }
+   ]
+  },
+  {
+   "id": "event:pamphilus-killed",
+   "tradition": "christian",
+   "title": "Pamphilus is killed at Caesarea",
+   "startYear": 309,
+   "endYear": 309,
+   "dating": "recorded",
+   "place": "Caesarea",
+   "description": "He had copied Bible manuscripts with his own hand.",
+   "detail": "He had spent two years in prison. His friend Eusebius recorded his death and that of eleven others.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "He describes the heroic sufferings and death of several martyrs, including his friend, \"the holy and blessed Pamphilus,\" who after two years of imprisonment won the crown of life (309), with eleven others"
+    },
+    {
+     "source": "schaff-2",
+     "text": "Pamphilus transcribed with his own hand useful books, among others the Septuagint from the Hexapla of Origen."
+    }
+   ]
+  },
+  {
+   "id": "event:lucian-of-antioch-killed",
+   "tradition": "christian",
+   "title": "Lucian of Antioch dies in prison",
+   "startYear": 311,
+   "endYear": 311,
+   "dating": "recorded",
+   "place": "Nicomedia",
+   "description": "He was a priest and a scholar of the Greek Bible.",
+   "detail": "He confessed his faith before the judge and died under torture. He was later seen as the founder of a school of Bible study at Antioch.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "He was transported from Antioch to Nicomedia, where the emperor then resided, made a noble confession of his faith before the judge and died under the tortures in prison (311)."
+    },
+    {
+     "source": "schaff-2",
+     "text": "Lucian is the reputed founder of the Antiochian School of theology, which was more fully developed in the fourth century."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-arles-314",
+   "tradition": "christian",
+   "title": "Constantine calls a council at Arles",
+   "startYear": 314,
+   "endYear": 314,
+   "dating": "recorded",
+   "place": "Arles, France",
+   "description": "Bishops come from as far as Britain and North Africa.",
+   "detail": "It put out Donatus and asked all churches to keep Easter on the same day. It also barred Christians from gladiator fights.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "At the council of Arles, in Gaul (Arelate), in 314, three British bishops, of Eboracum (York), Londinum (London), and Colonia Londinensium (i.e. either Lincoln or more probably Colchester), were present."
+    },
+    {
+     "source": "schaff-2",
+     "text": "The Council of Arles was the first called by Constantine and the forerunner of the Council of Nicaea."
+    },
+    {
+     "source": "schaff-2",
+     "text": "It excommunicated Donatus and passed twenty-two canons concerning Easter (which should be held on one and the same day), against the non-residence of clergy, against participation in races and gladiatorial fights (to be punished by excommunication), against the rebaptism of heretics, and on other matters of discipline."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-ancyra",
+   "tradition": "christian",
+   "title": "A council at Ancyra deals with those who gave in",
+   "startYear": 314,
+   "endYear": 314,
+   "dating": "approximate",
+   "place": "Ankara, Turkey",
+   "description": "Twelve to eighteen bishops meet after the persecution.",
+   "detail": "Most of its 25 rules concern people who had denied their faith. Priests who had sacrificed to the gods could keep their rank but not their duties.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "The Council of Ancyra, the capital of Galatia in Asia Minor, was held soon after the death of the persecutor Maximin (3l3), probably in the year 314, and represented Asia Minor and Syria."
+    },
+    {
+     "source": "schaff-2",
+     "text": "Its object was to heal the wounds of the Diocletian persecution, and it passed twenty-five canons relating chiefly to the treatment of those who had betrayed their faith or delivered the sacred books in those years of terror."
+    },
+    {
+     "source": "schaff-2",
+     "text": "Priests who had offered sacrifice to the gods, but afterwards repented, were prohibited from preaching and all sacerdotal functions, but allowed to retain their clerical dignity."
+    }
+   ]
+  },
+  {
+   "id": "event:constantine-bans-face-branding",
+   "tradition": "christian",
+   "title": "Constantine bans branding slaves on the face",
+   "startYear": 315,
+   "endYear": 315,
+   "dating": "recorded",
+   "place": "Roman Empire",
+   "description": "The law says that the face bears the likeness of heaven.",
+   "detail": "A second order followed in 316. It let owners free a slave with a signed paper instead of a formal ceremony.",
+   "tags": [
+    "law",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Constantine issued a law in 315, forbidding the branding of slaves on the face to prevent the disfiguration of the figure of celestial beauty (i.e. the image of God)."
+    },
+    {
+     "source": "schaff-2",
+     "text": "He also facilitated emancipation, in an edict of 316, by requiring only a written document, signed by the master, instead of the previous ceremony in the presence of the prefect and his lictor."
+    }
+   ]
+  },
+  {
+   "id": "event:constantine-defeats-licinius",
+   "tradition": "christian",
+   "title": "Constantine defeats Licinius and rules alone",
+   "startYear": 323,
+   "endYear": 324,
+   "dating": "approximate",
+   "place": "Roman Empire",
+   "description": "Licinius had begun to persecute Christians again.",
+   "detail": "Schaff gives both 323 and 324 for his defeat. Constantine then favored the church without banning older worship.",
+   "tags": [
+    "political",
+    "military & conflict",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Licinius fell out with Constantine and renewed the persecution for a short time in the East, but he was defeated in 323, and Constantine became sole ruler of the empire."
+    },
+    {
+     "source": "schaff-2",
+     "text": "Ekklesiastike historia, from the incarnation to the defeat and death of Licinius 324."
+    },
+    {
+     "source": "schaff-2",
+     "text": "He openly protected and favored the church, without forbidding idolatry, and upon the whole remained true to his policy of protective toleration till his death (337)."
+    }
+   ]
+  },
+  {
+   "id": "event:shepherd-of-hermas-printed",
+   "tradition": "christian",
+   "title": "The Shepherd of Hermas is printed",
+   "startYear": 1513,
+   "endYear": 1513,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "Readers have only an old Latin version.",
+   "detail": "The book is an early Christian story told in visions. Much of the Greek text came to light in the 1850s and 1860s.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "For a long time it was only known in an old, inaccurate Latin translation, which was first published by Faber Stapulensis in 1513; but since 1856 and 1862, we have it also in the original Greek, in two texts, one hailing from Mount Athos re-discovered and compared by Lambros, and another (incomplete) from Mount Sinai."
+    },
+    {
+     "source": "schaff-2",
+     "text": "It is the oldest Christian allegory, an apocalyptic book, a sort of didactic religious romance."
+    }
+   ]
+  },
+  {
+   "id": "event:hippolytus-statue-found",
+   "tradition": "christian",
+   "title": "An ancient statue of Hippolytus is dug up in Rome",
+   "startYear": 1551,
+   "endYear": 1551,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "A list of his books is carved on the chair.",
+   "detail": "An Easter calendar that begins in 222 is carved there too. The list later helped scholars learn who wrote a lost book.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "In the year 1551, a much mutilated marble statue, now in the Lateran Museum, was exhumed at Rome near the basilica of St."
+    },
+    {
+     "source": "schaff-2",
+     "text": "On the back of the cathedra are engraved in uncial letters the paschal cycle, or easter-table of Hippolytus for seven series of sixteen years, beginning with the first year of Alexander Severus (222), and a list of writings, presumably written by the person whom the statue represents."
+    }
+   ]
+  },
+  {
+   "id": "event:roman-catacombs-found-again",
+   "tradition": "christian",
+   "title": "Workers find the Roman catacombs again",
+   "startYear": 1578,
+   "endYear": 1578,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Men digging in a vineyard break into an old burial place.",
+   "detail": "It held Christian paintings, writing and carved coffins. The catacombs had been forgotten for more than six centuries.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "The first discovery was made May 31, 1578, by some laborers in a vineyard on the Via Salaria, who were digging pozzolana, and came on an old subterranean cemetery, ornamented with Christian paintings, Greek and Latin inscriptions and sculptured sarcophagi."
+    },
+    {
+     "source": "schaff-2",
+     "text": "In this way the catacombs gradually lost all interest, and passed into decay and complete oblivion for more than six centuries."
+    }
+   ]
+  },
+  {
+   "id": "event:first-clement-printed",
+   "tradition": "christian",
+   "title": "A letter from the early church in Rome is printed",
+   "startYear": 1633,
+   "endYear": 1633,
+   "dating": "recorded",
+   "place": "Oxford",
+   "description": "Clement’s letter to Corinth had been lost for centuries.",
+   "detail": "Patrick Young published it from an ancient Bible now in London. The letter urges a divided church to make peace.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "It is often cited by the church fathers, then disappeared, but was found again, together with the fragments of the second epistle, in the Alexandrian codex of the Bible (now in the British Museum), and published by Patricius Junius (Patrick Young) at Oxford in 1633."
+    },
+    {
+     "source": "schaff-2",
+     "text": "The writer exhorts the readers to harmony and love, humility, and holiness, after the pattern of Christ and his apostles, especially Peter and Paul, who had but recently sealed their testimony with their blood."
+    }
+   ]
+  },
+  {
+   "id": "event:muratorian-list-published",
+   "tradition": "christian",
+   "title": "An early list of New Testament books is published",
+   "startYear": 1740,
+   "endYear": 1740,
+   "dating": "recorded",
+   "place": "Milan",
+   "description": "Ludovico Muratori had found it.",
+   "detail": "The list was made between about 170 and 180, in Schaff’s view. It names four Gospels, Acts and thirteen letters of Paul.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "The Muratorian Canon (so called from its discoverer and first publisher, Muratori, 1740) is a fragment of Roman origin, though translated from the Greek, between a.d. 170 and 180, begins with Mark, passes to Luke as the third Gospel, then to John, Acts, thirteen Epistles of Paul, mentions two Epp. of John, one of Jude, and the Apocalypses of John and Peter;"
+    }
+   ]
+  },
+  {
+   "id": "event:autun-inscription-found",
+   "tradition": "christian",
+   "title": "A Greek Christian poem in stone is found at Autun",
+   "startYear": 1839,
+   "endYear": 1839,
+   "dating": "recorded",
+   "place": "Autun, France",
+   "description": "It had been carved for a family grave.",
+   "detail": "A man named Pectorius asks his dead parents to think of him. Schaff dates it to the fourth century, most likely.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "This Greek inscription was discovered a.d. 1839 in the cemetery Saint Pierre l'Estrier near Autun (Augustodunum, the ancient capital of Gallia Aeduensis), first made known by Cardinal Pitra, and thoroughly discussed by learned archaeologists of different countries."
+    },
+    {
+     "source": "schaff-2",
+     "text": "The Autun inscription (probably from the fourth century) ends with the petition of Pectorius to his departed parents, to think of him as often as they look upon Christ."
+    }
+   ]
+  },
+  {
+   "id": "event:nitrian-manuscripts-found",
+   "tradition": "christian",
+   "title": "Ancient Syriac books are found in Egypt’s desert",
+   "startYear": 1843,
+   "endYear": 1843,
+   "dating": "recorded",
+   "place": "Wadi Natrun, Egypt",
+   "description": "Henry Tattam finds them in the Nitrian monasteries.",
+   "detail": "One was a defense of Christianity under Melito’s name. Schaff thought that the name might be right but the title wrong.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Tattam, with other Syrian MSS. in the convents of the Nitrian desert (1843), and published by Cureton and Pitra (1855)."
+    },
+    {
+     "source": "schaff-2",
+     "text": "But it contains none of the passages quoted by Eusebius, and is more an attack upon idolatry than a defense of Christianity, but may nevertheless be a work of Melito under an erroneous title."
+    }
+   ]
+  },
+  {
+   "id": "event:refutation-of-heresies-published",
+   "tradition": "christian",
+   "title": "Hippolytus’s lost book against heresies is published",
+   "startYear": 1851,
+   "endYear": 1851,
+   "dating": "recorded",
+   "place": "Oxford",
+   "description": "It gives a new view of the church in Rome around 200.",
+   "detail": "It tells of a bitter quarrel between Hippolytus and two bishops of Rome. That split had been forgotten.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Much more important is the recent discovery and publication (in 1851) of one of his works themselves, and that no doubt the most valuable of them all, viz. the Philosophumena, or Refutation of all Heresies."
+    },
+    {
+     "source": "schaff-2",
+     "text": "The remembrance of the schism was lost in the glory of his supposed or real martyrdom."
+    }
+   ]
+  },
+  {
+   "id": "event:mocking-cross-drawing-found",
+   "tradition": "christian",
+   "title": "An old drawing that mocks the cross is found in Rome",
+   "startYear": 1857,
+   "endYear": 1857,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "A man prays to a crucified figure with a donkey’s head.",
+   "detail": "It makes fun of a Christian at worship. It shows how some Romans saw the new faith.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "A heathen mock-crucifix which was discovered in 1857 in Rome, represents a Christian as worshipping a crucified ass as \"his God.\""
+    }
+   ]
+  },
+  {
+   "id": "event:clement-manuscript-found",
+   "tradition": "christian",
+   "title": "A full copy of Clement’s letter comes to light",
+   "startYear": 1875,
+   "endYear": 1875,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "It adds the oldest written Christian prayer then known.",
+   "detail": "Philotheos Bryennios had found it in a monastery library. About a tenth of the letter had been missing until then.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Athos (the Codex Lipsiensis, published by Anger and Tischendorf, 1856); a new and complete Greek MS. of the First Epistle of the Roman Clement with several important new chapters and the oldestwritten Christian prayer (about one tenth of the whole), found in a Convent Library at Constantinople (by Bryennios, 1875);"
+    }
+   ]
+  },
+  {
+   "id": "event:apology-of-aristides-published",
+   "tradition": "christian",
+   "title": "Part of Aristides’s lost defense of the faith is published",
+   "startYear": 1878,
+   "endYear": 1878,
+   "dating": "recorded",
+   "place": "Venice",
+   "description": "Armenian monks had kept it in translation.",
+   "detail": "Aristides was a thinker from Athens who wrote to Emperor Hadrian. His work had been lost for centuries.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "His Apology likewise disappeared long ago, but a fragment of it was recently recovered in an Armenian translation and published by the Mechitarists in 1878."
+    }
+   ]
+  },
+  {
+   "id": "event:didache-published",
+   "tradition": "christian",
+   "title": "The Teaching of the Twelve Apostles is published",
+   "startYear": 1883,
+   "endYear": 1883,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Philotheos Bryennios had found the lost book in a monastery library.",
+   "detail": "Schaff dates this early church handbook to the end of the first century. It covers moral life, baptism, communion and church leaders.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "The Teaching of the Twelve Apostles is the oldest and simplest church manual, of Jewish Christian (Palestinian or Syrian) origin, from the end of the first century, known to the Greek fathers, but only recently discovered and published by Bryennios (1883)."
+    },
+    {
+     "source": "schaff-2",
+     "text": "Bryennios, the learned Metropolitan of Nicomedia, surprised the world by the publication of the now famous Didache, which he had discovered in the Jerusalem Monastery of the Most Holy Sepulchre at Constantinople."
+    }
+   ]
+  }
+ ]
+}
