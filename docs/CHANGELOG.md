@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Handwritten notes into a project (switched off)
+AUS-275 ([#889](https://github.com/austinmjames/drashx/pull/889)): from the import page, a person copies a prompt, gives it and a photo to an AI app they already use, and pastes the answer. Each note is shown beside its verse, can be corrected, and is added only when ticked. The paste is read on the device; only references are looked up. Saving reuses the Pro project import, so it has the same checks, one save per attempt and undo. A note starting with a Hebrew word is no longer read as part of its reference. Needs `DRASHX_PHOTO_NOTES_ENABLED` and both import switches. Verified with `scripts/verify-photo-notes-browser.mjs` at 320, 390, 768 and 1280.
+
 ### Keep word-card references focused on desktop (#351)
 Changing the book filter no longer switches the active word when a shorter result exposes scripture underneath the pointer. Explicit clicks, keyboard navigation, hover-only lookup and dismissal remain available. No database migration.
 
