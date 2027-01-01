@@ -7,6 +7,21 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Counts of how often each area is opened, off (#812)
 Site admins will be able to see which broad areas, such as the Reader or Maps, are opened most, from daily totals our own server keeps. No cookie, outside service or details about readers, and refusals are respected. Nothing is counted until the privacy text in docs/feature-use-counts.md is reviewed and approved. Needs migration 20270101032800.
 
+### Articles at the beginning or end (#220)
+An article can now sit at the beginning or the end of its project, book, chapter or portion, from the article's options. Exports follow it: project articles at the end print after the last book. Article headings stay with their text in PDFs, and the article options menu is no longer cut off in the side panel.
+
+### Compare plans beside collaborator invites (#230)
+Once someone has joined a project, its owner sees a Compare Free and Pro link under the invitation form. It is information only: invitations and access stay the same, and owners with Pro do not see it.
+
+### Embed public commentary (#202)
+Share on a published commentary has Copy embed code. Another site can then show the approved copy in a frame with a link back. The framed page has no scripts and no account access, and it is gone at the next load after unpublishing. Every other page still refuses to be framed.
+
+### Invite someone from their profile (#71)
+Project owners see Invite to project on a public profile. It lists only projects the person is not already in, and sends the same invitation as the project's People page. Needs `20270101032200_profile_invite_projects.sql`; the button stays hidden without it or while invitations are off.
+
+### Resolved notifications (#65)
+The filter on Notifications has a Resolved only switch, so settled replies can be found again. Needs `20270101032100_notifications_resolved_filter.sql`; the switch stays hidden without it.
+
 ### Keep word-card references focused on desktop (#351)
 Changing the book filter no longer switches the active word when a shorter result exposes scripture underneath the pointer. Explicit clicks, keyboard navigation, hover-only lookup and dismissal remain available. No database migration.
 

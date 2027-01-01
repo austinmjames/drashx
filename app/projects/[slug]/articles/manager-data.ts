@@ -7,6 +7,11 @@ import { findCatalogBook } from "@/lib/scripture";
 import { projectArticlesHref, type ManagerArticle, type ManagerBook } from "@/lib/article-manager";
 import { introHref } from "../commentary/[book]/[chapter]/introductions/data";
 
+/** Runs a query with the placement column, or without it where that is not installed (#220). */
+export async function withPlacement<T extends {error:{code?:string}|null}>(run:(placement:string)=>PromiseLike<T>):Promise<T>{
+  const result=await run(",at_end");
+  return ["42703","PGRST204"].includes(result.error?.code??"")?run(""):result;
+}
 const fields="id,title,scope,book_id,chapter_id,section_id,position,chapters(number,book_id),sections(title,range_start,kind)";
 export async function managerContext(slug:string) {
   const {supabase,user}=await currentUser();
@@ -21,8 +26,8 @@ type Context=Awaited<ReturnType<typeof managerContext>>;
 export async function managerList(ctx:Context) {
   const articles:ManagerArticle[]=[];
   for(let from=0;;from+=200) {
-    const result=await ctx.supabase.from("chapter_intro_articles").select(fields).eq("project_id",ctx.project.id)
-      .order("scope").order("position").order("id").range(from,from+199).returns<ManagerArticle[]>();
+    const result=await withPlacement(placement=>ctx.supabase.from("chapter_intro_articles").select(fields+placement).eq("project_id",ctx.project.id)
+      .order("scope").order("position").order("id").range(from,from+199).returns<ManagerArticle[]>());
     if(result.error)return null;
     const rows=result.data??[]; articles.push(...rows);
     if(rows.length<200)break;
@@ -38,7 +43,7 @@ export async function managerList(ctx:Context) {
   const rank={project:0,book:1,chapter:2,parashah:3};
   articles.sort((a,b)=>rank[a.scope]-rank[b.scope] ||
     (a.book_id??a.chapters?.book_id??a.section_id??0)-(b.book_id??b.chapters?.book_id??b.section_id??0) ||
-    (a.chapters?.number??0)-(b.chapters?.number??0) || a.position-b.position || a.id-b.id);
+    (a.chapters?.number??0)-(b.chapters?.number??0) || Number(!!a.at_end)-Number(!!b.at_end) || a.position-b.position || a.id-b.id);
   return {articles,books};
 }
 export function managerEditorHref(slug:string,article:ManagerArticle,books:Map<number,ManagerBook>) {

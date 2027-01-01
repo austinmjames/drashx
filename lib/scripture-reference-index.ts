@@ -203,6 +203,7 @@ export function referenceIndexSourceFromExport(data: Pick<ExportData, "chapters"
     (chapter.bookIntros ?? (chapter.bookIntro ? [chapter.bookIntro] : [])).forEach(article);
     for (const group of chapter.parshahArticleGroups ?? []) group.articles.forEach(article);
     (chapter.chapterIntros ?? (chapter.chapterIntro ? [chapter.chapterIntro] : [])).forEach(article);
+    for (const group of chapter.endArticles ?? []) group.articles.forEach(article);
     for (const verse of chapter.verses) {
       for (const note of verse.notes) {
         commentary.push({

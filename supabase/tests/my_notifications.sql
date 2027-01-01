@@ -38,6 +38,9 @@ begin
  if (s->>'waiting')::bigint<>2 or badge<>2 then raise exception 'Count and badge differ: % %',s->>'waiting',badge;end if;
  s2:=pg_temp.list(p1,true,null,null,50);
  if jsonb_array_length(s2->'items')<>1 or s2->'items'->0->>'key'<>'commentary:'||r1 or (s2->'items'->0->>'resolved')::boolean then raise exception 'Needs attention wrong: %',s2;end if;
+ -- Resolved only is the other half, filtered before the page limit; the count stays the badge's.
+ s2:=public.my_notifications(null,null,false,false,'project',null,null,null,1,true);
+ if jsonb_array_length(s2->'items')<>1 or s2->'items'->0->>'key'<>'commentary:'||r2 or not (s2->'items'->0->>'resolved')::boolean or s2->'waiting'<>s->'waiting' or s2->'resolved_filter'<>'true'::jsonb then raise exception 'Resolved only wrong: %',s2;end if;
  if s2->'items'->0 ? 'counts' or s2->'items'->0 ? 'needs_attention' then raise exception 'Working columns exposed';end if;
  -- Filters narrow the items, never the count or the choice of people.
  if jsonb_array_length(pg_temp.list(null,false,null,null,50,p2)->'items')<>1 or jsonb_array_length(pg_temp.list(null,false,null,null,50,null,false,'mention')->'items')<>0 or jsonb_array_length(pg_temp.list(null,false,null,null,50,null,false,'update')->'items')<>0
@@ -114,7 +117,7 @@ begin
  perform set_config('request.jwt.claim.sub',outsider::text,true);
  if jsonb_array_length(pg_temp.list(null,false,null,null,50)->'items')<>0 or public.open_my_notification('commentary:'||r2) is not null then raise exception 'Outsider saw a flat notification';end if;
  reset role;
- if has_function_privilege('anon','public.my_notifications(bigint,bigint,boolean,boolean,text,uuid,timestamptz,text,integer)','EXECUTE') or has_function_privilege('anon','public.open_my_notification(text)','EXECUTE') or has_function_privilege('anon','private.my_notification_updates(bigint)','EXECUTE') then raise exception 'Signed-out access';end if;
+ if has_function_privilege('anon','public.my_notifications(bigint,bigint,boolean,boolean,text,uuid,timestamptz,text,integer,boolean)','EXECUTE') or has_function_privilege('anon','public.open_my_notification(text)','EXECUTE') or has_function_privilege('anon','private.my_notification_updates(bigint)','EXECUTE') then raise exception 'Signed-out access';end if;
 end $$;
 -- An article thread resolved while branches were on, then branches switched off: the reply, what is under it and a mention under it stay settled, and the count is still the badge.
 do $$
