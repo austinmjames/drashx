@@ -4,6 +4,13 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Suggested edits to commentary (#154) — switched off
+- A project member who can reply, but not change someone else's commentary, can choose **Suggest an edit** and send new wording with an optional reason. The author or a project admin sees the changes marked and accepts or declines them. The note never changes until then.
+- Accepting is refused if the note changed in between. The replaced wording stays in version history.
+- A suggestion is accepted or declined as a whole, one waiting suggestion per person for each note. Articles and translations are not covered yet.
+- Version history no longer says formatting changed when only words did.
+- Needs `20270101031700_commentary_suggestions.sql`; follows the Project Tools switch.
+
 ### Simpler share form
 AUS-363, #72: sharing a commentary or article now asks for an Author name, filled in from the public profile, and has one Hashtags box with removable tags in place of separate project and religion boxes. A private profile's name and a private project's name are never filled in. The share sheet uses the same box. No migration. A share link keeps up to two hashtags for now. Open: Unlisted or Public choice, view counts, Read more and project likes, which need database changes.
 

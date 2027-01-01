@@ -1,4 +1,5 @@
 "use server";
+import { parseCommentarySuggestions } from "@/lib/commentary-suggestions";
 import { nestedRepliesAvailable } from "@/lib/reply-thread-feature";
 import { parseMentionTargets, mentionsInBody, validReviewId } from "@/lib/personal-review";
 import { refreshArticleReferences } from "@/lib/article-reference-check";
@@ -177,7 +178,27 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
     if (outcome.error?.code === "40001") return error(form.has("translationRevision")?"The translation or source edition changed. Reopen the editor before resetting.":"The base translation changed. Reopen the editor and try again.");
     failed = Boolean(outcome.error);
     message = "Translation reset to base English.";
-  } else if (op === "translation" || op === "commentary") {
+  } else if (op === "accept-suggestion" || op === "decline-suggestion" || op === "withdraw-suggestion") {
+    const reply = Number(field("reply"));
+    if (!entry || !Number.isSafeInteger(reply) || reply < 1 || !(await commentaryOnVerse(entry)).data) return error("That suggestion is no longer available.");
+    if (op === "withdraw-suggestion") {
+      // Only a suggestion of theirs that is still waiting, never an ordinary reply.
+      const waiting = await supabase.rpc("commentary_suggestions", { p_project: project.id, p_chapter: chapter.id });
+      if (waiting.error) return error("The suggestion could not be withdrawn. Try again.");
+      if (!parseCommentarySuggestions(waiting.data)?.some(row => row.reply === reply && row.entry === entry && row.author === user.id)) return error("That suggestion is no longer available.");
+      const result = await supabase.from("project_commentary_discussions").delete().eq("id", reply).eq("commentary_id", entry).eq("author_id", user.id).select("id");
+      failed = Boolean(result.error || !result.data?.length);
+      message = "Suggestion withdrawn.";
+    } else {
+      const accept = op === "accept-suggestion";
+      const outcome = await supabase.rpc("decide_commentary_suggestion", { p_reply: reply, p_accept: accept, p_seen: accept ? field("seen") : null }).retry(false);
+      if (outcome.error?.code === "40001") return error("The commentary changed since this was shown. Reload to see it as it is now.");
+      if (outcome.error?.code === "55000") return error("This suggestion was already decided. Reload to see the result.");
+      if (outcome.error?.code === "42501") return error("Only the commentary author or an admin can decide.");
+      failed = Boolean(outcome.error);
+      message = accept ? "Edit accepted." : "Suggestion declined.";
+    }
+  } else if (op === "translation" || op === "commentary" || op === "suggest") {
     const footnotes = studioFootnotes(form.get("footnotes"));
     if (!footnotes) return error("Check the footnotes. Each needs a number and text.");
     if (op === "translation") {
@@ -189,7 +210,12 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
       failed = Boolean(outcome.error);
       message = "Translation saved.";
     } else {
-      if (entry) {
+      if (op === "suggest") {
+        if (!entry || !access.allows("add_replies")) return error("You do not have access to suggest edits.");
+        const { data: note } = await commentaryOnVerse(entry);
+        if (!note) return error("That commentary is no longer available.");
+        if (note.author_id === user.id) return error("This is your commentary. Edit it directly.");
+      } else if (entry) {
         const { data: note } = await commentaryOnVerse(entry);
         if (!note || !canEditVersePost(access, note.author_id, user.id)) {
           return error("Only the commentary author or an admin can edit it.");
@@ -218,6 +244,16 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
       }
       const args = { p_project: project.id, p_verse: verseId,
         p_style: style, p_title: title, p_body: value.body, p_document: value.document, p_end: end, p_notes: footnotes };
+      if (op === "suggest") {
+        const reason = field("reason");
+        if (reason.length > 1000) return error("Keep the reason under 1,000 characters.");
+        const outcome = await supabase.rpc("suggest_commentary_edit", { p_project: project.id, p_entry: entry, p_seen: field("seen"), p_reason: reason,
+          p_style: style, p_title: title, p_body: value.body, p_document: value.document, p_end: end, p_notes: footnotes }).retry(false);
+        if (outcome.error?.code === "40001") return error("The commentary changed while you were writing. Copy your wording, then open it again.");
+        if (outcome.error?.message === "Nothing was changed") return error("Change the wording before sending it.");
+        if (outcome.error) return error("The suggestion could not be sent. Check your access and try again.");
+        return { ok: true, message: "Suggestion sent." };
+      }
       const placementRequested = form.has("placement");
       const placement = placementRequested && entry == null && field("placement") === "anchored" ? parseCommentaryPlacement(form) : null;
       if (placementRequested && !placement) return error("Choose a valid position for your commentary.");
