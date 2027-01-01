@@ -8,6 +8,6 @@ The owner approved likes on published work on 2027-01-01. They stay off until th
 
 ## Before switching on
 
-1. Check the draft against the migration, `20270101032300_public_work_likes.sql`.
+1. Check the draft against the migration, `20270101033300_public_work_likes.sql`.
 2. Decide whether this needs a new policy version, which would ask every member to accept again. It could share one version with the text for feature counts (#812).
 3. Publish the text, then set `private.work_like_controls.enabled` to true.

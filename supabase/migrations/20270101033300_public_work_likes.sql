@@ -24,10 +24,18 @@ revoke all on private.work_like_controls,private.work_likes,private.work_like_da
 create function private.work_likes_enabled() returns boolean language sql stable security definer set search_path='' as $$
  select private.work_publication_enabled() and coalesce((select enabled from private.work_like_controls where singleton),false)
 $$;
+-- The same answer, held until the caller commits: turning off any of the three switches waits for the caller or is waited
+-- for, so nothing is written after one is off. Volatile, so the second statement sees what the first waited for.
+create function private.hold_work_likes_enabled() returns boolean language plpgsql security definer set search_path='' as $$ begin
+ perform 1 from private.project_publication_controls where singleton for share;
+ perform 1 from private.work_publication_controls where singleton for share;
+ perform 1 from private.work_like_controls where singleton for share;
+ return private.work_likes_enabled();
+end $$;
 create function private.work_like_blocked(p_reader uuid,p_author uuid) returns boolean language sql stable security definer set search_path='' as $$
  select exists(select 1 from private.user_blocks b where (b.blocker_id=p_reader and b.blocked_id=p_author) or (b.blocker_id=p_author and b.blocked_id=p_reader))
 $$;
-revoke all on function private.work_likes_enabled(),private.work_like_blocked(uuid,uuid) from public,anon,authenticated,service_role;
+revoke all on function private.work_likes_enabled(),private.hold_work_likes_enabled(),private.work_like_blocked(uuid,uuid) from public,anon,authenticated,service_role;
 
 -- Likes belong to one approved text in one visible project. Any change starts again from none.
 create function private.clear_work_likes() returns trigger language plpgsql security definer set search_path='' as $$ begin
@@ -79,7 +87,7 @@ begin
  if state is null or (state->>'liked')::boolean then return state;end if;
  if not (state->>'can_like')::boolean then return null;end if;
  -- Switching off, unpublishing, hiding and blocking wait for this or are waited for, so none can leave a like or a day row behind.
- perform 1 from private.work_like_controls where singleton for share;
+ if not private.hold_work_likes_enabled() then return null;end if;
  select project_id into project from private.work_publications where id=p_public_id;
  perform 1 from private.project_publications where project_id=project for share;
  select author_id into author from private.work_publications where id=p_public_id for share;
@@ -113,6 +121,7 @@ begin
   update private.work_like_preferences set show_on_works=false,show_on_profile=false where user_id=caller;
   return jsonb_build_object('works',false,'profile',false);
  end if;
+ if not private.hold_work_likes_enabled() then return null;end if;
  insert into private.work_like_preferences(user_id,show_on_works,show_on_profile) values(caller,p_works,p_profile)
   on conflict(user_id) do update set show_on_works=excluded.show_on_works,show_on_profile=excluded.show_on_profile;
  return jsonb_build_object('works',p_works,'profile',p_profile);

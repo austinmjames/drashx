@@ -19,7 +19,7 @@ export const timelineList=():TimelineListEvent[]=>list??=allEvents().map(e=>{
  const {regions,types}=timelineFacets(e,facetData),kind=timelineEventKind(e.title,e.tags);
  return {id:e.id,title:e.title,startYear:e.startYear,endYear:e.endYear,description:e.description,
   ...(e.tradition&&{tradition:e.tradition}),...(e.approximate&&{approximate:true}),...(e.traditional&&{traditional:true}),...(e.theology&&{theology:true}),...(e.beforeCreation&&{beforeCreation:true}),...(e.hebrewYear!==undefined&&{hebrewYear:e.hebrewYear}),
-  ...(e.differs?.length&&{differs:e.differs}),...(kind!=="event"&&{kind}),...(regions.length&&{regions}),...(types.length&&{types}),...(e.placeName&&{placeName:e.placeName}),...(e.place&&{place:e.place})};
+  ...(e.around&&{around:e.around}),...(e.differs?.length&&{differs:e.differs}),...(kind!=="event"&&{kind}),...(regions.length&&{regions}),...(types.length&&{types}),...(e.placeName&&{placeName:e.placeName}),...(e.place&&{place:e.place})};
 });
 /** The rest of one event, for an open card. Null when there is no such event. */
 export function timelineDetail(id:string,naming:ReaderNaming):TimelineDetail|null{

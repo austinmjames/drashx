@@ -1,5 +1,5 @@
 import { RESEARCH_MAP_SIZES, type ResearchMapSize, type ResearchTimelineDetail } from "./research-print-choices";
-import type { CitationStyle } from "./citation-formatting";
+import type { CitationStyle } from "./source-formatting";
 import { parseParagraphStyles } from "./export-paragraph-styles";
 import type { ParagraphStylePreset } from "./paragraph-style-presets";
 import { parseArticleExclusions } from "./export-article-selection";
@@ -148,7 +148,7 @@ export function parseExportOptions(value: unknown, books: ExportBook[], restorin
   if (input.drashxColophon!==undefined&&typeof input.drashxColophon!=="boolean") return "Choose a valid PDF colophon option.";
   if (["contentsPage","referenceIndex"].some(key => input[key] !== undefined && typeof input[key] !== "boolean")) return "Choose valid contents and index options.";
   if (["subjectTerms","authorTerms"].some(key => input[key] !== undefined && (typeof input[key] !== "string" || (input[key] as string).length > MAX_INDEX_TEXT))) return "Shorten the index terms.";
-  if (input.bibliography !== undefined && input.bibliography !== "author-date" && input.bibliography !== "numeric") return "Choose a bibliography style.";
+  if (input.bibliography !== undefined && input.bibliography !== "author-date" && input.bibliography !== "numeric" && input.bibliography !== "sbl") return "Choose a bibliography style.";
   if (input.citedSourcesOnly !== undefined && typeof input.citedSourcesOnly !== "boolean") return "Choose which sources to list.";
   const paragraphStyles = input.paragraphStyles === undefined ? undefined : parseParagraphStyles(input.paragraphStyles);
   if (paragraphStyles === null) return "Choose valid paragraph styles.";

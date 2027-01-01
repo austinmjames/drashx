@@ -186,6 +186,7 @@ h2.article-section-title{font-size:14pt;line-height:19pt;margin:8pt 0 5pt}
 .study-sheet .footnotes sup{font-size:6.5pt}
 .study-sheet .folio{font-size:8pt;color:#666}
 .facing-line{display:flow-root;min-width:0}
+.source{padding-left:18pt;text-indent:-18pt}
 .locator{display:flex;justify-content:space-between;gap:10pt;margin-bottom:2pt}
 .locator.depth-2{padding-left:14pt}
 .locator span:first-child{min-width:0}

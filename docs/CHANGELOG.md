@@ -7,7 +7,24 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Likes on published work (#271)
 Readers can like a published commentary or article once and take it back. Authors see their own totals and choose whether others do. Nobody sees who liked a work. Limited to 30 a day, cleared when the work changes or is unpublished, and switched off until approved.
 
-After Dot's review: a request made while likes are off, or that cannot become a like, stores nothing. Works published without a name never show a total to anyone but their author.
+After Dot's review: a request made while likes are off, or that cannot become a like, stores nothing. Works published without a name never show a total to anyone but their author. A like or a setting also waits for any of the three switches, so none is saved after one goes off.
+### Jaredites on the timeline (#695)
+The Book of Mormon set is complete at 300 events. It adds 67 events from the book of Ether, one about Coriantumr after the war, and 11 from Jesus’ visit to the Nephites. The Jaredite events say “Unknown” and use an approximate editorial 2200–600 BCE grouping, with the historical source’s differing period explained in Sources. The registry migration `20270101033200_timeline_jaredites.sql` must run before the release. Open.
+
+### Sources stay whole when a release is rolled back (#156)
+Groundwork for essays, editors, translators, series and SBL style in project sources. This version reads, shows, edits, prints and keeps that data, but does not offer it for new sources yet (`NEWER_SOURCES_OFFERED`). A stored source it cannot understand is named on the Sources page and in the export preview, and every save keeps it exactly as it was. No database change. Open.
+
+### Retired notification functions
+Removed 15 superseded database notification functions and three unused private helpers. Current notification views and stored content are unchanged.
+
+### Unknown dates in their own time on the timeline (#695)
+An event whose exact date is unknown appears within its supported historical period; expanded cards explain the period, and open-ended periods do not invent an end year.
+
+### Measurements in US and UK/metric units (#789)
+Sourced size ranges now show separate US and UK/metric units, distinguishing dry and liquid volumes. Selected lengths and vessels have illustrative scale drawings; unverified coin photographs remain excluded.
+
+### Reading edition order by collection (#59, #60, #61)
+Choose a reading edition and up to four fallbacks for each collection and, optionally, each project. These choices affect only your own reader view, never the manuscript or other readers. Signed-in ranking preferences require the new private account storage; without it, options explain that the order lasts only while the page remains open.
 
 ### Unused planning code removed
 Six early planners that finished features replaced, the retired verse of the day's data, and a few exports nothing used are gone. Old verse-of-the-day links still open Resources.
@@ -157,8 +174,6 @@ Version history can now compare any two saved versions of the same verse, commen
 ### User Guide matches the current screens
 The User Guide now names every tool in Resources, explains two and three panes in the editor, and says where Move up and Move down are for commentary and articles. Issue #586, AUS-345.
 
-
-
 ### Jewish history 225–1103 on the timeline (#695, AUS-237)
 Adds 58 sourced events: the Talmud academies, Roman and Visigothic laws, the Jews of Medina, the Geonim, and early Spain, France and Germany. Follows the Muslim empires batch. One ids-only migration, 20261231125000. No interface change.
 
@@ -167,8 +182,6 @@ Adds 73 sourced events, 1514–1911: the Ottomans, North Africa, Mughal India, E
 
 ### Jews of Poland and Russia on the timeline (#695, AUS-237)
 Adds 103 sourced events, 1113–1913, from Simon Dubnow's three-volume history: charters and expulsions, rabbis and books, Hasidism, the Pale of Settlement, the pogroms and early Zionism. Every date is in a quoted sentence. One ids-only migration, 20261231123000, must run with the release. No interface change.
-
-
 
 ### Project glossary notes and tags
 Glossary terms can carry a note and tags, and search covers terms without vowel points, translations, notes and tags. Closing the form returns the keyboard to the button that opened it, in the glossary, style guide and sources. Readers see terms without edit controls. The tool stays behind the project tools switch (AUS-336, #184).
@@ -438,12 +451,9 @@ The Admin overview shows the current total project count beside registered and c
 
 At commentary and article writing entry points, explain that manuscript writing may be included in selected book exports and saving is not online publication. Reply composers and article Project discussion show that authorized project members may read them and they are excluded from book exports and public shares. Export setup repeats the boundary. No data, permissions, publication, or export format changes. Author-only research notebooks are a separate feature (#161); project discussion remains member-visible. Local build, package checks, shared printable projection exclusion, and responsive commentary/article/reply/export audience workflows pass. Protected QA pending.
 
-
-
 ### Contextual project milestones (local candidate, not released)
 
 #813: optional owner collaboration/publication guidance, early support after 30 retained commentary notes, and share review for an actual note when enabled. The project export action makes preview discoverable after any commentary. No implied book completeness, automatic communication/publication or payment. Private preference migration `20261228181000_project_milestone_preferences.sql` adds explicit snooze/dismiss only; no analytics. Local production build, types, scoped lint, full package chain, 142 migrations + 72 sequential schema fixtures, and actual 320/390/768/1280px reminder flows pass. Protected release pending.
-
 
 ### Longer timeline descriptions, last set
 Branch `claude/timeline-details-4` (#695). Two or three sentences for the 67 events that had one line and a source to draw on: 17 founding events of Islam and the Latter-day Saints, 16 from the first Jewish set, and 34 from Alexander to the Babylonian academies. The last group quotes volumes 1 and 2 of Graetz, newly listed as sources, with the Talmud (Bava Batra 21a, Gittin 56b, Ketubot 106a) for the schools, Yavneh and Sura, and Josephus for Pompey, his own surrender and Masada. Details that rest on one writer or tradition name it. Seven Islamic events keep their one line, because the books in hand support nothing more. No new events and no migration. Every quotation was found in its book. Not released yet.

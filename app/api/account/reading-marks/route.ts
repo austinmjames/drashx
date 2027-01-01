@@ -1,6 +1,7 @@
 import {currentUser} from "@/lib/supabase/server";
 import {MARK_COLORS,validateReadingMark} from "@/lib/personal-reading-marks";
 import {decodeStoredMark,listReadingMarks,loadMarkChapter,markToInsert,MARK_FIELDS,MARK_UUID,personalMarksEnabled,personalMarksAvailable} from "@/lib/personal-reading-marks-server";
+import {sameOrigin} from "@/lib/same-origin";
 import {isJsonRequest,readSmallJson,RequestBodyTooLarge} from "@/lib/request-json";
 const json=(body:unknown,status=200)=>Response.json(body,{status,headers:{"Cache-Control":"private, no-store"}});
 const plain=(value:unknown):value is Record<string,unknown>=>!!value&&typeof value==="object"&&!Array.isArray(value);
@@ -10,11 +11,6 @@ async function session(){
   if(!supabase||!user||user.is_anonymous)return {error:json({error:"Sign in to use personal marks."},401)} as const;
   if(!await personalMarksAvailable(supabase))return {error:json({error:"Personal marks are unavailable."},404)} as const;
   return {supabase,user} as const;
-}
-function sameOrigin(request:Request){
-  const site=request.headers.get("sec-fetch-site"),origin=request.headers.get("origin"),url=new URL(request.url);
-  const host=request.headers.get("host")??url.host,protocol=request.headers.get("x-forwarded-proto")==="https"?"https:":url.protocol;
-  return (!site||site==="same-origin"||site==="none")&&(!origin||origin===protocol+"//"+host);
 }
 async function payload(request:Request){
   if(!sameOrigin(request))return {error:json({error:"Origin not allowed."},403)} as const;
