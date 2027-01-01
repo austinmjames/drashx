@@ -125,12 +125,13 @@ try{
     p=await c.newPage();await resetForm(p,token);
     await enter(p,fixturePassword,mismatchPassword);
     await p.getByText(/The passwords don’t match/).waitFor();assert.equal(calls.verify.length,prior);
+    const again=p.locator("input[name=confirmation]");assert.equal(await again.getAttribute("aria-invalid"),"true");assert.equal(await again.getAttribute("aria-describedby"),await p.locator("main [role=alert]").getAttribute("id"));
     await enter(p,fixturePassword,fixturePassword);
     await p.getByText(/Your password was changed/).waitFor();assert.equal(tokens.get(token),"used");
     assert.deepEqual(calls.change.at(-1),{id:targetId,password:fixturePassword});
     assert.deepEqual(calls.logout.at(-1),{id:targetId,scope:"global"});
     assert.equal((await c.cookies(base)).find(v=>v.name==="sb-127-auth-token")?.value,cookie);
-    assert.equal(await p.getByRole("link",{name:"Log in",exact:true}).getAttribute("href"),"/login");
+    assert.equal(await p.getByRole("main").getByRole("link",{name:"Log in",exact:true}).getAttribute("href"),"/login");
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await p.close();
     p=await c.newPage();await resetForm(p,token);await enter(p,replayPassword,replayPassword);
     await p.getByText(/missing, expired or already used/).waitFor();assert.equal(calls.change.at(-1).password,fixturePassword);

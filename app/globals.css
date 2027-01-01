@@ -513,6 +513,13 @@ svg.lucide * { vector-effect: non-scaling-stroke; }
   }
 }
 
+/* Each is read only by the element it is set on, so changing one does not restyle the whole page. */
+@property --studio-reader-locked-y { syntax: "*"; inherits: false; }
+@property --studio-reader-locked-x { syntax: "*"; inherits: false; }
+@property --studio-sheet-top { syntax: "*"; inherits: false; }
+@property --studio-sheet-height { syntax: "*"; inherits: false; }
+@property --studio-sheet-down { syntax: "*"; inherits: false; }
+
 @media (width < 768px) {
   html[data-studio-reader-locked] {
     overflow: hidden;
@@ -555,13 +562,13 @@ svg.lucide * { vector-effect: non-scaling-stroke; }
 /* Apply the route snapshot from middleware during streamed loading; the
    shell selector also handles mounted navigation outside the header. */
 header[data-workspace-route="true"] [data-site-only-navigation] { display: none; }
-body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"]),[data-global-navigation])) [data-site-only-navigation] {
+body:has([data-global-navigation]) [data-site-only-navigation] {
   display: none;
 }
 
 /* A page whose address varies can show its skeleton before the side rail arrives. Keep the rail's place, so nothing moves aside. */
 @media (width >= 1280px) {
-  [data-dx-route-content]:has([data-dx-public-reader]:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"], [style*="display: none"] *, [style*="display:none"] *)):not(div:where([data-global-navigation], [data-project-rail]):not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"], [style*="display: none"] *, [style*="display:none"] *) ~ *),
+  [data-dx-route-content]:has(:is([data-dx-public-reader], [data-dx-project-page]):not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"], [style*="display: none"] *, [style*="display:none"] *)):not(div:where([data-global-navigation], [data-project-rail]):not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"], [style*="display: none"] *, [style*="display:none"] *) ~ *),
   [data-dx-route-content]:has(> template:first-child):not(:has([data-home-skeleton])):not(div:where([data-global-navigation], [data-project-rail]):not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"], [style*="display: none"] *, [style*="display:none"] *) ~ *) {
     margin-inline-start: 3.5rem;
   }
@@ -570,9 +577,9 @@ body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none
 /* Beside the side rail the brand sits over the rail's icons, open or closed. */
 @media (width >= 1280px) {
   body:has(:is([data-global-navigation], [data-project-rail])) .dx-site-header-frame,
-  body:has([data-dx-route-content] > template:first-child):not(:has([data-home-skeleton])) .dx-site-header-frame { max-width: none; padding-inline-start: 0; }
+  body:has([data-dx-route-content] > :is(template:first-child, [data-dx-project-page]:not([hidden], [style*="display: none"], [style*="display:none"]))):not(:has([data-home-skeleton])) .dx-site-header-frame { max-width: none; padding-inline-start: 0; }
   body:has(:is([data-global-navigation], [data-project-rail])) .dx-site-header-frame > :first-child,
-  body:has([data-dx-route-content] > template:first-child):not(:has([data-home-skeleton])) .dx-site-header-frame > :first-child { width: 3.5rem; }
+  body:has([data-dx-route-content] > :is(template:first-child, [data-dx-project-page]:not([hidden], [style*="display: none"], [style*="display:none"]))):not(:has([data-home-skeleton])) .dx-site-header-frame > :first-child { width: 3.5rem; }
 }
 
 /* One set of measured-terrain pictures serves every theme: on a dark surface they are thinned, so hills stay darker than the names on them. */
@@ -589,13 +596,13 @@ body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none
     padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
   }
 
-  .dx-mobile-nav-layout:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"]),[data-global-navigation])) {
+  .dx-mobile-nav-layout:has([data-global-navigation]) {
     padding-bottom: env(safe-area-inset-bottom);
   }
 }
 
 @media (width < 1280px) {
-  .dx-mobile-nav-layout:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none"], [style*="display:none"]),[data-global-navigation])) {
+  .dx-mobile-nav-layout:has([data-global-navigation]) {
     padding-bottom: calc(4.25rem + env(safe-area-inset-bottom));
   }
 
@@ -605,8 +612,7 @@ body:has(:is(.dx-project-layout:not([hidden], [hidden] *, [style*="display: none
      Do not reveal the fixed bar over that target during the same interaction. */
   [data-mobile-workspace-bar] { transition: visibility 0s 200ms; }
 
-  body:has([data-global-nav-mobile]):has(:is(input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit]), textarea, [contenteditable="true"]):focus) [data-global-nav-mobile],
-  .dx-project-layout:has(:is(input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit]), textarea, [contenteditable="true"]):focus) [data-project-navigation="compact"] {
+  body:has([data-global-nav-mobile]):has(:is(input:not([type=checkbox], [type=radio], [type=range], [type=button], [type=submit]), textarea, [contenteditable="true"]):focus) [data-global-nav-mobile] {
     visibility: hidden;
     transition-delay: 0s;
   }

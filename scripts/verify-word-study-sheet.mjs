@@ -77,7 +77,7 @@ try{
     await page.waitForTimeout(400);assert.equal(await card.getAttribute("data-sheet-detent"),"full");
   }
   if(touch){
-    await page.getByRole("heading",{name:"Genesis 1",exact:true}).tap();
+    await page.getByRole("heading",{name:"Genesis 1",exact:true}).filter({visible:true}).first().tap();
   }else{await page.keyboard.press("Escape");}
   await card.waitFor({state:"detached"});await page.waitForTimeout(350);
   assert.equal(await word.getAttribute("aria-expanded"),"false");

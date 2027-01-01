@@ -1,0 +1,2368 @@
+{
+ "sources": {
+  "dubnow-1916": {
+   "title": "History of the Jews in Russia and Poland, Volume 1",
+   "author": "Simon Dubnow",
+   "year": 1916,
+   "url": "https://www.gutenberg.org/ebooks/41547",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish national history by a leading Jewish historian of Russia"
+  },
+  "dubnow-1918": {
+   "title": "History of the Jews in Russia and Poland, Volume 2",
+   "author": "Simon Dubnow",
+   "year": 1918,
+   "url": "https://www.gutenberg.org/ebooks/15729",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish national history by a leading Jewish historian of Russia"
+  },
+  "dubnow-1920": {
+   "title": "History of the Jews in Russia and Poland, Volume 3",
+   "author": "Simon Dubnow",
+   "year": 1920,
+   "url": "https://www.gutenberg.org/ebooks/47212",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish national history by a leading Jewish historian of Russia"
+  },
+  "yivo-poznan": {
+   "title": "Poznań",
+   "author": "YIVO Encyclopedia of Jews in Eastern Europe",
+   "year": 2010,
+   "url": "https://encyclopedia.yivo.org/article.aspx/poznan",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Modern scholarly reference on Eastern European Jewish history"
+  },
+  "yivo-beilis": {
+   "title": "Beilis, Mendel",
+   "author": "YIVO Encyclopedia of Jews in Eastern Europe",
+   "year": 2010,
+   "url": "https://encyclopedia.yivo.org/article/987",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Modern scholarly reference on Eastern European Jewish history"
+  },
+  "yivo-yeshiva": {
+   "title": "The Yeshiva before 1800",
+   "author": "YIVO Encyclopedia of Jews in Eastern Europe",
+   "year": 2010,
+   "url": "https://encyclopedia.yivo.org/article/47",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Modern scholarly account of Jewish education"
+  }
+ },
+ "events": [
+  {
+   "id": "event:jews-attacked-in-kiev",
+   "tradition": "jewish",
+   "title": "A mob attacks the Jews of Kiev",
+   "startYear": 1113,
+   "endYear": 1113,
+   "dating": "recorded",
+   "place": "Kiev",
+   "description": "Riots break out after the ruler dies.",
+   "detail": "The city was waiting for a new prince, Vladimir Monomakh. The mob robbed officials and then Jewish homes.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "But during the interregnum following the death of Svyatopolk (1113) they had to pay dearly for the liberty enjoyed by them."
+    }
+   ]
+  },
+  {
+   "id": "event:statute-of-kalisz",
+   "tradition": "jewish",
+   "title": "The Statute of Kalisz",
+   "startYear": 1264,
+   "endYear": 1264,
+   "dating": "recorded",
+   "place": "Kalisz, Poland",
+   "description": "A Polish duke gives the Jews a charter of rights.",
+   "detail": "Boleslaw protected Jewish lives, property and worship. In court, a Christian’s word against a Jew also needed a Jewish witness. Later kings built on this charter.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "In 1264, with the consent of the highest dignitaries of the state, he promulgated a statute defining the rights of the Jews within his dominions."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-breslau-1266",
+   "tradition": "jewish",
+   "title": "A church council orders separate Jewish streets",
+   "startYear": 1266,
+   "endYear": 1266,
+   "dating": "recorded",
+   "place": "Breslau",
+   "description": "Jews in Poland are told to live apart from Christians.",
+   "detail": "The council feared that Jewish neighbors would influence new Christians. It asked for a hedge, wall or ditch between them.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "The well-known Church Council of Breslau, convened in 1266 by the Papal Legate Guido"
+    }
+   ]
+  },
+  {
+   "id": "event:charter-for-lithuanian-jews",
+   "tradition": "jewish",
+   "title": "Lithuania’s Jews receive a charter",
+   "startYear": 1388,
+   "endYear": 1388,
+   "dating": "recorded",
+   "place": "Brest, Belarus",
+   "description": "Grand Duke Vytautas sets out their rights.",
+   "detail": "The charter was close to the older Polish ones. The Jews of Grodno received wider rights a year later.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "In 1388 the Jews of Brest and other Lithuanian communities obtained from Vitovt a charter"
+    }
+   ]
+  },
+  {
+   "id": "event:posen-host-trial",
+   "tradition": "jewish",
+   "title": "A later legend accuses the Jews of Poznań",
+   "startYear": 1399,
+   "endYear": 1399,
+   "dating": "approximate",
+   "place": "Posen",
+   "description": "A later account alleges desecration of the Eucharist.",
+   "detail": "The date given here belongs to the legend, not a verified trial. YIVO places the emergence of the legend in the later fifteenth century.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "after prolonged tortures they were all tied to pillars, and roasted alive on a slow fire (1399)"
+    },
+    {
+     "source": "yivo-poznan",
+     "text": "The later medieval legend placed the purported incident in 1399; the reported trial is not independently established by that account.",
+     "kind": "factual-summary",
+     "locator": "Early Jewish community and origin of the legend"
+    }
+   ]
+  },
+  {
+   "id": "event:cracow-riot-1407",
+   "tradition": "jewish",
+   "title": "A riot against the Jews of Cracow",
+   "startYear": 1407,
+   "endYear": 1407,
+   "dating": "recorded",
+   "place": "Cracow",
+   "description": "It follows an Easter sermon.",
+   "detail": "A priest named Budek stirred up the crowd. Court records show that German craftsmen and merchants of the city led the attack.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "were responsible for the anti-Jewish riots in Cracow in 1407"
+    },
+    {
+     "source": "dubnow-1916",
+     "text": "The recently published records of the court proceedings in the Cracow pogrom of 1407 show that its principal instigators were German artisans and merchants"
+    }
+   ]
+  },
+  {
+   "id": "event:casimir-iv-charter",
+   "tradition": "jewish",
+   "title": "Casimir IV confirms Jewish rights",
+   "startYear": 1453,
+   "endYear": 1453,
+   "dating": "recorded",
+   "place": "Poland",
+   "description": "Church courts lose their power over the Jews.",
+   "detail": "The king also allowed Jews and Christians to mix freely. Church leaders protested, and he withdrew the rights a year later.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "the royal charter permitted the Jews to associate with Christians, and exempted them from the jurisdiction of the ecclesiastic law courts (1453)"
+    }
+   ]
+  },
+  {
+   "id": "event:statute-of-nieszawa",
+   "tradition": "jewish",
+   "title": "Poland cancels the rights of the Jews",
+   "startYear": 1454,
+   "endYear": 1454,
+   "dating": "recorded",
+   "place": "Nieszawa, Poland",
+   "description": "The king gives way to the church and the nobles.",
+   "detail": "Poland had just lost a battle to the Teutonic Order. The clergy said that God was punishing the king for protecting Jews.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "In November, 1454, the Statute of Nyeshava[40] was promulgated, and by one of its clauses all former Jewish privileges were rescinded"
+    }
+   ]
+  },
+  {
+   "id": "event:lithuania-expels-jews",
+   "tradition": "jewish",
+   "title": "Lithuania expels its Jews",
+   "startYear": 1495,
+   "endYear": 1495,
+   "dating": "recorded",
+   "place": "Lithuania",
+   "description": "The grand duke takes their houses and land.",
+   "detail": "Some moved to Crimea, and most went to Poland. No one knows for sure why he did it.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "In 1495, however, the Grand Duke suddenly issued a decree ordering the expulsion of all the Jews from Lithuania."
+    }
+   ]
+  },
+  {
+   "id": "event:jews-return-to-lithuania",
+   "tradition": "jewish",
+   "title": "Jews return to Lithuania",
+   "startYear": 1503,
+   "endYear": 1503,
+   "dating": "recorded",
+   "place": "Lithuania",
+   "description": "The ruler who expelled them calls them back.",
+   "detail": "Alexander had now become king of Poland as well. Many families got back their homes, synagogues and cemeteries.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "they received back, though not in all cases, the houses, estates, synagogues, and cemeteries previously owned by them (1503)"
+    }
+   ]
+  },
+  {
+   "id": "event:elder-of-lithuanian-jews",
+   "tradition": "jewish",
+   "title": "One man is named elder of Lithuania’s Jews",
+   "startYear": 1514,
+   "endYear": 1514,
+   "dating": "recorded",
+   "place": "Brest, Belarus",
+   "description": "King Sigismund appoints Michael Yosefovich.",
+   "detail": "He could speak to the king for all of them and collect their taxes. It is not clear that the communities accepted him.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "the \"senior,\" of all Lithuanian Jews (1514)"
+    }
+   ]
+  },
+  {
+   "id": "event:katarzyna-weiglowa",
+   "tradition": "jewish",
+   "title": "A Christian woman is burned for Jewish beliefs",
+   "startYear": 1539,
+   "endYear": 1539,
+   "dating": "recorded",
+   "place": "Cracow",
+   "description": "Katarzyna Weiglowa was about eighty years old.",
+   "detail": "She denied basic Christian teachings and would not take back her words. The bishop of Cracow condemned her.",
+   "tags": [
+    "death",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "The unfortunate woman was burned at the stake on the market-place of Cracow in 1539."
+    }
+   ]
+  },
+  {
+   "id": "event:polish-jewish-self-rule",
+   "tradition": "jewish",
+   "title": "Polish Jews may run their own courts",
+   "startYear": 1551,
+   "endYear": 1551,
+   "dating": "recorded",
+   "place": "Poland",
+   "description": "A royal charter gives power to rabbis and elders.",
+   "detail": "Rabbis could judge cases between Jews by Jewish law. This became the base of Jewish self-rule in Poland for two centuries.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "charter of Sigismund Augustus, issued on August 13, 1551, which embodies the fundamental principles of self-government for the Jewish communities of Great Poland"
+    }
+   ]
+  },
+  {
+   "id": "event:sochaczew-trial",
+   "tradition": "jewish",
+   "title": "Jews are burned at Sochaczew",
+   "startYear": 1556,
+   "endYear": 1556,
+   "dating": "recorded",
+   "place": "Sochaczew, Poland",
+   "description": "They are accused of stabbing holy bread.",
+   "detail": "The king ordered the town to stop. Church leaders carried out the sentence before the order could save them.",
+   "tags": [
+    "death",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "the alleged blasphemers were burned at the stake (1556)"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-moses-isserles",
+   "tradition": "jewish",
+   "title": "Death of Moses Isserles",
+   "startYear": 1572,
+   "endYear": 1572,
+   "dating": "recorded",
+   "place": "Cracow",
+   "description": "His glosses incorporate Ashkenazi rulings and customs.",
+   "detail": "Joseph Karo compiled the Shulchan Arukh, drawing on earlier legal authorities. Isserles wrote glosses that placed Ashkenazi practices and alternative rulings alongside the text.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "Moses Isserles, known in literature by the abbreviated name of ReMO (1520-1572)"
+    },
+    {
+     "source": "yivo-yeshiva",
+     "text": "Isserles’s Mapah was published alongside Karo’s law code; the combined work accommodated divergent legal practices.",
+     "kind": "factual-summary",
+     "locator": "Kraków and the teaching of Jewish law"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-solomon-luria",
+   "tradition": "jewish",
+   "title": "Death of Solomon Luria",
+   "startYear": 1573,
+   "endYear": 1573,
+   "dating": "recorded",
+   "place": "Lublin",
+   "description": "A Talmudic scholar known as the Maharshal.",
+   "detail": "Luria evaluated legal rulings against the Talmud and earlier authorities. He also produced influential textual corrections and commentaries.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "Solomon Luria, known by the abbreviated name of ReSHaL[91] (ab. 1510-1573)"
+    }
+   ]
+  },
+  {
+   "id": "event:batory-bans-blood-accusation",
+   "tradition": "jewish",
+   "title": "A Polish king bans the blood accusation",
+   "startYear": 1576,
+   "endYear": 1576,
+   "dating": "recorded",
+   "place": "Poland",
+   "description": "Stephen Batory calls the charge false.",
+   "detail": "He issued two orders in his first year as king. He also confirmed the right of Jews to trade.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "In 1576 Stephen Batory issued two edicts, strictly forbidding the impeachment of Jews on the charge of ritual murder or sacrilege"
+    }
+   ]
+  },
+  {
+   "id": "event:isaac-of-troki",
+   "tradition": "jewish",
+   "title": "Isaac of Troki defends Judaism",
+   "startYear": 1593,
+   "endYear": 1593,
+   "dating": "approximate",
+   "place": "Troki, Lithuania",
+   "description": "He writes “Faith Strengthened.”",
+   "detail": "Isaac was a Karaite who knew the New Testament well. His book was copied by hand for years and later read by European critics of the church.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "About 1593 he wrote his remarkable apologetic treatise under the title Hizzuk Emuna"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-mordecai-jaffe",
+   "tradition": "jewish",
+   "title": "Death of Mordecai Jaffe",
+   "startYear": 1612,
+   "endYear": 1612,
+   "dating": "recorded",
+   "place": "Posen",
+   "description": "He wrote a law code called the Levushim.",
+   "detail": "He was born in Bohemia and served as rabbi in Grodno, Lublin, Prague and Posen. His code gives reasons for the laws along with the rules.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "Mordecai Jaffe (died 1612), a native of Bohemia"
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-lithuania",
+   "tradition": "jewish",
+   "title": "Lithuania’s Jews form their own council",
+   "startYear": 1623,
+   "endYear": 1623,
+   "dating": "recorded",
+   "place": "Lithuania",
+   "description": "They leave the Council of Four Lands.",
+   "detail": "Brest, Grodno and Pinsk led it at first. Vilna and Slutsk joined later.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "In 1623 the Kahals of Lithuania withdrew from the federation of the Four Lands"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-the-maharsha",
+   "tradition": "jewish",
+   "title": "Death of Samuel Edels",
+   "startYear": 1631,
+   "endYear": 1631,
+   "dating": "recorded",
+   "place": "Ostrog, Ukraine",
+   "description": "His Talmud notes are still printed in most editions.",
+   "detail": "He is known as the Maharsha. He led schools in Posen, Lublin and Ostrog.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "known by the abbreviated name of MaHaRSHO[101] (died 1631), who occupied the post of rabbi in Posen, Lublin, and Ostrog"
+    }
+   ]
+  },
+  {
+   "id": "event:megalleh-amukot",
+   "tradition": "jewish",
+   "title": "A book with 252 readings of one prayer",
+   "startYear": 1637,
+   "endYear": 1637,
+   "dating": "recorded",
+   "place": "Cracow",
+   "description": "Nathan Spira’s “Discovering Deep Things” is printed.",
+   "detail": "It explains Moses’ plea to enter the Promised Land in 252 ways. Spira had taught Kabbalah in Cracow and died a few years earlier.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "Cracow, 1637), contains an exposition in two hundred and fifty-two different ways of Moses' plea before God for permission to enter the Promised Land"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-joel-sirkis",
+   "tradition": "jewish",
+   "title": "Death of Joel Sirkis",
+   "startYear": 1640,
+   "endYear": 1640,
+   "dating": "recorded",
+   "place": "Cracow",
+   "description": "A leading rabbi known as the Bach.",
+   "detail": "He explained the law code of Jacob ben Asher. His many corrections to the Talmud text are printed beside it.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "Joel Sirkis (died 1640) delivered lectures on Jewish Law"
+    }
+   ]
+  },
+  {
+   "id": "event:nemirov-massacre",
+   "tradition": "jewish",
+   "title": "The massacre at Nemirov",
+   "startYear": 1648,
+   "endYear": 1648,
+   "dating": "recorded",
+   "place": "Nemirov, Ukraine",
+   "description": "Jewish residents and refugees are killed.",
+   "detail": "The violence devastated the Jewish community. The Council of Four Lands subsequently designated a public day of mourning.",
+   "tags": [
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "The Jews, fooled into believing that it was a Polish army that had come to their rescue, opened the gates (Sivan 20 = June 10, 1648)."
+    }
+   ]
+  },
+  {
+   "id": "event:mourning-for-1648",
+   "tradition": "jewish",
+   "title": "A day of mourning for the massacres",
+   "startYear": 1650,
+   "endYear": 1650,
+   "dating": "recorded",
+   "place": "Lublin",
+   "description": "The Council of Four Lands helps Jewish life start again.",
+   "detail": "It chose the 20th of Sivan, the day of the killings at Nemirov. Rabbis wrote prayers for the dead.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "The Council of the Four Lands, which met in Lublin in the winter of 1650, framed a set of regulations"
+    }
+   ]
+  },
+  {
+   "id": "event:nathan-hannover-chronicle",
+   "tradition": "jewish",
+   "title": "A survivor writes about the massacres",
+   "startYear": 1653,
+   "endYear": 1653,
+   "dating": "recorded",
+   "place": "Venice",
+   "description": "Nathan Hannover’s book is called “Deep Mire.”",
+   "detail": "He had fled his home in Ukraine. He also described the schools and daily life of Polish Jews before 1648.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "Nathan Hannover, from Zaslav, gives a striking description of it in his historical chronicle Yeven Metzula[132] (1653)"
+    }
+   ]
+  },
+  {
+   "id": "event:jews-expelled-from-mogilev",
+   "tradition": "jewish",
+   "title": "Russia expels the Jews of Mogilev",
+   "startYear": 1654,
+   "endYear": 1654,
+   "dating": "recorded",
+   "place": "Mogilev, Belarus",
+   "description": "A Russian army has just taken the town.",
+   "detail": "The tsar did what the Christian townspeople asked. Their homes were to be divided up.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "gave orders to expel the Jews and divide their houses between the magistracy and the Russian authorities (1654)"
+    }
+   ]
+  },
+  {
+   "id": "event:vilna-captured-1655",
+   "tradition": "jewish",
+   "title": "The Jews of Vilna flee or are killed",
+   "startYear": 1655,
+   "endYear": 1655,
+   "dating": "recorded",
+   "place": "Vilna",
+   "description": "Russian and Cossack troops take the city.",
+   "detail": "Those who stayed were killed or sent away. Among those who fled was the scholar Moses Rivkes, a forefather of the Vilna Gaon.",
+   "tags": [
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "the riot which took place in Vilna, the capital of Lithuania, after its occupation by the combined army of Muscovites and Cossacks in August, 1655"
+    },
+    {
+     "source": "dubnow-1916",
+     "text": "by Moses Rivkes, who fled from Vilna during the massacre of 1655"
+    }
+   ]
+  },
+  {
+   "id": "event:execution-of-mattathias-calahora",
+   "tradition": "jewish",
+   "title": "Mattathias Calahora is put to death",
+   "startYear": 1663,
+   "endYear": 1663,
+   "dating": "recorded",
+   "place": "Piotrkow, Poland",
+   "description": "A Jewish pharmacist is accused of insulting Mary.",
+   "detail": "A priest had found an unsigned note in German. Calahora did not know how to write German, but the court condemned him.",
+   "tags": [
+    "death",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "Another tragedy took place in Cracow, in 1663."
+    },
+    {
+     "source": "dubnow-1916",
+     "text": "This cannibal ceremonial was faithfully carried out on December 13, 1663, on the market-place of Piotrkov."
+    }
+   ]
+  },
+  {
+   "id": "event:judah-hasid-leaves-for-jerusalem",
+   "tradition": "jewish",
+   "title": "Judah Hasid leads a group to Jerusalem",
+   "startYear": 1700,
+   "endYear": 1700,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "About 1,300 set out, and hundreds die on the way.",
+   "detail": "They expected the Messiah soon. Judah died soon after they arrived, and the group broke apart.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "In the beginning of 1700, a troop of one hundred and twenty pilgrims started on their way, under the joint leadership of Judah Hasid and Hayyim Malakh."
+    }
+   ]
+  },
+  {
+   "id": "event:kav-hayashar",
+   "tradition": "jewish",
+   "title": "A popular book on right living",
+   "startYear": 1705,
+   "endYear": 1705,
+   "dating": "recorded",
+   "place": "Frankfurt",
+   "description": "Tzvi Hirsch Kaidanover prints the Kav ha-Yashar.",
+   "detail": "It mixes moral advice with stories of demons and the next world. Families read it in Hebrew and Yiddish.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "in 1705, under the name Kab ha-Yashar, \"The Just Measure.\""
+    }
+   ]
+  },
+  {
+   "id": "event:sandomierz-expulsion",
+   "tradition": "jewish",
+   "title": "Jews are ordered out of Sandomierz",
+   "startYear": 1712,
+   "endYear": 1712,
+   "dating": "recorded",
+   "place": "Sandomierz, Poland",
+   "description": "A false antisemitic murder accusation leads to persecution.",
+   "detail": "Local Jewish residents faced prosecution and expulsion. The synagogue was ordered to become a Christian chapel.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "ordered, in 1712, the expulsion of all Jews from Sandomir"
+    }
+   ]
+  },
+  {
+   "id": "event:lviv-ban-on-sabbatians",
+   "tradition": "jewish",
+   "title": "Rabbis ban the followers of Shabbetai Zvi",
+   "startYear": 1722,
+   "endYear": 1722,
+   "dating": "recorded",
+   "place": "Lviv",
+   "description": "Many confess, and others hide their beliefs.",
+   "detail": "He had been dead for more than forty years. A second ban followed in 1725.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "In the summer of 1722, a number of rabbis, coming from various communities, assembled in Lemberg"
+    }
+   ]
+  },
+  {
+   "id": "event:posen-trial-ends",
+   "tradition": "jewish",
+   "title": "The Jews of Posen are freed",
+   "startYear": 1740,
+   "endYear": 1740,
+   "dating": "recorded",
+   "place": "Posen",
+   "description": "They had been in prison for four years.",
+   "detail": "The imprisonment followed an antisemitic blood libel, an unfounded allegation of ritual murder. A preacher named Aryeh Leib Calahora was among those detained.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "the King gave orders to free the Jews, who had languished in prison for four years (August, 1740)"
+    }
+   ]
+  },
+  {
+   "id": "event:talmud-burned-in-podolia",
+   "tradition": "jewish",
+   "title": "The Talmud is burned in Podolia",
+   "startYear": 1757,
+   "endYear": 1757,
+   "dating": "recorded",
+   "place": "Kamianets, Ukraine",
+   "description": "A bishop holds a debate between rabbis and Frankists.",
+   "detail": "He ruled against the rabbis. The burning ended when he died suddenly that November.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "In the autumn of 1757 he issued a rescript imposing a fine upon the Talmudists, to be paid out to their opponents, for having insulted them at the fair of Lantzkorona, and ordering that all Talmud copies found in the diocese of Podolia be taken away"
+    }
+   ]
+  },
+  {
+   "id": "event:jacob-zelig-goes-to-rome",
+   "tradition": "jewish",
+   "title": "Polish Jews ask the pope for help",
+   "startYear": 1758,
+   "endYear": 1758,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Jacob Zelig carries their appeal against the blood accusation.",
+   "detail": "Cardinal Ganganelli studied the cases and rejected the charge. He later became Pope Clement XIV.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "the Jewish communities of Poland decided, in 1758, to send Jacob Zelig (or Selek)[161] to Rome as their spokesman"
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-four-lands-ends",
+   "tradition": "jewish",
+   "title": "Poland closes the Council of Four Lands",
+   "startYear": 1764,
+   "endYear": 1764,
+   "dating": "recorded",
+   "place": "Warsaw",
+   "description": "Jewish self-rule loses its central body.",
+   "detail": "The government now taxed each Jew directly, so it no longer needed the council to collect money. Local communities went on.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "the same Diet of 1764 passed a resolution forbidding henceforth the holding of conventions of District elders"
+    }
+   ]
+  },
+  {
+   "id": "event:uman-massacre",
+   "tradition": "jewish",
+   "title": "The massacre at Uman",
+   "startYear": 1768,
+   "endYear": 1768,
+   "dating": "recorded",
+   "place": "Uman, Ukraine",
+   "description": "Jewish and Polish residents are killed during an uprising.",
+   "detail": "The violence affected several communities living in the city. Historical accounts of the event differ in their estimates and details.",
+   "tags": [
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "on June 18, 1768, both commanders turned around and, at the head of their armies, marched upon Uman"
+    }
+   ]
+  },
+  {
+   "id": "event:first-ban-on-hasidim",
+   "tradition": "jewish",
+   "title": "Vilna bans the Hasidim",
+   "startYear": 1772,
+   "endYear": 1772,
+   "dating": "recorded",
+   "place": "Vilna",
+   "description": "The Vilna Gaon supports the ban.",
+   "detail": "Hasidic groups had started to meet in Lithuania. Rabbis in Brody soon issued a ban of their own.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "As far back as 1772, when the first Hasidic societies were secretly organized in Lithuania"
+    }
+   ]
+  },
+  {
+   "id": "event:russia-gains-jewish-subjects",
+   "tradition": "jewish",
+   "title": "Poland is divided for the first time",
+   "startYear": 1772,
+   "endYear": 1772,
+   "dating": "recorded",
+   "place": "Poland",
+   "description": "Russia, Austria and Prussia take its border lands.",
+   "detail": "About a quarter of a million Jews now had new rulers. Russia had kept Jews out until then.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "The first partition of Poland took place in 1772"
+    },
+    {
+     "source": "dubnow-1916",
+     "text": "comprising a quarter of a million Jews"
+    }
+   ]
+  },
+  {
+   "id": "event:first-hasidic-book",
+   "tradition": "jewish",
+   "title": "The first Hasidic book is printed",
+   "startYear": 1780,
+   "endYear": 1780,
+   "dating": "recorded",
+   "place": "Korets, Ukraine",
+   "description": "Jacob Joseph of Polonne records the words of the Baal Shem Tov.",
+   "detail": "The Baal Shem Tov left almost nothing in writing. The book also attacked proud scholars, and Vilna began a new campaign against the Hasidim.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "In 1780 he published a collection of sermons, under the title Toldoth Ya`kob Yoseph,[200] reproducing numerous sayings which he had heard from the lips of Besht"
+    }
+   ]
+  },
+  {
+   "id": "event:zelva-ban-on-hasidim",
+   "tradition": "jewish",
+   "title": "Rabbis meet at Zelva against the Hasidim",
+   "startYear": 1781,
+   "endYear": 1781,
+   "dating": "recorded",
+   "place": "Zelva, Belarus",
+   "description": "They call on all communities to punish them.",
+   "detail": "The first Hasidic book had just angered the rabbis. The meeting was held at a trade fair.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "The rabbis of Lithuania, assembling in 1781 at the fair of Zelva"
+    }
+   ]
+  },
+  {
+   "id": "event:pale-of-settlement-begins",
+   "tradition": "jewish",
+   "title": "Russia limits where Jews may live",
+   "startYear": 1791,
+   "endYear": 1791,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "The order grows into the Pale of Settlement.",
+   "detail": "Merchants in Moscow had complained about Jewish rivals. For more than a century, most Jews could live only in the western provinces.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "an Imperial ukase issued on December 23, 1791, to the effect that \"the Jews have no right to enroll in the merchant corporations in the inner Russian cities"
+    }
+   ]
+  },
+  {
+   "id": "event:solomon-maimon-autobiography",
+   "tradition": "jewish",
+   "title": "Solomon Maimon tells his life story",
+   "startYear": 1792,
+   "endYear": 1792,
+   "dating": "recorded",
+   "place": "Berlin",
+   "description": "A poor scholar from Lithuania becomes a philosopher.",
+   "detail": "He had left home to study in Germany. His book gives a sharp picture of Jewish life in eastern Europe.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "In 1792 Solomon Maimon published his \"Autobiography\""
+    }
+   ]
+  },
+  {
+   "id": "event:berek-joselewicz-regiment",
+   "tradition": "jewish",
+   "title": "A Jewish regiment fights for Poland",
+   "startYear": 1794,
+   "endYear": 1794,
+   "dating": "recorded",
+   "place": "Warsaw",
+   "description": "Berek Joselewicz leads volunteers against Russia.",
+   "detail": "General Kosciuszko welcomed the idea. Most of the men died when the Praga district fell.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "in September, 1794, at the very height of the siege, Berek Yoselovich, conjointly with Joseph Aronovich (son of Aaron), a fellow-Jew of like mind, applied to Kosciuszko"
+    },
+    {
+     "source": "dubnow-1916",
+     "text": "In vain had his \"Jewish regiment\" filled the trenches of Praga with their dead bodies."
+    }
+   ]
+  },
+  {
+   "id": "event:the-tanya",
+   "tradition": "jewish",
+   "title": "The Tanya is published",
+   "startYear": 1796,
+   "endYear": 1796,
+   "dating": "recorded",
+   "place": "Slavuta, Ukraine",
+   "description": "Shneur Zalman of Liadi explains Hasidic belief.",
+   "detail": "It is the main book of Chabad Hasidism. The Vilna Gaon attacked its ideas.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "The Gaon's ire was particularly aroused by a work published in the same year as his epistle (1796), by Rabbi Shneor Zalman"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-the-vilna-gaon",
+   "tradition": "jewish",
+   "title": "Death of the Vilna Gaon",
+   "startYear": 1797,
+   "endYear": 1797,
+   "dating": "recorded",
+   "place": "Vilna",
+   "description": "Elijah ben Solomon was the great Talmud scholar of his age.",
+   "detail": "He checked old texts closely and valued mathematics and grammar. He opposed the Hasidim to the end of his life.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "Elijah of Vilna (1720-1797)"
+    },
+    {
+     "source": "dubnow-1916",
+     "text": "When, in the fall of 1797, about a year after the publication of his last circular, the aged Gaon closed his eyes"
+    }
+   ]
+  },
+  {
+   "id": "event:arrest-of-shneur-zalman",
+   "tradition": "jewish",
+   "title": "Shneur Zalman of Liadi is arrested",
+   "startYear": 1798,
+   "endYear": 1798,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "Opponents had reported him to the government.",
+   "detail": "He was questioned in the capital and set free that same year. Chabad Hasidim still celebrate the day.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "early in the fall of 1798, to arrest Zalman, the head of the sect"
+    },
+    {
+     "source": "dubnow-1916",
+     "text": "Towards the end of 1798 Zalman was allowed to return home"
+    }
+   ]
+  },
+  {
+   "id": "event:volozhin-yeshiva",
+   "tradition": "jewish",
+   "title": "A new kind of yeshiva opens in Volozhin",
+   "startYear": 1803,
+   "endYear": 1803,
+   "dating": "approximate",
+   "place": "Volozhin, Belarus",
+   "description": "Hayyim of Volozhin follows the method of the Vilna Gaon.",
+   "detail": "Students came from many towns, not only the local one. It became the model for the Lithuanian yeshivas.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "the yeshibah of the Lithuanian townlet of Volozhin,[260] established in 1803"
+    }
+   ]
+  },
+  {
+   "id": "event:russian-jewish-statute-1804",
+   "tradition": "jewish",
+   "title": "Russia’s first full law for the Jews",
+   "startYear": 1804,
+   "endYear": 1804,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "It opens schools to them and orders them out of the villages.",
+   "detail": "The move from the villages was delayed again and again. Hasidim were allowed to have their own synagogues.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "issued, with the sanction of the Tzar, soon afterwards, on December 9, 1804"
+    },
+    {
+     "source": "dubnow-1916",
+     "text": "One of the clauses of the Statute of 1804 permits the sectarians to establish their own synagogues in every community"
+    }
+   ]
+  },
+  {
+   "id": "event:kherson-farm-colonies",
+   "tradition": "jewish",
+   "title": "Jewish farmers settle near the Black Sea",
+   "startYear": 1807,
+   "endYear": 1807,
+   "dating": "recorded",
+   "place": "Kherson, Ukraine",
+   "description": "Four villages are the first of many.",
+   "detail": "Thousands of families had asked to go. Many died in the first years because little had been prepared.",
+   "tags": [
+    "economic & trade",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "In 1807 four colonies of Jewish agriculturists were established in the Government of Kherson"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-levi-yitzchak",
+   "tradition": "jewish",
+   "title": "Death of Levi Yitzchak of Berdichev",
+   "startYear": 1809,
+   "endYear": 1809,
+   "dating": "recorded",
+   "place": "Berdichev, Ukraine",
+   "description": "A Hasidic rabbi remembered for his love of people.",
+   "detail": "Stories tell how he argued with God on behalf of the Jews. His sermons are called Kedushat Levi.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "Levi Itzhok (Isaac) of Berdychev (died 1809)"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-nachman-of-breslov",
+   "tradition": "jewish",
+   "title": "Death of Nachman of Breslov",
+   "startYear": 1810,
+   "endYear": 1810,
+   "dating": "recorded",
+   "place": "Uman, Ukraine",
+   "description": "He taught joy, prayer and storytelling.",
+   "detail": "He was a great-grandson of the Baal Shem Tov. His followers still travel to his grave in Uman.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1916",
+     "text": "Nahman of Bratzlav (1772-1810), a great-grandson of Besht"
+    }
+   ]
+  },
+  {
+   "id": "event:alexander-i-blood-accusation",
+   "tradition": "jewish",
+   "title": "Russia rejects the blood accusation",
+   "startYear": 1817,
+   "endYear": 1817,
+   "dating": "recorded",
+   "place": "Grodno, Belarus",
+   "description": "The tsar tells officials to look for the real killer.",
+   "detail": "A child had been found dead in Grodno the year before. Jewish spokesmen had asked for help.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "In reply, Alexander I. issued a rescript in February, 1817, ordering that the \"secret investigation be cut short and the murderer be found out\""
+    }
+   ]
+  },
+  {
+   "id": "event:poland-abolishes-kahal",
+   "tradition": "jewish",
+   "title": "Poland ends the old Jewish councils",
+   "startYear": 1821,
+   "endYear": 1821,
+   "dating": "recorded",
+   "place": "Poland",
+   "description": "New boards may deal only with religious matters.",
+   "detail": "The councils had also handled taxes and local affairs. Many communities were angry at first.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "These measures were sanctioned by an imperial ukase dated December 20, 1821"
+    }
+   ]
+  },
+  {
+   "id": "event:velizh-affair",
+   "tradition": "jewish",
+   "title": "The Velizh case begins",
+   "startYear": 1823,
+   "endYear": 1823,
+   "dating": "recorded",
+   "place": "Velizh, Russia",
+   "description": "A false ritual-murder accusation leads to arrests.",
+   "detail": "The accusations were part of the antisemitic blood libel. The authorities sealed synagogues and imprisoned members of the Jewish community, before eventually abandoning the case.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "In the year 1823, on the first day of the Christian Passover, a boy of three years"
+    }
+   ]
+  },
+  {
+   "id": "event:warsaw-rabbinical-school",
+   "tradition": "jewish",
+   "title": "A rabbinical school opens in Warsaw",
+   "startYear": 1826,
+   "endYear": 1826,
+   "dating": "recorded",
+   "place": "Warsaw",
+   "description": "It teaches modern subjects as well as Jewish ones.",
+   "detail": "Most traditional Jews did not trust it. Its first head, Anton Eisenbaum, wanted Jews to live like other Poles.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "when the Seminary was opened in 1826, Stern refused to accept the post of director"
+    }
+   ]
+  },
+  {
+   "id": "event:odessa-jewish-school",
+   "tradition": "jewish",
+   "title": "A modern Jewish school opens in Odessa",
+   "startYear": 1826,
+   "endYear": 1826,
+   "dating": "recorded",
+   "place": "Odessa",
+   "description": "It teaches languages and science along with Hebrew.",
+   "detail": "Many of its founders came from Galicia. Odessa became a center of new ideas among Russian Jews.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "As early as 1826 Odessa saw the opening of the first Jewish school for secular education"
+    }
+   ]
+  },
+  {
+   "id": "event:cantonist-decree",
+   "tradition": "jewish",
+   "title": "Russia drafts Jewish boys into the army",
+   "startYear": 1827,
+   "endYear": 1827,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "Children as young as twelve are taken.",
+   "detail": "Service lasted twenty-five years, not counting the years in children’s units. Many boys were pressed to become Christians.",
+   "tags": [
+    "law",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "The fatal enactment was signed on August 26, 1827."
+    },
+    {
+     "source": "dubnow-1918",
+     "text": "begged that the age limit of Jewish recruits be raised from 12-15 to 20-35"
+    }
+   ]
+  },
+  {
+   "id": "event:levinsohn-instruction-in-israel",
+   "tradition": "jewish",
+   "title": "Isaac Baer Levinsohn calls for change",
+   "startYear": 1828,
+   "endYear": 1828,
+   "dating": "recorded",
+   "place": "Vilna",
+   "description": "His book tells Jews to learn languages and trades.",
+   "detail": "He showed that great rabbis had studied such things. He became a leader of the Jewish Enlightenment in Russia.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "which after many difficulties he managed to publish in Vilna in 1828"
+    }
+   ]
+  },
+  {
+   "id": "event:velizh-prisoners-freed",
+   "tradition": "jewish",
+   "title": "The Velizh prisoners go free",
+   "startYear": 1835,
+   "endYear": 1835,
+   "dating": "recorded",
+   "place": "Velizh, Russia",
+   "description": "The state council finds the charges false.",
+   "detail": "Nikolai Mordvinov had studied the case and exposed the lies. The synagogues opened again after nine years.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "Towards the end of January of 1835 an imperial ukase reached the city of Velizh, ordering the liberation of the exculpated Jews"
+    }
+   ]
+  },
+  {
+   "id": "event:russian-jewish-statute-1835",
+   "tradition": "jewish",
+   "title": "Russia sets the borders of the Pale",
+   "startYear": 1835,
+   "endYear": 1835,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "A new law gathers the limits on Jewish life.",
+   "detail": "It listed the provinces where Jews could live. It also stopped the mass removal of Jews from villages.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "in April the new \"Statute concerning the Jews\" received the signature of the Tzar"
+    },
+    {
+     "source": "dubnow-1918",
+     "text": "In this way the Statute of 1835 reduces itself to a codification of the whole mass of the preceding anti-Jewish legislation."
+    }
+   ]
+  },
+  {
+   "id": "event:russia-censors-hebrew-books",
+   "tradition": "jewish",
+   "title": "Russia collects Hebrew books to be checked",
+   "startYear": 1836,
+   "endYear": 1836,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "Banned copies are later burned.",
+   "detail": "Most Jewish printing houses had to close. For years, only a few towns could print Hebrew books.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "In 1836 a censorship campaign was launched against Hebrew literature."
+    }
+   ]
+  },
+  {
+   "id": "event:sadigura-court",
+   "tradition": "jewish",
+   "title": "A Hasidic court moves to Sadigura",
+   "startYear": 1841,
+   "endYear": 1841,
+   "dating": "recorded",
+   "place": "Sadigura, Ukraine",
+   "description": "Israel of Ruzhin finds safety in Austria.",
+   "detail": "He had been jailed in Russia over the death of an informer. He lived in great style, and his sons led courts of their own.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "But he soon escaped to Austria, and settled in 1841 in the Bukovina, in the townlet of Sadagora"
+    }
+   ]
+  },
+  {
+   "id": "event:lilienthal-tours-russia",
+   "tradition": "jewish",
+   "title": "Max Lilienthal promotes state schools",
+   "startYear": 1842,
+   "endYear": 1842,
+   "dating": "recorded",
+   "place": "Vilna",
+   "description": "Russian Jews suspect a plan to convert them.",
+   "detail": "He was a young rabbi from Germany who trusted the government. He left Russia a few years later and became a rabbi in America.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "Lilienthal arrived in Vilna in the beginning of 1842"
+    }
+   ]
+  },
+  {
+   "id": "event:russian-schools-for-jews",
+   "tradition": "jewish",
+   "title": "Russia orders state schools for Jews",
+   "startYear": 1844,
+   "endYear": 1844,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "Two of them will train rabbis, in Vilna and Zhitomir.",
+   "detail": "A secret note said that the aim was to weaken belief in the Talmud. The schools opened in 1847.",
+   "tags": [
+    "law",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "On November 13, 1844, Nicholas signed two enactments, the one a public ukase relating to \"the Education of the Jewish Youth.\""
+    }
+   ]
+  },
+  {
+   "id": "event:russia-abolishes-kahal",
+   "tradition": "jewish",
+   "title": "Russia ends Jewish self-rule",
+   "startYear": 1844,
+   "endYear": 1844,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "The old community councils are closed.",
+   "detail": "Town officials and police took over their work. Communities still had to collect a special tax and supply recruits.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "An ukase published on December 19, 1844, ordered \"the placing of the Jews in the cities and countries under the jurisdiction of the general (i.e., Russian) administration, with the abolition of the Kahals."
+    }
+   ]
+  },
+  {
+   "id": "event:montefiore-visits-russia",
+   "tradition": "jewish",
+   "title": "Moses Montefiore meets the tsar",
+   "startYear": 1846,
+   "endYear": 1846,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "The English leader asks for better treatment of the Jews.",
+   "detail": "Crowds welcomed him in Vilna and Warsaw. The visit gave hope, but the laws did not change.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "During an audience granted to Montefiore in March, 1846"
+    }
+   ]
+  },
+  {
+   "id": "event:russia-bans-jewish-dress",
+   "tradition": "jewish",
+   "title": "Russia bans traditional Jewish clothing",
+   "startYear": 1850,
+   "endYear": 1850,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "The rule takes effect in 1851.",
+   "detail": "Older people could pay a tax to keep their clothes. A later rule stopped married women from shaving their heads.",
+   "tags": [
+    "law",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "A curt imperial ukase issued on May 1, 1850, prohibited \"all over (the Empire) the use of a distinct Jewish form of dress"
+    }
+   ]
+  },
+  {
+   "id": "event:love-of-zion-novel",
+   "tradition": "jewish",
+   "title": "The first modern Hebrew novel",
+   "startYear": 1853,
+   "endYear": 1853,
+   "dating": "recorded",
+   "place": "Vilna",
+   "description": "Abraham Mapu’s “Love of Zion” is set in the days of Isaiah.",
+   "detail": "It tells a love story in biblical Hebrew. Young readers in the Pale dreamed of the land it described.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "in 1853, there appeared in the same capital of Lithuania the historic novel Ahabat Zion (\"Love of Zion\")"
+    }
+   ]
+  },
+  {
+   "id": "event:cantonist-draft-ends",
+   "tradition": "jewish",
+   "title": "Russia stops drafting Jewish children",
+   "startYear": 1856,
+   "endYear": 1856,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "Alexander II announces it at his coronation.",
+   "detail": "Jews were now to be called up like everyone else. The old rules had lasted almost thirty years.",
+   "tags": [
+    "law",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "The Coronation Manifesto of 1856 marks the end of the recruiting inquisition, which had lasted for nearly thirty years"
+    }
+   ]
+  },
+  {
+   "id": "event:russian-merchants-leave-pale",
+   "tradition": "jewish",
+   "title": "Rich Jewish merchants may leave the Pale",
+   "startYear": 1859,
+   "endYear": 1859,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "It is the first of several openings.",
+   "detail": "Graduates followed in 1861 and craftsmen in 1865. Most Jews still had to stay in the western provinces.",
+   "tags": [
+    "economic & trade",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "The resolution of the Council of State was sanctioned by the Tzar on March 16, 1859, and thus became law."
+    }
+   ]
+  },
+  {
+   "id": "event:polish-jews-gain-rights",
+   "tradition": "jewish",
+   "title": "Jews in Poland gain civil rights",
+   "startYear": 1862,
+   "endYear": 1862,
+   "dating": "recorded",
+   "place": "Poland",
+   "description": "They may buy land and live in any town.",
+   "detail": "The tsar signed the law as Polish anger at Russian rule grew. Rabbi Meisels of Warsaw had marched with Polish patriots.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "On May 24, 1862, Alexander II. signed an ukase revoking the suspensory decree"
+    }
+   ]
+  },
+  {
+   "id": "event:book-of-the-kahal",
+   "tradition": "jewish",
+   "title": "Brafman publishes an antisemitic tract",
+   "startYear": 1869,
+   "endYear": 1869,
+   "dating": "recorded",
+   "place": "Vilna",
+   "description": "The book falsely portrays Jewish communities as a secret state.",
+   "detail": "Jacob Brafman used communal records to support an antisemitic conspiracy claim. Russian officials circulated the book, which reinforced hostility toward Jewish communities.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "The first edition appeared in 1869, the second in 1871."
+    },
+    {
+     "source": "dubnow-1918",
+     "text": "The \"Book of the Kahal\" was printed at public expense and sent out to all Government offices"
+    }
+   ]
+  },
+  {
+   "id": "event:odessa-pogrom-1871",
+   "tradition": "jewish",
+   "title": "A pogrom in Odessa",
+   "startYear": 1871,
+   "endYear": 1871,
+   "dating": "recorded",
+   "place": "Odessa",
+   "description": "Antisemitic violence harms the Jewish community.",
+   "detail": "Dubnow describes the circulation of a false accusation against Jews. The violence undermined hopes that Jews would be accepted as equal members of Russian society.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "But in 1871, with the approach of the Christian Passover, the Greeks proceeded to organize a regular pogrom."
+    }
+   ]
+  },
+  {
+   "id": "event:first-hebrew-socialist-paper",
+   "tradition": "jewish",
+   "title": "The first socialist paper in Hebrew",
+   "startYear": 1877,
+   "endYear": 1877,
+   "dating": "recorded",
+   "place": "Vienna",
+   "description": "Aaron Lieberman calls it “The Truth.”",
+   "detail": "He had fled from Vilna when the police broke up his group. The paper closed after a few issues.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "he started in 1877 a socialistic magazine in Hebrew under the name ha-Emet (\"The Truth\")"
+    }
+   ]
+  },
+  {
+   "id": "event:kutaisi-trial",
+   "tradition": "jewish",
+   "title": "Jews of Kutaisi are found not guilty",
+   "startYear": 1879,
+   "endYear": 1879,
+   "dating": "recorded",
+   "place": "Kutaisi, Georgia",
+   "description": "A court acquits the defendants in a blood-libel case.",
+   "detail": "A child’s death was used to revive the false accusation of Jewish ritual murder. The prosecution failed to substantiate its claims.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "The case ended in 1879 with the acquittal of all the accused."
+    }
+   ]
+  },
+  {
+   "id": "event:pogroms-of-1881",
+   "tradition": "jewish",
+   "title": "Pogroms spread across southern Russia",
+   "startYear": 1881,
+   "endYear": 1881,
+   "dating": "recorded",
+   "place": "Yelisavetgrad, Ukraine",
+   "description": "Antisemitic violence spreads across southern Russia.",
+   "detail": "The attacks followed the assassination of Tsar Alexander II. The ensuing insecurity contributed to the large-scale migration of Russian Jews.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "The first outbreak of the storm took place in Yelisavetgrad"
+    },
+    {
+     "source": "dubnow-1918",
+     "text": "The pogroms of 1881, and the indignation they aroused among the American people"
+    }
+   ]
+  },
+  {
+   "id": "event:warsaw-pogrom-1881",
+   "tradition": "jewish",
+   "title": "A pogrom in Warsaw",
+   "startYear": 1881,
+   "endYear": 1881,
+   "dating": "recorded",
+   "place": "Warsaw",
+   "description": "Antisemitic violence targets Warsaw’s Jewish community.",
+   "detail": "News of the violence reached western Europe and America. Public protests drew attention to the treatment of Jews in the Russian Empire.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "in December, 1881, the news spread that a pogrom, lasting three days, had taken, place in the capital of the Kingdom of Poland, in Warsaw"
+    }
+   ]
+  },
+  {
+   "id": "event:may-laws",
+   "tradition": "jewish",
+   "title": "The May Laws",
+   "startYear": 1882,
+   "endYear": 1882,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "Jews may not settle in villages or buy land there.",
+   "detail": "They were called temporary rules, but they lasted until 1917. Many families were forced into crowded towns.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "Such was the genesis of the famous \"Temporary Rules\" which were sanctioned by the Tzar on May 3, 1882."
+    }
+   ]
+  },
+  {
+   "id": "event:mansion-house-protest",
+   "tradition": "jewish",
+   "title": "London protests against the pogroms",
+   "startYear": 1882,
+   "endYear": 1882,
+   "dating": "recorded",
+   "place": "London",
+   "description": "Church leaders and members of Parliament speak out.",
+   "detail": "A meeting in New York took place on the same day. Money was raised to help the refugees.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "account of the Mansion House Meeting contained in the pamphlet published In New York under the title Proceedings of Meetings held February 1, 1882"
+    }
+   ]
+  },
+  {
+   "id": "event:pinsker-autoemancipation",
+   "tradition": "jewish",
+   "title": "Leon Pinsker calls for a Jewish homeland",
+   "startYear": 1882,
+   "endYear": 1882,
+   "dating": "recorded",
+   "place": "Berlin",
+   "description": "His pamphlet is called “Autoemancipation.”",
+   "detail": "He was a doctor in Odessa who had once hoped for equal rights in Russia. He now said that Jews must free themselves.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "In his pamphlet \"Autoemancipation\" (published in September, 1882)"
+    },
+    {
+     "source": "dubnow-1918",
+     "text": "The first edition appeared in Berlin, in 1882."
+    }
+   ]
+  },
+  {
+   "id": "event:bilu-pioneers",
+   "tradition": "jewish",
+   "title": "The Bilu pioneers go to the Land of Israel",
+   "startYear": 1882,
+   "endYear": 1882,
+   "dating": "recorded",
+   "place": "Jaffa",
+   "description": "Most of them are students from Russia.",
+   "detail": "Their name comes from the first letters of a line in Isaiah 2:5. They worked as farmhands at first.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "In the spring of 1882, a society of Jewish young men, consisting mostly of university students, was formed in Kharkov under the name Bilu"
+    }
+   ]
+  },
+  {
+   "id": "event:rishon-lezion",
+   "tradition": "jewish",
+   "title": "Rishon LeZion is founded",
+   "startYear": 1882,
+   "endYear": 1882,
+   "dating": "recorded",
+   "place": "Rishon LeZion",
+   "description": "Jews from Russia start a farming village near Jaffa.",
+   "detail": "Its land had little water, and the settlers soon needed help. Baron Edmond de Rothschild paid for wells and vineyards.",
+   "tags": [
+    "economic & trade",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "in 1882, of the colony Rishon le-Zion, near Jaffa"
+    }
+   ]
+  },
+  {
+   "id": "event:katowice-conference",
+   "tradition": "jewish",
+   "title": "The Lovers of Zion meet in Katowice",
+   "startYear": 1884,
+   "endYear": 1884,
+   "dating": "recorded",
+   "place": "Katowice, Poland",
+   "description": "Groups from many towns form one movement.",
+   "detail": "They could not meet safely in Russia, so they crossed the border. Leon Pinsker led them.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "Towards the end of 1884 the delegates of these societies met at a conference in the Prussian border-town Kattowitz"
+    }
+   ]
+  },
+  {
+   "id": "event:russian-school-quotas",
+   "tradition": "jewish",
+   "title": "Russia limits Jewish students",
+   "startYear": 1887,
+   "endYear": 1887,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "High schools and universities set a quota.",
+   "detail": "The limit in the Pale was ten in a hundred, and it was lower elsewhere. Thousands went abroad to study.",
+   "tags": [
+    "law",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "in July, 1887, the Minister of Public Instruction, acting on the above-mentioned imperial \"resolution,\" published his two famous circulars limiting the admission of Jews"
+    }
+   ]
+  },
+  {
+   "id": "event:ahad-haam-first-essay",
+   "tradition": "jewish",
+   "title": "Ahad Ha’am begins to write",
+   "startYear": 1889,
+   "endYear": 1889,
+   "dating": "recorded",
+   "place": "Odessa",
+   "description": "He wants a cultural center in the Land of Israel.",
+   "detail": "He believed that Jewish life had to be renewed before a state could work. He later argued with Herzl over this.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "Ahad Ha'am[1], the exponent of the neo-Palestine movement, who had made his first appearance in Hebrew literature in 1889"
+    }
+   ]
+  },
+  {
+   "id": "event:moscow-expulsion",
+   "tradition": "jewish",
+   "title": "Moscow expels most of its Jews",
+   "startYear": 1891,
+   "endYear": 1891,
+   "dating": "recorded",
+   "place": "Moscow",
+   "description": "The news arrives on the first day of Passover.",
+   "detail": "Craftsmen and their families had to sell what they owned and go. The large new synagogue was ordered closed a year later.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "It was on March 29, 1891, the first day of the Jewish Passover"
+    }
+   ]
+  },
+  {
+   "id": "event:jewish-colonization-association",
+   "tradition": "jewish",
+   "title": "Baron de Hirsch funds Jewish farming",
+   "startYear": 1891,
+   "endYear": 1891,
+   "dating": "recorded",
+   "place": "London",
+   "description": "His association buys land in Argentina.",
+   "detail": "He hoped to move millions of Jews out of Russia. Only thousands went, but the farm villages lasted for many years.",
+   "tags": [
+    "economic & trade",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1918",
+     "text": "The society was founded in London in the autumn of 1891, under the name of the Jewish Colonization Association"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-judah-leib-gordon",
+   "tradition": "jewish",
+   "title": "Death of Judah Leib Gordon",
+   "startYear": 1892,
+   "endYear": 1892,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "A leading poet of the Hebrew Enlightenment.",
+   "detail": "One famous line tells Jews to be a man in the streets and a Jew at home. His later poems were full of doubt about that hope.",
+   "tags": [
+    "cultural & social",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1920",
+     "text": "Judah Leib Gordon, the poet of the \"Era of Reforms\"[33] was silenced (he died in 1892)"
+    }
+   ]
+  },
+  {
+   "id": "event:herzl-the-jewish-state",
+   "tradition": "jewish",
+   "title": "Theodor Herzl publishes “The Jewish State”",
+   "startYear": 1896,
+   "endYear": 1896,
+   "dating": "recorded",
+   "place": "Vienna",
+   "description": "He says that Jews are one people and need a country.",
+   "detail": "He was a journalist who had reported on the Dreyfus case in Paris. The booklet left open whether the land would be Palestine or Argentina.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1920",
+     "text": "His pamphlet (\"The Jewish State\"), which appeared in the beginning of 1896"
+    }
+   ]
+  },
+  {
+   "id": "event:first-zionist-congress",
+   "tradition": "jewish",
+   "title": "The First Zionist Congress",
+   "startYear": 1897,
+   "endYear": 1897,
+   "dating": "recorded",
+   "place": "Basel",
+   "description": "Delegates ask for a home in the Land of Israel.",
+   "detail": "They wanted it to be secured by public law. The meeting set up the Zionist Organization, with Herzl as its president.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1920",
+     "text": "The first Basle Congress held in August, 1897, was an impressive demonstration of the national awakening of the Jewish people."
+    }
+   ]
+  },
+  {
+   "id": "event:jewish-labor-bund",
+   "tradition": "jewish",
+   "title": "The Jewish Labor Bund is founded",
+   "startYear": 1897,
+   "endYear": 1897,
+   "dating": "recorded",
+   "place": "Vilna",
+   "description": "Jewish workers form a socialist party.",
+   "detail": "They met in secret. The Bund used Yiddish and wanted equal rights in Russia, not a state elsewhere.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1920",
+     "text": "In 1897, all these societies were consolidated in the \"League of the Jewish Workingmen of Lithuania, Poland, and Russia,\""
+    }
+   ]
+  },
+  {
+   "id": "event:minsk-zionist-conference",
+   "tradition": "jewish",
+   "title": "Russian Zionists meet in Minsk",
+   "startYear": 1902,
+   "endYear": 1902,
+   "dating": "recorded",
+   "place": "Minsk",
+   "description": "They agree to two paths in education.",
+   "detail": "One committee was Orthodox, and the other was progressive. It was a rare open meeting under the tsar.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1920",
+     "text": "The Convention of Russian Zionists, held at Minsk in 1902"
+    }
+   ]
+  },
+  {
+   "id": "event:kishinev-pogrom",
+   "tradition": "jewish",
+   "title": "The Kishinev pogrom",
+   "startYear": 1903,
+   "endYear": 1903,
+   "dating": "recorded",
+   "place": "Kishinev",
+   "description": "Antisemitic violence devastates the city’s Jewish community.",
+   "detail": "Newspaper coverage had circulated a false accusation of ritual murder. The violence provoked widespread condemnation and concern over the authorities’ failure to protect residents.",
+   "tags": [
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1920",
+     "text": "On the eve of the Easter festival of 1903, mysterious rumors were set afloat in Kishinev itself"
+    }
+   ]
+  },
+  {
+   "id": "event:uganda-plan",
+   "tradition": "jewish",
+   "title": "Herzl presents the Uganda plan",
+   "startYear": 1903,
+   "endYear": 1903,
+   "dating": "recorded",
+   "place": "Basel",
+   "description": "Britain offers land in East Africa.",
+   "detail": "Herzl saw it as a shelter for Jews in danger. Many delegates from Russia walked out, and the plan was dropped in 1905.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1920",
+     "text": "the acuteness of the Zionist crisis manifested itself at the sixth Congress at Basle (August 11-16, 1903)"
+    }
+   ]
+  },
+  {
+   "id": "event:gomel-pogrom",
+   "tradition": "jewish",
+   "title": "Jews of Gomel defend themselves",
+   "startYear": 1903,
+   "endYear": 1903,
+   "dating": "recorded",
+   "place": "Gomel, Belarus",
+   "description": "A market quarrel turns into a pogrom.",
+   "detail": "Young people had formed a defense group after Kishinev. Soldiers held them back, and Jews were later put on trial with the attackers.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1920",
+     "text": "On August 29, 1903, a fight broke out on the market-place between a crowd of Jews and Christians."
+    }
+   ]
+  },
+  {
+   "id": "event:october-pogroms-1905",
+   "tradition": "jewish",
+   "title": "Pogroms follow Russia’s new constitution",
+   "startYear": 1905,
+   "endYear": 1905,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "Antisemitic violence spreads across the Russian Empire.",
+   "detail": "The violence followed announcements of political reform. Jewish communities suffered extensive losses and were left in need of protection and relief.",
+   "tags": [
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1920",
+     "text": "the horrors which were perpetrated upon the Jews in Russia in the latter half of October, 1905"
+    }
+   ]
+  },
+  {
+   "id": "event:jewish-members-of-first-duma",
+   "tradition": "jewish",
+   "title": "Jews sit in Russia’s first parliament",
+   "startYear": 1906,
+   "endYear": 1906,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "They ask for equal rights.",
+   "detail": "Twelve Jewish members were elected. The tsar closed the Duma after less than three months.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1920",
+     "text": "The first Duma was convened on April 27, 1906, and barely three months later, on July 8, it was dissolved"
+    }
+   ]
+  },
+  {
+   "id": "event:helsinki-program",
+   "tradition": "jewish",
+   "title": "Russian Zionists adopt the Helsinki program",
+   "startYear": 1906,
+   "endYear": 1906,
+   "dating": "recorded",
+   "place": "Helsinki",
+   "description": "They will work for rights at home as well as a homeland.",
+   "detail": "They asked for equal rights and self-rule in Jewish matters inside Russia. They also backed practical work in the Land of Israel.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1920",
+     "text": "in November, 1906, the Russian Zionists met at Helsingfors, and adopted the platform of a \"synthetic Zionism,\""
+    }
+   ]
+  },
+  {
+   "id": "event:russian-jewish-history-society",
+   "tradition": "jewish",
+   "title": "A society for the history of Russia’s Jews",
+   "startYear": 1908,
+   "endYear": 1908,
+   "dating": "recorded",
+   "place": "Russia",
+   "description": "Simon Dubnow is one of its leaders.",
+   "detail": "It collected records and folk songs. The writer S. Ansky later led its journeys to the villages of Ukraine.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1920",
+     "text": "In 1908, the Jewish Literary Society was established"
+    },
+    {
+     "source": "dubnow-1920",
+     "text": "The same year saw the formation of the Jewish Historico-Ethnographic Society"
+    }
+   ]
+  },
+  {
+   "id": "event:kiev-expulsion-1910",
+   "tradition": "jewish",
+   "title": "Kiev expels 1,200 Jewish families",
+   "startYear": 1910,
+   "endYear": 1910,
+   "dating": "recorded",
+   "place": "Kiev",
+   "description": "Children, sick people and the old are sent away too.",
+   "detail": "Only some groups of Jews could live in the city by law. The news brought protests from other countries.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1920",
+     "text": "In the spring of 1910 the Government decided on sacrificing to the Moloch of Jew-hatred a whole hecatomb by expelling twelve hundred Jewish families from Kiev"
+    }
+   ]
+  },
+  {
+   "id": "event:beilis-trial",
+   "tradition": "jewish",
+   "title": "Mendel Beilis is found not guilty",
+   "startYear": 1913,
+   "endYear": 1913,
+   "dating": "recorded",
+   "place": "Kiev",
+   "description": "A jury frees him after two years in prison.",
+   "detail": "Beilis managed a brick factory near the place where a child’s body was found. The case was an antisemitic blood libel, and the prosecution failed despite pressure from officials.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "dubnow-1920",
+     "text": "The court trial which took place in Kiev in October, 1913"
+    },
+    {
+     "source": "yivo-beilis",
+     "text": "The prosecution pursued an unsupported ritual-murder accusation against Beilis despite evidence of innocence; the jury acquitted him in 1913.",
+     "kind": "factual-summary",
+     "locator": "1911–1913 case and acquittal"
+    }
+   ]
+  }
+ ]
+}

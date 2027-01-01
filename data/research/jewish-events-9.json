@@ -1,0 +1,1423 @@
+{
+ "sources": {
+  "graetz-1893": {
+   "title": "History of the Jews, Volume 2",
+   "author": "Heinrich Graetz",
+   "year": 1893,
+   "url": "https://www.gutenberg.org/ebooks/43057",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish academic history told as a narrative"
+  },
+  "graetz-1894": {
+   "title": "History of the Jews, Volume 3",
+   "author": "Heinrich Graetz",
+   "year": 1894,
+   "url": "https://www.gutenberg.org/ebooks/43337",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish academic history told as a narrative"
+  },
+  "lecker-northern-arabia": {
+   "title": "The Jews of Northern Arabia in Early Islam",
+   "author": "Michael Lecker",
+   "year": 2021,
+   "url": "https://doi.org/10.1017/9781139048873.012",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Modern source-critical study of the Jewish communities of Arabia"
+  },
+  "gorke-schoeler-qurayza": {
+   "title": "The Earliest Writings on the Life of Muḥammad, chapter 7",
+   "author": "Andreas Görke and Gregor Schoeler",
+   "year": 2024,
+   "url": "https://doi.org/10.1017/9783959941273.009",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Modern study of early narrative transmission"
+  },
+  "burns-talmud": {
+   "title": "Talmud",
+   "author": "Joshua Ezra Burns",
+   "year": 2017,
+   "url": "https://doi.org/10.1093/obo/9780195393361-0171",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Modern bibliographic study of rabbinic literature"
+  },
+  "cambridge-medieval-spain": {
+   "title": "A Concise History of Spain, Diversity in medieval Spain",
+   "author": "Cambridge University Press",
+   "year": 2015,
+   "url": "https://www.cambridge.org/core/books/abs/concise-history-of-spain/diversity-in-medieval-spain/F90568162C95CEE90DB2DFC5E038D2A4",
+   "license": "Original DrashX factual summary; linked source not reproduced",
+   "standpoint": "Modern scholarly history of medieval Iberia"
+  }
+ },
+ "events": [
+  {
+   "id": "event:patriarch-moves-to-tiberias",
+   "tradition": "jewish",
+   "title": "The patriarch moves to Tiberias",
+   "startYear": 225,
+   "endYear": 225,
+   "dating": "approximate",
+   "place": "Tiberias",
+   "description": "Judah II leaves Sepphoris.",
+   "detail": "The patriarch led the Jews of the Roman Empire. Tiberias became the main center of Jewish learning in the land of Israel.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "When Judah succeeded his father in the office of Patriarch (about 225) he transferred the seat of this dignity from Sepphoris to Tiberias, and this city, formerly avoided on account of its uncleanliness, was thus invested by him with considerable importance; it outlived all the other cities of Judæa, however rich in memories, and was the last retreat of the ancient traditions."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-rav",
+   "tradition": "jewish",
+   "title": "Death of Rav",
+   "startYear": 247,
+   "endYear": 247,
+   "dating": "recorded",
+   "place": "Sura, Babylonia",
+   "description": "He had led the academy at Sura for 28 years.",
+   "detail": "His name was Abba Arikha. The Babylonian Talmud records many of his debates with his colleague Samuel.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "For eight and twenty years, until his old age, Rab devoted himself to the Sidra at Sora (219-247)."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-resh-lakish",
+   "tradition": "jewish",
+   "title": "Death of Resh Lakish",
+   "startYear": 275,
+   "endYear": 275,
+   "dating": "approximate",
+   "place": "Tiberias",
+   "description": "He became a prominent rabbinic teacher of the Galilean academies.",
+   "detail": "The Talmud says that he had once been a bandit. Rabbi Yohanan brought him to study and became his partner.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "Resh-Lakish, for such was his abbreviated name, seems to have been born at Bostra, the capital of the Saracens, about the year 200, and to have died in 275."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-yohanan",
+   "tradition": "jewish",
+   "title": "Death of Rabbi Yohanan",
+   "startYear": 279,
+   "endYear": 279,
+   "dating": "approximate",
+   "place": "Tiberias",
+   "description": "He led the school at Tiberias for many years.",
+   "detail": "Rabbi Yohanan led an influential academy in Tiberias. Tradition credits him with a foundational role in the Jerusalem Talmud, which took shape across several generations.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "In opposition to the conservative Chanina stands Jochanan bar Napacha (born 199, died 279)."
+    },
+    {
+     "source": "burns-talmud",
+     "text": "The Palestinian Talmud was compiled across the third through fifth centuries, rather than being the work of one author.",
+     "kind": "factual-summary",
+     "locator": "Introduction; Palestinian and Babylonian corpora"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-rav-huna",
+   "tradition": "jewish",
+   "title": "Death of Rav Huna",
+   "startYear": 297,
+   "endYear": 297,
+   "dating": "approximate",
+   "place": "Sura, Babylonia",
+   "description": "He followed Rav as head of Sura.",
+   "detail": "He worked his own fields and drew his own water. The Talmud says that hundreds of students came to hear him.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "Huna was born about 212, at Dio Kart, and died in 297."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-judah-bar-ezekiel",
+   "tradition": "jewish",
+   "title": "Death of Judah bar Ezekiel",
+   "startYear": 299,
+   "endYear": 299,
+   "dating": "approximate",
+   "place": "Pumbedita, Babylonia",
+   "description": "He had founded the academy at Pumbedita.",
+   "detail": "The school lasted for more than seven hundred years. He had studied with both Rav and Samuel.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "The antithesis and complement to Huna was his younger comrade, Judah ben Ezekiel (born 220, died 299)."
+    }
+   ]
+  },
+  {
+   "id": "event:rome-bans-conversion-to-judaism",
+   "tradition": "jewish",
+   "title": "Rome punishes conversion to Judaism",
+   "startYear": 315,
+   "endYear": 315,
+   "dating": "approximate",
+   "place": "Constantinople",
+   "description": "Emperor Constantine makes the law.",
+   "detail": "It also protected Jews who became Christian from attack. Later emperors made the rules harsher.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "An imperial edict was published to the effect that the Jews were no longer to make converts, those entering, as well as those receiving newcomers into the faith being threatened with punishment (315)."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-rabbah",
+   "tradition": "jewish",
+   "title": "Death of Rabbah bar Nahmani",
+   "startYear": 330,
+   "endYear": 330,
+   "dating": "approximate",
+   "place": "Pumbedita, Babylonia",
+   "description": "His students called him one who uproots mountains.",
+   "detail": "He was accused of helping people avoid a tax and had to flee. The Talmud tells how he died alone in hiding.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "They mourned during seven days for this highly esteemed Amora (330)."
+    },
+    {
+     "source": "graetz-1893",
+     "text": "Rabba bar Nachmani (born about 270, died 330) possessed, like the family to which he belonged, certain original qualities."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-abaye",
+   "tradition": "jewish",
+   "title": "Death of Abaye",
+   "startYear": 338,
+   "endYear": 338,
+   "dating": "approximate",
+   "place": "Pumbedita, Babylonia",
+   "description": "He was an orphan raised by his uncle, Rabbah.",
+   "detail": "He often quoted his foster mother’s home cures. His arguments with Rava became a model of Talmud study.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "Abayi died in the prime of life (338"
+    }
+   ]
+  },
+  {
+   "id": "event:law-on-marriage-339",
+   "tradition": "jewish",
+   "title": "A Roman law on Jewish marriages",
+   "startYear": 339,
+   "endYear": 339,
+   "dating": "approximate",
+   "place": "Constantinople",
+   "description": "It sets the death penalty for some marriages with Christian women.",
+   "detail": "The surviving text is about women from the emperor’s weaving workshops. Another law stopped Jews from buying Christian slaves.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "Marriages between Jews and Christian women, which appear to have been of not infrequent occurrence, were punished with death under the emperor Constantius (339)."
+    }
+   ]
+  },
+  {
+   "id": "event:revolt-against-gallus",
+   "tradition": "jewish",
+   "title": "Jews in Galilee revolt against Gallus",
+   "startYear": 351,
+   "endYear": 352,
+   "dating": "approximate",
+   "place": "Sepphoris",
+   "description": "Roman soldiers put down the rising.",
+   "detail": "Ancient writers say that Sepphoris and other towns were destroyed. Digs suggest that the damage was smaller.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "The sufferings of the Jews became unbearable when Constantius sent his cousin and co-emperor Gallus to the East to operate against the ever-increasing power of the Persians (351)."
+    },
+    {
+     "source": "graetz-1893",
+     "text": "The seat of the revolt was at Sepphoris, where, under cover of the night, the Jews surprised the Roman troops stationed there, slaughtered them, and gained possession of their weapons."
+    },
+    {
+     "source": "graetz-1893",
+     "text": "Sepphoris was razed to the ground, and Tiberias, Lydda, and the other cities which had joined the rebellion were partially destroyed (352)."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-rava",
+   "tradition": "jewish",
+   "title": "Death of Rava",
+   "startYear": 352,
+   "endYear": 352,
+   "dating": "approximate",
+   "place": "Mahoza, Babylonia",
+   "description": "He taught in a rich trading town on the Tigris.",
+   "detail": "The Talmud says that Jewish law follows him in all but six of his debates with Abaye. He led the academy after Abaye died.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "After his death, the office of principal was conferred upon Raba bar Joseph bar Chama of Machuza (born 299, died 352), without any discussion, as if this was expected as a matter of course."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-rav-papa",
+   "tradition": "jewish",
+   "title": "Death of Rav Papa",
+   "startYear": 375,
+   "endYear": 375,
+   "dating": "approximate",
+   "place": "Babylonia",
+   "description": "He led a new academy for nineteen years.",
+   "detail": "The Talmud says that he brewed beer for a living. He often tried to satisfy both sides of a legal debate.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "The founder of this new academy, of which he became the principal, was Papa bar Chanan (born about 300, died 375)."
+    },
+    {
+     "source": "graetz-1893",
+     "text": "Papa remained at his post during nineteen years (355-375), and the stupor into which all minds were thrown during this period was only dissipated by his successor."
+    }
+   ]
+  },
+  {
+   "id": "event:synagogue-burned-at-callinicum",
+   "tradition": "jewish",
+   "title": "A synagogue is burned at Callinicum",
+   "startYear": 388,
+   "endYear": 388,
+   "dating": "recorded",
+   "place": "Syria",
+   "description": "Bishop Ambrose stops the emperor from having it rebuilt.",
+   "detail": "Theodosius had ordered the local bishop to pay. Ambrose told him that a Christian ruler should not help a synagogue.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "The Bishop of Callinicus, in Northern Mesopotamia, having caused a synagogue situated in that district to be burnt to the ground by monks, Theodosius ordered him to build it up again at his own expense, and punished all who had participated in the act (388)."
+    },
+    {
+     "source": "graetz-1893",
+     "text": "Hereupon Ambrosius' anger was most violently inflamed, and in the epistle which he addressed to the emperor he employed such sharp, provoking terms, that the latter was thereby led to revoke his order."
+    }
+   ]
+  },
+  {
+   "id": "event:emperor-protects-synagogues",
+   "tradition": "jewish",
+   "title": "The emperor protects synagogues",
+   "startYear": 393,
+   "endYear": 393,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "People who destroy them are to be punished.",
+   "detail": "The law said that no rule had banned Judaism. Attacks went on in many places.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "He therefore enjoined the Comes of the East to severely punish the Christian religious rioters and desecrators of synagogues (393)."
+    }
+   ]
+  },
+  {
+   "id": "event:jewish-courts-398",
+   "tradition": "jewish",
+   "title": "Rome accepts Jewish courts",
+   "startYear": 398,
+   "endYear": 398,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Two Jews may take a dispute to their own judges.",
+   "detail": "Both sides had to agree. In other matters, Jews came under Roman law.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "Another right was also preserved to the Jews by Arcadius' administration (February, 398); they were allowed to retain the privilege of submitting their lawsuits to the patriarch and other Jewish arbitrators, if both parties consented to this course, and the Roman authorities were obliged to execute these judgments, without prejudice to the fact, however, that in so far as their religion"
+    }
+   ]
+  },
+  {
+   "id": "event:gamaliel-vi-loses-honors",
+   "tradition": "jewish",
+   "title": "Rome lowers the patriarch’s rank",
+   "startYear": 415,
+   "endYear": 415,
+   "dating": "recorded",
+   "place": "Tiberias",
+   "description": "Gamaliel VI had built new synagogues.",
+   "detail": "The emperor also stopped him from judging cases that involved Christians. The office ended after his death.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "He therefore built new synagogues, exercised jurisdiction in disputes between Jews and Christians, and disregarded other similar imperial commands. In consequence of this, Theodosius deprived him of all his higher dignities, took from him his diploma of honor, and suffered him to retain only such distinctions as he had enjoyed as Patriarch (415)."
+    },
+    {
+     "source": "graetz-1893",
+     "text": "deprived him of all his higher dignities, took from him his diploma of honor, and suffered him to retain only such distinctions as he had enjoyed as Patriarch (415)"
+    }
+   ]
+  },
+  {
+   "id": "event:persia-bans-sabbath",
+   "tradition": "jewish",
+   "title": "Persia bans keeping the Sabbath",
+   "startYear": 456,
+   "endYear": 456,
+   "dating": "approximate",
+   "place": "Babylonia",
+   "description": "King Yazdegerd II limits Jewish religious life.",
+   "detail": "Christians were persecuted during his reign as well. Zoroastrianism was the religion of the Persian state.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "Jezdijird III (440-457), unlike his predecessor of the same name, instituted a religious persecution of the Jews; they were forbidden to celebrate the Sabbath (456)."
+    }
+   ]
+  },
+  {
+   "id": "event:exilarch-huna-executed",
+   "tradition": "jewish",
+   "title": "The head of Babylonia’s Jews is put to death",
+   "startYear": 469,
+   "endYear": 469,
+   "dating": "approximate",
+   "place": "Babylonia",
+   "description": "Two scholars die with Huna Mari.",
+   "detail": "The executions were part of a persecution under King Peroz. Jewish sources also report closed schools and forced conversions.",
+   "tags": [
+    "religious",
+    "death",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1893",
+     "text": "Mar-Zutra's son, Huna-Mari, Prince of the Captivity, and two teachers of the Law, Amemar bar Mar-Janka and Meshershaya bar Pacod, were thrown into prison, and afterwards executed (469-70)."
+    }
+   ]
+  },
+  {
+   "id": "event:jews-defend-arles",
+   "tradition": "jewish",
+   "title": "Jews help to defend Arles",
+   "startYear": 508,
+   "endYear": 508,
+   "dating": "recorded",
+   "place": "Arles, France",
+   "description": "The city is under siege by the Franks.",
+   "detail": "The Franks were fighting the Goths for control of southern Gaul. The city was not taken.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "They were also skilled in the use of the weapons of war, and took an active part in the battles between Clovis and Theodoric's generals before Arles (508)."
+    }
+   ]
+  },
+  {
+   "id": "event:justinian-jewish-witnesses",
+   "tradition": "jewish",
+   "title": "Justinian limits Jewish witnesses",
+   "startYear": 532,
+   "endYear": 532,
+   "dating": "approximate",
+   "place": "Constantinople",
+   "description": "Jews may not speak in court against Christians.",
+   "detail": "They could still be witnesses in cases between Jews. The law was one of several that limited the rights of religious minorities.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "It was he who promulgated the disgraceful law that Jewish witnesses were not to be allowed to testify against Christians, and that they were to be considered competent witnesses only in their own cases (532)."
+    }
+   ]
+  },
+  {
+   "id": "event:jews-defend-naples",
+   "tradition": "jewish",
+   "title": "Jews help to defend Naples",
+   "startYear": 536,
+   "endYear": 536,
+   "dating": "recorded",
+   "place": "Naples, Italy",
+   "description": "Justinian’s army captures the city.",
+   "detail": "The historian Procopius says that they supplied the city during the siege. He also says that they kept fighting at the sea wall after soldiers had entered.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The Jews alone, and two lawyers, Pastor and Asclepiadotus, who had been raised to fame through the influence of the Ostrogothic kings, opposed the surrender of the city to the Byzantine general. The Jews, who were wealthy and patriotic, offered their lives and their fortunes for the defense of the city. In order to allay the fear of scarcity of provisions, they promised to supply Naples"
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Having one night, by means of treachery, penetrated into the city, the enemy almost made themselves masters of it (536), but the Jews, with the courage of lions, still continued the struggle."
+    }
+   ]
+  },
+  {
+   "id": "event:samaritans-and-jews-revolt",
+   "tradition": "jewish",
+   "title": "Samaritans and Jews revolt in Caesarea",
+   "startYear": 556,
+   "endYear": 556,
+   "dating": "approximate",
+   "place": "Caesarea",
+   "description": "They kill the Roman governor.",
+   "detail": "Laws under Justinian had restricted the religious life of both groups. The government put down the revolt.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Eventually they killed him in his own house, and spread terror throughout the city and the surrounding country (July, 556)."
+    }
+   ]
+  },
+  {
+   "id": "event:clermont-baptisms",
+   "tradition": "jewish",
+   "title": "Jews of Clermont are forced to choose baptism",
+   "startYear": 576,
+   "endYear": 576,
+   "dating": "recorded",
+   "place": "Clermont, France",
+   "description": "It follows an attack on the community and its synagogue.",
+   "detail": "Graetz says that about five hundred people accepted baptism under threat of violence. Others left for Marseille.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The sight of blood caused the faint hearts to waver, and five hundred of the Jews besought Bishop Avitus to accord them the favor of baptism, and implored him to put an end to the massacre at once."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Such of them as remained true to their religion fled to Marseilles (576)."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-macon",
+   "tradition": "jewish",
+   "title": "The Council of Mâcon limits Jews’ rights",
+   "startYear": 581,
+   "endYear": 581,
+   "dating": "approximate",
+   "place": "Mâcon, France",
+   "description": "They may not be judges or tax collectors.",
+   "detail": "The bishops did not want Jews to hold authority over Christians. Similar rules appear in later church and royal laws.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The Council of Mâcon (581) adopted several resolutions which aimed at assigning an inferior position in society to the Jews. They were neither to officiate as judges nor to be allowed to become tax-farmers, \"lest the Christian population appear to be subjected to them.\""
+    }
+   ]
+  },
+  {
+   "id": "event:toledo-589-jews",
+   "tradition": "jewish",
+   "title": "Spain’s new Catholic rulers limit Jews",
+   "startYear": 589,
+   "endYear": 589,
+   "dating": "recorded",
+   "place": "Toledo, Spain",
+   "description": "They may not hold office or marry Christians.",
+   "detail": "King Reccared had just joined the Catholic Church. Children of mixed marriages were to be baptized.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "King Reccared, who had abjured the Arian creed at the Council of Toledo, was the first to unite with the Synod in imposing restrictions on the Jews. They were prohibited from contracting marriages with the Christians, from acquiring Christian slaves, and from holding public offices; such of their children as were born of intermarriages were to be forcibly baptized (589)."
+    }
+   ]
+  },
+  {
+   "id": "event:gregory-the-great-on-jews",
+   "tradition": "jewish",
+   "title": "Pope Gregory speaks against forced baptism",
+   "startYear": 590,
+   "endYear": 604,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "He wants Jews to be won over by kindness.",
+   "detail": "He also told bishops to pay for synagogues that they had taken. Later popes quoted his letters.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Gregory I (590-604), called the Great and the Holy, who laid the foundation of the power of Catholicism, gave utterance to the principle that the Jews should be converted only by means of gentle persuasion and not by violence. He conscientiously maintained their rights of Roman citizenship, which had been recognized by various emperors."
+    }
+   ]
+  },
+  {
+   "id": "event:banu-qaynuqa-leave-medina",
+   "tradition": "jewish",
+   "title": "The expulsion of the Banu Qaynuqa from Medina",
+   "startYear": 624,
+   "endYear": 624,
+   "dating": "approximate",
+   "place": "Medina",
+   "description": "Early Islamic accounts describe the expulsion of this Jewish community.",
+   "detail": "Accounts of the community come principally from later Islamic literature. The surviving traditions provide important evidence, but historians distinguish their narratives from independently established details.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The Jews of Kainukaa, 700 in number, were obliged to leave their possessions behind, and they set out for Palestine in a most destitute condition (February, 624)."
+    },
+    {
+     "source": "lecker-northern-arabia",
+     "text": "The surviving medieval Islamic literature contains accounts of northern Arabian Jews, but the details require critical comparison of the transmitted sources.",
+     "kind": "factual-summary",
+     "locator": "Chapter 8, summary and source limitations"
+    }
+   ]
+  },
+  {
+   "id": "event:banu-nadir-leave-medina",
+   "tradition": "jewish",
+   "title": "The expulsion of the Banu Nadir from Medina",
+   "startYear": 625,
+   "endYear": 625,
+   "dating": "approximate",
+   "place": "Medina",
+   "description": "Islamic historical accounts describe their removal to other settlements.",
+   "detail": "Later Islamic reports allege a plot against Muhammad and describe the seizure of property. These reports must be understood as transmitted accounts, rather than independent contemporary records.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "They thereupon emigrated to the number of six hundred, some of them going to their countrymen in Chaibar, and some settling in Jericho and Adraat (June-July, 625)."
+    },
+    {
+     "source": "lecker-northern-arabia",
+     "text": "The surviving medieval Islamic literature contains accounts of northern Arabian Jews, but the details require critical comparison of the transmitted sources.",
+     "kind": "factual-summary",
+     "locator": "Chapter 8, summary and source limitations"
+    }
+   ]
+  },
+  {
+   "id": "event:banu-qurayza-killed",
+   "tradition": "jewish",
+   "title": "The killing of members of the Banu Qurayza",
+   "startYear": 627,
+   "endYear": 627,
+   "dating": "approximate",
+   "place": "Medina",
+   "description": "Early Islamic narratives report executions after a conflict in Medina.",
+   "detail": "Different transmitted accounts describe a judgment against members of the Jewish community. Modern historians examine the reports critically, and some details remain disputed.",
+   "tags": [
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Here they were besieged by Mahomet and his troops for twenty-five days (February-March, 627)."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Nearly 700 Jews, amongst them the chiefs Kaab and Hujej, were ruthlessly slaughtered in the market-place, and their bodies thrown into a common grave."
+    },
+    {
+     "source": "lecker-northern-arabia",
+     "text": "The surviving medieval Islamic literature contains accounts of northern Arabian Jews, but the details require critical comparison of the transmitted sources.",
+     "kind": "factual-summary",
+     "locator": "Chapter 8, summary and source limitations"
+    },
+    {
+     "source": "gorke-schoeler-qurayza",
+     "text": "Narratives of the conflict survive through multiple transmission routes; the authors compare the versions and the evidence for the reported judgment.",
+     "kind": "factual-summary",
+     "locator": "Chapter 7, overview of transmission"
+    }
+   ]
+  },
+  {
+   "id": "event:khaybar-is-taken",
+   "tradition": "jewish",
+   "title": "Khaybar comes under Muhammad’s rule",
+   "startYear": 628,
+   "endYear": 628,
+   "dating": "approximate",
+   "place": "Khaybar, Arabia",
+   "description": "Later Islamic accounts describe an agreement with Jewish farmers.",
+   "detail": "Jewish communities lived in the oasis before the change in rule. Historical accounts describe arrangements for agricultural production, although the evidence depends heavily on transmitted literary traditions.",
+   "tags": [
+    "military & conflict",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The war, in which Mahomet employed 14,000 warriors, lasted almost two months (Spring 628)."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "The war against Chaibar assumed the same character as that which was waged against the other Jewish tribes."
+    },
+    {
+     "source": "lecker-northern-arabia",
+     "text": "The surviving medieval Islamic literature contains accounts of northern Arabian Jews, but the details require critical comparison of the transmitted sources.",
+     "kind": "factual-summary",
+     "locator": "Chapter 8, summary and source limitations"
+    }
+   ]
+  },
+  {
+   "id": "event:heraclius-bans-jews-from-jerusalem",
+   "tradition": "jewish",
+   "title": "Heraclius bans Jews from Jerusalem",
+   "startYear": 628,
+   "endYear": 628,
+   "dating": "approximate",
+   "place": "Jerusalem",
+   "description": "He has taken the city back from Persia.",
+   "detail": "The ban followed the war between Rome and Persia. Jews were able to live in the city again after the Muslim conquest.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Heraclius seized upon this occasion to renew the edicts of Hadrian and Constantine, by which the Jews were forbidden to enter Jerusalem or its precincts (628)."
+    }
+   ]
+  },
+  {
+   "id": "event:dagobert-orders-baptism",
+   "tradition": "jewish",
+   "title": "King Dagobert orders Jews to be baptized",
+   "startYear": 629,
+   "endYear": 629,
+   "dating": "approximate",
+   "place": "France",
+   "description": "Those who refuse are to leave or die.",
+   "detail": "The report comes from old chronicles. Historians are not sure how far the order was carried out.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "He therefore issued a decree, wherein he declared that the entire Jewish population of the Frankish empire must either embrace Christianity before a certain day, or be treated as enemies and be put to death (about 629)."
+    }
+   ]
+  },
+  {
+   "id": "event:fourth-council-of-toledo",
+   "tradition": "jewish",
+   "title": "A council in Toledo speaks against forced baptism",
+   "startYear": 633,
+   "endYear": 633,
+   "dating": "recorded",
+   "place": "Toledo, Spain",
+   "description": "But people already baptized may not go back.",
+   "detail": "Isidore of Seville led the meeting. The council also limited the rights of converts and their families.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Once again, at the Council of Toledo (633), the Jews became the object of synodal attention. At the head of this council stood Isidore, archbishop of Hispalis (Seville), a well-informed and equitable prelate, but infected with the prejudices of his time. The synod proclaimed the principle that the Jews ought not to be made to embrace Christianity by violence and threats of punishment;"
+    }
+   ]
+  },
+  {
+   "id": "event:toledo-converts-oath",
+   "tradition": "jewish",
+   "title": "Toledo’s converts sign an oath",
+   "startYear": 654,
+   "endYear": 654,
+   "dating": "recorded",
+   "place": "Toledo, Spain",
+   "description": "They promise to give up every Jewish custom.",
+   "detail": "Many of them or their parents had been baptized by force. The oath accepted severe penalties for anyone who broke it.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "On February 18th, 654, the Jews of the capital Toletum (Toledo) signed a confession of the purport that they had already promised, it was true, under king Chintila, to remain steadfast to the Catholic faith, but that their unbelief and the erroneous opinions which they had inherited from their fathers had prevented them from acknowledging Christ as their Master."
+    }
+   ]
+  },
+  {
+   "id": "event:erwig-laws-against-jews",
+   "tradition": "jewish",
+   "title": "King Erwig makes new laws against Jews",
+   "startYear": 681,
+   "endYear": 681,
+   "dating": "recorded",
+   "place": "Toledo, Spain",
+   "description": "Keeping Jewish customs becomes a crime.",
+   "detail": "The laws were read aloud to the Jews of the city. They restricted worship, festivals and travel.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Two days after the prorogation of this council, the Jews, both those that had remained true to their religion and those that had been converted, were called together, the laws were read to them and their rigid observance strictly enjoined (January 25th, 681)."
+    }
+   ]
+  },
+  {
+   "id": "event:visigoths-enslave-jews",
+   "tradition": "jewish",
+   "title": "Spain’s king orders Jews into slavery",
+   "startYear": 694,
+   "endYear": 694,
+   "dating": "recorded",
+   "place": "Toledo, Spain",
+   "description": "They are accused of a plot against the kingdom.",
+   "detail": "A church council approved the order. Historians are unsure how far it was carried out.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "They entered into an alliance with their more fortunate brethren in Africa, with the intention of overthrowing the Visigothic empire, and were probably aided by the boldly-advancing Mahometans and the malcontent nobles of the country (694)."
+    }
+   ]
+  },
+  {
+   "id": "event:spain-muslim-conquest-jews",
+   "tradition": "jewish",
+   "title": "Muslim rule changes the legal position of Iberian Jews",
+   "startYear": 711,
+   "endYear": 711,
+   "dating": "recorded",
+   "place": "Spain",
+   "description": "The Visigothic kingdom falls and its anti-Jewish laws cease to govern conquered areas.",
+   "detail": "Under Muslim rule, Jewish and Christian communities could generally maintain their religions while subject to special taxation and legal restrictions. The historical sources for the conquest are mostly later accounts.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "After the battle of Xeres (July, 711), and the death of Roderic, the last of the Visigothic kings, the victorious Arabs pushed onward, and were everywhere supported by the Jews."
+    },
+    {
+     "source": "cambridge-medieval-spain",
+     "text": "The conquest ended Visigothic rule in much of Iberia, and non-Muslims under the new rulers retained religious practice subject to tax and legal restrictions.",
+     "kind": "factual-summary",
+     "locator": "Chapter on medieval diversity; origins of Muslim Iberia"
+    }
+   ]
+  },
+  {
+   "id": "event:serene-messiah",
+   "tradition": "jewish",
+   "title": "Serene leads a messianic movement",
+   "startYear": 720,
+   "endYear": 720,
+   "dating": "approximate",
+   "place": "Syria",
+   "description": "He gains Jewish followers in Syria.",
+   "detail": "He promised to lead them back to their land and dropped some rabbinic laws. The caliph had him arrested.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The leader of this movement was a Syrian, Serene (Serenus) by name, who called himself the Messiah (about 720). He promised the Jews to put them into possession of the Holy Land, having first, of course, expelled the Mahometans."
+    }
+   ]
+  },
+  {
+   "id": "event:leo-iii-orders-baptism",
+   "tradition": "jewish",
+   "title": "Emperor Leo III orders Jews to be baptized",
+   "startYear": 723,
+   "endYear": 723,
+   "dating": "approximate",
+   "place": "Constantinople",
+   "description": "The order covers the whole Byzantine Empire.",
+   "detail": "Graetz says that some left the empire and others kept their faith in secret. The order also covered a Christian group called the Montanists.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "He issued a decree commanding all the Jews of the Byzantine empire and the remnant of the Montanists in Asia Minor to embrace the Christianity of the Greek Church, under pain of severe punishment (723)."
+    }
+   ]
+  },
+  {
+   "id": "event:benjamin-of-nahavand",
+   "tradition": "jewish",
+   "title": "Benjamin of Nahavand shapes the Karaites",
+   "startYear": 800,
+   "endYear": 820,
+   "dating": "approximate",
+   "place": "Nahavand, Persia",
+   "description": "He writes a law book in Hebrew.",
+   "detail": "Karaites follow the Bible and do not accept the Talmud as law. He is among the earliest Karaite writers whose work survives.",
+   "tags": [
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "A contemporary Karaite, Benjamin ben Moses of Nahavend (about 800-820), spread the Mutazilist philosophy among the Karaites."
+    }
+   ]
+  },
+  {
+   "id": "event:louis-the-pious-protects-jews",
+   "tradition": "jewish",
+   "title": "Louis the Pious protects the Jews of Lyon",
+   "startYear": 828,
+   "endYear": 828,
+   "dating": "approximate",
+   "place": "Lyon, France",
+   "description": "Bishop Agobard has preached against them.",
+   "detail": "The emperor’s officials defended the rights of Jewish residents. Agobard wrote several letters against this policy.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Another letter was sent to the governor of the Lyons district, bidding him render the Jews all assistance (828)."
+    }
+   ]
+  },
+  {
+   "id": "event:caliph-mutawakkil-dress-rules",
+   "tradition": "jewish",
+   "title": "A caliph makes Jews and Christians wear yellow",
+   "startYear": 849,
+   "endYear": 856,
+   "dating": "approximate",
+   "place": "Iraq",
+   "description": "Al-Mutawakkil brings back old limits on them.",
+   "detail": "Similar limits had existed under earlier rulers. How strictly they were applied changed over time.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The Caliph Al-Mutavakkil, Al-Mamun's third successor, renewed the laws of Omar against the Jews, Christians, and Magi, and compelled them to wear a characteristic dress, a yellow scarf over their dress, and a thick cord instead of a girdle."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "He, moreover, changed the synagogues and churches into mosques, and forbade the Mahometans to teach Jews and Christians, or to admit them to offices (849-856)"
+    }
+   ]
+  },
+  {
+   "id": "event:louis-ii-orders-jews-out-of-italy",
+   "tradition": "jewish",
+   "title": "Louis II orders Jews to leave Italy",
+   "startYear": 855,
+   "endYear": 855,
+   "dating": "recorded",
+   "place": "Italy",
+   "description": "The order was probably never carried out.",
+   "detail": "He ruled only the north and center. Jewish life went on in Rome, Lucca and the south.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The great grandson of Louis the Pious, Louis II, son of Lothaire, was so influenced by the clergy, that as soon as he had the government of Italy in his own hands (855), he decreed that all the Italian Jews should quit the land where their ancestors had lived long before the arrival of the Germans and Longobards."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-isaac-israeli",
+   "tradition": "jewish",
+   "title": "Death of Isaac Israeli",
+   "startYear": 940,
+   "endYear": 940,
+   "dating": "approximate",
+   "place": "Kairouan, Tunisia",
+   "description": "He was a doctor and thinker from Egypt.",
+   "detail": "His books on fevers and food were used in Europe for centuries. They were translated into Hebrew and Latin.",
+   "tags": [
+    "science & tech",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Famous amongst these was Isaac ben Suleiman Israeli (845-940). He was a physician, philosopher, and Hebrew philologist. He was an Egyptian, and was called to Kairuan about the year 904 as physician to the last Aghlabite prince, Ziadeth-Allah."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "When Isaac Israeli died, about 940, his example had made a place in the Rabbanite studies for the scientific method that shaped the activity of succeeding generations."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-saadia",
+   "tradition": "jewish",
+   "title": "Death of Saadia Gaon",
+   "startYear": 942,
+   "endYear": 942,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "His Arabic Bible is still read by Jews from Yemen.",
+   "detail": "He wrote on law, grammar, prayer and belief. The academy at Sura closed soon after.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "With Saadiah's death (942), darkness settled upon the academy of Sora."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Saadiah (Arabic, Said) ben Joseph, from the town Fayum in Upper Egypt (892-942), was the founder of scientific Judaism amongst the Rabbanites, and the creator of religious philosophy in the Middle Ages."
+    }
+   ]
+  },
+  {
+   "id": "event:donnolo-writes",
+   "tradition": "jewish",
+   "title": "Shabbetai Donnolo writes on medicine and the stars",
+   "startYear": 946,
+   "endYear": 946,
+   "dating": "approximate",
+   "place": "Italy",
+   "description": "He is an early Hebrew writer on science in Europe.",
+   "detail": "Raiders had captured him as a boy of twelve. He became a doctor and also wrote on astronomy.",
+   "tags": [
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Sabbataï Donnolo (913-970) of Oria was taken prisoner when the Mahometans of the Fatimide kingdom pressed forward across the straits of Sicily, invaded Apulia and Calabria, plundered the town of Oria, and either murdered the inhabitants or took them away as captives (9th of Tammuz--4th July, 925)."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "He embodied the result of his researches in a work published in 946."
+    }
+   ]
+  },
+  {
+   "id": "event:khazar-capital-falls",
+   "tradition": "jewish",
+   "title": "The Khazar capital falls",
+   "startYear": 969,
+   "endYear": 969,
+   "dating": "approximate",
+   "place": "Itil, on the Volga",
+   "description": "Prince Sviatoslav of Kiev destroys the city.",
+   "detail": "Medieval sources connect the Khazar ruling elite with Judaism, although the history and extent of conversion remain debated. The kingdom declined following conflict with the Rus.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The conqueror grew more powerful, and, a few years later, in 969, the same Sviatislav took the capital, Itil (Atel), and also captured Semender, the second town of the Chazars."
+    }
+   ]
+  },
+  {
+   "id": "event:menahem-ben-saruq",
+   "tradition": "jewish",
+   "title": "Death of Menahem ben Saruq",
+   "startYear": 970,
+   "endYear": 970,
+   "dating": "approximate",
+   "place": "Spain",
+   "description": "He wrote an influential early dictionary of biblical Hebrew.",
+   "detail": "He also wrote Hasdai ibn Shaprut’s letter to the Khazar king. Rashi often used his book.",
+   "tags": [
+    "cultural & social",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "As far as can be gathered from existing sources, Menachem ben Saruk, of Tortosa (born 910, died 970), was in needy circumstances from his earliest years; at any rate, his patrimony was too small to maintain him."
+    }
+   ]
+  },
+  {
+   "id": "event:kalonymos-helps-otto",
+   "tradition": "jewish",
+   "title": "A Jew helps Emperor Otto II to escape",
+   "startYear": 982,
+   "endYear": 982,
+   "dating": "recorded",
+   "place": "Italy",
+   "description": "Kalonymos risks his life after a lost battle.",
+   "detail": "A German bishop named Thietmar recorded the story. The Kalonymos family later led the Jews of the Rhineland.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "In the retinue of this emperor was an Italian Jew, Kalonymos, who was greatly attached to him, and on one occasion assisted him at the risk of his own life (982)."
+    }
+   ]
+  },
+  {
+   "id": "event:jacob-ibn-jau",
+   "tradition": "jewish",
+   "title": "A silk maker leads the Jews of Muslim Spain",
+   "startYear": 985,
+   "endYear": 985,
+   "dating": "recorded",
+   "place": "Cordoba, Spain",
+   "description": "The ruler al-Mansur gives Jacob ibn Jau the post.",
+   "detail": "He could choose judges and set taxes. He was later removed and jailed for a time.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "In 985, Almansur appointed the elder brother Jacob as prince and chief judge of the various Jewish communities in the kingdom of the Andalusian Caliphate on both sides of the strait, from Segelmessa in Africa as far as the Douro. He had the sole right to appoint judges and rabbis in the communities, and to determine the taxes for state purposes and for communal wants."
+    }
+   ]
+  },
+  {
+   "id": "event:al-hakim-rules-against-jews",
+   "tradition": "jewish",
+   "title": "Al-Hakim restricts Christians and Jews",
+   "startYear": 1008,
+   "endYear": 1008,
+   "dating": "approximate",
+   "place": "Egypt",
+   "description": "The caliph orders special dress and later destroys churches and synagogues.",
+   "detail": "The measures applied to several religious communities. Al-Hakim eased them near the end of his reign.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "In addition, they were to be distinguished from the believers by their external appearance, as ordained by Omar. Those who transgressed were to be punished by exile, and by the loss of all their possessions (1008)."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "He afterwards ordered the churches and synagogues to be destroyed, and drove both Jews and Christians out of his kingdom (1014)."
+    }
+   ]
+  },
+  {
+   "id": "event:jews-expelled-from-mainz",
+   "tradition": "jewish",
+   "title": "Jews are expelled from Mainz",
+   "startYear": 1012,
+   "endYear": 1012,
+   "dating": "recorded",
+   "place": "Mainz, Germany",
+   "description": "King Henry II gives the order.",
+   "detail": "They were allowed back soon afterwards. The poet Simeon bar Isaac wrote prayers that mourn those years.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Some years later (1012), the emperor decreed that the Jews should be expelled from Mayence, as a punishment for their refusal to be baptized."
+    }
+   ]
+  },
+  {
+   "id": "event:jews-flee-cordoba",
+   "tradition": "jewish",
+   "title": "Berber troops sack Cordoba",
+   "startYear": 1013,
+   "endYear": 1013,
+   "dating": "recorded",
+   "place": "Cordoba, Spain",
+   "description": "Many Jewish families leave the city.",
+   "detail": "They took their learning to Granada, Toledo and Zaragoza. Samuel ha-Nagid went to Málaga.",
+   "tags": [
+    "military & conflict",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The Barbary chieftain, Suleiman, having defeated the Arabs and the Sclavonian body-guard of the Caliphs in battle, destroyed the beautiful buildings of the capital with African fury, permitted the women to be violated, and reduced the richest families to beggary (April, 1013). The noble Jewish families emigrated to Granada, Toledo, and even to Saragossa, to escape this persecution."
+    }
+   ]
+  },
+  {
+   "id": "event:last-great-gaon-killed",
+   "tradition": "jewish",
+   "title": "The last head of Pumbedita is jailed",
+   "startYear": 1040,
+   "endYear": 1040,
+   "dating": "approximate",
+   "place": "Baghdad",
+   "description": "Hezekiah led both the academy and the exiles.",
+   "detail": "Hezekiah led the academy and served as exilarch. Later accounts describe his imprisonment and death, while the chronology and circumstances are uncertain.",
+   "tags": [
+    "religious",
+    "death",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The great Sultan may have made use of the just or unjust complaint against Chiskiya for his own profit. The last Gaon was imprisoned, tortured probably, that he might discover his treasures, robbed of all his property, and then executed (1040). Thus the Gaonate came to an end through the oppression of the weak Caliphate."
+    }
+   ]
+  },
+  {
+   "id": "event:birth-of-rashi",
+   "tradition": "jewish",
+   "title": "Birth of Rashi",
+   "startYear": 1040,
+   "endYear": 1040,
+   "dating": "recorded",
+   "place": "Troyes, France",
+   "description": "His name was Solomon ben Isaac.",
+   "detail": "He studied in the Rhineland and came home to teach. His commentary is printed beside the text in standard editions of the Talmud.",
+   "tags": [
+    "religious",
+    "birth"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Solomon Yizchaki, known under the name of Rashi, was born in 1040 (died in 1105), at Troyes, in Champagne, in the year in which the last Gaon suffered martyrdom, as if to intimate that the new spirit infused by Rashi would fully compensate for the downfall of the old institution."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-ibn-janah",
+   "tradition": "jewish",
+   "title": "Death of Jonah ibn Janah",
+   "startYear": 1050,
+   "endYear": 1050,
+   "dating": "approximate",
+   "place": "Zaragoza, Spain",
+   "description": "He was a major scholar of Hebrew grammar.",
+   "detail": "He wrote a grammar and a dictionary in Arabic. He worked as a doctor.",
+   "tags": [
+    "cultural & social",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Jonah Marinus (in Arabic, Abulvalid Mervan Ibn-Janach, born about 995, died 1050), was educated in Cordova, where after the death of Chasdaï all hearts were filled with enthusiasm for knowledge and a devoted love for the holy language."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-alfasi",
+   "tradition": "jewish",
+   "title": "Death of Isaac Alfasi",
+   "startYear": 1103,
+   "endYear": 1103,
+   "dating": "recorded",
+   "place": "Lucena, Spain",
+   "description": "He wrote a short guide to the law in the Talmud.",
+   "detail": "He left Morocco when he was in his seventies. Students still read his book beside the Talmud.",
+   "tags": [
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "They were Isaac Alfassi (died 1103)"
+    }
+   ]
+  }
+ ]
+}

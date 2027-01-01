@@ -1,6 +1,7 @@
 "use client";
 
 import { WritingScopeNotice } from "@/app/components/writing-scope-notice";
+import { EntryTags } from "@/app/components/entry-tags";
 import { EditorFooter, EditorToolbar, editorCardClass, editorTitleClass } from "@/app/components/editor-chrome";
 import { EditorContent, useEditor, useEditorState } from "@tiptap/react";
 import { ParagraphDirection } from "@/app/components/paragraph-direction";
@@ -23,6 +24,9 @@ import { numberedArticleEditorDocument } from "@/lib/manuscript-footnotes";
 import { FootnoteReference,replaceFootnoteDocument } from "@/app/components/manuscript-footnote-node";
 import { footnotePlainText } from "@/lib/footnote-format";
 import { CitationInsert, type ProjectSources } from "@/app/components/citation-insert";
+import { ArticleReferenceNode } from "@/app/components/article-reference-node";
+import { ArticleReferencePicker } from "../article-reference-picker";
+import type { findCommentaryArticles } from "../article-reference-actions";
 import { ManuscriptFootnoteControls } from "@/app/components/manuscript-footnote-controls";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import {commentaryDraftStorage} from "@/lib/commentary-draft";
@@ -36,10 +40,11 @@ const StyledNumbers = OrderedList.extend({
     } };
   },
 });
-const extensions = [StarterKit.configure({document:false, heading:{ levels:[2,3] }, orderedList:false, blockquote:false, code:false, codeBlock:false, link:false, strike:false, horizontalRule:false}), StyledNumbers, FootnoteReference, ArticleTables, ParagraphDirection];
-type Result = { error?: string; href?: string };
+const extensions = [StarterKit.configure({document:false, heading:{ levels:[2,3] }, orderedList:false, blockquote:false, code:false, codeBlock:false, link:false, strike:false, horizontalRule:false}), StyledNumbers, FootnoteReference, ArticleReferenceNode, ArticleTables, ParagraphDirection];
+type Result = { error?: string; href?: string; /** Saved, except for this. */ warning?: string };
+export type SearchArticles = (query: string) => ReturnType<typeof findCommentaryArticles>;
 
-export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGACY_ARTICLE_LIMIT, savedCount=0, revision, draftScope, sources, cancelHref, save, onCancel, onSaved }: { title: string; hideTitle?: boolean; document?: IntroNode;planLimit?:number;savedCount?:number;revision?:string;sources?:ProjectSources;draftScope?:ArticleDraftScope;cancelHref?:string; save: (d:FormData)=>Promise<Result>; onCancel?:()=>void; onSaved?:()=>void }) {
+export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGACY_ARTICLE_LIMIT, savedCount=0, revision, entry, draftScope, sources, searchArticles, cancelHref, save, onCancel, onSaved }: { title: string; hideTitle?: boolean; document?: IntroNode;planLimit?:number;savedCount?:number;revision?:string;/** The saved article. A new one has none. */entry?:number;sources?:ProjectSources;searchArticles?:SearchArticles;draftScope?:ArticleDraftScope;cancelHref?:string; save: (d:FormData)=>Promise<Result>; onCancel?:()=>void; onSaved?:()=>void }) {
   const router = useRouter();
   const label = useId();
   const [pending, transition] = useTransition();
@@ -49,10 +54,12 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
   const [localScope]=useState(draftScope);
   const [draftReady,setDraftReady]=useState(!localScope),[recovered,setRecovered]=useState<ArticleDraft|null>(null),[showOlder,setShowOlder]=useState(false);
   const [draftUnavailable,setDraftUnavailable]=useState(false),[mayHaveSaved,setMayHaveSaved]=useState(false);
+  const referenceSelection=useRef<{from:number;to:number}|null>(null);
   const closed=useRef(false),submitting=useRef(false),recovery=useRef<HTMLDivElement>(null);
   const {confirm,confirmationDialog}=useActionConfirmation();
   const [draftTitle,setDraftTitle]=useState(title);
   const [draftHideTitle,setDraftHideTitle]=useState(hideTitle);
+  const [tags,setTags]=useState<string[]|null>(null);
   const [baselineProse,setBaselineProse]=useState<ProseMirrorNode|null>(null);
   const [initialDocument] = useState(() => document ? numberedArticleEditorDocument(document) : undefined);
   const editor = useEditor({extensions, immediatelyRender:false, content:initialDocument,
@@ -63,7 +70,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
   const prose = useEditorState({ editor, selector: ({ editor }) => editor?.state.doc });
   // Compare normalized editor nodes, so initial document hydration and selection changes
   // do not mark the article dirty. Formatting and footnotes are part of the document.
-  const dirty=draftTitle!==baseTitle||draftHideTitle!==baseHideTitle||Boolean(editor&&(!baselineProse||!(prose??editor.state.doc).eq(baselineProse)));
+  const dirty=tags!==null||draftTitle!==baseTitle||draftHideTitle!==baseHideTitle||Boolean(editor&&(!baselineProse||!(prose??editor.state.doc).eq(baselineProse)));
   const blocked=!draftReady||Boolean(recovered);
   useEffect(()=>{
     if(!localScope)return;
@@ -75,11 +82,11 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
   const persistDraft=useCallback((feedback:boolean,possiblySubmitted=mayHaveSaved)=>{
     if(!localScope||!draftReady||recovered||!editor||editor.isDestroyed||!baselineProse||closed.current||submitting.current)return;
     const storage=commentaryDraftStorage();
-    const changed=draftTitle!==baseTitle||draftHideTitle!==baseHideTitle||!editor.state.doc.eq(baselineProse);
+    const changed=tags!==null||draftTitle!==baseTitle||draftHideTitle!==baseHideTitle||!editor.state.doc.eq(baselineProse);
     if(!changed){if(storage)discardArticleDraft(storage,localScope);if(feedback)setDraftUnavailable(false);return;}
-    const kept=storage?keepArticleDraft(storage,localScope,{baseline:baseRevision,title:draftTitle,hideTitle:draftHideTitle,document:editor.getJSON() as IntroNode,...(localScope.entryId===null&&possiblySubmitted?{possiblySubmitted:true}:{})}):false;
+    const kept=storage?keepArticleDraft(storage,localScope,{baseline:baseRevision,title:draftTitle,hideTitle:draftHideTitle,document:editor.getJSON() as IntroNode,...(tags?{tags}:{}),...(localScope.entryId===null&&possiblySubmitted?{possiblySubmitted:true}:{})}):false;
     if(feedback)setDraftUnavailable(!kept);
-  },[localScope,draftReady,recovered,editor,baselineProse,draftTitle,draftHideTitle,baseTitle,baseHideTitle,baseRevision,mayHaveSaved]);
+  },[localScope,draftReady,recovered,editor,baselineProse,draftTitle,draftHideTitle,tags,baseTitle,baseHideTitle,baseRevision,mayHaveSaved]);
   const persistRef=useRef(persistDraft);
   useLayoutEffect(()=>{persistRef.current=persistDraft;},[persistDraft]);
   useLayoutEffect(()=>{
@@ -97,7 +104,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
     if(!recovered||!editor||recovered.baseline!==baseRevision)return;
     const restored=editor.chain().command(({tr})=>{tr.setMeta(replaceFootnoteDocument,true);return true;}).setContent(numberedArticleEditorDocument(recovered.document)).run();
     if(!restored){setError("The draft could not be restored. It remains available for review.");return;}
-    setDraftTitle(recovered.title);setDraftHideTitle(recovered.hideTitle);setMayHaveSaved(recovered.possiblySubmitted===true);setRecovered(null);setShowOlder(false);setError("");
+    setDraftTitle(recovered.title);setDraftHideTitle(recovered.hideTitle);setTags(recovered.tags??null);setMayHaveSaved(recovered.possiblySubmitted===true);setRecovered(null);setShowOlder(false);setError("");
     requestAnimationFrame(()=>{if(!editor.isDestroyed)editor.commands.focus();});
   }
   async function cancelEditor(trigger:HTMLButtonElement){
@@ -132,13 +139,13 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
       e.currentTarget.querySelector<HTMLInputElement>('input[name="title"]')?.focus();
       return;
     }
-    data.set("document",JSON.stringify(editor.getJSON())); setError("");
+    data.set("document",JSON.stringify(editor.getJSON()));if(tags)data.set("tags",JSON.stringify(tags)); setError("");
     const newAttempt=localScope?.entryId===null;
     persistDraft(true,newAttempt||mayHaveSaved);if(newAttempt)setMayHaveSaved(true);submitting.current=true;
     transition(async()=>{
       try {
         const result = await save(data);
-        if (result.href) { closed.current=true;const storage=commentaryDraftStorage();if(localScope&&storage)discardArticleDraft(storage,localScope);showActionToast("Article saved."); router.push(result.href); router.refresh(); if(onSaved)onSaved();else onCancel?.(); }
+        if (result.href) { closed.current=true;const storage=commentaryDraftStorage();if(localScope&&storage)discardArticleDraft(storage,localScope);if(result.warning)showActionToast(result.warning,"error");else showActionToast("Article saved."); router.push(result.href); router.refresh(); if(onSaved)onSaved();else onCancel?.(); }
         else {
           const message=result.error??"The article could not be saved.";
           if(newAttempt&&result.error&&!message.startsWith("The article could not be saved"))setMayHaveSaved(false);
@@ -167,6 +174,9 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
         {editor&&<ArticleTableMenu editor={editor} disabled={pending}/>}
         {button}
         {editor&&sources&&<CitationInsert editor={editor} sources={sources}/>}
+        {editor&&searchArticles&&<ArticleReferencePicker search={searchArticles}
+          prepare={()=>{const {from,to}=editor.state.selection;referenceSelection.current={from,to};}}
+          insert={reference=>{editor.chain().focus().insertContentAt(referenceSelection.current??editor.state.selection,[{type:"articleReference",attrs:reference},{type:"text",text:" "}]).run();}}/>}
       </EditorToolbar>
       <EditorContent editor={editor} className="min-w-0 w-full max-w-full"/>
       {list&&<div className="px-3 pb-3">{list}</div>}
@@ -182,6 +192,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
             <input type="checkbox" name="hideTitle" checked={draftHideTitle} onChange={event=>setDraftHideTitle(event.target.checked)} className="size-5" />
             Hide title in PDF
           </label>
+          {optionsOpen&&<div className="max-w-xl pb-2"><EntryTags kind="article" entry={entry??null} value={tags} onChange={setTags}/></div>}
         </div>
       </div>
     </div>

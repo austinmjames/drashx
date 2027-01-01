@@ -179,6 +179,14 @@ function alignEnglish(osis: string, english: Map<string, string>) {
     english.set("13.13", grace);
     english.delete("13.14");
   }
+  // WEB follows another order than SBLGNT in these two places. Each English verse goes beside the Greek it translates.
+  for (const [book, first, second, sign] of [["Matt", "23.13", "23.14", "widows’ houses"], ["Phil", "1.16", "1.17", "selfish ambition"]] as const) {
+    if (osis !== book) continue;
+    const here = english.get(first), next = english.get(second);
+    if (!here?.includes(sign) || !next) throw new Error(`WEB ${book} ${first} is not in the expected order`);
+    english.set(first, next);
+    english.set(second, here);
+  }
   if (osis === "Rev") {
     const full = english.get("13.1");
     const marker = "sand of the sea.";

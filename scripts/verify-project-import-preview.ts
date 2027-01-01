@@ -28,4 +28,10 @@ assert.equal(planProjectImport(t,{...snapshot,translations:[{...translations[0],
 assert.equal(planProjectImport(t,{...snapshot,translations:[{...translations[0],body:"new"}]}).rows[0].status,"duplicate");
 assert.equal(planProjectImport(preview("translation","Gen,1,1,new,en,a\nGen,1,9,absent,en,b"),snapshot).rows[0].selected,false);
 assert.equal(planProjectImport(t,{...snapshot,translations:[translations[0],translations[0]]}).ready,0);
+// A corrected file keeps its source IDs, and only the author's own edit of that same verse can be replaced.
+const known=(verseId:number,kind:ProjectImportKind="translation")=>({...snapshot,translations,sourceHistory:[{sourceId:"a",verseId,kind,fingerprint:"earlier wording"}]});
+const corrected=planProjectImport(t,known(1)).rows[0];assert.equal(corrected.status,"translation_conflict");assert.equal(corrected.replacementAvailable,true);assert.equal(corrected.selected,false);
+assert.equal(planProjectImport(t,known(2)).rows[0].status,"source_conflict");assert.equal(planProjectImport(t,known(1,"commentary")).rows[0].status,"source_conflict");
+assert.equal(planProjectImport(t,{...known(1),translations:[]}).rows[0].status,"source_conflict");
+assert.equal(planProjectImport(t,{...known(1),translations:[{...translations[0],updatedBy:"colleague"}]}).rows[0].status,"source_conflict");
 console.log("Project import conflict preview and conservative defaults passed.");

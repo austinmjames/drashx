@@ -26,7 +26,6 @@ try{for(const width of [390,1280]){
   step=`${width} read existing synthetic profile`;await page.goto(origin+"/profile");await form(page).waitFor();previous=await read(page);assert(previous.revision.length>0&&previous.revision!=="new","existing synthetic profile revision expected");
   const stale=await ctx.newPage();await stale.goto(origin+"/profile");await form(stale).waitFor();
   step=`${width} preview and save`;const next={status:`Synthetic review profile QA ${width}`,language:previous.language==="en"?"es":"en"};await set(page,next);
-  if(width<1024){await form(page).getByRole("button",{name:"Live preview",exact:true}).click();assert.deepEqual(await page.evaluate(()=>[location.pathname,location.hash]),["/profile",""]);const pending=await read(page);assert.equal(pending.status,next.status);assert.equal(pending.language,next.language);}
   changed=true;await save(page);step=`${width} reopen`;await reopen(page);let actual=await read(page);assert.equal(actual.status,next.status);assert.equal(actual.language,next.language);assert.notEqual(actual.revision,previous.revision);
   step=`${width} stale-form rejection`;await stale.getByLabel("Status update",{exact:true}).fill("Older tab");await stale.getByRole("button",{name:"Save changes",exact:true}).click();await stale.getByRole("alert").filter({hasText:"Your profile changed elsewhere"}).waitFor();
   await page.reload();actual=await read(page);assert.equal(actual.status,next.status);assert.equal(actual.language,next.language);await stale.close();

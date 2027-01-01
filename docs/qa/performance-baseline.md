@@ -80,3 +80,55 @@ Taps, 3 runs each, median. "Next paint" is a lab stand-in for INP (target 200 ms
 - **Fixed:** at 1280 px the selected verse now paints before its commentary panel is built (7 runs). The panel itself appears about 0.1 s later than before.
 - **Still over target:** selecting a verse on a phone. Opening the full-screen sheet restyles the whole chapter, about 2,300 elements, more than once. Splitting the work or locking the reader first did not help, so neither was kept.
 - **Not measured:** field data, the finished PDF, and real phones.
+
+## Whole-site baseline, December 31, 2026
+
+Local production build of main `23d324cf`, real fonts, made-up account and database on the same machine, 2 runs per cell at 390 and 1280 px, light theme, 150 ms latency, 1.6 Mbps, 4x CPU. These are lab numbers, not field data. Targets: LCP under 2,500 ms, CLS under 0.1, next paint under 200 ms.
+
+| Page | Worst first load ms | Worst repeat load ms | Worst CLS | JS KB |
+|---|---|---|---|---|
+| **/research/maps** | **3708** | 1582 | 0.000 | 348 |
+| /projects/[slug]/commentary/genesis/1 | 2056 | 1144 | 0.000 | 411-443 |
+| /read/matthew/1 | 1834 | 816 | 0.086 | 346 |
+| /read/genesis/1 | 1798 | 840 | 0.000 | 346 |
+| /research/timeline | 1520 | 1144 | 0.000 | 348 |
+| /projects/[slug] | 1164 | 1012 | 0.000 | 312 |
+| /profile | 1064 | 1048 | 0.000 | 294 |
+| / | 986 | 734 | 0.000 | 283 |
+| /login, /register | 978 | 690 | 0.000 | 282-285 |
+| /features, /pricing, /changelog, /browse, /research/resources, /research/family-tree | 890 | 694 | 0.000 | 277-283 |
+| /review, /export, /settings, /articles, /projects, /messages | 888 | 994 | 0.000 | 280-316 |
+
+No cell scrolled sideways or logged an error. The maps page is fixed separately in AUS-370: 1.3 s after the change.
+
+| Tap in the commentary editor (median of 3) | Next paint, 390 px | Next paint, 1280 px |
+|---|---|---|
+| Open project switcher | 152 | 200 |
+| Open chapter picker | 152 | 72 |
+| Open reader options | **272** | 128 |
+| Select a verse | **528** | 128 |
+| Go to Articles | 64 | 128 |
+
+"Go to Review" was not measured: the script no longer finds that link.
+
+### Database requests for one signed-in page (repeat visit, 1280 px)
+
+Every link fetched ahead of time goes through the sign-in and agreement checks, which read the database four times each. Links people rarely follow (the DX logo when signed in, share links, published works, credits, export, find and replace, import) are no longer fetched ahead.
+
+| Page | Before | After |
+|---|---|---|
+| /projects/[slug] | 74 | 42 |
+| /profile | 79 | 47 |
+| /projects | 56 | 48 |
+| /projects/[slug]/commentary/genesis/1 | 63 | 55 |
+| /browse | 51 | 43 |
+| /settings | 36 | 28 |
+| /review | 36 | 24 |
+
+### Next, by size of gain
+
+1. Selecting a verse on a phone (#446): 528 ms to the first response.
+2. Done in #452: the agreement check read the full legal documents (about 7 KB) on every page. Each server now remembers them for a minute.
+3. `my_notifications` takes about 300 ms and is the slowest query on Review.
+4. Matthew 1 shifts by 0.086 at 1280 px, close to the 0.1 limit.
+5. Done: the editor's writing tools (about 139 KB) now load at the first tap or key, not with the page.

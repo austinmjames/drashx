@@ -1,4 +1,5 @@
 "use client";
+import { actionButtonClass } from "@/app/components/action-button";
 import { StatusLine } from "@/app/components/status-line";
 import {Check,Pencil,X} from "lucide-react";
 import {useId,useRef,useState} from "react";
@@ -7,7 +8,7 @@ import {normalizeNamedTranslation,originalNamedTranslationLabel,type NamedProjec
 
 export type NameSaveResult={ok:true;item:NamedProjectTranslation}|{ok:false;message:string};
 type Save=(expected:NamedProjectTranslation,name:string)=>Promise<NameSaveResult>;
-const iconButton="inline-grid size-11 shrink-0 place-items-center rounded-full text-fg-primary hover:bg-md-secondary-container focus-visible:outline-2 focus-visible:outline-focus-ring disabled:opacity-50";
+const iconButton=actionButtonClass("quiet", true);
 
 export function NamedTranslationName({initial,save}:{initial:NamedProjectTranslation;save?:Save}){
  const id=useId(),[snapshot,setSnapshot]=useState(initial),[draft,setDraft]=useState<string|null>(null);

@@ -5,7 +5,150 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## Not yet released
 
 ### One rule for every text you can translate
-Find & Replace and starting a project from your own translation now follow the same list of open texts as the editor, instead of naming the Tanakh and New Testament themselves. Those two are still the only texts open, and an edition whose license forbids changes still cannot be opened. Run migration `20261231122000_start_from_open_collections.sql` before the app (AUS-339, #502).
+Find & Replace and starting a project from your own translation now follow the same list of open texts as the editor, instead of naming the Tanakh and New Testament themselves. Those two are still the only texts open, and an edition whose license forbids changes still cannot be opened. Run migration `20270101031500_start_from_open_collections.sql` before the app (AUS-339, #502).
+
+### Keep word-card references focused on desktop (#351)
+Changing the book filter no longer switches the active word when a shorter result exposes scripture underneath the pointer. Explicit clicks, keyboard navigation, hover-only lookup and dismissal remain available. No database migration.
+
+### Word references by book (#351)
+The References tab of a word card says how often the word occurs in each book and can show one book at a time. Counts and matches stay inside the work the word came from, in passage order. On phones the last lines of a half-height word card can now be scrolled into view. Needs `20270101031900_word_reference_books.sql` before the code.
+
+### English verses beside the right Greek (#136)
+At Matthew 23:13–14 and Philippians 1:16–17 the World English Bible follows another order than the Greek text, so each English verse stood beside the wrong Greek one. They now match in the reader, guides, exports and offline copies. The Luther, Reina-Valera and Van Dyck texts had the same mismatch in Philippians and are fixed too. Wording, notes, links and project translations are unchanged. Needs `20270101031800_web_verses_beside_their_greek.sql`.
+
+### Choose once whether to publish your profile (#375)
+The first time you open a private Profile, DrashX asks whether to publish it and show it in search. The question lists exactly what would become public. Keep private, Close and Escape all keep it private, and it is not asked again. Anyone whose profile is or was public is never asked. Migration 20270101030000 adds the saved answer and an off switch: private.profile_publish_prompt_controls.enabled stays false until the release owner turns it on.
+
+### Timeline: the Reformation from 1517 to 1600 (#695)
+105 new events, from Luther before Cardinal Cajetan to Robert Browne: debates, church orders, Bibles and hymnbooks, and people put to death by Catholic and Protestant governments alike. Each has exact quotations from Schaff’s public-domain histories; views and counts that are his are attributed to him.
+
+### Church history from 1296 to 1545 on the timeline (#695)
+The timeline gains 120 events from church history, among them the end of the Templars, the popes at Avignon, three rival popes and the councils that replaced them, the Hussites heard at Basel, union attempts with the Greek, Armenian and Coptic churches, Savonarola’s Florence, the first bishops’ sees in the Americas and Thomas More’s Utopia. Dates that sources disagree on are marked approximate.
+
+### Jewish history from 118 to 1290 on the timeline (#695)
+The timeline gains 110 events from Jewish history, among them the end of Hadrian’s bans, Rome’s tax on the patriarch’s funds, the closing and reopening of Babylonia’s academies, the councils of Spain and France, crusader attacks and the communities that survived them, Maimonides’s letter to his translator and England’s Jews before their expulsion. Dates that sources disagree on are marked approximate.
+
+### Church history from 595 to 1282 on the timeline (#695)
+The timeline gains 91 events from church history, among them the exile of Pope Martin, the founding of Fulda and Corvey, the death of Cyril in Rome, Bishop Wazo's call for toleration, the first and only English pope, England's closed churches under King John and the letter to Prester John. Dates that sources disagree on are marked approximate.
+
+### Islamic history from 1499 to 1881 on the timeline (#695)
+The timeline gains 77 events from Ottoman, North African, Mughal and Persian history, among them the fall of Rhodes, Cervantes in Algiers, the explosion at the Parthenon, Nadir Shah in India, the blinding of Shah Alam II and Morocco's treaty with the United States. Dates that sources disagree on are marked approximate.
+
+### Jewish history from 1621 to 1845 on the timeline (#695)
+The timeline gains 62 events, among them the Whitehall meeting on letting Jews live in England, the death of Spinoza, the opening of Amsterdam's Portuguese synagogue, the expulsion from Prague, Mendelssohn's Jerusalem and the first laws that gave Jews equal rights. Dates that sources disagree on are marked approximate.
+
+### Islamic history from 717 to 1269 on the timeline (#695)
+The timeline gains 58 events, among them the Nilometer on Rawda island, the first Muslim landing in Sicily, the taking of the Black Stone from Mecca, the public lessons in Cairo, the castle of Alamut, the truce of Saladin and Richard I, and the repairs made in Jerusalem by Baybars. Dates that sources disagree on are marked approximate.
+
+### Jewish history from 640 to 1037 on the timeline (#695)
+The timeline gains 44 events, among them the move of the Kalonymos family to Mainz, Saadia's quarrel with the exilarch, the closing of the academy at Sura and the Khazar king's answer to Hasdai ibn Shaprut. Dates that sources disagree on are marked approximate.
+
+### Christian history from 1049 to 1514 on the timeline (#695)
+The timeline gains 74 events of medieval Christian history, among them the start of Cambridge University, the friars sent to the Mongols, the first archbishop of Beijing, the English law against the Lollards, the Compacts of Basel and the printing of the Complutensian New Testament. Each one quotes its source, and dates that sources disagree on are marked approximate.
+
+### Jewish history, 1140–1511, on the timeline
+Adds 51 sourced events to the timeline: scholars from Abraham ibn Ezra to Abravanel, charters and expulsions, the Paris disputation, the plague years, and the Reuchlin dispute over Hebrew books. Issue #695.
+
+### Christian history, 107–583, on the timeline
+Adds 46 sourced events to the timeline, from Ignatius of Antioch to Gregory of Tours: early writers and martyrs, church councils, monastic life, and the end of Roman rule in the West. Issue #695.
+
+### Christian history, 604–999, on the timeline
+Adds 42 sourced events to the timeline: the English mission from Bede's own history, the image and Eucharist debates, and Christianity among the Slavs and in Scandinavia. Issue #695.
+
+### Private project tags (#262)
+Commentary and articles can be tagged from their editor options. Tags stay inside the project: they never appear while reading, in published pages or in exports. Choose Tag as the search type to find everything with a tag.
+
+### Separate reading settings for phone and computer (#47)
+A signed-in account now keeps one set of reading settings for phones and one for computers and tablets, so larger text or a dark theme on one no longer changes the other. Both start from the settings you already have.
+
+### Export from one verse to another (#200)
+The chapter range in Export now has an optional first and last verse, so a selection can begin in the middle of one chapter and end in the middle of another. PDF, Word, EPUB, USFM and USX all follow it, in the project's own verse numbering. Leave the verses empty to export whole chapters, as before.
+
+### Try again when a page is stuck (#446)
+The notice after a page has not opened for 45 seconds now has a Try again button that opens it with a full load. The offer goes away as soon as you open another page, go back, or the page arrives late, so it never pulls you off the page you are on.
+
+### Fewer database reads on every signed-in page (#452)
+The agreement check downloaded the full Privacy Policy on every page and every link fetched ahead. Each server now remembers the published version for one minute. The memory may only confirm someone is up to date; any other answer is read again, and each person's own record is always read.
+
+### Admin keeps keyboard focus (#430)
+Marking an internal account or closing a message report no longer drops keyboard focus. Date ranges read 7, 30 and 90 days and 1 year, and long daily counts scroll in their own area.
+
+### Find & Replace searches the original ASV text (#677)
+Projects based on the American Standard Version can now find and replace in verses they have not edited, as JPS and WEB projects can. Verses the ASV lacks are counted, never filled from another edition. Run migration `20261231133000_find_replace_asv_source.sql` first; until then the search covers saved wording only and says so.
+
+### Browse: a visible Sections label (#434)
+The link beside Books shows the word Sections on phones and Works by section on wider screens, instead of an icon alone. No database change.
+
+### GitHub #789: Weights, money and calendar
+Resources has a new page explaining 79 ancient weights, coins, measures, months and festivals, each with its size or rule, passages and sources. Search finds them by any of their names, and a shared name such as "pound" lists every match. Unknown sizes are said to be unknown, and no modern prices are given. No migration or flag.
+
+### Replace your own edits from an import, and undo earlier imports (#444)
+- When a row in an imported translation differs from one you saved yourself, the review shows the two side by side. Select **Replace my edit**, or replace all of them. Other people's translations and any with footnotes are never replaced.
+- A corrected file can keep its source IDs.
+- **Past imports** lists your last 20, and each can be undone. Undo puts replaced wording back.
+- Needs migration `20270101010000`. Importing itself is still switched off.
+
+### Recommendations on public project pages
+A public project page now shows the same "Recommended for you" list as a public profile: up to four people and four other projects, beside the page on a wide screen and after it on a phone. Issue #576, AUS-350.
+
+### Site-wide UX audit (AUS-371 to AUS-374, #426–#429)
+- The local audit checked 69 addresses at four sizes, 306 delayed taps and 115 menus/dialogs; findings, coverage and exclusions are documented in `docs/qa/ux-audit-2026-12-31.md`. The fixes are in AUS-368.
+- Sign-in browser test repaired; sweep script available at `scripts/ux-audit-sweep.mjs`.
+
+### Taps answer sooner (AUS-368, #446)
+- Opening a verse on a phone and flipping a switch reduce page-wide restyles. On a slowed test phone, opening a verse took about 280 ms, down from about 380 ms.
+- **Edit avatar** opens its window straight away on a slow connection, with **Try again** if the download fails.
+- Removed **Live preview** from the profile form on phones and tablets. It jumped to the preview directly beneath it.
+- Two local checks: `scripts/tap-feedback-sweep.mjs` and `scripts/overlay-focus-sweep.mjs` measure tap feedback and Escape/focus behavior.
+
+### Less work on signed-in pages
+Signed-in pages no longer fetch rarely followed pages in advance. Each of those fetches repeated the account checks.
+
+### Share cards for maps and timelines
+A published map or timeline now has its own preview picture, link details and Share button. The picture shows the places and routes, or the first events in date order. Removing public access also removes the picture and share details.
+
+### Maps open sooner
+The Maps page now opens with the map and its first 16 places, and loads the rest behind them. If the rest cannot load, the page says so and offers Try again.
+
+### Clearer names for screen readers
+On phones, the full-screen commentary editor keeps its name for screen readers. A new check confirms that every verse action names its passage when several chapters are open.
+
+### Component comparison refreshed
+The list of designed components is compared again with the code of 1.0.22, with a map from the sheet's colors and shapes to the app's shared roles and a short list of duplicates to merge next. Independent QA matched all 137 current sheet IDs/names and regenerated the current component registry; the status table is not a new visual audit. Documentation only.
+
+### Loading screens match their pages
+Settings, Notifications, Articles and Export now show their title at once and keep the same frame and columns while they load. Project pages no longer wait for a second membership check before drawing.
+
+### Translation checks find punctuation slips and link to every verse
+Translation checks now also look for extra spaces, missing or repeated punctuation, repeated words, unmatched brackets and mixed quotation marks in the verses a project has edited, for one chapter or a whole book. Every finding links to its verse, and one check can be shown at a time. Issue #183, AUS-358.
+
+### Compare two saved versions
+Version history can now compare any two saved versions of the same verse, commentary or article, as well as a saved version with the current wording. Issue #186, AUS-359.
+
+### User Guide matches the current screens
+The User Guide now names every tool in Resources, explains two and three panes in the editor, and says where Move up and Move down are for commentary and articles. Issue #586, AUS-345.
+
+
+
+### Jewish history 225–1103 on the timeline (#695, AUS-237)
+Adds 58 sourced events: the Talmud academies, Roman and Visigothic laws, the Jews of Medina, the Geonim, and early Spain, France and Germany. Follows the Muslim empires batch. One ids-only migration, 20261231125000. No interface change.
+
+### Muslim empires on the timeline (#695, AUS-237)
+Adds 73 sourced events, 1514–1911: the Ottomans, North Africa, Mughal India, Egypt, the Sudan and Abdelkader's Algeria. Follows the Jews of Poland and Russia batch. One ids-only migration, 20261231124000. No interface change.
+
+### Jews of Poland and Russia on the timeline (#695, AUS-237)
+Adds 103 sourced events, 1113–1913, from Simon Dubnow's three-volume history: charters and expulsions, rabbis and books, Hasidism, the Pale of Settlement, the pogroms and early Zionism. Every date is in a quoted sentence. One ids-only migration, 20261231123000, must run with the release. No interface change.
+
+
+
+### Project glossary notes and tags
+Glossary terms can carry a note and tags, and search covers terms without vowel points, translations, notes and tags. Closing the form returns the keyboard to the button that opened it, in the glossary, style guide and sources. Readers see terms without edit controls. The tool stays behind the project tools switch (AUS-336, #184).
+
+### Missing text checks
+Translation checks now list verses saved with no text, verses with no translation, and places where a project does not line up with its base edition, for one chapter or a whole book. Each verse is a link straight to it in the editor. Checking never changes text, and the tool stays behind the project tools switch (AUS-335, #185).
+
+### Article references and footnotes
+Articles can now link to another article in the project from the caret, with the same icon-only Insert article reference and Add footnote tools as commentary. Footnote numbers in an article lead to the note and back. Titles refresh on save, a deleted article is named before saving, and PDF, Word and EPUB keep the words without a private link. Needs migration `20261231121000_article_references.sql` after the article tables migration (AUS-334, #285).
 
 ### Skeletons instead of the "Opening page…" pill
 AUS-312: when a page or a tab takes longer than 150 ms, its shape is drawn in place of the old content. The pill at the top and the small spinner inside tabs are gone. It covers every link and script that changes page, through Next's `instrumentation-client.ts` navigation hook. The header, rail and bottom bar stay in use, the old page stays underneath (drafts and scroll position survive), and a quick page shows nothing extra. Saved marks, saved passages and word references also show rows instead of "Loading…" text. No migration or flag.
@@ -30,6 +173,24 @@ AUS-322 (#284): the article editor can insert a table, with a heading row, on Fr
 
 ### Settings sections and shorter account lists
 AUS-319 (#573). Each Settings section has its own address, so a reload or shared link opens the same one. Log out stays in place on wide screens. Follower and referral counts are one line each, the referral code field is gone because Copy referral link already gives it, and Legal lists Request account deletion. The loading outline matches the page. No permission, privacy or password change.
+### Project page: fewer repeats
+AUS-320 (#575): Copy link, Share and Make private stand in one row, without the address, which appears only if it could not be copied. The Pending invites card is hidden only when no current or previous invitations or loading errors exist. The link beside Latest update is named Manage announcements, like the section it opens, and that section's row is the same height as Visibility.
+### Lighter timeline page
+AUS-323, #695: the timeline page carries only what a closed card, the filters and the year search need. An event's longer text, sources and verses load when its card opens, with a held place, a message and Try again if that fails; they are kept while the site is open. Words are now looked for on the server, in titles, texts and source names. The page is 97 KB compressed instead of 198 KB with the same 1,022 events, and has room for 2,300. No migration or switch.
+### One search in the header
+AUS-328, #578: the separate Browse books button beside the desktop search is gone, with the book browser it opened there. Library and the chapter picker in the reader lead to the books, and typing a chapter still opens it.
+### Smaller avatar in the desktop sidebar
+AUS-330, #774: the head-only avatar beside Profile in the desktop sidebar is 20px, the size of the icons around it, open and collapsed. The phone bar and every other avatar stay as they were.
+### Checks for import review and credit roles
+AUS-331, #583 and AUS-333, #378: a browser test now holds two finished features in place. After a review, the import page moves to the result, keeps the chosen file and saves nothing. Export credits use one role box that suggests only the roles of that project.
+### Open a finished PDF on a phone
+AUS-332, #435: after Build preview, phones show Open PDF beside Download. It opens the same finished file in a new tab without building again, and disappears when settings change or a new build starts. Tablets and computers keep the preview in the page.
+### One error message, with a way forward
+AUS-326, #432: a form that comes back with an error now shows one message, beside the form, in view and focused, instead of the same words twice. This covers project details, access changes, invitations, new projects and passwords. Expanded commentary shows its error once as well. A failed Undo of an unfollow or unblock and sources that did not load now offer Try again, and a timeline that could not load more says so beside its button.
+### Secondary buttons all come from one place
+AUS-327, #565: the remaining hand-made edit, save, cancel, undo and clear buttons, in settings, project details, translation names, footnotes, book credits, export book choice, Scripture search and the reader, now use the shared button, with the same hover, focus ring and 44px target. The contributor tag and keyboard shortcut keys use the shared tag. A check stops new hand-made ones.
+### A wrong field looks wrong
+AUS-325, #497: a text box with a problem now has a red outline, and its message sits right under it and is read with it. The shared field does this by itself. It is used for notebook names, note passages, edition details and resetting a password.
 
 ### 1.0.19 combined candidate — local verification in progress
 AUS-237: 232 net new sourced dates, independent source review and duplicate exclusion, bounded chronological browsing, full-catalog search and year jumps, no unnecessary map payload on Timeline. Local response budget described in `docs/qa/aus-237-next-history-source-review.md`. AUS-300: notebook hierarchy with stale-editor safeguards across container rename/deletion and legacy citation preservation. AUS-271, AUS-302–305, AUS-308–311 and AUS-235 combined on the current public 1.0.18 base. No production activation or release yet.

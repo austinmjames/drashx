@@ -53,6 +53,7 @@ import { decodeManagedLinkShares } from "@/lib/link-share";
 import { ProFeaturePrompts } from "@/app/projects/pro-feature-prompts";
 import { ProjectLoading } from "@/app/components/project-loading";
 import { RedirectErrorToast, RedirectSuccessToast } from "@/app/components/action-toast";
+import { RedirectError } from "@/app/components/redirect-error";
 import { StatusNotice } from "@/app/components/status-notice";
 import { ChevronDown, ChevronRight, Download, Upload, FolderOpen, Settings, UserPlus, UsersRound } from "lucide-react";
 import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
@@ -257,7 +258,7 @@ async function ProjectDetail({
         </Suspense>}
       {query.inviteAccepted==="1"&&<RedirectSuccessToast message="You joined this project." parameter="inviteAccepted"/>}
       {error && !memberError ? (
-        <StatusNotice tone="error">{projectError}</StatusNotice>
+        <RedirectError parameter="saveFailed"><StatusNotice tone="error">{projectError}</StatusNotice></RedirectError>
       ) : query.renamed === "1" && canEdit ? (
         <RedirectSuccessToast message="Project renamed." parameter="renamed" />
       ) : query.descriptionSaved === "1" && canEdit ? (
@@ -266,7 +267,6 @@ async function ProjectDetail({
         <RedirectSuccessToast message="Project created." parameter="created" />
       ) : null}
       {query.created==="1"&&isOwner&&<NewProjectGuidance slug={project.slug}/>}
-      {error && query.saveFailed === "1" ? <RedirectErrorToast message={projectError} parameter="saveFailed" /> : null}
       {query.publicationError==="1"&&<StatusNotice tone="error">Project visibility was not changed. Review the current details and try again.</StatusNotice>}
       {query.publicationSaved==="1"&&<RedirectSuccessToast message="Project visibility updated." parameter="publicationSaved"/>}
       {query.publicationIconSaved==="1"&&<RedirectSuccessToast message="Public project icon updated." parameter="publicationIconSaved"/>}
@@ -289,7 +289,7 @@ async function ProjectDetail({
         </dl>
         <div data-project-context-actions className="flex min-w-0 flex-wrap items-center gap-2">
           <ProjectPublicPageLink href={publicPageHref}/>
-          <PendingRouteLink href={`/projects/${encodeURIComponent(slug)}/export`} className={actionButtonClass("outlined")+" shrink-0"}>
+          <PendingRouteLink prefetch={false} href={`/projects/${encodeURIComponent(slug)}/export`} className={actionButtonClass("outlined")+" shrink-0"}>
             <Download aria-hidden="true" className="size-4 shrink-0" /> {typeof progress?.commentaries==="number"&&progress.commentaries>0?"Preview & export":"Export"}
           </PendingRouteLink>
         </div>
@@ -303,8 +303,8 @@ async function ProjectDetail({
                 {isAdmin&&<ProjectAnnouncementManager projectId={project.id} slug={project.slug}/>}
         {publication&&<ProjectPublication slug={project.slug} value={publication} scope={publicScope}/>}
         {(canManageShareLinks||canManagePublicWorks)&&<section aria-label="Project publishing tools" className="divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">
-          {canManageShareLinks&&<PendingRouteLink className="flex min-h-11 min-w-0 items-center gap-2 px-3 py-2 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring" href={"/projects/"+encodeURIComponent(project.slug)+"/link-share"}><span className="min-w-0 flex-1">Manage share links</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></PendingRouteLink>}
-          {canManagePublicWorks&&<PendingRouteLink className="flex min-h-11 min-w-0 items-center gap-2 px-3 py-2 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring" href={"/projects/"+encodeURIComponent(project.slug)+"/publication"}><span className="min-w-0 flex-1">Manage public works</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></PendingRouteLink>}
+          {canManageShareLinks&&<PendingRouteLink prefetch={false} className="flex min-h-11 min-w-0 items-center gap-2 px-3 py-2 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring" href={"/projects/"+encodeURIComponent(project.slug)+"/link-share"}><span className="min-w-0 flex-1">Manage share links</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></PendingRouteLink>}
+          {canManagePublicWorks&&<PendingRouteLink prefetch={false} className="flex min-h-11 min-w-0 items-center gap-2 px-3 py-2 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring" href={"/projects/"+encodeURIComponent(project.slug)+"/publication"}><span className="min-w-0 flex-1">Manage public works</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></PendingRouteLink>}
         </section>}
       </div>}
       </div>
@@ -318,8 +318,8 @@ async function ProjectDetail({
           {hasComplimentaryProjectPro(user, project.owner_id, role)&&<ProFeaturePrompts complimentaryPro/>}
           {isAdmin&&<ProjectSupportManager projectId={project.id} slug={slug}/>}
           {backupAvailable&&<ProjectBackupDownload slug={slug}/>}
-          {replaceAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/find-replace`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1">Find &amp; Replace</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
-          {importPreviewAvailable&&<Link href={`/projects/${encodeURIComponent(slug)}/import`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Upload className="size-4 shrink-0" aria-hidden="true"/><span className="flex-1">Import commentary or translation</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
+          {replaceAvailable&&<Link prefetch={false} href={`/projects/${encodeURIComponent(slug)}/find-replace`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><span className="flex-1">Find &amp; Replace</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
+          {importPreviewAvailable&&<Link prefetch={false} href={`/projects/${encodeURIComponent(slug)}/import`} className="flex min-h-12 items-center gap-3 rounded-2xl bg-md-surface-container px-4 py-3 text-sm font-medium hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Upload className="size-4 shrink-0" aria-hidden="true"/><span className="flex-1">Import commentary or translation</span><ChevronRight className="size-4 shrink-0 rtl:rotate-180" aria-hidden="true"/></Link>}
           <div className="rounded-2xl bg-md-surface-container p-4">
           <div className="grid min-w-0 gap-5 sm:grid-cols-2">
             {translationSettings && <TranslationSettings slug={slug} settings={translationSettings} owner={isOwner} result={query.translation} named={namedTranslations}/> }
@@ -352,9 +352,8 @@ async function ProjectDetail({
       <section id="project-people" aria-labelledby="project-people-heading" className="flex scroll-mt-24 flex-col gap-2">
         <h2 id="project-people-heading" className="sr-only">People</h2>
         {memberError ? (
-          <StatusNotice tone="error">{memberMessage}</StatusNotice>
+          <RedirectError parameter="memberFailed"><StatusNotice tone="error">{memberMessage}</StatusNotice></RedirectError>
         ) : null}
-        {query.memberFailed === "1" && memberError ? <RedirectErrorToast message={memberMessage} parameter="memberFailed" /> : null}
         {query.accessSaved === "1" && isOwner ? <RedirectSuccessToast message="Access updated." parameter="accessSaved" /> : null}
         {wordContributions&&<WordContributionLegend value={wordContributions}/>}
         {unavailableWords&&<StatusNotice tone="warning">Word contribution shares are temporarily unavailable.</StatusNotice>}
@@ -414,9 +413,7 @@ async function ProjectDetail({
             <p className="text-sm leading-6 text-fg-secondary">
               {directAvailable?"Invite with an exact username or email. The recipient decides whether to join.":"Create an invitation link for a specific email address. The recipient signs in with that address."}
             </p>
-            {inviteNotice ? <StatusNotice tone="error">{inviteNotice}</StatusNotice> : null}
-            {inviteNotice && query.inviteFailed === "1"
-              ? <RedirectErrorToast message={inviteNotice} parameter="inviteFailed" /> : null}
+            {inviteNotice ? <RedirectError parameter="inviteFailed"><StatusNotice tone="error">{inviteNotice}</StatusNotice></RedirectError> : null}
             {query.usernameRequested==="1"&&<StatusNotice tone="success">Invitation requested. If the username is eligible, the recipient can accept in DrashX.</StatusNotice>}
             {mailStatus==="accepted"&&<StatusNotice tone="success">Email accepted by the mail provider. Delivery is not confirmed.</StatusNotice>}
             {mailStatus==="unconfirmed"&&<StatusNotice tone="warning">Email delivery is not confirmed. If the invitation is still pending, its link is available to copy below.</StatusNotice>}
@@ -436,10 +433,10 @@ async function ProjectDetail({
             {singleAvailable&&<SingleUseInviteForm slug={project.slug}/>}
           </div>
         </details>
-        <section aria-labelledby="pending-invitations-heading" className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3">
+        {/* Nothing waiting, nothing past and nothing failed: no empty card. */}
+        {(inviteLoadError||usernameOutboxError||singleOutbox.error||singleInvites.length>0||usernameInvites.length>0||pendingEmails.length>0||expiredEmails.length>0||declinedEmails.length>0)&&<section aria-labelledby="pending-invitations-heading" className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3">
           <h2 id="pending-invitations-heading" className="text-sm font-semibold">Pending invites{!inviteLoadError&&!usernameOutboxError&&!singleOutbox.error&&<> ({pendingSingles.length+pendingUsernames.length+pendingEmails.length})</>}</h2>
           {inviteLoadError||usernameOutboxError||singleOutbox.error ? <StatusNotice tone="error" retry>Pending invites could not be loaded.</StatusNotice> : null}
-          {!inviteLoadError&&!usernameOutboxError&&!singleOutbox.error&&!pendingSingles.length&&!pendingUsernames.length&&!pendingEmails.length&&<p className="text-sm text-fg-secondary">No pending invitations.</p>}
             {pendingSingles.length>0&&<ul aria-label="Single-use invitation links" className="grid gap-2">{pendingSingles.map(invite=><li key={invite.id} className="grid gap-2 rounded-2xl bg-surface p-3 text-sm"><p className="font-medium">Single-use link</p><p className="text-fg-secondary">{PROJECT_ACCESS_LABELS[invite.level]} · Unused · Expires {formatInvitationExpiry(invite.expiresAt)}</p>{pendingAccessAvailable&&<PendingInviteAccess slug={project.slug} kind="single" id={invite.id} revision={invite.revision} level={invite.level} permissions={invite.permissions} recipient="single-use invitation"/>}<div className="flex flex-wrap items-center gap-2">{invite.token&&singleInvitePath(invite.token)&&<CopyLink path={singleInvitePath(invite.token)!} email="single-use invitation"/>}<form action={revokeSingleUseInvite}><input type="hidden" name="slug" value={project.slug}/><input type="hidden" name="inviteId" value={invite.id}/><PendingSubmitButton pendingLabel="Revoking…" aria-label="Revoke single-use link" className={accountSecondaryButtonClass}>Revoke</PendingSubmitButton></form></div></li>)}</ul>}
             {pendingUsernames.length>0&&<ul aria-label="Requested username invitations" className="grid gap-2">
               {pendingUsernames.map(invite=><li key={invite.id} className="grid gap-2 rounded-2xl bg-surface p-3 text-sm">
@@ -479,7 +476,7 @@ async function ProjectDetail({
               <DisclosureSummary>Previous invitations</DisclosureSummary>
               <ul className="mt-2 grid gap-2 text-fg-secondary">{pastSingles.map(invite=><li key={`single-${invite.id}`}>Single-use link · {invite.state}</li>)}{pastUsernames.map(invite=><li key={`username-${invite.id}`} className="wrap-anywhere">@{invite.requestedUsername} · {invite.state}</li>)}{declinedEmails.map(invite=><li key={`declined-${invite.id}`} className="wrap-anywhere">{invite.email} · Declined</li>)}{expiredEmails.map(invite=><li key={`email-${invite.id}`} className="flex flex-wrap items-center justify-between gap-2"><span className="wrap-anywhere">{invite.email} · Expired</span><form action={revokeInvite}><input type="hidden" name="slug" value={project.slug}/><input type="hidden" name="inviteId" value={invite.id}/><PendingSubmitButton pendingLabel="Removing…" aria-label={`Remove expired invite for ${invite.email}`} className="min-h-11 rounded-full px-3 font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">Remove</PendingSubmitButton></form></li>)}</ul>
             </details>}
-        </section>
+        </section>}
       </> : null}
       </div> : null}
     </main>

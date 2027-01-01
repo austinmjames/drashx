@@ -1,9 +1,10 @@
 "use client";
 import { ParagraphDirection } from "@/app/components/paragraph-direction";
 import { WritingScopeNotice } from "@/app/components/writing-scope-notice";
+import { EntryTags } from "@/app/components/entry-tags";
 import { EditorFooter,EditorToolbar,editorCardClass,editorTextClass,editorTitleClass,editorToolClass } from "@/app/components/editor-chrome";
 
-import { Extension,Node as EditorNode,type JSONContent } from "@tiptap/core";
+import { Extension,type JSONContent } from "@tiptap/core";
 import { Plugin } from "@tiptap/pm/state";
 import { EditorContent,useEditor,useEditorState } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
@@ -34,24 +35,12 @@ import { openTranslationFootnotes,packTranslationFootnotes,translationBodyLimit 
 import { footnotePlainText } from "@/lib/footnote-format";
 import { packCommentaryFootnotes } from "@/lib/manuscript-footnotes";
 import { ArticleReferencePicker } from "./article-reference-picker";
-import { parseArticleReference } from "@/lib/article-reference";
+import { ArticleReferenceNode } from "@/app/components/article-reference-node";
 import type { StudioResult } from "./studio-actions";
 
 import type { EditorProps } from "./studio-editor";
 import { StudioActionForm } from "./studio-action-form";
 
-export const ArticleReferenceNode = EditorNode.create({
-  name: "articleReference",
-  group: "inline",
-  inline: true,
-  atom: true,
-  addAttributes: () => ({ articleId: { default: null }, label: { default: "" } }),
-  renderText({ node }) { return parseArticleReference(node.attrs)?.label ?? "Article reference"; },
-  renderHTML({ node }) {
-    return ["span", { class: "mx-0.5 rounded bg-md-secondary-container px-1 text-md-on-secondary-container" },
-      parseArticleReference(node.attrs)?.label ?? "Article reference"];
-  },
-});
 const translationKit = StarterKit.configure({
   blockquote: false, bold: false, bulletList: false, code: false, codeBlock: false,
   heading: false, horizontalRule: false, italic: false, link: false, listItem: false,
@@ -107,6 +96,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
   const [draftVersion, touchDraft] = useState(0);
   const [commentaryOriginal,setCommentaryOriginal] = useState<string | null>(null);
   const [draftTitle,setDraftTitle]=useState(title??"");
+  const [tags,setTags]=useState<string[]|null>(null);
   const [draftEnd,setDraftEnd]=useState(end==null?"":String(end));
   const commentaryClosed = useRef(false);
   const [showOlder, setShowOlder] = useState(false);
@@ -242,6 +232,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
 
     markUnconfirmed(entry==null&&recovered.saveUnconfirmed===true);
     setDraftTitle(recovered.title);
+    setTags(recovered.tags ?? null);
     if (["lemma","note","callout"].includes(recovered.style)) setNoteType(recovered.style);
     if (advanced.current) {
       const field = advanced.current.querySelector<HTMLInputElement | HTMLSelectElement>("[name=end]");
@@ -277,7 +268,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
   const commentaryDoc = prose ?? editor?.state.doc;
   const commentarySnapshot = !translation && commentaryDoc ? {title:draftTitle,style:noteType,end:endChoices?endVerse:draftEnd,document:commentaryDoc.toJSON(),notes}:null;
   const initialEnd = endChoices ? (endChoices.some(choice=>choice.value===end)?String(end):"") : (end==null?"":String(end));
-  const metadataDirty = draftTitle !== (title??"") || noteType !== (style??"lemma") || (endChoices?endVerse:draftEnd) !== initialEnd;
+  const metadataDirty = tags !== null || draftTitle !== (title??"") || noteType !== (style??"lemma") || (endChoices?endVerse:draftEnd) !== initialEnd;
   const commentaryDirty = !translation && Boolean(recovered || saveUnconfirmed || metadataDirty || (commentaryOriginal!==null && commentarySnapshot && JSON.stringify(commentarySnapshot)!==commentaryOriginal));
   function storeSubmittedDraft(draft:CommentaryDraft,uncertain:boolean){
     if(!localDraftScope||!localDraftBaseline)return;
@@ -301,7 +292,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
     if(!snapshot)return false;
     try {
       const packed=packCommentaryFootnotes(snapshot.document,notes);
-      const kept=keepCommentaryDraft(storage,localDraftScope,{baseline:localDraftBaseline,title:snapshot.title,style:snapshot.style,end:snapshot.end,footnotes:packed.notes,document:packed.document,...(entry==null&&saveUnconfirmedRef.current?{saveUnconfirmed:true as const}:{})});
+      const kept=keepCommentaryDraft(storage,localDraftScope,{baseline:localDraftBaseline,title:snapshot.title,style:snapshot.style,end:snapshot.end,footnotes:packed.notes,document:packed.document,...(tags?{tags}:{}),...(entry==null&&saveUnconfirmedRef.current?{saveUnconfirmed:true as const}:{})});
       if(feedback)setCommentaryStoreError(!kept);
       return kept;
     } catch {if(feedback)setCommentaryStoreError(true);return false;}
@@ -310,7 +301,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
   useLayoutEffect(()=>{commentFlush.current=persistCommentary;});
   useLayoutEffect(()=>{
     if (!translation && (draftVersion || commentaryDirty || saveUnconfirmed) && !pending) commentFlush.current(true);
-  },[translation,draftVersion,commentaryDirty,draftReady,notes,noteType,endVerse,prose,pending,saveUnconfirmed]);
+  },[translation,draftVersion,commentaryDirty,draftReady,notes,noteType,endVerse,tags,prose,pending,saveUnconfirmed]);
   useEffect(()=>{
     if (translation || (!commentaryDirty && !pending)) return;
     const protect=(event:BeforeUnloadEvent)=>{
@@ -414,6 +405,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
     if (adminEditConfirmed) data.set("adminEditConfirmed", "1");
     if(submitting.current || positionNeedsChoice || recovered || (localDraftScope && !draftReady) || (translation&&(translationBlocked||resetPending))) return;
     data.set("op", op);
+    if (!translation && tags) data.set("tags", JSON.stringify(tags));
     if (placement && !translation && entry == null) {
       data.set("placement","anchored");
       data.set("previous",placement.previous?.toString() ?? "");
@@ -452,7 +444,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
         // Keep the exact submitted draft before freezing or awaiting the server.
         // A rejected request (or a tab closing while saving) must not lose it.
         if(localDraftBaseline){
-          submittedCommentary={baseline:localDraftBaseline,title:String(data.get("title")??""),style:noteType,end:String(data.get("end")??""),footnotes:packed.notes,document:packed.document};
+          submittedCommentary={baseline:localDraftBaseline,title:String(data.get("title")??""),style:noteType,end:String(data.get("end")??""),footnotes:packed.notes,document:packed.document,...(tags?{tags}:{})};
           storeSubmittedDraft(submittedCommentary,entry==null);
         }
         if(entry==null)markUnconfirmed(true);
@@ -597,6 +589,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
               <input name="end" type="number" min={1} value={draftEnd} onChange={event=>setDraftEnd(event.currentTarget.value)} placeholder="Optional"
                 className={accountControlClass} onInvalid={() => setOptionsOpen(true)} />
             </label>}
+            {optionsOpen && <EntryTags kind="commentary" entry={entry ?? null} value={tags} onChange={next=>{setTags(next);touchDraft(v=>v+1);}} />}
           </div>}
           </div>
         </fieldset>

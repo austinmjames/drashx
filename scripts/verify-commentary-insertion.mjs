@@ -1128,7 +1128,7 @@ try {
       await page.locator("[data-commentary-order-item]:visible").first().waitFor();
       assert.equal(await page.locator("[data-commentary-insert]:visible").count(), 0);
       assert.ok((await visibleList()).length > 0);
-      assert.equal(await page.getByRole("button",{name:"Reference article",exact:true}).count(),0);
+      assert.equal(await page.getByRole("button",{name: "Insert article reference",exact:true}).count(),0);
       if (editorCleanupOnly) {
         assert.equal(await page.getByText("Writing goal", {exact:true}).count(), 0);
         await page.goto(route + "/introductions/new?scope=chapter");
@@ -1184,7 +1184,7 @@ try {
       } else await page.getByText(latest.p_body, { exact:true }).waitFor();
     }
     async function insertArticle() {
-      await editorPane.getByRole("button", { name: "Reference article" }).click();
+      await editorPane.getByRole("button", { name: "Insert article reference" }).click();
       const combobox = editorPane.getByRole("combobox", { name: "Find an article in this project" });
       await combobox.fill("Creation");
       const list = editorPane.getByRole("listbox", { name: "Matching articles" });

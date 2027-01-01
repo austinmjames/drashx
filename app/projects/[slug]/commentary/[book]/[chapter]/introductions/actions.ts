@@ -6,28 +6,40 @@ import { projectArticlesHref } from "@/lib/article-manager";
 import { revalidatePath } from "next/cache";
 import {articleCharacterCount,articleLengthError,effectiveArticleLimit,PRO_ARTICLE_LIMIT} from "@/lib/article-length";
 import {loadArticleLimit} from "@/lib/article-limit-server";
+import { refreshArticleReferences } from "@/lib/article-reference-check";
+import { submittedTags } from "@/lib/entry-tags";
+import { saveEntryTags } from "@/lib/entry-tags-server";
 import { inspectIntroDocument } from "@/lib/chapter-intro-document";
 import { commentaryContext, commentaryHref, type CommentaryRoute } from "../context";
 import { introHref, introsBack, getIntro, resolveIntroTabs, choicesFor, introList } from "./data";
+
+const TAGS_NOT_SAVED = "Article saved, but its tags were not. Add them again.";
 
 function idOf(value: FormDataEntryValue | null) {
   const id = Number(value);
   return Number.isSafeInteger(id) && id > 0 ? id : null;
 }
 
-export async function saveIntro(route: CommentaryRoute, existing: number | null, key:string, input: FormData) {
+export async function saveIntro(route: CommentaryRoute, existing: number | null, key:string, input: FormData): Promise<{ error?: string; href?: string; warning?: string }> {
   const ctx = await commentaryContext(route);
   if (!ctx.canEdit) return { error: "Only project editors can change articles." };
   const title = String(input.get("title") ?? "").trim();
   if (!title || title.length > 200) return { error: "Enter a title of 1–200 characters." };
   const hideTitle = input.get("hideTitle") === "on";
-  const parsed = inspectIntroDocument(String(input.get("document") ?? ""));
+  const tags = submittedTags(input.get("tags"));
+  if (tags === undefined) return { error: "Check the tags and try again." };
+  let parsed = inspectIntroDocument(String(input.get("document") ?? ""));
   const tabs=await resolveIntroTabs(ctx);
   const scope=choicesFor(tabs).find(choice=>choice.key===key);
   const prior=existing?await getIntro(ctx,existing,tabs):null;
   if(!scope || (existing&&!prior))return {error:"This article is not available."};
   const revision=String(input.get("articleRevision")??"");
   if(prior&&(!revision||revision!==prior.article.updated_at))return {error:"This article changed elsewhere. Your draft is still here. Copy your changes before reopening the latest version."};
+  if(parsed.ok){
+    const wrong=await refreshArticleReferences(ctx.supabase,ctx.project.id,parsed.document,"article");
+    if(wrong)return {error:wrong};
+    parsed=inspectIntroDocument(JSON.stringify(parsed.document));
+  }
   const plan=await loadArticleLimit(ctx.supabase,ctx.project.id),oldCount=prior?articleCharacterCount(prior.article.body):0;
   if(!parsed.ok){
     if(parsed.reason==="length")return {error:articleLengthError(plan,oldCount)};
@@ -58,10 +70,11 @@ export async function saveIntro(route: CommentaryRoute, existing: number | null,
   }
   if(!row.error&&!row.data&&existing)return {error:"This article changed elsewhere. Your draft is still here. Copy your changes before reopening the latest version."};
   if (row.error || !row.data) return { error: "The article could not be saved. Your draft is still here." };
+  const tagged = await saveEntryTags(ctx.supabase, "article", row.data.id, tags);
   revalidatePath(commentaryHref(route));
   revalidatePath(introHref(route, row.data.id));
   revalidatePath(projectArticlesHref(route.slug));
-  return { href: introHref(route, row.data.id) };
+  return { href: introHref(route, row.data.id), ...(tagged ? {} : { warning: TAGS_NOT_SAVED }) };
 }
 
 export async function deleteIntro(route: CommentaryRoute, id: number) {
@@ -130,7 +143,7 @@ export async function saveManagerIntro(route:CommentaryRoute,existing:number|nul
   const result=await saveIntro(route,existing,key,input);
   const match=result.href?.match(/\/introductions\/([1-9]\d*)$/);
   const id=match?Number(match[1]):null;
-  return result.href?{href:projectArticlesHref(route.slug,id??undefined)}:result;
+  return result.href?{...result,href:projectArticlesHref(route.slug,id??undefined)}:result;
 }
 export async function deleteManagerIntro(route:CommentaryRoute,id:number) {
   const result=await deleteIntro(route,id);

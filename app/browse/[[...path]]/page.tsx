@@ -165,10 +165,10 @@ async function SectionCategoryLink({slug}:{slug:string}){
  * Which religion opens is only known after the title is on screen, so the page decides with `data-browse-religion`. */
 function BooksHeader() {
   return <div className="-ms-3 flex min-h-11 min-w-0 items-center gap-1">
-    <span className="contents in-[main:has([data-browse-religion])]:hidden"><PageBackLink href="/research/resources" label="Back to Resources"/></span>
-    <span className="hidden in-[main:has([data-browse-religion])]:contents"><PageBackLink href="/browse?tradition=all" label="Back to religions"/></span>
+    <span className="contents [main:has([data-browse-religion])_&]:hidden"><PageBackLink href="/research/resources" label="Back to Resources"/></span>
+    <span className="hidden [main:has([data-browse-religion])_&]:contents"><PageBackLink href="/browse?tradition=all" label="Back to religions"/></span>
     <h1 className={pageTitleClass+" flex-1"}>Books</h1>
-    <Link href={SECTION_INDEX} aria-label="Works by section" title="Works by section" className={actionButtonClass("quiet",true)}><Layers aria-hidden="true" className="size-5"/></Link>
+    <Link href={SECTION_INDEX} aria-label="Works by section" className={actionButtonClass("quiet")+" shrink-0"}><Layers aria-hidden="true" className="size-4"/><span className="sm:hidden">Sections</span><span className="max-sm:hidden">Works by section</span></Link>
   </div>;
 }
 
