@@ -43,7 +43,7 @@ async function main() {
   const rows = (title: string) => titled(title).blocks.slice(1).map(block => /<span>(.*?)<\/span>/u.exec(block.html)![1]);
   assert.equal(sections.findIndex(section => section.title === "Contents"), 2, "contents follow the title and copyright pages");
   assert.deepEqual(rows("Contents"), ["Dedication", "Project introduction", "Genesis", "Genesis 1", "Genesis 2", "Matthew", "Matthew 1", "Scripture index", "Subject index", "Author index"]);
-  assert.deepEqual(rows("Scripture index"), ["Genesis 2:1-3", "Genesis 5:1", "Exodus 20:8", "John 1:1"], "canonical order; footnotes count, verse headings do not");
+  assert.deepEqual(rows("Scripture index"), ["Genesis 1:31-2:3", "Genesis 2:1-3", "Genesis 5:1", "Exodus 20:8", "John 1:1"], "canonical order; footnotes count, verse headings do not");
   assert.deepEqual(rows("Subject index"), ["Rest", "Sabbath"], "aliases merge, pointed Hebrew matches, unused terms are left out");
   assert.deepEqual(rows("Author index"), ["Buber, Martin"]);
   assert.deepEqual(parseIndexTerms(" A ; b;; \n\na\nC"), [{ label: "A", aliases: ["A", "b"] }, { label: "C", aliases: ["C"] }]);

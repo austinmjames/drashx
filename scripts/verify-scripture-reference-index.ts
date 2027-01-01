@@ -102,16 +102,22 @@ assert.deepEqual(scanKeys("Gen 1:1, 3 and later 2:3 and v. 4"), ["Gen 1:1-1"]);
 assert.deepEqual(scanKeys("Gen\n1:1"), []);
 assert.deepEqual(scanKeys("see Gen\r\n1:1"), []);
 
-// Reversed and cross-chapter ranges are never guessed: they are skipped and reported.
+// A passage across chapters is one entry, after the shorter passage that starts at the same verse. A reversed range is reported, never guessed.
 {
   const index = buildScriptureReferenceIndex({
     commentary: [note("Gen 1:5-3 is odd, but Gen 1:1–2:3 is the creation account and Gen 1:31 closes it.")],
   });
-  assert.deepEqual(index.entries.map(entry => entry.label), ["Genesis 1:31"]);
+  assert.deepEqual(index.entries.map(entry => entry.label), ["Genesis 1:1-2:3", "Genesis 1:31"]);
   assert.deepEqual(index.skipped, [
     { text: "Gen 1:5-3", reason: "reversed-range", source: "commentary" },
-    { text: "Gen 1:1–2:3", reason: "cross-chapter-range", source: "commentary" },
   ]);
+  const same = (body: string) => buildScriptureReferenceIndex({ commentary: [note(body)] });
+  const merged = same("Gen 1:1–2:3; Genesis 1:1 - 2:3; בראשית א:א–ב:ג; Gen 1:1-31; Gen 1:1");
+  assert.deepEqual(merged.entries.map(entry => [entry.label, entry.count]), [["Genesis 1:1", 1], ["Genesis 1:1-31", 1], ["Genesis 1:1-2:3", 3]]);
+  assert.equal(merged.entries[2].key, "Gen|1|1|3|2");
+  assert.deepEqual(labels([note("Gen 1:1-1:5 and 1 Kgs 2:46–3:1, then Gen 1:1–2:3.")]), ["Genesis 1:1-5", "Genesis 1:1-2:3", "I Kings 2:46-3:1"]);
+  assert.deepEqual(same("Gen 2:3-1:1").skipped.map(row => row.text), ["Gen 2:3-1:1"]);
+  assert.deepEqual(labels([note("Genesis 1:1 - Exodus 2:3; בראשית א:א-ב: וכן")]), ["Genesis 1:1", "Genesis 1:1-2", "Exodus 2:3"]);
 }
 
 // Rich documents: marks split text nodes, blocks are separate, footnote markers

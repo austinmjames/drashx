@@ -11,9 +11,9 @@
 // Deliberate limits of this slice (reported, not guessed):
 //  - Only explicit `chapter:verse` and `chapter:verse-verse` forms (Arabic or
 //    Hebrew numerals). Whole-chapter and whole-book mentions are not indexed.
-//  - A reversed range (`1:5-3`) or a cross-chapter range (`1:1-2:3`) is not
-//    indexed; it is listed in `skipped` because `ParsedReference` cannot
-//    represent it and the shared parser is out of scope for this slice.
+//  - A range across chapters (`1:1-2:3`) keeps its last chapter in `chapterEnd`;
+//    the shared parser reads both ends. A reversed range (`1:5-3`, `2:3-1:1`)
+//    is not indexed; it is listed in `skipped`.
 //  - A bare `v. 3` or `2:3` after an earlier book name has no book of its own
 //    and is ignored. Verse suffixes such as `1:1a` are ignored.
 //  - Latin-script book names must start with a capital letter. Several real
@@ -25,6 +25,9 @@
 import { aliasRecords, parseReference, referenceLabel, type ParsedReference } from "@/lib/references";
 import { ALL_BOOKS } from "@/scripts/catalog";
 import type { ExportData } from "./project-export-data";
+
+/** A cited passage. `chapterEnd` is set only when it ends in a later chapter, where `verseEnd` then belongs. */
+export type IndexedReference = ParsedReference & { chapterEnd?: number };
 
 /** Where a reference was found. Review threads are never part of an export. */
 export type ReferenceSourceKind = "commentary" | "articles";
@@ -40,15 +43,15 @@ export type IndexArticle = { title?: string | null; hide_title?: boolean; body?:
 export type ReferenceIndexSource = { commentary?: IndexNote[]; articles?: IndexArticle[] };
 
 export type ReferenceIndexEntry = {
-  /** Stable identity of the reference: `osis|chapter|verseStart|verseEnd`. */
+  /** Stable identity of the reference, from `indexedReferenceKey`. */
   key: string;
-  ref: ParsedReference;
-  /** Canonical English label from the shared parser, e.g. "Genesis 1:1-3". */
+  ref: IndexedReference;
+  /** Canonical English label from the shared parser, e.g. "Genesis 1:1-3" or "Genesis 1:1-2:3". */
   label: string;
   count: number;
   sources: Record<ReferenceSourceKind, number>;
 };
-export type SkippedReference = { text: string; reason: "reversed-range" | "cross-chapter-range"; source: ReferenceSourceKind };
+export type SkippedReference = { text: string; reason: "reversed-range"; source: ReferenceSourceKind };
 export type ScriptureReferenceIndex = { entries: ReferenceIndexEntry[]; skipped: SkippedReference[] };
 
 type RichNode = { type?: string; text?: string; content?: RichNode[] };
@@ -66,13 +69,13 @@ const DASH = String.raw`[-\u2010-\u2015]`;
 const pair = (n: string) => String.raw`${n}\s*:\s*${n}(?:\s*${DASH}\s*${n})?`;
 // A candidate starts at a word boundary and is not part of a longer number or time.
 const CANDIDATE = new RegExp(
-  String.raw`(?<![\p{L}\p{M}\d:])(?:${pair(String.raw`\d{1,3}`)}|${pair(HEBREW_NUMBER)})(?![\p{L}\p{M}\d])(?!:\d)`,
+  String.raw`(?<![\p{L}\p{M}\d:])(?:${pair(String.raw`\d{1,3}`)}|${pair(HEBREW_NUMBER)})(?![\p{L}\p{M}\d])(?!:(?:\d|${HEBREW_NUMBER}))`,
   "gu",
 );
-const CROSS_CHAPTER_TAIL = new RegExp(String.raw`^\s*${DASH}\s*\d{1,3}\s*:\s*\d`, "u");
+const CROSS_CHAPTER_TAIL = new RegExp(String.raw`^\s*${DASH}\s*((?:\d{1,3}\s*:\s*\d{1,3}|${HEBREW_NUMBER}\s*:\s*${HEBREW_NUMBER}))(?![\p{L}\p{M}\d])`, "u");
 const ARABIC_PAIR = /^(\d+)\s*:\s*(\d+)(?:\s*[-\u2010-\u2015]\s*(\d+))?$/u;
 
-type Found = { ref: ParsedReference } | { skipped: { text: string; reason: SkippedReference["reason"] } };
+type Found = { ref: IndexedReference } | { skipped: { text: string; reason: SkippedReference["reason"] } };
 
 /** Latin names must be capitalised; Hebrew and Greek have no reliable case. */
 function startsLikeBookName(window: string): boolean {
@@ -97,15 +100,13 @@ function scanLine(line: string, out: Found[]) {
       const ref = parseReference(`${window} ${tail}`);
       if (!ref || ref.verseStart == null) continue;
       const rest = line.slice(match.index + tail.length);
-      const crossChapter = CROSS_CHAPTER_TAIL.test(rest);
+      const across = CROSS_CHAPTER_TAIL.exec(rest), last = across && parseReference(`${window} ${across[1]}`);
       const numbers = ARABIC_PAIR.exec(tail.replace(/\s+/g, ""));
-      const reversed = Boolean(numbers && numbers[3] && Number(numbers[3]) < Number(numbers[2]));
-      if (crossChapter || reversed) {
-        const extra = crossChapter ? rest.match(/^\s*[-\u2010-\u2015]\s*\d{1,3}\s*:\s*\d{1,3}/u)?.[0] ?? "" : "";
-        out.push({ skipped: { text: `${window} ${tail}${extra}`.replace(/\s+/g, " "), reason: crossChapter ? "cross-chapter-range" : "reversed-range" } });
-      } else {
-        out.push({ ref });
-      }
+      const order = last ? last.chapter! - ref.chapter! || last.verseStart! - ref.verseStart
+        : numbers?.[3] ? Number(numbers[3]) - Number(numbers[2]) : 0;
+      if (order < 0 || (across && !last)) out.push({ skipped: { text: `${window} ${tail}${across?.[0] ?? ""}`.replace(/\s+/g, " "), reason: "reversed-range" } });
+      // "1:1-1:5" is the same passage as "1:1-5".
+      else out.push({ ref: last ? { ...ref, verseEnd: last.verseStart, ...(last.chapter !== ref.chapter ? { chapterEnd: last.chapter! } : {}) } : ref });
       break;
     }
   }
@@ -138,17 +139,20 @@ function proseText(body: unknown, doc: unknown): string {
   return text.replace(/\{\{fn:\d+\}\}/g, " ");
 }
 
-function compare(a: ParsedReference, b: ParsedReference, keyA: string, keyB: string): number {
+/** Canonical order: book, chapter, first verse, then the shorter passage. */
+export function compareIndexedReferences(a: IndexedReference, b: IndexedReference, keyA: string, keyB: string): number {
   const nullFirst = (x: number | null, y: number | null) => (x ?? 0) - (y ?? 0);
   return (bookOrder.get(a.osis) ?? Infinity) - (bookOrder.get(b.osis) ?? Infinity)
-    || nullFirst(a.chapter, b.chapter) || nullFirst(a.verseStart, b.verseStart) || nullFirst(a.verseEnd, b.verseEnd)
+    || nullFirst(a.chapter, b.chapter) || nullFirst(a.verseStart, b.verseStart) || nullFirst(a.chapterEnd ?? a.chapter, b.chapterEnd ?? b.chapter) || nullFirst(a.verseEnd, b.verseEnd)
     || (keyA < keyB ? -1 : keyA > keyB ? 1 : 0);
 }
 
-const referenceKey = (ref: ParsedReference) => `${ref.osis}|${ref.chapter}|${ref.verseStart}|${ref.verseEnd}`;
+/** `osis|chapter|verseStart|verseEnd`, and the last chapter when it is a later one. */
+export const indexedReferenceKey = (ref: IndexedReference) => `${ref.osis}|${ref.chapter}|${ref.verseStart}|${ref.verseEnd}${ref.chapterEnd ? `|${ref.chapterEnd}` : ""}`;
+export const indexedReferenceLabel = (ref: IndexedReference) => ref.chapterEnd ? `${referenceLabel({ ...ref, verseEnd: null })}-${ref.chapterEnd}:${ref.verseEnd}` : referenceLabel(ref);
 
 /** References in one piece of text, in reading order, duplicates kept. */
-export function scanScriptureReferences(text: string): ParsedReference[] {
+export function scanScriptureReferences(text: string): IndexedReference[] {
   return scan(typeof text === "string" ? text : "").flatMap(item => ("ref" in item ? [item.ref] : []));
 }
 
@@ -164,8 +168,8 @@ export function buildScriptureReferenceIndex(source: ReferenceIndexSource): Scri
     if (typeof text !== "string" || !text) return;
     for (const item of scan(text)) {
       if ("skipped" in item) { skipped.push({ ...item.skipped, source: kind }); continue; }
-      const key = referenceKey(item.ref);
-      const entry = entries.get(key) ?? { key, ref: item.ref, label: referenceLabel(item.ref), count: 0, sources: { commentary: 0, articles: 0 } };
+      const key = indexedReferenceKey(item.ref);
+      const entry = entries.get(key) ?? { key, ref: item.ref, label: indexedReferenceLabel(item.ref), count: 0, sources: { commentary: 0, articles: 0 } };
       entry.count += 1;
       entry.sources[kind] += 1;
       entries.set(key, entry);
@@ -183,7 +187,7 @@ export function buildScriptureReferenceIndex(source: ReferenceIndexSource): Scri
     add("articles", proseText(article.body, article.body_doc));
   }
 
-  return { entries: [...entries.values()].sort((a, b) => compare(a.ref, b.ref, a.key, b.key)), skipped };
+  return { entries: [...entries.values()].sort((a, b) => compareIndexedReferences(a.ref, b.ref, a.key, b.key)), skipped };
 }
 
 /**
