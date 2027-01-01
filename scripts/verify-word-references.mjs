@@ -164,6 +164,17 @@ try {
     assert.ok(await card.locator('p[lang="he"][dir="rtl"]').first().isVisible(), "the filter keeps the chosen text");
     assert.equal(await more.count(), 0);
     assert.ok(await book.evaluate(el => el === document.activeElement), "focus stays on the filter");
+    if (!mobile) {
+      // A listbox may be positioned outside the card. When the result shrinks
+      // it may disappear above another reader word without a new user click.
+      const otherWord = page.locator('[id="Gen.1.1"] button[data-word-study]').nth(1);
+      await otherWord.dispatchEvent("pointerover", {pointerType:"mouse", bubbles:true});
+      await page.waitForTimeout(350);
+      assert.equal(await word.getAttribute("aria-expanded"), "true", "focused book selection survives pointer re-hit on underlying scripture");
+      assert.equal(await otherWord.getAttribute("aria-expanded"), "false");
+      assert.equal(await references.getAttribute("aria-selected"), "true");
+      assert.equal(await book.getAttribute("data-value"), "exodus");
+    }
     if (process.env.DRASHX_SHOTS) await page.screenshot({ path: `${process.env.DRASHX_SHOTS}/word-books-${width}.png` });
     // A slow answer for a book already left must not replace the new choice.
     await pick("Genesis (26)");
