@@ -4,7 +4,7 @@ import { badgeLetter, badgePaint, badgeSvg } from "@/app/components/project-badg
 import { automaticProjectBadge } from "@/lib/project-badge";
 import { avatarSvg } from "@/lib/avatar-svg";
 import { clipShareText } from "@/lib/public-work-sharing";
-import { shareImageTitleLines } from "@/lib/share-image-bidi";
+import { shapedArabic, shareImageTitleLines } from "@/lib/share-image-bidi";
 import { homeShareHeadlineLines, homeShareSubheading, type IdentityShare } from "@/lib/public-identity-share";
 import sharp from "sharp";
 import {rasterShareText,shareCardFonts,shareCardFontFamily} from "@/lib/share-card-fonts";
@@ -34,10 +34,6 @@ async function artwork(share:IdentityShare){
   if(url)return <img src={url} width={size} height={size} style={{borderRadius:size/2,flexShrink:0}} alt=""/>;
   return <div style={{display:"flex",width:size,height:size,flexShrink:0,borderRadius:size/2,background:"#e6e8eb",alignItems:"center",justifyContent:"center"}}><svg width="105" height="105" viewBox="0 0 24 24" fill="none" stroke={ink} strokeWidth="1.5" strokeLinecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg></div>;
 }
-// Satori shapes connected Arabic text itself. The shared visual-order helper
-// is needed for Hebrew but Arabic shaping needs its contiguous run in logical
-// order; retain visual positioning of runs within mixed-script titles.
-const shapedArabic=(text:string)=>text.replace(/\p{Script=Arabic}[\p{Script=Arabic}\p{M}]*(?: +\p{Script=Arabic}[\p{Script=Arabic}\p{M}]*)*/gu,run=>Array.from(new Intl.Segmenter(undefined,{granularity:"grapheme"}).segment(run),part=>part.segment).reverse().join(""));
 function headline(value:string){
   // Bounded grapheme lines preserve diacritics and emoji clusters; use existing
   // bidi helper for Satori, whose renderer does not apply the browser's bidi algorithm.
