@@ -2,7 +2,9 @@
 
 DrashX is a collaborative web app for writing Bible commentary. A project covers one or more books. For each verse it shows the original-language text, an English translation the project can edit, and an ordered list of commentaries. Each commentary has its own footnotes. An appendix holds articles. A book can be exported to a KDP hardcover PDF. The user chooses the trim and the margin preset. The trims are 5.5 × 8.5, 6 × 9, 6.14 × 9.21, 7 × 10, and 8.25 × 11 inches. 7 × 10 is the default, the closest hardcover trim to the ArtScroll Stone Edition Chumash. The margin presets are Standard and Minimal.
 
-This document, the database, the full Tanakh and New Testament import, sign-in with projects, and the chapter reader are in place. Commentary editing is not.
+**Current baseline (1.0.43, January 1, 2027):** the Tanakh and New Testament reader, additional reviewed collections, project-scoped commentary and article editing, footnotes, eligible project translation editing, invitations and the PDF/Word/EPUB export studio are in production. The presence of a route, migration or test does not establish that a separately gated capability is enabled. Billing and the public Pro launch remain ahead; individual features and corpus editions retain their access and rights checks. See [ROADMAP.md](ROADMAP.md) for outstanding work and the release records described below.
+
+This document retains the original architecture and print-design rationale. Historical design notes are not deployment instructions or a guarantee that every proposal has shipped.
 
 ## Stack
 
@@ -48,7 +50,7 @@ That biblical spine is three levels deep, which is the wrong shape for a corpus 
 
 `verse_tokens` is one row per word of that stored text, ordered by `position` from zero. The surface is the word the reader already shows, including maqqef and punctuation. Lemma, root, prefixes, suffixes, part of speech, gender, number, person, tense or stem, gloss, a Strong's id, and the raw morph code are filled only when the source has them. The popover reads this table. It does not parse morphology in the browser. Anonymous clients can select the rows. Only the service role can write them. `scripts/load-tokens.ts` upserts them. `npm run load:tokens -- --dry-run` prints the counts and does not connect.
 
-Base English is global, not per project:
+The standard English editions are global reference texts, not project-owned copies:
 
 | Work | Base translation | License |
 | --- | --- | --- |
@@ -57,7 +59,7 @@ Base English is global, not per project:
 
 `work_base_translations` points at that edition. `verse_translations` holds its text. Hebrew verse numbers follow the Leningrad Codex and JPS, which differ from some Protestant numbers in the Writings. That shows up when the full Tanakh is imported, not in Genesis.
 
-A **project** has a slug, an owner, and members. Membership controls access to project writing, not which public book can be opened. Historical `project_books` rows are preserved for compatibility with export preferences, but are not a reader gate. Project English uses the base unless there is a saved override; existing overrides are preserved across reseeds.
+A **project** has a slug, an owner, and members. Membership controls access to project writing, not which public book can be opened. Historical `project_books` rows are preserved for compatibility with export preferences, but are not a reader gate. Eligible projects select a supported base edition (standard, ASV 1901 or DXT 2026 where available); `project_translation_settings` records the selection and its lock. `lib/project-translation-base.ts` preserves saved overrides, uses ASV fallback only where supported, and fails closed if a locked DXT verse is unavailable. Existing overrides are preserved across reseeds.
 
 Commentary rows belong to one verse in one project:
 
@@ -77,15 +79,18 @@ Ids are `bigint identity`. The database is one Supabase project, and sequential 
 
 ## Permissions
 
-Roles live on `project_members`:
+Roles live on `project_members`; `lib/project-access.ts` maps legacy role, access level and explicit permissions. The UI labels are:
 
 | Role | Can |
 | --- | --- |
-| owner | Everything an editor can do, plus invites, roles, and deleting the project. |
-| editor | Edit the project text, every commentary, articles, introductions, and order. |
-| viewer | Read the project. |
+| Owner (Admin) | Manage membership and exercise the owner/admin writing permissions. |
+| Admin | Admin writing permissions and eligible project settings; owner-only membership management is separate. |
+| Editor | Eligible commentary, reply and translation operations; editing/deletion of posts is scoped to the permitted author's content. |
+| Consultant | Add, edit and delete their own eligible replies. |
+| Viewer | Read project content, subject to access rules. |
+| Custom | Only the explicitly granted supported permissions. |
 
-An invite offers Edit or View. It cannot create another owner. Tokens last 14 days. `accept_project_invite(token)` checks that the signed-in account's email matches. `accept_my_invites()` accepts every open invite for the signed-in email, which is what runs after register, confirm, and log in. The app does not send the invite email. The owner copies a link (`/invite/<token>`). Signing in with the invited address also accepts it, so the link is optional. The last owner cannot be removed or demoted. `projects.owner_id` cannot be reassigned through an update.
+Server operations and RLS, not a UI label, determine the final authorization. Invitations and role changes must preserve owner-only checks, account identity and membership invariants; consult the current migrations and `scripts/verify-project-invitations.ts`, not historic token behavior. Single-use invitations and other separately gated project features must not be described as active solely because their implementation exists.
 
 Reference texts are world-readable, including to anonymous clients. Project tables are not granted to the anonymous role at all. Members read project rows. The helper functions (`private.can_read`, `private.can_edit`, `private.is_owner`) are `security definer`, live outside the API schema, and check `auth.uid()` inside the function so a policy lookup does not recurse through row-level security. Policies call them as `(select private.can_read(project_id))` so Postgres can cache the check for the statement.
 
@@ -98,8 +103,8 @@ Realtime is enabled for translations, commentaries, footnotes, articles, and int
 The import is `npm run import:texts`. It writes `data/texts` and, with `--load`, upserts into Supabase. `npm run import:texts -- --load` does not re-download: it upserts every committed book, in batches of 200, plus `book_aliases` and the parashah rows. It needs `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`. `npm test` checks the committed texts and does not need the network.
 
 ```bash
-NEXT_PUBLIC_SUPABASE_URL=https://fhgjpkyjwnxysijcwjwl.supabase.co \
-SUPABASE_SERVICE_ROLE_KEY=your-service-role-key \
+NEXT_PUBLIC_SUPABASE_URL=your-local-supabase-url \
+SUPABASE_SERVICE_ROLE_KEY=your-local-service-role-key \
 npm run import:texts -- --load
 ```
 
@@ -137,7 +142,7 @@ The Matthew sample is 52 pages, each exactly 7 by 10 inches. That file happens t
 
 Pages toward the back of the file are drafts (unaccented Greek, repeated English, a notes section). The export target is the consistent facing-page pattern at the front, not every page of the file.
 
-### How the PDF will be made
+### Page composer design rationale
 
 A page composer in the browser, printed by Playwright (headless Chromium).
 
@@ -178,40 +183,48 @@ There is no bleed. The user picks **Standard** or **Minimal** margins. Minimal f
 
 `hardcoverPageCountWarning` returns a warning under 75 pages and over 550. Over 550 means the book has to be split into volumes before it can be a KDP hardcover. The sample's 52 pages would warn; a real volume has to clear 75 pages.
 
-## Roadmap
+## Roadmap and release records
 
-The one-line index is in [ROADMAP.md](ROADMAP.md). Scope, acceptance, and schema are in [specs/](specs/).
+The one-line milestone index is in [ROADMAP.md](ROADMAP.md). Scope, acceptance, and schema are in [specs/](specs/). GitHub Issues hold the sprint backlog; the active release and QA handoff record is Linear AUS-244. No new Linear backlog mirrors are needed.
+
+There are distinct version records:
+
+- **Public weekly changelog:** `data/public-releases.ts` is the canonical published manifest for `/changelog` and `/changelog/rss.xml`. As of this baseline its first entry is v1.0.12 (December 30). Publish a new weekly entry on the owner's Wednesday cadence only after verified functionality; preserve every published version ID, timestamp, anchor and RSS GUID.
+- **Deployment releases:** each separately approved production train has its own matching GitHub Release tag at the verified live commit and a `RELEASE LIVE: <version>` comment on AUS-244 specifying full/partial tickets and disabled/queued work. The baseline deployment is v1.0.43. Tags can advance between weekly public entries; do not create a new marketing entry for every deployment.
+- **Build/package metadata:** `package.json` and the root `package-lock.json` version fields agree on 1.0.0, the approved launch baseline. Update them together when the product version changes; do not mechanically overwrite them from the deployment tag or rewrite past weekly public entries. Pro launch is reserved for 2.0.
+
+GitHub #146 and #243 are shipped; #73 retains its separate launch-media/verse-post scope and #23 retains Material 3 alignment under #332.
 
 ## Environment
 
-Copy `.env.example` to `.env.local`. The app builds and shows a "not configured" state when these are empty. Sign-in and `npm run import:texts -- --load` need:
+Copy `.env.example` to `.env.local`. The app builds and shows a "not configured" state when these are empty. Use the environment-specific configuration; do not point local or staging tests at production. The basic reader/auth and separately authorized import settings are:
 
 | Variable | Who can see it | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SUPABASE_URL` | Browser | `https://fhgjpkyjwnxysijcwjwl.supabase.co` |
-| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Browser | Publishable key `sb_publishable_NNUuCzKun5a1_EhfMThzHQ_Pwcmk6Mq`. Row-level security is what limits it. |
+| `NEXT_PUBLIC_SUPABASE_URL` | Browser | Environment-specific Supabase project URL. |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Browser | Environment-specific publishable key; RLS limits access. |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Browser | Optional older name, used only if the publishable key is empty. |
 | `SUPABASE_SERVICE_ROLE_KEY` | The import script only | Loads verse text. Bypasses row-level security. Not required for sign-in, and not a Vercel variable for the app. |
 | `NEXT_PUBLIC_SITE_URL` | Browser | Canonical site origin. Defaults to `https://www.drashx.com` when unset. |
 
-The Supabase project ref is `fhgjpkyjwnxysijcwjwl`. Apply `supabase/migrations/20261212120000_core_schema.sql` once in the SQL editor. Do not put the service role key in a `NEXT_PUBLIC_` variable.
+Apply the ordered migration set to a fresh local database for schema QA. For hosted staging and production, verify exact migration history and release scope before applying separately approved migrations. Never put service-role credentials in a `NEXT_PUBLIC_` variable.
 
 Auth uses `@supabase/ssr`. Next.js 16 refreshes the session in `proxy.ts` (the current name for middleware). Register and log in are server actions. Confirmation links land on `/auth/confirm`, which exchanges the `code` or `token_hash`.
 
 In the Supabase dashboard, Authentication → URL configuration:
 
-- Site URL: `NEXT_PUBLIC_SITE_URL`, default `https://www.drashx.com`. There is no redirect between www and the apex. Switching the canonical host to `https://drashx.com` is deferred.
-- Redirect URLs: the configured site origin, `https://www.drashx.com/**`, `https://drashx.com/**`, `https://*.vercel.app/**`, and `http://localhost:3000/**`
+- Site URL: `NEXT_PUBLIC_SITE_URL`, default `https://www.drashx.com`. The apex redirects permanently to the canonical www host, preserving the requested path and query.
+- Redirect URLs: use the approved, environment-specific callbacks and exact allowed origins. The production recovery callback is `https://www.drashx.com/auth/recovery/reset`; temporary preview credentials and callbacks belong only to protected staging. Do not add wildcard origins based on this historical document.
 
 Turn on email confirmation if you want the check-your-email step. The register action sets `emailRedirectTo` to `{origin}/auth/confirm`, and that origin has to be in the redirect list.
 
-Vercel environment variables for the app: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and, when the host is not the default, `NEXT_PUBLIC_SITE_URL`. Add them for Production and Preview. Do not add the service role key to Vercel.
+Vercel environment variables for the app: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and, when the host is not the default, `NEXT_PUBLIC_SITE_URL`. Configure Production and Preview separately; do not copy production credentials to Preview. Do not add the service role key to the browser or use it for ordinary sign-in.
 
-The export worker in phase 9 will need its own runtime (Playwright plus the font files). No variable is reserved for that yet.
+The PDF export route now runs a Chromium worker with bundled font assets; verify actual output and rights for each supported layout. Do not infer production activation from local preview tests.
 
-## Decisions needed
+## Historical phase-one design decisions
 
-These are the choices phase 1 made so the schema and the import could exist. Each one is easy to change before phase 9, and expensive to change after the book is being typeset.
+These were early design questions and are retained as historical context, not current open decisions or authorization to change production. The current baseline and role/release records above supersede them.
 
 1. **Greek base text.** SBLGNT, CC BY 4.0, as the closest open text to the sample. Confirm, or supply a license for NA28 if the `Φάρες` spelling and the rest of that edition should be the base instead.
 2. **Trim and margins.** The user chooses the KDP hardcover trim and Standard or Minimal margins. 7 × 10 in is the default. The Stone Chumash is 8 × 9.5, which hardcover cannot print.

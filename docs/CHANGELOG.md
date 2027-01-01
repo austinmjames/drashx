@@ -4,6 +4,12 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Reader text size follows the visible language (#26, #426)
+One Text size slider controls the visible language, or both when linked; separate sizes retain independent values. Original-only, English-only, and bilingual chapter and section readers share the same controls. No schema change.
+
+### Architecture and release metadata reconciliation (#152)
+Correct the shipped-state documentation, preserve published changelog IDs and RSS dates, and distinguish weekly changelog entries, deployment tags and package metadata. Regression checks only; no public release-history change.
+
 ### Two free PDF exports a month, ready for the Pro launch, off (#806)
 When switched on, a Free account can download two finished 7 × 10 inch book PDFs each calendar month with a Created with DrashX line on the copyright or title page. Previews, failed builds, the same unchanged book again, Word and EPUB are not counted, and Pro is unlimited. Off until the Pro launch is approved. Each build holds its own place, a whole section-based work is counted only for a request from a DrashX page, and a daily fingerprint-removal job is scheduled only on databases where the scheduler is installed. Needs migration 20270101033500.
 
