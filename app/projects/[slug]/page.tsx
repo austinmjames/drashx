@@ -16,6 +16,7 @@ import {ProjectSupportManager} from "@/app/components/project-support-manager";
 import {ProjectAnnouncementManager,ProjectLatestUpdate} from "@/app/components/project-community";
 import {memberBioMap} from "@/lib/project-member-bios";
 import {ProjectMemberBio} from "./project-member-bio";
+import { ComparePlansLink } from "./compare-plans-link";
 import { DirectInviteForm } from "./direct-invite-form";
 import { SingleUseInviteForm } from "./single-use-invite-form";
 import { PendingInviteAccess } from "./pending-invite-access";
@@ -431,6 +432,7 @@ async function ProjectDetail({
               <PendingSubmitButton pendingLabel="Creating link…" className={`${accountSecondaryButtonClass} w-fit`}>Create link</PendingSubmitButton>
             </form>}
             {singleAvailable&&<SingleUseInviteForm slug={project.slug}/>}
+            {(members??[]).some(member=>member.user_id!==project.owner_id)&&!hasComplimentaryProjectPro(user,project.owner_id,role)&&<Suspense fallback={null}><ComparePlansLink/></Suspense>}
           </div>
         </details>
         {/* Nothing waiting, nothing past and nothing failed: no empty card. */}
