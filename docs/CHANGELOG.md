@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Retired notification functions
+Removed 15 superseded database notification functions and three unused private helpers. Current notification views and stored content are unchanged.
+
 ### Unknown dates in their own time on the timeline (#695)
 An event whose exact date is unknown appears within its supported historical period; expanded cards explain the period, and open-ended periods do not invent an end year.
 
