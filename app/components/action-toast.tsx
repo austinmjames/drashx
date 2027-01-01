@@ -151,6 +151,11 @@ export function dismissActionToast() {
   notify();
 }
 
+/** Take back one notice that no longer applies, leaving any newer notice alone. */
+export function withdrawActionToast(id: number | null) {
+  if (id !== null && toast?.id === id) dismissActionToast();
+}
+
 export function dismissActionToastFromEscape(
   event?: { preventDefault?: () => void; stopPropagation?: () => void },
   dialogOverride?: HTMLDialogElement | null,
@@ -202,13 +207,14 @@ export function triggerActionToastAction() {
   action.onClick();
 }
 
-/** A native dialog is in the browser's top layer; put its feedback there too. */
+/** A native dialog is in the browser's top layer; put its feedback there too.
+ * Returns the notice's id, so a caller whose notice goes stale can withdraw it. */
 export function showActionToast(
   message: string,
   tone: Toast["tone"] = "success",
   options: ActionToastOptions = {},
-) {
-  if (!message) return;
+): number | null {
+  if (!message) return null;
   const target = [...document.querySelectorAll<HTMLDialogElement>("dialog[open]")].at(-1) ?? null;
   const durationMs = resolveToastDurationMs(tone, Boolean(options.action), options.durationMs);
   const dismissible = options.dismissible ?? (tone === "error" || Boolean(options.action) || durationMs === null);
@@ -229,8 +235,10 @@ export function showActionToast(
     dismissible,
     durationMs,
   };
+  const id = toast.id;
   if (durationMs !== null) startTimer(durationMs);
   notify();
+  return id;
 }
 
 export function ActionToastViewport() {

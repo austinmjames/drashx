@@ -95,22 +95,23 @@ export async function POST(request: Request) {
     try{entities=researchResourceEntities(resourceEntityQuery(q));}catch{/* Static tools remain available if catalog is unavailable. */}
     results.push(...resourceSearch(q,entities,type==="all"));
   }
-  const writing = Boolean(project && ["all","article","commentary"].includes(type));
+  const writing = Boolean(project && ["all","article","commentary","tag"].includes(type));
   const people = type==="all" || type==="users";
   if (results.filter(row=>row.kind!=="resource").length<4 && (writing || people)) {
     const access = session ?? {supabase:await createClient(),user:null};
     if (access.supabase) {
       const [texts,profiles] = await Promise.all([
-        writing && access.user ? access.supabase.rpc("search_project_writing",{p_slug:project,p_query:q,p_type:type}) : null,
+        writing && access.user ? type==="tag" ? access.supabase.rpc("search_project_tags",{p_slug:project,p_query:q}) : access.supabase.rpc("search_project_writing",{p_slug:project,p_query:q,p_type:type}) : null,
         people ? access.supabase.rpc("search_public_profiles",{p_query:q}) : null,
       ]);
       for (const row of texts?.data ?? []) {
+        const tag = typeof row.tag==="string" ? {tag:row.tag as string} : {};
         const book = typeof row.book==="string" ? findCatalogBook(row.book) : null;
         if (!project || !book || !book.chapters.includes(row.chapter) || !Number.isSafeInteger(row.entry_id) || row.entry_id<1 || typeof row.label!=="string") continue;
-        if (row.kind==="article") results.push({kind:"article",title:row.label,book:book.slug,chapter:row.chapter,
+        if (row.kind==="article") results.push({...tag,kind:"article",title:row.label,book:book.slug,chapter:row.chapter,
           displayReference:String(displayedVerseAddresses(numbering,book.osis,{chapter:row.chapter,verse:1})[0]?.chapter ?? row.chapter),
           href:`${chapterDestination(project,book.slug,row.chapter)}/introductions/${row.entry_id}`});
-        if (row.kind==="commentary" && Number.isSafeInteger(row.verse)) results.push({kind:"commentary",title:row.label,book:book.slug,chapter:row.chapter,verse:row.verse,
+        if (row.kind==="commentary" && Number.isSafeInteger(row.verse)) results.push({...tag,kind:"commentary",title:row.label,book:book.slug,chapter:row.chapter,verse:row.verse,
           displayReference:projectVerseLabel(numbering,book.osis,{chapter:row.chapter,verse:row.verse}),
           href:`${chapterDestination(project,book.slug,row.chapter,row.verse).split("#")[0]}&commentary=${row.entry_id}#commentary-${row.entry_id}`});
       }

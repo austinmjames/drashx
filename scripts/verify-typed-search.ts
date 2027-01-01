@@ -5,6 +5,7 @@ import { searchPublicVerseText, searchPublicVersePage, findCatalogBook } from ".
 import { parseScriptureSearchFilter, scripturePageSize } from "../lib/scripture-search";
 import { parseReference } from "../lib/references";
 import { rankSearch, type SearchHit } from "../lib/site-search";
+import { submittedTags, withTags } from "../lib/entry-tags";
 
 assert.equal(readerNaming("Judaism","Christian"),"jewish");
 assert.equal(readerNaming("Christianity","Jewish"),"christian");
@@ -84,3 +85,16 @@ assert.equal(rankSearch([...verseHits,resource],"all",true)[3]?.kind,"resource")
 assert.deepEqual(rankSearch([...verseHits,resource],"all"),verseHits);
 assert.equal(rankSearch([...verseHits,resource],"resource").length,1);
 console.log("Resources: alias, map, exact timeline anchor, Strong’s, result limit and passage priority PASS");
+
+// Project tags (#262): a tag search lists its entries only, and more than four of them.
+{
+  const tagged = [{ kind: "users" as const, title: "P", href: "/p" }, ...Array.from({ length: 24 }, (_, index) => ({ kind: index % 2 ? "article" as const : "commentary" as const, title: "T", href: `/t${index}`, tag: "Creation" }))];
+  const found = rankSearch(tagged, "tag");
+  assert.equal(found.length, 20);
+  assert(found.every(hit => hit.kind !== "users"));
+  assert.deepEqual(withTags(["Light"], " light , day   one,,אור, DAY ONE"), ["Light", "day one", "אור"]);
+  assert.equal(withTags(Array.from({ length: 20 }, (_, index) => `t${index}`), "more").length, 20);
+  assert.equal(submittedTags(null), null);
+  assert.deepEqual(submittedTags('["Light"]'), ["Light"]);
+  for (const bad of ["{", '"Light"', "[1]", '[" Light"]', '["a,b"]', JSON.stringify(["x".repeat(41)])]) assert.equal(submittedTags(bad), undefined, bad);
+}
