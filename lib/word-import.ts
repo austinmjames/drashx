@@ -166,21 +166,26 @@ async function read(bytes: Uint8Array): Promise<WordManuscript> {
       }
     }
   }
+  /** A row or cell deleted with tracked changes, at any depth. Nothing in it may come back. */
+  function removed(item: Element) {
+    const gone = item.name === "w:del" || item.name === "w:moveFrom" || Boolean(item.name === "w:tr" ? child(child(item, "w:trPr"), "w:del") : item.name === "w:tc" && child(child(item, "w:tcPr"), "w:cellDel"));
+    if (gone) left.changes = true;
+    return gone;
+  }
   /** Everything inside with one of these names, in order, through content controls and the other names given. */
   function* inside(element: Element, wanted: string, through: readonly string[] = []): Generator<Element> {
     for (const item of element.children) {
+      if (removed(item)) continue;
       if (item.name === wanted) yield item;
       else if (through.includes(item.name) || wrappers.has(item.name)) yield* inside(item, wanted, through);
     }
   }
   const paragraphs = (element: Element) => inside(element, "w:p", ["w:tbl", "w:tr", "w:tc"]);
-  /** The rows a reader sees. A row deleted with tracked changes is gone. */
-  const rowsOf = (table: Element) => [...inside(table, "w:tr")].filter(row => { const gone = Boolean(child(child(row, "w:trPr"), "w:del")); if (gone) left.changes = true; return !gone; });
   /** Paragraphs and tables in order. A table of one cell is only a box around its text. */
   function* flow(element: Element): Generator<Element> {
     for (const item of element.children) {
       if (item.name === "w:p") yield item;
-      else if (item.name === "w:tbl") { const rows = rowsOf(item), cells = rows.length === 1 ? [...inside(rows[0], "w:tc")] : []; if (cells.length === 1) yield* flow(cells[0]); else yield item; }
+      else if (item.name === "w:tbl") { const rows = [...inside(item, "w:tr")], cells = rows.length === 1 ? [...inside(rows[0], "w:tc")] : []; if (cells.length === 1) yield* flow(cells[0]); else yield item; }
       else if (wrappers.has(item.name)) yield* flow(item);
     }
   }
@@ -195,7 +200,7 @@ async function read(bytes: Uint8Array): Promise<WordManuscript> {
   }
   /** Merged cells become separate ones with the text in the first, as when a table is pasted into an article. */
   function table(element: Element): IntroNode[] {
-    const source = rowsOf(element), count = (from: Element | undefined, name: string) => Math.min(Math.max(Number(val(child(from, name)) ?? 0) || 0, 0), 64);
+    const source = [...inside(element, "w:tr")], count = (from: Element | undefined, name: string) => Math.min(Math.max(Number(val(child(from, name)) ?? 0) || 0, 0), 64);
     let rows = source.map(row => [
       ...Array.from({ length: count(child(row, "w:trPr"), "w:gridBefore") }, (): IntroNode[] => []),
       ...[...inside(row, "w:tc")].flatMap(cell => [cellText(cell), ...Array.from({ length: Math.max(count(child(cell, "w:tcPr"), "w:gridSpan") - 1, 0) }, (): IntroNode[] => [])]),
