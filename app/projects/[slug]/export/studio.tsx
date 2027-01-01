@@ -32,7 +32,7 @@ import { isPreflightNotice, type PreflightNotice } from "@/lib/export-problem";
 import { Skeleton } from "@/app/components/skeleton";
 import { KDP_HARDCOVER_TRIMS } from "@/lib/print";
 import { exportLastChapter, VERSE_NUMBERINGS, verseNumberingName, type VerseNumbering } from "@/lib/verse-numbering";
-import { effectiveVerseLayout, inlineAnnotatedScripture, type ExportBook, type ExportOptions } from "@/lib/project-export-options";
+import { effectiveVerseLayout, inlineAnnotatedScripture, verseRangeInOrder, type ExportBook, type ExportOptions } from "@/lib/project-export-options";
 import { displayExportBook, type ExportBookCoverage } from "@/lib/export-book-picker";
 import { type ReaderNaming } from "@/lib/reader-names";
 import {type CreditCatalog,removeContributorCredit,restoreContributorCredits} from "@/lib/publication-credits";
@@ -127,7 +127,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
   const effectiveNumbering = !values.numbering || values.numbering === "project" ? projectNumbering : values.numbering;
   const maxChapter = book ? exportLastChapter(effectiveNumbering, book.osis ?? "", book.chapterCount) : 0;
   const validContent = values.original || values.translation || values.commentary;
-  const validRange = values.range === "project" ? values.bookIds.length > 0 : Boolean(book && (values.range !== "chapters" || (values.start >= 1 && values.end >= values.start && values.end <= maxChapter)));
+  const validRange = values.range === "project" ? values.bookIds.length > 0 : Boolean(book && (values.range !== "chapters" || (values.start >= 1 && values.end >= values.start && values.end <= maxChapter && verseRangeInOrder(values))));
   const current = preview?.settings === JSON.stringify(outputSettings);
   const previewReady = current && pending !== "preview";
   function goToPreview() {
@@ -238,12 +238,14 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
             {values.range !== "project" && <div className={field}><span>Book</span>
               <SelectMenu fullWidth label="Book" value={String(book?.id??0)}
                 options={[{value:"0",label:"Choose a book"},...books.map(b=>({value:String(b.id),label:displayExportBook(b,naming)}))]}
-                onChange={value=>{setValues(v=>({...v,book:Number(value),start:1,end:1}));setMessage("");}}/>
+                onChange={value=>{setValues(v=>({...v,book:Number(value),start:1,end:1,startVerse:undefined,endVerse:undefined}));setMessage("");}}/>
             </div>}
-            {values.range === "chapters" && book && <>
+            {values.range === "chapters" && book && <div className="col-span-full grid min-w-0 grid-cols-2 gap-3 sm:grid-cols-4">
               <label className={field}>First chapter<input className={inputClass} type="number" min="1" max={maxChapter} value={values.start||""} onChange={e=>set("start",Number(e.target.value))}/></label>
+              <label className={field}>First verse<input className={inputClass} type="number" min="1" max="999" placeholder="First" value={values.startVerse??""} onChange={e=>set("startVerse",Number(e.target.value)||undefined)}/></label>
               <label className={field}>Last chapter<input className={inputClass} type="number" min="1" max={maxChapter} value={values.end||""} onChange={e=>set("end",Number(e.target.value))}/></label>
-            </>}
+              <label className={field}>Last verse<input className={inputClass} type="number" min="1" max="999" placeholder="Last" value={values.endVerse??""} onChange={e=>set("endVerse",Number(e.target.value)||undefined)}/></label>
+            </div>}
           </div>
           {values.range === "project" && <ExportBookSelection roots={taxonomy} books={books} coverage={coverage} naming={naming} ids={values.bookIds} onChange={ids=>set("bookIds",ids)}/>}
         </ExportSection>
@@ -382,7 +384,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
         </ExportSection>}
       </fieldset>
       {!validContent && <StatusLine>Turn on at least one content option.</StatusLine>}
-      {!validRange && <StatusLine>{values.range==="project"?"Choose the books you want to export.":!book?"Choose a book to export.":"Enter a valid first and last chapter."}</StatusLine>}
+      {!validRange && <StatusLine>{values.range==="project"?"Choose the books you want to export.":!book?"Choose a book to export.":"Enter a valid first and last chapter and verse."}</StatusLine>}
       {!validCredits && <StatusLine>Complete or remove unfinished credits before building your PDF.</StatusLine>}
       {creditCatalog?.unavailable&&<StatusNotice tone="error" retry>Contributor credits could not be checked. Try again before exporting.</StatusNotice>}
       {pendingCredit&&<StatusLine>Ask contributors to approve their Credit in Profile, or remove the pending credit before building.</StatusLine>}

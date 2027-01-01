@@ -5,7 +5,40 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## Not yet released
 
 ### Voluntary feedback and reviews (off)
-AUS-278: Settings → Help → Send feedback takes one to five stars, an optional comment and what it is about. It is private unless the person ticks an empty box and types a display name; every save asks again. They can change it, stop sharing or erase it, also while feedback is closed. After a saved commentary or a finished export, a small card asks at most once in 45 days, with "Don’t ask again"; the time is kept on the device only and it never appears on page load or while writing. Admin → Feedback lists everything by date, account type and subject, and approves, hides with a reason or pins up to four. The homepage and /reviews show approved reviews only once there are five, and stay out of search results and structured data. Needs `20261231115700_voluntary_feedback.sql`, then `DRASHX_FEEDBACK_ENABLED=1` and `DRASHX_PUBLIC_REVIEWS_ENABLED=1` and both database switches; all are off. Pro 2.0; not run on staging.
+AUS-278: Settings → Help → Send feedback takes one to five stars, an optional comment and what it is about. It is private unless the person ticks an empty box and types a display name; every save asks again. They can change it, stop sharing or erase it, also while feedback is closed. After a saved commentary or a finished export, a small card asks at most once in 45 days, with "Don’t ask again"; the time is kept on the device only and it never appears on page load or while writing. Admin → Feedback lists everything by date, account type and subject, and approves, hides with a reason or pins up to four. The homepage and /reviews show approved reviews only once there are five, and stay out of search results and structured data. Needs `20270101031100_voluntary_feedback.sql`, then `DRASHX_FEEDBACK_ENABLED=1` and `DRASHX_PUBLIC_REVIEWS_ENABLED=1` and both database switches; all are off. Pro 2.0; not run on staging.
+
+### Private project tags (#262)
+Commentary and articles can be tagged from their editor options. Tags stay inside the project: they never appear while reading, in published pages or in exports. Choose Tag as the search type to find everything with a tag.
+
+### Separate reading settings for phone and computer (#47)
+A signed-in account now keeps one set of reading settings for phones and one for computers and tablets, so larger text or a dark theme on one no longer changes the other. Both start from the settings you already have.
+
+### Export from one verse to another (#200)
+The chapter range in Export now has an optional first and last verse, so a selection can begin in the middle of one chapter and end in the middle of another. PDF, Word, EPUB, USFM and USX all follow it, in the project's own verse numbering. Leave the verses empty to export whole chapters, as before.
+
+### Try again when a page is stuck (#446)
+The notice after a page has not opened for 45 seconds now has a Try again button that opens it with a full load. The offer goes away as soon as you open another page, go back, or the page arrives late, so it never pulls you off the page you are on.
+
+### Fewer database reads on every signed-in page (#452)
+The agreement check downloaded the full Privacy Policy on every page and every link fetched ahead. Each server now remembers the published version for one minute. The memory may only confirm someone is up to date; any other answer is read again, and each person's own record is always read.
+
+### Admin keeps keyboard focus (#430)
+Marking an internal account or closing a message report no longer drops keyboard focus. Date ranges read 7, 30 and 90 days and 1 year, and long daily counts scroll in their own area.
+
+### Find & Replace searches the original ASV text (#677)
+Projects based on the American Standard Version can now find and replace in verses they have not edited, as JPS and WEB projects can. Verses the ASV lacks are counted, never filled from another edition. Run migration `20261231133000_find_replace_asv_source.sql` first; until then the search covers saved wording only and says so.
+
+### Browse: a visible Sections label (#434)
+The link beside Books shows the word Sections on phones and Works by section on wider screens, instead of an icon alone. No database change.
+
+### GitHub #789: Weights, money and calendar
+Resources has a new page explaining 79 ancient weights, coins, measures, months and festivals, each with its size or rule, passages and sources. Search finds them by any of their names, and a shared name such as "pound" lists every match. Unknown sizes are said to be unknown, and no modern prices are given. No migration or flag.
+
+### Replace your own edits from an import, and undo earlier imports (#444)
+- When a row in an imported translation differs from one you saved yourself, the review shows the two side by side. Select **Replace my edit**, or replace all of them. Other people's translations and any with footnotes are never replaced.
+- A corrected file can keep its source IDs.
+- **Past imports** lists your last 20, and each can be undone. Undo puts replaced wording back.
+- Needs migration `20270101010000`. Importing itself is still switched off.
 
 ### Recommendations on public project pages
 A public project page now shows the same "Recommended for you" list as a public profile: up to four people and four other projects, beside the page on a wide screen and after it on a phone. Issue #576, AUS-350.

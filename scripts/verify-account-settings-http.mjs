@@ -12,6 +12,7 @@ const prefs = {
   originalFontStep: null, vowels: true, cantillation: false,
 };
 const coverage={showCommentary:true,showTranslation:true,commentaryColor:"default",translationColor:"default"};
+let interrupt = null;
 const rows = new Map([[other, { id: other, reader_prefs: { ...prefs, theme: "light" }, full_name: "Other" }]]);
 const encode = (value) => Buffer.from(JSON.stringify(value)).toString("base64url");
 const expiresAt = Math.floor(Date.now() / 1000) + 3600;
@@ -36,20 +37,32 @@ const mock = createServer(async (req, res) => {
       res.end(JSON.stringify(rows.has(owner) ? [{ reader_prefs: rows.get(owner).reader_prefs }] : []));
       return;
     }
-    assert.equal(req.method, "POST");
     let body = "";
     for await (const chunk of req) body += chunk;
     const row = JSON.parse(body);
-    assert.deepEqual(Object.keys(row).sort(), ["id", "reader_prefs"]);
-    assert.equal(row.id, owner);
+    if (req.method === "POST") {
+      assert.deepEqual(Object.keys(row).sort(), ["id", "reader_prefs"]);
+      assert.equal(row.id, owner);
+      if (rows.has(owner)) return void res.writeHead(409).end(JSON.stringify({ code: "23505", message: "duplicate" }));
+      rows.set(owner, row);
+      return void res.writeHead(201).end();
+    }
+    assert.equal(req.method, "PATCH");
+    assert.deepEqual(Object.keys(row), ["reader_prefs"]);
+    assert.equal(url.searchParams.get("id"), `eq.${owner}`);
+    // Another device saves between this request's read and its write.
+    if (interrupt) { const change = interrupt; interrupt = null; change(); }
+    const before = rows.get(owner).reader_prefs ?? null, wanted = url.searchParams.get("reader_prefs");
+    if (before === null ? wanted !== "is.null" : wanted !== `eq.${JSON.stringify(before)}`) return void res.end("[]");
     rows.set(owner, { ...rows.get(owner), ...row });
-    res.writeHead(201).end();
+    res.end(JSON.stringify([{ id: owner }]));
   } catch (error) {
     console.error(error);
     res.writeHead(500).end(JSON.stringify({ message: "Unexpected fixture request" }));
   }
 });
-mock.listen(0, "127.0.0.1");
+// The address is fixed when the site is built, so a build for a fixture needs the same port here.
+mock.listen(Number(process.env.DRASHX_FIXTURE_API_PORT ?? 0), "127.0.0.1");
 await once(mock, "listening");
 
 const port = process.env.DRASHX_TEST_PORT ?? "31446";
@@ -65,8 +78,8 @@ const next = spawn(process.execPath, ["node_modules/next/dist/bin/next", "start"
 
 try {
   const route = `${base}/api/account/settings`;
-  async function request(method, { signedIn = true, body, type = "application/json", origin } = {}) {
-    return fetch(route, {
+  async function request(method, { signedIn = true, body, type = "application/json", origin, device } = {}) {
+    return fetch(device ? `${route}?device=${device}` : route, {
       method,
       headers: {
         ...(signedIn ? { Cookie: cookie } : {}),
@@ -107,7 +120,35 @@ try {
   assert.equal((await request("PUT",{body:{...prefs,theme:"sepia",coverage:custom}})).status,200);
   assert.deepEqual(await (await request("GET")).json(),{readerPrefs:{...prefs,theme:"sepia",coverage:custom}});
   assert.equal((await request("PUT",{body:{...prefs,theme:"invalid",coverage:custom}})).status,400);
+  // A phone and a computer keep their own settings (#47).
+  const load = async device => (await (await request("GET", { device })).json()).readerPrefs;
+  const save = async (device, body) => assert.equal((await request("PUT", { device, body })).status, 200);
+  const computer = { ...prefs, theme: "sepia", coverage: custom };
+  // Saved before devices were split: both start from the same settings.
+  rows.get(owner).reader_prefs = computer;
+  assert.deepEqual([await load("phone"), await load("computer"), await load()], [computer, computer, computer]);
+  const phone = { ...computer, theme: "dark", fontStep: 0 };
+  await save("phone", phone);
+  assert.deepEqual([await load("phone"), await load("computer")], [phone, computer]);
+  const larger = { ...computer, fontStep: 3 };
+  await save("computer", larger);
+  assert.deepEqual([await load("phone"), await load("computer")], [phone, larger]);
+  // The version before this one reads the computer's settings and ignores the rest.
+  const { phone: kept, ...flat } = rows.get(owner).reader_prefs;
+  assert.deepEqual([flat, kept], [larger, phone]);
+  // Changing the computer first does not carry over to the phone.
+  rows.get(owner).reader_prefs = computer; await save("computer", larger);
+  assert.deepEqual([await load("phone"), await load("computer")], [computer, larger]);
+  // Both save at the same moment: neither is lost.
+  interrupt = () => { rows.get(owner).reader_prefs = { ...rows.get(owner).reader_prefs, phone }; };
+  await save("computer", computer);
+  assert.deepEqual([await load("phone"), await load("computer")], [phone, computer]);
   assert.equal(rows.get(owner).full_name, "Keep this name");
+  // A profile with no settings yet, and no profile at all.
+  rows.get(owner).reader_prefs = null; await save("phone", phone); assert.deepEqual(await load("phone"), phone);
+  rows.delete(owner); await save("computer", computer); assert.deepEqual(await load("computer"), computer);
+  assert.equal((await request("GET", { device: "watch" })).status, 400);
+  assert.equal((await request("PUT", { device: "watch", body: prefs })).status, 400);
   assert.equal(rows.get(other).reader_prefs.theme, "light");
   console.log("Account settings HTTP checks passed.");
 } finally {

@@ -73,7 +73,7 @@ async function Content({ searchParams }: Props) {
   return <main className={pageFrame()}>
     <PageHeader title="Admin" back={{ href: "/settings", label: "Back to Settings" }} />
     {tabs}
-    <h2 className="text-base font-semibold">Message reports</h2>
+    <h2 id="message-reports-heading" tabIndex={-1} className="text-base font-semibold">Message reports</h2>
     <nav aria-label="Message reports" className={`${segmentTrackClass} flex w-fit`}>
       <Link prefetch={false} href="/admin?tab=reports" aria-current={closed ? undefined : "page"} className={link}>Open{access.openReports > 0 && ` · ${access.openReports}`}</Link>
       <Link prefetch={false} href="/admin?tab=reports&show=closed" aria-current={closed ? "page" : undefined} className={link}>Closed</Link>

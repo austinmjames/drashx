@@ -9,7 +9,7 @@ import { findCatalogBook, publicReferenceVerse } from "@/lib/scripture";
 import { readProjectTranslationSettings, standardTranslationSlug, workingTranslation, type ProjectTranslationBase } from "./project-translation-base";
 import { readProjectVerseNumbering } from "./project-verse-numbering";
 import { exportSourceChapter, type VerseNumbering } from "./verse-numbering";
-import { groupEnglishExport } from "./project-export-numbering";
+import { groupEnglishExport, trimExportVerses } from "./project-export-numbering";
 import { projectAccessFor } from "./project-access";
 import { loadProjectMembership } from "./project-membership";
 import { parshahNames } from "./introduction-scope";
@@ -142,7 +142,7 @@ export async function loadExportData(db: DB, project: {id: number; title: string
   const picked = books.filter(b => selected.has(b.id));
   const workIds = [...new Set(picked.map(b => b.work))];
   let base = new Map<number, number>();
-  const chapters: {id: number; number: number; book: ExportBook}[] = [];
+  const sources: {id: number; number: number; book: ExportBook}[] = [];
   if (picked.length) {
     const results = await Promise.all([
       db.from("work_base_translations").select("work_id,translation_id").in("work_id", workIds),
@@ -156,7 +156,7 @@ export async function loadExportData(db: DB, project: {id: number; title: string
     for (const r of results.slice(1) as {book: ExportBook; chapterRows: {id: number;number: number}[]}[]) {
       for (const c of r.chapterRows) {
         if (range && numbering === "english" && !exportSourceChapter(r.book.osis ?? "", c.number, range.start, range.end)) continue;
-        chapters.push({...c,book:r.book});
+        sources.push({...c,book:r.book});
       }
     }
   }
@@ -188,8 +188,8 @@ export async function loadExportData(db: DB, project: {id: number; title: string
   const printed: PrintChapter[] = [];
   const seenBooks = new Set<number>();
   const seenPortions = new Set<string>();
-  for(let i = 0; i < chapters.length; i += 12) {
-    const slice = chapters.slice(i, i + 12);
+  for(let i = 0; i < sources.length; i += 12) {
+    const slice = sources.slice(i, i + 12);
     const group = await Promise.all(slice.map(c => {
       const book = settings && c.book.osis ? findCatalogBook(c.book.osis) : null;
       const baseId = book ? pinned.get(standardTranslationSlug(book.work)) : base.get(c.book.work);
@@ -209,12 +209,14 @@ export async function loadExportData(db: DB, project: {id: number; title: string
   const grouping = numbering === "english" ? groupEnglishExport(printed, range) : null;
   const notices = notice ? [notice] : [];
   if (grouping?.withheld) notices.push("Some verses retain Hebrew numbering because this numbering system does not provide an exact match.");
+  const numbered = grouping?.chapters ?? printed;
+  const chapters = range && (options.startVerse !== undefined || options.endVerse !== undefined) ? trimExportVerses(numbered, options).filter(c => hasPrintableChapter(c, options)) : numbered;
   const printedWorks=new Set(printed.map(c=>c.book.work));
   const named=options.translation&&!texts?await readNamedProjectTranslations(db,project.id):{state:"off" as const};
   const namedTranslationCredits=named.state==="ready"?named.items.filter(e=>e.editionId!==null&&e.name&&e.consistent&&printedWorks.has(e.workId)).map(namedTranslationPublicationCredit):[];
   if(named.state==="unavailable")notices.push("The project translation edition name could not be read. Review publication credits before exporting.");
   const researchAppendices=options.researchArtifacts?.length?await loadResearchPrintAppendices(db,project.id,options.researchArtifacts,researchPrintLayout(options)):undefined;
-  return { ...(options.translation&&!texts?{baseTranslation:edition}:{}),...(namedTranslationCredits.length?{namedTranslationCredits}:{}),title: project.title, chapters: grouping?.chapters ?? printed, matter: printedMatter, projectIntros: articles.filter(article => article.scope === "project"), notices, articleIds: articleSource.flatMap(article => article.id ? [article.id] : []),...(researchAppendices?{researchAppendices}:{}) };
+  return { ...(options.translation&&!texts?{baseTranslation:edition}:{}),...(namedTranslationCredits.length?{namedTranslationCredits}:{}),title: project.title, chapters, matter: printedMatter, projectIntros: articles.filter(article => article.scope === "project"), notices, articleIds: articleSource.flatMap(article => article.id ? [article.id] : []),...(researchAppendices?{researchAppendices}:{}) };
 }
 
 type ScopedArticle = PrintIntro & {

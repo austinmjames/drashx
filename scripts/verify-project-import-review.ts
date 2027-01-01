@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {importReviewErrorCsv,importReviewReference,IMPORT_STATUS_LABELS} from "@/lib/project-import-review";
+import {importHistory,importReviewErrorCsv,importReviewReference,readImportLines,writeImportLines,IMPORT_STATUS_LABELS} from "@/lib/project-import-review";
 import {previewProjectImport,requestedImportChapters,PROJECT_IMPORT_COLUMNS} from "@/lib/project-import-csv";
 for(const name of ["commentary-v1.csv","translation-v1.csv"])assert.deepEqual(readFileSync("public/templates/"+name),readFileSync("docs/templates/"+name));
 assert.deepEqual(readFileSync("public/templates/import-readme-v1.md"),readFileSync("docs/templates/README.md"));
@@ -12,4 +12,9 @@ assert.equal(result.rows[0].sourceReference,"Gen 1:1–3");
 assert(importReviewErrorCsv([{line:2,code:"reference",message:'=HYPERLINK("bad")'},{line:3,code:"csv",message:"\t+bad"}]).includes('"\'=HYPERLINK(""bad"")"'));
 assert(importReviewErrorCsv([{line:2,code:"csv",message:"\t+bad"}]).includes('"\'\t+bad"'));
 assert(IMPORT_STATUS_LABELS.protected_translation.includes("skip"));
+assert.equal(writeImportLines([7,2,3,4,3]),"2-4,7");assert.equal(writeImportLines([]),"");
+assert.deepEqual([...readImportLines("2-4,7",4)!],[2,3,4,7]);assert.equal(readImportLines(null,5)!.size,0);
+for(const bad of ["2-5000","4-2","1,,2","a","2-4,7 ","-3"])assert.equal(readImportLines(bad,3),null,bad);
+assert(writeImportLines(Array.from({length:1000},(_,i)=>10000-i*2)).length<8000,"the longest choice fits in the header");
+assert.equal(importHistory([{batchId:"x",count:1,undone:false,undoAvailable:true},{batchId:"y",count:0},null]).length,1);assert.deepEqual(importHistory({}),[]);
 console.log("Project import review: canonical mapping, unrelated split verses, template parity, report formula safety and protected statuses PASS");

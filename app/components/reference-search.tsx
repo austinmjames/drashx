@@ -29,7 +29,7 @@ import { rankSearch, resolveSearchQuery, searchTypes, searchTypeLabels, type Sea
 
 const panelSurface = "dx-scroll absolute start-0 top-full z-50 mt-2 max-h-[min(65dvh,24rem)] overflow-auto overscroll-contain rounded-2xl bg-md-dialog p-2 shadow-xl ring-1 ring-border-subtle";
 const panel = `${panelSurface} w-[max(100%,min(15rem,calc(100vw-4.5rem)))]`;
-const typeIcon = {verse: semanticIcons.books, article: semanticIcons.articles, commentary: semanticIcons.commentary, resource: semanticIcons.resources, users: semanticIcons.people};
+const typeIcon = {verse: semanticIcons.books, article: semanticIcons.articles, commentary: semanticIcons.commentary, tag: semanticIcons.tag, resource: semanticIcons.resources, users: semanticIcons.people};
 const groupLabels: Record<SearchHit["kind"], string> = {verse:"Verse", article:"Articles", commentary:"Commentary", resource:"Resources", users:"Users"};
 type Visible = { book: string; chapter: number; pathname: string; displayChapter?: number; verse?: number };
 
@@ -104,7 +104,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
     if (!book || !hit.chapter) return hit;
     const name = readerBookName(naming,book.slug,book.title);
     const reference = `${name} ${hit.displayReference ?? `${hit.chapter}${hit.verse ? ":" + hit.verse : ""}`}`;
-    return hit.kind === "verse" ? {...hit,title:reference} : {...hit,detail:reference};
+    return hit.kind === "verse" ? {...hit,title:reference} : {...hit,detail:hit.tag?`${reference} · ${hit.tag}`:reference};
   }),...(portions.ambiguousExact?[]:portionHits(portions.secondary))],effectiveType,!typed&&!portions.primary.length&&!local.length&&!collections.suggested.length);
   const canOpenFull = !strong && (effectiveType==="all"||effectiveType==="verse") && canSearchScripture(term) && !typed?.reference.chapter;
   const preferredFull = canOpenFull && !typed && !portions.primary.length && !local.length;
@@ -305,7 +305,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
       {showHits ? (
         <div id={`${id}-results`} role="listbox" aria-label="Search results" className="grid gap-0.5">
           {searchTypes.slice(1).map(kind => {
-            if (kind === "all") return null;
+            if (kind === "all" || kind === "tag") return null;
             const options = hits.flatMap((hit,index) => hit.kind === kind ? [{hit,index}] : []);
             if (!options.length) return null;
             const heading = `${id}-group-${kind}`;
@@ -325,7 +325,7 @@ export function ReferenceSearch({ chapters, numberingByProject, naming = "neutra
       ) : <p role="status" className="px-3 py-2 text-sm text-fg-secondary">
         {pending ? "Searching…" : term.length < 2 ? (peopleShortcut ? "Type at least two characters after @ to find people." : "Type at least two characters.")
           : matches?.failed ? "Search is temporarily unavailable."
-          : (!project && (type==="article" || type==="commentary")) ? "Open a project to search its writing." : "No matches found."}
+          : (!project && (type==="article" || type==="commentary" || type==="tag")) ? "Open a project to search its writing." : "No matches found."}
       </p>}
       {canOpenFull && <button type="button" onPointerDown={event=>{if(event.pointerType==="mouse")event.preventDefault();}} onClick={openFullSearch} className="flex min-h-11 w-full items-center gap-2 rounded-lg border-t border-border-subtle px-2 py-1.5 text-start text-sm font-medium text-fg-primary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring"><Search className="size-4 shrink-0" aria-hidden="true"/> See all Scripture results</button>}
       </div>}

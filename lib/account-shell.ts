@@ -4,7 +4,7 @@ import { connection } from "next/server";
 import { readerNaming, type ReaderNaming } from "@/lib/reader-names";
 import { loadOwnProfile } from "@/lib/profile-db";
 import type { Religion } from "@/lib/profile";
-import type { ReaderPrefs } from "@/lib/reader-prefs";
+import type { AccountReaderPrefs } from "@/lib/reader-prefs";
 import { supabaseEnv } from "@/lib/supabase/env";
 import { currentUser } from "@/lib/supabase/server";
 
@@ -18,7 +18,7 @@ export type AccountShell = {
   detailsPromptedAt: string | null;
   /** False when there is no session, or the profile table cannot be read. */
   prefsReady: boolean;
-  readerPrefs: ReaderPrefs | null;
+  readerPrefs: AccountReaderPrefs | null;
 };
 
 export const loadAccountShell = cache(async (): Promise<AccountShell> => {
