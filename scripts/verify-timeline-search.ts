@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {historicalEvents} from "../lib/research-timelines";
 import {eventInventoryIssues,type EventInventory} from "../lib/event-inventory";
 import {readTimelineAddress,writeTimelineAddress} from "../lib/timeline-filter-address";
-import {eventDate,everyEvent,filtersOn,findEvents,linkDates,hebrewYears,inDateOrder,inventoryEvents,nearestEvent,parseYear,timelineTimes,timelineAvailableRegions,timelineAvailableTypes,timelineAvailableTraditions,worldHistory,timelineLongDetail,timelineDateBases,timelineDatePage,timelineDateWindow,timelinePageSize,isDatedEvent,isPlacedEvent,eventPeriod,type TimelineEvent} from "../lib/timeline-search";
+import {eventDate,everyEvent,filtersOn,findEvents,linkDates,hebrewYears,inDateOrder,inventoryEvents,nearestEvent,parseYear,timelineTimes,timelineAvailableRegions,timelineAvailableTypes,timelineAvailableTraditions,worldHistory,timelineLongDetail,timelineDateBases,timelineDatePage,timelineDateWindow,timelinePageSize,isDatedEvent,isPlacedEvent,timelineGroups,eventPeriod,type TimelineEvent} from "../lib/timeline-search";
 import {regionNames,timelineEventTypes,timelineFacets,timelineRegions,type TimelineEventType,type TimelineFacetData,type TimelineRegion} from "../lib/timeline-facets";
 import {timelineEventKind,timelineEventKindLabels} from "../lib/timeline-event-kind";
 import {openingTradition} from "../lib/timeline-religion";
@@ -145,6 +145,10 @@ const unknown=orderedDates.filter(e=>!isDatedEvent(e)),unplaced=current.filter(e
 assert.deepEqual(unknown.map(e=>e.id),["event:alexander-greets-the-high-priest","event:bava-ben-buta-and-herod","event:first-revelation","event:night-journey","event:quran-collected"]);assert(unplaced.every(e=>e.beforeCreation));
 for(const e of unknown){const at=orderedDates.indexOf(e),[from,to]=e.around!;assert.equal(eventDate(e,"common"),"Unknown");assert.equal(eventDate(e,"hebrew"),"Unknown");
  assert(orderedDates.slice(0,at).every(x=>(x.startYear??x.around![1])<to));assert(orderedDates.slice(at+1).every(x=>(x.startYear??x.around![1])>=to));assert(orderedDates[at-1].startYear!>=from,`${e.id} follows its period's start`);}
+// Everything counted is on the page once, and can be found by its own title, also an event without a period.
+const stray:TimelineEvent={...unknown[0],id:"event:stray",around:undefined};
+{const {dated,before,undated}=timelineGroups([...current,stray]);assert.equal(new Set([...dated,...before,...undated].map(e=>e.id)).size,current.length+1);assert.equal(dated.length+before.length+undated.length,current.length+1);assert.deepEqual(undated.map(e=>e.id),["event:stray"]);assert.equal(timelineGroups(current).undated.length,0);}
+for(const e of current)assert(findEvents([e],e.title).length===1,e.id);
 const row=(title:string)=>orderedDates.findIndex(e=>e.title===title);
 assert(row("First revelation at Hira")<row("Night Journey and Ascension")&&row("Yamama and the wars of Abu Bakr")<row("Quran collected under Abu Bakr"));
 assert(row("Herod takes Jerusalem")<row("Herod keeps his crown")&&row("Herod keeps his crown")<row("Bava ben Buta and Herod")&&row("Bava ben Buta and Herod")<row("Herod rebuilds the Temple"));

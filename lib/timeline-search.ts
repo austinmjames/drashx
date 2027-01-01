@@ -105,6 +105,11 @@ export const timelinePageSize=64;
 export function isDatedEvent(e:Pick<TimelineEvent,"beforeCreation"|"startYear"|"endYear">){return !e.beforeCreation&&e.startYear!==null&&e.endYear!==null;}
 /** Shown in the order of time: dated, or with an unknown year inside a known period. */
 export function isPlacedEvent(e:Pick<TimelineEvent,"beforeCreation"|"startYear"|"endYear"|"around">){return isDatedEvent(e)||!e.beforeCreation&&!!e.around;}
+/** Every shown event is in exactly one of these, so none is counted without being on the page. Reviewed events always have a place;
+ * `undated` keeps any other one visible. */
+export function timelineGroups<T extends TimelineIndexEvent>(shown:readonly T[]){
+ return {dated:shown.filter(isPlacedEvent),before:shown.filter(e=>e.beforeCreation),undated:shown.filter(e=>!e.beforeCreation&&!isPlacedEvent(e))};
+}
 /** The period an event with an unknown year belongs to, in words. */
 export function eventPeriod({around}:Pick<TimelineIndexEvent,"around">,calendar:Calendar){
  return around?`Between ${eventDate({startYear:around[0],endYear:around[0]},calendar)} and ${eventDate({startYear:around[1],endYear:around[1]},calendar)}`:null;

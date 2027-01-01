@@ -18,7 +18,7 @@ import {StatusNotice} from "@/app/components/status-notice";
 import {entityHref} from "@/lib/research-entities";
 import {regionNames,timelineEventTypes,timelineRegionGroups,type TimelineEventType,type TimelineRegion} from "@/lib/timeline-facets";
 import {timelineEventKindLabels,type TimelineEventKind} from "@/lib/timeline-event-kind";
-import {eventDate,eventPeriod,everyEvent,filterEvents,filtersOn,nearestEvent,parseYear,timelineTimes,timelineAvailableRegions,timelineAvailableTypes,timelineAvailableTraditions,timelineDateBases,dateBasisLabels,timelineDateChoices,isPlacedEvent,timelineDatePage,timelineDateWindow,type DateChoice,type Calendar} from "@/lib/timeline-search";
+import {eventDate,eventPeriod,timelineGroups,everyEvent,filterEvents,filtersOn,nearestEvent,parseYear,timelineTimes,timelineAvailableRegions,timelineAvailableTypes,timelineAvailableTraditions,timelineDateBases,dateBasisLabels,timelineDateChoices,isPlacedEvent,timelineDatePage,timelineDateWindow,type DateChoice,type Calendar} from "@/lib/timeline-search";
 
 import type {TimelineChoices} from "@/lib/timeline-filter-address";
 import type {ReaderNaming} from "@/lib/reader-names";
@@ -70,9 +70,9 @@ export function Timeline({canAdd=false,active=true,events,naming,mapPlaceIds,ope
   dateBases:timelineDateBases(events),traditions:timelineAvailableTraditions(events),regions:timelineAvailableRegions(events),types:timelineAvailableTypes(events),byId:new Map(events.map(e=>[e.id,e])),mapped:new Set(mapPlaceIds)
  }),[events,mapPlaceIds]);
  const year=parseYear(query,calendar),only=year?null:hits;
- const {shown,dated,before}=useMemo(()=>{
+ const {shown,dated,before,undated}=useMemo(()=>{
   const kept=filterEvents(events,view),shown=only?kept.filter(e=>only.has(e.id)):kept;
-  return {shown,dated:shown.filter(isPlacedEvent),before:shown.filter(e=>e.beforeCreation)};
+  return {shown,...timelineGroups(shown)};
  },[events,only,view]);
  const picked=year?nearestEvent(dated,year):target?shown.find(e=>e.id===target)??null:null;
  const pageWindow=timelineDateWindow(dated,page);
@@ -169,6 +169,7 @@ export function Timeline({canAdd=false,active=true,events,naming,mapPlaceIds,ope
   {!shown.length?<p className="rounded-2xl bg-md-surface-container p-4 text-sm">{used?"No events match these filters.":"No events match. Try a person, a place or a year."}</p>:<>
    {before.length>0&&<section className="grid min-w-0 gap-2" aria-labelledby="before-creation"><h2 id="before-creation" className="font-medium">Before creation</h2><ul data-timeline-track className={track}>{before.map(eventCard)}</ul></section>}
    {dated.length>0&&<>{pageControls("top")}<ol data-timeline-track aria-label="Events by date" className={track} start={pageWindow.start+1}>{pageWindow.items.map(eventCard)}</ol>{pageControls("bottom")}</>}
+   {undated.length>0&&<section className="grid min-w-0 gap-2" aria-labelledby="undated-events"><h2 id="undated-events" className="font-medium">Date unknown</h2><ul data-timeline-track className={track}>{undated.map(eventCard)}</ul></section>}
   </>}
  </section>;
 }

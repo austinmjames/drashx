@@ -36,6 +36,8 @@ async function main(){
  const before=eventsAround(ids[0],"before")!,after=eventsAround(ids.at(-1)!,"after")!;assert(before.events.length&&after.events.length);assert.equal(new Set([...before.events,...around.events,...after.events].map(e=>e.id)).size,before.events.length+ids.length+after.events.length);
  assert.equal(eventsAround(before.events.at(-1)!.id,"after")!.events[0].id,ids[0]);assert(around.events.some(e=>e.basis.startsWith("Traditional date")),"whose dating it is stays visible");
  assert.equal(eventsAround("nothing","both"),null);assert(verseResearch("2-kings",17,6)!.events.filter(e=>e.dated).every(e=>eventsAround(e.id,"both")));
+// An event whose year is unknown has neighbors too, and says so.
+{const around=eventsAround("event:bava-ben-buta-and-herod","both")!,at=around.events.findIndex(e=>e.id==="event:bava-ben-buta-and-herod");assert.equal(around.events[at].date,"Unknown");assert(around.events.slice(0,at).some(e=>e.title==="Herod takes Jerusalem"));assert(around.events.slice(at+1).some(e=>e.title==="Herod rebuilds the Temple"));assert(around.events.every(e=>e.title&&e.date));}
  // An unsaved note behind the Research tab still asks before the reader leaves.
  const guard=readFileSync("app/components/guarded-workspace-link.tsx","utf8"),shell=readFileSync("app/projects/[slug]/commentary/[book]/[chapter]/studio-shell.tsx","utf8");
  assert.match(guard,/hasAttribute\("data-dx-kept-editors"\)/);assert.match(shell,/data-dx-kept-editors=\{beside/);
