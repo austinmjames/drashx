@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Keep word-card references focused on desktop (#351)
+Changing the book filter no longer switches the active word when a shorter result exposes scripture underneath the pointer. Explicit clicks, keyboard navigation, hover-only lookup and dismissal remain available. No database migration.
+
 ### Word references by book (#351)
 The References tab of a word card says how often the word occurs in each book and can show one book at a time. Counts and matches stay inside the work the word came from, in passage order. On phones the last lines of a half-height word card can now be scrolled into view. Needs `20270101031900_word_reference_books.sql` before the code.
 
