@@ -81,34 +81,12 @@ visual indentation level. Missing article thread columns keep the existing
 legacy form available. Article notification delivery and exact Review links
 remain a subsequent integration; the gate stays off.
 
-## Direct reply activity (review-only database prototype)
+## Direct reply activity
 
-`supabase/review/direct-reply-activity-prototype.sql` follows both thread
-prototypes. The immediate recipient is captured in non-exposed, RLS-protected
-private tables by narrowly scoped trigger functions. The triggers derive the
-recipient from the validated existing parent, recheck same discussion and
-posting permission, and exclude self. They do not capture historical
-service/import writes without a current author session. Existing descendants
-retain their captured recipient when the parent is later deleted; revoked
-members can no longer view either notifications or their receipts.
-
-A source-typed activity projection combines direct commentary replies, direct
-article replies, existing explicit commentary mentions and unresolved replies
-on one's own commentary, deduplicating overlapping reasons. Counts do not load
-the reply text, and project-specific list/open functions require the project to
-be explicit. Article and commentary IDs may overlap: the cursor and receipt
-are source-typed. Reading is separate from resolving. No historical article
-reply notification is created retroactively, and no notification email or push
-is sent. Article notes do not yet support explicit mention picking, only their
-direct reply activity.
-
-The private write triggers are the only new security-definer functions, with
-empty search paths and revoked execution grants; the projections/open
-function remain security invoker with active RLS. This review SQL is not a
-release-ready migration. Run
-`DRASHX_PGLITE_MODULE=/path/to/pglite/dist/index.js node supabase/review/verify-direct-reply-activity.mjs`
-on the full disposable schema. A gated Review UI and protected release
-verification are still required.
+The early database prototype for reply activity was never released. Replies,
+mentions and thread activity now reach people through `my_notifications` and
+`open_my_notification`. The prototype and the functions it fed were removed in
+`20270101033100_retired_notification_functions.sql`.
 
 ## Unified Review UI integration (unreleased and protected-QA gated)
 

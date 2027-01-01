@@ -7,6 +7,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### Jaredites on the timeline (#695)
 The Book of Mormon set is complete at 300 events. It adds 67 events from the book of Ether, one about Coriantumr after the war, and 11 from Jesus’ visit to the Nephites. The book gives the Jaredites no years, so their events say “Unknown” and sit between 2200 BCE and 600 BCE in the order of the story. The registry migration `20270101033200_timeline_jaredites.sql` must run before the release. Open.
 
+### Retired notification functions
+Removed 15 superseded database notification functions and three unused private helpers. Current notification views and stored content are unchanged.
+
 ### Unknown dates in their own time on the timeline (#695)
 An event whose exact date is unknown appears within its supported historical period; expanded cards explain the period, and open-ended periods do not invent an end year.
 
