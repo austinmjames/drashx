@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Text size follows the language on the page (#26, #426)
+Reader options show one Text size slider when one language is on the page, or when both share a size. With only English showing, the slider used to say Original size and changed nothing if the sizes were set separately.
+
 ### Choose once whether to publish your profile (#375)
 The first time you open a private Profile, DrashX asks whether to publish it and show it in search. The question lists exactly what would become public. Keep private, Close and Escape all keep it private, and it is not asked again. Anyone whose profile is or was public is never asked. Migration 20270101030000 adds the saved answer and an off switch: private.profile_publish_prompt_controls.enabled stays false until the release owner turns it on.
 

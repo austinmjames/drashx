@@ -197,7 +197,6 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
   const selectedSource=useOriginalSource(chapter?.slug??"",project);
   const alternativeSource=chapter?.publicOriginalChoices.some(choice=>choice.slug===selectedSource)??false;
   const stackOnly = useMedia(`(max-width: ${project ? 1023 : 767}px)`);
-  const originalStep = prefs.originalFontStep ?? prefs.fontStep;
   return (
     <div>
       <div className="mb-4"><Segmented
@@ -239,24 +238,7 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
         <Switch label="Cantillation marks" checked={prefs.cantillation} onChange={(cantillation) => updateReaderPrefs({ cantillation })} />
       </fieldset>}
 
-      <StepControl
-        label="Original size"
-        step={originalStep}
-        onChange={(step) =>
-          updateReaderPrefs(prefs.originalFontStep == null ? { fontStep: step } : { originalFontStep: step })
-        }
-      />
-
-      <Switch
-        label="Different translation size"
-        checked={prefs.originalFontStep != null}
-        onChange={(checked) =>
-          updateReaderPrefs(checked ? { originalFontStep: originalStep } : { fontStep: originalStep, originalFontStep: null })
-        }
-      />
-      {prefs.originalFontStep != null ? (
-        <StepControl label="Translation size" step={prefs.fontStep} onChange={(fontStep) => updateReaderPrefs({ fontStep })} />
-      ) : null}
+      <TextSizes original={prefs.show!=="translation"} translation={prefs.show!=="original"}/>
 
       {project&&<fieldset className="mb-4 min-w-0">
         <legend className="mb-2 text-sm font-semibold">Project coverage</legend>
@@ -277,17 +259,25 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
   );
 }
 
+/** Sizes for the languages on the page (#26). One language, or both at one size, needs one slider. */
+function TextSizes({original,translation}:{original:boolean;translation:boolean}) {
+  const prefs=useReaderPrefs();
+  const separate=prefs.originalFontStep!=null,both=original&&translation;
+  const originalStep=prefs.originalFontStep??prefs.fontStep;
+  return <>
+    {original&&<StepControl label={both&&separate?"Original size":"Text size"} step={originalStep}
+      onChange={step=>updateReaderPrefs(separate?{originalFontStep:step}:{fontStep:step})}/>}
+    {both&&<Switch label="Different translation size" checked={separate}
+      onChange={checked=>updateReaderPrefs(checked?{originalFontStep:originalStep}:{fontStep:originalStep,originalFontStep:null})}/>}
+    {translation&&(!both||separate)&&<StepControl label={both?"Translation size":"Text size"} step={prefs.fontStep}
+      onChange={fontStep=>updateReaderPrefs({fontStep})}/>}
+  </>;
+}
+
 function SectionReaderOptionsFields({section}:{section:SectionDisplayOptions}) {
   const prefs=useReaderPrefs();
-  const originalStep=prefs.originalFontStep??prefs.fontStep;
-  const both=section.hasOriginal&&section.hasTranslation;
   return <div>
-    {section.hasOriginal&&<StepControl label="Original size" step={originalStep}
-      onChange={step=>updateReaderPrefs(prefs.originalFontStep==null?{fontStep:step}:{originalFontStep:step})}/>}
-    {both&&<Switch label="Different translation size" checked={prefs.originalFontStep!=null}
-      onChange={checked=>updateReaderPrefs(checked?{originalFontStep:originalStep}:{fontStep:originalStep,originalFontStep:null})}/>}
-    {section.hasTranslation&&(!both||prefs.originalFontStep!=null)&&<StepControl label="Translation size" step={prefs.fontStep}
-      onChange={fontStep=>updateReaderPrefs({fontStep})}/>}
+    <TextSizes original={section.hasOriginal} translation={section.hasTranslation}/>
     <div className="mb-4"><Segmented label="Theme" value={prefs.theme} options={themeOptions}
       onChange={theme=>updateReaderPrefs({theme})}/></div>
   </div>;
