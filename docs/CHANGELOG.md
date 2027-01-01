@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Timeline: the Reformation from 1517 to 1600 (#695)
+105 new events, from Luther before Cardinal Cajetan to Robert Browne: debates, church orders, Bibles and hymnbooks, and people put to death by Catholic and Protestant governments alike. Each has exact quotations from Schaff’s public-domain histories; views and counts that are his are attributed to him.
+
 ### Church history from 1296 to 1545 on the timeline (#695)
 The timeline gains 120 events from church history, among them the end of the Templars, the popes at Avignon, three rival popes and the councils that replaced them, the Hussites heard at Basel, union attempts with the Greek, Armenian and Coptic churches, Savonarola’s Florence, the first bishops’ sees in the Americas and Thomas More’s Utopia. Dates that sources disagree on are marked approximate.
 
