@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { normalizeCitations } from "../lib/citation-records";
+import { heldSourceNames, NEWER_SOURCES_OFFERED, normalizeCitations } from "../lib/citation-records";
 import { bibliographyNotice, citedSources, withBookApparatus } from "../lib/book-apparatus";
 import { defaultsForExport, parseExportOptions } from "../lib/project-export-options";
 import { applyLayout, layoutSettings, normalizeDocument, parseDocument, readingLanguage, textDirection, type DocumentKind } from "../lib/project-tools";
-import { bibliographySection, formatSources } from "../lib/source-formatting";
+import { bibliographySection, formatSources, stylesOffered } from "../lib/source-formatting";
 import { runsText, shortPages, sblCitation } from "../lib/sbl-citations";
 import { revisionChanges } from "../lib/revision-changes";
 import { compareRevisions } from "../lib/revision-comparison";
@@ -27,10 +27,26 @@ for (const [kind, body] of Object.entries(samples) as [DocumentKind, unknown[]][
   assert.deepEqual(normalizeDocument(kind, JSON.parse(JSON.stringify(first.body))), first, `${kind} is stable`);
   assert.equal(parseDocument(kind, { canEdit: true, revision: 3, body: first.body })?.revision, 3);
   for (const bad of [null, {}, [null], ["text"], [{}]]) assert(normalizeDocument(kind, bad).problem?.endsWith("."), `${kind} refuses ${JSON.stringify(bad)}`);
-  assert.equal(parseDocument(kind, { canEdit: true, revision: 1, body: [{ broken: true }] }), null, "unreadable is not empty");
+  const unreadable = parseDocument(kind, { canEdit: true, revision: 1, body: [{ broken: true }] });
+  if (kind === "sources") assert.deepEqual(unreadable, { canEdit: true, revision: 1, body: [], held: [{ broken: true }] }, "an unreadable source is held, not lost");
+  else assert.equal(unreadable, null, "unreadable is not empty");
 }
 assert(normalizeDocument("layouts", [samples.layouts[0], { ...(samples.layouts[0] as object), id: "l-2", name: "study EDITION" }]).problem);
 assert(normalizeDocument("sources", [samples.sources[0], samples.sources[0]]).problem);
+{
+  // Going back to this version after newer sources were saved (#156): what it understands round-trips whole, anything else is held back whole and nothing around it suffers.
+  const newer = normalizeCitations([{ kind: "chapter", title: "An essay", authors: ["Reed, Ada"], containerTitle: "Collected", editors: ["Lee, Sam", "כהן, דוד"], translators: ["Ng, Bo"], series: "AB 3", pages: "1-9", publisher: "Press", year: 2016 }, { kind: "book", title: "Edited", authors: [], editors: ["Lee, Sam"], translators: ["Ng, Bo"], series: "AB 4", year: 1999 }]).records;
+  assert.equal(newer.length, 2); const plain = normalizeCitations(samples.sources).records;
+  const stored = (body: unknown[]) => parseDocument("sources", { canEdit: true, revision: 2, body: JSON.parse(JSON.stringify(body)) })!;
+  assert.deepEqual(stored([...plain, ...newer]), { canEdit: true, revision: 2, body: [...plain, ...newer] });
+  const future = [{ ...newer[0], id: "cite-x", title: "Later", chapterTitle: "?" }, { kind: "film", title: "A film" }, { kind: "book", title: "Bad year", year: 99999 }, { kind: "book", title: 7 }, null, { ...plain[0] }];
+  const mixed = stored([future[0], plain[0], ...future.slice(1), ...newer]);
+  assert.deepEqual(mixed.body, [plain[0], ...newer]); assert.deepEqual(mixed.held, future, "held sources are untouched and in order, a repeat included");
+  assert.deepEqual(heldSourceNames([...mixed.held!, { title: "x".repeat(90) }, { title: " a\u0007  b " }]), ["Later", "A film", "Bad year", "Untitled source", "Untitled source", plain[0].title, "x".repeat(79) + "…", "a b"]);
+  assert.equal(parseDocument("sources", { canEdit: true, revision: 1, body: {} }), null); assert.equal(stored([]).held, undefined);
+  // The newer choices are not offered yet, but one already made stays.
+  if (!NEWER_SOURCES_OFFERED) assert.deepEqual([stylesOffered().map(s => s.value), stylesOffered("sbl").map(s => s.value)], [["author-date", "numeric"], ["author-date", "numeric", "sbl"]]);
+}
 
 // Templates change the page design and nothing else.
 const design = layoutSettings({ ...options, trim: 1, margins: "minimal", commentaryColumns: 1, verseLayout: "parallel" });

@@ -6,17 +6,17 @@ import { IconAction } from "@/app/components/icon-action";
 import { infoPillClass } from "@/app/components/neutral-pill";
 import { inputClass as input, fieldClass } from "@/app/components/form-field";
 import { Copy, Pencil, Trash2 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { AddAction, actionButtonClass } from "@/app/components/action-button";
 import { showActionToast } from "@/app/components/action-toast";
 import { SelectMenu } from "@/app/components/select-menu";
 import { StatusNotice } from "@/app/components/status-notice";
 import { citationSearchKey } from "@/lib/citation-picker";
-import { CITATION_LIMITS, missingCitationFields, type CitationKind, type CitationRecord } from "@/lib/citation-records";
+import { CITATION_LIMITS, heldSourceNames, missingCitationFields, NEWER_SOURCES_OFFERED, type CitationKind, type CitationRecord } from "@/lib/citation-records";
 import { GLOSSARY_NOTE_LIMIT, splitTags, type GlossaryEntry } from "@/lib/glossary-entries";
 import { languageName, normalizeDocument, TERM_LANGUAGES, textDirection, type DocumentBodies, type ProjectDocument } from "@/lib/project-tools";
-import { BIBLIOGRAPHY_STYLES, formatSources, type CitationStyle } from "@/lib/source-formatting";
+import { formatSources, stylesOffered, type CitationStyle } from "@/lib/source-formatting";
 import type { StyleGuideEntry } from "@/lib/style-guide-entries";
 import { saveDocument } from "./actions";
 
@@ -42,11 +42,16 @@ const labels: Record<Kind, { one: string; add: string; empty: string; search: st
   glossary: { one: "term", add: "Add term", empty: "No terms yet.", search: "Search terms" },
   style_guide: { one: "rule", add: "Add rule", empty: "No rules yet.", search: "Search rules" },
 };
+/** The newer details show only where a saved source already has them, until they are offered to everyone. */
+const detailsFor = (values: Values): Field[] => {
+  const fields = sourceFields[values.kind as CitationKind];
+  return NEWER_SOURCES_OFFERED ? fields : fields.filter(({ key }) => values.kind === "chapter" || !["editors", "translators", "series"].includes(key) || key in values).map(field => ({ ...field, more: false }));
+};
 function fieldsFor(kind: Kind, values: Values): Field[] {
   if (kind === "sources") return [
     { key: "title", label: "Title", max: CITATION_LIMITS.title, required: true },
     { key: "authors", label: "Authors", help: nameHelp, max: 4000, long: true },
-    { key: "year", label: "Year", max: 4, numeric: true }, ...sourceFields[values.kind as CitationKind],
+    { key: "year", label: "Year", max: 4, numeric: true }, ...detailsFor(values),
     { key: "note", label: "Private note", help: "Not printed in the bibliography.", max: CITATION_LIMITS.note, long: true },
   ];
   if (kind === "glossary") return [
@@ -138,7 +143,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
         {help && <span id={`help-${key}`} className="text-xs font-normal text-fg-secondary">{help}</span>}
     </label>;
   const form = editing && <form className="grid min-w-0 gap-3 rounded-2xl bg-md-surface-container p-3 sm:p-4" aria-label={editing.index === null ? words.add : `Edit ${words.one}`} onSubmit={event => { event.preventDefault(); void submit(); }}>
-    <FormLock pending={pending}>{kind === "sources" ? <div className={fieldClass}><span>Type</span><SelectMenu fullWidth label="Source type" value={editing.values.kind as CitationKind} options={KINDS} onChange={value => set("kind", value)} /></div> :
+    <FormLock pending={pending}>{kind === "sources" ? <div className={fieldClass}><span>Type</span><SelectMenu fullWidth label="Source type" value={editing.values.kind as CitationKind} options={KINDS.filter(({ value }) => value !== "chapter" || NEWER_SOURCES_OFFERED || (opened as CitationRecord | null)?.kind === "chapter")} onChange={value => set("kind", value)} /></div> :
       <div className="grid min-w-0 gap-3 sm:grid-cols-2">
         <div className={fieldClass}><span>Language</span><SelectMenu fullWidth label="Language of the term" value={language} options={languages} onChange={value => set(kind === "glossary" ? "locale" : "language", value)} /></div>
         {kind === "glossary" && <div className={fieldClass}><span>Capital letters</span><SelectMenu fullWidth label="Capital letters" value={editing.values.caseRule === "exact" ? "exact" : "ignore"} options={[{ value: "ignore", label: "Do not matter" }, { value: "exact", label: "Must match" }]} onChange={value => set("caseRule", value)} /></div>}
@@ -163,11 +168,12 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
   return <section ref={list} aria-label={`Project ${words.one}s`} className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-3">
     {confirmationDialog}
     <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
-      {kind === "sources" && saved.body.length > 0 ? <div className={`${fieldClass} w-52 max-w-full`}><span>Citation style</span><SelectMenu fullWidth label="Citation style" value={style} options={BIBLIOGRAPHY_STYLES} onChange={setStyle} /></div> : <p className="text-sm text-fg-secondary">{saved.body.length ? `${saved.body.length} ${words.one}${saved.body.length === 1 ? "" : "s"}` : words.empty}</p>}
+      {kind === "sources" && saved.body.length > 0 ? <div className={`${fieldClass} w-52 max-w-full`}><span>Citation style</span><SelectMenu fullWidth label="Citation style" value={style} options={stylesOffered()} onChange={setStyle} /></div> : <p className="text-sm text-fg-secondary">{saved.body.length ? `${saved.body.length} ${words.one}${saved.body.length === 1 ? "" : "s"}` : initial.held ? "" : words.empty}</p>}
       {initial.canEdit && !editing && <AddAction ref={addButton} label={words.add} variant="primary" disabled={pending} onClick={() => { setError(""); setEditing({ index: null, values: toValues(kind, null) }); }} />}
     </div>
     {editing?.index === null && form}
     {!editing && error && <StatusNotice tone="error">{error}</StatusNotice>}
+    {initial.held && <StatusNotice tone="warning">{initial.held.length === 1 ? "One source can’t be shown here. It is kept exactly as it was saved:" : `${initial.held.length} sources can’t be shown here. They are kept exactly as they were saved:`} {heldSourceNames(initial.held).slice(0, 5).map((name, i) => <Fragment key={i}>{i > 0 && "; "}<bdi>{name}</bdi></Fragment>)}{initial.held.length > 5 && `; and ${initial.held.length - 5} more`}</StatusNotice>}
     {saved.body.length > (kind === "glossary" ? 1 : 8) && <SearchField live label={words.search} value={query} onChange={event => setQuery(event.target.value)} />}
     {saved.body.length > 0 && !shown.length && <p role="status" className="text-sm text-fg-secondary">Nothing matches your search.</p>}
     {shown.length > 0 && <ul className="min-w-0 divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">

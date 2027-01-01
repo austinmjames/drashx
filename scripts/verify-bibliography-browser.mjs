@@ -90,9 +90,9 @@ try {
     await page.getByRole("button", { name: /^Contents and indexes/ }).click();
     const style = page.getByRole("combobox", { name: "Bibliography", exact: true }), which = page.getByRole("combobox", { name: "Sources to list", exact: true });
     await style.waitFor(); assert.equal(await which.count(), 0, "nothing to choose without a bibliography");
-    const build = async () => {
+    let sent; const build = async () => {
       const [answer] = await Promise.all([page.waitForResponse(r => r.url() === url + "/pdf" && r.request().method() === "POST"), page.getByRole("button", { name: "Build preview", exact: true }).click()]);
-      assert.equal(answer.status(), 200); await page.getByRole("link", { name: "Download standard PDF" }).waitFor();
+      sent = answer.request().postDataJSON().options; assert.equal(answer.status(), 200); await page.getByRole("link", { name: "Download standard PDF" }).waitFor();
       return read("pdftotext", ["-layout", "-", "-"], await answer.body());
     };
     await selectMenuValue(style, "author-date"); await which.waitFor();
@@ -116,7 +116,11 @@ try {
       await page.getByRole("button", { name: "Download Word", exact: true }).and(page.locator(":not([aria-disabled=true])")).waitFor();
     }
     // SBL: italic titles and hanging lines, in all three files, with nothing in the project changed.
-    await selectMenuValue(style, "sbl"); const inSbl = await build();
+    // A project that saved SBL in a later version keeps it, and its other settings, though it is not offered yet.
+    await style.click(); assert.deepEqual((await page.getByRole("option").filter({ visible: true }).allInnerTexts()).map(name => name.trim()), ["None", "Author and date", "Numbered"]); await page.keyboard.press("Escape");
+    project.export_settings = { ...sent, bibliography: "sbl" }; await page.goto(url); await page.getByRole("button", { name: /^Contents and indexes/ }).click();
+    assert.match(await style.innerText(), /SBL/u); assert.match(await which.innerText(), /Only sources cited/u, "other settings are kept");
+    const inSbl = await build();
     assert.ok(/Buber, Martin\. Ich und Du\. Insel, 1923\./u.test(inSbl), "SBL entry in the PDF");
     if (shots) await page.getByRole("heading", { name: "PDF preview", exact: true }).locator("xpath=..").screenshot({ path: `${shots}/bibliography-sbl-${width}.png` });
     for (const [name, entry, wanted] of [["Download Word", "word/document.xml", /<w:pStyle w:val="Bibliography"\/>/u], ["Download EPUB", null, /<p class="source"[^>]*>[^<]*(?:<bdi[^>]*>[^<]*<\/bdi>[^<]*)*<em>/u]]) {
@@ -124,7 +128,7 @@ try {
       assert.equal(answer.status(), 200, name); const inside = unzip(await answer.body(), entry); assert.match(inside, wanted, name); assert.ok(inside.includes(">כהן, דוד<"), name + " keeps a Hebrew name in one piece");
       await page.getByRole("button", { name: "Download Word", exact: true }).and(page.locator(":not([aria-disabled=true])")).waitFor();
     }
-    await selectMenuValue(style, "author-date");
+    await selectMenuValue(style, "author-date"); delete project.export_settings;
     noteText = "A note."; articleText = "An essay.";
     const none = await build(); assert.ok(!none.includes("Bibliography"), "no empty page");
     await page.getByText("No saved source is cited in this export, so there is no bibliography.", { exact: true }).waitFor();

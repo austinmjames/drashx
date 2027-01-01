@@ -1,6 +1,6 @@
 // Project tools (#156, #157, #159, #160, #183-#188, #199, #201): the tool list and the one validation
 // step every stored document passes, on the client before saving and again on the server.
-import { normalizeCitations, type CitationIssue, type CitationRecord } from "./citation-records";
+import { normalizeCitations, readStoredCitations, type CitationIssue, type CitationRecord } from "./citation-records";
 import { validateGlossaryEntries, type GlossaryEntry, type GlossaryIssue } from "./glossary-entries";
 import { parseParagraphStyles } from "./export-paragraph-styles";
 import { buildOutline } from "./outline-tree";
@@ -10,7 +10,7 @@ import { normalizeStyleGuide, type StyleGuideEntry, type StyleGuideIssue } from 
 import { validateAlignmentFixture, type AlignmentLinkInput } from "./token-alignment";
 
 export const PROJECT_TOOLS = [
-  { key: "sources", name: "Sources", description: "Keep the books, essays, articles and web pages you cite, and build a bibliography." },
+  { key: "sources", name: "Sources", description: "Keep the books, articles and web pages you cite, and build a bibliography." },
   { key: "outline", name: "Outline", description: "Plan the parts and chapters of your book." },
   { key: "glossary", name: "Glossary", description: "Choose how each term should be translated." },
   { key: "style-guide", name: "Style guide", description: "Write down translation rules with examples." },
@@ -24,7 +24,7 @@ export type ProjectToolKey = typeof PROJECT_TOOLS[number]["key"];
 export const projectTool = (key: string) => PROJECT_TOOLS.find(tool => tool.key === key) ?? null;
 
 export type DocumentKind = "sources" | "outline" | "glossary" | "style_guide" | "layouts" | "alignment";
-export type ProjectDocument<T = unknown> = { canEdit: boolean; revision: number; body: T[] };
+export type ProjectDocument<T = unknown> = { canEdit: boolean; revision: number; body: T[]; /** Stored sources this version cannot read, exactly as stored. */ held?: unknown[] };
 
 /** A section may name the chapter it covers. Older sections have no `book` or `chapter`. */
 export type OutlineEntry = { id: string; parentId: string | null; sortOrder: number; title: string; book?: string; chapter?: number };
@@ -134,10 +134,14 @@ export function normalizeDocument(kind: DocumentKind, input: unknown): Normalize
 }
 
 export type DocumentBodies = { sources: CitationRecord; glossary: GlossaryEntry; style_guide: StyleGuideEntry; outline: OutlineEntry; layouts: LayoutTemplate; alignment: StoredAlignment };
-/** A stored body that no longer validates is shown as unreadable, never silently emptied. */
+/** A stored body that no longer validates is shown as unreadable, never silently emptied. In a list of sources only the affected ones are held back. */
 export function parseDocument<K extends DocumentKind>(kind: K, value: unknown): ProjectDocument<DocumentBodies[K]> | null {
   const row = value as { canEdit?: unknown; revision?: unknown; body?: unknown } | null;
   if (!row || typeof row !== "object" || !Number.isSafeInteger(row.revision)) return null;
+  if (kind === "sources" && Array.isArray(row.body) && row.body.length <= DOCUMENT_ITEM_LIMIT.sources) {
+    const { records, held } = readStoredCitations(row.body);
+    return { canEdit: row.canEdit === true, revision: row.revision as number, body: records as DocumentBodies[K][], ...(held.length ? { held } : {}) };
+  }
   const { body, problem } = normalizeDocument(kind, row.body);
   return problem ? null : { canEdit: row.canEdit === true, revision: row.revision as number, body: body as DocumentBodies[K][] };
 }

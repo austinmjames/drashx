@@ -2,7 +2,7 @@
 import type { Editor } from "@tiptap/react";
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import type { CitationRecord } from "@/lib/citation-records";
+import { NEWER_SOURCES_OFFERED, type CitationRecord } from "@/lib/citation-records";
 import { formatSources } from "@/lib/source-formatting";
 import { showActionToast } from "./action-toast";
 import { editorToolClass } from "./editor-chrome";
@@ -47,7 +47,7 @@ export function CitationInsert({ editor, sources, full = false, disabled }: { ed
       className={editorToolClass} onMouseDown={event => event.preventDefault()} onClick={() => void open()}><semanticIcons.cite aria-hidden="true" className="size-5" /></button>
     {/* Outside the editor's form, and its keys and changes stay out of the editor's own handlers. */}
     {records && createPortal(<div className="contents" onSubmit={event => event.stopPropagation()} onChange={event => event.stopPropagation()} onKeyDown={event => event.stopPropagation()}>
-      <CitationPicker open records={records} manageHref={sources.href} onSelect={insert} options={full && <SelectMenu quiet label="Citation style" value={style} options={[{ value: "author-date", label: "Author and date" }, { value: "sbl", label: "SBL" }]}
+      <CitationPicker open records={records} manageHref={sources.href} onSelect={insert} options={full && (NEWER_SOURCES_OFFERED || style === "sbl") && <SelectMenu quiet label="Citation style" value={style} options={[{ value: "author-date", label: "Author and date" }, { value: "sbl", label: "SBL" }]}
         onChange={value => { setStyle(value); try { localStorage.setItem(styleKey, value); } catch { /* Kept for this source only. */ } }} />} onCancel={() => setRecords(null)} />
     </div>, document.body)}
   </>;

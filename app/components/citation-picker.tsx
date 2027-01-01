@@ -6,7 +6,7 @@ import { SearchField } from "./search-field";
 import { X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { searchCitations, type CitationFilter } from "@/lib/citation-picker";
-import { leadNames, missingCitationFields, type CitationKind, type CitationRecord } from "@/lib/citation-records";
+import { leadNames, missingCitationFields, NEWER_SOURCES_OFFERED, type CitationKind, type CitationRecord } from "@/lib/citation-records";
 import { actionButtonClass } from "./action-button";
 import { dialogSurfaceClass } from "./dialog-surface";
 import { SelectMenu } from "./select-menu";
@@ -49,7 +49,7 @@ function CitationPickerDialog({ records, selectedId, manageHref, options, onSele
       <div className="flex min-w-0 flex-wrap gap-2">
         {/* Enter in the search box must not confirm a source. */}
         <SearchField live className="flex-[1_1_12rem]" ref={input} label="Search by title or author" placeholder="Title or author" value={query} maxLength={120} onChange={event => setQuery(event.target.value)} onKeyDown={event => { if (event.key === "Enter") event.preventDefault(); }} />
-        <SelectMenu quiet label="Source type" value={kind} onChange={setKind} options={[{ value: "all", label: "All types" }, { value: "book", label: "Books" }, { value: "chapter", label: "Essays in books" }, { value: "article", label: "Articles" }, { value: "web", label: "Web pages" }]} />
+        <SelectMenu quiet label="Source type" value={kind} onChange={setKind} options={[{ value: "all", label: "All types" }, { value: "book", label: "Books" }, ...(NEWER_SOURCES_OFFERED || records.some(record => record.kind === "chapter") ? [{ value: "chapter" as const, label: "Essays in books" }] : []), { value: "article", label: "Articles" }, { value: "web", label: "Web pages" }]} />
         {options}
       </div>
       <p role="status" className="text-xs text-fg-secondary">{!records.length ? "No sources yet." : !results.length ? "No sources match." : `${results.length} ${results.length === 1 ? "source" : "sources"}`}</p>
