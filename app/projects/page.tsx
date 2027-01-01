@@ -1,4 +1,5 @@
 import { pageFrame } from "@/app/components/page-frame";
+import { RedirectSuccessToast } from "@/app/components/action-toast";
 import { PageHeader } from "@/app/components/page-header";
 import { infoPillClass } from "@/app/components/neutral-pill";
 import { AddActionLink, actionButtonClass } from "@/app/components/action-button";
@@ -66,6 +67,7 @@ async function ProjectList({searchParams}:{searchParams:Promise<Record<string,st
   return (
     <main className={pageFrame()}>
       {!invitations.length&&!query.inviteResponse&&<Suspense fallback={null}><LandingReferralReminder landing="/projects"/></Suspense>}
+      {(query.left==="1"||query.left==="gone")&&<RedirectSuccessToast message={query.left==="1"?"You left the project.":"You’re no longer in this project."} parameter="left" value={query.left}/>}
       <PageHeader title="Projects" actions={<AddActionLink href="/projects/new" label="New project" icon={FolderPlus} variant="primary"/>}/>
       {backupAvailable&&<Link prefetch={false} href="/projects/import/backup" className={actionButtonClass("outlined")+" justify-self-start"}><Upload aria-hidden="true" className="size-4"/>Restore backup</Link>}
       {(invitations.length>0||query.inviteResponse)&&<section id="invitations" aria-labelledby="invitations-title" className="grid min-w-0 gap-3 scroll-mt-32">
