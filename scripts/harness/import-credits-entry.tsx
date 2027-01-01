@@ -3,6 +3,7 @@ import { useState } from "react";
 import { createRoot } from "react-dom/client";
 import { ExportCreditsFields } from "../../app/projects/[slug]/export/credits-fields";
 import { ImportReviewClient } from "../../app/projects/[slug]/import/import-review-client";
+import type { ImportReceipt } from "../../lib/project-import-review";
 import type { ExportCredit } from "../../lib/export-credits";
 
 function Credits({ name }: { name: string }) {
@@ -13,5 +14,5 @@ function Credits({ name }: { name: string }) {
 createRoot(document.getElementById("root")!).render(<main className="mx-auto grid max-w-3xl gap-6 p-4">
   <div className="sticky top-0 z-10 h-16 bg-canvas" data-header />
   {location.hash === "#credits" ? <><Credits name="First project" /><Credits name="Second project" /></> :
-    <ImportReviewClient pro slug="synthetic" projectTitle="Synthetic project" allowed={["commentary", "translation"]} defaultNumbering="hebrew" />}
+    <ImportReviewClient pro slug="synthetic" projectTitle="Synthetic project" allowed={["commentary", "translation"]} defaultNumbering="hebrew" history={(window as { past?: ImportReceipt[] }).past} />}
 </main>);
