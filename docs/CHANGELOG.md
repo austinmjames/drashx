@@ -5,7 +5,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ## Not yet released
 
 ### Two free PDF exports a month, ready for the Pro launch, off (#806)
-When switched on, a Free account can download two finished 7 × 10 inch book PDFs each calendar month with a Created with DrashX line on the copyright or title page. Previews, failed builds, the same unchanged book again, Word and EPUB are not counted, and Pro is unlimited. Off until the Pro launch is approved. Needs migration 20270101032900.
+When switched on, a Free account can download two finished 7 × 10 inch book PDFs each calendar month with a Created with DrashX line on the copyright or title page. Previews, failed builds, the same unchanged book again, Word and EPUB are not counted, and Pro is unlimited. Off until the Pro launch is approved. Each build holds its own place, a whole section-based work is counted only for a request from a DrashX page, and old fingerprints are removed daily. Needs migration 20270101032900.
 
 ### Articles at the beginning or end (#220)
 An article can now sit at the beginning or the end of its project, book, chapter or portion, from the article's options. Exports follow it: project articles at the end print after the last book. Article headings stay with their text in PDFs, and the article options menu is no longer cut off in the side panel.

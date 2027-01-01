@@ -5,7 +5,8 @@ import type { ExportOptions } from "./project-export-options";
 /** #806: how many finished book PDFs this account has left this month. Null means there is no limit. */
 export type PdfAllowance = { limit: number; used: number; resetsOn: string };
 export const pdfAllowanceHeader = "X-DrashX-Pdf-Exports";
-export type PdfClaim = { allowed: boolean; allowance: PdfAllowance | null };
+/** `attempt` names one build, so builds of the same book running side by side never touch each other's place. */
+export type PdfClaim = { allowed: boolean; busy: boolean; attempt: string | null; allowance: PdfAllowance | null };
 
 export function decodePdfAllowance(value: unknown): PdfAllowance | null {
   if (!value || typeof value !== "object") return null;
@@ -26,7 +27,9 @@ export function readPdfAllowance(header: string | null): PdfAllowance | null {
 /** An unreadable answer never stops someone exporting their own work. */
 export function decodePdfClaim(value: unknown): PdfClaim {
   const allowance = decodePdfAllowance(value);
-  return { allowed: !allowance || (value as { allowed?: unknown }).allowed !== false, allowance };
+  const row = (value ?? {}) as { allowed?: unknown; busy?: unknown; attempt?: unknown };
+  return { allowed: !allowance || row.allowed !== false, busy: !!allowance && row.busy === true, allowance,
+    attempt: allowance && typeof row.attempt === "string" && /^[0-9a-f-]{36}$/.test(row.attempt) ? row.attempt : null };
 }
 
 const resetDay = (allowance: PdfAllowance) => new Intl.DateTimeFormat("en", { month: "long", day: "numeric", timeZone: "UTC" }).format(new Date(allowance.resetsOn + "T00:00:00Z"));
@@ -39,11 +42,9 @@ export function pdfAllowanceText(allowance: PdfAllowance): string {
 export const freePdfOptions = (options: ExportOptions): ExportOptions => ({ ...options, trim: DEFAULT_HARDCOVER_TRIM_INDEX, drashxColophon: undefined });
 
 const credit = { html: `<p style="font-size:0.85em">Created with DrashX · <a href="https://drashx.com/" style="color:inherit;text-decoration:underline">drashx.com</a></p>`, notes: [] };
-/** Adds the Free credit to the copyright page, or to the title page when there is none. Never on the pages of the book itself.
- * Those opening pages come first and carry no page number. */
+/** Adds the Free credit to the copyright page, or to the title page when the book has none. Both are named by the code that
+ * writes them, so no other opening page, article or part of the book can receive it. */
 export function withFreePdfCredit(sections: PrintSection[]): PrintSection[] {
-  const numbered = sections.findIndex(section => section.folio !== "none");
-  const at = (numbered < 0 ? sections.length : numbered) - 1;
-  if (at < 0) return [...sections, { title: "Credits", folio: "none", startOnRecto: false, blocks: [credit] }];
-  return sections.map((section, index) => index === at ? { ...section, blocks: [...section.blocks, credit] } : section);
+  const target = sections.find(section => section.opening === "copyright") ?? sections.find(section => section.opening === "title");
+  return sections.map(section => section === target ? { ...section, blocks: [...section.blocks, credit] } : section);
 }

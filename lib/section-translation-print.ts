@@ -62,5 +62,5 @@ export function sectionTranslationPrint(data:SectionExport,options:ExportOptions
   ...blocksForText(i.original,i.language,i.direction),
   ...(i.translations.length?i.translations.flatMap(t=>[{html:`<h3>${escapePrint(languageName(t.language))} · Project translation</h3>`,notes:[]},...blocksForText(t.body,t.language)]):[{html:"<p>No project translation saved for this section.</p>",notes:[]}]),
  ]);
- return [{title,folio:"none",startOnRecto:true,blocks:titleBlocks},{title:data.title,folio:"arabic",startOnRecto:false,blocks:body}];
+ return [{title,opening:"title",folio:"none",startOnRecto:true,blocks:titleBlocks},{title:data.title,folio:"arabic",startOnRecto:false,blocks:body}];
 }

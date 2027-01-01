@@ -21,7 +21,7 @@ import { ExchangeWriteError, writeScriptureExchange } from "@/lib/scripture-exch
 import { writeZip } from "@/lib/zip-writer";
 import { composeProjectPdf, ExportCapacityError, type PageFinding } from "@/lib/project-export-pdf";
 import { freePdfOptions, pdfAllowanceText, withFreePdfCredit } from "@/lib/pdf-export-limit";
-import { countedPdfExport, loadPdfAllowance, PdfLimitReached } from "@/lib/pdf-export-limit-server";
+import { countedPdfExport, loadPdfAllowance, PdfBuildsBusy, PdfLimitReached } from "@/lib/pdf-export-limit-server";
 
 export const maxDuration = 60;
 
@@ -171,7 +171,7 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
       return reply({error:error.message,...problemPlaces(places),...(error.details.unavailable ? {unavailable:error.details.unavailable} : {})},error.details.status ?? 422);
     }
     if (error instanceof PdfLimitReached) return reply({error:pdfAllowanceText(error.allowance),allowance:error.allowance},403);
-    if (error instanceof ExportCapacityError) return reply({error:error.message},429);
+    if (error instanceof ExportCapacityError || error instanceof PdfBuildsBusy) return reply({error:error.message},429);
     if (error instanceof Error && /^(?:A book page reference|A selected book page)/.test(error.message)) return reply({error:error.message},422);
     return reply({error:"The export could not be built. Try a smaller range or try again later."},500);
   }

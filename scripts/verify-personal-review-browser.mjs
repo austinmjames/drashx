@@ -1356,7 +1356,7 @@ try{
     const extracted=spawnSync("pdftotext",["-","-"],{input:bytes,encoding:"utf8"});assert.equal(extracted.status,0);assert.match(extracted.stdout,/My private Arabic translation/);assert.match(extracted.stdout,/No project translation saved/);assert.match(extracted.stdout,/Synthetic Arabic attribution/);assert.match(extracted.stdout,/\p{Script=Arabic}/u);
     const fonts=spawnSync("pdffonts",["-"],{input:bytes,encoding:"utf8"});assert.equal(fonts.status,0);assert.match(fonts.stdout,/NotoNaskhArabic/i);
     await serial(()=>q("update private.publication_credit_controls set enabled=true"));
-    const reviewCredits=await ctx.request.get(base+"/projects/original-translation-fixture/sections/export?work="+arabicWork.id);
+    const reviewCredits=await ctx.request.post(base+"/projects/original-translation-fixture/sections/export?work="+arabicWork.id);
     assert.equal(reviewCredits.status(),409);assert.match((await reviewCredits.json()).error,/Review and save credits/);
     await serial(()=>q("update private.publication_credit_controls set enabled=false"));
     await serial(()=>q("update private.section_translation_controls set enabled=false"));
@@ -1365,7 +1365,7 @@ try{
     await page.getByRole("button",{name:"Export section (PDF)",exact:true}).waitFor();
     const other=await make(viewer,1280),outside=await other.newPage();await outside.goto(base+"/projects/original-translation-fixture/sections/qa-arabic-work/first");
     assert(!((await outside.locator("body").innerText()).includes("My private Arabic translation")));
-    const forbidden=await other.request.get(base+"/projects/original-translation-fixture/sections/export?work="+arabicWork.id);assert.notEqual(forbidden.status(),200);
+    const forbidden=await other.request.post(base+"/projects/original-translation-fixture/sections/export?work="+arabicWork.id);assert.notEqual(forbidden.status(),200);
     await other.close();await ctx.close();
     console.log("Real SQL project creation/start, private translation save, correct Arabic PDF glyphs/coverage/attribution, outsider denial PASS");
   }
