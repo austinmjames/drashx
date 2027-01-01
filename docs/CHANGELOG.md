@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### English verses beside the right Greek (#136)
+At Matthew 23:13–14 and Philippians 1:16–17 the World English Bible follows another order than the Greek text, so each English verse stood beside the wrong Greek one. They now match in the reader, guides, exports and offline copies. The Luther, Reina-Valera and Van Dyck texts had the same mismatch in Philippians and are fixed too. Wording, notes, links and project translations are unchanged. Needs `20270101031800_web_verses_beside_their_greek.sql`.
+
 ### Private project tags (#262)
 Commentary and articles can be tagged from their editor options. Tags stay inside the project: they never appear while reading, in published pages or in exports. Choose Tag as the search type to find everything with a tag.
 

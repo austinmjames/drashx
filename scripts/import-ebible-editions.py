@@ -111,6 +111,10 @@ def main():
             if printed and (int(printed[1]), int(printed[2])) != (c, v):
                 why["printed number disagrees"] += 1; continue
             out[b][f"{b}.{c}.{v}"] = re.sub(r"^\[\d+:\d+\] ?", "", rows[pick][0])
+        # The Greek base text has love in verse 16 and rivalry in 17. These editions print them the other way round.
+        phil = out["Phil"]
+        if "Phil.1.16" in phil and "Phil.1.17" in phil:
+            phil["Phil.1.16"], phil["Phil.1.17"] = phil["Phil.1.17"], phil["Phil.1.16"]
         folder = ROOT / "data/translation-editions" / slug
         folder.mkdir(parents=True, exist_ok=True)
         for b, book_slug in books.items():
