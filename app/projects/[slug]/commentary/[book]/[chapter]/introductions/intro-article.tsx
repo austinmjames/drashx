@@ -113,7 +113,7 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
   }
   if(edit && save)return <>{backHref && <div className={pageBackTitleRowClass}>
     <PageBackLink href={backHref} label={backLabel} guarded={manager}/><h1 className={pageTitleClass}>Edit article</h1>
-  </div>}<IntroEditor sources={sources} searchArticles={searchArticles} draftScope={{accountId:me,projectId,entryId:article.id,newTarget:null}} title={article.title??""} hideTitle={article.hide_title} document={article.body_doc??undefined} planLimit={planLimit} savedCount={articleCharacterCount(article.body)} revision={article.updated_at} save={save} onSaved={()=>setEdit(false)} onCancel={()=>{if(manager&&backHref)router.push(backHref);else setEdit(false);}}/></>;
+  </div>}<IntroEditor sources={sources} searchArticles={searchArticles} draftScope={{accountId:me,projectId,entryId:article.id,newTarget:null}} title={article.title??""} hideTitle={article.hide_title} document={article.body_doc??undefined} planLimit={planLimit} savedCount={articleCharacterCount(article.body)} revision={article.updated_at} entry={article.id} save={save} onSaved={()=>setEdit(false)} onCancel={()=>{if(manager&&backHref)router.push(backHref);else setEdit(false);}}/></>;
   const rows=notes.map(note=>({...note,discussionId:article.id,parentId:note.parent_id,rootId:note.thread_root_id??note.parent_id,createdAt:note.created_at,resolvedAt:note.resolved_at??null}));
   const {unresolved:groups,resolved}=partitionReplyResolution(article.id,rows);
   const settled=resolved.reduce((total,branch)=>total+1+branch.replies.length,0);

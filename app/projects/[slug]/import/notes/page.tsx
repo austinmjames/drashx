@@ -1,6 +1,7 @@
 import type {Metadata} from "next";
 import {Suspense} from "react";
 import {notFound,redirect} from "next/navigation";
+import {connection} from "next/server";
 import {pageFrame} from "@/app/components/page-frame";
 import {PageHeader} from "@/app/components/page-header";
 import {ProOnly} from "@/app/components/pro-only";
@@ -17,6 +18,8 @@ import {NotesImport} from "./notes-import";
 export const metadata:Metadata={title:"Handwritten notes · DrashX",robots:{index:false,follow:false}};
 type Params=Promise<{slug:string}>;
 async function Content({params}:{params:Params}){
+ // The deployment may be built with photo notes off and enabled at request time.
+ await connection();
  const [{slug},{supabase,user}]=await Promise.all([params,currentUser()]),path=`/projects/${encodeURIComponent(slug)}`;
  if(!photoNotesEnabled())notFound();
  if(!supabase||!user)redirect(`/login?next=${path}/import/notes`);

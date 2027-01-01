@@ -81,10 +81,10 @@ try{
   const check=async name=>{assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),name+" fits");await p.evaluate(axe);const bad=await p.evaluate(()=>axe.run("main",{runOnly:["wcag2a","wcag2aa"]}).then(r=>r.violations.map(v=>v.id+": "+v.nodes.map(n=>n.target.join(" ")).join(", "))));assert.deepEqual(bad,[],name);if(shots)await p.screenshot({path:`${shots}/notes-${name}-${width}.png`,fullPage:true});};
   for(const actor of [reader,outsider]){const other=await context(actor);await other.goto(base+path);await other.getByRole("heading",{name:"Page not found"}).waitFor();
    assert((await other.evaluate(async path=>(await fetch(path+"/passages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify([{book:"Gen",chapter:1,verse:1}])})).status,path))>=400,"no verse lookup");await other.context().close();}
-  await p.goto(base+path);await main.getByRole("link",{name:"See Pro"}).waitFor();assert.equal(await main.getByLabel("Your notes").count(),0);
+  assert.equal((await p.goto(base+path)).status(),200);await main.getByRole("link",{name:"See Pro"}).waitFor();assert.equal(await main.getByLabel("Your notes").count(),0);
   const requestPassages=body=>p.evaluate(async ({path,body})=>{const r=await fetch(path+"/passages",{method:"POST",headers:{"Content-Type":"application/json"},body});return {status:r.status,cache:r.headers.get("cache-control")};},{path,body:JSON.stringify(body)});
   assert.equal((await requestPassages([{book:"Gen",chapter:1,verse:1}])).status,403,"Free cannot bypass the Pro page");
-  await pro(true);await p.goto(base+"/projects/photo-fixture/import");await main.getByRole("link",{name:"Handwritten notes"}).click();await p.waitForURL("**"+path);
+  await pro(true);assert.equal((await p.goto(base+"/projects/photo-fixture/import")).status(),200);await main.getByRole("link",{name:"Handwritten notes"}).click();await p.waitForURL("**"+path);
   await main.getByRole("button",{name:"Copy prompt"}).click();assert.match(await p.evaluate(()=>navigator.clipboard.readText()),/^Transcribe only my handwritten/);
   await main.getByLabel("Your notes").fill(paste);await check("paste");const before=sent.length,first=calls.project_import_commit??0;
   const catalogBefore=calls.project_import_catalog??0;
