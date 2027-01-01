@@ -14,5 +14,6 @@ export function withHashtags(tags: readonly string[], typed: string, limit: numb
   }
   return next;
 }
-/** The database takes letters, numbers and underscores only, so vowel points and accents that stand alone are left out. */
-export const storedHashtag = (tag: string) => tag.normalize("NFC").replace(/\p{M}/gu, "");
+/** The same for hashtags saved with a share link, whether suggested or typed. The database takes letters, numbers and
+ * underscores only, so vowel points and accents that stand alone are left out. */
+export const withStoredHashtags = (tags: readonly string[], typed: string) => withHashtags(tags, typed.normalize("NFKC").replace(/\p{M}/gu, ""), STORED_HASHTAG_LIMIT);

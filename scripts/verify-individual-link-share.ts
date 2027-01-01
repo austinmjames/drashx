@@ -1,4 +1,7 @@
-import {STORED_HASHTAG_LIMIT,storedHashtag,withHashtags} from "../lib/share-hashtags";
+import {createElement} from "react";
+import {renderToStaticMarkup} from "react-dom/server";
+import {ShareHashtagsField} from "../app/components/share-hashtags-field";
+import {withHashtags,withStoredHashtags} from "../lib/share-hashtags";
 import assert from "node:assert/strict";
 import {canWithdrawLinkShare,decodeLinkShare,decodeLinkShareState,approvedLinkShareData,decodeManagedLinkShares,linkShareReviewPath} from "../lib/link-share";
 import {composePublicWorkShare,shareHashtags} from "../lib/public-work-sharing";
@@ -26,6 +29,11 @@ assert.equal(canWithdrawLinkShare({...state,state:"none",id:null,revision:0}),fa
 assert.equal(canWithdrawLinkShare({...state,canAuthor:false,canOwner:false}),false);
 // One hashtag box: no spaces or symbols, no repeats, #drashx never twice, and a limit.
 assert.deepEqual(withHashtags([],"Book of Job, judaism,#Judaism,DrashX,!!",8),["BookofJob","judaism"]);
-assert.deepEqual(withHashtags(["A","B"],"C",STORED_HASHTAG_LIMIT),["A","B"]);
-assert.equal(storedHashtag("בְּרֵאשִׁית"),"בראשית");
+assert.deepEqual(withStoredHashtags(["A","B"],"C"),["A","B"]);
+// Suggested and typed hashtags are both stored without vowel points, including letters that carry their point with them (U+FB2A).
+for(const title of ["בְּרֵאשִׁית","ברא\ufb2aית"]){
+ assert.deepEqual(withStoredHashtags(["Judaism"],title),["Judaism",title.normalize("NFKC").replace(/\p{M}/gu,"")]);
+ const form=renderToStaticMarkup(createElement(ShareHashtagsField,{initial:["Judaism",title]})),saved=/name="projectTag" value="([^"]*)"/.exec(form)?.[1]??"";
+ assert.match(saved,/^[\p{L}\p{N}_]+$/u,"a suggested hashtag can be saved as it is");assert(form.includes(`Remove hashtag ${saved}`));
+}
 console.log("Share hashtags PASS");
