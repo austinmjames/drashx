@@ -6,7 +6,8 @@ import type { PublicTranslationTexts } from "@/lib/public-translation-choice";
 type Entry = PublicTranslationTexts | "loading" | "failed";
 const store = new Map<string, Entry>(), listeners = new Set<() => void>();
 const subscribe = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };
-const put = (key: string, entry: Entry) => { store.set(key, entry); listeners.forEach(listener => listener()); };
+let version = 0;
+const put = (key: string, entry: Entry) => { store.set(key, entry); version++; listeners.forEach(listener => listener()); };
 
 function load(key: string) {
   if (!key || (store.has(key) && store.get(key) !== "failed")) return;
@@ -25,4 +26,10 @@ export function useEditionTexts(book: string, chapter: string, edition: string |
   const entry = useSyncExternalStore(subscribe, () => store.get(key) ?? null, () => null);
   useEffect(() => { load(key); }, [key]);
   return key ? entry ?? "loading" : null;
+}
+
+/** Reads any edition of this chapter that is already asked for. Ask with the hook above. */
+export function useEditionLookup(book: string, chapter: string) {
+  const state = useSyncExternalStore(subscribe, () => version, () => 0);
+  return (edition: string): Entry => (state ? store.get(keyOf(book, chapter, edition)) : undefined) ?? "loading";
 }
