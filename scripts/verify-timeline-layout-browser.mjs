@@ -116,8 +116,8 @@ try{
   await add.click();const signIn=page.getByRole("dialog");await signIn.getByRole("link",{name:"Sign in"}).waitFor();await page.keyboard.press("Escape");
   await search.fill("Bava ben Buta and Herod");await search.press("Enter");
   const bava=line.locator("li[data-timeline-event]").filter({has:page.getByRole("heading",{name:"Bava ben Buta and Herod",exact:true})});await bava.waitFor();
-  assert.equal(await line.getByRole("heading",{name:"Date unknown",exact:true}).count(),1);assert(await bava.locator("[data-timeline-long-description]").count()===0);
-  await bava.getByRole("button",{name:"Bava ben Buta and Herod",exact:true}).click();assert.match(await bava.locator("[data-timeline-long-description]").innerText(),/rebuilding the Temple/);
+  assert.equal(await line.getByRole("heading",{name:"Date unknown",exact:true}).count(),0);assert.equal(await bava.locator("[data-timeline-date]").innerText(),"Unknown");assert(await bava.locator("[data-timeline-long-description]").count()===0);
+  await bava.getByRole("button",{name:"Bava ben Buta and Herod",exact:true}).click();assert.match(await bava.locator("[data-timeline-long-description]").innerText(),/rebuilding the Temple/);assert.equal(await bava.locator("[data-timeline-period]").innerText(),"Between 37 BCE and 20 BCE");
   await bava.getByRole("button",{name:"Sources for Bava ben Buta and Herod"}).click();
   await sources.waitFor();assert.match(await sources.innerText(),/Bava Batra 3b–4a/);assert.match(await sources.innerText(),/CC BY-SA/);
   assert.equal(await sources.getByRole("link",{name:/Bava Batra/}).getAttribute("href"),"https://www.sefaria.org/Bava_Batra.4a.1");

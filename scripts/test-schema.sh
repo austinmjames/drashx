@@ -97,6 +97,7 @@ bash "$ROOT/scripts/test-timeline-event-concurrency.sh"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_import_pro.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_import_replace.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/translation_matches.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/reader_text_rankings.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/article_end_placement.sql"
 # The WEB verse-order migration, run twice over the real wording, then once over wording it does not know.
 ANCHORS="$ROOT/supabase/migrations/20270101031800_web_verses_beside_their_greek.sql"

@@ -10,6 +10,7 @@ export function reviewedTimelineTag(value:unknown):value is TimelineTag {return 
 export type InventoryEvent = { id: string; tradition: (typeof EVENT_TRADITIONS)[number] | null; title: string; startYear: number | null; endYear: number | null; dating: (typeof EVENT_DATINGS)[number]; place: string | null; description: string; /** Two or three sentences for an opened card. */ detail?: string; tags?: TimelineTag[]; refs: string[]; evidence: ({ source: string; text: string; kind?: "factual-summary"; locator?: string } | { verse: string; text: string })[];
   /** Years from creation in the tradition's own count; the common years are worked out from it. */ hebrewYear?: number;
   /** How the count reaches this event: so many years after another. */ reckoning?: { from: string; years: number };
+  /** For an undated event: the earliest and latest year it can belong to, with null where no source gives a latest. It sets the place in the order and is never shown as a date. */ around?: [number, number | null];
   /** Known only as a matter of belief. */ theology?: true; /** Has no date and no order. */ beforeCreation?: true;
   /** The same event as others date it. */ differs?: string[] };
 /** Longer texts for events listed elsewhere, each with the verses or the words of a book that say so. */
@@ -52,6 +53,9 @@ export function eventInventoryIssues({ sources, events }: EventInventory, verse:
       }
     }
     if (event.dating === "undated" ? event.startYear !== null || event.endYear !== null : !year(event.startYear) || !year(event.endYear) || event.endYear! < event.startYear!) say("years do not fit the dating");
+    // An event whose year is unknown still has a place in the order, unless it is from before creation.
+    const around = event.around;
+    if ((event.dating === "undated" && !event.beforeCreation) !== (around !== undefined) || around && (around.length !== 2 || !year(around[0]) || around[1] !== null && (!year(around[1]) || around[1] < around[0]))) say("an undated event needs its earliest year, and its latest or null");
     if (event.tradition !== null && event.dating !== "approximate" && event.hebrewYear === undefined && event.startYear !== event.endYear) say("a range must be marked approximate");
     if (!event.evidence.length || event.evidence.some(item => !filled(item.text) || ("verse" in item ? !verse(item.verse)?.includes(item.text) : !Object.hasOwn(sources, item.source)))) say("no evidence");
     for (const ref of event.refs) if (verse(ref) === undefined) say(`unknown verse ${ref}`);
