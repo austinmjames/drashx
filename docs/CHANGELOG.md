@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Invite someone from their profile (#71)
+Project owners see Invite to project on a public profile. It lists only projects the person is not already in, and sends the same invitation as the project's People page. Needs `20270101032200_profile_invite_projects.sql`; the button stays hidden without it or while invitations are off.
+
 ### Private project tags (#262)
 Commentary and articles can be tagged from their editor options. Tags stay inside the project: they never appear while reading, in published pages or in exports. Choose Tag as the search type to find everything with a tag.
 

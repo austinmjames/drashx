@@ -23,6 +23,8 @@ import { siteUrl } from "@/lib/site-url";
 import { publicProjectDate } from "@/lib/public-project-publication";
 import { decodeProfileFollowState } from "@/lib/profile-follow";
 import { FollowProfileButton, GuestFollowProfileLink } from "./follow-profile";
+import { InviteToProject } from "./invite-to-project";
+import { decodeInviteProjects } from "@/lib/project-invitations";
 import { MoreProfileActions } from "./block-profile";
 import { readProfileRecommendations, RecommendationList } from "@/app/components/public-recommendations";
 import { Skeleton } from "@/app/components/skeleton";
@@ -38,15 +40,17 @@ async function ProfileActions({handle,name,saved}:{handle:string;name:string;sav
   const share=<PublicShareButton url={siteUrl()+"/people/"+handle} title={name} label="Share profile"/>;
   const {supabase,user}=await currentUser();
   if(!supabase||!user)return <><GuestFollowProfileLink handle={handle}/>{share}<MoreProfileActions handle={handle} initial={null}/></>;
-  const [block,follow,own,entry]=await Promise.all([supabase.rpc("profile_block_state",{p_handle:handle}),supabase.rpc("profile_follow_state",{p_handle:handle}),supabase.rpc("my_username_status"),supabase.rpc("message_entry",{p_handle:handle})]);
+  const [block,follow,own,entry,invite]=await Promise.all([supabase.rpc("profile_block_state",{p_handle:handle}),supabase.rpc("profile_follow_state",{p_handle:handle}),supabase.rpc("my_username_status"),supabase.rpc("message_entry",{p_handle:handle}),supabase.rpc("profile_invite_projects",{p_handle:handle})]);
   // The signed-in person's own username, never one the caller supplies.
   if(!own.error&&own.data?.handle===handle)return <>{saved&&<RedirectSuccessToast message="Profile saved." parameter="saved"/>}<PublicEditLink href="/profile" label="Edit profile"/>{share}</>;
   const blocked=!block.error&&typeof block.data==="boolean"?block.data:null;
   const messageHref=entry.error?null:messageEntryHref(entry.data,handle);
+  const inviteTo=blocked||invite.error?[]:decodeInviteProjects(invite.data);
   const following=follow.error?null:decodeProfileFollowState(follow.data);
   return <>
     {messageHref&&!blocked&&<Link prefetch={false} href={messageHref} className={actionButtonClass("quiet")}><MessagesSquare className="size-4 shrink-0" aria-hidden="true"/>Message</Link>}
     {following&&<FollowProfileButton handle={handle} initial={following}/>}
+    {inviteTo.length>0&&<InviteToProject handle={handle} projects={inviteTo}/>}
     {share}
     <MoreProfileActions handle={handle} initial={blocked}/>
   </>;
