@@ -1,0 +1,51 @@
+-- One-time publish question (#375). Made-up accounts only; everything rolls back.
+begin;
+alter table auth.users add column if not exists email text,add column if not exists email_confirmed_at timestamptz,add column if not exists banned_until timestamptz,add column if not exists created_at timestamptz,add column if not exists raw_app_meta_data jsonb default '{}';
+create function pg_temp.u(n int) returns uuid language sql immutable as $$ select ('37500000-0000-4000-8000-00000000000'||n)::uuid $$;
+create function pg_temp.act(n int) returns void language sql as $$ select set_config('request.jwt.claim.sub',case when n is null then '' else pg_temp.u(n)::text end,true) $$;
+create function pg_temp.fails(command text,wanted text) returns void language plpgsql as $$ begin begin execute command;exception when others then if sqlstate<>wanted then raise exception 'wrong error % % for %',sqlstate,sqlerrm,command;end if;return;end;raise exception 'allowed: %',command;end $$;
+create function pg_temp.is(got text,wanted text,why text) returns void language plpgsql as $$ begin if got is distinct from wanted then raise exception '%: got %, wanted %',why,got,wanted;end if;end $$;
+-- 1: no profile yet. 2: private draft. 3: published. 4: has not accepted the current documents. 5: email not confirmed.
+insert into auth.users(id,email,email_confirmed_at) select pg_temp.u(n),'prompt-'||n||'@example.invalid',case when n<>5 then now() end from generate_series(1,5) n;
+insert into public.legal_acceptances(user_id,slug,version) select pg_temp.u(n),d.slug,d.version from generate_series(1,5) n cross join (select distinct on (slug) slug,version from public.legal_documents where requires_acceptance order by slug,published_at desc,version desc) d where n<>4;
+do $$ declare v text;begin
+ select version into v from public.legal_documents where slug='privacy' and requires_acceptance order by published_at desc,version desc limit 1;
+ for i in 2..3 loop perform pg_temp.act(i);
+  insert into public.public_profile_drafts(user_id,public_name,handle,published,publication_consent_at,publication_privacy_version) values(pg_temp.u(i),'Synthetic '||i,'prompt-person-'||i,i=3,case when i=3 then now() end,case when i=3 then v end);
+ end loop;end $$;
+set local role authenticated;
+do $$ begin perform pg_temp.act(1);perform pg_temp.is(public.my_profile_publish_prompt()::text,null,'off until switched on');end $$;
+reset role;
+update private.profile_publish_prompt_controls set enabled=true;
+set local role authenticated;
+do $$ begin
+ perform pg_temp.act(null);perform pg_temp.is(public.my_profile_publish_prompt()::text,null,'signed out');
+ perform pg_temp.is(public.answer_my_profile_publish_prompt(1,'private')::text,'false','signed out cannot answer');
+ perform pg_temp.act(3);perform pg_temp.is(public.my_profile_publish_prompt()::text,null,'already public');
+ update public.public_profile_drafts set published=false where user_id=pg_temp.u(3);
+ perform pg_temp.is(public.my_profile_publish_prompt()::text,null,'chose private after being public');
+ perform pg_temp.act(4);perform pg_temp.is(public.my_profile_publish_prompt()::text,null,'documents not accepted');
+ perform pg_temp.act(5);perform pg_temp.is(public.my_profile_publish_prompt()::text,null,'email not confirmed');
+ perform pg_temp.act(2);perform pg_temp.is(public.my_profile_publish_prompt()::text,'1','private draft');
+ perform pg_temp.act(1);perform pg_temp.is(public.my_profile_publish_prompt()::text,'1','no profile yet');
+ perform pg_temp.is(public.answer_my_profile_publish_prompt(2,'private')::text,'false','another version');
+ perform pg_temp.is(public.answer_my_profile_publish_prompt(null,'private')::text,'false','no version');
+ perform pg_temp.is(public.answer_my_profile_publish_prompt(1,'public')::text,'false','unknown choice');
+ perform pg_temp.is(public.answer_my_profile_publish_prompt(1,null)::text,'false','no choice');
+ perform pg_temp.is(public.my_profile_publish_prompt()::text,'1','a refused answer changes nothing');
+ perform pg_temp.is(public.answer_my_profile_publish_prompt(1,'private')::text,'true','kept private');
+ perform pg_temp.is(public.my_profile_publish_prompt()::text,null,'asked once');
+ perform pg_temp.is((select count(*) from public.public_profile_drafts where user_id=pg_temp.u(1))::text,'0','answering never creates a profile');
+ perform pg_temp.act(2);perform pg_temp.is(public.my_profile_publish_prompt()::text,'1','one answer is one person''s');
+ perform public.answer_my_profile_publish_prompt(1,'publish');
+ perform pg_temp.is((select published from public.public_profile_drafts where user_id=pg_temp.u(2))::text,'false','an answer never publishes');
+ perform pg_temp.fails('select * from private.profile_publish_prompt_answers','42501');
+ perform pg_temp.fails('select * from private.profile_publish_prompt_controls','42501');
+end $$;
+reset role;
+update private.profile_publish_prompt_controls set version=2;
+set local role authenticated;
+do $$ begin perform pg_temp.act(1);perform pg_temp.is(public.my_profile_publish_prompt()::text,'2','a new version asks again');end $$;
+set local role anon;
+do $$ begin perform pg_temp.fails('select public.my_profile_publish_prompt()','42501');perform pg_temp.fails('select public.answer_my_profile_publish_prompt(1,''private'')','42501');end $$;
+rollback;

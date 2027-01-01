@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Choose once whether to publish your profile (#375)
+The first time you open a private Profile, DrashX asks whether to publish it and show it in search. The question lists exactly what would become public. Keep private, Close and Escape all keep it private, and it is not asked again. Anyone whose profile is or was public is never asked. Migration 20270101030000 adds the saved answer and an off switch: private.profile_publish_prompt_controls.enabled stays false until the release owner turns it on.
+
 ### Private project tags (#262)
 Commentary and articles can be tagged from their editor options. Tags stay inside the project: they never appear while reading, in published pages or in exports. Choose Tag as the search type to find everything with a tag.
 

@@ -113,6 +113,7 @@ bash "$ROOT/scripts/test-timeline-event-concurrency.sh"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/public_headers.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/analytics_choices.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/profile_badges.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/profile_publish_prompt.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_backup.sql"
 # Last, because it changes the current policy: the owner-run publishing step, then a second run that must refuse.
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/publish/2026-12-24.1-privacy.sql"
