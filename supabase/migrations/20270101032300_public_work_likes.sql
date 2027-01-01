@@ -78,9 +78,8 @@ begin
  state:=public.work_like_state(p_public_id);
  if state is null or (state->>'liked')::boolean then return state;end if;
  if not (state->>'can_like')::boolean then return null;end if;
- insert into private.work_like_days(user_id,day,used) values(caller,today,0)
-  on conflict(user_id) do update set day=today,used=case when private.work_like_days.day=today then private.work_like_days.used else 0 end returning used into spent;
- -- Unpublishing and hiding wait for this, so none can leave a like behind.
+ -- Switching off, unpublishing, hiding and blocking wait for this or are waited for, so none can leave a like or a day row behind.
+ perform 1 from private.work_like_controls where singleton for share;
  select project_id into project from private.work_publications where id=p_public_id;
  perform 1 from private.project_publications where project_id=project for share;
  select author_id into author from private.work_publications where id=p_public_id for share;
@@ -88,6 +87,9 @@ begin
  state:=public.work_like_state(p_public_id);
  if state is null or (state->>'liked')::boolean then return state;end if;
  if not (state->>'can_like')::boolean then return null;end if;
+ -- Certain now, so the day is counted. This row also makes one reader's likes take turns at the limit.
+ insert into private.work_like_days(user_id,day,used) values(caller,today,0)
+  on conflict(user_id) do update set day=today,used=case when private.work_like_days.day=today then private.work_like_days.used else 0 end returning used into spent;
  if spent>=30 then return state||jsonb_build_object('limited',true);end if;
  insert into private.work_likes(work_id,user_id,counted) values(p_public_id,caller,not private.work_like_blocked(caller,author));
  update private.work_like_days set used=used+1 where user_id=caller;
