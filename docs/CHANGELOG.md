@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Word imports keep their tables
+Importing a Word manuscript keeps tables as tables, up to 8 columns and 50 rows each; a longer table becomes several. Merged cells become separate cells, and footnotes, Hebrew and heading rows are kept. Linked to #167.
+
 ### Unknown dates in their own time on the timeline (#695)
 An event whose exact date is unknown appears within its supported historical period; expanded cards explain the period, and open-ended periods do not invent an end year.
 
