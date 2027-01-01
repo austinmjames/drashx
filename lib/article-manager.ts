@@ -1,6 +1,6 @@
 import { type IntroductionKind } from "./introduction-scope";
 export type ManagerScope = IntroductionKind;
-export type ManagerArticle = {id:number; title:string|null; scope:ManagerScope; book_id:number|null; chapter_id:number|null; section_id:number|null; position:number;
+export type ManagerArticle = {id:number; title:string|null; scope:ManagerScope; book_id:number|null; chapter_id:number|null; section_id:number|null; position:number; /** Missing where placement is not installed. */ at_end?:boolean|null;
   chapters:{number:number;book_id:number}|null;sections:{title:string;range_start:string;kind:string}|null};
 export type ManagerBook={id:number;slug:string;title:string;osis_code:string};
 export function projectArticlesHref(slug:string,id?:number) {
@@ -20,6 +20,9 @@ export function articleScopeLabel(article:ManagerArticle,books:Map<number,Manage
   }
   return article.sections?.kind==="parashah" ? article.sections.title : "Portion";
 }
+
+/** Articles that are ordered together: the same place, and the same end of it. */
+export const articlePeers=(articles:ManagerArticle[],of:ManagerArticle)=>articles.filter(a=>a.scope===of.scope&&a.book_id===of.book_id&&a.chapter_id===of.chapter_id&&a.section_id===of.section_id&&!!a.at_end===!!of.at_end);
 
 export type MoveTarget =
   | {scope:"project"}
