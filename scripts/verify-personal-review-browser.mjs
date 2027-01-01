@@ -449,7 +449,7 @@ const api=createServer(async(req,res)=>{
     if(name==="my_project_public_page_path")return (await first("select public.my_project_public_page_path($1) data",[info.p_project])).data;
     if(name==="project_import_pro")return (await first("select public.project_import_pro($1) data",[info.p_project]))?.data;
     if(name==="project_import_commit_available")return (await first("select public.project_import_commit_available($1,$2) data",[info.p_project,info.p_kind])).data;
-    if(name==="project_import_recent_receipt")return (await first("select public.project_import_recent_receipt($1) data",[info.p_project])).data;
+    if(name==="project_import_history")return (await first("select public.project_import_history($1) data",[info.p_project])).data;
     if(name==="project_import_receipt")return (await first("select public.project_import_receipt($1,$2,$3,$4,$5) data",[info.p_project,info.p_request,info.p_hash,info.p_kind,info.p_numbering])).data;
     if(name==="project_import_commit")return (await first("select public.project_import_commit($1,$2,$3,$4,$5,$6::jsonb) data",[info.p_project,info.p_request,info.p_hash,info.p_kind,info.p_numbering,JSON.stringify(info.p_rows)])).data;
     if(name==="project_import_undo")return (await first("select public.project_import_undo($1,$2) data",[info.p_project,info.p_batch])).data;
@@ -2667,12 +2667,12 @@ try{
      return {top:title.getBoundingClientRect().top,bottom:notice.getBoundingClientRect().bottom,header:header?.bottom??0,limit:bar?.top??innerHeight};
    });
    console.log(width,"import preview focus geometry",JSON.stringify(focusGeometry));
-   assert(focusGeometry.top>=focusGeometry.header-1&&focusGeometry.bottom<=focusGeometry.limit+1,"preview heading and preview-only notice must be visible after successful review");await p.getByText("Duplicate — skip",{exact:true}).waitFor();await p.getByText("Ready to append",{exact:true}).waitFor();if(!importCommitFixture)assert.equal(await p.getByRole("button",{name:/Import 1 ready/}).count(),0);await p.getByText("View text",{exact:true}).last().click();await p.getByText("<script>literal</script> אֵל",{exact:true}).waitFor();
+   assert(focusGeometry.top>=focusGeometry.header-1&&focusGeometry.bottom<=focusGeometry.limit+1,"preview heading and preview-only notice must be visible after successful review");await p.getByText("Duplicate — skip",{exact:true}).waitFor();await p.getByText("Ready to append",{exact:true}).waitFor();if(!importCommitFixture)assert.equal(await p.getByRole("button",{name:/^Import 1 row/}).count(),0);await p.getByText("View text",{exact:true}).last().click();await p.getByText("<script>literal</script> אֵל",{exact:true}).waitFor();
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    if(importCommitFixture){
      if(width===390){
        const later=(await first("insert into public.commentaries(project_id,verse_id,author_id,sort_order,kind,title,body) values($1,$2,$3,0,'lemma','New note','<script>literal</script> אֵל') returning id",[project.id,verse2.id,recipient])).id;
-       await p.getByRole("button",{name:"Import 1 ready row",exact:true}).click();
+       await p.getByRole("button",{name:"Import 1 row",exact:true}).click();
        const staleResponse=p.waitForResponse(r=>r.url().includes("/import/apply?")&&r.request().method()==="POST");
        await p.getByRole("button",{name:"Confirm import",exact:true}).click();
        const stale=await staleResponse;assert.equal(stale.status(),409);
@@ -2685,17 +2685,18 @@ try{
        await q("delete from public.commentaries where id=$1",[later]);
        await p.getByRole("button",{name:"Review file"}).click();await p.getByText("Ready to append",{exact:true}).waitFor();
      }
-     await p.getByRole("button",{name:"Import 1 ready row",exact:true}).click();
+     await p.getByRole("button",{name:"Import 1 row",exact:true}).click();
      await p.getByRole("button",{name:"Confirm import",exact:true}).click();
      await p.getByText("Imported 1 row.",{exact:true}).waitFor();
-     const added=await first("select body,author_id from public.commentaries where project_id=$1 and verse_id=$2",[project.id,verse2.id]);assert.equal(added.body,"<script>literal</script> אֵל");assert.equal(added.author_id,owner);await p.reload();await p.getByText("Imported 1 row.",{exact:true}).waitFor();
-     await p.getByRole("button",{name:"Undo import",exact:true}).click();await p.getByText("Undid 1 row.",{exact:true}).waitFor();assert.equal(await first("select id from public.commentaries where project_id=$1 and verse_id=$2",[project.id,verse2.id]),undefined);
+     const added=await first("select body,author_id from public.commentaries where project_id=$1 and verse_id=$2",[project.id,verse2.id]);assert.equal(added.body,"<script>literal</script> אֵל");assert.equal(added.author_id,owner);await p.reload();
+     const past=p.getByRole("region",{name:"Past imports"}).getByRole("listitem").first();await past.getByText("Commentary · 1 row",{exact:true}).waitFor();
+     await past.getByRole("button",{name:"Undo import",exact:true}).click();await past.getByText("Undone",{exact:true}).waitFor();assert.equal(await first("select id from public.commentaries where project_id=$1 and verse_id=$2",[project.id,verse2.id]),undefined);
    }
    await p.getByRole("button",{name:"Translation",exact:true}).click();
    await p.getByLabel("CSV, USFM or USX file",{exact:true}).setInputFiles(csv(translationHeader+"\nGen,1,1,Do not replace,en,protected\nGen,1,2,New translation,en,new"));
    await p.getByRole("button",{name:"Review file"}).click();await p.getByText("Protected translation — skip",{exact:true}).waitFor();await p.getByText("Ready for a new edit",{exact:true}).waitFor();
    if(importCommitFixture){
-     await p.getByRole("button",{name:"Import 1 ready row",exact:true}).click();await p.getByRole("button",{name:"Confirm import",exact:true}).click();await p.getByText("Imported 1 row.",{exact:true}).waitFor();
+     await p.getByRole("button",{name:"Import 1 row",exact:true}).click();await p.getByRole("button",{name:"Confirm import",exact:true}).click();await p.getByText("Imported 1 row.",{exact:true}).waitFor();
      assert.equal((await first("select body from public.project_verse_translations where project_id=$1 and verse_id=$2",[project.id,verse2.id])).body,"New translation");
      await p.getByRole("button",{name:"Undo import",exact:true}).click();await p.getByText("Undid 1 row.",{exact:true}).waitFor();
      assert.equal(await first("select body from public.project_verse_translations where project_id=$1 and verse_id=$2",[project.id,verse2.id]),undefined);
