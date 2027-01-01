@@ -773,7 +773,8 @@ function WordSheet({
             }
           />
         </div>
-        <div ref={scrollerRef} className="dx-scroll min-h-0 flex-1 overflow-auto overscroll-contain px-4 pt-1 pb-4">
+        {/* At half height the sheet hangs below the screen. Room for that part lets the last lines scroll into view. */}
+        <div ref={scrollerRef} className="dx-scroll min-h-0 flex-1 overflow-auto overscroll-contain px-4 pt-1" style={{ paddingBottom: resting + 16 }}>
           <WordStudyTabs osis={word.osisId} position={word.position} project={study.project} naming={study.naming} numbering={study.numbering} onFollow={study.close}
             info={<StudyCard word={word} token={token} status={status} onRetry={onRetry} section="details" />} />
         </div>
