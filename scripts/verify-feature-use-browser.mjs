@@ -14,7 +14,8 @@ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??"
 const agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36";
 const settle=page=>page.waitForTimeout(1500),seen=()=>counts.splice(0).map(c=>c.body.p_area);
 try{
- const open=async(options={})=>{const context=await browser.newContext({userAgent:agent,viewport:{width:1280,height:900},...options});return context.newPage();};
+ const version=Number(process.env.DRASHX_NOTICE_VERSION),yes=`${version}.basic.${Date.now()-1000}`;
+ const open=async(options={},answer=yes)=>{const context=await browser.newContext({userAgent:agent,viewport:{width:1280,height:900},...options});if(answer)await context.addCookies([{name:"dx_analytics",value:answer,url:site}]);return context.newPage();};
  const page=await open();
  // Links in view and under the pointer are prepared in advance; that must not count.
  await page.goto(`${site}/research/resources`);await settle(page);
@@ -32,7 +33,9 @@ try{
  for(const options of [{extraHTTPHeaders:{"sec-gpc":"1"}},{userAgent:"Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"}]){
   const quiet=await open(options);await quiet.goto(`${site}/research/maps`);await settle(quiet);assert.deepEqual(seen(),[]);
  }
- const declined=await open();await declined.context().addCookies([{name:"dx_analytics",value:`${process.env.DRASHX_NOTICE_VERSION}.decline.${Date.now()-1000}`,url:site}]);
- await declined.goto(`${site}/research/maps`);await settle(declined);assert.deepEqual(seen(),[]);
+ // No answer yet, a refusal, a refusal of an older notice, and an old yes: none is counted.
+ for(const answer of [null,`${version}.decline.${Date.now()-1000}`,`${version-1}.decline.${Date.now()-1000}`,`${version-1}.allow.${Date.now()-1000}`]){
+  const quiet=await open({},answer);await quiet.goto(`${site}/research/maps`);await settle(quiet);assert.deepEqual(seen(),[],String(answer));
+ }
  console.log("Feature use in the built app: one count per opening, none for prefetch, refusal, privacy signal or bots, and no reader details sent PASS");
 }finally{await browser.close();api.closeAllConnections();api.close();}

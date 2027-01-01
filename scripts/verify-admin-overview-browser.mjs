@@ -121,7 +121,7 @@ try{
   const opened=page.getByRole("region",{name:"Most opened areas"});assert.equal(await opened.count(),0);
   await db.exec("update private.feature_use_controls set enabled=true,key_sha256=sha256(convert_to(repeat('k',40),'UTF8'));delete from private.feature_use_daily;insert into private.feature_use_daily select date_trunc('week',now() at time zone 'UTC')::date+d,a,n from (values(-1,'reader',1200),(-3,'maps',340),(-4,'editor',9),(-20,'maps',60),(0,'browse',500)) v(d,a,n)");
   await page.reload();await opened.waitFor();
-  assert.deepEqual(await opened.locator("li").evaluateAll(items=>items.map(i=>[i.dataset.featureUse,i.querySelector(".tabular-nums").textContent])),[["reader","1,200"],["maps","400"],["editor","Under 10"]]);
+  assert.deepEqual(await opened.locator("li").evaluateAll(items=>items.map(i=>[i.dataset.featureUse,i.querySelector(".tabular-nums").textContent])),[["reader","1,200"],["maps","400"],["editor","Under 10 a week"]]);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true);
   if(process.env.DRASHX_ADMIN_SHOTS)await opened.screenshot({path:`${process.env.DRASHX_ADMIN_SHOTS}/opened-${width}.png`});
   await db.exec("update private.feature_use_controls set enabled=false");

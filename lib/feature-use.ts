@@ -4,9 +4,11 @@ export type FeatureArea=keyof typeof featureAreas;
 const areas=Object.keys(featureAreas) as FeatureArea[];
 
 /** Whether one page opening may be added to the total. Reads the request once and keeps nothing from it. */
-export function mayCountUse({key,choice,header}:{key:string|undefined;/** The saved analytics answer, if any. */choice:string|null;header:(name:string)=>string|null}){
+export function mayCountUse({key,choice,header}:{key:string|undefined;/** A current, unexpired analytics answer, if any. */choice:string|null;header:(name:string)=>string|null}){
  if(!key||key.length<32||key.length>200)return false;
- if(choice==="decline"||header("sec-gpc")==="1"||header("dnt")==="1")return false;
+ // Silence, a refusal, and any answer to an older notice or past its time all mean no.
+ if(choice!=="allow"&&choice!=="basic")return false;
+ if(header("sec-gpc")==="1"||header("dnt")==="1")return false;
  // Saving something re-renders the page it was saved from; that is not another opening.
  if(header("next-action"))return false;
  if(/prefetch|prerender/i.test(`${header("sec-purpose")??""} ${header("purpose")??""}`))return false;
@@ -15,7 +17,7 @@ export function mayCountUse({key,choice,header}:{key:string|undefined;/** The sa
 }
 
 export const featureWeeks=(days:number|null)=>days===null?4:days<=7?1:days<=30?4:days<=90?13:52;
-export type FeatureUseReport={from:string;to:string;rows:{area:FeatureArea;/** Null when fewer than ten, so one person's visits never show. */uses:number|null}[]};
+export type FeatureUseReport={from:string;to:string;rows:{area:FeatureArea;/** The sum of the weeks with ten or more. Null when no week had ten. */uses:number|null}[]};
 /** Null when switched off, unreadable or malformed: the admin page then shows nothing. */
 export function decodeFeatureUse(raw:unknown,weeks:number):FeatureUseReport|null{
  if(raw===null||typeof raw!=="object"||Array.isArray(raw))return null;
