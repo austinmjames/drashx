@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Word references by book (#351)
+The References tab of a word card says how often the word occurs in each book and can show one book at a time. Counts and matches stay inside the work the word came from, in passage order. On phones the last lines of a half-height word card can now be scrolled into view. Needs `20270101031900_word_reference_books.sql` before the code.
+
 ### Private project tags (#262)
 Commentary and articles can be tagged from their editor options. Tags stay inside the project: they never appear while reading, in published pages or in exports. Choose Tag as the search type to find everything with a tag.
 
