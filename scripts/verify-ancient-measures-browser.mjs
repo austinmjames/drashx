@@ -47,6 +47,17 @@ try {
       await fits();
     }
     await shot("long");
+    // US and British figures on their own lines, and a drawing to scale. A coin has a plain sign and no claim about its look.
+    const line = async name => (await main.locator("dl div").filter({ has: page.locator("dt", { hasText: new RegExp(`^${name}$`) }) }).locator("dd").allTextContents()).join();
+    await page.goto(`${site}/research/measures/bath`);
+    await main.getByText("To scale, beside a person 170 cm (5 ft 7 in) tall. The vessel is only an example.").waitFor();
+    assert.equal(await line("US"), "5.5–11 US gallons"); assert.equal(await line("UK and metric"), "21–40 L, or 4.6–8.8 imperial gallons"); assert.equal(await line("Size"), "");
+    assert.equal(await main.locator("figure [data-vessel]").getAttribute("data-vessel"), "56");
+    await fits(); await shot("bath");
+    await page.goto(`${site}/research/measures/cubit`); await main.getByText("From the elbow to the fingertip.").waitFor();
+    assert.equal(await main.locator("figure [data-extent]").getAttribute("data-extent"), "500"); await fits(); await shot("cubit");
+    await page.goto(`${site}/research/measures/kesitah`); await main.getByRole("heading", { name: "Passages", exact: true }).waitFor();
+    assert.equal(await main.locator("figure").count(), 0); assert.equal(await line("US"), ""); assert.equal(await line("Size"), "Not known");
     assert.equal((await page.goto(`${site}/research/measures/not-a-unit`)) !== null, true);
     await main.getByText(/not found|unavailable|find/i).first().waitFor();
     assert.deepEqual(faults, []);
