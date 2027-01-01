@@ -6,7 +6,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ### Suggested edits to commentary (#154) — switched off
 - A project member who can reply, but not change someone else's commentary, can choose **Suggest an edit** and send new wording with an optional reason. The author or a project admin sees the changes marked and accepts or declines them. The note never changes until then.
-- Accepting is refused if the note changed in between. The replaced wording stays in version history.
+- Accepting is refused if the note changed or its suggestion was resolved in between. Withdrawal only removes your still-waiting suggestion, never an ordinary reply or a settled edit. The replaced wording stays in version history.
 - A suggestion is accepted or declined as a whole, one waiting suggestion per person for each note. Articles and translations are not covered yet.
 - Version history no longer says formatting changed when only words did.
 - Needs `20270101223200_commentary_suggestions.sql`; follows the Project Tools switch.

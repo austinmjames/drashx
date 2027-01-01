@@ -181,8 +181,10 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
     const reply = Number(field("reply"));
     if (!entry || !Number.isSafeInteger(reply) || reply < 1 || !(await commentaryOnVerse(entry)).data) return error("That suggestion is no longer available.");
     if (op === "withdraw-suggestion") {
-      const result = await supabase.from("project_commentary_discussions").delete().eq("id", reply).eq("commentary_id", entry).eq("author_id", user.id).select("id");
-      failed = Boolean(result.error || !result.data?.length);
+      // One guarded database operation: refusal must still hold when the reply is locked.
+      const result = await supabase.rpc("withdraw_commentary_suggestion", { p_project: project.id, p_entry: entry, p_reply: reply }).retry(false);
+      if (result.error) return error("The suggestion could not be withdrawn. Try again.");
+      if (result.data !== true) return error("That suggestion is no longer available.");
       message = "Suggestion withdrawn.";
     } else {
       const accept = op === "accept-suggestion";
@@ -245,6 +247,7 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
         const outcome = await supabase.rpc("suggest_commentary_edit", { p_project: project.id, p_entry: entry, p_seen: field("seen"), p_reason: reason,
           p_style: style, p_title: title, p_body: value.body, p_document: value.document, p_end: end, p_notes: footnotes }).retry(false);
         if (outcome.error?.code === "40001") return error("The commentary changed while you were writing. Copy your wording, then open it again.");
+        if (outcome.error?.code === "55000") return error("The previous suggestion was resolved. Reopen it or reload before sending another.");
         if (outcome.error?.message === "Nothing was changed") return error("Change the wording before sending it.");
         if (outcome.error) return error("The suggestion could not be sent. Check your access and try again.");
         return { ok: true, message: "Suggestion sent." };

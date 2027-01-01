@@ -31,7 +31,7 @@ const words=(body,notes=[])=>({title:null,body,document:doc(body),style:"note",e
 const md5=value=>createHash("md5").update(JSON.stringify(value)).digest("hex");
 // One note by the owner, and what the other member proposes for it.
 let note=words("The first word is בְּרֵאשִׁית and the day of the LORD."),waiting=[],replies=[],toolsOn=true,refuse="";
-const sent=[],decided=[];
+const sent=[],decided=[],deletions=[];let settleBeforeDelete=false;
 const project={id:10,slug:"suggest-fixture",title:"Suggestion fixture",owner_id:jewish,created_at:"2026-01-01"};
 const api=createServer(async(req,res)=>{
   const path=new URL(req.url,"http://localhost");
@@ -70,7 +70,12 @@ const api=createServer(async(req,res)=>{
     case "translations": return send([{id:1,slug:"jps-1917",title:"JPS 1917"}]);
     case "commentaries": return send(authorized?[{id:22,verse_id:301,title:note.title,kind:note.style,body:note.body,body_doc:note.document,end_verse_id:note.end,sort_order:0,author_id:jewish,project_commentary_discussions:replies,commentary_footnotes:note.notes}]:[]);
     case "project_commentary_discussions": {
-      if(req.method==="DELETE"){const reply=Number(params.get("id").slice(3)),own=replies.some(x=>x.id===reply&&x.author_id===id);if(own){replies=replies.filter(x=>x.id!==reply);waiting=waiting.filter(x=>x.reply!==reply);}return send(own?[{id:reply}]:[]);}
+      if(req.method==="DELETE"){
+        const reply=Number(params.get("id").slice(3));deletions.push({reply,unresolved:params.get("resolved_at")});
+        if(settleBeforeDelete){settleBeforeDelete=false;waiting=waiting.filter(x=>x.reply!==reply);replies=replies.map(x=>x.id===reply?{...x,resolved_at:"2026-12-31T10:00:00Z"}:x);}
+        const own=replies.some(x=>x.id===reply&&x.author_id===id&&(params.get("resolved_at")!=="is.null"||!x.resolved_at));
+        if(own){replies=replies.filter(x=>x.id!==reply);waiting=waiting.filter(x=>x.reply!==reply);}return send(own?[{id:reply}]:[]);
+      }
       return send(replies);
     }
     case "chapter_intro_articles": return send(authorized?[{id:18,scope:"chapter",book_id:null,section_id:null,chapter_id:3,project_id:10,title:"Fixture article",body:"The matching private article.",body_doc:null,position:0}]:[]);
@@ -81,6 +86,12 @@ const api=createServer(async(req,res)=>{
     case "studio_member_names": return send([{user_id:jewish,display_name:"Miriam Cohen"},{user_id:christian,display_name:"Daniel Price"}]);
     case "project_reply_members": return send([jewish,christian].map(user_id=>({user_id})));
     case "commentary_suggestions": return send(toolsOn&&authorized?waiting.filter(x=>role==="owner"||x.author===id).map(x=>({...x,current:note,seen:md5(note),outdated:x.base!==md5(note),canDecide:role==="owner"})):null);
+    case "withdraw_commentary_suggestion": {
+      const v=await input();deletions.push({reply:v.p_reply,guarded:true});
+      if(settleBeforeDelete){settleBeforeDelete=false;waiting=waiting.filter(x=>x.reply!==v.p_reply);replies=replies.map(x=>x.id===v.p_reply?{...x,resolved_at:"2026-12-31T10:00:00Z"}:x);}
+      const own=toolsOn&&authorized&&v.p_project===10&&v.p_entry===22&&waiting.some(x=>x.reply===v.p_reply&&x.author===id&&x.entry===v.p_entry)&&replies.some(x=>x.id===v.p_reply&&x.author_id===id&&!x.resolved_at);
+      if(own){replies=replies.filter(x=>x.id!==v.p_reply);waiting=waiting.filter(x=>x.reply!==v.p_reply);}return send(own);
+    }
     case "read_commentary_for_suggestion": return send(toolsOn&&id===christian?{content:note,seen:md5(note)}:null);
     case "suggest_commentary_edit": {
       const v=await input();sent.push(v);
@@ -139,7 +150,7 @@ try{
   return editor;
  }
  const original=note;
- for(const [width,scheme] of [[390,"light"],[768,"dark"],[1280,"light"]]){
+ for(const [width,scheme] of (process.env.DX_WITHDRAW_ONLY?[]:[[390,"light"],[768,"dark"],[1280,"light"]])){
   note=original;waiting=[];replies=[];refuse="";
   const {c,page,errors}=await open(width,christian,scheme);
   // The member cannot edit the note, but can suggest; a refused send keeps every word.
@@ -179,6 +190,31 @@ try{
   await panel.locator("#commentary-22").hover();await panel.getByRole("button",{name:"Commentary options"}).click();assert.equal(await own.page.getByRole("button",{name:"Suggest an edit"}).count(),0);
   assert.deepEqual(own.errors,[]);await own.c.close();
   console.log(width+"px suggest, refuse, withdraw, compare, outdated, accept and decline PASS");
+ }
+ // A stale withdrawal form cannot delete a normal reply, a settled suggestion, or a suggestion settled after lookup.
+ for(const width of [390,1280]){
+  note=original;waiting=[];replies=[];refuse="";
+  const {c,page,errors}=await open(width,christian);let panel=await openNote(page,width);
+  const editor=await suggest(page,panel," Keep requested wording.");
+  await editor.getByRole("button",{name:"Send suggestion"}).click();
+  let card=panel.locator("[data-suggested-edit]");await card.waitFor();
+  const actual=waiting[0].reply,ordinary=999;
+  replies.push({id:ordinary,author_id:christian,body:"Ordinary reply remains",created_at:"2026-12-30T10:00:00Z",resolved_at:null,reply_to_id:null,thread_root_id:null});
+  const before=deletions.length;
+  await card.locator('input[name="reply"]').evaluate((el,id)=>el.value=String(id),ordinary);
+  await card.getByRole("button",{name:"Withdraw"}).click();
+  await card.getByText("That suggestion is no longer available.",{exact:false}).waitFor();
+  assert.equal(deletions.length,before+1);assert.equal(deletions.at(-1).guarded,true,"a forged withdrawal reached an unguarded delete endpoint");
+  assert(replies.some(x=>x.id===ordinary),"ordinary reply disappeared");
+  await card.locator('input[name="reply"]').evaluate((el,id)=>el.value=String(id),actual);
+  settleBeforeDelete=true;
+  await card.getByRole("button",{name:"Withdraw"}).click();
+  await page.waitForTimeout(600);assert(replies.some(x=>x.id===actual&&x.resolved_at),"a simultaneously settled suggestion was deleted: "+JSON.stringify(deletions.at(-1)));await card.getByText(/could not be saved|no longer available/).waitFor();
+  assert(replies.some(x=>x.id===actual&&x.resolved_at),"a simultaneously settled suggestion was deleted");
+  assert.equal(deletions.at(-1).guarded,true,"withdrawal must use the guarded atomic operation");
+  panel=await openNote(page,width);assert.equal(await panel.locator("[data-suggested-edit]").count(),0);
+  assert(replies.some(x=>x.id===ordinary));assert.deepEqual(errors,[]);await c.close();
+  console.log(width+"px forged and simultaneous settled withdrawal guarded PASS");
  }
  {// Switched off: nothing to suggest and nothing shown.
   toolsOn=false;waiting=[{reply:901,entry:22,author:christian,createdAt:"2026-12-30T10:00:00Z",base:md5(note),content:words("Hidden")}];

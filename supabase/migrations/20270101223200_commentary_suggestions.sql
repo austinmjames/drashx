@@ -47,6 +47,30 @@ begin
  insert into private.commentary_suggestions(reply_id,commentary_id,author_id,base,content) values(p_reply,v_entry,auth.uid(),p_seen,p_content);
 end $$;
 
+-- A withdrawal is distinct from ordinary reply deletion. Lock the reply first, then its
+-- dependent suggestion (same order as settlement); a stale form cannot delete a settled reply.
+create function private.lock_own_waiting_suggestion(p_project bigint,p_entry bigint,p_reply bigint) returns boolean
+language plpgsql security definer set search_path='' as $$
+begin
+ if auth.uid() is null or not public.project_tools_available(p_project)
+  or not private.has_project_permission(p_project,'delete_replies') then return false;end if;
+ perform 1 from public.project_commentary_discussions d join public.commentaries c on c.id=d.commentary_id
+  where d.id=p_reply and d.commentary_id=p_entry and c.project_id=p_project
+   and d.author_id=auth.uid() and d.resolved_at is null for update of d;
+ if not found then return false;end if;
+ perform 1 from private.commentary_suggestions s where s.reply_id=p_reply and s.commentary_id=p_entry
+  and s.author_id=auth.uid() and s.status='pending' for update;
+ return found;
+end $$;
+create function public.withdraw_commentary_suggestion(p_project bigint,p_entry bigint,p_reply bigint) returns boolean
+language plpgsql security invoker set search_path='' as $$
+begin
+ if not private.lock_own_waiting_suggestion(p_project,p_entry,p_reply) then return false;end if;
+ delete from public.project_commentary_discussions d where d.id=p_reply and d.commentary_id=p_entry
+  and d.author_id=auth.uid() and d.resolved_at is null;
+ return found;
+end $$;
+
 -- Runs with the person's own rights, so the reply obeys the usual rules. A new suggestion replaces their waiting one.
 create function public.suggest_commentary_edit(p_project bigint,p_entry bigint,p_seen text,p_reason text,p_style text,p_title text,p_body text,p_document jsonb,p_end bigint,p_notes jsonb) returns bigint
 language plpgsql security invoker set search_path='' as $$
@@ -65,9 +89,13 @@ begin
   or (p_end is not null and not exists(select 1 from public.verses a join public.verses b on a.chapter_id=b.chapter_id where a.id=v_verse and b.id=p_end and b.number>a.number)) then
   raise exception 'Invalid suggestion' using errcode='22023';
  end if;
+ -- Use the same passage lock as settlement before touching a prior suggestion.
+ perform pg_advisory_xact_lock(hashtextextended('drashx:studio:'||p_project||':'||v_verse,0));
  perform pg_advisory_xact_lock(hashtextextended('drashx:suggest:'||p_entry||':'||auth.uid(),0));
  v_old:=private.my_commentary_suggestion(p_entry);
- if v_old is not null then delete from public.project_commentary_discussions d where d.id=v_old;end if;
+ if v_old is not null and not public.withdraw_commentary_suggestion(p_project,p_entry,v_old) then
+  raise exception 'Previous suggestion is no longer waiting' using errcode='55000';
+ end if;
  insert into public.project_commentary_discussions(commentary_id,author_id,body)
   values(p_entry,auth.uid(),coalesce(nullif(btrim(p_reason),''),'Suggested an edit.')) returning id into v_reply;
  perform private.keep_commentary_suggestion(v_reply,p_seen,jsonb_build_object('title',nullif(btrim(p_title),''),'body',p_body,'document',p_document,'style',p_style,'end',p_end,
@@ -136,8 +164,8 @@ begin
 end $$;
 
 do $$ declare f text; begin
- foreach f in array array['private.commentary_wording(bigint)','private.keep_commentary_suggestion(bigint,text,jsonb)','private.my_commentary_suggestion(bigint)','private.settle_commentary_suggestion(bigint,boolean,text)',
-  'public.read_commentary_for_suggestion(bigint,bigint)','public.suggest_commentary_edit(bigint,bigint,text,text,text,text,text,jsonb,bigint,jsonb)','public.commentary_suggestions(bigint,bigint)','public.decide_commentary_suggestion(bigint,boolean,text)'] loop
+ foreach f in array array['private.commentary_wording(bigint)','private.keep_commentary_suggestion(bigint,text,jsonb)','private.my_commentary_suggestion(bigint)','private.lock_own_waiting_suggestion(bigint,bigint,bigint)','private.settle_commentary_suggestion(bigint,boolean,text)',
+  'public.withdraw_commentary_suggestion(bigint,bigint,bigint)','public.read_commentary_for_suggestion(bigint,bigint)','public.suggest_commentary_edit(bigint,bigint,text,text,text,text,text,jsonb,bigint,jsonb)','public.commentary_suggestions(bigint,bigint)','public.decide_commentary_suggestion(bigint,boolean,text)'] loop
   execute format('revoke all on function %s from public,anon,authenticated,service_role',f);
   if f<>'private.commentary_wording(bigint)' then execute format('grant execute on function %s to authenticated',f);end if;
  end loop;
