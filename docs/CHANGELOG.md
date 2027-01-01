@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Simpler share form
+AUS-363, #72: sharing a commentary or article now asks for an Author name, filled in from the public profile, and has one Hashtags box with removable tags in place of separate project and religion boxes. A private profile's name and a private project's name are never filled in. The share sheet uses the same box. No migration. A share link keeps up to two hashtags for now. Open: Unlisted or Public choice, view counts, Read more and project likes, which need database changes.
+
 ### Shared timelines show a picture
 #695: the link preview of a shared timeline now draws the timeline, with up to four dated events from the first to the last. Maps already draw their places and routes, and projects show their logo. Arabic titles on every share card now read in the right word order; the words were reversed. No migration. Publishing maps and timelines stays off. Open: QA and release.
 

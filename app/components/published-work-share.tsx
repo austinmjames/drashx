@@ -3,10 +3,12 @@
 import {useEffect,useRef,useState} from "react";
 import {Code,Copy,Share2,ExternalLink,RotateCcw,Download,Image as ImageIcon} from "lucide-react";
 import {accountSecondaryButtonClass,accountControlClass,accountButtonClass} from "./account-fields";
-import {composePublicWorkShare,isShareKind,nativePublicWorkShare,xPublicWorkShareUrl,type PublicShareData,type ShareKind,type ShareVerseChoice,type ShareVerseText} from "@/lib/public-work-sharing";
+import {composePublicWorkShare,shareHashtags,isShareKind,nativePublicWorkShare,xPublicWorkShareUrl,type PublicShareData,type ShareKind,type ShareVerseChoice,type ShareVerseText} from "@/lib/public-work-sharing";
 import {workEmbedCode} from "@/lib/public-work-embed";
 import {isPublicWorkId} from "@/lib/public-work-publication";
 import {actionButtonClass} from "./action-button";
+import {HASHTAG_LENGTH,SHARE_HASHTAG_LIMIT,withHashtags} from "@/lib/share-hashtags";
+import {TagBox} from "./tag-box";
 import {ModalDialog} from "./modal-dialog";
 import {Skeleton} from "./skeleton";
 
@@ -51,7 +53,7 @@ export function PublishedWorkShareDialog({url,onClose,shareData,workKind}:{url:s
  const [embedShown,setEmbedShown]=useState(false);
  const [nativeFailed,setNativeFailed]=useState(false);
  const [message,setMessage]=useState(""),[data,setData]=useState<PublicShareData|null>(null),[loading,setLoading]=useState(true);
- const [religion,setReligion]=useState(""),[includeProject,setIncludeProject]=useState(true),[text,setText]=useState("");
+ const [tags,setTags]=useState<string[]>([]),[text,setText]=useState("");
  const [verseChoice,setVerseChoice]=useState<ShareVerseChoice>("none");
  const initialKind=shareData?.kind??workKind;
  const linkOnly=shareId(url)?.route==="shared-works";
@@ -63,18 +65,18 @@ export function PublishedWorkShareDialog({url,onClose,shareData,workKind}:{url:s
     if(!id)throw Error("Invalid share");
     const r=await fetch("/api/"+id.route+"/"+id.id+"/share",{cache:"no-store",signal:ctrl.signal});
     const safe=r.ok?readShare(await r.json(),url):null;
-    if(active){setData(safe);setVerseChoice("none");setReligion(safe?.religionTag??"");setText(safe?composePublicWorkShare(safe,{includeProject:true,religion:safe.religionTag??""}):"");setMessage(safe?"":linkOnly?"This shared copy is no longer available.":"This public copy is no longer available.");}
+    if(active){setData(safe);setVerseChoice("none");const first=safe?shareHashtags(safe):[];setTags(first);setText(safe?composePublicWorkShare(safe,{tags:first}):"");setMessage(safe?"":linkOnly?"This shared copy is no longer available.":"This public copy is no longer available.");}
    }catch{if(active)setMessage("The approved copy could not be verified. Try reopening the share options.");}
    finally{if(active)setLoading(false);}
   }
   void fetchApproved();return()=>{active=false;ctrl.abort();cardOperation.current?.abort();cardOperation.current=null;};
  },[url,linkOnly]);
- function applyOptions(nextReligion:string,nextProject:boolean,nextVerse:ShareVerseChoice){
+ function applyOptions(nextTags:string[],nextVerse:ShareVerseChoice){
   if(!data)return;
-  const old=composePublicWorkShare(data,{religion,includeProject,verse:verseChoice});
-  if(text===old)setText(composePublicWorkShare(data,{religion:nextReligion,includeProject:nextProject,verse:nextVerse}));
+  const old=composePublicWorkShare(data,{tags,verse:verseChoice});
+  if(text===old)setText(composePublicWorkShare(data,{tags:nextTags,verse:nextVerse}));
   else setMessage("Your edited text was kept. Use Reset suggested text to apply the changes.");
-  setReligion(nextReligion);setIncludeProject(nextProject);setVerseChoice(nextVerse);
+  setTags(nextTags);setVerseChoice(nextVerse);
  }
  async function copy(value:string,field:HTMLInputElement|HTMLTextAreaElement|null,label:string){
   try{await navigator.clipboard.writeText(value);setMessage(label+" copied.");}catch{field?.focus();field?.select();setMessage(label==="Share text"?"Copy the selected text, then copy the link separately.":"Select and copy the link.");}
@@ -142,10 +144,9 @@ export function PublishedWorkShareDialog({url,onClose,shareData,workKind}:{url:s
   {loading?<div aria-busy="true" aria-label="Loading public share" className="grid gap-2"><Skeleton className="h-32 w-full"/><Skeleton className="h-11 w-full"/></div>:data&&<>
     <label className="grid gap-1 text-sm">Share text<textarea ref={draftRef} dir="auto" value={text} onChange={e=>setText(e.target.value)} maxLength={2000} rows={5} className={accountControlClass+" min-h-32 resize-y"}/></label>
     <div className="grid gap-2 rounded-2xl bg-md-surface-container p-3">
-      {data.kind==="commentary"&&data.verseText&&<label className="grid gap-1 text-sm">Include verse text<select value={verseChoice} className={accountControlClass} onChange={e=>applyOptions(religion,includeProject,e.target.value as ShareVerseChoice)}><option value="none">No verse text</option>{data.verseText.english&&<option value="english">English translation</option>}{data.verseText.original&&<option value="original">Original text</option>}{data.verseText.english&&data.verseText.original&&<option value="both">English and original</option>}</select><span className="text-xs text-fg-secondary">From the public source edition; included in the post text, not your project translation.</span></label>}
-      <label className="grid gap-1 text-sm">Religion hashtag (optional)<input value={religion} maxLength={40} onChange={e=>applyOptions(e.target.value,includeProject,verseChoice)} placeholder="e.g. Judaism" className={accountControlClass}/></label>
-      {data.projectTag&&<label className="flex min-h-11 items-center gap-3 text-sm"><input type="checkbox" checked={includeProject} onChange={e=>applyOptions(religion,e.target.checked,verseChoice)} className="size-5"/> Include {data.projectTag}</label>}
-      <button type="button" className="flex min-h-11 w-fit items-center gap-2 text-sm font-medium text-fg-primary" onClick={()=>{setText(composePublicWorkShare(data,{religion,includeProject,verse:verseChoice}));setMessage("Suggested share text restored.");}}><RotateCcw aria-hidden="true" className="size-4"/> Reset suggested text</button>
+      {data.kind==="commentary"&&data.verseText&&<label className="grid gap-1 text-sm">Include verse text<select value={verseChoice} className={accountControlClass} onChange={e=>applyOptions(tags,e.target.value as ShareVerseChoice)}><option value="none">No verse text</option>{data.verseText.english&&<option value="english">English translation</option>}{data.verseText.original&&<option value="original">Original text</option>}{data.verseText.english&&data.verseText.original&&<option value="both">English and original</option>}</select><span className="text-xs text-fg-secondary">From the public source edition; included in the post text, not your project translation.</span></label>}
+      <div role="group" aria-label="Hashtags" className="grid min-w-0 gap-1 text-sm"><TagBox noun="hashtag" mark="#" tags={tags} limit={SHARE_HASHTAG_LIMIT} length={HASHTAG_LENGTH} note="#drashx is always added." onAdd={typed=>applyOptions(withHashtags(tags,typed,SHARE_HASHTAG_LIMIT),verseChoice)} onRemove={tag=>applyOptions(tags.filter(other=>other!==tag),verseChoice)}/></div>
+      <button type="button" className="flex min-h-11 w-fit items-center gap-2 text-sm font-medium text-fg-primary" onClick={()=>{setText(composePublicWorkShare(data,{tags,verse:verseChoice}));setMessage("Suggested share text restored.");}}><RotateCcw aria-hidden="true" className="size-4"/> Reset suggested text</button>
     </div>
     <label className="grid min-w-0 gap-1 text-sm">{linkLabel}<input ref={link} value={data.url} readOnly className={accountControlClass+" min-w-0"} onFocus={e=>e.currentTarget.select()}/></label>
     <div className="flex flex-wrap gap-2"><button type="button" disabled={cardBusy} aria-busy={cardBusy} className={accountButtonClass} onClick={()=>void staticCard("copy")}><ImageIcon aria-hidden="true" className="size-4"/> Copy image + link</button><button type="button" disabled={cardBusy} className={accountSecondaryButtonClass} onClick={()=>void staticCard("download")}><Download aria-hidden="true" className="size-4"/> Download card</button></div>
