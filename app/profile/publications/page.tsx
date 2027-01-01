@@ -4,6 +4,8 @@ import { PageHeader } from "@/app/components/page-header";
 import { PageLoading } from "@/app/components/page-loading";
 import {decodePortfolioState} from "@/lib/profile-portfolio";
 import {PortfolioPanel} from "./portfolio-panel";
+import {LikeSettings} from "./like-settings";
+import {decodeWorkLikePreferences} from "@/lib/work-likes";
 import { Suspense } from "react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
@@ -20,11 +22,11 @@ async function Content({searchParams}:Props){
  await connection();
  const {supabase,user}=await currentUser();if(!supabase||!user)redirect("/login?next=/profile/publications");
  const query=await searchParams,q=typeof query.q==="string"?query.q.slice(0,100):"";
- const [result,portfolioResult]=await Promise.all([supabase.rpc("my_work_publications"),supabase.rpc("my_profile_portfolio",{p_query:q})]);
- const works=decodeManagedWorks(result.data),portfolio=portfolioResult.error?null:decodePortfolioState(portfolioResult.data);
+ const [result,portfolioResult,likesResult]=await Promise.all([supabase.rpc("my_work_publications"),supabase.rpc("my_profile_portfolio",{p_query:q}),supabase.rpc("my_work_like_preferences")]);
+ const works=decodeManagedWorks(result.data),portfolio=portfolioResult.error?null:decodePortfolioState(portfolioResult.data),likes=likesResult.error?null:decodeWorkLikePreferences(likesResult.data);
  return <main className={pageFrame()}><PageHeader title="My published works" back={{href:"/profile",label:"Back to profile"}}/>
  {query.portfolioSaved==="1"&&<StatusNotice tone="success">Portfolio settings saved.</StatusNotice>}{query.portfolioError==="1"&&<StatusNotice tone="error">Portfolio settings were not changed. Review your selections and consent, then try again.</StatusNotice>}
- {portfolio&&<PortfolioPanel state={portfolio} query={q}/>}
+ {portfolio&&<PortfolioPanel state={portfolio} query={q}/>}{likes&&<LikeSettings initial={likes}/>}
  <h2 className="text-lg font-semibold">Manage public copies</h2><p className="text-sm text-fg-secondary">You can withdraw your public copies even after leaving a project.</p>
  {query.saved==="1"&&<StatusNotice tone="success">Public copy withdrawn.</StatusNotice>}{query.error==="1"&&<StatusNotice tone="error">The public copy was not changed. Try again.</StatusNotice>}
  {result.error?<StatusNotice tone="error" retry>Publication management is currently unavailable.</StatusNotice>:works.length===0?<EmptyState>No publications yet.</EmptyState>:<ul className="grid gap-2">{works.map(work=><li key={work.id} className="grid gap-2 rounded-xl bg-md-surface-container p-3"><p className="font-medium wrap-anywhere">{work.title}</p><p className="text-sm text-fg-secondary">{work.reference} · {work.state}</p>{work.visible&&<Link href={publicWorkPath(work.id)} className="text-md-primary underline">View public copy</Link>}{work.state!=="withdrawn"&&<form action={withdrawOwnWork}><input type="hidden" name="id" value={work.id}/><input type="hidden" name="revision" value={work.revision}/><PendingSubmitButton className={accountSecondaryButtonClass} pendingLabel="Withdrawing…">Withdraw</PendingSubmitButton></form>}</li>)}</ul>}

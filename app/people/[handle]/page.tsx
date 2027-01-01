@@ -21,6 +21,7 @@ import { PublicEditLink, PublicIdentityHeader } from "@/app/components/public-id
 import { PublicShareButton } from "@/app/components/public-share-button";
 import { siteUrl } from "@/lib/site-url";
 import { publicProjectDate } from "@/lib/public-project-publication";
+import { decodeLikeCount } from "@/lib/work-likes";
 import { decodeProfileFollowState } from "@/lib/profile-follow";
 import { FollowProfileButton, GuestFollowProfileLink } from "./follow-profile";
 import { MoreProfileActions } from "./block-profile";
@@ -58,7 +59,7 @@ async function PublicProfile({params,searchParams}:{params:Promise<{handle:strin
   const {url,key,configured}=supabaseEnv();
   const db=configured?createClient(url,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>fetch(input,{...init,cache:"no-store"})}}):null;
   if(!db)notFound();
-  const [{data,error},joinedResult,portfolioResult,recommendations,badgeResult]=await Promise.all([db.rpc("read_public_profile",{p_handle:handle}),db.rpc("public_profile_joined",{p_handle:handle}),db.rpc("read_public_profile_portfolio",{p_handle:handle}),readProfileRecommendations(handle),db.rpc("read_profile_badges",{p_handle:handle})]);
+  const [{data,error},joinedResult,portfolioResult,recommendations,badgeResult,likesResult]=await Promise.all([db.rpc("read_public_profile",{p_handle:handle}),db.rpc("public_profile_joined",{p_handle:handle}),db.rpc("read_public_profile_portfolio",{p_handle:handle}),readProfileRecommendations(handle),db.rpc("read_profile_badges",{p_handle:handle}),db.rpc("profile_like_total",{p_handle:handle})]);
   if(error||!isPublishedProfile(data)){
     const alias=await db.rpc("resolve_public_username_alias",{p_handle:handle});
     if(!alias.error&&typeof alias.data==="string"&&alias.data!==handle&&/^[a-z][a-z0-9-]{2,29}$/.test(alias.data))redirect("/people/"+encodeURIComponent(alias.data));
@@ -67,11 +68,12 @@ async function PublicProfile({params,searchParams}:{params:Promise<{handle:strin
     notFound();
   }
   const portfolio=portfolioResult.error?null:decodePublishedPortfolio(portfolioResult.data);
+  const likes=likesResult.error?null:decodeLikeCount(likesResult.data);
   const preview=publishedPreview(data),joined=!joinedResult.error&&typeof joinedResult.data==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(joinedResult.data)?joinedResult.data:null;
   return <main className="mx-auto grid w-full max-w-3xl min-w-0 flex-1 content-start gap-4 px-4 py-4 sm:px-6 sm:py-6 lg:has-[aside]:max-w-6xl lg:has-[aside]:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]"><div className="grid min-w-0 content-start gap-4">
     <article aria-label="Public profile" className="grid min-w-0 gap-4 wrap-anywhere">
       <PublicIdentityHeader label="Public profile header" art={<ProfileArt preview={preview} large/>} title={preview.name||"Name"} username={preview.handle} badges={<ProfileBadges badges={badgeResult.error?[]:decodeProfileBadges(badgeResult.data)}/>} summary={preview.status}
-        facts={[...joined?[["Joined",<time key="joined" dateTime={joined}>{publicProjectDate(joined)}</time>] as const]:[],...profileFacts(preview)]}
+        facts={[...joined?[["Joined",<time key="joined" dateTime={joined}>{publicProjectDate(joined)}</time>] as const]:[],...profileFacts(preview),...likes===null?[]:[[likes===1?"Like":"Likes",likes.toLocaleString("en-US")] as const]]}
         actions={<Suspense fallback={<Skeleton className="h-11 w-28 rounded-full"/>}><ProfileActions handle={handle} name={preview.name||"@"+handle} saved={(await searchParams).saved==="1"}/></Suspense>}/>
       <ProfileDetails preview={preview} heading="h2" headed/>
     </article>

@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Likes on published work (#271)
+Readers can like a published commentary or article once and take it back. Authors see their own totals and choose whether others do. Nobody sees who liked a work. Limited to 30 a day, cleared when the work changes or is unpublished, and switched off until approved.
+
 ### Private project tags (#262)
 Commentary and articles can be tagged from their editor options. Tags stay inside the project: they never appear while reading, in published pages or in exports. Choose Tag as the search type to find everything with a tag.
 
