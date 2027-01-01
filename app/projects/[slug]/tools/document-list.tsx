@@ -19,6 +19,7 @@ import { languageName, normalizeDocument, TERM_LANGUAGES, textDirection, type Do
 import { BIBLIOGRAPHY_STYLES, formatSources, type CitationStyle } from "@/lib/source-formatting";
 import type { StyleGuideEntry } from "@/lib/style-guide-entries";
 import { saveDocument } from "./actions";
+import { PasteSources } from "./paste-sources";
 
 type Kind = "sources" | "glossary" | "style_guide";
 type Entry = CitationRecord | GlossaryEntry | StyleGuideEntry;
@@ -83,6 +84,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
   const [saved, setSaved] = useState({ body: initial.body as Entry[], revision: initial.revision });
   const [editing, setEditing] = useState<{ index: number | null; values: Values } | null>(null);
   const [query, setQuery] = useState(""), [style, setStyle] = useState<CitationStyle>("author-date");
+  const [pasting, setPasting] = useState(false), pasteButton = useRef<HTMLButtonElement>(null), pasted = useRef(false);
   const [pending, setPending] = useState(false), [error, setError] = useState("");
   const { confirm, confirmationDialog } = useActionConfirmation();
   const addButton = useRef<HTMLButtonElement>(null), list = useRef<HTMLElement>(null), words = labels[kind];
@@ -95,6 +97,10 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
     opener.current = undefined;
     (edit ?? addButton.current)?.focus({ preventScroll: true });
   }, [editing]);
+  useEffect(() => {
+    if (!pasting && pasted.current) pasteButton.current?.focus({ preventScroll: true });
+    pasted.current = pasting;
+  }, [pasting]);
   const formatted = useMemo(() => kind === "sources" ? formatSources(saved.body as CitationRecord[], style) : [], [kind, saved.body, style]);
   const order = kind === "sources" ? formatted.map(row => saved.body.indexOf(row.source)) : saved.body.map((_, i) => i);
   const wanted = citationSearchKey(query).split(" ").filter(Boolean);
@@ -117,6 +123,9 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
     const entry = toEntry(kind, editing.values, (existing as GlossaryEntry | null)?.id ?? crypto.randomUUID());
     const next = editing.index === null ? [...saved.body, entry] : saved.body.map((item, i) => i === editing.index ? entry : item);
     if (await save(next, `${words.one[0].toUpperCase()}${words.one.slice(1)} saved.`)) setEditing(null);
+  }
+  async function add(records: CitationRecord[]) {
+    if (await save([...saved.body, ...records], records.length === 1 ? "Source added." : `${records.length.toLocaleString("en")} sources added.`)) setPasting(false);
   }
   async function remove(index: number, name: string) {
     if (await confirm({ title: `Delete this ${words.one}?`, description: name, action: `Delete ${words.one}`, destructive: true }) && await save(saved.body.filter((_, i) => i !== index), `${words.one[0].toUpperCase()}${words.one.slice(1)} deleted.`)) addButton.current?.focus({ preventScroll: true });
@@ -156,7 +165,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
   </form>;
 
   const actions = (index: number, name: string) => initial.canEdit && <div className="flex shrink-0">
-    <button type="button" className={actionButtonClass("quiet", true)} data-edit-item={index} aria-label={`Edit ${name}`} title={`Edit ${words.one}`} disabled={pending} onClick={() => { setError(""); setEditing({ index, values: toValues(kind, saved.body[index]) }); }}><Pencil aria-hidden="true" className="size-4" /></button>
+    <button type="button" className={actionButtonClass("quiet", true)} data-edit-item={index} aria-label={`Edit ${name}`} title={`Edit ${words.one}`} disabled={pending} onClick={() => { setError(""); setPasting(false); setEditing({ index, values: toValues(kind, saved.body[index]) }); }}><Pencil aria-hidden="true" className="size-4" /></button>
     <button type="button" className={actionButtonClass("quiet", true)} aria-label={`Delete ${name}`} title={`Delete ${words.one}`} disabled={pending} onClick={() => void remove(index, name)}><Trash2 aria-hidden="true" className="size-4" /></button>
   </div>;
 
@@ -164,10 +173,14 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
     {confirmationDialog}
     <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
       {kind === "sources" && saved.body.length > 0 ? <div className={`${fieldClass} w-52 max-w-full`}><span>Citation style</span><SelectMenu fullWidth label="Citation style" value={style} options={BIBLIOGRAPHY_STYLES} onChange={setStyle} /></div> : <p className="text-sm text-fg-secondary">{saved.body.length ? `${saved.body.length} ${words.one}${saved.body.length === 1 ? "" : "s"}` : words.empty}</p>}
-      {initial.canEdit && !editing && <AddAction ref={addButton} label={words.add} variant="primary" disabled={pending} onClick={() => { setError(""); setEditing({ index: null, values: toValues(kind, null) }); }} />}
+      {initial.canEdit && !editing && !pasting && <div className="ms-auto flex flex-wrap justify-end gap-2">
+        {kind === "sources" && <button ref={pasteButton} type="button" className={actionButtonClass("quiet")} disabled={pending} onClick={() => { setError(""); setPasting(true); }}>Paste citations</button>}
+        <AddAction ref={addButton} label={words.add} variant="primary" disabled={pending} onClick={() => { setError(""); setEditing({ index: null, values: toValues(kind, null) }); }} />
+      </div>}
     </div>
     {editing?.index === null && form}
-    {!editing && error && <StatusNotice tone="error">{error}</StatusNotice>}
+    {pasting && <PasteSources existing={saved.body as CitationRecord[]} pending={pending} error={error} onChange={() => setError("")} onCancel={() => { setPasting(false); setError(""); }} onSave={records => void add(records)} />}
+    {!editing && !pasting && error && <StatusNotice tone="error">{error}</StatusNotice>}
     {saved.body.length > (kind === "glossary" ? 1 : 8) && <SearchField live label={words.search} value={query} onChange={event => setQuery(event.target.value)} />}
     {saved.body.length > 0 && !shown.length && <p role="status" className="text-sm text-fg-secondary">Nothing matches your search.</p>}
     {shown.length > 0 && <ul className="min-w-0 divide-y divide-border-subtle overflow-hidden rounded-2xl bg-md-surface-container">

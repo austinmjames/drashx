@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Paste citations into Sources
+Project tools > Sources has Paste citations: add many sources at once from BibTeX or RIS, pasted or as a file, which Zotero, EndNote, Mendeley and library catalogs can export. Repeats are skipped, and entries or details that cannot be used are named before saving. Linked to #156 and #332.
+
 ### Essays, editors, translators and series in sources
 Project sources can be an essay in a book, with editors, translators and a series, and a book can be filed under its editor. All three citation styles print them. Less common fields sit under More details. Linked to #156, #166 and #332.
 
