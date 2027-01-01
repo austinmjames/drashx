@@ -1,3 +1,5 @@
+import { isTagList } from "./entry-tags";
+
 /** Tab-local draft storage. Authorization is still decided by the server editor. */
 export type CommentaryDraftScope = {
   accountId: string;
@@ -16,6 +18,8 @@ export type CommentaryDraft = {
   style: string;
   end: string;
   footnotes: unknown[];
+  /** Only when the tags were changed. */
+  tags?: string[];
   /** A create request was sent but no definitive outcome was received. */
   saveUnconfirmed?: true;
 };
@@ -44,6 +48,7 @@ function isDraft(value: unknown): value is CommentaryDraft {
     typeof row.title === "string" && row.title.length <= 200 &&
     typeof row.style === "string" && /^[a-z-]{1,32}$/.test(row.style) &&
     typeof row.end === "string" && /^\d{0,4}$/.test(row.end) &&
+    (row.tags === undefined || isTagList(row.tags)) &&
     (row.saveUnconfirmed === undefined || row.saveUnconfirmed === true) &&
     Array.isArray(row.footnotes) && row.footnotes.length <= 100 &&
     doc?.type === "doc" && Array.isArray(doc.content);

@@ -1,5 +1,28 @@
 import type { PrintChapter, PrintVerse } from "./project-export-data";
+import type { VerseRange } from "./project-export-options";
 import { displayedVerseAddresses, type VerseAddress } from "./verse-numbering";
+
+const addressPattern = /(\d+)(?::(\d+)| heading)/g;
+
+/**
+ * Keeps the verses from the first to the last chosen one, which may be in different chapters (#200).
+ * Verses are compared as printed, so the range follows the chosen numbering. A psalm heading goes with
+ * verse 1. Commentary on a passage goes with the passage's first verse, as elsewhere in the export.
+ */
+export function trimExportVerses(source: PrintChapter[], range: VerseRange): PrintChapter[] {
+  if (range.startVerse === undefined && range.endVerse === undefined) return source;
+  const place = (chapter: number, verse: number) => chapter * 1000 + verse;
+  const first = place(range.start, range.startVerse ?? 0), last = place(range.end, range.endVerse ?? 999);
+  return source.map(chapter => {
+    const kept = chapter.verses.filter(verse =>
+      [...(verse.reference ?? `${chapter.number}:${verse.label}`).matchAll(addressPattern)].some(([, number, own]) => {
+        const at = place(Number(number), Math.max(1, Number(own ?? 1)));
+        return at >= first && at <= last;
+      }));
+    const explained = new Set(kept.filter(verse => verse.notes.length).map(verse => verse.passageGroup));
+    return { ...chapter, verses: kept.filter(verse => verse.passageGroup === undefined || explained.has(verse.passageGroup)) };
+  });
+}
 
 type ChapterRange = { start: number; end: number };
 
