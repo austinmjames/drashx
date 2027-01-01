@@ -50,7 +50,7 @@ What the sheet asks for, and the color role to use instead. Every role has a lig
 - **RDR-03** asks for a blue highlight with a border. The current rule is a neutral background and no border.
 - **PRJ-02** lists a Reviewer role. The roles are owner, editor and viewer.
 - **PRO-06** describes library toggles, which were removed.
-- **SOC-01, SOC-02, DSC-03** go beyond the approved exception for likes on project announcements.
+- **SOC-02, DSC-03** conflict with the rule against casual social features. Likes (SOC-01) are allowed anywhere the owner wants them (2027-01-01).
 - **NAV-10, RDR-01** name fixed colors such as `bg-white/85`. See Design tokens above.
 - **NAV-03** asks for a bell in the header. Notifications are a place in the navigation, with one badge.
 - **NAV-05** asks for a 240px or 64px rail. The live rail is 208px or 56px.
@@ -160,7 +160,7 @@ What the sheet asks for, and the color role to use instead. Every role has a lig
 | WRD-03 | Mini Interlinear Word Card Grid | Shared | `app/components/use-interlinear.ts` |  |
 | WRD-04 | Word Card Comparison Tray | Not built |  |  |
 | WRD-05 | Vocabulary / Flashcard Review Card | Not built |  |  |
-| SOC-01 | Like / Upvote Button & Count | Partly | `app/components/project-announcement-discussion.tsx` | Project announcements only, by decision (#461) |
+| SOC-01 | Like / Upvote Button & Count | Partly | `app/components/project-announcement-discussion.tsx` | Live on project announcements (#461); built for published commentary and articles, off (#271). Likes are allowed anywhere the owner wants them |
 | SOC-02 | Emoji Reaction Picker & Chip Bar | Decided against |  | Conflicts with the rule against casual social features |
 | SOC-03 | Bookmark / Save-to-Collection | One place | `app/research/saved-passages/saved-passages.tsx` | Saved passages; no named collections |
 | SOC-04 | Follow / Follower Button & List Row | One place | `app/people/[handle]/follow-profile.tsx` |  |
