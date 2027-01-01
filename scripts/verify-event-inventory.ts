@@ -78,7 +78,7 @@ for (const change of [(event: EventInventory["events"][number]) => { event.hebre
   const copy = structuredClone(jewish); change(copy.events.find(event => event.id === "event:the-exodus")!); assert.ok(check(copy).length, change.toString()); }
 const spoil = (change: (event: EventInventory["events"][number]) => void) => { const copy = structuredClone(inventory); change(copy.events[0]); return check(copy); };
 for (const change of [
-  (event: EventInventory["events"][number]) => { event.startYear = event.endYear = 571; }, event => { event.endYear = 575; }, event => { event.dating = "undated"; },
+  (event: EventInventory["events"][number]) => { event.startYear = event.endYear = 571; }, event => { event.endYear = 575; }, event => { event.dating = "undated"; }, event => { event.around = [610, 622]; }, event => { event.dating = "undated"; event.startYear = event.endYear = null; }, event => { event.dating = "undated"; event.startYear = event.endYear = null; event.around = [622, 610]; },
   event => { event.evidence = []; }, event => { event.evidence[0] = { source: "nobody", text: "570" }; }, event => { event.refs = ["S999.1.1"]; }, event => { event.id = inventory.events[1].id; }, event => { event.title = " "; },
 ] as ((event: EventInventory["events"][number]) => void)[]) assert.ok(spoil(change).length, change.toString());
 // Modern factual summaries are supplementary, source-located and never represented as copied quotations.

@@ -3,12 +3,12 @@ import {readFileSync} from "node:fs";
 import {historicalEvents} from "../lib/research-timelines";
 import {eventInventoryIssues,type EventInventory} from "../lib/event-inventory";
 import {readTimelineAddress,writeTimelineAddress} from "../lib/timeline-filter-address";
-import {eventDate,everyEvent,filtersOn,findEvents,linkDates,hebrewYears,inDateOrder,inventoryEvents,nearestEvent,parseYear,timelineTimes,timelineAvailableRegions,timelineAvailableTypes,timelineAvailableTraditions,worldHistory,timelineLongDetail,timelineDateBases,timelineDatePage,timelineDateWindow,timelinePageSize,isDatedEvent,type TimelineEvent} from "../lib/timeline-search";
+import {eventDate,everyEvent,filtersOn,findEvents,linkDates,hebrewYears,inDateOrder,inventoryEvents,nearestEvent,parseYear,timelineTimes,timelineAvailableRegions,timelineAvailableTypes,timelineAvailableTraditions,worldHistory,timelineLongDetail,timelineDateBases,timelineDatePage,timelineDateWindow,timelinePageSize,isDatedEvent,isPlacedEvent,eventPeriod,type TimelineEvent} from "../lib/timeline-search";
 import {regionNames,timelineEventTypes,timelineFacets,timelineRegions,type TimelineEventType,type TimelineFacetData,type TimelineRegion} from "../lib/timeline-facets";
 import {timelineEventKind,timelineEventKindLabels} from "../lib/timeline-event-kind";
 import {openingTradition} from "../lib/timeline-religion";
 const inventory=inventoryEvents(JSON.parse(readFileSync("data/research/event-inventory.json","utf8")) as EventInventory);
-const events=inDateOrder([...historicalEvents.map(e=>({id:e.id as string,title:e.title as string,startYear:e.startYear as number|null,endYear:e.endYear as number|null,approximate:"approximate" in e&&e.approximate,traditional:false,tradition:null as string|null,period:e.period as string|null,description:e.description as string,placeName:null as string|null,sources:[]})),...inventory]);
+const events=inDateOrder<TimelineEvent>([...historicalEvents.map(e=>({id:e.id as string,title:e.title as string,startYear:e.startYear as number|null,endYear:e.endYear as number|null,approximate:"approximate" in e&&e.approximate,traditional:false,tradition:null as string|null,period:e.period as string|null,description:e.description as string,placeName:null as string|null,sources:[]})),...inventory]);
 const neutral=inventoryEvents(JSON.parse(readFileSync("data/research/world-history-events.json","utf8")) as EventInventory);
 assert.equal(neutral.length,99);
 assert(neutral.every(e=>e.tradition===null&&!e.theology&&!e.traditional&&e.sources.length));
@@ -26,9 +26,9 @@ assert(findEvents(neutral,"Newgrange").some(e=>e.id==="event:world-newgrange-atl
 assert.equal(eventDate(neutral.find(e=>e.id==="event:world-newgrange-atlantic-megaliths-3000bce")!,"common"),"c. 3200 BCE");
 assert.equal(eventDate(neutral.find(e=>e.id==="event:world-dholavira-water-reservoirs-2400bce")!,"common"),"c. 3000–1500 BCE");
 const near=(text:string,calendar:"common"|"hebrew"="common")=>nearestEvent(events,parseYear(text,calendar)!)?.id;
-// Order: dated first, undated last.
-const firstUndated=events.findIndex(e=>e.startYear===null);assert(firstUndated>0&&events.slice(firstUndated).every(e=>e.startYear===null));
-assert(events.slice(1,firstUndated).every((e,i)=>e.startYear!>=events[i].startYear!));
+// Order: by year. An unknown year stands just before the last year it can belong to, and one with no period comes last.
+const yearOf=(e:TimelineEvent)=>e.startYear??e.around?.[1]??Infinity;assert(events.slice(1).every((e,i)=>yearOf(e)>=yearOf(events[i])));
+assert.deepEqual(inDateOrder([{id:1,startYear:null,endYear:null},{id:2,startYear:5,endYear:5},{id:3,startYear:null,endYear:null,around:[1,5] as [number,number]},{id:4,startYear:4,endYear:9}]).map(e=>e.id),[4,3,2,1]);
 // Years.
 for(const text of ["0","","70 CE CE","BCE 70 CE","year","12345","-5"])assert.equal(parseYear(text,"common"),null,text);
 for(const text of ["587 BCE","587bc","B.C. 587","587 b.c.e."])assert.deepEqual(parseYear(text,"common"),{label:"587 BCE",spans:[[-586,-586]]},text);
@@ -38,7 +38,7 @@ assert.equal(nearestEvent([{startYear:-3,endYear:-3},{startYear:3,endYear:3}],pa
 // Hebrew years: the Temple fell in the summer of 3830; the year 1 CE spans 3761 and 3762.
 assert.deepEqual(hebrewYears(70,70),[3830,3831]);assert.deepEqual(hebrewYears(1,1),[3761,3762]);assert.deepEqual(hebrewYears(-1,-1),[3760,3761]);assert.deepEqual(hebrewYears(2026,2026),[5786,5787]);assert.deepEqual(hebrewYears(-3761,-3761),[1,1]);
 assert.equal(near("3830","hebrew"),"timeline:titus");assert.equal(near("3830 AM"),"timeline:titus");
-assert.equal(eventDate({startYear:-587,endYear:-586,approximate:true},"common"),"c. 587–586 BCE");assert.equal(eventDate({startYear:70,endYear:70,approximate:false},"hebrew"),"3830–3831 AM");assert.equal(eventDate({startYear:null,endYear:null,approximate:false},"hebrew"),"Year not known");
+assert.equal(eventDate({startYear:-587,endYear:-586,approximate:true},"common"),"c. 587–586 BCE");assert.equal(eventDate({startYear:70,endYear:70,approximate:false},"hebrew"),"3830–3831 AM");assert.equal(eventDate({startYear:null,endYear:null,approximate:false},"hebrew"),"Unknown");
 // Words: every one must match, in any field, with the tradition filter on top.
 assert.deepEqual(findEvents(events,"herod").map(e=>e.id),["timeline:herod"]);assert(findEvents(events,"smith carthage").some(e=>e.id==="event:joseph-smith-death"));assert.equal(findEvents(events,"smith badr").length,0);assert.equal(findEvents(events,"!!!").length,0);assert.equal(findEvents(events,"").length,events.length);
 assert(findEvents(events,"",{...everyEvent,traditions:["Islamic"]}).length===8&&findEvents(events,"",{...everyEvent,traditions:["Islamic"]}).every(e=>e.tradition==="Islamic"));
@@ -51,8 +51,8 @@ assert.equal(findEvents(all,"before creation").length,4);assert.equal(findEvents
 assert.equal(nearestEvent(all,parseYear("2449","hebrew")!)?.id,"event:tabernacle-raised","its own Hebrew year, not the one beside it");
 // Thousands of events stay quick to search.
 // Filters (#695): time keeps anything that touches it and drops unknown years; beliefs can be left out.
-for(const time of timelineTimes){const found=findEvents(all,"",{...everyEvent,time:time.value});assert(found.every(e=>e.startYear!==null&&e.endYear!>=time.span[0]&&e.startYear<=time.span[1]),time.label);}
-assert.equal(new Set(timelineTimes.flatMap(t=>findEvents(all,"",{...everyEvent,time:t.value}).map(e=>e.id))).size,all.filter(e=>e.startYear!==null).length,"every dated event has a time");
+for(const time of timelineTimes){const found=findEvents(all,"",{...everyEvent,time:time.value});assert(found.every(e=>{const from=e.startYear??e.around?.[0],to=e.endYear??e.around?.[1];return from!==undefined&&to!>=time.span[0]&&from<=time.span[1];}),time.label);}
+assert.equal(new Set(timelineTimes.flatMap(t=>findEvents(all,"",{...everyEvent,time:t.value}).map(e=>e.id))).size,all.filter(isPlacedEvent).length,"every event with a place in the order has a time");
 assert(findEvents(all,"",{...everyEvent,beliefs:false}).every(e=>!("theology" in e&&e.theology))&&all.some(e=>"theology" in e&&e.theology));
 assert.equal(filtersOn(everyEvent),0);assert.equal(filtersOn({...everyEvent,traditions:["Jewish"],time:"bce",beliefs:false}),3);
 // Any of the picked religions and any of the picked types; both together narrow (#724).
@@ -136,10 +136,19 @@ for(const fixture of [[known],[{...known,differs:["missing"]}],[{...known,theolo
  assert.equal(timelineDateBases(fixture).size,0,"unpaired, unknown, belief, same system stays visible");
 }
 console.log(`Timeline dates: ${bases.size} explicitly paired cards, Both and both choices, unrelated/single/undated/belief, search and filters PASS`);
-console.log("Timeline search: words, years in both calendars, no year 0, undated last PASS");
+console.log("Timeline search: words, years in both calendars, no year 0, unknown years inside their period PASS");
 
 // Every chronological card is reachable without mounting the full catalog.
-const orderedDates=current.filter(isDatedEvent);
+const orderedDates=current.filter(isPlacedEvent);
+// An unknown year stays "Unknown" and sits inside its own period (#695); only events from before creation have no place.
+const unknown=orderedDates.filter(e=>!isDatedEvent(e)),unplaced=current.filter(e=>!isPlacedEvent(e));
+assert.deepEqual(unknown.map(e=>e.id),["event:alexander-greets-the-high-priest","event:bava-ben-buta-and-herod","event:first-revelation","event:night-journey","event:quran-collected"]);assert(unplaced.every(e=>e.beforeCreation));
+for(const e of unknown){const at=orderedDates.indexOf(e),[from,to]=e.around!;assert.equal(eventDate(e,"common"),"Unknown");assert.equal(eventDate(e,"hebrew"),"Unknown");
+ assert(orderedDates.slice(0,at).every(x=>(x.startYear??x.around![1])<to));assert(orderedDates.slice(at+1).every(x=>(x.startYear??x.around![1])>=to));assert(orderedDates[at-1].startYear!>=from,`${e.id} follows its period's start`);}
+const row=(title:string)=>orderedDates.findIndex(e=>e.title===title);
+assert(row("First revelation at Hira")<row("Night Journey and Ascension")&&row("Yamama and the wars of Abu Bakr")<row("Quran collected under Abu Bakr"));
+assert(row("Herod takes Jerusalem")<row("Herod keeps his crown")&&row("Herod keeps his crown")<row("Bava ben Buta and Herod")&&row("Bava ben Buta and Herod")<row("Herod rebuilds the Temple"));
+assert.equal(eventPeriod(unknown[1],"common"),"Between 37 BCE and 20 BCE");assert.equal(eventPeriod(orderedDates[0],"common"),null);
 const allWindows=Array.from({length:Math.ceil(orderedDates.length/timelinePageSize)},(_,i)=>timelineDateWindow(orderedDates,i));
 assert(allWindows.every(w=>w.items.length<=timelinePageSize));
 assert.deepEqual(allWindows.flatMap(w=>w.items.map(e=>e.id)),orderedDates.map(e=>e.id));

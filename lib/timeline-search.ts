@@ -7,7 +7,7 @@ export type Calendar="common"|"hebrew";
 export type TimelineSource={label:string;url:string;license?:string};
 /** Years follow the usual signs: -1 is 1 BCE, 1 is 1 CE, and there is no 0. Null means no year is claimed. */
 export type TimelineIndexEvent={id:string;title:string;startYear:number|null;endYear:number|null;approximate?:boolean;/** A tradition's own dating, not settled history. */traditional?:boolean;tradition?:string|null;regions?:readonly TimelineRegion[];types?:readonly TimelineEventType[];
- /** Years from creation, where the tradition counts them itself. */hebrewYear?:number;/** Known only as a matter of belief. */theology?:boolean;/** Shown apart, with no date and no order. */beforeCreation?:boolean;/** Ids of the same event as others date it. */differs?:readonly string[]};
+ /** Years from creation, where the tradition counts them itself. */hebrewYear?:number;/** For an event whose year is unknown: the earliest and latest year it can belong to. Only for its place in the order. */around?:readonly [number,number];/** Known only as a matter of belief. */theology?:boolean;/** Shown apart, with no date and no order. */beforeCreation?:boolean;/** Ids of the same event as others date it. */differs?:readonly string[]};
 /** An event with its texts and sources, as the server has it. */
 export type TimelineEvent=TimelineIndexEvent&{approximate:boolean;traditional:boolean;tradition:string|null;period:string|null;description:string;detail?:string;tags?:readonly TimelineTag[];placeName:string|null;sources:TimelineSource[]};
 const traditions={jewish:"Jewish",christian:"Christian",islamic:"Islamic","latter-day-saint":"Latter-day Saint"} as const;
@@ -15,20 +15,21 @@ const traditions={jewish:"Jewish",christian:"Christian",islamic:"Islamic","latte
 /** Reviewed inventory events (#495) in the shape of the timeline. */
 export function inventoryEvents({sources,events}:EventInventory):(TimelineEvent&{refs:string[]})[]{
  return events.map(e=>({id:e.id,title:e.title,startYear:e.startYear,endYear:e.endYear,approximate:e.dating==="approximate",traditional:e.dating==="traditional",tradition:e.tradition===null?null:traditions[e.tradition],period:null,description:e.description,detail:e.detail,tags:e.tags,placeName:e.place,
-  hebrewYear:e.hebrewYear,theology:e.theology,beforeCreation:e.beforeCreation,differs:e.differs,
+  hebrewYear:e.hebrewYear,around:e.around,theology:e.theology,beforeCreation:e.beforeCreation,differs:e.differs,
   sources:[...new Set(e.evidence.flatMap(x=>"source" in x?x.source:[]))].map(id=>({label:`${sources[id].author}, ${sources[id].title}${e.evidence.flatMap(x=>"source" in x&&x.source===id&&x.locator?[` · ${x.locator}`]:[])[0]??""}`,url:sources[id].url,license:sources[id].license})),refs:e.refs}));
 }
 /** Years counted without the missing year 0, so distances across it are right. */
 const steady=(year:number)=>year<0?year+1:year;
-/** Undated events come last: their place in the order is not known. */
-export function inDateOrder<T extends Pick<TimelineEvent,"startYear"|"endYear">>(events:readonly T[]):T[]{
- return [...events].sort((a,b)=>a.startYear===null||b.startYear===null?Number(a.startYear===null)-Number(b.startYear===null):a.startYear-b.startYear||a.endYear!-b.endYear!);
+/** An event whose year is unknown goes just before the last year it can belong to. Events without even that come last. */
+export function inDateOrder<T extends Pick<TimelineEvent,"startYear"|"endYear"|"around">>(events:readonly T[]):T[]{
+ const order=(e:T):[number,number,number]=>e.startYear!==null?[e.startYear,1,e.endYear!]:e.around?[e.around[1],0,0]:[Infinity,0,0];
+ return events.map(e=>({e,at:order(e)})).sort((a,b)=>a.at[0]===b.at[0]?a.at[1]-b.at[1]||a.at[2]-b.at[2]:a.at[0]-b.at[0]).map(({e})=>e);
 }
 /** The Hebrew year turns in autumn, so a year alone always falls in two of them. */
 export const hebrewYears=(start:number,end:number):[number,number]=>[Math.max(1,steady(start)+3760),Math.max(1,steady(end)+3761)];
 const common=(year:number)=>`${Math.abs(year)} ${year<0?"BCE":"CE"}`;
 export function eventDate({startYear,endYear,approximate,hebrewYear}:Pick<TimelineIndexEvent,"startYear"|"endYear"|"approximate"|"hebrewYear">,calendar:Calendar){
- if(startYear===null||endYear===null)return "Year not known";
+ if(startYear===null||endYear===null)return "Unknown";
  if(calendar==="hebrew"&&hebrewYear!==undefined)return hebrewYear?`${hebrewYear} AM`:"Year 0";
  if(calendar==="hebrew"){const [from,to]=hebrewYears(startYear,endYear);return `${approximate?"c. ":""}${from}${to>from?`–${to}`:""} AM`;}
  return `${approximate?"c. ":""}${startYear===endYear?common(startYear):startYear<0===endYear<0?`${Math.abs(startYear)}–${common(endYear)}`:`${common(startYear)}–${common(endYear)}`}`;
@@ -102,6 +103,12 @@ export const timelineTimes:readonly {value:string;label:string;span:readonly [nu
  * and filters always use the complete catalog, never just the current page. */
 export const timelinePageSize=64;
 export function isDatedEvent(e:Pick<TimelineEvent,"beforeCreation"|"startYear"|"endYear">){return !e.beforeCreation&&e.startYear!==null&&e.endYear!==null;}
+/** Shown in the order of time: dated, or with an unknown year inside a known period. */
+export function isPlacedEvent(e:Pick<TimelineEvent,"beforeCreation"|"startYear"|"endYear"|"around">){return isDatedEvent(e)||!e.beforeCreation&&!!e.around;}
+/** The period an event with an unknown year belongs to, in words. */
+export function eventPeriod({around}:Pick<TimelineIndexEvent,"around">,calendar:Calendar){
+ return around?`Between ${eventDate({startYear:around[0],endYear:around[0]},calendar)} and ${eventDate({startYear:around[1],endYear:around[1]},calendar)}`:null;
+}
 export function timelineDatePage(events:readonly Pick<TimelineEvent,"id">[],id:string|null):number{
  const index=id===null?-1:events.findIndex(e=>e.id===id);
  return index<0?0:Math.floor(index/timelinePageSize);
@@ -113,10 +120,10 @@ export function timelineDateWindow<T>(events:readonly T[],requested:number){
  return {page,pages,start,end,items:events.slice(start,end)};
 }
 export const filtersOn=({traditions,time,beliefs,regions,types,dates="both"}:TimelineFilters)=>[traditions.length,time,!beliefs,regions.length,types.length,dates!=="both"].filter(Boolean).length;
-/** The events the filters keep. A time leaves out events with no known year. */
+/** The events the filters keep. A time leaves out events with neither a year nor a period. */
 export function filterEvents<T extends TimelineIndexEvent>(events:readonly T[],{traditions,time,beliefs,regions,types,dates="both"}:TimelineFilters=everyEvent):T[]{
- const span=timelineTimes.find(t=>t.value===time)?.span,bases=timelineDateBases(events);
- return events.filter(e=>{const basis=bases.get(e.id);if(dates!=="both"&&basis&&basis!==dates)return false;const matchesTradition=traditions.includes(e.tradition??worldHistory)||traditions.includes("Jewish")&&basis==="historical";return !(traditions.length&&!matchesTradition||regions.length&&!regions.some(region=>e.regions?.includes(region))||types.length&&!types.some(type=>e.types?.includes(type))||!beliefs&&e.theology||span&&(e.startYear===null||e.endYear===null||e.endYear<span[0]||e.startYear>span[1]));});
+ const span=timelineTimes.find(t=>t.value===time)?.span,outside=(e:T)=>{const from=e.startYear??e.around?.[0],to=e.endYear??e.around?.[1];return !!span&&(from===undefined||to===undefined||to<span[0]||from>span[1]);},bases=timelineDateBases(events);
+ return events.filter(e=>{const basis=bases.get(e.id);if(dates!=="both"&&basis&&basis!==dates)return false;const matchesTradition=traditions.includes(e.tradition??worldHistory)||traditions.includes("Jewish")&&basis==="historical";return !(traditions.length&&!matchesTradition||regions.length&&!regions.some(region=>e.regions?.includes(region))||types.length&&!types.some(type=>e.types?.includes(type))||!beliefs&&e.theology||outside(e));});
 }
 export const timelineWords=(raw:string)=>normalizeEntityQuery(raw).split(/\s+/).filter(Boolean);
 /** What the words of a search are looked for in. */
