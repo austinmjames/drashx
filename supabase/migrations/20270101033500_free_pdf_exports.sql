@@ -53,6 +53,8 @@ declare caller uuid:=auth.uid();lim integer;m date:=date_trunc('month',now() at 
  if caller is null or not coalesce(private.can_read(p_project),false) then raise exception 'Project not available' using errcode='42501';end if;
  if p_digest is null or p_digest !~ '^[0-9a-f]{64}$' or p_step is null or p_step not in ('start','finish','release') or (p_step='start')<>(p_attempt is null)
  then raise exception 'Invalid export' using errcode='22023';end if;
+ -- Held until this is saved: switching the limit off waits for it or is waited for, so nothing is stored or refused after.
+ perform 1 from private.pdf_export_controls where singleton for share;
  lim:=private.pdf_export_limit(p_project,caller);
  if lim is null then
   delete from private.pdf_export_attempts a where a.id=p_attempt and a.user_id=caller;

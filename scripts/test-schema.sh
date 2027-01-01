@@ -106,6 +106,7 @@ if { cat "$ROOT/supabase/tests/web_greek_anchors_setup.sql"; echo "update public
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/word_reference_books.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/profile_invite_projects.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/free_pdf_exports.sql"
+bash "$ROOT/scripts/test-pdf-export-concurrency.sh"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_languages.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/back_translations.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_public_scope.sql"

@@ -6,6 +6,7 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ### Two free PDF exports a month, ready for the Pro launch, off (#806)
 When switched on, a Free account can download two finished 7 × 10 inch book PDFs each calendar month with a Created with DrashX line on the copyright or title page. Previews, failed builds, the same unchanged book again, Word and EPUB are not counted, and Pro is unlimited. Off until the Pro launch is approved. Each build holds its own place, a whole section-based work is counted only for a request from a DrashX page, and old fingerprints are removed daily. Needs migration 20270101033500.
+
 ### Jaredites on the timeline (#695)
 The Book of Mormon set is complete at 300 events. It adds 67 events from the book of Ether, one about Coriantumr after the war, and 11 from Jesus’ visit to the Nephites. The Jaredite events say “Unknown” and use an approximate editorial 2200–600 BCE grouping, with the historical source’s differing period explained in Sources. The registry migration `20270101033200_timeline_jaredites.sql` must run before the release. Open.
 
