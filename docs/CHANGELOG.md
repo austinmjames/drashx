@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Read more under published work
+AUS-363: a published commentary or article ends with up to five pieces from other public projects that list their works: the same credited author first, then the same chapter, the same book and the newest. An unsigned piece is never linked to its author's signed ones. Migration 20270102090100. Open: order by views or likes, and match religion and hashtags.
+
 ### Simpler share form
 AUS-363, #72: sharing a commentary or article now asks for an Author name, filled in from the public profile, and has one Hashtags box with removable tags in place of separate project and religion boxes. A private profile's name and a private project's name are never filled in. The share sheet uses the same box. No migration. A share link keeps up to two hashtags for now. Open: Unlisted or Public choice, view counts, Read more and project likes, which need database changes.
 
