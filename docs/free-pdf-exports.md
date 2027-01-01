@@ -19,7 +19,7 @@ A Free account can download two finished book PDFs each calendar month. The coun
 
 ## Turning it on
 
-1. Apply `20270101032900_free_pdf_exports.sql` and release the app. Still off.
+1. Apply `20270101033500_free_pdf_exports.sql` and release the app. Still off.
 2. Turn on the `pg_cron` extension if it is off, run `select cron.schedule('remove-old-pdf-exports','23 3 * * *','select private.remove_old_pdf_exports()');` and check that the job is listed in `cron.job`. The migration does this itself when the extension is already on. Without it old fingerprints are not removed.
 3. Review and publish the privacy text below, with the owner's approval.
 4. At the approved Pro launch: `update private.pdf_export_controls set enabled = true;`. The limit is the `monthly_limit` column.

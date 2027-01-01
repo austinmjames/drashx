@@ -14,6 +14,7 @@ import { exportOutline } from "@/lib/export-outline";
 import { contentPreflight, describePreflight, encodeNotices, exportPreflight, overflowProblem, pageNotices, pagePlace, problemPlaces, selectedBookIds } from "@/lib/export-preflight";
 import { ExportProblem } from "@/lib/export-problem";
 import { bibliographyNotice, withBookApparatus } from "@/lib/book-apparatus";
+import { heldSourceNames } from "@/lib/citation-records";
 import { readProjectDocument } from "@/lib/project-tools-server";
 import { composeProjectEpub } from "@/lib/epub-export";
 import { composeProjectWord } from "@/lib/word-export";
@@ -119,6 +120,7 @@ export async function POST(request: Request, {params}: {params: Promise<{slug: s
     const saved = options.bibliography ? await readProjectDocument(access.supabase,access.project.id,"sources") : null;
     if (options.bibliography && !saved) return reply({error:"Your saved sources could not be loaded. Try again, or turn off the bibliography."},503);
     const sources = saved?.body ?? [];
+    if (saved?.held) contentWarnings.push({text:"Saved sources that can’t be read, so they are not in the bibliography:",places:heldSourceNames(saved.held).slice(0,5).map(label=>({label})),...(saved.held.length>5?{more:saved.held.length-5}:{})});
     if (body.intent === "outline") return reply(exportOutline({...project,sources}, options));
     if(options.credits?.some(c=>c.contributorId)){
       const latest=resolveCurrentCredits(options,await loadProjectCredits(access.supabase,access.project.id),true);

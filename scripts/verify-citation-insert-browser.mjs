@@ -117,6 +117,10 @@ try {
     const footnote = page.getByRole("dialog", { name: "Add footnote" }), note = await writeIn(footnote, "See");
     await cite(footnote, "buber"); await holds(note, "See " + buber.reference);
     assert.ok(await footnote.isVisible(), "the footnote stays open");
+    // SBL chosen in a later version still writes its note, with the title in italics.
+    await page.evaluate(() => localStorage.setItem("drashx:footnote-citation-style", "sbl")); await cite(footnote, "buber"); await holds(note, buber.reference + " Martin Buber, Ich und Du (Insel, 1923).");
+    assert.equal(await note.locator("em").innerText(), "Ich und Du");
+    await cite(footnote, "never"); await holds(note, "Ada Reed, Never cited (2010).");
     await context.clearCookies(); await page.close();
 
     // Commentary on a verse.

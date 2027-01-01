@@ -33,7 +33,6 @@ export function loadHadeethEncIndex(){
 /** Explicitly enabled only with validated local catalog index; all shards verified in release preparation and on detail read. */
 export function hadeethEncAvailable(){return loadHadeethEncIndex()!==null;}
 export function hadeethEncEditions(){return loadHadeethEncIndex()?.languages??null;}
-export type HadithListItem={id:string;ar?:string;en?:string};
 export function hadithSearch(raw:string,category:string|null,page:number){
  const catalog=loadHadeethEncIndex();if(!catalog)return null;
  if(raw.length>120||!Number.isSafeInteger(page)||page<1||page>99999||category!==null&&!safeHadithId(category))return null;
