@@ -8,6 +8,7 @@ import { PendingSubmitButton } from "@/app/components/pending-submit-button";
 import { accountButtonClass,accountControlClass,accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { StatusNotice } from "@/app/components/status-notice";
 import {PublishedWorkShareButton} from "@/app/components/published-work-share";
+import {publicAuthorName} from "@/lib/share-form-defaults";
 import {siteUrl} from "@/lib/site-url";
 import { WorkReading } from "@/app/components/public-work-reading";
 import { decodeWorkState,isWorkKind,publicWorkPath } from "@/lib/public-work-publication";
@@ -17,13 +18,14 @@ export const metadata={title:"Review publication · DrashX",robots:{index:false,
 type Props={params:Promise<{slug:string;kind:string;sourceId:string}>;searchParams:Promise<{saved?:string;error?:string}>};
 async function Content({params,searchParams}:Props){
  const {slug,kind,sourceId}=await params,id=Number(sourceId);if(!isWorkKind(kind)||!Number.isSafeInteger(id)||id<1)notFound();
- const {supabase,project}=await publicationContext(slug);
+ const {supabase,project,user}=await publicationContext(slug);
  const result=await supabase.rpc("my_work_publication",{p_project:project.id,p_kind:kind,p_id:id});
  const state=result.error?null:decodeWorkState(result.data);
  if(!state||!state.canAuthor&&!state.canOwner)notFound();
  const query=await searchParams,action=changeWorkPublication.bind(null,slug,kind,id);
  const canSubmit=state.canAuthor&&state.enabled&&state.projectVisible;
  const showApproval=state.canOwner&&state.state==="pending"&&state.enabled&&state.projectVisible&&!state.sourceChanged;
+ const name=state.snapshot?state.snapshot.byline??"":canSubmit?await publicAuthorName(supabase,user.id):"";
  return <main className={pageFrame()}>
  <PageHeader title="Review publication" back={{href:"/projects/"+encodeURIComponent(slug)+"/publication",label:"Back to publications"}}/>
  {query.saved==="1"&&<StatusNotice tone="success">Publication status updated.</StatusNotice>}
@@ -40,9 +42,9 @@ async function Content({params,searchParams}:Props){
  </section>}
  {canSubmit&&<section className="grid gap-3 rounded-2xl bg-md-surface-container p-4"><h2 className="text-sm font-semibold text-fg-secondary">Review current source</h2><WorkReading work={state.source} preview/>
  <form action={action} className="grid gap-3"><input type="hidden" name="mode" value="submit"/><input type="hidden" name="revision" value={state.revision}/><input type="hidden" name="hash" value={state.sourceHash}/>
- <label className="grid gap-1 text-sm">Public byline (optional)<input className={accountControlClass} name="byline" maxLength={80} defaultValue={state.snapshot?.byline??""} autoComplete="off"/></label>
+ <label className="grid gap-1 text-sm">Author name (optional)<input className={accountControlClass} name="byline" maxLength={80} defaultValue={name} autoComplete="off"/></label>
  <p className="text-xs text-fg-secondary">Leave blank to omit your name.</p>
- <label className="flex min-h-11 items-start gap-2 text-sm"><input type="checkbox" name="consent" value="yes" required className="mt-1"/>I consent to publishing this exact text, footnotes and byline publicly.</label>
+ <label className="flex min-h-11 items-start gap-2 text-sm"><input type="checkbox" name="consent" value="yes" required className="mt-1"/>I consent to publishing this exact text, footnotes and author name publicly.</label>
  <PendingSubmitButton className={accountButtonClass+" justify-self-start"} pendingLabel="Submitting…">{state.canOwner?"Publish reviewed copy":"Request owner approval"}</PendingSubmitButton></form></section>}
  </main>;
 }

@@ -33,10 +33,11 @@ export function approvedWorkShareData(work:PublishedWork,origin:string,approvedP
  let url:URL;try{const parsed=new URL(origin);if(!["https:","http:"].includes(parsed.protocol)||parsed.username||parsed.password)return null;url=new URL(publicWorkPath(work.id),parsed.origin);}catch{return null;}
  return{url:url.href,title:publicWorkShareTitle(work.kind,work.title,work.reference),kind:work.kind,reference:plain(work.reference),excerpt:publicWorkExcerpt(work.body,140),projectTag:publicShareHashtag(approvedProjectTitle)};
 }
-/** Only an already approved public project title may supply its optional tag.
- * Religion tag is explicit composer input, never inferred from a private profile or book. */
-export function composePublicWorkShare(data:PublicShareData,options:{religion?:string;includeProject?:boolean;verse?:ShareVerseChoice}={}){
- const tags=[publicShareHashtag(options.religion),"#drashx",options.includeProject?data.projectTag:null].filter((v):v is string=>!!v);
+/** The hashtags a share starts with: those its author approved, or an already public project's name.
+ * Nothing is inferred from a private profile or a book. */
+export const shareHashtags=(data:PublicShareData)=>[data.religionTag,data.projectTag?.slice(1)].filter((tag):tag is string=>!!tag);
+export function composePublicWorkShare(data:PublicShareData,options:{tags?:readonly string[];verse?:ShareVerseChoice}={}){
+ const tags=[...(options.tags??[]).map(publicShareHashtag),"#drashx"].filter((v):v is string=>!!v);
  const verse=data.kind==="commentary"?data.verseText:null;
  const quote=verse&&options.verse&&options.verse!=="none"?[
   (options.verse==="english"||options.verse==="both")&&verse.english?`${verse.reference} (${verse.translationTitle}): ${verse.english}`:null,

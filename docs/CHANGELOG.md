@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Simpler share form
+AUS-363, #72: sharing a commentary or article now asks for an Author name, filled in from the public profile, and has one Hashtags box with removable tags in place of separate project and religion boxes. A private profile's name and a private project's name are never filled in. The share sheet uses the same box. No migration. A share link keeps up to two hashtags for now. Open: Unlisted or Public choice, view counts, Read more and project likes, which need database changes.
+
 ### Guide previews can show a picture
 AUS-307: when a guide has its own picture, its link preview shows that picture beside the title, category and DX mark. Guides without one keep the plain card. Pictures go in `public/guide-pictures` and are listed in `lib/guide-pictures.ts` with a description; a test checks their size and shape. No picture is added yet. No migration. Open: pictures, QA and release.
 

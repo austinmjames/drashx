@@ -1,6 +1,7 @@
+import {STORED_HASHTAG_LIMIT,storedHashtag,withHashtags} from "../lib/share-hashtags";
 import assert from "node:assert/strict";
 import {canWithdrawLinkShare,decodeLinkShare,decodeLinkShareState,approvedLinkShareData,decodeManagedLinkShares,linkShareReviewPath} from "../lib/link-share";
-import {composePublicWorkShare} from "../lib/public-work-sharing";
+import {composePublicWorkShare,shareHashtags} from "../lib/public-work-sharing";
 import {publicWorkPassage} from "../lib/public-work-passage";
 import {analyticsPage} from "../lib/analytics-tag";
 const id="72aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa";
@@ -8,7 +9,7 @@ const raw={id,kind:"commentary",title:"A note",body:"A shared note",reference:"G
 const share=decodeLinkShare(raw);assert(share);
 assert(!("project_id" in share));assert(!("author_id" in share));assert.equal(publicWorkPassage(share)?.verses[0].osisId,"Gen.1.1");
 const data=approvedLinkShareData(share,"https://www.drashx.com");assert(data);assert.equal(data.url,"https://www.drashx.com/shared-works/"+id);assert.equal(data.religionTag,"Judaism");
-assert.match(composePublicWorkShare(data,{religion:data.religionTag!,includeProject:true}),/#Judaism #drashx #ApprovedProject/);
+assert.match(composePublicWorkShare(data,{tags:shareHashtags(data)}),/#Judaism #ApprovedProject #drashx/);
 assert.equal(decodeLinkShare({...raw,id:"1"}),null);assert.equal(decodeLinkShare({...raw,project_tag:"bad tag"}),null);
 const article=decodeLinkShare({...raw,kind:"article",reference:"Project article",book_slug:null,chapter_number:null});assert(article);assert.equal(publicWorkPassage(article),null);
 assert.equal(analyticsPage("/shared-works/"+id),null);
@@ -23,3 +24,8 @@ assert.equal(canWithdrawLinkShare({...state,state:"shared"}),true,"invisible lin
 assert.equal(canWithdrawLinkShare({...state,state:"withdrawn"}),false);
 assert.equal(canWithdrawLinkShare({...state,state:"none",id:null,revision:0}),false);
 assert.equal(canWithdrawLinkShare({...state,canAuthor:false,canOwner:false}),false);
+// One hashtag box: no spaces or symbols, no repeats, #drashx never twice, and a limit.
+assert.deepEqual(withHashtags([],"Book of Job, judaism,#Judaism,DrashX,!!",8),["BookofJob","judaism"]);
+assert.deepEqual(withHashtags(["A","B"],"C",STORED_HASHTAG_LIMIT),["A","B"]);
+assert.equal(storedHashtag("בְּרֵאשִׁית"),"בראשית");
+console.log("Share hashtags PASS");
