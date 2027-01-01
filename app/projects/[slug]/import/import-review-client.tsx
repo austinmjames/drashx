@@ -10,11 +10,12 @@ import { ProOnly } from "@/app/components/pro-only";
 import { StatusNotice } from "@/app/components/status-notice";
 import { accountButtonClass,accountSecondaryButtonClass,accountControlClass } from "@/app/components/account-fields";
 import { PROJECT_IMPORT_MAX_BYTES,PROJECT_IMPORT_MAX_COMMIT_ROWS,type ProjectImportKind } from "@/lib/project-import-csv";
-import { IMPORT_STATUS_LABELS,importReviewErrorCsv,type ImportReview,type ImportReceipt } from "@/lib/project-import-review";
+import { IMPORT_STATUS_LABELS,importReceipt,importReviewErrorCsv,writeImportLines,type ImportReview,type ImportReceipt } from "@/lib/project-import-review";
+import { WordingComparison } from "../tools/wording-comparison";
 import type { ExchangePart } from "@/lib/scripture-exchange";
 import { resolvesEnglishNumbering,VERSE_NUMBERINGS,verseNumberingName,type VerseNumbering } from "@/lib/verse-numbering";
 
-const PAGE_SIZE=25;
+const PAGE_SIZE=25,day=new Intl.DateTimeFormat("en",{dateStyle:"medium",timeZone:"UTC"});
 const rowLabel=(count:number)=>`${count} ${count===1?"row":"rows"}`;
 type Filter="all"|"ready"|"conflicts"|"duplicates"|"invalid";
 const ready=(status:string)=>status==="append"||status==="create_translation";
@@ -26,15 +27,15 @@ function validReview(data:unknown):data is ImportReview {
  &&[r.totalRows,r.ready,r.needsReview,r.invalid].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=10_000)&&Array.isArray(r.rows)&&Array.isArray(r.errors)
  &&r.rows.length<=10_000&&r.errors.length<=10_000&&r.rows.every(row=>typeof row.body==="string"&&typeof row.canonical==="string"&&typeof row.source==="string"&&Object.hasOwn(IMPORT_STATUS_LABELS,row.status));
 }
-export function ImportReviewClient({pro,slug,projectTitle,allowed,defaultNumbering,initialReceipt}:{pro:boolean|null;slug:string;projectTitle:string;allowed:ProjectImportKind[];defaultNumbering:VerseNumbering;initialReceipt?:ImportReceipt|null}){
+export function ImportReviewClient({pro,slug,projectTitle,allowed,defaultNumbering,history=[]}:{pro:boolean|null;slug:string;projectTitle:string;allowed:ProjectImportKind[];defaultNumbering:VerseNumbering;history?:ImportReceipt[]}){
  const [kind,setKind]=useState<ProjectImportKind>(allowed[0]),[numbering,setNumbering]=useState(defaultNumbering),[file,setFile]=useState<File|null>(null),[pending,setPending]=useState(false),[review,setReview]=useState<ImportReview|null>(null),[error,setError]=useState(""),[filter,setFilter]=useState<Filter>("all"),[page,setPage]=useState(0);
- const [receipt,setReceipt]=useState<ImportReceipt|null>(initialReceipt??null),[confirm,setConfirm]=useState(false),[committing,setCommitting]=useState(false),[undoing,setUndoing]=useState(false),[mutationError,setMutationError]=useState("");
+ const [receipt,setReceipt]=useState<ImportReceipt|null>(null),[past,setPast]=useState(history),[replace,setReplace]=useState<ReadonlySet<number>>(new Set()),[confirm,setConfirm]=useState(false),[committing,setCommitting]=useState(false),[undoing,setUndoing]=useState<string|null>(null),[mutationError,setMutationError]=useState("");
  // A USFM or USX file becomes the same rows as the template, on this device, so every later step is shared.
  const [scripture,setScripture]=useState<{parts:ExchangePart[];notes:string[]}|null>(null),[part,setPart]=useState(0),[opening,setOpening]=useState(false),picked=useRef(0);
  const lines=scripture?.parts[part]?.lines,place=(line:number)=>lines?.get(line)??`Line ${line}`;
  const checkNumbering=numbering==="hebrew"&&scripture?.parts.some(item=>resolvesEnglishNumbering(item.book));
  const applyRequest=useRef<string|null>(null);
- const busy=pending||committing||undoing||opening;
+ const busy=pending||committing||undoing!==null||opening;
  const request=useRef<AbortController|null>(null),input=useRef<HTMLInputElement|null>(null),heading=useRef<HTMLHeadingElement|null>(null);
  useEffect(()=>()=>request.current?.abort(),[]);
  // Wait for React to commit the successful preview, then put its heading and
@@ -46,7 +47,7 @@ export function ImportReviewClient({pro,slug,projectTitle,allowed,defaultNumberi
    heading.current.focus({preventScroll:true});
    heading.current.scrollIntoView({block:"start",inline:"nearest",behavior:"instant"});
  },[review]);
- function change(pick:()=>void){if(committing||undoing)return;setConfirm(false);applyRequest.current=null;setMutationError("");request.current?.abort();request.current=null;setPending(false);setReview(null);setError("");setFilter("all");setPage(0);pick();}
+ function change(pick:()=>void){if(committing||undoing)return;setConfirm(false);setReplace(new Set());applyRequest.current=null;setMutationError("");request.current?.abort();request.current=null;setPending(false);setReview(null);setError("");setFilter("all");setPage(0);pick();}
  function loadPart(parts:ExchangePart[],index:number){setPart(index);setFile(new File([parts[index].csv],"translation.csv",{type:"text/csv"}));}
  async function choose(next:File|null){
   const turn=++picked.current;change(()=>{setFile(null);setScripture(null);setPart(0);});
@@ -71,40 +72,40 @@ export function ImportReviewClient({pro,slug,projectTitle,allowed,defaultNumberi
    const data=await res.json().catch(()=>null);
    if(controller.signal.aborted)return;
    if(!res.ok||!validReview(data?.review)||data.review.kind!==kind||data.review.numbering!==numbering){setError(typeof data?.error==="string"?data.error:"Could not review the file. No changes were made.");return;}
-   setReview(data.review);applyRequest.current=crypto.randomUUID();setConfirm(false);setMutationError("");
+   setReview(data.review);applyRequest.current=crypto.randomUUID();setReplace(new Set());setConfirm(false);setMutationError("");
   }catch{if(!controller.signal.aborted)setError("Could not review the file. Check your connection and try again.");}
   finally{if(request.current===controller){setPending(false);request.current=null;}}
  }
- function receiptFrom(data:unknown):ImportReceipt|null{
-   if(!data||typeof data!=="object")return null;
-   const value=(data as {receipt?:ImportReceipt}).receipt;
-   return value&&typeof value.batchId==="string"&&Number.isSafeInteger(value.count)&&value.count>0&&typeof value.undone==="boolean"&&typeof value.undoAvailable==="boolean"?value:null;
- }
+ const receiptFrom=(data:unknown)=>importReceipt((data as {receipt?:unknown}|null)?.receipt);
+ // A different choice is a different import, so a retry can never be answered with the earlier one.
+ function chooseReplace(next:ReadonlySet<number>){setReplace(next);setConfirm(false);setMutationError("");applyRequest.current=crypto.randomUUID();}
  async function apply(){
-   if(!file||!review?.commitAvailable||review.invalid||!review.ready||review.ready>PROJECT_IMPORT_MAX_COMMIT_ROWS||!review.applyDigest||!applyRequest.current||busy)return;
+   if(!file||!review?.commitAvailable||review.invalid||!total||total>PROJECT_IMPORT_MAX_COMMIT_ROWS||!review.applyDigest||!applyRequest.current||busy)return;
    setCommitting(true);setMutationError("");
    try{
-    const res=await fetch(`/projects/${encodeURIComponent(slug)}/import/apply?kind=${kind}&numbering=${numbering}`,{method:"POST",headers:{"Content-Type":"application/octet-stream","x-import-request":applyRequest.current,"x-import-review":review.applyDigest},body:file,cache:"no-store"});
+    const res=await fetch(`/projects/${encodeURIComponent(slug)}/import/apply?kind=${kind}&numbering=${numbering}`,{method:"POST",headers:{"Content-Type":"application/octet-stream","x-import-request":applyRequest.current,"x-import-review":review.applyDigest,...(replace.size?{"x-import-replace":writeImportLines(replace)}:{})},body:file,cache:"no-store"});
     const data=await res.json().catch(()=>null),result=receiptFrom(data);
     if(!res.ok||!result){setMutationError(typeof data?.error==="string"?data.error:"Import not confirmed. Retry the same request to check its result.");return;}
-    setReceipt(result);setReview(null);setConfirm(false);applyRequest.current=null;
+    if(receipt)setPast(list=>[receipt,...list]);setReceipt(result);setReview(null);setReplace(new Set());setConfirm(false);applyRequest.current=null;
    }catch{setMutationError("Import not confirmed. Retry the same request to check its result.");}
    finally{setCommitting(false);}
  }
- async function undo(){
-   if(!receipt?.undoAvailable||receipt.undone||busy)return;
-   setUndoing(true);setMutationError("");
+ async function undo(target:ImportReceipt){
+   if(!target.undoAvailable||target.undone||busy)return;
+   setUndoing(target.batchId);setMutationError("");
    try{
-    const res=await fetch(`/projects/${encodeURIComponent(slug)}/import/undo`,{method:"POST",headers:{"x-import-batch":receipt.batchId},cache:"no-store"});
+    const res=await fetch(`/projects/${encodeURIComponent(slug)}/import/undo`,{method:"POST",headers:{"x-import-batch":target.batchId},cache:"no-store"});
     const data=await res.json().catch(()=>null),result=receiptFrom(data);
     if(!res.ok||!result){setMutationError(typeof data?.error==="string"?data.error:"Undo not confirmed. Try again.");return;}
-    setReceipt(result);
+    if(receipt?.batchId===result.batchId)setReceipt(result);else setPast(list=>list.map(item=>item.batchId===result.batchId?result:item));
    }catch{setMutationError("Undo not confirmed. Try again.");}
-   finally{setUndoing(false);}
+   finally{setUndoing(null);}
  }
  function downloadErrors(){
   if(!review?.errors.length)return;const href=URL.createObjectURL(new Blob([importReviewErrorCsv(lines?review.errors.map(item=>({...item,message:`${place(item.line)}: ${item.message}`})):review.errors)],{type:"text/csv;charset=utf-8"}));const anchor=document.createElement("a");anchor.href=href;anchor.download="drashx-import-errors.csv";anchor.click();setTimeout(()=>URL.revokeObjectURL(href),1000);
  }
+ const replaceable=review?.commitAvailable&&!review.invalid?review.rows.filter(row=>row.replacementAvailable).map(row=>row.line):[],total=(review?.ready??0)+replace.size,allReplaced=replaceable.length>0&&replace.size===replaceable.length;
+ const undoButton=(target:ImportReceipt)=><button type="button" disabled={busy} aria-busy={undoing===target.batchId||undefined} onClick={()=>void undo(target)} className={accountSecondaryButtonClass+" w-fit"}><ButtonProgress pending={undoing===target.batchId}><Undo2 aria-hidden="true" className="size-4"/>Undo import</ButtonProgress></button>;
  const rows=review?.rows.filter(row=>filter==="all"||filter==="ready"&&ready(row.status)||filter==="conflicts"&&conflicts(row.status)||filter==="duplicates"&&row.status==="duplicate"||filter==="invalid"&&row.status==="invalid_batch")??[];
  const errors=review&&(filter==="all"||filter==="invalid")?review.errors:[];
  const displayed=[...errors.map(value=>({type:"error" as const,value})),...rows.map(value=>({type:"row" as const,value}))].slice(page*PAGE_SIZE,(page+1)*PAGE_SIZE);
@@ -126,8 +127,8 @@ export function ImportReviewClient({pro,slug,projectTitle,allowed,defaultNumberi
    {error&&<StatusNotice tone="error">{error}</StatusNotice>}
   </form>}
   {receipt&&<section aria-label="Import result" className="grid gap-2 rounded-2xl bg-md-surface-container p-4">
-   <p role="status" className="font-medium">{receipt.undone?`Undid ${rowLabel(receipt.count)}.`:`Imported ${rowLabel(receipt.count)}.`}</p>
-   {!receipt.undone&&receipt.undoAvailable&&<button type="button" disabled={busy} aria-busy={undoing||undefined} onClick={undo} className={accountSecondaryButtonClass+" w-fit"}><ButtonProgress pending={undoing}><Undo2 aria-hidden="true" className="size-4"/>Undo import</ButtonProgress></button>}
+   <p role="status" className="font-medium">{receipt.undone?`Undid ${rowLabel(receipt.count)}.`:`Imported ${rowLabel(receipt.count)}${receipt.replaced?`, replacing ${receipt.replaced} of your edits`:""}.`}</p>
+   {!receipt.undone&&receipt.undoAvailable&&undoButton(receipt)}
    {!receipt.undone&&!receipt.undoAvailable&&<p className="text-xs text-fg-secondary">Undo is not available for your current access.</p>}
    {!receipt.undone&&<p className="text-xs text-fg-secondary">You can undo until an imported row is edited, answered or footnoted.</p>}
   </section>}
@@ -139,21 +140,30 @@ export function ImportReviewClient({pro,slug,projectTitle,allowed,defaultNumberi
    <dl className="grid grid-cols-2 gap-2 rounded-xl bg-canvas p-3 text-sm sm:grid-cols-5">{[["Rows",review.totalRows],["Ready",review.ready],["Conflicts",review.needsReview],["Duplicates",review.rows.filter(r=>r.status==="duplicate").length],["Errors",review.invalid]].map(([label,value])=><div key={label}><dt className="text-xs text-fg-secondary">{label}</dt><dd className="font-semibold tabular-nums">{value}</dd></div>)}</dl>
    {review.invalid>0&&<StatusNotice tone="warning">Correct all file errors and review again. No surviving rows are automatically selected.{lines&&" If a verse is missing, check that File numbering matches your file."}</StatusNotice>}
    {byBook.size>0&&<p className="flex flex-wrap gap-x-2 gap-y-1 text-xs text-fg-secondary" aria-label="Rows by canonical book">{[...byBook].map(([book,n])=><span key={book}>{book}: {n}</span>)}</p>}
-   <div className="flex flex-wrap items-center gap-2"><SelectMenu quiet label="Filter reviewed rows" value={filter} options={filters} onChange={value=>{setFilter(value);setPage(0);}}/>{review.errors.length>0&&<button type="button" className={accountSecondaryButtonClass} onClick={downloadErrors}><Download className="size-4" aria-hidden="true"/>Error report</button>}</div>
+   <div className="flex flex-wrap items-center gap-2"><SelectMenu quiet label="Filter reviewed rows" value={filter} options={filters} onChange={value=>{setFilter(value);setPage(0);}}/>{replaceable.length>0&&<button type="button" disabled={busy} onClick={()=>chooseReplace(allReplaced?new Set():new Set(replaceable))} className={accountSecondaryButtonClass}>{allReplaced?"Keep all my edits":`Replace all ${replaceable.length} of my edits`}</button>}{review.errors.length>0&&<button type="button" className={accountSecondaryButtonClass} onClick={downloadErrors}><Download className="size-4" aria-hidden="true"/>Error report</button>}</div>
    <ul aria-label="Import review rows" className="divide-y divide-border-subtle rounded-xl bg-canvas px-3">{displayed.map(({type,value},index)=>type==="error"?<li key={"error-"+value.line+"-"+index} className="py-3 text-sm"><p className="font-medium text-status-error">{place(value.line)} · Needs correction</p><p className="wrap-anywhere text-fg-secondary">{value.message}</p></li>:<li key={"row-"+value.line} className="grid min-w-0 gap-1 py-3 text-sm">
     <p className="text-xs text-fg-secondary">{lines?value.source:`Line ${value.line} · ${value.source}`}{value.canonical!==value.source?" → "+value.canonical:""}</p>
     <p className={ready(value.status)?"font-medium text-status-confirm":conflicts(value.status)||value.status==="invalid_batch"?"font-medium text-status-warning":"font-medium text-fg-secondary"}>{IMPORT_STATUS_LABELS[value.status]}</p>
     {value.title&&<bdi className="font-medium wrap-anywhere">{value.title}</bdi>}
-    <details><DisclosureSummary>View text</DisclosureSummary>{value.previousText!==undefined&&<><p className="text-xs font-medium text-fg-secondary">Existing saved translation (not replaced)</p><p dir="auto" className="whitespace-pre-wrap wrap-anywhere pb-2">{value.previousText}</p></>}<p className="text-xs font-medium text-fg-secondary">File text</p><p dir="auto" className="whitespace-pre-wrap wrap-anywhere">{value.body}</p></details>
+    {value.replacementAvailable&&value.previousText!==undefined?<><WordingComparison before={value.previousText} after={value.body}/>
+     {replaceable.includes(value.line)&&<label className="flex min-h-11 w-fit items-center gap-2"><input type="checkbox" className="size-5 shrink-0" disabled={busy} checked={replace.has(value.line)} onChange={event=>{const next=new Set(replace);if(event.target.checked)next.add(value.line);else next.delete(value.line);chooseReplace(next);}}/>Replace my edit<span className="sr-only"> of {value.canonical}</span></label>}</>:
+    <details><DisclosureSummary>View text</DisclosureSummary><p dir="auto" className="whitespace-pre-wrap wrap-anywhere">{value.body}</p></details>}
    </li>)}</ul>
    {!count&&<p className="text-sm text-fg-secondary">No rows match this view.</p>}
    {pages>1&&<nav aria-label="Review row pages" className="flex items-center justify-between gap-2"><button type="button" disabled={page===0} onClick={()=>setPage(p=>p-1)} className={accountSecondaryButtonClass}><ChevronLeft className="size-4 rtl:rotate-180" aria-hidden="true"/>Previous</button><span className="text-xs">Page {page+1} of {pages}</span><button type="button" disabled={page+1===pages} onClick={()=>setPage(p=>p+1)} className={accountSecondaryButtonClass}>Next<ChevronRight className="size-4 rtl:rotate-180" aria-hidden="true"/></button></nav>}
    {review.commitAvailable? <div className="grid gap-2">
-    <p className="text-xs text-fg-secondary">Only ready rows are added. Existing edits, protected translations and duplicates are never replaced.</p>
-    {review.ready>PROJECT_IMPORT_MAX_COMMIT_ROWS&&<StatusNotice tone="warning">Split the ready rows into files of at most 1,000 rows before importing.</StatusNotice>}
-    {!confirm?<button type="button" disabled={busy||!review.ready||review.ready>PROJECT_IMPORT_MAX_COMMIT_ROWS||review.invalid>0} onClick={()=>setConfirm(true)} className={accountButtonClass+" w-fit"}>Import {review.ready} ready {review.ready===1?"row":"rows"}</button>:
-      <div role="group" aria-label="Confirm import" className="grid gap-2 rounded-xl bg-canvas p-3"><p>Import {review.ready} ready {review.ready===1?"row":"rows"} into <bdi>{review.projectTitle}</bdi>?</p><div className="flex flex-wrap gap-2"><button type="button" disabled={busy} aria-busy={committing||undefined} onClick={apply} className={accountButtonClass}><ButtonProgress pending={committing}><Check aria-hidden="true" className="size-4"/>Confirm import</ButtonProgress></button><button type="button" disabled={busy} onClick={()=>setConfirm(false)} className={accountSecondaryButtonClass}>Cancel</button></div></div>}
+    <p className="text-xs text-fg-secondary">{replaceable.length?"Your own edits are replaced only where you choose it. Other people’s are never replaced.":"Only ready rows are added. Nothing already saved is replaced."}</p>
+    {total>PROJECT_IMPORT_MAX_COMMIT_ROWS&&<StatusNotice tone="warning">Import at most 1,000 rows at a time. Choose fewer, or split the file.</StatusNotice>}
+    {!confirm?<button type="button" disabled={busy||!total||total>PROJECT_IMPORT_MAX_COMMIT_ROWS||review.invalid>0} onClick={()=>setConfirm(true)} className={accountButtonClass+" w-fit"}>Import {rowLabel(total)}</button>:
+      <div role="group" aria-label="Confirm import" className="grid gap-2 rounded-xl bg-canvas p-3"><p>Import {rowLabel(total)} into <bdi>{review.projectTitle}</bdi>?{replace.size>0&&` ${replace.size} will replace your own ${replace.size===1?"edit":"edits"}.`}</p><div className="flex flex-wrap gap-2"><button type="button" disabled={busy} aria-busy={committing||undefined} onClick={apply} className={accountButtonClass}><ButtonProgress pending={committing}><Check aria-hidden="true" className="size-4"/>Confirm import</ButtonProgress></button><button type="button" disabled={busy} onClick={()=>setConfirm(false)} className={accountSecondaryButtonClass}>Cancel</button></div></div>}
    </div>:<p className="text-xs text-fg-secondary">Importing is not available in this read-only preview. Existing notes and translations remain unchanged.</p>}
+  </section>}
+  {past.length>0&&<section aria-labelledby="past-imports-title" className="grid min-w-0 gap-1 rounded-2xl bg-md-surface-container p-4">
+   <h2 id="past-imports-title" className="font-semibold">Past imports</h2>
+   <ul className="divide-y divide-border-subtle">{past.map(item=><li key={item.batchId} className="flex flex-wrap items-center justify-between gap-2 py-2 text-sm">
+    <span className="min-w-0"><span className="block">{item.kind==="translation"?"Translation":"Commentary"} · {rowLabel(item.count)}</span>{item.createdAt&&<time dateTime={item.createdAt} className="text-xs text-fg-secondary">{day.format(new Date(item.createdAt))}</time>}</span>
+    {item.undone?<span className="text-fg-secondary">Undone</span>:item.undoAvailable&&undoButton(item)}
+   </li>)}</ul>
   </section>}
  </div>;
 }

@@ -28,6 +28,15 @@ Projects based on the American Standard Version can now find and replace in vers
 ### Browse: a visible Sections label (#434)
 The link beside Books shows the word Sections on phones and Works by section on wider screens, instead of an icon alone. No database change.
 
+### GitHub #789: Weights, money and calendar
+Resources has a new page explaining 79 ancient weights, coins, measures, months and festivals, each with its size or rule, passages and sources. Search finds them by any of their names, and a shared name such as "pound" lists every match. Unknown sizes are said to be unknown, and no modern prices are given. No migration or flag.
+
+### Replace your own edits from an import, and undo earlier imports (#444)
+- When a row in an imported translation differs from one you saved yourself, the review shows the two side by side. Select **Replace my edit**, or replace all of them. Other people's translations and any with footnotes are never replaced.
+- A corrected file can keep its source IDs.
+- **Past imports** lists your last 20, and each can be undone. Undo puts replaced wording back.
+- Needs migration `20270101010000`. Importing itself is still switched off.
+
 ### Recommendations on public project pages
 A public project page now shows the same "Recommended for you" list as a public profile: up to four people and four other projects, beside the page on a wide screen and after it on a phone. Issue #576, AUS-350.
 
