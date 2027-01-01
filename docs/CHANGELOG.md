@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Phone reader and Research follow your place and your religion
+On a phone, the text above the half-open commentary sheet scrolls, on into the next chapter, and closing the sheet keeps the place reached. Verse text in a project no longer touches the right edge of its card. The Research tab and its timeline keep to the religion of the project or the reader: a Christian project keeps Tanakh and Jewish history and leaves out beliefs only another religion holds. Include other religions, in the Research filter, shows them all.
+
 ### Sources stay whole when a release is rolled back (#156)
 Groundwork for essays, editors, translators, series and SBL style in project sources. This version reads, shows, edits, prints and keeps that data, and now offers it for new sources (`NEWER_SOURCES_OFFERED`). A stored source it cannot understand is named on the Sources page and in the export preview, and every save keeps it exactly as it was. No database change. Open.
 

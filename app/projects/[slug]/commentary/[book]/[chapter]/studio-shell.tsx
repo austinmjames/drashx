@@ -17,7 +17,7 @@ import { GuardedWorkspaceLink, useWorkspaceNavigation } from "@/app/components/g
 import { Link2 } from "lucide-react";
 import { createContext, startTransition, useCallback, useContext, useDeferredValue, useEffect, useEffectEvent, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { accountButtonClass } from "@/app/components/account-fields";
-import { bindMobileStudioModal } from "@/app/components/mobile-studio-modal";
+import { bindMobileStudioModal, type MobileStudioModal } from "@/app/components/mobile-studio-modal";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import { IntroPanel, type IntroPanelTab } from "./introductions/intro-panel";
 import { readProjectVersePanel } from "./chapter-batch";
@@ -153,8 +153,8 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
   const readerShell = useRef<HTMLDivElement>(null);
   const focusedReviewTarget=useRef<string|null>(null);
   const sheetReturn = useRef<{ url: string; y: number; key?: string; top?: number; focus: HTMLElement | null } | null>(null);
-  const releaseScroll = useRef<(() => void) | null>(null);
-  useEffect(() => () => releaseScroll.current?.(), []);
+  const behind = useRef<MobileStudioModal | null>(null);
+  useEffect(() => () => { behind.current?.release(); }, []);
   // Next keeps a page you leave in the document, hidden. A sheet left open there still blocks every tap.
   // Not a layout effect: those also clean up while the page waits for a reloaded panel, and would close it mid-reply.
   useEffect(() => {
@@ -181,21 +181,22 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
     </div>
   );
 
-  /** The text behind the panel holds still; only the chosen verse moves up when the panel would cover it. */
+  /** The chosen verse moves up when the panel would cover it. */
   const showVerse = useCallback(() => {
     const dialog = sheet.current, card = readerShell.current?.querySelector(".verse-commentary-trigger[aria-pressed=true]")?.closest("[data-studio-verse-card]") ?? readerShell.current?.querySelector(".verse-commentary-trigger:focus")?.closest("[data-studio-verse-card]");
     if (!dialog || !card || dialog.dataset.sheetStop !== "half") return;
-    const { style } = document.body, box = card.getBoundingClientRect(), view = window.visualViewport, edge = (view?.offsetTop ?? 0) + (view?.height ?? innerHeight) * .42 - 12, held = parseFloat(style.getPropertyValue("--studio-reader-locked-y")) || 0;
-    if (box.top >= 12 && box.bottom <= edge) return;
-    style.setProperty("--studio-reader-locked-y", `${held - (box.top - Math.max(12, Math.min(edge - box.height, 72)))}px`);
+    const box = card.getBoundingClientRect(), view = window.visualViewport, edge = (view?.offsetTop ?? 0) + (view?.height ?? innerHeight) * .42 - 12;
+    // The chapter row stays at the top of the screen, over the text.
+    const top = Math.max(12, ...[...readerShell.current?.querySelectorAll("[data-reader-sticky-header]") ?? []].map(row => row.getBoundingClientRect().bottom));
+    if (box.top >= top && box.bottom <= edge) return;
+    behind.current?.move(box.top - Math.max(top, Math.min(edge - box.height, top + 60)));
   }, []);
   const openPanel = useCallback(() => {
     const shell = readerShell.current;
     const dialog = sheet.current;
     // Ask the screen, not the last render: a tap right after loading still sees the server’s desktop guess and would do nothing.
     if (!screen() || !shell || !dialog || dialog.open) return;
-    releaseScroll.current?.();
-    releaseScroll.current = null;
+    behind.current?.release();
     const focus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const chapter = focus?.closest<HTMLElement>("[data-reader-key]");
     const anchor = { url: window.location.href, x: window.scrollX, y: window.scrollY };
@@ -207,24 +208,34 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
     // can resize/scroll the page behind this sheet.
     shell.setAttribute("data-studio-sheet-active", "");
     // Before the dialog opens, so the page restyles once for both instead of once for each.
-    releaseScroll.current = bindMobileStudioModal(dialog, anchor);
+    behind.current = bindMobileStudioModal(dialog, anchor);
     dialog.showModal();
     // Focus the non-action heading rather than the native dialog’s first button.
     // This keeps Back neutral on touch while keyboard Tab still reaches it.
     dialog.querySelector<HTMLElement>("[data-studio-sheet-heading]")?.focus({preventScroll:true});
-    showVerse();
     setOpen(true);
-  }, [setOpen, showVerse]);
+  }, [setOpen]);
 
-  useEffect(() => { if (open && stop === "half") showVerse(); }, [open, stop, showVerse]);
+  // Half open, the text above scrolls and goes on into the next chapter. Under the whole panel, or the keyboard, it holds still.
+  useLayoutEffect(() => {
+    if (!open) return;
+    const half = stop === "half";
+    document.documentElement.toggleAttribute("data-studio-reader-above", half);
+    behind.current?.hold(!half);
+    readerShell.current?.toggleAttribute("data-studio-sheet-active", !half);
+    if (half) showVerse();
+    return () => { document.documentElement.removeAttribute("data-studio-reader-above"); };
+  }, [open, stop, showVerse]);
   useEffect(()=>{
     if(autoOpenCommentary&&initial&&!autoOpened.current){autoOpened.current=true;openPanel();}
   },[autoOpenCommentary,initial,openPanel]);
 
   function onSheetClose() {
     if (sheet.current?.open) return;
-    releaseScroll.current?.();
-    releaseScroll.current = null;
+    // The address and the chapters around wait until the focus is back in place.
+    readerShell.current?.setAttribute("data-studio-sheet-active", "");
+    const scrolled = behind.current?.release();
+    behind.current = null;
     setOpen(false); setWriting(false);
     const anchor = sheetReturn.current;
     const shell = readerShell.current;
@@ -234,12 +245,13 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
       if (!shell?.isConnected || sheet.current?.open) return;
       // A page left behind must not move the one now showing.
       if (!shell.getClientRects().length) { shell.removeAttribute("data-studio-sheet-active"); return; }
-      if (anchor && window.location.href === anchor.url) {
+      if (anchor && (scrolled || window.location.href === anchor.url)) {
         if (anchor.focus?.isConnected && shell.contains(anchor.focus)) anchor.focus.focus({ preventScroll: true });
         const chapter = anchor.key ? shell.querySelector<HTMLElement>(`[data-reader-key="${CSS.escape(anchor.key)}"]`) : null;
         const top = chapter && anchor.top !== undefined
           ? window.scrollY + chapter.getBoundingClientRect().top - anchor.top : anchor.y;
-        if (Math.abs(top - window.scrollY) > 1) window.scrollTo({ top, behavior: "instant" });
+        // Someone who scrolled on above the panel stays where they got to.
+        if (!scrolled && Math.abs(top - window.scrollY) > 1) window.scrollTo({ top, behavior: "instant" });
       }
       // Ignore any scroll event emitted by the native focus restoration.
       requestAnimationFrame(() => { if (!sheet.current?.open) shell.removeAttribute("data-studio-sheet-active"); });
@@ -441,7 +453,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
   return (
     <StudioProjectTitle.Provider value={projectIdentity?{selected:projectIdentity,projects:projectDirectory,resumeSlug,resumeHref}:undefined}><RegisterChapter.Provider value={registerChapter}><IntroNavigation.Provider value={{ open: openIntro, chapterActions }}><Selection.Provider value={{ selected, select: pair ? selectElsewhere : select }}><Linked.Provider value={linked}><ReaderViewContext.Provider value={pair ? null : view}><ReaderReceipts key={(project??"guest")+":"+(receiptAccount??"guest")}>
       <div ref={readerShell} data-reader-workspace data-studio-recall={arrived||covering?undefined:""} data-studio-middle={pair||covering?undefined:""} data-studio-focus={covering?"":undefined} data-opened-path={project && initialKey ? projectPassageHref(project, initialKey.split(":")[0], Number(initialKey.split(":")[1])) : undefined} data-studio-columns={project || selected ? desktopOpen ? "open" : "collapsed" : undefined} data-project-panel-open={project && desktopOpen ? "true" : undefined} className={`relative grid w-full min-w-0 grid-cols-1 items-start md:gap-3 lg:gap-5 ${covering ? "md:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_22rem]" : project || selected ? (desktopOpen ? "md:grid-cols-[minmax(0,1fr)_minmax(18rem,var(--studio-pane,38%))]" : "md:grid-cols-[minmax(0,1fr)_3.75rem]") : ""}`}>
-        <section aria-label="Scripture reader" className={`relative min-w-0 ${covering?"overflow-x-clip":""}`}><div data-reader-behind="" inert={covering} style={covering?{width:opened?.width}:undefined} className={covering?"invisible":undefined}><FreshCommentary.Provider value={freshCommentary}>{reader}</FreshCommentary.Provider></div>{covering&&study&&selected&&<StudyView key={study.kind+study.id} study={study} passage={selected} dock={dock} onClose={()=>setOpened(null)}/>}</section>
+        <section aria-label="Scripture reader" className={`relative min-w-0 ${covering?"overflow-x-clip":""}`}><div data-reader-behind="" inert={covering} style={covering?{width:opened?.width}:undefined} className={covering?"invisible":undefined}><FreshCommentary.Provider value={freshCommentary}>{reader}</FreshCommentary.Provider></div>{covering&&study&&selected&&<StudyView key={study.kind+study.id} study={study} passage={selected} collection={researchScope} dock={dock} onClose={()=>setOpened(null)}/>}</section>
         {!mobile && desktopOpen && !covering && (project || selected) && <PaneDivider key={apart?"split":"panel"} pane={apart?"split":"panel"} controls={`${title}-desktop-pane`} label="Resize panel" />}
         {!mobile && apart && (project || selected) && <PaneDivider key={desktopOpen?"middle":"alone"} pane={desktopOpen?"middle":"alone"} controls={`${title}-middle-pane`} label="Resize middle pane" />}
         {!mobile && panes && (project || selected) && <MiddlePane id={`${title}-middle-pane`} covered={covering} kind={middleShown} passage={selected} collection={researchScope} naming={naming} target={askedStudy && askedStudy.verse===selected?.id ? askedStudy.study : null}
@@ -471,7 +483,7 @@ export function StudioShell({ initial = null, reader, panels, panelRevisions, pr
               {projectIdentity&&<div data-studio-project-context className="order-3 ms-auto shrink-0"><StudioProjectSwitcher compact/></div>}
               </div>
             </div>
-            <div className="grid grid-cols-1 gap-2 px-3 pb-[max(1rem,env(safe-area-inset-bottom))]">{study&&selected&&<StudyView key={study.kind+study.id} study={study} passage={selected} sheet onClose={()=>setOpened(null)}/>}<div hidden={Boolean(study)} data-dx-kept-editors={study?"":undefined} className="grid grid-cols-1 gap-2">{contents}</div></div>
+            <div className="grid grid-cols-1 gap-2 px-3 pb-[max(1rem,env(safe-area-inset-bottom))]">{study&&selected&&<StudyView key={study.kind+study.id} study={study} passage={selected} collection={researchScope} sheet onClose={()=>setOpened(null)}/>}<div hidden={Boolean(study)} data-dx-kept-editors={study?"":undefined} className="grid grid-cols-1 gap-2">{contents}</div></div>
           </div>}
         </dialog>
       </div>
@@ -530,7 +542,7 @@ export function VerseCard({ passage, marked, children, displayLabel, permalink, 
         className="absolute end-0 top-0 inline-flex size-11 items-center justify-center rounded-full text-fg-secondary hover:bg-md-surface-high focus-visible:outline-2 focus-visible:outline-focus-ring">
         <Link2 aria-hidden="true" className="size-4"/>
       </Link>)}
-      <div className={`min-w-0 ps-14 ${permalink||readingMarksAction ? "pe-12" : ""}`}>{children}</div>
+      <div className={`min-w-0 ps-14 ${permalink||readingMarksAction ? "pe-12" : "pe-3"}`}>{children}</div>
     </div>
   </article>;
 }

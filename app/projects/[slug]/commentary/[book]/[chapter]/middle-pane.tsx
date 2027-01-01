@@ -13,6 +13,7 @@ import type { RelatedCollection } from "@/lib/related-passage-collection";
 import { relatedPassagesHref } from "@/lib/related-passages";
 import { chapterPlacesHref, verseResearchHref, type ChapterPlaces, type VerseResearch } from "@/lib/verse-research";
 import type { MiddleKind } from "./panel-tabs";
+import { useResearchScope } from "./research-filter";
 import type { SecondPassageProps } from "./second-passage";
 import { studyMap, studyTimeline, type Study, type StudyLink } from "./study-view";
 import type { ReaderSelection } from "./studio-shell";
@@ -63,7 +64,7 @@ function MapPart({ passage, target, show, onLink, onHere }: PartProps) {
   return <studyMap.Part key={`${passage.book}/${passage.chapter}`} beside id={target ?? found.places.find(place => place.verses.includes(passage.verse))?.id ?? ""} passage={passage} shown={passage.verse} show={show} onLink={onLink} onHere={onHere} fallback={full} />;
 }
 function TimelinePart({ passage, collection, target, show, onLink, onHere }: PartProps & { collection?: RelatedCollection }) {
-  const { found, failed, retry } = useKeptFetch<VerseResearch>(target ? null : verseResearchHref(passage.book, passage.chapter, passage.verse, collection));
+  const { scope } = useResearchScope(collection), { found, failed, retry } = useKeptFetch<VerseResearch>(target ? null : verseResearchHref(passage.book, passage.chapter, passage.verse, scope));
   const [last, setLast] = useState<string | undefined>(undefined);
   const dated = found?.events.filter(event => event.dated) ?? [], next = target ?? (dated.find(event => event.here) ?? dated[0])?.id;
   if (next && next !== last) setLast(next);
@@ -71,7 +72,7 @@ function TimelinePart({ passage, collection, target, show, onLink, onHere }: Par
   if (!target && !found && (failed || !last)) return failed ? <StatusNotice tone="error" retry={retry}>The timeline could not be loaded.</StatusNotice> : full;
   const id = next ?? (found ? undefined : last);
   if (!id) return <p className="text-sm text-fg-secondary">No dated events are listed for this chapter.</p>;
-  return <studyTimeline.Part key={`${passage.book}/${passage.chapter}`} beside id={id} passage={passage} shown={passage.verse} show={show} onLink={onLink} onHere={onHere} fallback={full} />;
+  return <studyTimeline.Part key={`${passage.book}/${passage.chapter}`} beside id={id} passage={passage} collection={collection} shown={passage.verse} show={show} onLink={onLink} onHere={onHere} fallback={full} />;
 }
 /** Other tools for the chosen verse. They open in a new tab, so the text and any writing stay here. */
 function ResourceLinks({ passage }: { passage: ReaderSelection | null }) {

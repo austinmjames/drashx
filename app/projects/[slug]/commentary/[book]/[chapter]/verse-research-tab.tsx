@@ -13,7 +13,7 @@ import { entityHref } from "@/lib/research-entities";
 import { verseReaderHref } from "@/lib/verse-link";
 import { passageKinds, passageSources, verseResearchHref, type VerseResearch } from "@/lib/verse-research";
 import type { RelatedCollection } from "@/lib/related-passage-collection";
-import { ResearchHeading, useResearchKinds, type ResearchKind } from "./research-filter";
+import { ResearchHeading, useResearchKinds, useResearchScope, type ResearchKind } from "./research-filter";
 import type { Study } from "./study-view";
 
 type Verse = { book: string; chapter: number; verse: number; title: string };
@@ -21,10 +21,10 @@ const link = "underline underline-offset-4 wrap-anywhere focus-visible:outline-2
 
 /** Published research about the selected verse, beside the text (AUS-295). Rows open in place, so the reader keeps their verse. */
 export function VerseResearchTab({ passage, collection, onLeave, onStudy }: { passage: Verse | null; /** The scriptures of the reader’s own religion (AUS-301). Without one, those of the open text. */ collection?: RelatedCollection; onLeave?: () => void; /** Opens the map or timeline over the text (AUS-298). */ onStudy: (study: Study) => void }) {
-  const href = passage && verseResearchHref(passage.book, passage.chapter, passage.verse, collection), [kinds, setKinds] = useResearchKinds();
+  const { scope, others } = useResearchScope(collection), href = passage && verseResearchHref(passage.book, passage.chapter, passage.verse, scope), [kinds, setKinds] = useResearchKinds();
   const { found, failed, retry } = useKeptFetch<VerseResearch>(href);
   if (!passage || !href) return <p className="text-sm text-fg-secondary">Select a verse to see research.</p>;
-  const heading = <ResearchHeading title={`${passage.title} ${passage.chapter}:${passage.verse}`} value={kinds} onChange={setKinds} />, shows = (kind: ResearchKind) => !kinds.length || kinds.includes(kind);
+  const heading = <ResearchHeading title={`${passage.title} ${passage.chapter}:${passage.verse}`} value={kinds} others={others} onChange={setKinds} />, shows = (kind: ResearchKind) => !kinds.length || kinds.includes(kind);
   if (!found) return <div className="grid min-w-0 gap-3" aria-busy={!failed}>{heading}{failed
     ? <StatusNotice tone="error" retry={retry}>Research could not be loaded.</StatusNotice>
     : <><Skeleton className="h-11 w-full" /><Skeleton className="h-11 w-full" /><Skeleton className="h-11 w-full" /></>}</div>;

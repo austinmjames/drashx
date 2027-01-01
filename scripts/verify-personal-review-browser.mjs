@@ -3608,8 +3608,9 @@ async function scrolledReply(make){
   const free=async when=>assert.equal(await p.evaluate(()=>[...document.querySelectorAll("dialog")].filter(d=>d.matches(":modal")&&!d.checkVisibility()).length),0,`${width} ${when}: a hidden sheet blocks the page`);
   await p.goto(base+opened);await trigger("1:1").waitFor();
   if(scrolled){for(let i=0;i<60&&!p.url().endsWith(far);i++){await p.mouse.move(width/2,400);await p.mouse.wheel(0,300);await p.waitForTimeout(120);}assert(p.url().endsWith(far),"the address did not follow the scroll");}
-  const url=p.url();await trigger(scrolled?"2:6":"1:1").click();await pane.waitFor();
-  const y=phone?await p.evaluate(()=>-parseFloat(document.body.style.getPropertyValue("--studio-reader-locked-y"))):null;
+  await trigger(scrolled?"2:6":"1:1").click({trial:true});await p.waitForTimeout(400);const url=p.url(),y=await p.evaluate(()=>scrollY);await trigger(scrolled?"2:6":"1:1").click();await pane.waitFor();
+  const gaps=await p.locator("[data-studio-verse-card]:visible").evaluateAll(cards=>cards.flatMap(card=>[...card.querySelectorAll(".scripture-he,.scripture-en")].map(line=>card.getBoundingClientRect().right-line.getBoundingClientRect().right)));assert(gaps.length&&gaps.every(gap=>gap>=12),"the text touches the edge of its card: "+gaps);
+  if(process.env.DRASHX_SHOTS&&phone&&!scrolled){await p.waitForTimeout(500);await p.screenshot({path:`${process.env.DRASHX_SHOTS}/project-sheet-${width}.png`});}
   await pane.locator('button[aria-controls$="-open"]:visible').first().click();
   const box=pane.locator("[data-commentary-thread] textarea:visible"),send=box.locator("xpath=ancestor::form").getByRole("button",{name:/Post|Send/});await box.fill(text);
   const drop=r=>r.request().method()==="POST"?r.fulfill({status:500,contentType:"text/plain",body:"Unavailable"}):r.fallback();await p.route("**/commentary/**",drop);await send.click();

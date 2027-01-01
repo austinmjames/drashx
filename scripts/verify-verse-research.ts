@@ -28,6 +28,15 @@ async function main(){
  assert.equal(researchCollection(""),undefined);assert.equal(researchCollection("Jewish"),"tanakh");assert.equal(researchCollection("Christian"),"bible");assert.equal(researchCollection("Islamic"),"quran");
  assert(verseResearch("1-nephi",2,4)!.events.some(e=>e.here),"works without place data still show their events");
  for(const [book,chapter,verse] of [["nowhere",1,1],["genesis",51,1],["genesis",1,0],["genesis",1,1.5],["genesis",1,32],["genesis",1,300],["genesis",1,301],["__proto__",1,1]] as const)assert.equal(verseResearch(book,chapter,verse),null);
+ // Events follow the religion too (#695): shared history stays, and a belief only another religion holds is left out unless asked for.
+ const titles=(collection?:Parameters<typeof verseResearch>[3],book="genesis",chapter=1,verse=5)=>verseResearch(book,chapter,verse,collection)!.events.map(e=>e.title);
+ assert.deepEqual(titles("all"),titles());for(const title of ["Creation","Council in heaven"])assert(titles().includes(title),title);
+ assert.deepEqual([titles("bible"),titles("tanakh"),titles("latter-day-saint"),titles("quran")],[[],["Creation"],["Council in heaven"],[]]);
+ assert(titles("tanakh","proverbs",8,22).includes("Seven things before the world"));assert(!titles("bible","proverbs",8,22).includes("Seven things before the world"));
+ assert(titles("bible","genesis",11,26).includes("Birth of Abraham"),"Tanakh history belongs to Christian projects");assert(titles("bible","2-kings",17,6).length>1);
+ assert(titles("bible","mark",16,6).includes("Jesus rises from the dead"));assert(titles("latter-day-saint","mark",16,6).includes("Jesus rises from the dead"));assert(!titles("quran","mark",16,6).includes("Jesus rises from the dead"));
+ {const pages=[...Array(12)].reduce<{id:string,bases:string[]}>(now=>{const next=eventsAround(now.id,"after","tanakh");return next?.events.length?{id:next.events.at(-1)!.id,bases:[...now.bases,...next.events.map(e=>e.basis)]}:now;},{id:eventsAround("timeline:samaria","both","tanakh")!.events.at(-1)!.id,bases:[]});
+  assert(pages.bases.length>100&&pages.bases.every(basis=>!basis||basis.includes("Jewish")),"the timeline around an event keeps to the religion");}
  // The map over the text: this chapter's places with their verses and points (AUS-298).
  const kings=chapterPlaces("2-kings",17)!.places,halah=kings.find(p=>p.name==="Halah")!;assert(halah.verses.includes(6)&&halah.points.length);assert(kings.every(p=>p.verses.length&&p.points.length&&p.verses.every((v,i)=>!i||v>p.verses[i-1])));
  assert.deepEqual(kings.map(p=>p.verses[0]),kings.map(p=>p.verses[0]).sort((a,b)=>a-b));assert.equal(chapterPlaces("genesis",51),null);assert.equal(chapterPlaces("nowhere",1),null);assert.deepEqual(chapterPlaces("1-nephi",2)!.places,[]);
