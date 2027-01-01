@@ -15,6 +15,7 @@ import {OriginalSourceSelector,originalDefaultTitle,useOriginalSource} from "./p
 import { PublicTranslationSelector, usePublicTranslation } from "@/app/components/public-translation-choice";
 import { isTranslationSlug, type PublicTranslationChoice } from "@/lib/public-translation-choice";
 import { chapterDisplayOptions,useSectionDisplayOptions, type ChapterDisplayOptions,type SectionDisplayOptions } from "@/app/components/reader-display-options";
+import { availableRanking } from "@/lib/text-ranking";
 import { useOverlayScroll } from "@/app/components/use-overlay-scroll";
 import {setInterlinear,useInterlinear} from "@/app/components/use-interlinear";
 import { Switch } from "@/app/components/switch";
@@ -121,8 +122,8 @@ function ReaderOptions({ chapter, project,section,inline=false }: { project?: st
 
   useOverlayScroll(bodyRef, open && !phone);
 
-  const [selectedTranslation]=usePublicTranslation(chapter?.slug??"",project);
-  const comparison=chapter?.publicTranslationChoices.find(c=>c.slug===selectedTranslation);
+  const [ranking]=usePublicTranslation(chapter?.slug??"",project);
+  const comparison=availableRanking(ranking,chapter?.publicTranslationChoices)[0];
   const activeIdentity=chapter?(chapter.activeTranslation??{title:chapter.translationTitle}):undefined;
   const badge=activeIdentity?readerTranslationBadge(!project&&comparison&&comparison.kind!=="source-edition"?{title:comparison.title,slug:comparison.slug}:activeIdentity,!!(project&&chapter?.activeTranslation?.custom)):undefined;
   const badgeId=badge?titleId+"-translation":undefined;
@@ -194,8 +195,8 @@ function ReaderOptionsFields({ chapter, project }: { chapter: ChapterDisplayOpti
   const sourceChoices=discovered?.key===editionKey?discovered.choices:[];
   const translationChoices=[...(chapter?.publicTranslationChoices??[]),...sourceChoices.filter(choice=>!chapter?.publicTranslationChoices.some(current=>current.slug===choice.slug))];
   const interlinear=useInterlinear(project,chapter?.slug??"");
-  const selectedSource=useOriginalSource(chapter?.slug??"",project);
-  const alternativeSource=chapter?.publicOriginalChoices.some(choice=>choice.slug===selectedSource)??false;
+  const [sourceRanking]=useOriginalSource(chapter?.slug??"",project);
+  const alternativeSource=availableRanking(sourceRanking,chapter?.publicOriginalChoices).length>0;
   const stackOnly = useMedia(`(max-width: ${project ? 1023 : 767}px)`);
   const originalStep = prefs.originalFontStep ?? prefs.fontStep;
   return (

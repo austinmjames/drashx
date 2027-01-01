@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Your order of editions (#59, #60, #61)
+An edition chosen in Reader options now applies to the whole collection, such as the Tanakh, and not to other collections. After choosing one you can say what to show when a verse is missing; the reader names the edition it used. In a project it orders your private comparison only. Signed-in readers keep their order on every device, per project. Needs `20270101032000_reader_text_rankings.sql`; without it the order stays in the browser.
+
 ### Private project tags (#262)
 Commentary and articles can be tagged from their editor options. Tags stay inside the project: they never appear while reading, in published pages or in exports. Choose Tag as the search type to find everything with a tag.
 
