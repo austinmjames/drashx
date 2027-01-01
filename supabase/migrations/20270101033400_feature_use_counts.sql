@@ -27,8 +27,10 @@ declare today date:=(now() at time zone 'UTC')::date;
 begin
  if p_area is null or p_key is null or octet_length(p_key) not between 32 and 200
   or p_area not in ('browse','reader','editor','articles','export','review','maps','timeline','research','words')
-  or not exists(select 1 from private.feature_use_controls c where c.singleton and c.enabled and c.key_sha256=sha256(convert_to(p_key,'UTF8')))
  then return;end if;
+ -- Held until the count is saved: switching off, or changing the key, waits for it or is waited for, so nothing is counted after.
+ perform 1 from private.feature_use_controls c where c.singleton and c.enabled and c.key_sha256=sha256(convert_to(p_key,'UTF8')) for share;
+ if not found then return;end if;
  update private.feature_use_daily set uses=uses+1 where day=today and area=p_area;
  if found then return;end if;
  insert into private.feature_use_daily as d(day,area,uses) values(today,p_area,1)
