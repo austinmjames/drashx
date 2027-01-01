@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Articles at the beginning or end (#220)
+An article can now sit at the beginning or the end of its project, book, chapter or portion, from the article's options. Exports follow it: project articles at the end print after the last book. Article headings stay with their text in PDFs, and the article options menu is no longer cut off in the side panel.
+
 ### Compare plans beside collaborator invites (#230)
 Once someone has joined a project, its owner sees a Compare Free and Pro link under the invitation form. It is information only: invitations and access stay the same, and owners with Pro do not see it.
 

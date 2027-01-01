@@ -265,7 +265,7 @@ export function ExportStudio({options, books, projectNumbering, taxonomy, covera
               <SelectMenu fullWidth label="Article placement" value={values.articlePlacement} descriptionId="article-placement-help"
                 options={[{value:"inline",label:"Inline with chapter text"},{value:"separate",label:"Separate pages"}] as const}
                 onChange={value=>set("articlePlacement",value)}/>
-              <small id="article-placement-help" className="font-normal text-fg-secondary">Project articles stay in the front matter.</small>
+              <small id="article-placement-help" className="font-normal text-fg-secondary">Project articles go before the first book, or after the last one if placed at the end.</small>
             </div>}
           </div>
         </ExportSection>
