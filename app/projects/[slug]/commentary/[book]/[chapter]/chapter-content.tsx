@@ -62,6 +62,9 @@ import { readCommentaryOrder } from "./order-read";
 import { CommentaryBody } from "./commentary-body";
 import { commentaryAuthorClass } from "@/app/components/commentary-card-frame";
 import { CommentaryCard } from "./commentary-card";
+import { SuggestionCard } from "./suggestion-card";
+import { startSuggestion } from "./suggestion-actions";
+import { parseCommentarySuggestions } from "@/lib/commentary-suggestions";
 import { readCommentaryPublicationMenu } from "../../../publication/actions";
 import { ReferencePreview } from "./reference-preview";
 import { writeCommentary } from "./actions";
@@ -295,7 +298,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const result=await fetch(true);
     return {result:result.error&&["42703","PGRST204"].includes(result.error.code)?await fetch(false):result,threaded:false};
   }
-  const [articles,commentData,candidates, translations, translationsNotes, profiles, identities, avatars,publicationAvailable,linkShareAvailable,linkShareRows,publicationRows,shareRows,toolsAvailable,bulkMarks,unreadRows] = await Promise.all([
+  const [articles,commentData,candidates, translations, translationsNotes, profiles, identities, avatars,publicationAvailable,linkShareAvailable,linkShareRows,publicationRows,shareRows,toolsAvailable,bulkMarks,unreadRows,suggestionRows] = await Promise.all([
     introList(supabase,project.id,tabs),loadComments(),supabase.rpc("review_mention_candidates",{p_project:project.id}),
     verseIds.length ? supabase.from("project_verse_translations").select("verse_id,body,is_edited,updated_at").eq("project_id", project.id).in("verse_id", verseIds) : null,
     verseIds.length ? supabase.from("project_verse_translation_footnotes").select("verse_id,sort_order,body").eq("project_id", project.id).in("verse_id", verseIds) : null,
@@ -306,6 +309,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     searchArticles||canEdit?projectToolsAvailable(supabase,project.id):false,
     verseIds.length?supabase.rpc("project_bulk_translation_verses",{p_project:project.id,p_verses:verseIds}):null,
     verseIds.length?supabase.rpc("reader_chapter_commentary_unread",{p_project:project.id,p_chapter:chapter.id}):null,
+    access.isMember?supabase.rpc("commentary_suggestions",{p_project:project.id,p_chapter:chapter.id}):null,
   ]);
   const fallback=legacyIntroFallback(articles.error?.code);
   const [projectIntro,bookIntro,chapterIntro,portions]=fallback ? await Promise.all([
@@ -322,6 +326,8 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const linkShares=decodeManagedLinkShares(linkShareRows.error?null:linkShareRows.data);
   const shareUrls=decodePublishedCommentaryLinks(shareRows.error?null:shareRows.data,canonicalSiteUrl());
   const allEntries=(comments?.data??[]) as unknown as Entry[];
+  // Null while suggested edits are switched off.
+  const suggestions=suggestionRows&&!suggestionRows.error?parseCommentarySuggestions(suggestionRows.data):null;
   // Optional until the separately approved receipt migration exists. Fail
   // closed on unavailable/malformed metadata; coverage rails still work.
   const decodedUnread=unreadRows&&!unreadRows.error&&!comments?.error?decodeReaderUnreadRows(unreadRows.data):null;
@@ -388,7 +394,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
       // the same deterministic order used by the panel.
       entries.map(entry=>({...entry,commentary_footnotes:[...entry.commentary_footnotes].sort(ascending),
         project_commentary_discussions:[...(entry.project_commentary_discussions??[])].sort((a,b)=>a.id-b.id)})),
-      attention,
+      attention,entries.map(entry=>suggestions?.filter(row=>row.entry===entry.id)??null),
     ])).digest("hex");
     const endChoices = alternate ? loaded.verses.filter(row => row.number >= verse.number).map(row => ({value: row.number, label: verseLabel(row.number)})) : undefined;
     const targetReference = `${displayTitle} ${verseLabel(verse.number)}`;
@@ -417,6 +423,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
         const canDeleteNote = canDeleteProjectCommentary(access, entry.author_id, user.id, replies.map(reply => reply.author_id));
         const doc = entry.body_doc ?? commentaryDocument(entry.body);
         const anchor = `commentary-${entry.id}`;
+        const canSuggest=suggestions!==null&&!canEditNote&&access.allows("add_replies")&&replyAllowed(entry.author_id);
         return { id: entry.id, content: <CommentaryCard orderId={entry.id} id={anchor}
           avatar={<Avatar id={entry.author_id} me={user.id} initials={avatarIds.get(entry.author_id)} name={nameFor(entry.author_id)} style={styles.get(entry.author_id)} username={mentionCandidates.find(x=>x.user_id===entry.author_id)?.label} />}
           heading={entry.title?.trim() || entry.end_verse_id != null ? <div>
@@ -437,6 +444,12 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
           publishedShareUrl={shareUrls.get(entry.id)??(linkShares.find(s=>s.kind==="commentary"&&s.sourceId===entry.id&&s.visible)?canonicalSiteUrl()+linkSharePath(linkShares.find(s=>s.kind==="commentary"&&s.sourceId===entry.id&&s.visible)!.id):undefined)}
           linkShareHref={(access.isOwner||entry.author_id===user.id)&&(linkShareAvailable.data===true||linkShares.some(s=>s.kind==="commentary"&&s.sourceId===entry.id))?linkShareReviewPath(route.slug,"commentary",entry.id):undefined}
           publication={commentaryPublicationMenuCandidate(entry.author_id===user.id,access.isOwner,publicationAvailable.data===true,managedPublications.find(work=>work.kind==="commentary"&&work.sourceId===entry.id)?.state)?{href:workReviewPath(route.slug,"commentary",entry.id),load:readCommentaryPublicationMenu.bind(null,route.slug,entry.id)}:undefined}
+          suggest={canSuggest ? {
+            action: studio, op: "commentary", verse: verseId, targetReference, entry: entry.id, endChoices, footnotes: [], label: "Suggest an edit",
+            load: startSuggestion.bind(null, route, verseId, entry.id),
+          } : undefined}
+          suggestions={suggestions?.some(row=>row.entry===entry.id) ? suggestions.filter(row=>row.entry===entry.id).map(row=><SuggestionCard key={row.reply} suggestion={row} verse={verseId} action={studio} mine={row.author===user.id}
+            from={row.author===user.id?"You":nameFor(row.author)??"Project collaborator"} waitingFor={nameFor(entry.author_id)??"the author"}/>) : undefined}
           deleteAction={canDeleteNote ? { action: studio, verse: verseId } : undefined}
           replies={(replies.length > 0 || (access.allows("add_replies")&&replyAllowed(entry.author_id))) && <div data-commentary-thread className="border-t border-border-subtle pt-0.5"><ReplyThreadProvider enabled={threaded}>
             <ReplySections collapsible count={openCount} resolvedCount={replies.length-openCount} emptyLabel={access.allows("add_replies")?"Reply":undefined}

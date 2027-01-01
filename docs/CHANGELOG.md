@@ -4,6 +4,13 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Suggested edits to commentary (#154) — switched off
+- A project member who can reply, but not change someone else's commentary, can choose **Suggest an edit** and send new wording with an optional reason. The author or a project admin sees the changes marked and accepts or declines them. The note never changes until then.
+- Accepting is refused if the note changed in between. The replaced wording stays in version history.
+- A suggestion is accepted or declined as a whole, one waiting suggestion per person for each note. Articles and translations are not covered yet.
+- Version history no longer says formatting changed when only words did.
+- Needs `20270101223200_commentary_suggestions.sql`; follows the Project Tools switch.
+
 ### Leave a shared project
 AUS-240, #278: a collaborator can leave a project under People. A confirmation says that access ends and that their work stays with their name. Owners do not see it, and the database refuses them until ownership can be handed over (#236). Removing one's own work while leaving waits for the policy wording (#281). If the answer is lost, the page says it could not confirm, never that the person is still a member; trying again settles it. Leaving also clears the project as the active one and ends its notifications. Migration `20270101221500_leave_project.sql` (renumbered for chronological application). Open: migration, QA and release.
 
