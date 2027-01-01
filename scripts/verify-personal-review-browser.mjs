@@ -530,7 +530,7 @@ const api=createServer(async(req,res)=>{
     if(name==="review_branch_filtered_page")return rows("select * from public.review_branch_filtered_page($1,$2,$3,$4,$5,$6,$7,$8)",[info.p_mode,info.p_status,info.p_project,info.p_author??null,info.p_before??null,info.p_before_kind??null,info.p_before_id??null,info.p_limit]);
     if(name==="review_branch_filtered_authors")return rows("select * from public.review_branch_filtered_authors($1,$2)",[info.p_mode,info.p_project]);
     if(name==="open_review_branch_reply")return rows("select * from public.open_review_branch_reply($1,$2,$3,$4,$5,$6)",[info.p_mode,info.p_status,info.p_project,info.p_author??null,info.p_kind,info.p_reply]);
-    if(name==="my_notifications")return (await first("select public.my_notifications($1,$2,$3,$4,$5,$6,$7,$8,$9) data",[info.p_project,info.p_only,info.p_attention,info.p_unread,info.p_type,info.p_author,info.p_before,info.p_before_key,info.p_limit])).data;
+    if(name==="my_notifications")return (await first("select public.my_notifications($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) data",[info.p_project,info.p_only,info.p_attention,info.p_unread,info.p_type,info.p_author,info.p_before,info.p_before_key,info.p_limit,info.p_resolved??null])).data;
     if(name==="open_my_notification")return (await first("select public.open_my_notification($1) data",[info.p_key])).data;
     if(name==="review_filter_capability")return (await first("select public.review_filter_capability() enabled")).enabled;
     if(name==="review_filtered_page")return rows("select * from public.review_filtered_page($1,$2,$3,$4,$5,$6,$7,$8)",[info.p_mode,info.p_status,info.p_project,info.p_author??null,info.p_before??null,info.p_before_kind??null,info.p_before_id??null,info.p_limit]);
@@ -2876,6 +2876,10 @@ try{
    await tab("Project",total-1).click();await p.waitForURL(url=>!url.searchParams.has("tab")&&!url.searchParams.has("scope")&&!url.searchParams.has("type"));await list.waitFor();
    notificationsDelay=700;await current.focus();await p.keyboard.press("Space");await p.waitForFunction(()=>document.querySelector('[role="switch"]')?.checked===false,{},{timeout:600});await p.waitForURL(url=>url.searchParams.get("scope")==="all");notificationsDelay=0;await row("commentary-"+elsewhere.id).waitFor();
    assert.equal(await current.evaluate(el=>document.activeElement===el),true);await p.keyboard.press("Space");await p.waitForURL(url=>!url.searchParams.has("scope"));await row("commentary-"+elsewhere.id).waitFor({state:"detached"});
+   // Resolved only, and it gives way to Needs attention.
+   await filterButton.click();const settled=sheet.getByRole("switch",{name:"Resolved only",exact:true});await settled.click();await p.waitForURL(url=>url.searchParams.get("resolved")==="1");await row("commentary-"+open.id).waitFor({state:"detached"});await row("commentary-"+done.id).waitFor();
+   if(process.env.DRASHX_NOTIFICATIONS_SHOTS)await p.screenshot({path:process.env.DRASHX_NOTIFICATIONS_SHOTS+"/resolved-"+width+"-"+scheme+".png"});
+   await sw.click();await p.waitForURL(url=>url.searchParams.get("attention")==="1"&&!url.searchParams.has("resolved"));await sw.click();await p.waitForURL(url=>!url.searchParams.has("attention"));await p.keyboard.press("Escape");await sheet.waitFor({state:"detached"});
    // Needs attention: unresolved replies only.
    await filterButton.click();await sw.click();await p.waitForURL(url=>url.searchParams.get("attention")==="1");await row("commentary-"+done.id).waitFor({state:"detached"});await p.keyboard.press("Escape");await sheet.waitFor({state:"detached"});await p.getByRole("button",{name:"Filter notifications, 1 on",exact:true}).waitFor();
    assert.equal((await keys())[0],"notification-article-"+articleReply.id);await fits();
