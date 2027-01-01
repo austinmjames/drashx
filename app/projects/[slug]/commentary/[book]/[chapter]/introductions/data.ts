@@ -8,7 +8,7 @@ export const introHref = (route: CommentaryRoute, id: number | "new", scope = "c
 export const introsBack = (route:CommentaryRoute, key:string) => commentaryHref(route) + "?intro=" + encodeURIComponent(key) + "#introductions-" + encodeURIComponent(route.book+"-"+route.chapter);
 export type Position = { scope:IntroductionKind; book_id:number|null; chapter_id:number|null; section_id:number|null; position:number };
 export type Article = { id:number; title:string|null; body:string; body_doc:IntroNode|null; updated_at:string; hide_title?:boolean } & Position;
-export type IntroEntry = { id:number; title:string|null; body:string } & Position;
+export type IntroEntry = { id:number; title:string|null; body:string; at_end?:boolean|null } & Position;
 export type Note = { id:number; parent_id:number|null; author_id:string|null; quote:string|null; body:string; created_at:string; thread_root_id?:number|null; resolved_at?:string|null; mention_targets?:unknown };
 type Ctx = Awaited<ReturnType<typeof commentaryContext>>;
 type DB = Ctx["supabase"];
@@ -29,14 +29,15 @@ export async function resolveIntroTabs(ctx:Ctx) {
 
 export async function introList(db:DB, project:number, tabs:IntroductionTab[]) {
   const targets=choicesFor(tabs);
-  const result=await db.from("chapter_intro_articles").select("id,title,body,scope,book_id,chapter_id,section_id,position")
+  const read=(placement:string)=>db.from("chapter_intro_articles").select("id,title,body,scope,book_id,chapter_id,section_id,position"+placement)
     .eq("project_id",project).or(targets.map(({kind,book_id,chapter_id,section_id})=>
       kind==="project"?"scope.eq.project":
         kind==="book"?`and(scope.eq.book,book_id.eq.${book_id})`:
         kind==="chapter"?`and(scope.eq.chapter,chapter_id.eq.${chapter_id})`:
         `and(scope.eq.parashah,section_id.eq.${section_id})`).join(","))
     .order("position").order("id").returns<IntroEntry[]>();
-  return result;
+  const result=await read(",at_end");
+  return ["42703","PGRST204"].includes(result.error?.code??"")?read(""):result;
 }
 
 export async function getIntro(ctx:Ctx, id:number, tabs?:IntroductionTab[]) {

@@ -24,6 +24,7 @@ insert into public.project_verse_translations(project_id,verse_id,body,is_edited
 insert into public.project_verse_translations(project_id,verse_id,body,is_edited,updated_by) select f.b,v.id,case n when 2 then ' A wording 2 ' else 'B wording '||n end,true,pg_temp.u(2) from f,v where n<3;
 insert into public.project_verse_translation_footnotes(project_id,verse_id,sort_order,body) select f.b,v.id,1,'B note' from f,v where n=1;
 insert into public.chapter_intro_articles(project_id,scope,title,body,credit_author_id) select a,'project','Essay by 2','Words',pg_temp.u(2) from f union all select a,'project','Essay by 1','Words',pg_temp.u(1) from f;
+update public.chapter_intro_articles set at_end=true where title='Essay by 2' and project_id=(select a from f);
 set local role authenticated;select pg_temp.act(2);
 do $$ begin
  if public.my_import_sources() is not null then raise exception 'must start off';end if;
@@ -64,7 +65,7 @@ do $$ declare a bigint:=(select f.a from f);b bigint:=(select f.b from f);s text
  if (select count(*) from public.commentaries where project_id=p)<>1 or exists(select 1 from public.commentaries where project_id=p and author_id<>pg_temp.u(2)) or not exists(select 1 from public.commentary_footnotes n join public.commentaries c on c.id=n.commentary_id where c.project_id=p and n.body='Kept footnote') then raise exception 'commentary';end if;
  select body_doc into r from public.commentaries where project_id=p;
  if r::text like '%articleReference%' or r::text like '%secret%' or r::text like '%image%' or r::text not like '%My essay%' or r::text not like '%example.org%' or r::text not like '%bold%' then raise exception 'doc %',r;end if;
- if (select count(*) from public.chapter_intro_articles where project_id=p and credit_author_id=pg_temp.u(2))<>1 or exists(select 1 from public.project_commentary_discussions d join public.commentaries c on c.id=d.commentary_id where c.project_id=p) then raise exception 'articles or replies';end if;
+ if (select count(*) from public.chapter_intro_articles where project_id=p and credit_author_id=pg_temp.u(2) and at_end)<>1 or exists(select 1 from public.project_commentary_discussions d join public.commentaries c on c.id=d.commentary_id where c.project_id=p) then raise exception 'articles or replies';end if;
  if (select count(*) from public.project_members where project_id=p)<>1 then raise exception 'members copied';end if;
  -- The source keeps everything.
  if (select count(*) from public.commentaries where project_id=a)<>3 or (select count(*) from public.project_verse_translations where project_id=a)<>4 then raise exception 'source changed';end if;

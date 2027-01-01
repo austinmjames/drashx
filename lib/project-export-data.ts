@@ -24,9 +24,11 @@ type Result = { data: unknown; error: { code?: string } | null };
 type Footnote = { sort_order: number; body: string };
 export type PrintNote = { id: number; end_verse_id?: number | null; kind: string; title: string | null; lemma: string | null; body: string; body_doc?: unknown; commentary_footnotes: Footnote[] };
 export type PrintVerse = { sourceId?: number; passageGroup?: number; label: string; reference?: string; original: string; translation: string; notes: PrintNote[]; footnotes: Footnote[] };
-export type PrintIntro = { key?: string; title?: string; hide_title?: boolean; body: string; body_doc?: unknown };
+export type PrintIntro = { key?: string; title?: string; hide_title?: boolean; /** After its project, book, chapter or portion instead of before it (#220). */ at_end?: boolean | null; body: string; body_doc?: unknown };
 export type PrintArticleGroup = { title: string; articles: PrintIntro[] };
-export type PrintChapter = { book: ExportBook; number: number; verses: PrintVerse[]; bookIntro?: PrintIntro; bookIntros?: PrintIntro[]; chapterIntro?: PrintIntro; chapterIntros?: PrintIntro[]; parshahArticleGroups?: PrintArticleGroup[] };
+/** Articles that follow a chapter: its own, then those of a portion or book that ends with it. */
+export type PrintEndArticles = PrintArticleGroup & { scope: "chapter" | "parashah" | "book" };
+export type PrintChapter = { book: ExportBook; number: number; verses: PrintVerse[]; bookIntro?: PrintIntro; bookIntros?: PrintIntro[]; chapterIntro?: PrintIntro; chapterIntros?: PrintIntro[]; parshahArticleGroups?: PrintArticleGroup[]; endArticles?: PrintEndArticles[] };
 export type PrintMatter = { id: number; section: "front" | "back"; kind: string; position: number; title: string; content: unknown; start_on_recto: boolean; project_page_footnotes: Footnote[] };
 export type ExportData = { baseTranslation?:ProjectTranslationBase; namedTranslationCredits?:string[]; researchAppendices?:ResearchPrintAppendix[]; title: string; chapters: PrintChapter[]; matter: PrintMatter[]; projectIntro?: PrintIntro; projectIntros?: PrintIntro[]; notices: string[]; /** Every article of the project, printed or not. */ articleIds?: number[] };
 
@@ -176,6 +178,7 @@ export async function loadExportData(db: DB, project: {id: number; title: string
   const chapterArticles = new Map<number, PrintIntro[]>();
   const portionArticles = new Map<string, PrintIntro[]>();
   for (const article of articles) {
+    if (article.at_end) continue;
     if (article.scope === "book" && article.book_id != null) {
       bookArticles.set(article.book_id, [...(bookArticles.get(article.book_id) ?? []), article]);
     } else if (article.scope === "chapter" && article.chapter_id != null) {
@@ -185,6 +188,15 @@ export async function loadExportData(db: DB, project: {id: number; title: string
       portionArticles.set(label, [...(portionArticles.get(label) ?? []), {...article,title:article.title || label + " introduction"}]);
     }
   }
+  // Articles at the end follow the last chapter here of their book or portion.
+  const lastOfBook = new Map(sources.map((c, i) => [c.book.id, i])), lastOfPortion = new Map(sources.flatMap((c, i) => parshahNames(c.book.osis ?? "", c.number).map(label => [label, i] as const)));
+  const endArticles = (source: (typeof sources)[number], at: number): PrintEndArticles[] => {
+    const ending = (scope: PrintEndArticles["scope"], title: string, own: (article: ScopedArticle) => boolean) => ({scope, title, articles: articles.filter(article => article.at_end && article.scope === scope && own(article))});
+    return [ending("chapter", `Chapter ${source.number}`, article => article.chapter_id === source.id),
+      ...parshahNames(source.book.osis ?? "", source.number).filter(label => lastOfPortion.get(label) === at).map(label => ending("parashah", label, article => article.sections?.title === label)),
+      ...(lastOfBook.get(source.book.id) === at ? [ending("book", source.book.title, article => article.book_id === source.book.id)] : []),
+    ].filter(group => group.articles.length);
+  };
   const printed: PrintChapter[] = [];
   const seenBooks = new Set<number>();
   const seenPortions = new Set<string>();
@@ -200,6 +212,7 @@ export async function loadExportData(db: DB, project: {id: number; title: string
       c.chapterIntros = chapterArticles.get(slice[index].id) ?? [];
       const portions=parshahNames(c.book.osis??"",c.number).filter(label=>!seenPortions.has(label)&&portionArticles.has(label));
       c.parshahArticleGroups = portions.map(title => ({ title, articles: portionArticles.get(title) ?? [] }));
+      c.endArticles = endArticles(slice[index], i + index);
       if (!hasPrintableChapter(c, options)) continue;
       portions.forEach(label=>seenPortions.add(label));
       seenBooks.add(c.book.id);
@@ -243,10 +256,12 @@ async function loadExportArticles(db: DB, project: number): Promise<ScopedArticl
     .eq("project_id",project).order("position").order("id").range(start,end);
   const all = async <T>(first: Result, next: (start:number,end:number)=>PromiseLike<Result>) =>
     readPages<T>((start,end)=>start===0?Promise.resolve(first):next(start,end));
-  const visible = await modern(base+",hide_title",0,articlePageSize-1);
-  const useVisibility = !missingSchema(visible);
-  const selectedFields = useVisibility ? base+",hide_title" : base;
-  const newer = useVisibility ? visible : await modern(base,0,articlePageSize-1);
+  let selectedFields = base, newer: Result = {data:null,error:null};
+  for (const added of [",hide_title,at_end", ",hide_title", ""]) {
+    selectedFields = base + added;
+    newer = await modern(selectedFields,0,articlePageSize-1);
+    if (!missingSchema(newer)) break;
+  }
   if (!missingSchema(newer)) {
     return (await all<NewArticle>(newer,(a,b)=>modern(selectedFields,a,b)))
       .map(row=>({...row,key:`article:${row.id}`}));
