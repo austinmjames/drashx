@@ -4,7 +4,7 @@ import {ActiveProjectResearchLinks} from "@/app/components/project-research-link
 import type {Metadata} from "next";
 import {Suspense} from "react";
 import Link from "next/link";
-import {Bookmark,CalendarRange,ChevronRight,Columns2,Columns3,Download,GitCompareArrows,Hash,Lock,Map,MapPin,Tags,WholeWord} from "lucide-react";
+import {Bookmark,CalendarRange,ChevronRight,Columns2,Columns3,Download,GitCompareArrows,Hash,Lock,Map,MapPin,Scale,Tags,WholeWord} from "lucide-react";
 import {PageHeader} from "@/app/components/page-header";
 import {semanticIcons} from "@/app/components/semantic-icons";
 import {GuardedWorkspaceLink} from "@/app/components/guarded-workspace-link";
@@ -22,6 +22,7 @@ const groups=[
   {href:"/research/people-places",label:"Encyclopedia",detail:"People, places, objects and events",Icon:MapPin},
   {href:"/research/maps",label:"Maps",detail:"Explore historical places",Icon:Map},
   {href:"/research/timeline",label:"Timeline",detail:"Explore historical events",Icon:CalendarRange},
+  {href:"/research/measures",label:"Weights, money and calendar",detail:"What ancient units, coins and months mean",Icon:Scale},
   {href:"/search/concordance",label:"Strong’s concordance",detail:"Hebrew and Greek by number",Icon:Hash},
   // Shown only once the word search migration is applied and turned on.
   ...(process.env.DRASHX_WORD_SEARCH_ENABLED==="1"?[{href:"/research/words",label:"Word search",detail:"By root, spelling and grammar",Icon:WholeWord}]:[]),

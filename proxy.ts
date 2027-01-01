@@ -50,6 +50,11 @@ export async function proxy(request: NextRequest) {
     if (!recoveryConfiguration(process.env)) return new NextResponse("Not found", { status: 404, headers: { "Cache-Control": "private, no-store", "Referrer-Policy": "no-referrer", "X-Robots-Tag": "noindex, nofollow" } });
     return forwardNavigationPath(request);
   }
+  // Keep disabled import pages as real 404s even when the page body streams.
+  // The preview, apply, and undo handlers retain their own request-time gates.
+  if (/^\/projects\/[^/]+\/import\/?$/.test(request.nextUrl.pathname) && process.env.DRASHX_PROJECT_IMPORT_PREVIEW_ENABLED !== "1") {
+    return new NextResponse("Not found", { status: 404, headers: { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" } });
+  }
   if (request.nextUrl.pathname === releaseFeedPath) return NextResponse.next();
   const { url, key, configured } = supabaseEnv();
   if (!configured) return forwardNavigationPath(request);
