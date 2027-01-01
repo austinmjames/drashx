@@ -20,6 +20,18 @@ import moreLatterDaySaintEvents from "@/data/research/latter-day-saint-events-2.
 import moreIslamicEvents from "@/data/research/islamic-events-3.json";
 import laterIslamicEmpires from "@/data/research/islamic-events-4.json";
 import jewishLateAntiquity from "@/data/research/jewish-events-9.json";
+import earlyMedievalChurch from "@/data/research/christian-events-2.json";
+import earlyChurchFathers from "@/data/research/christian-events-3.json";
+import laterMedievalJewry from "@/data/research/jewish-events-10.json";
+import laterMedievalChurch from "@/data/research/christian-events-4.json";
+import earlierMedievalJewry from "@/data/research/jewish-events-11.json";
+import medievalIslam from "@/data/research/islamic-events-5.json";
+import earlyModernJewry from "@/data/research/jewish-events-12.json";
+import laterOttomans from "@/data/research/islamic-events-6.json";
+import mediaevalChurch from "@/data/research/church-history-events-4.json";
+import mediaevalJewry from "@/data/research/jewish-events-13.json";
+import lateMediaevalChurch from "@/data/research/church-history-events-5.json";
+import reformationEra from "@/data/research/church-history-events-6.json";
 import latterDaySaintEvents from "@/data/research/latter-day-saint-events.json";
 import worldHistoryEvents from "@/data/research/world-history-events.json";
 import churchHistoryEvents from "@/data/research/church-history-events.json";
@@ -29,7 +41,7 @@ import {inventoryEvents} from "./timeline-search";
 
 /** The researched events shown on the timeline. Each batch is added here once the owner has approved it (#695). */
 const details=eventDetails as EventDetails;
-const shown=([eventInventory,jewishEvents,moreJewishEvents,laterJewishEvents,bibleEvents,laterKings,secondTempleEvents,laterJewishHistory,jewishPolandRussia,historicalKings,kingsAndProphets,christianEvents,islamicEvents,laterIslamicEvents,laterChurchEvents,earlierChurchEvents,moreLatterDaySaintEvents,moreIslamicEvents,laterIslamicEmpires,jewishLateAntiquity,latterDaySaintEvents,churchHistoryEvents,worldHistoryEvents] as EventInventory[])
+const shown=([eventInventory,jewishEvents,moreJewishEvents,laterJewishEvents,bibleEvents,laterKings,secondTempleEvents,laterJewishHistory,jewishPolandRussia,historicalKings,kingsAndProphets,christianEvents,islamicEvents,laterIslamicEvents,laterChurchEvents,earlierChurchEvents,moreLatterDaySaintEvents,moreIslamicEvents,laterIslamicEmpires,jewishLateAntiquity,earlyMedievalChurch,earlyChurchFathers,laterMedievalJewry,laterMedievalChurch,earlierMedievalJewry,medievalIslam,earlyModernJewry,laterOttomans,mediaevalChurch,mediaevalJewry,lateMediaevalChurch,reformationEra,latterDaySaintEvents,churchHistoryEvents,worldHistoryEvents] as EventInventory[])
  .map(({sources,events})=>({sources,events:events.map(e=>details[e.id]?{...e,detail:e.detail??details[e.id].text,refs:[...new Set([...e.refs,...details[e.id].refs])],evidence:[...e.evidence,...(details[e.id].evidence??[])]}:e)}));
 export const shownInventories=():EventInventory[]=>shown;
 

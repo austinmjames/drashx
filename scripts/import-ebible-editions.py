@@ -111,6 +111,12 @@ def main():
             if printed and (int(printed[1]), int(printed[2])) != (c, v):
                 why["printed number disagrees"] += 1; continue
             out[b][f"{b}.{c}.{v}"] = re.sub(r"^\[\d+:\d+\] ?", "", rows[pick][0])
+        # These three reviewed editions print Philippians 1:16 and 1:17 in the reverse order
+        # from the Greek base. Segond 1910 already has the Greek order and must never be swapped.
+        # Both rows must be present: don't fill a missing or uncertain anchor.
+        phil = out["Phil"]
+        if slug in {"luther-1912", "reina-valera-1909", "van-dyck"} and "Phil.1.16" in phil and "Phil.1.17" in phil:
+            phil["Phil.1.16"], phil["Phil.1.17"] = phil["Phil.1.17"], phil["Phil.1.16"]
         folder = ROOT / "data/translation-editions" / slug
         folder.mkdir(parents=True, exist_ok=True)
         for b, book_slug in books.items():
