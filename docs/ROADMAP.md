@@ -42,8 +42,6 @@
 [2b][p1] [Planned] #096 (x1): SEO: Search Console verification meta tag (GitHub #143)
 [2b][p2] [Planned] #097 (x1): SEO: Homepage Organization and FAQ structured data (GitHub #144)
 [2b][p2] [Planned] #098 (x1): SEO: Verse permalinks with unique titles and share cards (GitHub #145)
-[2b][p2] [Planned] #099 (x1): SEO: Public changelog for release notes (GitHub #146)
-[2b][p2] [In Progress] #243 (x1): Publish a DrashX release RSS feed GrokBot can update (GitHub #243)
 [2b][p2] [Planned] #100 (x1): SEO: noindex meta on private and auth pages (GitHub #147)
 [2b][p2] [Planned] #101 (x1): SEO: Richer book pages and internal linking (GitHub #148)
 [2c][p1] [In Progress] #417 (x1): Public project profile, support link and scoped completion (GitHub #417)
@@ -51,7 +49,7 @@
 [2c][p1] [In Progress] #455 (x1): Public project announcements and follow/unfollow (GitHub #455)
 [2c][p1] [In Progress] #461 (x1): Announcement reactions, threaded replies, follow continuation and notifications (GitHub #461)
 [2c][p1] [In Progress] #464 (x1): Optional Google/Facebook authentication after provider approval; Apple/X deferred (GitHub #464)
-[2c][p3] [Planned] #027 (x1): Launch clips, verse posts, and notes
+[2c][p3] [Planned] #027 (x1): Launch clips and verse posts; release notes already shipped via #146/#243 (GitHub #73)
 [3][p2] [In Progress] #182 (x1): Project maps and timelines, export and explicit publication (GitHub #182)
 [3][p2] [Planned] #030 (x1): Import verse-shaped corpora still unloaded
 [3][p2] [Planned] #084 (x1): Automatic travel paths on project maps, with distance and travel time
@@ -87,6 +85,9 @@
 [7][p4] [Planned] #037 (x1): Optional push for collaborator activity
 
 SHIPPED:
+
+[2b][p2] [Done] #099 (x1): SEO: Public changelog for release notes (GitHub #146)
+[2b][p2] [Done] #243 (x1): Publish a DrashX release RSS feed (GitHub #243)
 
 [1][p1] [Done:2026-12-12] #003 (x1): Welcome, accounts, projects, and invites
 [1][p1] [Done:2026-12-12] #004 (x1): Continuous Tanakh and New Testament reader

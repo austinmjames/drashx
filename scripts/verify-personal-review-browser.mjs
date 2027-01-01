@@ -1401,7 +1401,7 @@ try{
     await page.getByRole("button",{name:"Reader options",exact:true}).click();
     const sectionOptions=page.getByRole("dialog",{name:"Reader options",exact:true});
     assert.equal(await sectionOptions.getByRole("slider",{name:"Translation size",exact:true}).count(),0);
-    const sectionSize=sectionOptions.getByRole("slider",{name:"Original size",exact:true});
+    const sectionSize=sectionOptions.getByRole("slider",{name:"Text size",exact:true});
     await sectionSize.focus();await page.keyboard.press("ArrowRight");
     assert((await originalText.evaluate(el=>parseFloat(getComputedStyle(el).fontSize)))>beforeSize);
     await page.keyboard.press("Escape");await sectionOptions.waitFor({state:"hidden"});
