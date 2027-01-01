@@ -33,6 +33,7 @@ const workMode=process.argv.includes("--published-work-only");
 const workId="72000000-0000-4000-8000-000000000001",alternateId="72000000-0000-4000-8000-000000000002",linkId="72000000-0000-4000-8000-000000000003";
 const publicNote={id:workId,kind:"commentary",title:"Public selected commentary",body:"Only the approved commentary.",reference:"Genesis 1:1",footnotes:[],byline:"Approved byline",book_slug:"genesis",chapter_number:1,project_public_id:publicId,published_at:"2026-12-28T00:00:00Z"};
 const publicArticle={...publicNote,id:alternateId,kind:"article",title:"Public alternate article",body:"Only the approved article.",reference:"Project article",book_slug:null,chapter_number:null};
+const relatedId="72000000-0000-4000-8000-000000000009";
 let showPublicWorks=true;
 const socialMode=process.argv.includes("--interaction-social-only");let socialLiked=false,socialComments=[],socialWrites=[];
 const socialSummary=()=>({id:announcementId,like_count:Number(socialLiked),comment_count:socialComments.length,liked:socialLiked,can_interact:true});
@@ -77,6 +78,7 @@ const api=createServer(async(req,res)=>{
     case "chapter_intro_articles": return send(authorized?[{id:18,scope:"chapter",book_id:null,section_id:null,chapter_id:3,project_id:10,title:"Fixture article",body:"The matching private article.",body_doc:null,position:0}]:[]);
     case "read_published_project": return send(visible?{public_id:publicId,title:project.title,about:project.description,icon:null,start_date:"2026-01-01",collaborator_count:2,progress:null,show_public_works:workMode&&showPublicWorks,scope_summary:scopeSummary}:null);
     case "read_published_work": {let raw="";for await(const chunk of req)raw+=chunk;const {p_public_id}=JSON.parse(raw||"{}");return send(workMode&&visible?(p_public_id===workId?publicNote:p_public_id===alternateId?publicArticle:null):null);}
+    case "list_related_public_works": return send(workMode&&visible?[{...publicArticle,id:relatedId,title:"Related work אחר"}]:[]);
     case "list_public_project_works": return send(workMode&&visible&&showPublicWorks?[publicNote,publicArticle]:[]);
     case "read_link_share": {let raw="";for await(const chunk of req)raw+=chunk;const {p_id}=JSON.parse(raw||"{}");return send(workMode&&p_id===linkId?{...publicNote,id:linkId,project_tag:null,religion_tag:null,shared_at:publicNote.published_at}:null);}
     case "managed_public_project": return send(visible&&(id===jewish||id===admin)?project.slug:null);
@@ -132,6 +134,8 @@ try{
    enabled=true;visible=true;showPublicWorks=true;following.clear();
    const c=await browser.newContext({viewport:{width,height:860},hasTouch:width<768,isMobile:width<768});await c.route('**/*',r=>new URL(r.request().url()).origin===base?r.continue():r.abort());const p=await c.newPage();p.setDefaultTimeout(15000);
    await p.goto(base+path);await p.getByRole('heading',{name:publicNote.title}).waitFor();assert(await p.getByRole('region',{name:'Referenced public Scripture'}).isVisible());await p.getByRole('button',{name:'Follow this project',exact:true}).waitFor();assert.equal(await p.getByRole('link',{name:'Back to project'}).getAttribute('href'),'/published-projects/'+publicId);assert(!await p.getByText(publicArticle.body,{exact:true}).count());
+   const more=p.locator('section').filter({has:p.getByRole('heading',{name:'Read more',exact:true})}).last(),related=more.getByRole('link',{name:/Related work/});await related.waitFor();assert.equal(await related.getAttribute('href'),'/published-works/'+relatedId);assert((await related.boundingBox()).height>=44);assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   if(process.env.DRASHX_SHOTS){await more.scrollIntoViewIfNeeded();await p.screenshot({path:process.env.DRASHX_SHOTS+'/more-'+width+'.png'});}
    if(width<1024){assert(!await p.getByRole('navigation',{name:'Browse published project work'}).isVisible());await p.getByText('Browse published work (2)',{exact:true}).click();}
    const nav=p.getByRole('navigation',{name:'Browse published project work'});await nav.waitFor();assert.equal(await nav.getByRole('link',{name:/Public selected commentary/}).getAttribute('aria-current'),'page');await nav.getByRole('link',{name:/Public alternate article/}).click();await p.getByRole('heading',{name:publicArticle.title}).waitFor();assert(!await p.getByRole('region',{name:'Referenced public Scripture'}).count());assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    await p.goto(base+path);await p.getByRole('button',{name:'Follow this project',exact:true}).click();await p.waitForURL(/\/register\?next=/);const next=new URL(p.url()).searchParams.get('next');assert(next?.startsWith('/community-intent?'));assert(!following.size);
