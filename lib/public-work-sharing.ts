@@ -8,10 +8,11 @@ export function clipShareText(value:string,max:number){
  const boundary=prefix.lastIndexOf(" ");
  return (boundary>prefix.length*0.65?prefix.slice(0,boundary):prefix).trimEnd()+"…";
 }
+/** Snapshot body is plain manuscript text; strip the editor's reserved inline
+ * footnote markers and formatting delimiters rather than copying footnote text. */
+export const plainWorkText=(body:string)=>body.replace(/\{\{fn:[0-9]+\}\}/g,"").replace(/\*\*([^*]+)\*\*/g,"$1").replace(/__([^_]+)__/g,"$1").replace(/\*([^*]+)\*/g,"$1");
 export function publicWorkExcerpt(body:string,max=140){
- // Snapshot body is plain manuscript text; strip the editor's reserved inline
- // footnote markers and formatting delimiters rather than copying footnote text.
- return clipShareText(body.replace(/\{\{fn:[0-9]+\}\}/g,"").replace(/\*\*([^*]+)\*\*/g,"$1").replace(/__([^_]+)__/g,"$1").replace(/\*([^*]+)\*/g,"$1"),max);
+ return clipShareText(plainWorkText(body),max);
 }
 export function publicWorkShareTitle(kind:WorkKind,title:string,reference:string){
  const clean=plain(title);return clean||(kind==="commentary"&&plain(reference)?"Commentary on "+plain(reference):kind==="commentary"?"Untitled commentary":"Untitled article");

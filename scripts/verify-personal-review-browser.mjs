@@ -423,6 +423,7 @@ const api=createServer(async(req,res)=>{
     if(name==="read_published_work")return portfolioFixture?(await first("select public.read_published_work($1) data",[info.p_public_id])).data:null;
     if(name==="read_public_profile")return (await first("select public.read_public_profile($1) data",[info.p_handle])).data;
     if(name==="resolve_public_username_alias")return (await first("select public.resolve_public_username_alias($1) data",[info.p_handle])).data;
+    if(name==="profile_invite_projects")return (await first("select public.profile_invite_projects($1) data",[info.p_handle])).data;
     if(name==="profile_follow_state")return (await first("select public.profile_follow_state($1) data",[info.p_handle])).data;
     if(name==="set_profile_follow")return (await first("select public.set_profile_follow($1,$2) data",[info.p_handle,info.p_following])).data;
     if(name==="my_follow_management_available")return (await first("select public.my_follow_management_available() data")).data;
@@ -536,7 +537,7 @@ const api=createServer(async(req,res)=>{
     if(name==="review_branch_filtered_page")return rows("select * from public.review_branch_filtered_page($1,$2,$3,$4,$5,$6,$7,$8)",[info.p_mode,info.p_status,info.p_project,info.p_author??null,info.p_before??null,info.p_before_kind??null,info.p_before_id??null,info.p_limit]);
     if(name==="review_branch_filtered_authors")return rows("select * from public.review_branch_filtered_authors($1,$2)",[info.p_mode,info.p_project]);
     if(name==="open_review_branch_reply")return rows("select * from public.open_review_branch_reply($1,$2,$3,$4,$5,$6)",[info.p_mode,info.p_status,info.p_project,info.p_author??null,info.p_kind,info.p_reply]);
-    if(name==="my_notifications")return (await first("select public.my_notifications($1,$2,$3,$4,$5,$6,$7,$8,$9) data",[info.p_project,info.p_only,info.p_attention,info.p_unread,info.p_type,info.p_author,info.p_before,info.p_before_key,info.p_limit])).data;
+    if(name==="my_notifications")return (await first("select public.my_notifications($1,$2,$3,$4,$5,$6,$7,$8,$9,$10) data",[info.p_project,info.p_only,info.p_attention,info.p_unread,info.p_type,info.p_author,info.p_before,info.p_before_key,info.p_limit,info.p_resolved??null])).data;
     if(name==="open_my_notification")return (await first("select public.open_my_notification($1) data",[info.p_key])).data;
     if(name==="review_filter_capability")return (await first("select public.review_filter_capability() enabled")).enabled;
     if(name==="review_filtered_page")return rows("select * from public.review_filtered_page($1,$2,$3,$4,$5,$6,$7,$8)",[info.p_mode,info.p_status,info.p_project,info.p_author??null,info.p_before??null,info.p_before_kind??null,info.p_before_id??null,info.p_limit]);
@@ -2477,7 +2478,26 @@ try{
   }else{
     const username=(await serial(()=>actor(recipient,()=>first("select public.my_username_status() data")))).data.handle;
     const mail=users.get(viewer).email;
-    for(const [width,scheme] of (process.env.DRASHX_INVITE_WIDTH?[[Number(process.env.DRASHX_INVITE_WIDTH),"dark"]]:[[320,"dark"],[390,"light"],[1280,"dark"]])){
+    // #71: the same invitation, started from the person's public profile.
+    await serial(async()=>{await q("insert into private.profile_publication_policies(version,reviewed_published_at,reviewed_title,reviewed_body_sha256) select version,published_at,title,encode(sha256(convert_to(body,'UTF8')),'hex') from public.legal_documents where slug='privacy' and version=$1 on conflict(version) do nothing",[privacy.version]);});
+    await serial(()=>actor(recipient,()=>q("insert into public.public_profile_drafts(user_id,handle,public_name,published,publication_consent_at,publication_privacy_version) select $1,$2,'Ezra Halevi',true,now(),version from public.legal_documents where slug='privacy' order by published_at desc limit 1 on conflict(user_id) do update set published=true,publication_consent_at=excluded.publication_consent_at,publication_privacy_version=excluded.publication_privacy_version",[recipient,username])));
+    for(const [width,scheme] of process.env.DRASHX_PROFILE_INVITE_ONLY?[[320,"dark"],[390,"light"],[768,"light"],[1280,"dark"]]:[]){
+      const t=await open(owner,width,"/people/"+username),p=t.p;await p.emulateMedia({colorScheme:scheme});
+      const trigger=p.getByRole("button",{name:"Invite to project",exact:true});await trigger.waitFor();await p.waitForTimeout(700);assert((await trigger.boundingBox()).height>=44);
+      await trigger.click();const dialog=p.getByRole("dialog",{name:"Invite @"+username,exact:true});await dialog.waitFor();
+      await dialog.getByRole("combobox",{name:"Project",exact:true}).click();assert.deepEqual(await p.getByRole("option").allInnerTexts(),["Unshared fixture"],"projects they are already in are left out");await p.getByRole("option",{name:"Unshared fixture",exact:true}).click();
+      await p.keyboard.press("Escape");await dialog.waitFor({state:"detached"});await p.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Invite to project");
+      await p.keyboard.press("Enter");await dialog.waitFor();await dialog.getByRole("combobox",{name:"Access level",exact:true}).click();await p.getByRole("option",{name:"Consultant",exact:true}).click();
+      assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));if(process.env.DRASHX_SHOTS)await p.screenshot({path:process.env.DRASHX_SHOTS+"/invite-"+width+".png"});
+      await dialog.getByRole("button",{name:"Send invite",exact:true}).click();await p.getByText("Invitation requested.",{exact:true}).first().waitFor();await dialog.waitFor({state:"detached"});await trigger.waitFor({state:"detached"});
+      if(process.env.DRASHX_SHOTS)await p.screenshot({path:process.env.DRASHX_SHOTS+"/invited-"+width+".png"});
+      const sent=await serial(()=>q("select recipient_id,access_level from private.direct_project_invites where project_id=$1 and state='pending'",[otherProject.id]));assert.deepEqual(sent,[{recipient_id:recipient,access_level:"reply_only"}]);
+      assert.equal((await serial(()=>first("select count(*)::int n from public.project_members where project_id=$1 and user_id=$2",[otherProject.id,recipient]))).n,0);
+      const own=await open(recipient,width,"/people/"+username);await own.p.getByRole("link",{name:"Edit profile"}).waitFor();assert.equal(await own.p.getByRole("button",{name:"Invite to project"}).count(),0);await own.c.close();
+      const guest=await open(null,width,"/people/"+username);await guest.p.getByRole("heading",{name:"Ezra Halevi"}).waitFor();await guest.p.getByRole("button",{name:"Share profile"}).waitFor();assert.equal(await guest.p.getByRole("button",{name:"Invite to project"}).count(),0);await guest.c.close();
+      await serial(()=>q("delete from private.direct_project_invites where project_id=$1",[otherProject.id]));await t.c.close();console.log(width,scheme,"invite from a public profile PASS");
+    }
+    for(const [width,scheme] of process.env.DRASHX_PROFILE_INVITE_ONLY?[]:(process.env.DRASHX_INVITE_WIDTH?[[Number(process.env.DRASHX_INVITE_WIDTH),"dark"]]:[[320,"dark"],[390,"light"],[1280,"dark"]])){
       const t=await open(owner,width,route),p=t.p;await p.emulateMedia({colorScheme:scheme});
       await p.getByText("Invite collaborators",{exact:true}).click();
       let identity=p.getByRole("textbox",{name:"Username or email",exact:true});
@@ -2934,6 +2954,10 @@ try{
    await tab("Project",total-1).click();await p.waitForURL(url=>!url.searchParams.has("tab")&&!url.searchParams.has("scope")&&!url.searchParams.has("type"));await list.waitFor();
    notificationsDelay=700;await current.focus();await p.keyboard.press("Space");await p.waitForFunction(()=>document.querySelector('[role="switch"]')?.checked===false,{},{timeout:600});await p.waitForURL(url=>url.searchParams.get("scope")==="all");notificationsDelay=0;await row("commentary-"+elsewhere.id).waitFor();
    assert.equal(await current.evaluate(el=>document.activeElement===el),true);await p.keyboard.press("Space");await p.waitForURL(url=>!url.searchParams.has("scope"));await row("commentary-"+elsewhere.id).waitFor({state:"detached"});
+   // Resolved only, and it gives way to Needs attention.
+   await filterButton.click();const settled=sheet.getByRole("switch",{name:"Resolved only",exact:true});await settled.click();await p.waitForURL(url=>url.searchParams.get("resolved")==="1");await row("commentary-"+open.id).waitFor({state:"detached"});await row("commentary-"+done.id).waitFor();
+   if(process.env.DRASHX_NOTIFICATIONS_SHOTS)await p.screenshot({path:process.env.DRASHX_NOTIFICATIONS_SHOTS+"/resolved-"+width+"-"+scheme+".png"});
+   await sw.click();await p.waitForURL(url=>url.searchParams.get("attention")==="1"&&!url.searchParams.has("resolved"));await sw.click();await p.waitForURL(url=>!url.searchParams.has("attention"));await p.keyboard.press("Escape");await sheet.waitFor({state:"detached"});
    // Needs attention: unresolved replies only.
    await filterButton.click();await sw.click();await p.waitForURL(url=>url.searchParams.get("attention")==="1");await row("commentary-"+done.id).waitFor({state:"detached"});await p.keyboard.press("Escape");await sheet.waitFor({state:"detached"});await p.getByRole("button",{name:"Filter notifications, 1 on",exact:true}).waitFor();
    assert.equal((await keys())[0],"notification-article-"+articleReply.id);await fits();
