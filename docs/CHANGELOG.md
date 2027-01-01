@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### A failed project save from a section is brought into view
+#332: when a project started from a section cannot be saved, the page now scrolls to the message and focuses it, as it already did for a project started from a passage. Found by the review of #925. No migration.
+
 ### Simpler share form
 AUS-363, #72: sharing a commentary or article now asks for an Author name, filled in from the public profile, and has one Hashtags box with removable tags in place of separate project and religion boxes. A private profile's name and a private project's name are never filled in. The share sheet uses the same box. No migration. A share link keeps up to two hashtags for now. Open: Unlisted or Public choice, view counts, Read more and project likes, which need database changes.
 
