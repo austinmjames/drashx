@@ -1,0 +1,1122 @@
+{
+ "sources": {
+  "schaff-2": {
+   "title": "History of the Christian Church, Volume II",
+   "author": "Philip Schaff",
+   "year": 1889,
+   "url": "https://www.ccel.org/ccel/schaff/hcc2",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "schaff-3": {
+   "title": "History of the Christian Church, Volume III",
+   "author": "Philip Schaff",
+   "year": 1889,
+   "url": "https://www.ccel.org/ccel/schaff/hcc3",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "ayer-1913": {
+   "title": "A Source Book for Ancient Church History",
+   "author": "Joseph Cullen Ayer",
+   "year": 1913,
+   "url": "https://www.gutenberg.org/ebooks/24979",
+   "license": "Public domain in the United States",
+   "standpoint": "Episcopal academic history with early documents"
+  }
+ },
+ "events": [
+  {
+   "id": "event:ignatius-of-antioch-killed",
+   "tradition": "christian",
+   "title": "Ignatius of Antioch is killed",
+   "startYear": 107,
+   "endYear": 115,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "Tradition places the bishop’s death in Rome.",
+   "detail": "He wrote letters to churches on his journey there. The year is uncertain, and his death may have come as late as 115.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "In the period before us we must note three stages in this development connected with the name of Ignatius in Syria (d. 107 or 115), Irenaeus in Gaul (d. 202), and Cyprian in North Africa (d. 258)."
+    }
+   ]
+  },
+  {
+   "id": "event:pliny-writes-to-trajan",
+   "tradition": "christian",
+   "title": "Pliny asks the emperor about Christians",
+   "startYear": 109,
+   "endYear": 111,
+   "dating": "approximate",
+   "place": "Bithynia, Asia Minor",
+   "description": "He is the Roman governor of the province.",
+   "detail": "Pliny’s letter is an early Roman description of Christians. He reported that the faith had spread to villages as well as cities.",
+   "tags": [
+    "religious",
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "It is embodied in his correspondence with the younger Pliny, who was governor of Bithynia in Asia Minor from 109 to 111."
+    },
+    {
+     "source": "schaff-2",
+     "text": "He reported to the emperor that this superstition was constantly spreading, not only in the cities, but also in the villages of Asia Minor, and captivated people of every age, rank, and sex, so that the temples were almost forsaken, and the sacrificial victims found no sale."
+    }
+   ]
+  },
+  {
+   "id": "event:aristides-apology",
+   "tradition": "christian",
+   "title": "Aristides writes a defense of Christianity",
+   "startYear": 125,
+   "endYear": 125,
+   "dating": "approximate",
+   "place": "Athens",
+   "description": "It is addressed to a Roman emperor.",
+   "detail": "Aristides was a philosopher in Athens. The date is uncertain, and the work may be somewhat later.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "This work of Aristides may be as early as 125; if so, it disputes with the similar work of Quadratus the honor of being the first Christian apology."
+    }
+   ]
+  },
+  {
+   "id": "event:valentinus-in-rome",
+   "tradition": "christian",
+   "title": "Valentinus teaches in Rome",
+   "startYear": 140,
+   "endYear": 140,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "His followers form a Gnostic movement.",
+   "detail": "They taught that special knowledge leads to salvation. Other Christian writers, such as Irenaeus, argued against them.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Valentinus and Marcion had taught in Rome about a.d. 140, and their doctrines had spread to the south of France."
+    }
+   ]
+  },
+  {
+   "id": "event:montanus-prophesies",
+   "tradition": "christian",
+   "title": "Montanus begins to prophesy",
+   "startYear": 157,
+   "endYear": 172,
+   "dating": "approximate",
+   "place": "Phrygia, Asia Minor",
+   "description": "He speaks with two women, Prisca and Maximilla.",
+   "detail": "Their movement expected a new outpouring of the Spirit and strict discipline. Ancient writers disagree about when it began.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Eusebius assigns the rise of Montanism to the year 172, which is certainly too late; Epiphanius is confused, but leans to 157."
+    }
+   ]
+  },
+  {
+   "id": "event:muratorian-fragment",
+   "tradition": "christian",
+   "title": "A list of New Testament books is written",
+   "startYear": 170,
+   "endYear": 180,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "It is known as the Muratorian Fragment.",
+   "detail": "It names most books of the present New Testament. Scholars disagree about its date, and some place it in the fourth century.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "The Muratorian Canon (so called from its discoverer and first publisher, Muratori, 1740) is a fragment of Roman origin, though translated from the Greek, between a.d. 170 and 180"
+    }
+   ]
+  },
+  {
+   "id": "event:celsus-true-word",
+   "tradition": "christian",
+   "title": "Celsus writes against Christianity",
+   "startYear": 178,
+   "endYear": 178,
+   "dating": "approximate",
+   "place": "Roman Empire",
+   "description": "His book is called The True Word.",
+   "detail": "The book itself is lost. Much of it survives in the reply that Origen wrote about seventy years later.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "The work of Celsus against Christianity, or The True Word, written about 178"
+    }
+   ]
+  },
+  {
+   "id": "event:tertullian-apology",
+   "tradition": "christian",
+   "title": "Tertullian writes his Apology",
+   "startYear": 197,
+   "endYear": 197,
+   "dating": "recorded",
+   "place": "Carthage",
+   "description": "He defends Christians before Roman officials.",
+   "detail": "He argued that they were condemned without a fair hearing. He was an early Christian author who wrote in Latin.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "Tertullian, Apologeticus adversus Gentes pro Christianis, 37. (MSL, 1:525.) The date of this work is 197 A. D."
+    },
+    {
+     "source": "schaff-2",
+     "text": "The most important Latin apologists are Tertullian (d. about 220), Minucius Felix (d. between 220 and 230; according to some, between 161 and 200), the later Arnobius and Lactantius, all of North Africa."
+    }
+   ]
+  },
+  {
+   "id": "event:perpetua-and-felicity",
+   "tradition": "christian",
+   "title": "Perpetua and Felicity are killed",
+   "startYear": 203,
+   "endYear": 203,
+   "dating": "recorded",
+   "place": "Carthage",
+   "description": "They die in the arena with other Christians.",
+   "detail": "Perpetua was a young mother, and Felicity was enslaved. An account of their imprisonment includes a diary presented as Perpetua’s own.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Two of the most distinguished female martyrs, Perpetua and Felicitas, were addicted to them, and died a heroic death at Carthage in the persecution of Septimius Severus (203)"
+    }
+   ]
+  },
+  {
+   "id": "event:origen-leads-school",
+   "tradition": "christian",
+   "title": "Origen leads the school at Alexandria",
+   "startYear": 203,
+   "endYear": 203,
+   "dating": "recorded",
+   "place": "Alexandria",
+   "description": "He is about eighteen years old.",
+   "detail": "He taught there for many years and later moved to Caesarea. His Hexapla set versions of the Hebrew Bible side by side.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "Origen became head of the Catechetical School in 203, when but eighteen years old, and remained in that position until 232, when, having been irregularly ordained priest outside his own diocese and being suspected of heresy, he was deposed. But he removed to Cæsarea in Palestine, where he continued his work with the greatest success and was held in the highest honor by the Church in"
+    },
+    {
+     "source": "ayer-1913",
+     "text": "The Hexapla was the most elaborate piece of text-criticism of antiquity."
+    }
+   ]
+  },
+  {
+   "id": "event:hippolytus-and-pontian-exiled",
+   "tradition": "christian",
+   "title": "Pontian and Hippolytus are sent to Sardinia",
+   "startYear": 235,
+   "endYear": 235,
+   "dating": "recorded",
+   "place": "Sardinia, Italy",
+   "description": "The two Church leaders are exiled to the mines.",
+   "detail": "Pontian was bishop of Rome. Hippolytus had led a separate group in the city.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Hippolytus, together with the Roman bishop Pontianus, the successor of Callistus, was banished from Rome in the reign of Alexander Severus (235), to the mines of Sardinia."
+    }
+   ]
+  },
+  {
+   "id": "event:dionysius-of-alexandria",
+   "tradition": "christian",
+   "title": "Dionysius becomes bishop of Alexandria",
+   "startYear": 248,
+   "endYear": 248,
+   "dating": "recorded",
+   "place": "Alexandria",
+   "description": "He leads the church through two persecutions.",
+   "detail": "He had been head of the city’s Christian school. Parts of his letters survive in the history by Eusebius.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "Dionysius was bishop of Alexandria 248-265, after serving as the head of the Catechetical School"
+    }
+   ]
+  },
+  {
+   "id": "event:sunday-law",
+   "tradition": "christian",
+   "title": "Constantine makes Sunday a day of rest",
+   "startYear": 321,
+   "endYear": 321,
+   "dating": "recorded",
+   "place": "Roman Empire",
+   "description": "City work and court business must stop.",
+   "detail": "The law called it the day of the Sun. Farm work was still allowed.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "In the year 321 he issued a law prohibiting manual labor in the cities and all judicial transactions, at a later period also military exercises, on Sunday."
+    }
+   ]
+  },
+  {
+   "id": "event:athanasius-exiled",
+   "tradition": "christian",
+   "title": "Athanasius is sent into exile",
+   "startYear": 336,
+   "endYear": 336,
+   "dating": "recorded",
+   "place": "Trier, Germany",
+   "description": "Constantine sends the bishop of Alexandria to Gaul.",
+   "detail": "Two church councils had removed him from office. Athanasius was exiled five times in all.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "was condemned and deposed for false accusations by two Arian councils, one at Tyre under the presidency of the historian Eusebius, the other at Constantinople in the year 335 (or 336), and banished by the emperor to Treves in Gaul in 336"
+    }
+   ]
+  },
+  {
+   "id": "event:constantine-baptized",
+   "tradition": "christian",
+   "title": "Constantine is baptized and dies",
+   "startYear": 337,
+   "endYear": 337,
+   "dating": "recorded",
+   "place": "Nicomedia, Asia Minor",
+   "description": "He had supported the Church for many years.",
+   "detail": "Delaying baptism until late in life was common at the time. His three sons divided the empire.",
+   "tags": [
+    "religious",
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "On his death, May 22, 337, his three sons divided between them the imperial dignity: Constantine II (337-340), taking Gaul, Spain, and Britain; Constans (337-350), Italy, Africa, and Illyria, and in 340 receiving the share of Constantine II; Constantius (337-361), taking the East, including Egypt."
+    },
+    {
+     "source": "schaff-3",
+     "text": "did not receive baptism until he was on his death-bed in Nicomedia."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-antioch-341",
+   "tradition": "christian",
+   "title": "A council meets at Antioch",
+   "startYear": 341,
+   "endYear": 341,
+   "dating": "recorded",
+   "place": "Antioch",
+   "description": "It proposes new statements of faith.",
+   "detail": "The bishops had gathered to dedicate a church. Their statements avoided a key term from the Council of Nicaea.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "The Council of Antioch in 341 was gathered ostensibly to dedicate the great church of that city, in reality to act against the Nicene party."
+    },
+    {
+     "source": "ayer-1913",
+     "text": "The most important of these were produced at the Council of Antioch, 341, at which no less than four creeds were formulated (c, d)."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-sardica",
+   "tradition": "christian",
+   "title": "The Council of Sardica",
+   "startYear": 343,
+   "endYear": 343,
+   "dating": "recorded",
+   "place": "Sardica (Sofia, Bulgaria)",
+   "description": "Bishops from East and West fail to agree.",
+   "detail": "The western bishops supported Athanasius. They also allowed a bishop who had been removed to appeal to Rome.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "First mention here belongs to the council of Sardica in Illyria (now Sofia in Bulgaria) in 343, [579] during the Arian controversy."
+    },
+    {
+     "source": "schaff-3",
+     "text": "That a deposed bishop, who feels he has a good cause, may apply, out of reverence to the memory of the apostle Peter, to the Roman bishop Julius, and shall leave it with him either to ratify the deposition or to summon a new council."
+    }
+   ]
+  },
+  {
+   "id": "event:rimini-and-seleucia",
+   "tradition": "christian",
+   "title": "Councils meet at Rimini and Seleucia",
+   "startYear": 359,
+   "endYear": 359,
+   "dating": "recorded",
+   "place": "Rimini, Italy",
+   "description": "The emperor wants one statement of faith for East and West.",
+   "detail": "Western bishops met at Rimini and eastern bishops at Seleucia. The agreement that followed did not last.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "A number of councils were occupied with this internal dissension of the anti-Nicene party: two at Sirmium (the second, a.d. 357; the third, a.d. 358), one at Antioch (358), one at Ancyra (358), the double council at Seleucia and Rimini (359), and one at Constantinople (360)."
+    },
+    {
+     "source": "schaff-3",
+     "text": "But the division was not healed."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-laodicea",
+   "tradition": "christian",
+   "title": "The Council of Laodicea lists Bible books",
+   "startYear": 363,
+   "endYear": 363,
+   "dating": "approximate",
+   "place": "Laodicea, Asia Minor",
+   "description": "Its rules say what may be read in church.",
+   "detail": "The New Testament list leaves out Revelation. The council’s date is uncertain, and the list may have been added later.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "The Council of Laodicea (363) gives a list of the books of our New Testament with the exception of the Apocalypse."
+    },
+    {
+     "source": "schaff-2",
+     "text": "The last canon which contains this list, is probably a later addition"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-hilary-of-poitiers",
+   "tradition": "christian",
+   "title": "Death of Hilary of Poitiers",
+   "startYear": 368,
+   "endYear": 368,
+   "dating": "approximate",
+   "place": "Poitiers, France",
+   "description": "He had defended the Nicene faith in the West.",
+   "detail": "The emperor had exiled him to Asia Minor for several years. Hilary also wrote hymns in Latin.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "Hilary, bishop of Poitiers (hence Pictaviensis, 368), the Athanasius of the West in the Arian controversies, is, according to the testimony of Jerome, [1253] the first hymn writer of the Latin church"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-basil",
+   "tradition": "christian",
+   "title": "Death of Basil of Caesarea",
+   "startYear": 379,
+   "endYear": 379,
+   "dating": "recorded",
+   "place": "Caesarea, Cappadocia",
+   "description": "His rules for monks are still used in the East.",
+   "detail": "He had also set up a place of care for the sick and poor. His sister Macrina led a religious community.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "Not Basil the Great (as Socrates supposes), for he was much older, and died in 379"
+    },
+    {
+     "source": "schaff-3",
+     "text": "He had four brothers and five sisters, who all led a religious life; two of his brothers, Gregory, bishop of Nyssa, and Peter, bishop of Sebaste, and his sister, Macrina the Younger, are, like himself, among the saints of the Eastern church."
+    }
+   ]
+  },
+  {
+   "id": "event:jerome-revises-latin-bible",
+   "tradition": "christian",
+   "title": "Jerome begins to revise the Latin Bible",
+   "startYear": 382,
+   "endYear": 382,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Pope Damasus had suggested the work.",
+   "detail": "Jerome later translated most of the Old Testament from Hebrew. The Latin Bible that grew from his work is called the Vulgate.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "Jerome began the work during his second residence in Rome (382-385), at the suggestion of pope Damasus, who deserves much more credit for that suggestion than for his hymns."
+    }
+   ]
+  },
+  {
+   "id": "event:siricius-on-married-clergy",
+   "tradition": "christian",
+   "title": "The pope writes against married clergy",
+   "startYear": 385,
+   "endYear": 385,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Siricius answers questions from a bishop in Spain.",
+   "detail": "He said that priests and deacons must live without marital relations. The rule was not followed everywhere.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "The first prohibition of clerical marriage, which laid claim to universal ecclesiastical authority, at least in the West, proceeded in 385 from the Roman church in the form of a decretal letter of the bishop Siricius to Himerius, bishop of Tarragona in Spain"
+    },
+    {
+     "source": "schaff-3",
+     "text": "The first extant decretal is the Epistola of Pope Siricius to the spanish bishop Himerius, a.d. 385, which contains, characteristically, a legal enforcement of priestly celibacy, thus of an evidently unapostolic institution; but in this Siricius appeals to \"generalia decreta,\" which his predecessor Liberius had already issued."
+    }
+   ]
+  },
+  {
+   "id": "event:christmas-sermon-in-antioch",
+   "tradition": "christian",
+   "title": "John Chrysostom preaches on Christmas",
+   "startYear": 386,
+   "endYear": 386,
+   "dating": "recorded",
+   "place": "Antioch",
+   "description": "He says that the feast is still new there.",
+   "detail": "The church at Antioch had begun to keep December 25 about ten years earlier. Other eastern churches marked the birth of Jesus on January 6.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "Chrysostom, who delivered the Christmas homily in Antioch on the 25th of December, 386, [720] already calls it, notwithstanding its recent introduction (some ten years before), the fundamental feast, or the root, from which all other Christian festivals grow forth."
+    },
+    {
+     "source": "schaff-3",
+     "text": "Christmas was introduced in Antioch about the year 380; in Alexandria, where the feast of Epiphany was celebrated as the nativity of Christ, not till about 430."
+    }
+   ]
+  },
+  {
+   "id": "event:jovinian-condemned",
+   "tradition": "christian",
+   "title": "Jovinian is condemned",
+   "startYear": 390,
+   "endYear": 390,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "He had taught that marriage and celibacy have equal worth.",
+   "detail": "A council in Rome removed him from the Church. Jerome wrote a long book against him.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "But he was excommunicated and banished with his adherents at a council about the year 390, by Siricius, bishop of Rome, who was zealously opposed to the marriage of priests."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-martin-of-tours",
+   "tradition": "christian",
+   "title": "Death of Martin of Tours",
+   "startYear": 397,
+   "endYear": 397,
+   "dating": "recorded",
+   "place": "Candes, France",
+   "description": "He had been a soldier, a monk and a bishop.",
+   "detail": "He helped to begin monastic life in Gaul. A life written by his pupil Sulpicius Severus was widely read.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "Sulpicius Severus was a pupil of Martin of Tours, and wrote the life of his master during the latter’s lifetime (died 397), but published it after his death"
+    },
+    {
+     "source": "schaff-3",
+     "text": "Monasticism was planted in Gaul by Martin of Tours, whose life and miracles were described in fluent, pleasing language by his disciple, Sulpitius Severus, [346] a few years after his death."
+    }
+   ]
+  },
+  {
+   "id": "event:telemachus-in-the-arena",
+   "tradition": "christian",
+   "title": "A monk protests at the gladiator games",
+   "startYear": 404,
+   "endYear": 404,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "Telemachus is killed after entering the arena.",
+   "detail": "The story comes from the historian Theodoret. It says that Emperor Honorius then ended the fights.",
+   "tags": [
+    "religious",
+    "cultural & social",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "abolished the gladiatorial shows about 404, and did so at the instance of the heroic self-denial of an eastern monk by the name of Telemachus, who journeyed to Rome expressly to protest against this"
+    },
+    {
+     "source": "ayer-1913",
+     "text": "There, when the abominable spectacle was being exhibited, he went himself into the stadium, and stepping down into the arena endeavored to stop the men who were wielding their weapons against one another."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-paula",
+   "tradition": "christian",
+   "title": "Death of Paula of Rome",
+   "startYear": 404,
+   "endYear": 404,
+   "dating": "recorded",
+   "place": "Bethlehem",
+   "description": "She had founded religious houses with Jerome.",
+   "detail": "Paula came from a wealthy Roman family. She learned Hebrew and paid for a monastery, houses for women and a guesthouse.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "She founded there a monastery for Jerome, whom she supported, and three nunneries, in which she spent twenty years as abbess, until 404."
+    }
+   ]
+  },
+  {
+   "id": "event:hypatia-killed",
+   "tradition": "christian",
+   "title": "Hypatia is killed",
+   "startYear": 415,
+   "endYear": 415,
+   "dating": "recorded",
+   "place": "Alexandria",
+   "description": "She was a philosopher and mathematician.",
+   "detail": "A group of Christians killed her in the street. The church historian Socrates says that she was blamed for a quarrel between the governor and Bishop Cyril. He condemned the killing.",
+   "tags": [
+    "death",
+    "religious",
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "There was a woman in Alexandria named Hypatia. She was the daughter of the philosopher Theon, and she had attained such a proficiency in literature and science as to surpass by far all the philosophers of her own time."
+    },
+    {
+     "source": "schaff-3",
+     "text": "then torn to pieces and burnt, a.d. 415"
+    },
+    {
+     "source": "schaff-3",
+     "text": "Socrates, who relates this, adds: \"It brought great censure both on Cyril and on the Alexandrian church"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-augustine",
+   "tradition": "christian",
+   "title": "Death of Augustine",
+   "startYear": 430,
+   "endYear": 430,
+   "dating": "recorded",
+   "place": "Hippo, North Africa",
+   "description": "The Vandals are besieging his city.",
+   "detail": "He had been bishop of Hippo for more than thirty years. His books shaped Christian teaching in the West.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-2",
+     "text": "Augustin, the greatest among the fathers, but soon after his death (430) it was buried first beneath the Vandal barbarism"
+    }
+   ]
+  },
+  {
+   "id": "event:vincent-of-lerins",
+   "tradition": "christian",
+   "title": "Vincent of Lérins writes on tradition",
+   "startYear": 434,
+   "endYear": 434,
+   "dating": "recorded",
+   "place": "Lérins, France",
+   "description": "His book asks how to tell true teaching from false.",
+   "detail": "He answered that Christians should hold what has been believed everywhere, always and by all. He was a monk on an island near Cannes.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "his pupil, Vincent of Lerins, author of Commonitorium, written 434"
+    }
+   ]
+  },
+  {
+   "id": "event:theodosian-code",
+   "tradition": "christian",
+   "title": "The Theodosian Code collects Roman law",
+   "startYear": 438,
+   "endYear": 438,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "It includes many laws about religion.",
+   "detail": "The laws favored the Nicene church. They limited the rights of Jews, followers of the old religions and Christians called heretics.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "The church laws of the Christian emperors from Constantine to Justinian, collected in the Codex Theodosianus of the year 438 (edited, with a learned commentary, by Jac."
+    }
+   ]
+  },
+  {
+   "id": "event:leo-and-hilary-of-arles",
+   "tradition": "christian",
+   "title": "Pope Leo limits the bishop of Arles",
+   "startYear": 445,
+   "endYear": 445,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Hilary of Arles had removed another bishop.",
+   "detail": "That bishop appealed to Rome and was restored. Emperor Valentinian III supported the pope’s authority over the western churches.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "Leo, in 445, assembled a Roman council (concilium sacerdotum), and reinstated him, as the accusation of Hilary, who himself journeyed on foot in the winter to Rome, and protested most vehemently against the appeal, could not be proven to the satisfaction of the pope"
+    },
+    {
+     "source": "schaff-3",
+     "text": "Celidonius appealed to Leo against that act of Hilary"
+    }
+   ]
+  },
+  {
+   "id": "event:vandals-enter-rome",
+   "tradition": "christian",
+   "title": "The Vandals enter Rome",
+   "startYear": 455,
+   "endYear": 455,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "They take goods and captives from the city.",
+   "detail": "A later account says that Pope Leo asked their king, Gaiseric, to spare lives and buildings. The Vandals were Christians who did not accept the Nicene faith.",
+   "tags": [
+    "military & conflict",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "A similar case occurred several years after (455), when the Vandal king Genseric, invited out of revenge by the empress Eudoxia, pushed his ravages to Rome."
+    },
+    {
+     "source": "schaff-3",
+     "text": "Leo obtained from him the promise that at least he would spare the city the infliction of murder and fire"
+    },
+    {
+     "source": "schaff-3",
+     "text": "Alaric, the first conqueror of Rome; Genseric, the conqueror of North Africa; Theodoric the Great, king of Italy and hero of the Niebelungen Lied, were Arians."
+    }
+   ]
+  },
+  {
+   "id": "event:henoticon",
+   "tradition": "christian",
+   "title": "Emperor Zeno tries to unite the churches",
+   "startYear": 482,
+   "endYear": 482,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "His letter is called the Henoticon.",
+   "detail": "It was meant to win back those who rejected the Council of Chalcedon. Rome did not accept it, and a split followed.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "Zeno published his Henoticon in 482 as an attempt to win back the Monophysites"
+    }
+   ]
+  },
+  {
+   "id": "event:gelasius-two-powers",
+   "tradition": "christian",
+   "title": "Pope Gelasius writes on church and state",
+   "startYear": 492,
+   "endYear": 496,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "He tells the emperor that there are two powers.",
+   "detail": "He wrote that bishops must answer to God even for kings. The letter is dated 494.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "Gelasius I. (492-496) clearly announced the principle, that the priestly power is above the kingly and the imperial, and that from the decisions of the chair of Peter there is no appeal."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-agde",
+   "tradition": "christian",
+   "title": "The Council of Agde",
+   "startYear": 506,
+   "endYear": 506,
+   "dating": "recorded",
+   "place": "Agde, France",
+   "description": "Bishops meet under a Visigothic king.",
+   "detail": "Their rules covered clergy, church property and worship. Caesarius of Arles led the meeting.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "Council of Agde, A. D. 506, Canons"
+    }
+   ]
+  },
+  {
+   "id": "event:rome-and-constantinople-reunite",
+   "tradition": "christian",
+   "title": "Rome and Constantinople end their split",
+   "startYear": 519,
+   "endYear": 519,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "The division had lasted 35 years.",
+   "detail": "Eastern bishops signed a statement from Pope Hormisdas. The dispute about the Council of Chalcedon went on.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "With Rome a schism arose lasting 484-519."
+    },
+    {
+     "source": "ayer-1913",
+     "text": "The schism finally came to an end in 519, in accordance with the ecclesiastical policy of Justinian, and at that time the Formula of Hormisdas (514-523) was accepted by the heads of the Eastern Church"
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-orange",
+   "tradition": "christian",
+   "title": "The Council of Orange",
+   "startYear": 529,
+   "endYear": 529,
+   "dating": "recorded",
+   "place": "Orange, France",
+   "description": "Bishops discuss grace and free will.",
+   "detail": "They taught that people need God’s grace even to begin to believe. Pope Boniface II approved the decisions in 531.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "The matter received what is regarded as its solution in the Council of Orange, 529, confirmed by Boniface II in 531."
+    }
+   ]
+  },
+  {
+   "id": "event:egypt-two-patriarchs",
+   "tradition": "christian",
+   "title": "Egypt’s churches follow separate patriarchs",
+   "startYear": 536,
+   "endYear": 536,
+   "dating": "approximate",
+   "place": "Alexandria",
+   "description": "They disagree about the Council of Chalcedon.",
+   "detail": "Most Egyptian Christians rejected the council. Their church became known as the Coptic Orthodox Church.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "After varying fortunes, they have, since 536, had their own patriarch of Alexandria, who, like most of the Egyptian dignitaries, commonly resides at Cairo."
+    }
+   ]
+  },
+  {
+   "id": "event:cassiodorus-vivarium",
+   "tradition": "christian",
+   "title": "Cassiodorus founds a monastery for study",
+   "startYear": 538,
+   "endYear": 538,
+   "dating": "approximate",
+   "place": "Squillace, Italy",
+   "description": "He had been a senior official of the Gothic kings.",
+   "detail": "The monks at Vivarium copied Christian and classical books. Some historians date the foundation to the 550s.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "The joining of this to the cloister life is duel if we leave out of view the learned monk Jerome, to Cassiodorus, who in 538 retired from the honors and cares of high civil office, in the Gothic monarchy of Italy, [389] to a monastery founded by himself at Vivarium [390] (Viviers), in Calabria in Lower Italy."
+    }
+   ]
+  },
+  {
+   "id": "event:three-chapters",
+   "tradition": "christian",
+   "title": "Justinian condemns the Three Chapters",
+   "startYear": 544,
+   "endYear": 544,
+   "dating": "approximate",
+   "place": "Constantinople",
+   "description": "He acts against writings by three earlier theologians.",
+   "detail": "He hoped to win back opponents of the Council of Chalcedon. Many western bishops objected.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "the Three Chapters controversy, 544-553"
+    }
+   ]
+  },
+  {
+   "id": "event:lombards-enter-italy",
+   "tradition": "christian",
+   "title": "The Lombards enter Italy",
+   "startYear": 568,
+   "endYear": 568,
+   "dating": "recorded",
+   "place": "Italy",
+   "description": "They take much of the country from the empire.",
+   "detail": "Some Lombards were pagans, and others were Christians who did not accept the Nicene faith. Rome’s bishops became more important in public life.",
+   "tags": [
+    "military & conflict",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "The Lombards entered Italy 568, and gradually spread over nearly all the peninsula."
+    }
+   ]
+  },
+  {
+   "id": "event:gregory-of-tours",
+   "tradition": "christian",
+   "title": "Gregory becomes bishop of Tours",
+   "startYear": 573,
+   "endYear": 573,
+   "dating": "recorded",
+   "place": "Tours, France",
+   "description": "He writes a history of the Franks.",
+   "detail": "He knew several of the Frankish kings. His book is a major source for Gaul in the sixth century.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "ayer-1913",
+     "text": "Gregory of Tours (538-593) became bishop of Tours in 573."
+    },
+    {
+     "source": "ayer-1913",
+     "text": "Placed in this way in the most important see of France, he was constantly thrown in contact with the Merovingian royal family and had abundant opportunity to become acquainted with the course of events at first hand."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-jacob-baradaeus",
+   "tradition": "christian",
+   "title": "Death of Jacob Baradaeus",
+   "startYear": 578,
+   "endYear": 578,
+   "dating": "recorded",
+   "place": "Egypt",
+   "description": "He had traveled to serve churches that rejected Chalcedon.",
+   "detail": "He ordained many clergy in Syria and nearby lands. The Syriac Orthodox Church was sometimes called Jacobite after him.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "Their name comes down from their ecumenical [1684] metropolitan Jacob, surnamed Baradai, or Zanzalus. [1685] This remarkable man, in the middle of the sixth century, devoted himself for seven and thirty years (511-578), with unwearied zeal to the interests of the persecuted Monophysites."
+    },
+    {
+     "source": "schaff-3",
+     "text": "he journeyed hither and thither amid the greatest dangers and privations; revived the patriarchate of Antioch; ordained bishops, priests, and deacons; organized churches"
+    }
+   ]
+  },
+  {
+   "id": "event:monte-cassino-destroyed",
+   "tradition": "christian",
+   "title": "The Lombards destroy Monte Cassino",
+   "startYear": 583,
+   "endYear": 583,
+   "dating": "approximate",
+   "place": "Monte Cassino, Italy",
+   "description": "Benedict had founded the monastery.",
+   "detail": "The monks fled to Rome. The house was rebuilt in the eighth century.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-3",
+     "text": "destroyed, indeed, by the Lombards, as early as 583"
+    }
+   ]
+  }
+ ]
+}

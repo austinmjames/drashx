@@ -1,0 +1,1208 @@
+{
+ "sources": {
+  "graetz-1894": {
+   "title": "History of the Jews, Volume 3",
+   "author": "Heinrich Graetz",
+   "year": 1894,
+   "url": "https://www.gutenberg.org/ebooks/43337",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish academic history told as a narrative"
+  },
+  "graetz-1894-4": {
+   "title": "History of the Jews, Volume 4",
+   "author": "Heinrich Graetz",
+   "year": 1894,
+   "url": "https://www.gutenberg.org/ebooks/43900",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish academic history told as a narrative"
+  }
+ },
+ "events": [
+  {
+   "id": "event:ibn-ezra-reaches-rome",
+   "tradition": "jewish",
+   "title": "Abraham ibn Ezra reaches Rome",
+   "startYear": 1140,
+   "endYear": 1140,
+   "dating": "approximate",
+   "place": "Rome",
+   "description": "The Spanish scholar begins years of travel and writing.",
+   "detail": "He wrote Bible commentaries in Italy, France and England. He paid close attention to Hebrew grammar.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "In Rome, he at length found the long-desired rest (1140)."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-ibn-migash",
+   "tradition": "jewish",
+   "title": "Death of Joseph ibn Migash",
+   "startYear": 1141,
+   "endYear": 1141,
+   "dating": "recorded",
+   "place": "Lucena, Spain",
+   "description": "He led the Talmud academy at Lucena.",
+   "detail": "He had studied with Isaac Alfasi and followed him as its head. The father of Maimonides was one of his students.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Joseph ben Meïr Ibn-Migash Halevi (born 1077, died 1141) surpassed his contemporaries in mastery of the Talmud."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Joseph Ibn-Migash left a learned son, Meïr (1144), and a large circle of disciples, amongst whom was Maimun of Cordova, whose son was destined to begin a new era in Jewish history."
+    }
+   ]
+  },
+  {
+   "id": "event:rhineland-attacks-1146",
+   "tradition": "jewish",
+   "title": "Jews in the Rhineland are attacked",
+   "startYear": 1146,
+   "endYear": 1146,
+   "dating": "recorded",
+   "place": "Cologne, Germany",
+   "description": "A monk named Rudolph preaches against them during a crusade.",
+   "detail": "Bernard of Clairvaux wrote and spoke against the attacks. Many Jews found safety in castles.",
+   "tags": [
+    "religious",
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "In August, 1146, were sacrificed the first victims of the persecution stirred up by Rudolph."
+    }
+   ]
+  },
+  {
+   "id": "event:ibn-daud-history",
+   "tradition": "jewish",
+   "title": "Abraham ibn Daud writes a history of tradition",
+   "startYear": 1161,
+   "endYear": 1161,
+   "dating": "recorded",
+   "place": "Toledo, Spain",
+   "description": "It traces rabbinic teaching from the Bible to his own day.",
+   "detail": "The Hebrew title is Sefer ha-Kabbalah, the Book of Tradition. He also wrote a work of philosophy.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "To this end he compiled the history of Biblical, post-exilic, Talmudical, Saburaic, Gaonic, and rabbinical times in a chronological order (1161)."
+    }
+   ]
+  },
+  {
+   "id": "event:judah-ibn-tibbon-translates",
+   "tradition": "jewish",
+   "title": "Judah ibn Tibbon translates Arabic books",
+   "startYear": 1161,
+   "endYear": 1186,
+   "dating": "approximate",
+   "place": "Lunel, France",
+   "description": "Jewish works from Muslim lands become available in Hebrew.",
+   "detail": "He had left Granada for southern France. His translations include books by Saadia, Bahya ibn Paquda and Judah Halevi.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Jehuda Halevi's religious philosophical work, Ibn-Janach's important grammatical and lexicographical work, and, lastly, Saadiah's \"Religious Philosophy\" (1161-1186)."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Judah ben Saul Ibn-Tibbon (born about 1120, died about 1190) originally came from Granada, and had emigrated to southern France on account of the persecution of the Jews by the Almohades."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-ibn-ezra",
+   "tradition": "jewish",
+   "title": "Death of Abraham ibn Ezra",
+   "startYear": 1167,
+   "endYear": 1167,
+   "dating": "recorded",
+   "place": null,
+   "description": "He had written on the Bible, grammar, mathematics and the stars.",
+   "detail": "Sources disagree about where he died. His commentary is printed in many editions of the Hebrew Bible.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "He died on Monday, 1st Adar (22d January), 1167."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "A still more erudite, comprehensive, and profound mind was that of Abraham ben Meïr Ibn-Ezra of Toledo (born about 1088, died 1167)."
+    }
+   ]
+  },
+  {
+   "id": "event:petachiah-travels",
+   "tradition": "jewish",
+   "title": "Petachiah of Regensburg travels east",
+   "startYear": 1175,
+   "endYear": 1190,
+   "dating": "approximate",
+   "place": "Regensburg, Germany",
+   "description": "His journey takes him to Iraq and the Land of Israel.",
+   "detail": "A Hebrew account describes the communities and tombs he visited. The dates of his journey are approximate.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "His brother Petachya made distant journeys (about 1175-1190) through Poland, Russia, the land of the Chazars, Armenia, Media, Persia, Babylonia, and Palestine."
+    }
+   ]
+  },
+  {
+   "id": "event:philip-cancels-debts",
+   "tradition": "jewish",
+   "title": "Philip II of France cancels debts to Jews",
+   "startYear": 1180,
+   "endYear": 1180,
+   "dating": "recorded",
+   "place": "Paris, France",
+   "description": "The crown keeps part of the money for itself.",
+   "detail": "He had earlier arrested Jews on his lands and demanded payment. He expelled them from the royal lands soon afterwards.",
+   "tags": [
+    "political",
+    "law",
+    "economic & trade"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Before the end of the year 1180, the king declared all claims of Jews against Christians to be null and void; but, nevertheless, took care to appropriate a fifth part of the debts of the Christians to the exchequer."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Even before the death of the old king, Philip Augustus caused all the Jews living on his estates to be seized whilst they were praying in their synagogues, and cast into prison (19th January, 1180)."
+    }
+   ]
+  },
+  {
+   "id": "event:york-1190",
+   "tradition": "jewish",
+   "title": "Jews of York die in Clifford’s Tower",
+   "startYear": 1190,
+   "endYear": 1190,
+   "dating": "recorded",
+   "place": "York, England",
+   "description": "A mob surrounds them in the royal castle.",
+   "detail": "Many took their own lives. Others who came out under a promise of safety were killed.",
+   "tags": [
+    "religious",
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "On the Sabbath (17 March, 1190), when the enemy advanced to the attack, the survivors declared their willingness to open the gate, and receive baptism"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-rabad",
+   "tradition": "jewish",
+   "title": "Death of Abraham ben David of Posquières",
+   "startYear": 1198,
+   "endYear": 1198,
+   "dating": "recorded",
+   "place": "Posquières, France",
+   "description": "He is known as the Rabad.",
+   "detail": "He led an academy in southern France. His critical notes are printed beside the law code of Maimonides.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Here was born one of the greatest Talmudists, Abraham ben David (about 1125, died 1198), son-in-law of Abraham ben Isaac of Narbonne."
+    }
+   ]
+  },
+  {
+   "id": "event:lateran-council-badge",
+   "tradition": "jewish",
+   "title": "A church council orders special dress for Jews",
+   "startYear": 1215,
+   "endYear": 1215,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "The Fourth Lateran Council applies the rule to Jews and Muslims.",
+   "detail": "The stated reason was to tell them apart from Christians. Kings and bishops enforced the rule in different ways.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "their greatest humiliation during six centuries of European life dates from November 30th, 1215."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "The Jew-badge, square or round in form, of saffron yellow or some other color, on the hat or on the mantle"
+    }
+   ]
+  },
+  {
+   "id": "event:ban-on-maimonides-philosophy",
+   "tradition": "jewish",
+   "title": "Rabbis ban the philosophy of Maimonides",
+   "startYear": 1232,
+   "endYear": 1232,
+   "dating": "recorded",
+   "place": "Montpellier, France",
+   "description": "The ban covers the Guide of the Perplexed.",
+   "detail": "Other communities in France and Spain answered with a ban of their own. The debate was about the place of philosophy in Jewish study.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "These three pronounced the ban (beginning of 1232) against all those who read Maimuni's compositions, especially the philosophical parts (Moré and Madda), against those who studied anything except the Bible and the Talmud"
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-david-kimhi",
+   "tradition": "jewish",
+   "title": "Death of David Kimhi",
+   "startYear": 1235,
+   "endYear": 1235,
+   "dating": "approximate",
+   "place": "Narbonne, France",
+   "description": "He is known by the name Radak.",
+   "detail": "He wrote a Hebrew grammar, a dictionary and Bible commentaries. Christian scholars later used his work as well.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "David Kimchi (born 1160, died about 1235), was, in truth, the teacher of the Hebrew language to the Jews and Christians of Europe"
+    }
+   ]
+  },
+  {
+   "id": "event:moses-of-coucy-preaches",
+   "tradition": "jewish",
+   "title": "Moses of Coucy preaches in Spain",
+   "startYear": 1236,
+   "endYear": 1236,
+   "dating": "recorded",
+   "place": "Spain",
+   "description": "He calls on Jews to keep the commandments.",
+   "detail": "He traveled from one community to the next. He later wrote a book that explains the commandments.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "In the same manner the rabbi of Coucy traveled from one congregation to another in southern France and in Spain (1235), and was accordingly called the \"preacher.\""
+    },
+    {
+     "source": "graetz-1894",
+     "text": "In Spain he even succeeded in influencing those who had contracted mixed marriages with Christian or Mahometan women, to divorce themselves from their strange wives (1236)."
+    }
+   ]
+  },
+  {
+   "id": "event:disputation-of-paris",
+   "tradition": "jewish",
+   "title": "The Talmud is put on trial in Paris",
+   "startYear": 1240,
+   "endYear": 1240,
+   "dating": "recorded",
+   "place": "Paris, France",
+   "description": "Rabbi Yechiel of Paris defends it at the royal court.",
+   "detail": "The charges came from Nicholas Donin, who had left Judaism for Christianity. Copies of the Talmud were burned in the city two years later.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The disputation was held in Latin at the royal court (on the 5th of Tamuz--25th June, 1240), in the presence of the bishops of Paris and Senlis"
+    }
+   ]
+  },
+  {
+   "id": "event:austria-protects-jews",
+   "tradition": "jewish",
+   "title": "Austria’s duke gives Jews a charter",
+   "startYear": 1244,
+   "endYear": 1244,
+   "dating": "recorded",
+   "place": "Vienna, Austria",
+   "description": "It protects their lives, property and worship.",
+   "detail": "The charter has thirty clauses. Rulers in Bohemia, Hungary and Poland used it as a model.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Frederick I of Austria (in 1244) granted a royal decree to the Jews of his domain, which appears to have been inspired by a love of justice and humanity, and which became an example for other similarly disposed potentates who desired to protect their Jewish subjects from injury and violence."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "This statute, which consisted of thirty clauses, aimed especially at affording protection to the Jewish inhabitants of Austria against murder and assault."
+    }
+   ]
+  },
+  {
+   "id": "event:nahmanides-arrives-in-acre",
+   "tradition": "jewish",
+   "title": "Nahmanides arrives in the Land of Israel",
+   "startYear": 1267,
+   "endYear": 1267,
+   "dating": "recorded",
+   "place": "Acre",
+   "description": "He had left Spain after a public debate.",
+   "detail": "He found few Jews in Jerusalem and helped to set up a synagogue. He finished his commentary on the Torah in the country.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "He set out on his journey by ship, and landed at Jean d'Acre (1267), which at that time was still in the hands of the Christians."
+    }
+   ]
+  },
+  {
+   "id": "event:england-coin-arrests",
+   "tradition": "jewish",
+   "title": "England arrests its Jews over coins",
+   "startYear": 1278,
+   "endYear": 1278,
+   "dating": "recorded",
+   "place": "London, England",
+   "description": "They are accused of cutting silver from the edges.",
+   "detail": "Many were executed in London. Graetz says that Christians were also found guilty, and the king later limited such charges.",
+   "tags": [
+    "law",
+    "death",
+    "economic & trade"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "In consequence of this, on Friday, 17th November, 1278, all the Jews of England, together with their wives and children, were thrown into prison, and their houses searched."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "It was afterwards proved that many Christians, and even some noblemen of London, had been guilty of counterfeiting the coin of the realm, and that throughout the whole kingdom only 293 Jews had been convicted of the crime of which they were accused."
+    }
+   ]
+  },
+  {
+   "id": "event:saad-al-dawla-killed",
+   "tradition": "jewish",
+   "title": "Saad al-Dawla is killed",
+   "startYear": 1291,
+   "endYear": 1291,
+   "dating": "recorded",
+   "place": "Persia",
+   "description": "He was the Jewish chief minister of the Mongol ruler.",
+   "detail": "He had reformed the collection of taxes. After his death, mobs attacked Jews in several cities.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "They executed Saad-Addaula (March, 1291), and slew all Argun's favorites."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-meir-of-rothenburg",
+   "tradition": "jewish",
+   "title": "Death of Meir of Rothenburg",
+   "startYear": 1293,
+   "endYear": 1293,
+   "dating": "recorded",
+   "place": "Alsace",
+   "description": "The leading rabbi of Germany dies in prison.",
+   "detail": "A later account says that he refused to let his community pay a large ransom. His body was released for burial in Worms years afterwards.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Meïr ben Baruch of Rothenburg on the Tauber (born 1220, died 1293), on whom the last rays of the dying school of the Tossafists continued to linger"
+    }
+   ]
+  },
+  {
+   "id": "event:asher-ben-jehiel-in-toledo",
+   "tradition": "jewish",
+   "title": "Asher ben Jehiel settles in Toledo",
+   "startYear": 1305,
+   "endYear": 1305,
+   "dating": "recorded",
+   "place": "Toledo, Spain",
+   "description": "He had left Germany to escape danger.",
+   "detail": "He is known as the Rosh. His summary of Talmudic law became a basis for later codes.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "He finally settled in Toledo, the largest city of Spain (January, 1305)."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-ben-adret",
+   "tradition": "jewish",
+   "title": "Death of Solomon ben Adret",
+   "startYear": 1310,
+   "endYear": 1310,
+   "dating": "recorded",
+   "place": "Barcelona, Spain",
+   "description": "He was rabbi in Barcelona for about forty years.",
+   "detail": "He is known as the Rashba. He answered thousands of questions sent from many countries.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "This rabbi was Solomon ben Abraham Ben Adret, of Barcelona (abbreviated into Rashba, born about 1245, died 1310)."
+    }
+   ]
+  },
+  {
+   "id": "event:france-readmits-jews-1315",
+   "tradition": "jewish",
+   "title": "France lets Jews return",
+   "startYear": 1315,
+   "endYear": 1315,
+   "dating": "recorded",
+   "place": "France",
+   "description": "King Louis X allows them back for a fixed time.",
+   "detail": "His father had expelled them nine years before. They had to pay for the permission.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "Louis X had recalled them nine years after their banishment (1315)."
+    }
+   ]
+  },
+  {
+   "id": "event:shepherds-attack-jews",
+   "tradition": "jewish",
+   "title": "The Shepherds’ Crusade attacks Jews",
+   "startYear": 1320,
+   "endYear": 1320,
+   "dating": "approximate",
+   "place": "France",
+   "description": "Crowds move through France and into Spain.",
+   "detail": "They had said that they were going on a crusade. The pope and the kings of France and Aragon acted against them.",
+   "tags": [
+    "religious",
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "thus arose in northern France (1320) a numerous horde of forty thousand shepherds (Pastoureaux, Pastorelli, Roïm), who moved in procession from town to town carrying banners, and announced their intention of journeying across the sea to deliver the so-called holy sepulcher."
+    }
+   ]
+  },
+  {
+   "id": "event:lepers-plot-charge",
+   "tradition": "jewish",
+   "title": "A false charge of poisoned wells in France",
+   "startYear": 1321,
+   "endYear": 1321,
+   "dating": "recorded",
+   "place": "France",
+   "description": "Lepers and Jews are accused of a plot.",
+   "detail": "There was no such plot. People were tortured and burned on the charge.",
+   "tags": [
+    "death",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "In several places Jews were arrested on this accusation, unmercifully tortured, and some of them burnt (Tammuz--July, 1321)."
+    }
+   ]
+  },
+  {
+   "id": "event:estella-attack",
+   "tradition": "jewish",
+   "title": "A mob attacks the Jews of Estella",
+   "startYear": 1328,
+   "endYear": 1328,
+   "dating": "recorded",
+   "place": "Estella, Spain",
+   "description": "Violence spreads to other towns in Navarre.",
+   "detail": "The king had just died, and there was no strong ruler. Menahem ben Zerah, later a rabbi in Castile, survived as a young man.",
+   "tags": [
+    "religious",
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "In the large congregation of Estella a most horrible massacre began on a Sabbath (23d Adar-5th March, 1328)."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-immanuel-of-rome",
+   "tradition": "jewish",
+   "title": "Death of Immanuel of Rome",
+   "startYear": 1330,
+   "endYear": 1330,
+   "dating": "approximate",
+   "place": "Italy",
+   "description": "He wrote Hebrew poems in Italian forms.",
+   "detail": "His collected poems end with a journey through hell and heaven. It was influenced by Dante.",
+   "tags": [
+    "death",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "Immanuel ben Solomon Romi (born about 1265, died about 1330)."
+    }
+   ]
+  },
+  {
+   "id": "event:gersonides-astronomy",
+   "tradition": "jewish",
+   "title": "A work by Gersonides is put into Latin",
+   "startYear": 1342,
+   "endYear": 1342,
+   "dating": "recorded",
+   "place": "Avignon, France",
+   "description": "It describes an instrument for measuring the sky.",
+   "detail": "Levi ben Gershon also wrote on the Bible, philosophy and mathematics. Sailors later used an instrument of the same type.",
+   "tags": [
+    "religious",
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "Pope Clement VI, during the lifetime of the author, commanded his treatise upon astronomy and the newly-invented instrument to be translated into Latin (1342)."
+    }
+   ]
+  },
+  {
+   "id": "event:basel-1349",
+   "tradition": "jewish",
+   "title": "Jews of Basel are burned",
+   "startYear": 1349,
+   "endYear": 1349,
+   "dating": "recorded",
+   "place": "Basel, Switzerland",
+   "description": "They are falsely accused of causing the plague.",
+   "detail": "The town council had first tried to protect them. The pope had already said that the charge was untrue.",
+   "tags": [
+    "death",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "they were burnt to death (January 9th, 1349)"
+    }
+   ]
+  },
+  {
+   "id": "event:strasbourg-1349",
+   "tradition": "jewish",
+   "title": "Jews of Strasbourg are burned",
+   "startYear": 1349,
+   "endYear": 1349,
+   "dating": "recorded",
+   "place": "Strasbourg",
+   "description": "It happens on February 14, before the plague arrives.",
+   "detail": "The city council had defended them and was removed from power. People who accepted baptism were spared.",
+   "tags": [
+    "death",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "The following day, on a Sabbath (14th February, 1349), they were all dragged to the burial ground. Stakes were erected, and they were burnt to death. Only those who in despair accepted the cross were spared."
+    }
+   ]
+  },
+  {
+   "id": "event:golden-bull-jews",
+   "tradition": "jewish",
+   "title": "Princes gain control over Germany’s Jews",
+   "startYear": 1355,
+   "endYear": 1355,
+   "dating": "recorded",
+   "place": "Nuremberg, Germany",
+   "description": "The emperor gives the electors the right to tax them.",
+   "detail": "The meeting opened at Nuremberg in November 1355. The full law, known as the Golden Bull, was issued during 1356.",
+   "tags": [
+    "law",
+    "political",
+    "economic & trade"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "At an imperial Diet held at Nuremberg in November, 1355, where a kind of German constitution, known as the \"Golden Bull,\" was promulgated, the emperor conferred on the electors, in addition to the right of discovery of metal and salt mines, the privilege to hold Jews"
+    }
+   ]
+  },
+  {
+   "id": "event:toledo-transito-synagogue",
+   "tradition": "jewish",
+   "title": "A new synagogue is finished in Toledo",
+   "startYear": 1357,
+   "endYear": 1357,
+   "dating": "recorded",
+   "place": "Toledo, Spain",
+   "description": "Samuel ha-Levi, the king’s treasurer, had it built.",
+   "detail": "Hebrew verses and carved plaster cover its walls. The building still stands and is now a museum.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "This large and splendid synagogue was completed in the year 1357."
+    }
+   ]
+  },
+  {
+   "id": "event:france-readmits-jews-1360",
+   "tradition": "jewish",
+   "title": "France opens its borders to Jews again",
+   "startYear": 1360,
+   "endYear": 1360,
+   "dating": "recorded",
+   "place": "France",
+   "description": "The king needs money after his capture by England.",
+   "detail": "Families had to pay to enter and a tax each year. The permission was for twenty years.",
+   "tags": [
+    "law",
+    "economic & trade"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "The imprisoned monarch then issued a decree (March, 1360)"
+    }
+   ]
+  },
+  {
+   "id": "event:prague-1389",
+   "tradition": "jewish",
+   "title": "Jews of Prague are killed at Easter",
+   "startYear": 1389,
+   "endYear": 1389,
+   "dating": "recorded",
+   "place": "Prague",
+   "description": "A dispute about a priest in the Jewish quarter leads to an attack.",
+   "detail": "Avigdor Kara wrote a poem of mourning that is still read in Prague. King Wenceslaus was away from the city.",
+   "tags": [
+    "religious",
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "passed through the Jewish quarter on Easter Sunday (April 18th, 1389) with the host, to visit a dying person."
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "The reigning pope issued a bull condemning the outrages (July 2d, 1389)"
+    }
+   ]
+  },
+  {
+   "id": "event:spanish-rabbis-in-algiers",
+   "tradition": "jewish",
+   "title": "Spanish refugees settle in Algiers",
+   "startYear": 1391,
+   "endYear": 1391,
+   "dating": "approximate",
+   "place": "Algiers",
+   "description": "They come after the attacks on Jews in Spain.",
+   "detail": "Rabbi Isaac ben Sheshet, known as the Ribash, became a leader there. Simon Duran followed him.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "Many of the north African towns, such as Algiers, Miliana, Constantine, Buja, Oran, Tenes, and Tlemçen, were filled with Jews fleeing from the massacres of 1391"
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "Ben Sheshet was succeeded on his death by Simon Duran (born 1361, died 1444)."
+    }
+   ]
+  },
+  {
+   "id": "event:france-expels-jews-1394",
+   "tradition": "jewish",
+   "title": "France orders its Jews to leave again",
+   "startYear": 1394,
+   "endYear": 1394,
+   "dating": "recorded",
+   "place": "France",
+   "description": "King Charles VI signs the order on the Day of Atonement.",
+   "detail": "Jews had to sell what they owned and collect their debts quickly. Some went to Provence, Italy and Germany.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "Doubtless with malice aforethought the day chosen for the issue of the decree was the solemn Fast of Atonement (September 17th, 1394), when the Jews were afflicting their souls during the entire day in the synagogues."
+    }
+   ]
+  },
+  {
+   "id": "event:duran-grammar",
+   "tradition": "jewish",
+   "title": "Profiat Duran writes a Hebrew grammar",
+   "startYear": 1403,
+   "endYear": 1403,
+   "dating": "approximate",
+   "place": "Catalonia, Spain",
+   "description": "He had been forced to accept Christianity in 1391.",
+   "detail": "His book is called Ma’aseh Efod. He also wrote against Christian teaching in Hebrew.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "His best work is a Hebrew grammar (\"Maasé Efod,\" written about 1403)"
+    }
+   ]
+  },
+  {
+   "id": "event:castile-laws-1412",
+   "tradition": "jewish",
+   "title": "Castile limits the rights of Jews",
+   "startYear": 1412,
+   "endYear": 1412,
+   "dating": "recorded",
+   "place": "Valladolid, Spain",
+   "description": "New laws set separate quarters and special dress.",
+   "detail": "The preacher Vincent Ferrer had pressed for such rules. Jews were also barred from many trades and offices.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "issued an edict of twenty-four articles (January 12th, 1412), the aim of which was to impoverish and humiliate the Jews, and reduce them to the lowest grade in the social scale."
+    }
+   ]
+  },
+  {
+   "id": "event:martin-v-protects-worship",
+   "tradition": "jewish",
+   "title": "Pope Martin V protects Jewish worship",
+   "startYear": 1419,
+   "endYear": 1419,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He orders that Jews not be troubled in their synagogues.",
+   "detail": "Jewish communities in Italy and Germany had sent representatives. The order also protected their holidays and customs.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "When the Jews complained of the insecurity of their lives, the attacks on their religious convictions, and the frequent desecration of their sanctuaries, the pope issued a bull (January 31st, 1419), with the following preamble: \"Whereas the Jews are made in the image of God, and a remnant of them will one day be saved"
+    }
+   ]
+  },
+  {
+   "id": "event:vienna-1421",
+   "tradition": "jewish",
+   "title": "Austria destroys its Jewish community",
+   "startYear": 1421,
+   "endYear": 1421,
+   "dating": "recorded",
+   "place": "Vienna, Austria",
+   "description": "More than two hundred people are burned near Vienna.",
+   "detail": "Duke Albert had arrested the Jews of Austria the year before. Poorer families were sent away, and children were taken for baptism.",
+   "tags": [
+    "death",
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "on the 13th March (9th Nisan), 1421, after nearly a year's confinement, they were committed to the flames."
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "Archduke Albert issued the order that in the early morning of the 23d May, 1420 (10th Sivan), all the Jews in his realm should be thrown into prison, and this was promptly done."
+    }
+   ]
+  },
+  {
+   "id": "event:valladolid-jewish-rules",
+   "tradition": "jewish",
+   "title": "Jews of Castile agree on common rules",
+   "startYear": 1432,
+   "endYear": 1432,
+   "dating": "recorded",
+   "place": "Valladolid, Spain",
+   "description": "Abraham Benveniste leads the meeting.",
+   "detail": "The rules covered schools, judges, taxes and dress. Graetz places the meeting in the royal palace at Avila.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "This king gave permission to the no less noble than wealthy rabbi, Abraham Benveniste, to hold a meeting of delegates from various communities in the royal palace of Avila (1432)."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-basel-on-jews",
+   "tradition": "jewish",
+   "title": "The Council of Basel makes rules on Jews",
+   "startYear": 1434,
+   "endYear": 1434,
+   "dating": "recorded",
+   "place": "Basel, Switzerland",
+   "description": "Jews must listen to sermons meant to convert them.",
+   "detail": "The council also asked universities to teach Hebrew and Arabic for the same purpose. It kept older limits on work and dress.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "the council proceeded at its nineteenth sitting (September 7th, 1434), when it resolved to revise the old and devise new restrictions."
+    }
+   ]
+  },
+  {
+   "id": "event:breslau-1453",
+   "tradition": "jewish",
+   "title": "Jews of Breslau are burned",
+   "startYear": 1453,
+   "endYear": 1453,
+   "dating": "recorded",
+   "place": "Breslau",
+   "description": "They are falsely accused of harming communion bread.",
+   "detail": "The friar John of Capistrano led the trial. The other Jews were expelled, and young children were taken from their parents.",
+   "tags": [
+    "death",
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "forty-one convicted Jews were burnt on one day (2d June, 1453)."
+    }
+   ]
+  },
+  {
+   "id": "event:zarfati-letter",
+   "tradition": "jewish",
+   "title": "A letter invites Jews to the Ottoman Empire",
+   "startYear": 1456,
+   "endYear": 1456,
+   "dating": "approximate",
+   "place": "Edirne, Ottoman Empire",
+   "description": "Isaac Zarfati writes to communities in German lands.",
+   "detail": "He said that Jews could live there in peace and practice their faith. Historians disagree about the date of the letter.",
+   "tags": [
+    "cultural & social",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "Zarfati's letter (written in 1456), whose graphic, often somewhat too artificial language does not readily lend itself to translation: \"I have heard of the afflictions, more bitter than death, that have befallen our brethren in Germany--of the tyrannical laws, the compulsory baptisms and the banishments."
+    }
+   ]
+  },
+  {
+   "id": "event:trent-1475",
+   "tradition": "jewish",
+   "title": "A false murder charge in Trent",
+   "startYear": 1475,
+   "endYear": 1475,
+   "dating": "recorded",
+   "place": "Trent, Italy",
+   "description": "Jews are blamed for the death of a boy named Simon.",
+   "detail": "They were tortured, and several were executed. Pope Sixtus IV at first forbade people to honor Simon as a saint.",
+   "tags": [
+    "death",
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "In Holy Week of 1475 a three-year-old child, named Simon, the son of poor Christian parents, was drowned in the Adige, and the corpse was caught in a grating close to the house of a Jew."
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "When Pope Sixtus IV was urged to canonize little Simon he steadfastly refused, and sent a letter to all the towns of Italy, on October 10th, 1475, forbidding Simon of Trent to be honored as a saint until he could investigate the matter"
+    }
+   ]
+  },
+  {
+   "id": "event:abravanel-serves-spain",
+   "tradition": "jewish",
+   "title": "Isaac Abravanel enters the service of Spain",
+   "startYear": 1484,
+   "endYear": 1484,
+   "dating": "recorded",
+   "place": "Spain",
+   "description": "He helps to manage the finances of the crown.",
+   "detail": "He had fled from Portugal the year before. He also wrote long commentaries on the Bible.",
+   "tags": [
+    "political",
+    "economic & trade"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "during his eight years of office (March, 1484-March, 1492)"
+    }
+   ]
+  },
+  {
+   "id": "event:spanish-exiles-in-naples",
+   "tradition": "jewish",
+   "title": "Spanish exiles arrive in Naples",
+   "startYear": 1492,
+   "endYear": 1492,
+   "dating": "recorded",
+   "place": "Naples, Italy",
+   "description": "King Ferrante lets thousands of them land.",
+   "detail": "Many arrived ill, and disease spread in the city. The Abravanel family was among the exiles who settled there.",
+   "tags": [
+    "cultural & social",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "Many thousands of them landed in the Bay of Naples (24th August, 1492), and were kindly received."
+    }
+   ]
+  },
+  {
+   "id": "event:nuremberg-expels-jews",
+   "tradition": "jewish",
+   "title": "Nuremberg expels its Jews",
+   "startYear": 1499,
+   "endYear": 1499,
+   "dating": "recorded",
+   "place": "Nuremberg, Germany",
+   "description": "The emperor had given his permission the year before.",
+   "detail": "The city forbade Jews to settle there again. Many moved to nearby villages and to Frankfurt.",
+   "tags": [
+    "law",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "At last, on March 10th, 1499, the much reduced community left Nuremberg, to which it had returned after the Black Death."
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "He, moreover, granted to Nuremberg the privilege of being forever exempt from receiving Jews within its walls (July 5th, 1498)."
+    }
+   ]
+  },
+  {
+   "id": "event:asher-lammlein",
+   "tradition": "jewish",
+   "title": "Asher Lämmlein predicts the Messiah",
+   "startYear": 1502,
+   "endYear": 1502,
+   "dating": "recorded",
+   "place": "Istria",
+   "description": "He asks Jews to repent and fast.",
+   "detail": "He said that the Messiah would come within six months. He had followers in Italy and Germany.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "A German, Asher Lämmlein (or Lämmlin), appeared in Istria, near Venice, proclaiming himself a forerunner of the Messiah (1502). He announced that if the Jews would show great repentance, mortification, contrition and charity, the Messiah would not fail to come in six months."
+    }
+   ]
+  },
+  {
+   "id": "event:lisbon-1506",
+   "tradition": "jewish",
+   "title": "Converts are killed in Lisbon",
+   "startYear": 1506,
+   "endYear": 1506,
+   "dating": "recorded",
+   "place": "Lisbon, Portugal",
+   "description": "A crowd attacks families who had been forced to leave Judaism.",
+   "detail": "The violence lasted several days. King Manuel punished leaders of the attack and later let converts leave the country.",
+   "tags": [
+    "religious",
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "On a Sunday after Easter (April 19th, 1506), the church was filled with devotional gazers, among them Marranos, who were compelled to attend. A Dominican, in a passionate sermon, charged the people collected in the church to murder the accursed converts, because the king favored them"
+    },
+    {
+     "source": "graetz-1894-4",
+     "text": "Manoel declared by proclamation (March, 1507) that converts were to be treated as Christians, and that they should be permitted to emigrate"
+    }
+   ]
+  },
+  {
+   "id": "event:reuchlin-defends-hebrew-books",
+   "tradition": "jewish",
+   "title": "Johann Reuchlin defends Hebrew books",
+   "startYear": 1511,
+   "endYear": 1511,
+   "dating": "recorded",
+   "place": "Germany",
+   "description": "The Christian scholar opposes a plan to destroy them.",
+   "detail": "A convert named Johannes Pfefferkorn had asked the emperor to take the books. The dispute divided scholars across Germany.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894-4",
+     "text": "At the end of August, or beginning of September, 1511, his controversial pamphlet, entitled \"Augenspiegel\" (or Spectacles, a pair of spectacles being represented on the title-page), which has acquired historical celebrity, made its appearance."
+    }
+   ]
+  }
+ ]
+}
