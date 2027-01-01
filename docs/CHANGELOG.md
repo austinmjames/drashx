@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Shared timelines show a picture
+#695: the link preview of a shared timeline now draws the timeline, with up to four dated events from the first to the last. Maps already draw their places and routes, and projects show their logo. Arabic titles on every share card now read in the right word order; the words were reversed. No migration. Publishing maps and timelines stays off. Open: QA and release.
+
 ### Guide previews can show a picture
 AUS-307: when a guide has its own picture, its link preview shows that picture beside the title, category and DX mark. Guides without one keep the plain card. Pictures go in `public/guide-pictures` and are listed in `lib/guide-pictures.ts` with a description; a test checks their size and shape. No picture is added yet. No migration. Open: pictures, QA and release.
 
