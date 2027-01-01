@@ -9,6 +9,7 @@ One Text size slider controls the visible language, or both when linked; separat
 
 ### Architecture and release metadata reconciliation (#152)
 Correct the shipped-state documentation, preserve published changelog IDs and RSS dates, and distinguish weekly changelog entries, deployment tags and package metadata. Regression checks only; no public release-history change.
+
 ### Import spreadsheet requests use the shared same-site check
 #444: preview, import and undo had their own older copy, which refused real requests when the server sees a different address from the browser. They now use the same check as exports and reading marks. The browser test for importing matches the current buttons and the Past imports list. No migration. Open: QA and release.
 
@@ -93,6 +94,7 @@ Project owners see Invite to project on a public profile. It lists only projects
 
 ### Resolved notifications (#65)
 The filter on Notifications has a Resolved only switch, so settled replies can be found again. Needs `20270101032100_notifications_resolved_filter.sql`; the switch stays hidden without it.
+
 ### A shorter profile editor
 AUS-239 (#574): the profile editor has fewer sections. Language, religion and interests are together under "About you". Everything that decides what others see is now one list in Privacy, "Show on my profile", including religion, bookstore and project titles, which used to be in other sections. Project names to choose from open only when project titles are on. Clearing a religion or tradition also ends its public choice, so one added later stays private until it is shown again; other saved choices do not change. No migration. Open: QA and release.
 
@@ -258,22 +260,31 @@ AUS-322 (#284): the article editor can insert a table, with a heading row, on Fr
 
 ### Settings sections and shorter account lists
 AUS-319 (#573). Each Settings section has its own address, so a reload or shared link opens the same one. Log out stays in place on wide screens. Follower and referral counts are one line each, the referral code field is gone because Copy referral link already gives it, and Legal lists Request account deletion. The loading outline matches the page. No permission, privacy or password change.
+
 ### Project page: fewer repeats
 AUS-320 (#575): Copy link, Share and Make private stand in one row, without the address, which appears only if it could not be copied. The Pending invites card is hidden only when no current or previous invitations or loading errors exist. The link beside Latest update is named Manage announcements, like the section it opens, and that section's row is the same height as Visibility.
+
 ### Lighter timeline page
 AUS-323, #695: the timeline page carries only what a closed card, the filters and the year search need. An event's longer text, sources and verses load when its card opens, with a held place, a message and Try again if that fails; they are kept while the site is open. Words are now looked for on the server, in titles, texts and source names. The page is 97 KB compressed instead of 198 KB with the same 1,022 events, and has room for 2,300. No migration or switch.
+
 ### One search in the header
 AUS-328, #578: the separate Browse books button beside the desktop search is gone, with the book browser it opened there. Library and the chapter picker in the reader lead to the books, and typing a chapter still opens it.
+
 ### Smaller avatar in the desktop sidebar
 AUS-330, #774: the head-only avatar beside Profile in the desktop sidebar is 20px, the size of the icons around it, open and collapsed. The phone bar and every other avatar stay as they were.
+
 ### Checks for import review and credit roles
 AUS-331, #583 and AUS-333, #378: a browser test now holds two finished features in place. After a review, the import page moves to the result, keeps the chosen file and saves nothing. Export credits use one role box that suggests only the roles of that project.
+
 ### Open a finished PDF on a phone
 AUS-332, #435: after Build preview, phones show Open PDF beside Download. It opens the same finished file in a new tab without building again, and disappears when settings change or a new build starts. Tablets and computers keep the preview in the page.
+
 ### One error message, with a way forward
 AUS-326, #432: a form that comes back with an error now shows one message, beside the form, in view and focused, instead of the same words twice. This covers project details, access changes, invitations, new projects and passwords. Expanded commentary shows its error once as well. A failed Undo of an unfollow or unblock and sources that did not load now offer Try again, and a timeline that could not load more says so beside its button.
+
 ### Secondary buttons all come from one place
 AUS-327, #565: the remaining hand-made edit, save, cancel, undo and clear buttons, in settings, project details, translation names, footnotes, book credits, export book choice, Scripture search and the reader, now use the shared button, with the same hover, focus ring and 44px target. The contributor tag and keyboard shortcut keys use the shared tag. A check stops new hand-made ones.
+
 ### A wrong field looks wrong
 AUS-325, #497: a text box with a problem now has a red outline, and its message sits right under it and is read with it. The shared field does this by itself. It is used for notebook names, note passages, edition details and resetting a password.
 
@@ -574,12 +585,16 @@ Branch `claude/map-workspace`, from main. No migration. Slice 1 of #724. On a co
 
 ### Softer text boxes and dropdowns, awaiting review
 Branch `claude/soft-fields`, from main. No migration. Text boxes, dropdowns and their menus now have the same soft shape and 44px height as search, everywhere in the app. Text areas keep space above the first line. Styling only: no field, label or save changed. (#332)
+
 ### No empty Copyright page in exports, awaiting review
 Branch `claude/export-empty-copyright`, from main. No migration. PDF, Word and EPUB leave the Copyright page out when it has no credits or rights to print, as with a Book of Mormon project. Bible exports keep their source credits. (#193, #195)
+
 ### Hebrew and English paragraphs each keep their own side, awaiting review
 Branch `claude/paragraph-direction`, from main. No migration. In articles and commentary, each paragraph, heading and list starts on the right or left by the script most of its letters use, while writing, reading and in PDF, Word and EPUB. Before, the first letter of the whole text decided, and an English note opening with a Hebrew word could turn right-to-left. Saved text is unchanged. (#332)
+
 ### Word search finds words beside punctuation, awaiting review
 Branch `claude/word-search-punctuation`, from main. Migration `20261227060000_word_search_punctuation.sql` rebuilds three indexes, about 10 seconds on a full local copy. Exact spelling now finds the 19,623 Greek New Testament words stored with a comma, full stop or bracket beside them, and the spelling list no longer repeats a word for its punctuation, chant marks or Greek grave. Word search itself stays off until the owner turns it on. (#174, #175)
+
 ### Public page reflow at enlarged text, awaiting review
 Branch `dot/26-public-text-reflow` from main. No migration. On phones with text at 200%, the footer community links, homepage, Library loading placeholders and User Guide now wrap within the viewport without losing actions, links or keyboard access. Real optimized browser regression: five guest routes at 320/390/1280, 100/200% and LTR/RTL; baseline failed 27 assertions, corrected candidate passes all 60 cases. (#26, #332)
 
