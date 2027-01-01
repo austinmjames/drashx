@@ -12,7 +12,7 @@ import {decodeProjectBioVisibility} from "@/lib/project-member-bios";
 import {loadPublicationCredit,loadProjectCreditSettings} from "@/lib/publication-credit-data";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Award, ChevronDown, Eye, Globe, Heart, Link2, LockKeyhole, PenLine, Pencil, Shield, Share2, LibraryBig } from "lucide-react";
+import { Award, ChevronDown, Eye, Globe, Link2, LockKeyhole, PenLine, Shield, Share2, LibraryBig, UserRound } from "lucide-react";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { currentPrivacyPublication } from "@/lib/privacy-publication";
@@ -134,13 +134,23 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
             {privacy&&<input type="hidden" name="profile_privacy_version" value={privacy.version}/>}
             <ProfileVisibilityControl published={d.published} discoverable={d.search_discoverable??false} canDiscover={hasDiscovery}>
             {bioVisibility&&<input type="hidden" name="public_bio_present" value="1"/>}
-            {bioVisibility&&!sectionVisibility&&<div className="grid gap-1"><Switch name="show_bio_public" label="Show bio on my public profile" defaultChecked={bioVisibility.publicVisible}/><p className="text-xs text-fg-secondary">Applies only while your profile is published.</p></div>}
-            {sectionVisibility&&<fieldset className="mt-2 grid min-w-0 gap-0.5 border-t border-border-subtle pt-2">
-              <legend className="text-xs font-semibold text-fg-secondary">Public profile details</legend>
-              <p className="text-xs text-fg-secondary">Follower counts never show who follows you.</p>
-              <input type="hidden" name="profile_section_visibility_present" value="1"/>
-              {sectionVisibility.show_photo_public&&<input type="hidden" name="show_photo_public" value="1"/>}{profileSectionVisibilityFields.filter(([key])=>key!=="show_photo_public").map(([key,title])=><Switch key={key} name={key} label={key==="show_bio_public"?"Show bio on my public profile":title} defaultChecked={sectionVisibility[key]} grouped/>)}
-            </fieldset>}
+            <fieldset className="mt-2 grid min-w-0 gap-0.5 border-t border-border-subtle pt-2">
+              <legend className="text-xs font-semibold text-fg-secondary">Show on my profile</legend>
+              {sectionVisibility?<>
+                <input type="hidden" name="profile_section_visibility_present" value="1"/>
+                {sectionVisibility.show_photo_public&&<input type="hidden" name="show_photo_public" value="1"/>}
+                {profileSectionVisibilityFields.filter(([key])=>key!=="show_photo_public").map(([key,title])=><Switch key={key} name={key} label={title} defaultChecked={sectionVisibility[key]} grouped/>)}
+              </>:bioVisibility&&<Switch name="show_bio_public" label="Bio" defaultChecked={bioVisibility.publicVisible} grouped/>}
+              {bookstoreAvailable&&<Switch name="show_bookstore_public" label="Bookstore" defaultChecked={d.show_bookstore_public===true} grouped/>}
+              <Switch name="show_religion" label="Religion" defaultChecked={!!d.religion&&d.show_religion} grouped/>
+              <Switch name="show_denomination" label="Denomination or tradition" defaultChecked={!!d.denomination&&d.show_denomination} grouped/>
+              <p className="px-2 text-xs text-fg-secondary">Clearing a religion or tradition also turns off its public visibility when you save.</p>
+              {profileProjectList.length>0?<div className="group/projects grid min-w-0"><Switch name="show_projects" label="Project titles" defaultChecked={d.show_projects} grouped/>
+                <fieldset className="hidden min-w-0 px-2 ps-5 group-has-[[role=switch]:checked]/projects:grid"><legend className="text-xs text-fg-secondary">Choose up to six. Only titles are shown.</legend>
+                  {profileProjectList.map(project=><label key={project.id} className={check}><input className="shrink-0" type="checkbox" name="project" value={project.id} defaultChecked={d.project_titles.includes(project.title)}/><span className="min-w-0 wrap-anywhere">{project.title}</span></label>)}
+                </fieldset></div>:d.show_projects&&<input type="hidden" name="show_projects" value="1"/>}
+              <p className="px-2 text-xs text-fg-secondary">Follower counts never show who follows you.</p>
+            </fieldset>
             {portfolio?.enabled&&<fieldset className="mt-2 grid min-w-0 gap-0.5 border-t border-border-subtle pt-2">
               <legend className="text-xs font-semibold text-fg-secondary">Public counts</legend>
               <p className="text-xs text-fg-secondary">Published work only. Private writing is never counted.</p>
@@ -159,6 +169,27 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
 
             </div>
           </details>
+          <details name="profile-panel" data-panel="about" className={`${section} group`}>
+            <summary className={summary}><UserRound aria-hidden="true" className="size-4 shrink-0" /> About you <SectionArrow /></summary>
+            <div className="grid min-w-0 gap-3 border-t border-border-subtle px-3 py-3 sm:grid-cols-2 sm:px-4">
+              <ProfileLanguageField initial={d.primary_language}/>
+              <TraditionFields religion={d.religion} denomination={d.denomination}/>
+              <fieldset className="grid min-w-0 gap-x-3 sm:col-span-full sm:grid-cols-2">
+                <legend className="text-sm font-medium">Areas of interest</legend>
+                {profileInterests.map(([key,name])=><label key={key} className={check}><input className="shrink-0" type="checkbox" name="interest" value={key} defaultChecked={d.interests.includes(key)}/>{name}</label>)}
+              </fieldset>
+              {d.image_data && <label className={check}><input type="checkbox" name="remove_image"/> Remove previously saved photo</label>}
+            </div>
+          </details>
+          <details name="profile-panel" data-panel="websites" className={`${section} group`}>
+            <summary className={summary}><Link2 aria-hidden="true" className="size-4 shrink-0" /> Websites <SectionArrow /></summary>
+            <div className="grid min-w-0 gap-3 border-t border-border-subtle px-3 py-3 sm:grid-cols-2 sm:px-4">
+              <label className={label}>Author website<input name="author_url" type="url" placeholder="https://" className={field} defaultValue={d.author_url} maxLength={300}/></label>
+              <label className={label}>Organization name<input name="organization_name" className={field} defaultValue={d.organization_name} maxLength={120}/></label>
+              <label className={label}>Organization website<input name="organization_url" type="url" placeholder="https://" className={field} defaultValue={d.organization_url} maxLength={300}/></label>
+              {bookstoreAvailable&&<><input type="hidden" name="bookstore_visibility_present" value="1"/><label className={label}>Bookstore<input name="bookstore_url" type="url" placeholder="https://" className={field} defaultValue={d.bookstore_url??""} maxLength={300}/></label></>}
+            </div>
+          </details>
           {!!badges?.length&&<details name="profile-panel" data-panel="badges" className={`${section} group`}>
             <summary className={summary}><Award aria-hidden="true" className="size-4 shrink-0" /> Badges <SectionArrow/></summary>
             <fieldset className="grid min-w-0 gap-0.5 border-t border-border-subtle p-3 sm:px-4">
@@ -171,41 +202,6 @@ async function ProfileDraftPage({searchParams}: {searchParams:Promise<{error?:st
             <summary className={summary}><PenLine aria-hidden="true" className="size-4 shrink-0" /> Contributions <SectionArrow/></summary>
             <div className="grid min-w-0 gap-2 border-t border-border-subtle p-3 sm:px-4"><PrivateContributionTotals value={totals}/><p className="text-xs text-fg-secondary">Only you can see these totals.</p></div>
           </details>}
-          <details name="profile-panel" id="profile-more" data-panel="details" className={`${section} group`}>
-            <summary className={summary}><Pencil aria-hidden="true" className="size-4 shrink-0" /> More profile details <SectionArrow /></summary>
-            <div className="grid min-w-0 gap-3 border-t border-border-subtle px-3 py-3 sm:grid-cols-2 sm:px-4">
-              <ProfileLanguageField initial={d.primary_language}/>
-              {d.image_data && <label className={check}><input type="checkbox" name="remove_image"/> Remove previously saved photo</label>}
-            </div>
-          </details>
-          <details name="profile-panel" data-panel="websites" className={`${section} group`}>
-            <summary className={summary}><Link2 aria-hidden="true" className="size-4 shrink-0" /> Websites <SectionArrow /></summary>
-            <div className="grid min-w-0 gap-3 border-t border-border-subtle px-3 py-3 sm:grid-cols-2 sm:px-4">
-              <label className={label}>Author website<input name="author_url" type="url" placeholder="https://" className={field} defaultValue={d.author_url} maxLength={300}/></label>
-              <label className={label}>Organization name<input name="organization_name" className={field} defaultValue={d.organization_name} maxLength={120}/></label>
-              <label className={label}>Organization website<input name="organization_url" type="url" placeholder="https://" className={field} defaultValue={d.organization_url} maxLength={300}/></label>
-              {bookstoreAvailable&&<><input type="hidden" name="bookstore_visibility_present" value="1"/><label className={label}>Bookstore<input name="bookstore_url" type="url" placeholder="https://" className={field} defaultValue={d.bookstore_url??""} maxLength={300}/></label><Switch name="show_bookstore_public" label="Show bookstore on my public profile" defaultChecked={d.show_bookstore_public===true} grouped/></>}
-            </div>
-          </details>
-          <details name="profile-panel" data-panel="visibility" className={`${section} group`}>
-            <summary className={summary}><Shield aria-hidden="true" className="size-4 shrink-0" /> Religion and project visibility <SectionArrow /></summary>
-            <div className="grid min-w-0 gap-3 border-t border-border-subtle px-3 py-3 sm:px-4">
-              <TraditionFields religion={d.religion} denomination={d.denomination} showReligion={d.show_religion} showDenomination={d.show_denomination}/>
-              <fieldset className="grid min-w-0 border-t border-border-subtle pt-2">
-                <legend className="pe-2 text-sm font-medium">Project titles</legend>
-                <label className={check}><input type="checkbox" name="show_projects" defaultChecked={d.show_projects}/> Show selected project titles when published</label>
-                {(projects.data??[]).length > 0 && <><p className="text-sm text-fg-secondary-elevated">Up to six projects you own. Only titles are shown.</p>
-                  {(projects.data??[]).map(p=><label key={p.id} className={check}><input className="shrink-0" type="checkbox" name="project" value={p.id} defaultChecked={d.project_titles.includes(p.title)}/><span className="wrap-anywhere">{p.title}</span></label>)}</>}
-              </fieldset>
-            </div>
-          </details>
-          <details name="profile-panel" className={`${section} group`}>
-            <summary className={summary}><Heart aria-hidden="true" className="size-4 shrink-0" /> Areas of interest <SectionArrow /></summary>
-            <fieldset className="grid min-w-0 gap-x-3 border-t border-border-subtle px-3 py-2 sm:grid-cols-2 sm:px-4">
-              <legend className="sr-only">Areas of interest</legend>
-              {profileInterests.map(([key,name])=><label key={key} className={check}><input className="shrink-0" type="checkbox" name="interest" value={key} defaultChecked={d.interests.includes(key)}/>{name}</label>)}
-            </fieldset>
-          </details>
           </div>
       </ProfileForm>}
     </main>;

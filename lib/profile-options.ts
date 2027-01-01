@@ -34,6 +34,11 @@ export function profileTradition(religionOption:string,religionOther:string,deno
   return {religion,denomination};
 }
 
+/** Clearing a religion also ends its public choice, so one added later stays private until it is shown again. */
+export function profileTraditionVisibility(form:FormData,tradition:{religion:string;denomination:string}|null){
+  return {show_religion:!!tradition?.religion&&form.has("show_religion"),show_denomination:!!tradition?.denomination&&form.has("show_denomination")};
+}
+
 // A checked-in English label catalog is intentionally invariant between Node
 // and Chromium: different ICU builds can omit ISO names, causing hydration
 // mismatch in select options and different client/server eligibility.
