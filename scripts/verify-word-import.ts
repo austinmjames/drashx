@@ -67,6 +67,22 @@ async function main() {
   assert.deepEqual([boxed.types, boxed.tables], [["heading", "paragraph", "paragraph"], []], "a box is its text, and an empty table is nothing");
   const inner = await read(tbl(row(`<w:tc>${tbl(row(cell("x") + cell("y")))}${p("")}</w:tc>` + cell("z"))));
   assert.deepEqual(inner.tables, [[["x\ny", "z"]]], "a table in a cell becomes its paragraphs");
+  // Nothing deleted with tracked changes comes back from a table inside a table, or from a note.
+  const gone = (text: string) => row(cell(text) + cell("PRIVATE"), '<w:del w:id="7"/>'), cut = (text: string) => cell(text, '<w:cellDel w:id="8"/>');
+  const nested = tbl(gone("PRIVATE"), row(cell("kept") + cut("PRIVATE")));
+  for (const [name, parts, tables] of [
+    ["two cells", tbl(row(`<w:tc>${nested}${p(r("visible"))}</w:tc>` + cell("other"))), [[["kept\nvisible", "other"]]]],
+    ["a box", tbl(row(`<w:tc>${nested}${p(r("visible"))}</w:tc>`)), []],
+    ["a box in a box", tbl(row(`<w:tc>${tbl(gone("PRIVATE"), row(`<w:tc>${nested}</w:tc>`))}</w:tc>` + cell("other"))), [[["kept", "other"]]]],
+    ["a one-cell table in a cell", tbl(row(`<w:tc>${tbl(row(cell("PRIVATE"), "<w:del/>"))}${p(r("visible"))}</w:tc>` + cell("other"))), [[["visible", "other"]]]],
+    ["a deleted row with a note", tbl(row(`<w:tc>${tbl(row(`<w:tc>${p(r("PRIVATE") + ref(1))}</w:tc>`, "<w:del/>"))}</w:tc>` + cell("other"))), [[["", "other"]]]],
+  ] as [string, string, string[][][]][]) {
+    const found = await read(parts, p(r("after")));
+    assert(!JSON.stringify(found.article.document).includes("PRIVATE"), name); assert.deepEqual(found.tables, tables, name);
+    assert.equal(found.article.footnotes, 0, name); assert.deepEqual(found.notes, ["Tracked changes were accepted."], name);
+  }
+  const noted = await open(file(p(r("text") + '<w:r><w:endnoteReference w:id="5"/></w:r>'), [{ path: "word/endnotes.xml", data: `<w:endnotes ${ns}><w:endnote w:id="5">${tbl(row(`<w:tc>${nested}${p(r("seen"))}</w:tc>`))}</w:endnote></w:endnotes>` }]));
+  const ending = JSON.stringify(noted.blocks); assert(ending.includes("seen") && ending.includes("kept") && !ending.includes("PRIVATE"), ending); assert.deepEqual(noted.notes, ["Tracked changes were accepted."]);
   const nine = Array.from({ length: 9 }, (_, i) => cell(String(i))).join("");
   const wide = await read(tbl(row(nine)));
   assert.deepEqual([wide.types.length, wide.notes], [9, ["1 table has more than 8 columns and became plain paragraphs, one for each cell paragraph."]]);
