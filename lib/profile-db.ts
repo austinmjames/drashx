@@ -1,11 +1,11 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { parseReligion, type ProfileDetails } from "@/lib/profile";
-import { readerPrefsFromStored, type ReaderPrefs } from "@/lib/reader-prefs";
+import { accountReaderPrefs, type AccountReaderPrefs } from "@/lib/reader-prefs";
 
 export type LoadedProfile = {
   ok: true;
   profile: ProfileDetails;
-  readerPrefs: ReaderPrefs | null;
+  readerPrefs: AccountReaderPrefs | null;
 };
 
 /** A failed read (including a missing table) must not block the rest of the site. */
@@ -40,6 +40,6 @@ export async function loadOwnProfile(supabase: SupabaseClient, userId: string): 
       religion: parseReligion(row.religion),
       detailsPromptedAt: row.details_prompted_at,
     },
-    readerPrefs: readerPrefsFromStored(row.reader_prefs),
+    readerPrefs: accountReaderPrefs(row.reader_prefs),
   };
 }

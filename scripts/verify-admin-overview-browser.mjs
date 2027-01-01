@@ -81,10 +81,12 @@ try{
   await page.getByLabel("Exact username",{exact:true}).fill("no-such-fixture-account");
   await page.getByRole("button",{name:"Mark internal",exact:true}).click();
   await page.getByRole("alert").filter({hasText:"Nobody has that exact username."}).waitFor();
+  assert(await page.getByLabel("Exact username",{exact:true}).evaluate(el=>document.activeElement===el),"focus stays in the username field after an error");
   assert.equal((await db.query("select count(*)::int n from private.admin_internal_accounts")).rows[0].n,0);
   await page.getByLabel("Exact username",{exact:true}).fill(adminHandle);
   await page.getByRole("button",{name:"Mark internal",exact:true}).click();
   await page.getByRole("button",{name:`Include @${adminHandle} in reports`}).waitFor();
+  assert(await page.getByLabel("Exact username",{exact:true}).evaluate(el=>document.activeElement===el),"focus stays in the username field after marking");
   await page.getByRole("link",{name:"Exclude internal/test",exact:true}).click();
   await page.waitForURL(u=>u.searchParams.get("cohort")==="external");
   await page.getByText(/Excludes 1 marked internal\/test account/).waitFor();
@@ -117,6 +119,7 @@ try{
   await page.getByRole("link",{name:"7 days",exact:true}).click();await page.waitForURL(u=>u.searchParams.get("period")==="7");await page.getByRole("link",{name:"7 days",exact:true}).waitFor();
   await page.getByText("View daily counts",{exact:true}).click();const daily=page.getByRole("table",{name:"Daily registrations and email confirmations (UTC)"});
   await daily.waitFor();assert.equal(await daily.locator("tbody tr").count(),7);
+  assert((await page.getByRole("region",{name:"Daily counts"}).boundingBox()).height<=385,"daily counts scroll inside their own area");
   assert.equal(await daily.getByRole("rowheader",{name:past,exact:true}).count(),1);
   await page.getByText("Custom date range",{exact:true}).click();await page.getByLabel("From",{exact:true}).fill(yesterday);await page.getByLabel("To",{exact:true}).fill(yesterday);
   await page.getByRole("button",{name:"Apply",exact:true}).click();await page.waitForURL(u=>u.searchParams.get("from")===yesterday&&u.searchParams.get("to")===yesterday);
@@ -154,7 +157,9 @@ try{
   };
   await reportAction("Close report","Closing report…",true);
   assert.equal((await db.query("select closed_at from private.message_reports where id=$1",[report])).rows[0].closed_at,null);
+  assert(await page.getByRole("button",{name:"Close report",exact:true}).evaluate(el=>document.activeElement===el),"focus stays on the button after a failure");
   await reportAction("Close report","Closing report…");
+  assert(await page.getByRole("heading",{name:"Message reports",exact:true}).evaluate(el=>document.activeElement===el),"focus moves to the list heading");
   await page.getByText("No open reports.",{exact:true}).waitFor();
   assert.equal((await db.query("select closed_by from private.message_reports where id=$1",[report])).rows[0].closed_by,admin);
   await page.getByRole("link",{name:"Closed",exact:true}).click();

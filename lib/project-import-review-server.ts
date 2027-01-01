@@ -47,7 +47,7 @@ export async function readLimitedCsv(request:Request):Promise<Uint8Array|null>{
  if(!total)return null;
  const data=new Uint8Array(total);let offset=0;for(const part of parts){data.set(part,offset);offset+=part.byteLength;}return data;
 }
-export async function buildImportReview(db:SupabaseClient,project:{id:number;title:string},actorId:string,bytes:Uint8Array,kind:ProjectImportKind,numbering:VerseNumbering):Promise<{review:ImportReview;commitRows:unknown[];fileHash:string}|{error:string}>{
+export async function buildImportReview(db:SupabaseClient,project:{id:number;title:string},actorId:string,bytes:Uint8Array,kind:ProjectImportKind,numbering:VerseNumbering,replaceLines:ReadonlySet<number>=new Set()):Promise<{review:ImportReview;commitRows:unknown[];fileHash:string}|{error:string}>{
  const chapters=requestedImportChapters(bytes,kind,numbering);
  if(chapters.length>1600)return {error:"Split this file into smaller sets of chapters and retry."};
  const {data:rawCatalog,error:catalogError}=await db.rpc("project_import_catalog",{p_project:project.id,p_kind:kind,p_chapters:chapters});
@@ -64,12 +64,14 @@ export async function buildImportReview(db:SupabaseClient,project:{id:number;tit
  }
  const plan=planProjectImport(preview,snapshot,row=>createHash("sha256").update(projectImportFingerprint(row),"utf8").digest("hex"));
  const byLine=new Map(plan.rows.map(row=>[row.line,row]));
- const commitRows=preview.rows.filter(row=>byLine.get(row.line)?.selected).map(row=>({verse_id:row.verse.id,source_id:row.sourceId,body:row.body,...(row.kind==="commentary"?{title:row.title,style:row.style,end_id:row.end?.id??null,sort_order:row.sortOrder}:{})}));
+ const rowsFor=(chosen:ReadonlySet<number>)=>preview.rows.filter(row=>byLine.get(row.line)?.selected||chosen.has(row.line)).map(row=>({verse_id:row.verse.id,source_id:row.sourceId,body:row.body,...(row.kind==="commentary"?{title:row.title,style:row.style,end_id:row.end?.id??null,sort_order:row.sortOrder}:{}),...(chosen.has(row.line)?{replaces:byLine.get(row.line)!.revision}:{})}));
+ // Each one must still be this person's own edit, at the version they compared.
+ for(const line of replaceLines)if(!byLine.get(line)?.replacementAvailable)return {error:"The file or project changed. Review it again before importing. No new writing was changed."};
  const fileHash=createHash("sha256").update(bytes).digest("hex");
- const applyDigest=createHash("sha256").update(JSON.stringify([project.id,actorId,kind,numbering,fileHash,plan.rows,commitRows])).digest("hex");
+ const applyDigest=createHash("sha256").update(JSON.stringify([project.id,actorId,kind,numbering,fileHash,plan.rows,rowsFor(new Set())])).digest("hex");
  const capability=await db.rpc("project_import_commit_available",{p_project:project.id,p_kind:kind});
 
- return {commitRows,fileHash,review:{kind,numbering,projectTitle:project.title,applyDigest,commitAvailable:process.env.DRASHX_PROJECT_IMPORT_COMMIT_ENABLED==="1"&&capability.data===true,totalRows:preview.totalRows,ready:plan.ready,needsReview:plan.needsReview,invalid:plan.invalid,errors:preview.errors,
+ return {commitRows:rowsFor(replaceLines),fileHash,review:{kind,numbering,projectTitle:project.title,applyDigest,commitAvailable:process.env.DRASHX_PROJECT_IMPORT_COMMIT_ENABLED==="1"&&capability.data===true,totalRows:preview.totalRows,ready:plan.ready,needsReview:plan.needsReview,invalid:plan.invalid,errors:preview.errors,
   rows:preview.rows.map(row=>{const p=byLine.get(row.line)!;return {line:row.line,book:row.verse.book,source:row.sourceReference??importReviewReference(row),canonical:importReviewReference(row),title:row.kind==="commentary"?row.title:"",body:row.body,kind:row.kind,status:p.status,replacementAvailable:p.replacementAvailable,...(p.previousText!==undefined?{previousText:p.previousText}:{})};})
  }};
 }

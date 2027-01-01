@@ -43,8 +43,8 @@ function GrowthChart({series}:{series:GrowthPoint[]}){
     </div>
     <div/><div className="flex justify-between gap-2 text-xs text-fg-secondary" aria-hidden="true"><span>{dayLabel(series[0].day)}</span>{series.length>2&&<span>{dayLabel(series[Math.floor(series.length/2)].day)}</span>}<span>{dayLabel(series.at(-1)!.day)}</span></div>
   </div>
-  <details className="min-w-0"><DisclosureSummary>View daily counts</DisclosureSummary><div className="overflow-x-auto">
-   <table className="w-full text-start text-sm"><caption className="sr-only">Daily registrations and email confirmations (UTC)</caption><thead className="text-fg-secondary"><tr><th scope="col" className="py-2 text-start">Date</th><th scope="col" className="px-2 text-end">Registered</th><th scope="col" className="px-2 text-end">Confirmed</th></tr></thead>
+  <details className="min-w-0"><DisclosureSummary>View daily counts</DisclosureSummary><div role="region" aria-label="Daily counts" tabIndex={0} className="max-h-96 overflow-auto focus-visible:outline-2 focus-visible:outline-focus-ring">
+   <table className="w-full text-start text-sm"><caption className="sr-only">Daily registrations and email confirmations (UTC)</caption><thead className="sticky top-0 bg-canvas text-fg-secondary"><tr><th scope="col" className="py-2 text-start">Date</th><th scope="col" className="px-2 text-end">Registered</th><th scope="col" className="px-2 text-end">Confirmed</th></tr></thead>
    <tbody>{series.map(p=><tr key={p.day} className="border-t border-border-subtle"><th scope="row" className="py-2 text-start font-normal">{p.day}</th><td className="px-2 text-end tabular-nums">{fmt(p.registered)}</td><td className="px-2 text-end tabular-nums">{fmt(p.confirmed)}</td></tr>)}</tbody></table></div></details>
  </div>;
 }
@@ -61,8 +61,8 @@ export function AdminOverviewPanel({range,data,analytics,excludeInternal,account
 
  return <section aria-label="Admin overview" className="grid min-w-0 gap-5">
   <div className="grid gap-2">
-   <nav className={`${segmentTrackClass} grid grid-cols-4 w-full max-w-md`} aria-label="Date range presets">{[7,30,90,365].map(days=><Link key={days} prefetch={false} href={`/admin?period=${days}${cohortSuffix}`} aria-label={days===365?"1 year":`${days} days`} aria-current={range.preset===days&&!range.invalid?"page":undefined}
-    className={`${segmentClass} px-1 sm:px-3`}>{days===365?"1y":`${days}d`}</Link>)}</nav>
+   <nav className={`${segmentTrackClass} grid grid-cols-4 w-full max-w-md`} aria-label="Date range presets">{[7,30,90,365].map(days=><Link key={days} prefetch={false} href={`/admin?period=${days}${cohortSuffix}`} aria-current={range.preset===days&&!range.invalid?"page":undefined}
+    className={`${segmentClass} max-sm:px-1`}>{days===365?"1 year":`${days} days`}</Link>)}</nav>
    <p className="text-xs text-fg-secondary">{range.from} – {range.to} (UTC, inclusive)</p>
    <details open={range.preset===null||range.invalid?true:undefined} className="min-w-0">
     <DisclosureSummary>Custom date range</DisclosureSummary>
@@ -77,8 +77,8 @@ export function AdminOverviewPanel({range,data,analytics,excludeInternal,account
    {range.invalid&&<StatusNotice tone="warning">Choose a valid date range of up to 366 days. The default range is shown.</StatusNotice>}
   </div>
   <nav aria-label="Reporting cohort" className={`${segmentTrackClass} grid grid-cols-2 max-w-md`}>
-   <Link prefetch={false} href={`/admin?${rangeQuery}`} aria-current={!excludeInternal?"page":undefined} className={`${segmentClass} px-2 text-center`}>All accounts</Link>
-   <Link prefetch={false} href={`/admin?${rangeQuery}&cohort=external`} aria-current={excludeInternal?"page":undefined} className={`${segmentClass} px-2 text-center`}>Exclude internal/test</Link>
+   <Link prefetch={false} href={`/admin?${rangeQuery}`} aria-current={!excludeInternal?"page":undefined} className={`${segmentClass} max-sm:px-1`}>All accounts</Link>
+   <Link prefetch={false} href={`/admin?${rangeQuery}&cohort=external`} aria-current={excludeInternal?"page":undefined} className={`${segmentClass} max-sm:px-1`}>Exclude internal/test</Link>
   </nav>
   <InternalAccounts accounts={accounts}/>
   {!data?<StatusNotice tone="error" retry>Overview could not be loaded.</StatusNotice>:<>

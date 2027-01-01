@@ -648,6 +648,7 @@ if(railStreamFixture){
   const p=await c.newPage();p.setDefaultTimeout(15000);await p.goto(base+"/browse");
   const title=p.getByRole("heading",{name:"Books",exact:true}),action=p.getByRole("link",{name:"Works by section",exact:true});
   await title.waitFor();await action.waitFor();assert.equal(await action.count(),1);assert.equal(await action.getAttribute("href"),"/read/sections");
+  assert.equal((await action.innerText()).trim(),width<640?"Sections":"Works by section","the link shows words, not only an icon");
   const t=await title.boundingBox(),a=await action.boundingBox();assert(t&&a&&a.width>=44&&a.height>=44);
   assert(t.height<=36,"Browse title retains one line");assert(Math.abs(t.y+t.height/2-a.y-a.height/2)<=2,"Secondary link stays on the title row");
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));

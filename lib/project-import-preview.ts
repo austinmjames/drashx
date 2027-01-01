@@ -57,13 +57,20 @@ export function planProjectImport(preview: ImportPreview, snapshot: ImportSnapsh
   for(const row of preview.rows) {
     const base = {line:row.line,verseId:row.verse.id,kind:row.kind,selected:false,replacementAvailable:false};
     const fingerprint = fingerprintFor(row);
+    const ownConflict = (target: ImportRow): PlannedImport | null => {
+      const saved = existingTranslations.get(target.verse.id);
+      return saved?.edited && saved.updatedBy === snapshot.actorId && !saved.hasFootnotes && saved.body !== target.body
+        ? {...base,status:"translation_conflict",replacementAvailable:Boolean(saved.revision),previousText:saved.body,revision:saved.revision} : null;
+    };
     let plan: PlannedImport;
     // Any validation error requires an explicit corrected/selected batch. Never silently auto-select surviving rows.
     if (invalidSnapshot || preview.errors.length) plan = {...base,status:"invalid_batch"};
     else if (row.sourceId && repeatedIds.has(row.sourceId)) plan = {...base,status:"source_conflict"};
     else if (row.sourceId && bySource.has(row.sourceId)) {
-      const prior=bySource.get(row.sourceId)!;
-      plan={...base,status:prior.verseId===row.verse.id&&prior.kind===row.kind&&prior.fingerprint===fingerprint?"duplicate":"source_conflict"};
+      const prior=bySource.get(row.sourceId)!,sameVerse=prior.verseId===row.verse.id&&prior.kind===row.kind;
+      // A corrected file keeps its source IDs: the author's own edit for that verse can still be replaced after review.
+      const own=sameVerse&&row.kind==="translation"&&prior.fingerprint!==fingerprint?ownConflict(row):null;
+      plan=own??{...base,status:sameVerse&&prior.fingerprint===fingerprint?"duplicate":"source_conflict"};
     } else if (fingerprints.has(fingerprint)) plan = {...base,status:"duplicate"};
     else if (row.kind === "commentary") {
       const key = JSON.stringify([row.verse.id,row.end?.id??null,row.title,row.body,row.style]);
@@ -76,7 +83,7 @@ export function planProjectImport(preview: ImportPreview, snapshot: ImportSnapsh
       const prior=existingTranslations.get(row.verse.id);
       if(prior?.body===row.body) plan={...base,status:"duplicate"};
       else if(prior?.hasFootnotes || prior?.edited&&prior.updatedBy!==snapshot.actorId) plan={...base,status:"protected_translation"};
-      else if(prior?.edited) plan={...base,status:"translation_conflict",replacementAvailable:Boolean(prior.revision),previousText:prior.body,revision:prior.revision};
+      else if(prior?.edited) plan=ownConflict(row)!;
       else if(prior) plan={...base,status:"protected_translation"};
       else plan={...base,status:"create_translation",selected:true};
     }
