@@ -1,0 +1,2950 @@
+{
+ "sources": {
+  "schaff-6": {
+   "title": "History of the Christian Church, Volume VI",
+   "author": "David S. Schaff",
+   "year": 1910,
+   "url": "https://www.ccel.org/ccel/schaff/hcc6",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  }
+ },
+ "events": [
+  {
+   "id": "event:clericis-laicos",
+   "tradition": "christian",
+   "title": "Boniface VIII forbids kings to tax the clergy",
+   "startYear": 1296,
+   "endYear": 1296,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "France and England resist his letter.",
+   "detail": "French clergy had complained to Rome about royal taxes. The pope’s letter said rulers had no power over priests or church property.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "They carried their complaints to Rome, and Boniface justified their contention in the bull Clericis laicos, 1296."
+    },
+    {
+     "source": "schaff-6",
+     "text": "Jurisdiction over the persons of the priesthood and the goods of the Church in no wise belongs to the temporal power."
+    }
+   ]
+  },
+  {
+   "id": "event:colonna-crusade",
+   "tradition": "christian",
+   "title": "Boniface VIII calls a crusade against the Colonna family",
+   "startYear": 1297,
+   "endYear": 1297,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Two cardinals of the family have opposed him.",
+   "detail": "The cardinals appealed to a general council. The family’s strongholds fell one after another.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In 1297 Boniface deprived the Colonna of their dignity, excommunicated them, and proclaimed a crusade against them."
+    },
+    {
+     "source": "schaff-6",
+     "text": "Their strongholds fell one after another."
+    }
+   ]
+  },
+  {
+   "id": "event:segarelli-burned",
+   "tradition": "christian",
+   "title": "Gerard Segarelli is burned",
+   "startYear": 1300,
+   "endYear": 1300,
+   "dating": "recorded",
+   "place": "Parma, Italy",
+   "description": "His followers had lived in poverty outside the church’s orders.",
+   "detail": "Segarelli was a workman from Parma. His pupil Dolcino of Novara was burned some years later.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Villani called two men Fraticelli, a mechanic of Parma, Segarelli and his pupil Dolcino of Novara, both of whom were burnt, Segarelli in 1300 and Dolcino some time later."
+    }
+   ]
+  },
+  {
+   "id": "event:papal-letter-burned-in-paris",
+   "tradition": "christian",
+   "title": "A false papal letter is burned in Paris",
+   "startYear": 1302,
+   "endYear": 1302,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "It makes the pope’s claims over France sound harsher than they were.",
+   "detail": "The forgery is thought to be the work of the king’s chief adviser. It was spread in place of the real letter while Philip IV and Boniface VIII were quarrelling.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "To make the matter worse, a false copy of Boniface's bull was circulated in France known as Deum time,--Fear God,--which made the statements of papal prerogative still more exasperating."
+    },
+    {
+     "source": "schaff-6",
+     "text": "This supposititious document, which is supposed to have been forged by Pierre Flotte, the king's chief councillor, was thrown into the flames Feb. 11, 1302."
+    }
+   ]
+  },
+  {
+   "id": "event:attack-at-anagni",
+   "tradition": "christian",
+   "title": "Pope Boniface VIII is seized at Anagni",
+   "startYear": 1303,
+   "endYear": 1303,
+   "dating": "recorded",
+   "place": "Anagni, Italy",
+   "description": "He is freed after three days and dies a month later.",
+   "detail": "Sciarra Colonna and the French king’s agent Nogaret led the attack. People of the town drove them out and rescued the pope.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The pope and his nephews were held in confinement for three days, the captors being undecided whether to carry Boniface away to Lyons, set him at liberty, or put him to death."
+    },
+    {
+     "source": "schaff-6",
+     "text": "The adherents of the Gaetani family rallied their forces and, combining together, they rescued Boniface and drove out the conspirators."
+    },
+    {
+     "source": "schaff-6",
+     "text": "A month later, Oct. 11, 1303, his earthly career closed."
+    }
+   ]
+  },
+  {
+   "id": "event:statute-of-carlisle",
+   "tradition": "christian",
+   "title": "England stops church money from leaving the country",
+   "startYear": 1307,
+   "endYear": 1307,
+   "dating": "recorded",
+   "place": "Carlisle, England",
+   "description": "The Statute of Carlisle bars foreign visitors from taking it away.",
+   "detail": "The law covered foreigners sent to inspect religious houses. It also barred payments that orders abroad demanded from houses in England.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "forbade aliens, appointed to visit religious houses in England, taking moneys with them out of the land and also the payment of tallages and impositions laid upon religious establishments from abroad."
+    },
+    {
+     "source": "schaff-6",
+     "text": "This old bone of contention was taken up early in the 14th century in the statute of Carlyle, 1307,"
+    }
+   ]
+  },
+  {
+   "id": "event:templars-arrested",
+   "tradition": "christian",
+   "title": "Philip IV arrests the Templars of France",
+   "startYear": 1307,
+   "endYear": 1307,
+   "dating": "recorded",
+   "place": "France",
+   "description": "All are seized in a single night.",
+   "detail": "The grand master Jacques de Molay was among them. Many confessed under torture and later took their words back.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "When Clement hesitated, he proceeded to violence, and on the night of Oct. 13, 1307, he had all the members of the order in France arrested and thrown into prison, including Jacques de Molay, the grand-master."
+    },
+    {
+     "source": "schaff-6",
+     "text": "Many confessions once made by the victims were afterwards recalled at the stake."
+    }
+   ]
+  },
+  {
+   "id": "event:templars-burned-in-paris",
+   "tradition": "christian",
+   "title": "Fifty-four Templars are burned in Paris",
+   "startYear": 1310,
+   "endYear": 1310,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "Many had denied the charges against the order.",
+   "detail": "Others died under torture or in prison. A church council in Spain found in the order’s favor the same year.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In Paris 36 died under torture, 54 suffered there at one burning, May 10, 1310, and 8 days later 4 more."
+    },
+    {
+     "source": "schaff-6",
+     "text": "In Spain and Portugal, no evidence was forthcoming of guilt and the synod of Tarragona, 1310, and other synods favored their innocence."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-vienne-opens",
+   "tradition": "christian",
+   "title": "The Council of Vienne opens",
+   "startYear": 1311,
+   "endYear": 1311,
+   "dating": "recorded",
+   "place": "Vienne, France",
+   "description": "Its business is the Templars, the Holy Land and church reform.",
+   "detail": "Pope Clement V opened the council with an address on Psalm 111. The council also condemned the Beguines and Beghards.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The Council of Vienne, the fifteenth in the list of the oecumenical councils, met Oct. 16, 1311,"
+    },
+    {
+     "source": "schaff-6",
+     "text": "Clement opened it with an address on Psalm 111:1, 2, and designated three subjects for its consideration, the case of the order of the Templars, the relief of the Holy Land and Church reform."
+    }
+   ]
+  },
+  {
+   "id": "event:jacques-de-molay-burned",
+   "tradition": "christian",
+   "title": "Jacques de Molay is burned",
+   "startYear": 1314,
+   "endYear": 1314,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "The last master of the Templars had taken back his confession.",
+   "detail": "Led out to hear a life sentence, he said the charges were false and that torture had forced his words. The king had him burned that night.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Molay then stood forth and declared that the charges against the order were false, and that he had confessed to them under the strain of torture and instructions from the king."
+    },
+    {
+     "source": "schaff-6",
+     "text": "But the king's vengeance knew no bounds, and that night, March 11, 1314, the prisoners were burned."
+    }
+   ]
+  },
+  {
+   "id": "event:john-xxii-elected",
+   "tradition": "christian",
+   "title": "John XXII becomes pope",
+   "startYear": 1316,
+   "endYear": 1316,
+   "dating": "recorded",
+   "place": "Lyon, France",
+   "description": "The office had been empty for 27 months.",
+   "detail": "He was 72 when the cardinals chose him. Dante had written to ask them for an Italian pope.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The cardinals met at Carpentras and then at Lyons, and after an interregnum of twenty seven months elected John XXII., 1316-1334, to the papal throne."
+    },
+    {
+     "source": "schaff-6",
+     "text": "Dante had written to the conclave begging that it elect an Italian pope, but the French influence was irresistible."
+    }
+   ]
+  },
+  {
+   "id": "event:spiritual-franciscans-condemned",
+   "tradition": "christian",
+   "title": "John XXII acts against the Spiritual Franciscans",
+   "startYear": 1317,
+   "endYear": 1317,
+   "dating": "recorded",
+   "place": "Avignon",
+   "description": "They held that friars must own nothing at all.",
+   "detail": "A few weeks later the pope condemned a list of their errors and closed their convents. They answered that even a pope could not change the Rule of Francis.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In the decretal Quorumdam exegit, and in the bull Sancta romana et universalis ecclesia, Dec. 30, 1317, John took a positive position against the Spirituals."
+    },
+    {
+     "source": "schaff-6",
+     "text": "A few weeks later, he condemned a formal list of their errors and abolished all the convents under Spiritual management."
+    }
+   ]
+  },
+  {
+   "id": "event:beghard-walter-burned",
+   "tradition": "christian",
+   "title": "The Beghard leader Walter is burned at Cologne",
+   "startYear": 1322,
+   "endYear": 1322,
+   "dating": "approximate",
+   "place": "Cologne",
+   "description": "More Beghards are put to death along the Rhine in 1325.",
+   "detail": "Beghards were laymen who lived a religious life outside the orders. The archbishop of Cologne treated them as heretics.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In 1322, Walter, a Beghard leader, was burnt, and in 1325 a number of Beghards died in the flames along the Rhine."
+    }
+   ]
+  },
+  {
+   "id": "event:poverty-of-christ-ruling",
+   "tradition": "christian",
+   "title": "John XXII rules on the poverty of Christ",
+   "startYear": 1323,
+   "endYear": 1323,
+   "dating": "recorded",
+   "place": "Avignon",
+   "description": "He calls it heresy to say that Christ and the apostles owned nothing.",
+   "detail": "Michael of Cesena and William of Ockham defended that view. The pope pointed to the gifts of the Magi and the purse Judas carried.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In the bull Cum inter nonnullos, 1323, and other bulls, John declared it heresy to hold that Christ and the Apostles held no possessions."
+    },
+    {
+     "source": "schaff-6",
+     "text": "John, opposing this view, gave as arguments the gifts of the Magi, that Christ possessed clothes and bought food, the purse of Judas, and Paul's labor for a living."
+    }
+   ]
+  },
+  {
+   "id": "event:sachsenhausen-appeal",
+   "tradition": "christian",
+   "title": "Lewis of Bavaria appeals against the pope",
+   "startYear": 1324,
+   "endYear": 1324,
+   "dating": "recorded",
+   "place": "Frankfurt",
+   "description": "He charges John XXII with heresy and asks for a general council.",
+   "detail": "The pope had refused to accept Lewis as king of Germany. The appeal was written in a chapel of the Teutonic Order at Sachsenhausen.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In 1324 Lewis issued a second appeal, written in the chapel of the Teutonic Order in Sachsenhausen, which again renewed the demand for a general council and repeated the charge of heresy against the pope."
+    }
+   ]
+  },
+  {
+   "id": "event:marsilius-condemned",
+   "tradition": "christian",
+   "title": "The Defender of the Peace is condemned",
+   "startYear": 1327,
+   "endYear": 1327,
+   "dating": "recorded",
+   "place": "Avignon",
+   "description": "Marsilius of Padua had written that an emperor may depose a pope.",
+   "detail": "He also wrote that Christ appointed no vicar and that church ranks were not original. A later pope counted 240 errors in the book.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In condemning the work, John XXII., 1327, pronounced as contrary \"to apostolic truth and all law\" its statements that Christ paid the stater to the Roman government as a matter of obligation, that Christ did not appoint a vicar, that an emperor has the right to depose a pope, and that the orders of the hierarchy are not of primitive origin."
+    }
+   ]
+  },
+  {
+   "id": "event:ockham-flees-avignon",
+   "tradition": "christian",
+   "title": "William of Ockham flees from Avignon",
+   "startYear": 1328,
+   "endYear": 1328,
+   "dating": "recorded",
+   "place": "Pisa, Italy",
+   "description": "He joins Lewis of Bavaria with two other Franciscans.",
+   "detail": "They had been held in prison over the question of Christ’s poverty. All three were deposed from their offices.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The three Spiritual leaders, Cesena, Ockam, and Bonagratia were seized and held in prison until 1328, when they escaped and fled to Lewis the Bavarian at Pisa."
+    }
+   ]
+  },
+  {
+   "id": "event:nicholas-v-antipope-submits",
+   "tradition": "christian",
+   "title": "A rival pope gives way to John XXII",
+   "startYear": 1330,
+   "endYear": 1330,
+   "dating": "recorded",
+   "place": "Avignon",
+   "description": "He appears with a cord around his neck.",
+   "detail": "Peter of Corbara had taken the name Nicholas V with the help of Lewis of Bavaria. Lewis left Italy the same year.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In 1330 Lewis withdrew from Italy altogether, while Nicolas, with a cord around his neck, submitted to John."
+    }
+   ]
+  },
+  {
+   "id": "event:john-xxii-on-the-blessed-dead",
+   "tradition": "christian",
+   "title": "John XXII causes a dispute about the dead",
+   "startYear": 1331,
+   "endYear": 1331,
+   "dating": "recorded",
+   "place": "Avignon",
+   "description": "He preaches that the blessed do not see God until the resurrection.",
+   "detail": "Theologians called by the king of France disagreed. The pope later said he took back anything that went against the church’s teaching.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In a sermon on All Souls', 1331, he announced that the blessed dead do not see God until the general resurrection."
+    },
+    {
+     "source": "schaff-6",
+     "text": "John then made a public announcement, which was communicated to the king and queen of France, that he had not intended to say anything in conflict with the Fathers and the orthodox Church and, if he had done so, he retracted his utterances."
+    }
+   ]
+  },
+  {
+   "id": "event:benedictus-deus",
+   "tradition": "christian",
+   "title": "Benedict XII settles what the blessed dead see",
+   "startYear": 1336,
+   "endYear": 1336,
+   "dating": "recorded",
+   "place": "Avignon",
+   "description": "His letter says that they see God before the resurrection.",
+   "detail": "It includes those who need no further cleansing after death. It ended the dispute that the sermons of John XXII had begun.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The question was authoritatively settled by Benedict XII. in the bull Benedictus deus, 1336, which declared that the blessed dead--saints, the Apostles, virgins, martyrs, confessors who need no purgatorial cleansing--are, after death and before the resurrection of their bodies at the general judgment, with Christ and the angels, and that they behold the divine essence with naked vision."
+    }
+   ]
+  },
+  {
+   "id": "event:declaration-of-rense",
+   "tradition": "christian",
+   "title": "German princes say the pope need not approve their king",
+   "startYear": 1338,
+   "endYear": 1338,
+   "dating": "recorded",
+   "place": "Rhens, Germany",
+   "description": "Election by the princes is enough.",
+   "detail": "The declaration was made at Rense, near Mainz. An assembly at Frankfurt confirmed it.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Princes of Germany, making the rights of the empire their own, adopted the famous constitution of Rense,--a locality near Mainz, which was confirmed at the Diet of Frankfurt, 1338."
+    },
+    {
+     "source": "schaff-6",
+     "text": "It repudiated the pope's extravagant temporal claims, and declared that the election of an emperor by the electors was final, and did not require papal approval."
+    }
+   ]
+  },
+  {
+   "id": "event:petrarch-crowned",
+   "tradition": "christian",
+   "title": "Petrarch is crowned as a poet in Rome",
+   "startYear": 1341,
+   "endYear": 1341,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "The University of Paris had offered him the same honor.",
+   "detail": "King Robert of Naples and Sicily supported him. Petrarch counted it the proudest moment of his life.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "He took it from the latter, and was crowned on the Capitoline Hill at Rome, April 8, 1341, Robert, king of Sicily, being present on the occasion."
+    },
+    {
+     "source": "schaff-6",
+     "text": "This he regarded as the proudest moment of his life, the excelling glory of his career."
+    }
+   ]
+  },
+  {
+   "id": "event:prague-archbishopric",
+   "tradition": "christian",
+   "title": "Prague gets its own archbishop",
+   "startYear": 1344,
+   "endYear": 1344,
+   "dating": "recorded",
+   "place": "Prague",
+   "description": "The University of Prague follows a few years later.",
+   "detail": "Both came in the time of Charles IV, king of Bohemia and emperor. Prague soon became a center of learning.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In 1344, the archbishopric of Prag was created, and the year 1347 witnessed an event of far more than local importance in the founding of the University of Prag."
+    }
+   ]
+  },
+  {
+   "id": "event:cola-di-rienzo-tribune",
+   "tradition": "christian",
+   "title": "Cola di Rienzo takes power in Rome",
+   "startYear": 1347,
+   "endYear": 1347,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He calls himself tribune and speaks of a free Italy.",
+   "detail": "The popes were living in Avignon at the time. His success lasted seven months.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "They invested him on the Capitol with the signiory of the city, 1347."
+    },
+    {
+     "source": "schaff-6",
+     "text": "Cola assumed the democratic title of tribune."
+    }
+   ]
+  },
+  {
+   "id": "event:avignon-bought-by-the-pope",
+   "tradition": "christian",
+   "title": "Clement VI buys Avignon",
+   "startYear": 1348,
+   "endYear": 1348,
+   "dating": "recorded",
+   "place": "Avignon",
+   "description": "The city stays with the popes until the French Revolution.",
+   "detail": "The seller was the ruler of Naples. The popes already owned land nearby.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "It was purchased by Clement VI., 1348, from Naples for 80, 000 gold florins, and remained papal territory until the French Revolution."
+    }
+   ]
+  },
+  {
+   "id": "event:bradwardine-mocked-at-avignon",
+   "tradition": "christian",
+   "title": "Thomas Bradwardine is made archbishop of Canterbury",
+   "startYear": 1349,
+   "endYear": 1349,
+   "dating": "recorded",
+   "place": "Avignon",
+   "description": "A clown mocks his appointment at the pope’s table.",
+   "detail": "The joke was about how freely the king of England could choose his bishops. Bradwardine was a mathematician and a writer on grace.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "At Avignon, whither he went to receive consecration to the see of Canterbury, 1349, he had a strange experience."
+    },
+    {
+     "source": "schaff-6",
+     "text": "During the banquet given by Clement VI. the doors were thrown open and a clown entered, seated on a jackass, and humbly petitioned the pontiff to be made archbishop of Canterbury."
+    }
+   ]
+  },
+  {
+   "id": "event:flagellants-banned",
+   "tradition": "christian",
+   "title": "Clement VI bans the flagellants",
+   "startYear": 1349,
+   "endYear": 1349,
+   "dating": "recorded",
+   "place": "Avignon",
+   "description": "He also condemns the murder of Jews over the plague.",
+   "detail": "A preacher had set out thirteen of the marchers’ beliefs and acts for him. His letter told bishops across Europe to stop them.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "A harder blow was struck by the head of Christendom, Clement VI., who fulminated his sweeping bull Oct. 20, 1349."
+    },
+    {
+     "source": "schaff-6",
+     "text": "The bull was sent to the archbishops of England, France, Poland, Germany and Sweden, and it called upon them to invoke, if necessary, the secular arm to put down the new rebellion against the ordinances of the Church."
+    }
+   ]
+  },
+  {
+   "id": "event:jubilee-of-1350",
+   "tradition": "christian",
+   "title": "Pilgrims fill Rome after the plague",
+   "startYear": 1350,
+   "endYear": 1350,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "The city keeps its second Holy Year.",
+   "detail": "Petrarch was among the visitors. He wrote of a city in ruins.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In spite of the plague, and perhaps in gratitude for its cessation, the Jubilee Year of 1350, like the Jubilee under Boniface at the opening of the century, brought thousands of pilgrims to Rome."
+    },
+    {
+     "source": "schaff-6",
+     "text": "If they left scenes of desolation in the cities and villages from which they came, they found a spectacle of desolation and ruin in the Eternal City which Petrarch, visiting the same year, said was enough to move a heart of stone."
+    }
+   ]
+  },
+  {
+   "id": "event:statute-of-1353-praemunire",
+   "tradition": "christian",
+   "title": "England limits appeals to courts abroad",
+   "startYear": 1353,
+   "endYear": 1353,
+   "dating": "recorded",
+   "place": "Westminster, England",
+   "description": "The law is aimed at the pope’s power over church posts.",
+   "detail": "No case against an English patron could go before a foreign court. The popes largely ignored the law.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The act of 1353 sought more effectually to clip the pope's power by forbidding the carrying of any suit against an English patron before a foreign tribunal."
+    }
+   ]
+  },
+  {
+   "id": "event:cola-di-rienzo-killed",
+   "tradition": "christian",
+   "title": "Cola di Rienzo is killed in Rome",
+   "startYear": 1354,
+   "endYear": 1354,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He had returned to office only months before.",
+   "detail": "The pope had freed him from prison and sent him back to bring order. He died when the people rose against him.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Cola was appointed senator, but only a few months afterwards was put to death in a popular uprising, Oct. 8, 1354."
+    }
+   ]
+  },
+  {
+   "id": "event:charles-iv-crowned",
+   "tradition": "christian",
+   "title": "Charles IV is crowned emperor in Rome",
+   "startYear": 1355,
+   "endYear": 1355,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "A cardinal crowns him, as the pope is in Avignon.",
+   "detail": "Cardinal Albornoz governed Rome for the pope. Petrarch had welcomed Charles to Italy but was disappointed.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In 1355, Albernoz, as administrator of Rome, placed the crown of the empire on the head of Charles IV."
+    }
+   ]
+  },
+  {
+   "id": "event:golden-bull",
+   "tradition": "christian",
+   "title": "The Golden Bull sets how emperors are chosen",
+   "startYear": 1356,
+   "endYear": 1356,
+   "dating": "recorded",
+   "place": "Germany",
+   "description": "Seven princes will elect, three of them archbishops.",
+   "detail": "A majority of the seven was enough. The document does not mention the pope.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "It was he also who, in 1356, issued the celebrated Golden Bull, which laid down the rules for the election of the emperor."
+    },
+    {
+     "source": "schaff-6",
+     "text": "The pope is not mentioned in the document."
+    }
+   ]
+  },
+  {
+   "id": "event:urban-v-returns-to-rome",
+   "tradition": "christian",
+   "title": "Urban V leaves Avignon for Rome",
+   "startYear": 1367,
+   "endYear": 1367,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He is back in Avignon three years later.",
+   "detail": "The French king and the cardinals had opposed the move. A fleet of sixty ships took the pope to Italy.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Urban started for the home of his spiritual ancestors in April, 1367."
+    },
+    {
+     "source": "schaff-6",
+     "text": "He turned his face back towards Avignon, where he arrived \"at the hour of vespers,\" Sept. 27, 1370."
+    }
+   ]
+  },
+  {
+   "id": "event:john-v-visits-rome",
+   "tradition": "christian",
+   "title": "A Byzantine emperor accepts the pope in Rome",
+   "startYear": 1369,
+   "endYear": 1369,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Constantinople does not follow him.",
+   "detail": "John V gave up the split between the churches in his own name. His act was badly received at home.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In 1369, the emperor John visited Rome and abjured the schism, but his action met with unfavorable response in Constantinople."
+    }
+   ]
+  },
+  {
+   "id": "event:wycliffe-at-bruges",
+   "tradition": "christian",
+   "title": "John Wycliffe is sent to talks at Bruges",
+   "startYear": 1374,
+   "endYear": 1374,
+   "dating": "recorded",
+   "place": "Bruges, Belgium",
+   "description": "He meets the pope’s agents about church posts in England.",
+   "detail": "He was second on the list of the king’s envoys. After his return he began to speak out for reform.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In the summer of 1374, Wyclif went to Bruges as a member of the commission appointed by the king to negotiate peace with France and to treat with the pope's agents on the filling of ecclesiastical appointments in England."
+    }
+   ]
+  },
+  {
+   "id": "event:catherine-nurses-the-sick",
+   "tradition": "christian",
+   "title": "Catherine of Siena cares for plague victims",
+   "startYear": 1374,
+   "endYear": 1374,
+   "dating": "recorded",
+   "place": "Siena, Italy",
+   "description": "She works among the sick day and night.",
+   "detail": "Followers later credited her with healings. She became known well beyond her own city.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "During the plague of 1374, she was indefatigable by day and night, healed those of whom the physicians despaired,"
+    }
+   ]
+  },
+  {
+   "id": "event:revolt-of-the-papal-cities",
+   "tradition": "christian",
+   "title": "Cities rebel against the pope’s rule in Italy",
+   "startYear": 1375,
+   "endYear": 1375,
+   "dating": "recorded",
+   "place": "Perugia, Italy",
+   "description": "Florence supports the revolt under a flag marked “Liberty.”",
+   "detail": "Eighty cities joined a league against the pope’s political power. The pope answered by punishing Florence and sending hired soldiers.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "On the other hand, Perugia, Narni, Viterbo, and Ferrara, in 1375, raised the banner of rebellion until revolt threatened to spread over the whole of the papal patrimony."
+    },
+    {
+     "source": "schaff-6",
+     "text": "A league of 80 cities was formed to abolish the pope's secular power."
+    }
+   ]
+  },
+  {
+   "id": "event:catherine-at-avignon",
+   "tradition": "christian",
+   "title": "Catherine of Siena meets the pope at Avignon",
+   "startYear": 1376,
+   "endYear": 1376,
+   "dating": "recorded",
+   "place": "Avignon",
+   "description": "She urges him to return to Rome.",
+   "detail": "Florence had sent her to seek peace with Gregory XI. That failed, but she strengthened his plan to leave France.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In 1376, Catherine saw Gregory face to face in Avignon, whither she went as a commissioner from Florence to arrange a peace between the city and the pope."
+    }
+   ]
+  },
+  {
+   "id": "event:paris-asks-for-a-council",
+   "tradition": "christian",
+   "title": "The University of Paris asks for a council",
+   "startYear": 1381,
+   "endYear": 1381,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "It wants to end the split between two popes.",
+   "detail": "The duke of Anjou jailed the university’s speaker. The university was told to be silent.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "As early as 1381, the University of Paris appealed to the king of France to insist upon the calling of a general council as the way to terminate the schism."
+    },
+    {
+     "source": "schaff-6",
+     "text": "But the duke of Anjou had the spokesman of the university, Jean Ronce, imprisoned, and the university was commanded to keep silence on the subject."
+    }
+   ]
+  },
+  {
+   "id": "event:anne-of-bohemia-marries",
+   "tradition": "christian",
+   "title": "Anne of Bohemia marries Richard II",
+   "startYear": 1382,
+   "endYear": 1382,
+   "dating": "recorded",
+   "place": "England",
+   "description": "The marriage helps carry Wycliffe’s ideas to Prague.",
+   "detail": "She owned Bibles in Latin, Czech and German. Students moved between Prague and Oxford.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Close communication between England and Bohemia had been established with the marriage of the Bohemian king Wenzel's sister, Anne of Luxemburg, to Richard II., 1382."
+    },
+    {
+     "source": "schaff-6",
+     "text": "She was a princess of cultivated tastes, and had in her possession copies of the Scriptures in Latin, Czech and German."
+    }
+   ]
+  },
+  {
+   "id": "event:fra-michele-burned",
+   "tradition": "christian",
+   "title": "Fra Michele da Calci is burned in Florence",
+   "startYear": 1389,
+   "endYear": 1389,
+   "dating": "recorded",
+   "place": "Florence",
+   "description": "He belonged to the Fraticelli, who held to strict poverty.",
+   "detail": "He had been successful in winning followers. The church had long pursued the group as heretics.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "in 1389 Fra Michaele Berti de Calci, who had been successful in making converts, met the same fate at Florence."
+    }
+   ]
+  },
+  {
+   "id": "event:jubilee-of-1390",
+   "tradition": "christian",
+   "title": "Rome keeps a Holy Year during the split",
+   "startYear": 1390,
+   "endYear": 1390,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Pilgrims come from the lands that accept the Roman pope.",
+   "detail": "They included Germany, Hungary, Poland and England. Pope Boniface IX also sold indulgences through agents abroad.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In 1390, the Jubilee Year which Urban VI. had appointed attracted streams of pilgrims to Rome from Germany, Hungary, Bohemia, Poland, and England and other lands,"
+    }
+   ]
+  },
+  {
+   "id": "event:bethlehem-chapel-founded",
+   "tradition": "christian",
+   "title": "Bethlehem Chapel is founded in Prague",
+   "startYear": 1391,
+   "endYear": 1391,
+   "dating": "recorded",
+   "place": "Prague",
+   "description": "Its preacher must speak in Czech.",
+   "detail": "Two wealthy laymen paid for it. Jan Hus made it famous as its preacher.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "This church, usually known as the Bethlehem church, was founded in 1391 by two wealthy laymen, with the stipulation that the incumbent should preach every Sunday and on festival days in Czech."
+    }
+   ]
+  },
+  {
+   "id": "event:three-ways-to-end-the-schism",
+   "tradition": "christian",
+   "title": "The University of Paris offers three ways to end the split",
+   "startYear": 1394,
+   "endYear": 1394,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "Both popes resign, a panel decides, or a council does.",
+   "detail": "The three ways shaped the debate that followed. A council finally ended the split at Constance.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "No act in the whole history of this famous literary institution has given it wider fame than this proposal, coupled with the activity it displayed to bring the schism to a close."
+    },
+    {
+     "source": "schaff-6",
+     "text": "In 1394, the University of Paris proposed three methods of healing the schism"
+    }
+   ]
+  },
+  {
+   "id": "event:france-leaves-benedict-xiii",
+   "tradition": "christian",
+   "title": "France stops obeying the pope at Avignon",
+   "startYear": 1398,
+   "endYear": 1398,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "Benedict XIII is besieged in his own palace.",
+   "detail": "A council of French bishops made the choice. France returned to him in 1403.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "a third council, meeting in Paris, 1398, and consisting of 11 archbishops and 60 bishops, all theretofore supporters of the Avignon pope, decided upon the so-called subtraction of obedience from Benedict."
+    },
+    {
+     "source": "schaff-6",
+     "text": "He was forsaken by his cardinals and besieged by French troops in his palace and wounded."
+    }
+   ]
+  },
+  {
+   "id": "event:bianchi-march",
+   "tradition": "christian",
+   "title": "Marchers in white call for peace in Italy",
+   "startYear": 1399,
+   "endYear": 1399,
+   "dating": "recorded",
+   "place": "Genoa, Italy",
+   "description": "They wear robes marked with a red cross and whip themselves.",
+   "detail": "The movement passed through Genoa, Modena, Rome and other cities. One account traced it to a peasant’s vision in southern France.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The next outbreak of Flagellant zeal, which occurred in 1399, was confined for the most part to Italy."
+    },
+    {
+     "source": "schaff-6",
+     "text": "The Flagellants, who were distinguished by mantles with a red cross, appeared in Genoa, Piacenza, Modena, Rome and other Italian cities."
+    }
+   ]
+  },
+  {
+   "id": "event:sawtre-burned",
+   "tradition": "christian",
+   "title": "William Sawtre is burned in London",
+   "startYear": 1401,
+   "endYear": 1401,
+   "dating": "recorded",
+   "place": "London",
+   "description": "He is the first Lollard put to death for his beliefs.",
+   "detail": "He was a poor priest who had taken back his views and then returned to them. He denied that Christ’s body was physically present in the bread.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The first martyr, the poor chaplain of St. Osythe, William Sawtré, died March 2, 1401, before the statute for burning heretics was passed."
+    }
+   ]
+  },
+  {
+   "id": "event:prague-condemns-wycliffe",
+   "tradition": "christian",
+   "title": "The University of Prague condemns 45 teachings of Wycliffe",
+   "startYear": 1403,
+   "endYear": 1403,
+   "dating": "recorded",
+   "place": "Prague",
+   "description": "No one there may preach or teach them.",
+   "detail": "Twenty-four came from a list made in London in 1382. A Prague master added twenty-one more.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Protests, made by the clergy against their spread, took definite form in 1403, when the university authorities condemned the 24 articles placed under the ban by the London council of 1382."
+    },
+    {
+     "source": "schaff-6",
+     "text": "The decision forbade the preaching and teaching of these 45 articles."
+    }
+   ]
+  },
+  {
+   "id": "event:oxford-restricts-the-english-bible",
+   "tradition": "christian",
+   "title": "English Bibles need a bishop’s approval",
+   "startYear": 1408,
+   "endYear": 1408,
+   "dating": "approximate",
+   "place": "Oxford",
+   "description": "A church meeting forbids new translations without it.",
+   "detail": "The rule named the version from Wycliffe’s time. Breaking it could mean being shut out of the church.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "an Oxford synod, of 1408, passed the ominous act, that upon pain of greater excommunication, no man, by his own authority, should translate into English or any other tongue, until such translation were approved by the bishop, or, if necessary, by the provincial council."
+    }
+   ]
+  },
+  {
+   "id": "event:germans-leave-prague",
+   "tradition": "christian",
+   "title": "German scholars leave the University of Prague",
+   "startYear": 1409,
+   "endYear": 1409,
+   "dating": "recorded",
+   "place": "Prague",
+   "description": "The king has given Czechs three votes and the others one.",
+   "detail": "Many went to Leipzig and founded a university there. Jan Hus became the first rector under the new rules.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The year following, 1409, occurred the emigration from the university of the three nations, the Bavarians, Saxons and Poles, the Czechs alone being left."
+    },
+    {
+     "source": "schaff-6",
+     "text": "The bitter feeling of the Bohemians had expressed itself in the demand for three votes, while the other nations were to be restricted to one each."
+    }
+   ]
+  },
+  {
+   "id": "event:image-of-the-world",
+   "tradition": "christian",
+   "title": "Pierre d’Ailly writes The Picture of the World",
+   "startYear": 1410,
+   "endYear": 1410,
+   "dating": "recorded",
+   "place": "Cambrai, France",
+   "description": "Christopher Columbus later marks up his own copy.",
+   "detail": "The book placed Asia not far to the west of Europe. The copy with his notes is kept in Seville.",
+   "tags": [
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "His work on geography, The Picture of the World,--imago mundi,--written 1410, was a favorite book with Columbus."
+    },
+    {
+     "source": "schaff-6",
+     "text": "A printed copy of it containing marginal notes in the navigator's own hand is preserved in the biblioteca Colombina, Seville."
+    }
+   ]
+  },
+  {
+   "id": "event:hus-writes-on-the-church",
+   "tradition": "christian",
+   "title": "Jan Hus writes On the Church",
+   "startYear": 1413,
+   "endYear": 1413,
+   "dating": "recorded",
+   "place": "Bohemia",
+   "description": "He is living in exile from Prague.",
+   "detail": "It was read aloud in Bethlehem Chapel in July. Cardinal d’Ailly said it attacked the pope’s authority with countless arguments.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The chief product of this period of exile was Huss' work on the Church, De ecclesia, the most noted of all his writings. It was written in view of the national synod held in 1413, and was sent to Prag and read in the Bethlehem chapel, July 8."
+    }
+   ]
+  },
+  {
+   "id": "event:john-xxiii-deposed",
+   "tradition": "christian",
+   "title": "The Council of Constance removes John XXIII",
+   "startYear": 1415,
+   "endYear": 1415,
+   "dating": "recorded",
+   "place": "Constance",
+   "description": "He had fled the council in secret.",
+   "detail": "The council had found him guilty of selling church offices and other wrongs. He was held in German castles until he paid to be freed.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "When John received the notice of his deposition, which was pronounced May 29, 1415, he removed the papal cross from his room and declared he regretted ever having been elected pope."
+    },
+    {
+     "source": "schaff-6",
+     "text": "From Heidelberg the count Palatine transferred him to Mannheim, and finally released him on the payment of 30,000 gulden."
+    }
+   ]
+  },
+  {
+   "id": "event:gregory-xii-resigns",
+   "tradition": "christian",
+   "title": "Gregory XII resigns as pope",
+   "startYear": 1415,
+   "endYear": 1415,
+   "dating": "recorded",
+   "place": "Constance",
+   "description": "His letter of resignation is read to the council.",
+   "detail": "He had promised to go if his two rivals were removed. He died two years later near Ancona.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The resignation was announced at the fourteenth session, July 4, 1415, by Charles Malatesta and John of Ragusa, representing the Roman pontiff."
+    },
+    {
+     "source": "schaff-6",
+     "text": "He died at Recanati, near Ancona, Oct. 18, 1417."
+    }
+   ]
+  },
+  {
+   "id": "event:council-on-killing-tyrants",
+   "tradition": "christian",
+   "title": "The council rules on killing tyrants",
+   "startYear": 1415,
+   "endYear": 1415,
+   "dating": "recorded",
+   "place": "Constance",
+   "description": "It rejects the claim that any subject may do so.",
+   "detail": "A Paris teacher had defended the murder of the duke of Orleans. The council condemned the idea without naming him.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "passed a compromise measure condemning the doctrine that a tyrant, in the absence of a judicial sentence, may and ought to be put to death by any subject whatever, even by the use of treacherous means,"
+    },
+    {
+     "source": "schaff-6",
+     "text": "The case was now transferred to the council, which at its fifteenth session, July 6, 1415,"
+    }
+   ]
+  },
+  {
+   "id": "event:bohemian-nobles-protest",
+   "tradition": "christian",
+   "title": "Bohemian nobles protest the death of Hus",
+   "startYear": 1415,
+   "endYear": 1415,
+   "dating": "recorded",
+   "place": "Prague",
+   "description": "The letter to the council carries 452 names.",
+   "detail": "They called him a righteous man who had preached the gospel honestly. They formed a league to protect free preaching on their lands.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The high regard in which Huss was held found splendid expression at the Bohemian diet, Sept. 2, 1415, when 452 nobles signed an indignant remonstrance to the council for its treatment of their \"most beloved brother,\" whom they pronounced to be a righteous and catholic man, known in Bohemia for many years by his exemplary life and honest preaching of the law of the Gospel."
+    }
+   ]
+  },
+  {
+   "id": "event:benedict-xiii-deposed",
+   "tradition": "christian",
+   "title": "The council removes Benedict XIII",
+   "startYear": 1417,
+   "endYear": 1417,
+   "dating": "recorded",
+   "place": "Constance",
+   "description": "He never accepts it and lives on in a castle in Spain.",
+   "detail": "Trumpeters announced the decision in the streets. Benedict still called himself pope when he died at Peñiscola.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "At the thirty-seventh session, 1417, he was deposed."
+    },
+    {
+     "source": "schaff-6",
+     "text": "By Sigismund's command the decision was announced on the streets of Constance by trumpeters."
+    }
+   ]
+  },
+  {
+   "id": "event:brethren-cleared-at-constance",
+   "tradition": "christian",
+   "title": "The Brethren of the Common Life are cleared",
+   "startYear": 1418,
+   "endYear": 1418,
+   "dating": "recorded",
+   "place": "Constance",
+   "description": "A friar had brought 25 charges against them.",
+   "detail": "He said the highest religious life was possible only in an approved order. A commission rejected this, and he had to take it back.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "There were, however, detractors, such as Grabon, a Saxon Dominican who presented, in the last days of the Council of Constance, 1418, no less than twenty-five charges against them."
+    },
+    {
+     "source": "schaff-6",
+     "text": "A commission appointed by Martin V., to which Gerson and D'Ailly belonged, reported adversely, and Grabon was obliged to retract."
+    }
+   ]
+  },
+  {
+   "id": "event:martin-v-envoy-to-constantinople",
+   "tradition": "christian",
+   "title": "Martin V sends an envoy to Constantinople",
+   "startYear": 1422,
+   "endYear": 1422,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "He carries nine points for uniting the churches.",
+   "detail": "Greek envoys had come to the Council of Constance in 1418. Union was not agreed until 1439.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "in 1422, Martin V. despatched the Franciscan, Anthony Massanus, to the Bosphorus,"
+    }
+   ]
+  },
+  {
+   "id": "event:aurispa-brings-greek-books",
+   "tradition": "christian",
+   "title": "Greek books reach Italy from Constantinople",
+   "startYear": 1423,
+   "endYear": 1423,
+   "dating": "recorded",
+   "place": "Italy",
+   "description": "Giovanni Aurispa brings back 238 volumes.",
+   "detail": "They included Plato, Sophocles and Plutarch. He had gone there as a young man to study Greek.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In 1423, he returned from Constantinople with 238 volumes, including Sophocles, Aeschylus, Plato, Xenophon, Plutarch, Lucian."
+    }
+   ]
+  },
+  {
+   "id": "event:bernardino-bonfire-in-rome",
+   "tradition": "christian",
+   "title": "Romans burn games and finery after sermons",
+   "startYear": 1424,
+   "endYear": 1424,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Bernardino of Siena has urged them to change their lives.",
+   "detail": "People brought the items to the Capitol. He carried a banner with the letters IHS, a sign for the name of Jesus.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In 1424 he was in Rome and, as Infessura the Roman diarist reports,"
+    },
+    {
+     "source": "schaff-6",
+     "text": "so influenced the people that they brought their games and articles of adornment to the Capitol and made a bonfire of them."
+    }
+   ]
+  },
+  {
+   "id": "event:zizka-dies",
+   "tradition": "christian",
+   "title": "Death of Jan Žižka",
+   "startYear": 1424,
+   "endYear": 1424,
+   "dating": "recorded",
+   "place": "Bohemia",
+   "description": "The Hussite general is never replaced as a commander.",
+   "detail": "Crusading armies had been beaten back again and again. His strictest followers then called themselves the Orphans.",
+   "tags": [
+    "religious",
+    "death",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In 1424 the Hussites lost their bravest military leader, John Zizka, but in 1427, under his successor, Procopius Rasa, called the Great, the most influential priest of Prag, they took the offensive and invaded Germany."
+    },
+    {
+     "source": "schaff-6",
+     "text": "After his death, the stricter wing of the Taborites received the name of the Orphans."
+    }
+   ]
+  },
+  {
+   "id": "event:scottish-law-against-lollards",
+   "tradition": "christian",
+   "title": "Scotland orders a search for Lollards",
+   "startYear": 1425,
+   "endYear": 1425,
+   "dating": "recorded",
+   "place": "Scotland",
+   "description": "Parliament gives the task to the bishops.",
+   "detail": "Lollards followed the ideas of John Wycliffe. Teachers at St. Andrews had to swear to oppose them.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The Scotch parliament of 1425 enjoined bishops to make search for heretics and Lollards,"
+    }
+   ]
+  },
+  {
+   "id": "event:lincoln-college-founded",
+   "tradition": "christian",
+   "title": "Lincoln College is founded at Oxford",
+   "startYear": 1427,
+   "endYear": 1427,
+   "dating": "recorded",
+   "place": "Oxford",
+   "description": "Its founder wants to train priests against heresy.",
+   "detail": "Richard Flemmyng, bishop of Lincoln, set it up. John Wesley was later a fellow there.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The menace was considered so great that, in 1427, Richard Flemmyng, bishop of Lincoln, founded Lincoln College, Oxford, to counteract heresy."
+    },
+    {
+     "source": "schaff-6",
+     "text": "It was of this college that John Wesley was a fellow, the man who made a great breach in the Church in England."
+    }
+   ]
+  },
+  {
+   "id": "event:hussites-win-at-taus",
+   "tradition": "christian",
+   "title": "A crusade against the Hussites collapses at Taus",
+   "startYear": 1431,
+   "endYear": 1431,
+   "dating": "recorded",
+   "place": "Domažlice, Bohemia",
+   "description": "The church then invites the Hussites to talk.",
+   "detail": "Cardinal Cesarini led the defeated army. The Council of Basel promised safe travel to the Bohemian envoys.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "After the disastrous rout of the Catholic army, led by Cardinal Cesarini at Tauss, Aug. 14, 1431, the history of the Bohemian movement passed into a third stage, marked by the negotiations begun by the Council of Basel"
+    },
+    {
+     "source": "schaff-6",
+     "text": "On Oct. 15, 1431, the council invited the Bohemians to a conference and promised delegates safe-conduct."
+    }
+   ]
+  },
+  {
+   "id": "event:hussites-at-basel",
+   "tradition": "christian",
+   "title": "Hussite envoys are heard at Basel",
+   "startYear": 1433,
+   "endYear": 1433,
+   "dating": "recorded",
+   "place": "Basel",
+   "description": "They debate as guests and not as people on trial.",
+   "detail": "Three hundred delegates came. They praised Wycliffe and Hus in front of the council and would not be called heretics.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "On their arrival, Jan. 4, 1433, the Bohemians were assigned to four public taverns, and a large supply of wine and provisions placed at their disposal."
+    },
+    {
+     "source": "schaff-6",
+     "text": "On the floor of the council, the Bohemians coupled praise with the names of Wyclif and Huss, and would tolerate no references to themselves as heretics."
+    }
+   ]
+  },
+  {
+   "id": "event:cusa-on-catholic-unity",
+   "tradition": "christian",
+   "title": "Nicholas of Cusa writes on the unity of the church",
+   "startYear": 1433,
+   "endYear": 1433,
+   "dating": "recorded",
+   "place": "Basel",
+   "description": "He says a council may remove a pope.",
+   "detail": "The pope’s authority, he wrote, comes from the consent of the church. He later changed sides and supported the pope.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "His work on Catholic Unity,--De concordantia catholica,--embodying his views on this question and dedicated to the council 1433,"
+    },
+    {
+     "source": "schaff-6",
+     "text": "The pope derives his authority from the consent of the Church, a council has power to dethrone him for heresy and other causes and may not be prorogued or adjourned without its own consent."
+    }
+   ]
+  },
+  {
+   "id": "event:greek-emperor-in-venice",
+   "tradition": "christian",
+   "title": "The Byzantine emperor comes to Italy for union talks",
+   "startYear": 1438,
+   "endYear": 1438,
+   "dating": "recorded",
+   "place": "Venice",
+   "description": "About 700 Greeks travel with him.",
+   "detail": "John VIII and the patriarch met the pope at Ferrara. Four disputed points were named, among them the pope’s authority.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In Venetian vessels rented by the pope, the emperor John VI., Palaeologus reached Venice in February, 1438."
+    },
+    {
+     "source": "schaff-6",
+     "text": "The Greek delegation comprised 700 persons."
+    }
+   ]
+  },
+  {
+   "id": "event:armenian-union-at-florence",
+   "tradition": "christian",
+   "title": "Armenian envoys agree to union at Florence",
+   "startYear": 1439,
+   "endYear": 1439,
+   "dating": "recorded",
+   "place": "Florence",
+   "description": "Few Armenians in the East accept it.",
+   "detail": "They accepted the western teaching on the Holy Spirit and on Christ’s two natures. The head of the church who tried to enforce it was deposed.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "A union with the Armenians, announced Nov. 22, 1439, declared that the Eastern delegates had accepted the procession of the Holy Spirit from the Son and the Chalcedon Council giving Christ two natures"
+    }
+   ]
+  },
+  {
+   "id": "event:felix-v-elected",
+   "tradition": "christian",
+   "title": "The Council of Basel elects its own pope",
+   "startYear": 1439,
+   "endYear": 1439,
+   "dating": "recorded",
+   "place": "Basel",
+   "description": "The duke of Savoy takes the name Felix V.",
+   "detail": "He was a wealthy widower living in retreat by Lake Geneva. He gave up the title in 1449.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Unwilling to be ignored and put out of life, the council at Basel, through a commission of thirty-two, at whose head stood d'Aleman, elected, 1439, Amadeus, duke of Savoy, as pope."
+    },
+    {
+     "source": "schaff-6",
+     "text": "He assumed the name of Felix V., and appointed four cardinals."
+    }
+   ]
+  },
+  {
+   "id": "event:kempis-copies-the-imitation",
+   "tradition": "christian",
+   "title": "Thomas à Kempis copies out The Imitation of Christ",
+   "startYear": 1441,
+   "endYear": 1441,
+   "dating": "recorded",
+   "place": "Zwolle, Netherlands",
+   "description": "The dated copy survives.",
+   "detail": "He was a monk at Mount St. Agnes. Scholars long argued about whether he also wrote the book.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "finished and completed, 1441, by the hands of brother Thomas à Kempis"
+    }
+   ]
+  },
+  {
+   "id": "event:coptic-union-proclaimed",
+   "tradition": "christian",
+   "title": "Union with the Copts is announced at Florence",
+   "startYear": 1442,
+   "endYear": 1442,
+   "dating": "recorded",
+   "place": "Florence",
+   "description": "Their church at home does not accept it.",
+   "detail": "The source calls them Jacobites. Envoys from Ethiopia had come as well.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The union of the Jacobites, proclaimed in 1442, was universally disowned in the East."
+    }
+   ]
+  },
+  {
+   "id": "event:patriarchs-reject-florence",
+   "tradition": "christian",
+   "title": "Three patriarchs denounce the Council of Florence",
+   "startYear": 1443,
+   "endYear": 1443,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "They call it a synod of robbers.",
+   "detail": "The patriarchs held the sees of Jerusalem, Antioch and Alexandria. Their letter also attacked the pro-union patriarch of Constantinople.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The patriarchs of Jerusalem, Antioch, and Alexandria issued a letter from Jerusalem, 1443, denouncing the council of Florence as a synod of robbers and Metrophanes, the Byzantine patriarch as a matricide and heretic."
+    }
+   ]
+  },
+  {
+   "id": "event:jubilee-of-1450",
+   "tradition": "christian",
+   "title": "A crush on a bridge darkens Rome’s Holy Year",
+   "startYear": 1450,
+   "endYear": 1450,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "About two hundred people die.",
+   "detail": "The crowds of pilgrims were the largest that writers of the time could recall. People were trampled or fell into the Tiber.",
+   "tags": [
+    "religious",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The Jubilee Year, celebrated in 1450, was adapted to bind the European nations closely to Rome, and to stir up anew the fires of devotion which had languished during the ecclesiastical disputes of nearly a century."
+    },
+    {
+     "source": "schaff-6",
+     "text": "so dense were the crowds, and in the excitement two hundred persons or more were trodden down or drowned by being pushed or throwing themselves into the Tiber."
+    }
+   ]
+  },
+  {
+   "id": "event:last-emperor-crowned-in-rome",
+   "tradition": "christian",
+   "title": "Frederick III is crowned in Rome",
+   "startYear": 1452,
+   "endYear": 1452,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He is the last emperor crowned there.",
+   "detail": "He married Leonora of Portugal during the same visit. The pope asked him for an oath of loyalty before he entered.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Nicolas' reign witnessed, in 1452, the last coronation in Rome of a German emperor, Frederick III."
+    },
+    {
+     "source": "schaff-6",
+     "text": "With his coronation the emperor combined the celebration of his nuptials to Leonora of Portugal."
+    }
+   ]
+  },
+  {
+   "id": "event:union-read-in-hagia-sophia",
+   "tradition": "christian",
+   "title": "Union with Rome is announced in Hagia Sophia",
+   "startYear": 1452,
+   "endYear": 1452,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Most of the city’s people reject it.",
+   "detail": "The Ottomans were closing in, and the emperor needed help from the West. Constantinople fell the next year.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Whatever opinion it may have entertained of these claims, the Byzantine court was in too imminent danger to reject the papal condition, and in December, 1452, Isidore, surrounded by 300 priests, announced, in the church of St. Sophia, the union of the Greek and Latin communions."
+    },
+    {
+     "source": "schaff-6",
+     "text": "But even now the Greek people violently resented the union,"
+    }
+   ]
+  },
+  {
+   "id": "event:mainz-psalter",
+   "tradition": "christian",
+   "title": "Mainz prints a book with its date and printers named",
+   "startYear": 1457,
+   "endYear": 1457,
+   "dating": "recorded",
+   "place": "Mainz",
+   "description": "It is a book of psalms by Fust and Schöffer.",
+   "detail": "Earlier printed books, such as the Gutenberg Bible, carried no date. This is the first to give date, place and printers.",
+   "tags": [
+    "religious",
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The first book bearing date, place and name of printers was the Psalterium issued by Fust and Schöffer, Aug. 14,1457."
+    }
+   ]
+  },
+  {
+   "id": "event:pecock-recants",
+   "tradition": "christian",
+   "title": "Bishop Pecock takes back his writings",
+   "startYear": 1457,
+   "endYear": 1457,
+   "dating": "recorded",
+   "place": "London",
+   "description": "He had tried to answer the Lollards with reason and not force.",
+   "detail": "He was offered a choice between burning and a public statement. Fourteen of his writings were burned, and he ended his days shut in an abbey.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "in 1457 he was tried by Archbishop Bouchier and offered the alternative of burning or public recantation."
+    },
+    {
+     "source": "schaff-6",
+     "text": "Pecock chose the latter, and made abjuration at St. Paul's Cross before the archbishop and thousands of spectators."
+    }
+   ]
+  },
+  {
+   "id": "event:bohemian-brethren-begin",
+   "tradition": "christian",
+   "title": "The Bohemian Brethren first appear",
+   "startYear": 1457,
+   "endYear": 1457,
+   "dating": "recorded",
+   "place": "Bohemia",
+   "description": "They grow out of the Hussite movement.",
+   "detail": "They lived simply and followed the Sermon on the Mount. Their church later became known as the Unity of the Brethren.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "It appears distinctly for the first time in 1457, and continued to grow till the time of the Reformation."
+    }
+   ]
+  },
+  {
+   "id": "event:catherine-of-siena-canonized",
+   "tradition": "christian",
+   "title": "Catherine of Siena is named a saint",
+   "startYear": 1461,
+   "endYear": 1461,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "The pope who does so comes from her city.",
+   "detail": "Pius II said that no one came near her without going away better. Her head is kept in Siena.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "in 1461 she was canonized by the city's famous son, pope Pius II., who uttered the high praise \"that none ever approached her without going away better.\""
+    }
+   ]
+  },
+  {
+   "id": "event:armenian-patriarch-in-constantinople",
+   "tradition": "christian",
+   "title": "An Armenian patriarch is set up in Constantinople",
+   "startYear": 1461,
+   "endYear": 1461,
+   "dating": "approximate",
+   "place": "Constantinople",
+   "description": "The Ottoman government creates the office.",
+   "detail": "Armenians had turned down the union made at Florence. The patriarch led them within the Ottoman Empire.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The Armenian catholicos, Gregory IX., who attempted to enforce the union, was deposed, and the Turks, in 1461, set up an Armenian patriarch, with seat at Constantinople."
+    }
+   ]
+  },
+  {
+   "id": "event:head-of-andrew-in-rome",
+   "tradition": "christian",
+   "title": "A relic said to be Andrew’s head comes to Rome",
+   "startYear": 1462,
+   "endYear": 1462,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Pius II goes out to meet it.",
+   "detail": "A Byzantine prince had brought it to Italy after the Ottoman conquest. It was placed in St. Peter’s.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Scarcely could any two things be thought of more incongruous than Pius II.'s culture and the glorious reception he gave in 1462 to the reputed head of the Apostle Andrew."
+    },
+    {
+     "source": "schaff-6",
+     "text": "The pope, accompanied by the remaining cardinals and the Roman clergy, went out to the Ponte Molle to give it welcome."
+    }
+   ]
+  },
+  {
+   "id": "event:compacts-cancelled",
+   "tradition": "christian",
+   "title": "Pius II cancels the agreement with the Hussites",
+   "startYear": 1462,
+   "endYear": 1462,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He forbids giving the cup to lay people.",
+   "detail": "King George of Bohemia refused to obey. A later papal call to remove him brought war with Hungary.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In 1462 the Compacts were declared void by Pius II., who threatened with excommunication all priests administering the cup to the laity."
+    },
+    {
+     "source": "schaff-6",
+     "text": "George Podiebrad resisted the papal bull."
+    }
+   ]
+  },
+  {
+   "id": "event:pius-ii-on-councils",
+   "tradition": "christian",
+   "title": "Pius II takes back his early views on councils",
+   "startYear": 1463,
+   "endYear": 1463,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He now says that the pope alone rules the church.",
+   "detail": "As a young man at Basel he had argued that councils stood above popes. He explained his change in a letter to the University of Cologne.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Three years later, April 26, 1463, the theory of the supremacy of general councils was set aside in still more precise language."
+    },
+    {
+     "source": "schaff-6",
+     "text": "In an elaborate letter addressed to the rector and scholars of the University of Cologne, Pius pronounced for the monarchical form of government in the church--monarchicum regimen -- as being of divine origin, and the one given to Peter."
+    }
+   ]
+  },
+  {
+   "id": "event:pius-ii-dies-at-ancona",
+   "tradition": "christian",
+   "title": "Pius II dies waiting for a crusade",
+   "startYear": 1464,
+   "endYear": 1464,
+   "dating": "recorded",
+   "place": "Ancona, Italy",
+   "description": "Only a few ships have come.",
+   "detail": "He had gone to the port himself to set an example. He died two days after the ships from Venice came into view.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Financial aid was furnished by the discovery of the alum mines of Tolfa, near Civita Vecchia, in 1462, the revenue from which passed into the papal treasury and was specially devoted by the conclave of 1464 to the crusade."
+    },
+    {
+     "source": "schaff-6",
+     "text": "But only two vessels lay at anchor in the harbor, ready for the expedition. To these were added in a few days 14 galleys sent by the doge. Pius saw them as they appeared in sight. The display of further heroism was denied him by his death two days later."
+    }
+   ]
+  },
+  {
+   "id": "event:paris-bans-ockham",
+   "tradition": "christian",
+   "title": "Paris teachers are forbidden to teach Ockham",
+   "startYear": 1473,
+   "endYear": 1473,
+   "dating": "approximate",
+   "place": "Paris",
+   "description": "King Louis XI bans his books.",
+   "detail": "The order also covered Marsilius of Padua and other writers. It was dropped in 1481.",
+   "tags": [
+    "law",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In 1473, Louis XI. issued a mandate forbidding the doctors at Paris teaching it, and prohibiting the use of the writings of Ockam, Marsiglius and other writers."
+    },
+    {
+     "source": "schaff-6",
+     "text": "In 1481 the law was rescinded."
+    }
+   ]
+  },
+  {
+   "id": "event:valencia-bible",
+   "tradition": "christian",
+   "title": "A Bible in the language of Valencia is printed",
+   "startYear": 1478,
+   "endYear": 1478,
+   "dating": "recorded",
+   "place": "Valencia, Spain",
+   "description": "It is one of the first printed in Spain.",
+   "detail": "A many-language Bible from Cardinal Ximenes followed in 1514–1517. Presses had made 199 editions of the whole Bible by 1520.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Spain produced two editions, a Limousin version at Valencia,1478, and the Complutensian Bible of Cardinal Ximenes,1514-1517."
+    }
+   ]
+  },
+  {
+   "id": "event:ottomans-take-otranto",
+   "tradition": "christian",
+   "title": "Ottoman troops take Otranto in Italy",
+   "startYear": 1480,
+   "endYear": 1480,
+   "dating": "recorded",
+   "place": "Otranto, Italy",
+   "description": "They leave the next year after Mehmed II dies.",
+   "detail": "The landing alarmed all of Italy. It led the pope to make peace with Florence.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The seizure of Otranto on Italian soil by the Turks, in 1480, called attention away from the feud to the imminent danger threatening all Italy."
+    },
+    {
+     "source": "schaff-6",
+     "text": "Six months later, May 26, 1481, Rome received the news of the death of Mohammed II., which Sixtus celebrated by special services in the church, Maria del Popolo, [768] and the Turks abandoned the Italian coast."
+    }
+   ]
+  },
+  {
+   "id": "event:torquemada-inquisitor-general",
+   "tradition": "christian",
+   "title": "Tomás de Torquemada heads the Spanish Inquisition",
+   "startYear": 1483,
+   "endYear": 1483,
+   "dating": "recorded",
+   "place": "Spain",
+   "description": "The new office can name and remove inquisitors.",
+   "detail": "He was a Dominican prior in Segovia. He wrote the rules the court followed.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The same end was promoted by the creation of the office of inquisitor-general, 1483, to which the power was consigned of removing and appointing inquisitorial functionaries."
+    },
+    {
+     "source": "schaff-6",
+     "text": "The first incumbent was Thomas de Torquemada, at that time prior of Santa Cruz in Segovia."
+    }
+   ]
+  },
+  {
+   "id": "event:sixtus-iv-on-marys-conception",
+   "tradition": "christian",
+   "title": "Sixtus IV leaves a dispute about Mary open",
+   "startYear": 1483,
+   "endYear": 1483,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Neither side may call the other heretical.",
+   "detail": "The question was whether Mary was born without original sin. The University of Paris decided for the belief in 1497 and made its members swear to it.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Sixtus IV.,1477 and 1483, declared the definition of the dogma still an open question, the Holy See not having pronounced upon the subject."
+    },
+    {
+     "source": "schaff-6",
+     "text": "But the University of Paris,1497, in emphatic terms decided for the doctrine and bound its members to the tenet by an oath."
+    }
+   ]
+  },
+  {
+   "id": "event:pedro-arbues-killed",
+   "tradition": "christian",
+   "title": "Inquisitor Pedro de Arbués is killed in Saragossa",
+   "startYear": 1485,
+   "endYear": 1485,
+   "dating": "recorded",
+   "place": "Saragossa",
+   "description": "He is attacked while praying in the cathedral.",
+   "detail": "Converts from Judaism were blamed. It was the strongest attempt to stop the Inquisition in Aragon.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Arbues was murdered in the cathedral Jan. 25, 1485,"
+    },
+    {
+     "source": "schaff-6",
+     "text": "He lingered twenty-four hours."
+    }
+   ]
+  },
+  {
+   "id": "event:peace-of-kutna-hora",
+   "tradition": "christian",
+   "title": "Two churches agree to share Bohemia",
+   "startYear": 1485,
+   "endYear": 1485,
+   "dating": "recorded",
+   "place": "Kutná Hora, Bohemia",
+   "description": "Hussites who take the cup and Catholics gain equal standing.",
+   "detail": "A further agreement in 1512 confirmed it. It lasted until the 1600s.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "By the peace of Kuttenberg 1485 and an agreement made in 1512, the Utraquists preserved their right to exist at the side of their Catholic neighbors."
+    }
+   ]
+  },
+  {
+   "id": "event:forged-papal-letters",
+   "tradition": "christian",
+   "title": "Two papal clerks are put to death for forgery",
+   "startYear": 1489,
+   "endYear": 1489,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "They had made about fifty false letters in two years.",
+   "detail": "Church offices were openly bought and sold at the time. The clerks’ friends asked for mercy without success.",
+   "tags": [
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Two papal notaries confessed to having issued 50 such documents in two years, and in spite of the pleas of their friends were hung and burnt, 1489."
+    },
+    {
+     "source": "schaff-6",
+     "text": "In a time of universal traffic in ecclesiastical offices, it is not surprising that the fabrication of papal documents was turned into a business."
+    }
+   ]
+  },
+  {
+   "id": "event:holy-lance-in-rome",
+   "tradition": "christian",
+   "title": "A sultan sends the pope a lance point",
+   "startYear": 1492,
+   "endYear": 1492,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "It is said to be from the spear that pierced Jesus.",
+   "detail": "Sultan Bayezid II sent it to Innocent VIII. Some cardinals doubted it, as Nuremberg claimed to have the same lance.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "After a solemn service in S. Maria del Popolo, on Ascension Day, 1492, the Turkish present, encased in a receptacle of crystal and gold, was placed near the handkerchief of St. Veronica in St."
+    },
+    {
+     "source": "schaff-6",
+     "text": "Some question arose among the cardinals whether it would not be judicious to stay the acceptance of the gift till the claims of the lance in Nürnberg had been investigated."
+    }
+   ]
+  },
+  {
+   "id": "event:alexander-vi-divides-the-west",
+   "tradition": "christian",
+   "title": "Alexander VI divides new lands between Spain and Portugal",
+   "startYear": 1493,
+   "endYear": 1493,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He draws a line through the Atlantic.",
+   "detail": "The people who lived in those lands had no say. The two kingdoms moved the line west by treaty the next year.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In two bulls, issued May 4th and 5th, 1493, he divided the Western world between Portugal and Spain by a line 100 leagues west of the Azores, running north and south."
+    },
+    {
+     "source": "schaff-6",
+     "text": "But the terms of the bull of May 4th were set aside a year after its issue by the political treaty of Tordesillas, June 7, 1494, which shifted the line to a distance 370 leagues west of the Cape Verde Islands."
+    }
+   ]
+  },
+  {
+   "id": "event:joan-broughton-burned",
+   "tradition": "christian",
+   "title": "Joan Broughton is burned in London",
+   "startYear": 1494,
+   "endYear": 1494,
+   "dating": "recorded",
+   "place": "London",
+   "description": "Her daughter also dies for holding Lollard beliefs.",
+   "detail": "Schaff names her as the first woman to die this way in England. The burning took place at Smithfield.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The first woman to suffer martyrdom in England, Joan Broughton, was burnt at Smithfield, 1494, as was also her daughter, Lady Young."
+    }
+   ]
+  },
+  {
+   "id": "event:savonarola-shapes-florence",
+   "tradition": "christian",
+   "title": "Savonarola helps remake the government of Florence",
+   "startYear": 1494,
+   "endYear": 1494,
+   "dating": "recorded",
+   "place": "Florence",
+   "description": "He preaches for a republic with a great council.",
+   "detail": "The Medici family had just been driven out. He took the council of Venice as his model but wanted no lifelong leader.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In his great sermons on Haggai, during the Advent season of 1494, and on the Psalms in 1495, Savonarola definitely embarked as a pilot on the political sea."
+    },
+    {
+     "source": "schaff-6",
+     "text": "The great council of Florence was to consist of, at least, 1500 men, who had reached the age of 29, paid their taxes and belonged to the class called beneficiati, that is, those who held a civil office themselves or whose father, grandfather, or great-grandfather had held a civil office."
+    }
+   ]
+  },
+  {
+   "id": "event:bonfire-of-the-vanities",
+   "tradition": "christian",
+   "title": "Florence burns its “vanities”",
+   "startYear": 1497,
+   "endYear": 1497,
+   "dating": "recorded",
+   "place": "Florence",
+   "description": "Young followers of Savonarola collect them door to door.",
+   "detail": "Mirrors, masks, dice, books and paintings were piled 60 feet high. Crowds sang as the pile burned.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "On the last day of the carnival of 1497, occurred the burning of the vanities, as it was called."
+    },
+    {
+     "source": "schaff-6",
+     "text": "These were piled up in the public square in a pyramid, 60 feet high and 240 feet in circumference at the base."
+    }
+   ]
+  },
+  {
+   "id": "event:savonarola-excommunicated",
+   "tradition": "christian",
+   "title": "The pope excommunicates Savonarola",
+   "startYear": 1497,
+   "endYear": 1497,
+   "dating": "recorded",
+   "place": "Florence",
+   "description": "He has kept preaching against orders.",
+   "detail": "He answered that he need not obey a command that went against God’s law. The city’s leaders wrote to the pope in his support.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "On May 12,1497, for \"his failure to obey our Apostolic admonitions and commands\" and as \"one suspected of heresy\" Alexander declared him excommunicate."
+    },
+    {
+     "source": "schaff-6",
+     "text": "Savonarola again affirmed his readiness to yield to the Church's authority, but denied that he was bound to submit to the commands of his superiors when these were in conflict with charity and God's law."
+    }
+   ]
+  },
+  {
+   "id": "event:rome-controls-printing",
+   "tradition": "christian",
+   "title": "Alexander VI orders a check on printed books",
+   "startYear": 1501,
+   "endYear": 1501,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Nothing may be printed without a bishop’s approval.",
+   "detail": "Spain made a similar law the next year. The Fifth Lateran Council later widened the rule.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In accord with the later practice of the Roman Catholic Church, Alexander restricted the freedom of the press, ordering that no volume should be published without episcopal sanction."
+    },
+    {
+     "source": "schaff-6",
+     "text": "Decretum de libris non sine censura imprimendis, 1501."
+    }
+   ]
+  },
+  {
+   "id": "event:spain-licenses-books",
+   "tradition": "christian",
+   "title": "Spain requires a license for every book",
+   "startYear": 1502,
+   "endYear": 1502,
+   "dating": "recorded",
+   "place": "Spain",
+   "description": "The rule covers printing, importing and selling.",
+   "detail": "A bishop or a named royal judge had to approve each one. In 1558 the penalty became loss of goods or death.",
+   "tags": [
+    "law",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Ten years later, 1502, Ferdinand and Isabella promulgated a law forbidding books being printed, imported and sold which did not have the license of a bishop or certain specified royal judges."
+    },
+    {
+     "source": "schaff-6",
+     "text": "the ferocious law of 1558 ordered booksellers keeping or selling prohibited books punished with confiscation of goods or death."
+    }
+   ]
+  },
+  {
+   "id": "event:valla-notes-published",
+   "tradition": "christian",
+   "title": "Erasmus publishes Valla’s notes on the New Testament",
+   "startYear": 1505,
+   "endYear": 1505,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "They compare the Latin Bible with the Greek.",
+   "detail": "Lorenzo Valla had dared to correct Jerome’s version. Erasmus printed his own Greek New Testament eleven years later.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In addition to his own Annotations and Paraphrases of the New Testament, he edited the first printed edition of Valla's Annotations, which appeared in Paris, 1505."
+    },
+    {
+     "source": "schaff-6",
+     "text": "In his Annotations to the New Testament, published by Erasmus, 1505, he ventured to correct Jerome's Vulgate."
+    }
+   ]
+  },
+  {
+   "id": "event:reuchlin-hebrew-grammar",
+   "tradition": "christian",
+   "title": "Johann Reuchlin publishes a Hebrew grammar",
+   "startYear": 1506,
+   "endYear": 1506,
+   "dating": "recorded",
+   "place": "Pforzheim, Germany",
+   "description": "He pays for the printing himself.",
+   "detail": "It opened the study of Hebrew to Christians in northern Europe. Most copies were still unsold in 1510.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "He gave a scientific basis for the study of this language in his Hebrew Grammar and Dictionary, the De rudimentis hebraicis, which he published in 1506 at his own cost at Pforzheim."
+    },
+    {
+     "source": "schaff-6",
+     "text": "Its circulation was slow and, in 1510, 750 copies of the edition of 1,000 still remained unsold."
+    }
+   ]
+  },
+  {
+   "id": "event:julius-ii-interdict-on-venice",
+   "tradition": "christian",
+   "title": "Julius II bars Venice from the sacraments",
+   "startYear": 1509,
+   "endYear": 1509,
+   "dating": "recorded",
+   "place": "Venice",
+   "description": "The city has to give up land it had taken.",
+   "detail": "The pope had joined France, the emperor and Spain against Venice. The city surrendered Rimini, Faenza and Ravenna.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "placed the republic under the interdict, April 27, 1509."
+    },
+    {
+     "source": "schaff-6",
+     "text": "She was forced to surrender Rimini, Faenza and Ravenna, and was made to drink the cup of humiliation to its dregs."
+    }
+   ]
+  },
+  {
+   "id": "event:five-psalters-in-one",
+   "tradition": "christian",
+   "title": "Lefèvre prints five Latin versions of the Psalms",
+   "startYear": 1509,
+   "endYear": 1509,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "He sets them side by side with his own notes.",
+   "detail": "Jacques Lefèvre d’Étaples had turned from philosophy to the Bible. His French New Testament appeared in 1523.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In 1509, he published the Psalterum quintuplex, a combination of five Latin versions of the Psalms, including a revision and a commentary by his own hand."
+    },
+    {
+     "source": "schaff-6",
+     "text": "Three years after the appearance of Luther's New Testament, Lefèvre's French translation appeared, 1523."
+    }
+   ]
+  },
+  {
+   "id": "event:st-pauls-school",
+   "tradition": "christian",
+   "title": "John Colet founds St. Paul’s School",
+   "startYear": 1509,
+   "endYear": 1509,
+   "dating": "recorded",
+   "place": "London",
+   "description": "Boys learn Latin, and Greek for the first time at an English grammar school.",
+   "detail": "Teaching was free for 153 pupils. Colet used money his father had left him.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The cathedral school did not meet his standard, and the funds he received on his father's death he used to endow St. Paul's school, 1509. [1110] The original buildings were burnt down in the London fire, and new buildings reared in 1666."
+    },
+    {
+     "source": "schaff-6",
+     "text": "The statutes made the tuition free, and set the number of pupils at 153, since increased threefold."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-pisa-1511",
+   "tradition": "christian",
+   "title": "Cardinals open a council against Julius II",
+   "startYear": 1511,
+   "endYear": 1511,
+   "dating": "recorded",
+   "place": "Pisa, Italy",
+   "description": "The king of France supports them.",
+   "detail": "Few bishops came. The pope answered by calling a council of his own in Rome.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The Pisan council had opened Sept. 1, 1511, with only two archbishops and 14 bishops present."
+    },
+    {
+     "source": "schaff-6",
+     "text": "The synod also reaffirmed the decrees of the 5th session of the Council of Constance, placing general councils over the pope."
+    }
+   ]
+  },
+  {
+   "id": "event:first-american-dioceses",
+   "tradition": "christian",
+   "title": "The first bishops’ sees in the Americas",
+   "startYear": 1511,
+   "endYear": 1511,
+   "dating": "recorded",
+   "place": "Hispaniola",
+   "description": "Two are on Hispaniola and one is in Puerto Rico.",
+   "detail": "An earlier plan of 1504 had come to nothing. The new sees were placed under Seville.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In 1504 he created an archbishopric and two bishoprics of Hispaniola, or Hayti."
+    },
+    {
+     "source": "schaff-6",
+     "text": "Seven years later, 1511, he revoked these creations and established the sees of San Domingo and Concepcion de la Vega on the island of Hayti and the see of San Juan in Porto Rico, all three subject to the metropolitan supervision of the see of Seville."
+    }
+   ]
+  },
+  {
+   "id": "event:colet-calls-for-reform",
+   "tradition": "christian",
+   "title": "John Colet tells England’s clergy to reform",
+   "startYear": 1511,
+   "endYear": 1511,
+   "dating": "approximate",
+   "place": "London",
+   "description": "He preaches to their own assembly.",
+   "detail": "He spoke against the pursuit of rank and an easy life. The bishop of London charged him with heresy, but the archbishop dismissed it.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Two of his famous sermons were delivered before convocation, 1511, and on Wolsey's receiving the red hat."
+    },
+    {
+     "source": "schaff-6",
+     "text": "\"Be ye not conformed to this world but be ye reformed.\" The pride and ambition of the clergy were set forth and their quest of preferment in Church and state condemned."
+    }
+   ]
+  },
+  {
+   "id": "event:council-on-the-soul",
+   "tradition": "christian",
+   "title": "A council affirms that the soul does not die",
+   "startYear": 1513,
+   "endYear": 1513,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Some philosophers in Italy have questioned it.",
+   "detail": "The Fifth Lateran Council passed the decree. One bishop voted against it, saying theologians should leave philosophers alone.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The council ratified the concordat with France, and at the 8th session, Dec. 19, 1513, solemnly affirmed the doctrine of the soul's immortality."
+    },
+    {
+     "source": "schaff-6",
+     "text": "A single vote recorded against the decree came from the bishop of Bergamo, who took the ground that it is not the business of theologians to spend their time sitting in judgment upon the theories of philosophers."
+    }
+   ]
+  },
+  {
+   "id": "event:elephant-for-the-pope",
+   "tradition": "christian",
+   "title": "Portugal sends the pope an elephant",
+   "startYear": 1514,
+   "endYear": 1514,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "It sprays the crowd with water.",
+   "detail": "The king also sent horses from Persia, two leopards and a panther. The pope confirmed Portugal’s claims along the way to India.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "One of the sensational pageants which occurred during Leo's pontificate was on the arrival of a delegation from Portugal, 1514, to announce to the pope the obedience of its king, Emmanuel."
+    },
+    {
+     "source": "schaff-6",
+     "text": "The king sent a large number of presents, among them horses from Persia, a young panther, two leopards and a white elephant."
+    }
+   ]
+  },
+  {
+   "id": "event:reuchlins-book-burned",
+   "tradition": "christian",
+   "title": "A book defending Jewish writings is burned in Cologne",
+   "startYear": 1514,
+   "endYear": 1514,
+   "dating": "recorded",
+   "place": "Cologne",
+   "description": "A bishop then clears its author, Johann Reuchlin.",
+   "detail": "The inquisitor Hoogstraten had brought the case. He appealed to Rome, and the pope condemned the book in 1520.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Hoogstraten had the satisfaction of seeing the Augenspiegel publicly burnt at Cologne, Feb. 10, 1514."
+    },
+    {
+     "source": "schaff-6",
+     "text": "When a favorable decision was about to be rendered, Leo interposed, June 23, 1520, and condemned Reuchlin's book, the Spectacles, as a work friendly to the Jews, and obligated the author to pay the costs of trial and thereafter to keep silence."
+    }
+   ]
+  },
+  {
+   "id": "event:utopia-published",
+   "tradition": "christian",
+   "title": "Thomas More publishes Utopia",
+   "startYear": 1516,
+   "endYear": 1516,
+   "dating": "recorded",
+   "place": "Leuven, Belgium",
+   "description": "It describes an island with a fair society.",
+   "detail": "Workers there share the rewards of labor with nobles. More used it to show what was wrong in England and Europe.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "More's Utopia, written in Latin and published in 1516 with a preface by Budaeus, took Europe by storm."
+    },
+    {
+     "source": "schaff-6",
+     "text": "With Plato's Republic as a precedent, the author intended to point out wherein European society and especially England was at fault."
+    }
+   ]
+  },
+  {
+   "id": "event:maronites-at-the-lateran",
+   "tradition": "christian",
+   "title": "Maronites are received at the Lateran Council",
+   "startYear": 1516,
+   "endYear": 1516,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "They keep their own customs under the pope.",
+   "detail": "The Maronites come from Lebanon. Christians on Cyprus had joined with Rome in the century before.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "during the sessions of the Fifth Lateran, 1516, the Maronites were received into the Roman communion."
+    }
+   ]
+  },
+  {
+   "id": "event:luther-prints-german-theology",
+   "tradition": "christian",
+   "title": "Luther publishes an old work of German devotion",
+   "startYear": 1516,
+   "endYear": 1516,
+   "dating": "recorded",
+   "place": "Wittenberg",
+   "description": "He gives it the title A German Theology in 1518.",
+   "detail": "Its author was said to be a priest and Teutonic knight from Frankfurt. The first edition had only part of the text.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The Reformer issued two editions of it, 1516, with a partial text, and 1518, in the second edition giving it the name which remains with it to this day, Ein Deutsch Theologia -- A German treatise of Theology."
+    }
+   ]
+  },
+  {
+   "id": "event:franciscans-divided",
+   "tradition": "christian",
+   "title": "The Franciscans become two orders",
+   "startYear": 1517,
+   "endYear": 1517,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "One may hold property and the other keeps strict poverty.",
+   "detail": "Popes had tried for three centuries to settle the quarrel. Leo X recognized the Conventuals and the Observants as separate bodies.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "The peace of the Franciscan order continued to be the concern of pope after pope until, in 1517, Leo X. terminated the struggle of three centuries by formally recognizing two distinct societies within the Franciscan body."
+    },
+    {
+     "source": "schaff-6",
+     "text": "The moderate wing was placed under the Master-General of the Conventual Minorite Brothers, and was confirmed in the right to hold property."
+    }
+   ]
+  },
+  {
+   "id": "event:coventry-lollards-burned",
+   "tradition": "christian",
+   "title": "Seven Lollards are burned at Coventry",
+   "startYear": 1519,
+   "endYear": 1519,
+   "dating": "approximate",
+   "place": "Coventry, England",
+   "description": "They are six men and one woman.",
+   "detail": "Lollards had been punished in the town before. Nine had to do public penance there in 1486.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Nine Lollards made public penance at Coventry, 1486, but, as late as 1519, six men and one woman suffered death there."
+    }
+   ]
+  },
+  {
+   "id": "event:thomas-more-beheaded",
+   "tradition": "christian",
+   "title": "Sir Thomas More is beheaded",
+   "startYear": 1535,
+   "endYear": 1535,
+   "dating": "recorded",
+   "place": "London",
+   "description": "He will not accept the king as head of the church.",
+   "detail": "He had been the king’s chancellor. He was a man of strict devotion who wore a hair shirt under his clothes.",
+   "tags": [
+    "political",
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "Sir Thomas More, 1478-1535, not only died in the Catholic Church, but died a martyr's death, refusing to acknowledge the English king's supremacy so far as to impugn the pope's authority."
+    },
+    {
+     "source": "schaff-6",
+     "text": "He wore a hair shirt next to his skin and yet he laughed at the superstition of his age."
+    }
+   ]
+  },
+  {
+   "id": "event:francis-i-closes-presses",
+   "tradition": "christian",
+   "title": "Francis I closes France’s printing presses",
+   "startYear": 1535,
+   "endYear": 1535,
+   "dating": "recorded",
+   "place": "France",
+   "description": "Religious books need approval from the Paris theologians.",
+   "detail": "Printing one without it could mean death. The theologians of the Sorbonne opposed new translations of the Bible.",
+   "tags": [
+    "law",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "In 1535, Francis I. closed the printing-presses and made it a capital offence in France to publish a religious book without authorization from the Sorbonne."
+    }
+   ]
+  },
+  {
+   "id": "event:waldensian-villages-burned",
+   "tradition": "christian",
+   "title": "Waldensian villages are destroyed in Provence",
+   "startYear": 1545,
+   "endYear": 1545,
+   "dating": "recorded",
+   "place": "Provence",
+   "description": "Twenty-two are looted and burned.",
+   "detail": "The order came from the parliament of Provence. Waldensians had lived in the region for generations.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-6",
+     "text": "As late as 1545, 22 villages inhabited by French Waldenses were pillaged and burnt by order of the parliament of Provence."
+    }
+   ]
+  }
+ ]
+}
