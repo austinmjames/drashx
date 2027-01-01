@@ -158,7 +158,7 @@ assert.equal(eventPeriod(unknown.find(e=>e.id==="event:bava-ben-buta-and-herod")
 const tatian=unknown.find(e=>e.id==="event:tatian-dies")!;assert.deepEqual(tatian.around,[172,null]);assert.equal(eventPeriod(tatian,"common"),"172 CE or later");assert.equal(findEvents(current,"Death of Tatian")[0].id,tatian.id);
 assert.equal(eventPeriod(orderedDates[0],"common"),null);
 // The Jaredites have no years in the book, so their whole story is "Unknown", in order, just before Lehi leaves Jerusalem.
-const jaredites=unknown.filter(e=>e.around![0]===-2200);assert.equal(jaredites.length,67);assert(jaredites.every(e=>eventPeriod(e,"common")==="Between 2200 BCE and 600 BCE"));
+const jaredites=unknown.filter(e=>e.around![0]===-2200);assert.equal(jaredites.length,67);assert(jaredites.every(e=>eventPeriod(e,"common")==="Between 2200 BCE and 600 BCE"));assert(jaredites.every(e=>e.sources.some(s=>s.label.endsWith("the period shown is DrashX’s approximate grouping"))),"the period is ours, and the source says otherwise");
 assert(row("Jared’s family keeps its language")<row("Jared’s people reach the promised land")&&row("Jared’s people reach the promised land")<row("Ether finishes and hides his record")&&row("Ether finishes and hides his record")<row("Lehi leaves Jerusalem"));
 assert(row("Mulek leaves Jerusalem")<row("The people of Zarahemla find Coriantumr")&&row("Jesus visits the Nephites")<row("Jesus heals the sick at Bountiful"));
 const allWindows=Array.from({length:Math.ceil(orderedDates.length/timelinePageSize)},(_,i)=>timelineDateWindow(orderedDates,i));
