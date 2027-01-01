@@ -1,0 +1,1609 @@
+{
+ "sources": {
+  "graetz-1895": {
+   "title": "History of the Jews, Volume 5",
+   "author": "Heinrich Graetz",
+   "year": 1895,
+   "url": "https://www.gutenberg.org/ebooks/45085",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish academic history told as a narrative"
+  }
+ },
+ "events": [
+  {
+   "id": "event:sarra-copia-sullam-on-the-soul",
+   "tradition": "jewish",
+   "title": "Sarra Copia Sullam defends her faith in print",
+   "startYear": 1621,
+   "endYear": 1621,
+   "dating": "recorded",
+   "place": "Venice",
+   "description": "The Jewish poet answers a priest who said she denied that the soul lives on.",
+   "detail": "She lived in Venice’s ghetto and met with writers of both faiths. A charge like this could have brought her before the Inquisition.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "An unprincipled Christian priest, Balthasar Bonifaccio, who later occupied the position of bishop, published a work accusing the Jewess Sarah Sullam of denying the immortality of the soul."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Hardly recovered from illness, she wrote (1621) a manifesto on the immortality of the soul, full of ripe dialectics, noble courage, and crushing force, against her slanderous accuser."
+    }
+   ]
+  },
+  {
+   "id": "event:uriel-da-costa-book",
+   "tradition": "jewish",
+   "title": "Uriel da Costa publishes against rabbinic tradition",
+   "startYear": 1624,
+   "endYear": 1624,
+   "dating": "approximate",
+   "place": "Amsterdam",
+   "description": "The Jewish leaders of Amsterdam complain to the city’s magistrates.",
+   "detail": "He had left Portugal to live openly as a Jew, then said that the rabbis’ laws went beyond the Bible. His book also denied that the soul lives after death.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Hence he hastened to publish his work, also in Portuguese (1624-1625), entitled \"An Examination of the Pharisaic Traditions, compared with the written Laws, and Reply to the Slanderer Samuel da Silva.\" The fact of his calling his opponent a slanderer shows his confusion, for he actually asserted what Da Silva had reproached him with, that the soul is not immortal."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Now, after the appearance of his work, the official representatives of the Amsterdam community complained to the magistrates that by denying the immortality of the soul, he had attacked not only the teaching of Judaism, but also of Christianity, and had published errors."
+    }
+   ]
+  },
+  {
+   "id": "event:leon-modena-two-voices",
+   "tradition": "jewish",
+   "title": "Leon Modena writes two sides of an argument",
+   "startYear": 1624,
+   "endYear": 1624,
+   "dating": "approximate",
+   "place": "Venice",
+   "description": "One part attacks the rabbis’ teaching and the other defends it.",
+   "detail": "He called them “The Fool’s Voice” and “The Roaring of the Lion”, and gave the attack a made-up author. Scholars still debate who wrote the first part.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Some years after his vindication of Talmudical Judaism against the Hamburg sceptic he composed the best work (1624) that issued from his active pen."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "He did not venture to put his own name to the heavy charges against Judaism, but used a fictitious name."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "The part which contains the attacks he called \"The Fool's Voice\" (Kol Sachal), and the defense, \"The Roaring of the Lion\" (Shaagath Aryeh)."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-uriel-da-costa",
+   "tradition": "jewish",
+   "title": "Death of Uriel da Costa",
+   "startYear": 1640,
+   "endYear": 1640,
+   "dating": "recorded",
+   "place": "Amsterdam",
+   "description": "He leaves behind a short account of his life.",
+   "detail": "He had twice been put out of the Jewish community and had taken his own life. His story later inspired plays and novels.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "He missed his aim, so he shut the door of his room, and killed himself with the other weapon (April, 1640)."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "On opening his residence after the report of the shot, they found on the table his autobiography, \"An Example of Human Life,\" in which he brought Jews and Judaism to the bar, and with pathetic sentences described them as his excited imagination in the last hour suggested."
+    }
+   ]
+  },
+  {
+   "id": "event:montezinos-report-of-lost-tribes",
+   "tradition": "jewish",
+   "title": "A traveller reports Israelites in the Americas",
+   "startYear": 1644,
+   "endYear": 1644,
+   "dating": "approximate",
+   "place": "Amsterdam",
+   "description": "Antonio de Montezinos swears that he met them.",
+   "detail": "Manasseh ben Israel used the story in his book “The Hope of Israel”. No evidence of such tribes has been found.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Antonio de Montezinos, or Aaron Levi, had brought the surprising news to Amsterdam, and had related it under oath to a number of persons, among them Manasseh ben Israel (about 1644)."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Manasseh ben Israel was firmly convinced by the statement of this man, and made it the foundation of a work, entitled \"Israel's Hope,\" composed to pave the way for the Messianic time."
+    }
+   ]
+  },
+  {
+   "id": "event:isaac-de-castro-tartas",
+   "tradition": "jewish",
+   "title": "Isaac de Castro Tartas is burned in Lisbon",
+   "startYear": 1647,
+   "endYear": 1647,
+   "dating": "recorded",
+   "place": "Lisbon, Portugal",
+   "description": "He says the Shema as he dies.",
+   "detail": "The Inquisition condemned him for living as a Jew. People in the city are said to have spoken of his last words for days.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "In Lisbon the funeral pile was kindled for him and several others, on December 22d, 1647."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "He cried out of the flames, \"Hear, O Israel, God is one,\" in so impressive a tone that the witnesses of the dreadful spectacle were greatly moved."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "For several days nothing else was talked of in the capital but the dreadful voice of the martyr Isaac de Castro-Tartas and the \"Shema,\" uttered with his last breath."
+    }
+   ]
+  },
+  {
+   "id": "event:auto-da-fe-of-cuenca",
+   "tradition": "jewish",
+   "title": "An Inquisition trial in Cuenca",
+   "startYear": 1654,
+   "endYear": 1654,
+   "dating": "recorded",
+   "place": "Cuenca, Spain",
+   "description": "Fifty-seven people are sentenced for keeping Jewish ways.",
+   "detail": "Ten of them were burned to death. The others lost their property and were punished in other ways.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "In Cuenca on one day (June 29, 1654) fifty-seven Christian proselytes to Judaism were dragged to the auto-da-fé."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Most of them only received corporal chastisement with loss of property, but ten were burned to death."
+    }
+   ]
+  },
+  {
+   "id": "event:whitehall-conference",
+   "tradition": "jewish",
+   "title": "Cromwell calls a meeting about the Jews",
+   "startYear": 1655,
+   "endYear": 1655,
+   "dating": "recorded",
+   "place": "London",
+   "description": "Judges, merchants and clergy meet at Whitehall.",
+   "detail": "The lawyers said that no law kept Jews out of England. The meeting ended without a decision, and many of the clergy were opposed.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Therefore, Cromwell assembled a commission at Whitehall (December 4, 1655), to discuss every aspect of the matter."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "At the very beginning the legal representatives declared that no ancient law excluded the Jews from England, for their banishment had been enacted by the king, without the consent of Parliament."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Cromwell therefore ordered a final discussion (December 18, 1655), at which he presided."
+    }
+   ]
+  },
+  {
+   "id": "event:london-jewish-burial-ground",
+   "tradition": "jewish",
+   "title": "London’s Jews get their own burial ground",
+   "startYear": 1657,
+   "endYear": 1657,
+   "dating": "recorded",
+   "place": "London",
+   "description": "Oliver Cromwell gives permission.",
+   "detail": "It meant that the small community no longer had to pretend to be Catholic. The old ground at Mile End still exists.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Two respected Marranos, Simon de Caceres and Fernandez (Isaac) Carvajal, in fact received Cromwell's permission to open a special burial-ground for the Sephardic Jews settled in London (1657)."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "In consequence of this permission it was no longer necessary to make a show of attending church or of having their newly-born children baptized."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-manasseh-ben-israel",
+   "tradition": "jewish",
+   "title": "Death of Manasseh ben Israel",
+   "startYear": 1657,
+   "endYear": 1657,
+   "dating": "recorded",
+   "place": "Middelburg",
+   "description": "He dies on his way home from London.",
+   "detail": "He had asked Cromwell to let Jews live openly in England. He was buried near Amsterdam.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "He did not draw the pension awarded him, nor did he live to witness the coming up of the seed scattered by him, for on the way home he died, at Middelburg, probably broken down by his exertions and the disappointment of his hopes, even before he reached his family (November, 1657)."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "His body was afterwards brought to Amsterdam, and an honorable epitaph was put over his grave."
+    }
+   ]
+  },
+  {
+   "id": "event:auto-da-fe-of-seville-1660",
+   "tradition": "jewish",
+   "title": "An Inquisition trial in Seville",
+   "startYear": 1660,
+   "endYear": 1660,
+   "dating": "recorded",
+   "place": "Seville",
+   "description": "Sixty people accused of Jewish practice are sentenced.",
+   "detail": "Seven of them died, and pictures of people who had fled were burned as well. One was of the writer Antonio Enríquez Gómez.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "There had been again a great auto-da-fé (1660) of sixty Marranos, of whom four were first strangled and then burned, whilst three were burned alive."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Effigies of escaped Marranos were borne along in procession, and thrown into the flames--amongst them that of the knight of San Miguel, the writer of comedies."
+    }
+   ]
+  },
+  {
+   "id": "event:avignon-prepares-to-leave",
+   "tradition": "jewish",
+   "title": "The Jews of Avignon prepare to leave for the Holy Land",
+   "startYear": 1666,
+   "endYear": 1666,
+   "dating": "recorded",
+   "place": "Avignon, France",
+   "description": "They believe that Shabbetai Zvi is the Messiah.",
+   "detail": "News of him had reached communities from Turkey to England. The hope ended within the year, when he became a Muslim.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Wherever Jews dwelt, news of the Kabbalistic Messiah of Smyrna penetrated, and everywhere produced wild excitement."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "The little community of Avignon, which was not treated in the mildest manner by the papal officers, prepared to emigrate to the kingdom of Judah in the spring of the year 1666."
+    }
+   ]
+  },
+  {
+   "id": "event:shabbetai-zvi-becomes-muslim",
+   "tradition": "jewish",
+   "title": "Shabbetai Zvi becomes a Muslim",
+   "startYear": 1666,
+   "endYear": 1666,
+   "dating": "recorded",
+   "place": "Edirne",
+   "description": "He takes the turban before the Ottoman sultan.",
+   "detail": "Many who had believed in him were deeply shaken. Some kept their faith in him and explained the change as part of his task.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "The following day (Elul 13, September 14, 1666) he was brought before the sultan."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Some of Sabbataï's followers also went over to Islam."
+    }
+   ]
+  },
+  {
+   "id": "event:jews-expelled-from-oran",
+   "tradition": "jewish",
+   "title": "Spain expels the Jews of Oran",
+   "startYear": 1669,
+   "endYear": 1669,
+   "dating": "recorded",
+   "place": "Oran, Algeria",
+   "description": "They are given eight days to leave.",
+   "detail": "Some families had served Spain there as interpreters for generations. Many settled at Villefranche, near Nice.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Nevertheless, the queen-dowager suddenly ordered the banishment of the Jews from the district, because she could no longer tolerate people of this race in her realm."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "At the urgent request of Jewish grandees the governor allowed the Jews eight days' grace during the Passover, and admitted that they were banished, not because of misconduct or treason, but simply on account of the regent's intolerance (end of April, 1669)."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "The exiles settled in the district of Savoy, at Villafranca, near Nice."
+    }
+   ]
+  },
+  {
+   "id": "event:raphael-levy-of-metz",
+   "tradition": "jewish",
+   "title": "Raphael Levy is put to death in Metz",
+   "startYear": 1670,
+   "endYear": 1670,
+   "dating": "recorded",
+   "place": "Metz",
+   "description": "He was falsely accused of killing a Christian child.",
+   "detail": "He said that he was innocent even under torture. The king’s council later found that the court had been wrong.",
+   "tags": [
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Accordingly, Raphael Levi was stretched on the rack, and, though he maintained his innocence in the tone of convincing truth, he was condemned by the Metz parliament, and put to death with torture, which he resolutely bore (January, 1670)."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "The king's council ordered the records of the Metz parliament to be sent in, and decided (end of 1671) that judicial murder had been committed in the case of Raphael Levi."
+    }
+   ]
+  },
+  {
+   "id": "event:spinozas-theological-political-treatise",
+   "tradition": "jewish",
+   "title": "Spinoza’s book on religion and the state appears",
+   "startYear": 1670,
+   "endYear": 1670,
+   "dating": "recorded",
+   "place": "Amsterdam",
+   "description": "It is printed without his name and with a false city on its title page.",
+   "detail": "It argued for the freedom to think and read the Bible as a human book. The Dutch authorities banned it, which led more people to read it.",
+   "tags": [
+    "cultural & social",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "As might have been foreseen, the appearance of \"The Theologico-Political Treatise\" (1670), made an extraordinary stir."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Spinoza's influential friends were not able to protect it; it was condemned by a decree of the States General, and forbidden to be sold--which only caused it to be read more eagerly."
+    }
+   ]
+  },
+  {
+   "id": "event:jews-settle-in-brandenburg",
+   "tradition": "jewish",
+   "title": "Brandenburg lets Jews settle again",
+   "startYear": 1670,
+   "endYear": 1670,
+   "dating": "recorded",
+   "place": "Berlin",
+   "description": "Its ruler offers to take in families driven out of Vienna.",
+   "detail": "Fifty families came. They paid a yearly protection tax, and could have prayer rooms but no synagogue.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Fifty families were received by Elector Frederick William, in the Mark of Brandenburg."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Frederick William himself took the step so difficult for many; he wrote (April, 1670) to his ambassador, Andrew Neumann, at Vienna, that he was inclined to receive into the electoral Mark from forty to fifty prosperous Jewish families of the exiles from Vienna under certain conditions and limitations."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "They were not permitted to have synagogues, but could have prayer-rooms, and appoint a school-master and a butcher (Shochet)."
+    }
+   ]
+  },
+  {
+   "id": "event:amsterdam-portuguese-synagogue",
+   "tradition": "jewish",
+   "title": "Amsterdam’s Portuguese synagogue opens",
+   "startYear": 1675,
+   "endYear": 1675,
+   "dating": "recorded",
+   "place": "Amsterdam",
+   "description": "Its opening is celebrated for days.",
+   "detail": "Work had begun in 1671 and was held up by war. The building is still used today.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "At this time when two forces of Jewish origin were antagonizing Judaism in the East and the West, the Portuguese community, increased to the number of four thousand families, undertook (1671) the building of a splendid synagogue, and after some years finished the huge work, which had been interrupted by war troubles."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "The dedication of the synagogue (Ab 10, August 2, 1675), was celebrated with great solemnity and pomp."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-shabbetai-zvi",
+   "tradition": "jewish",
+   "title": "Death of Shabbetai Zvi",
+   "startYear": 1676,
+   "endYear": 1676,
+   "dating": "recorded",
+   "place": "Ulcinj, Montenegro",
+   "description": "He dies in exile, far from any Jewish community.",
+   "detail": "The sultan’s officials had sent him away after he was found singing psalms with Jews. Small groups went on believing in him.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "The Turkish patrol having surprised him in a village (Kuru Gisme) near Constantinople, while singing psalms in a tent with some Jews, and the Bostanji Bashi (officer) having reported it, the grand vizir commanded the Kaimakam to banish him to Dulcigno, a small town in Albania, where no Jews dwelt."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "There he died, abandoned and forsaken, it was afterwards said, on the Day of Atonement, 1676."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-spinoza",
+   "tradition": "jewish",
+   "title": "Death of Baruch Spinoza",
+   "startYear": 1677,
+   "endYear": 1677,
+   "dating": "recorded",
+   "place": "The Hague",
+   "description": "His main work, the Ethics, is printed later in the year.",
+   "detail": "The Jewish community of Amsterdam had put him out in 1656. He earned a living by grinding lenses.",
+   "tags": [
+    "death",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "He died not long afterwards, or rather, passed gently away as with a divine kiss (February 21, 1677), about five months after Sabbataï Zevi."
+    }
+   ]
+  },
+  {
+   "id": "event:donme-of-salonica",
+   "tradition": "jewish",
+   "title": "Hundreds of Jews in Salonica become Muslims",
+   "startYear": 1687,
+   "endYear": 1687,
+   "dating": "approximate",
+   "place": "Salonica",
+   "description": "They still believe in Shabbetai Zvi.",
+   "detail": "Their descendants are known as the Dönme, and kept their own customs for generations. Many scholars date the change to 1683.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "They all, to the number of four hundred it is said, assumed the white turban (about 1687), and displayed more earnestness than Sabbataï in their newly-adopted faith."
+    }
+   ]
+  },
+  {
+   "id": "event:swedish-scholar-visits-karaites",
+   "tradition": "jewish",
+   "title": "A Swedish scholar goes to meet the Karaites",
+   "startYear": 1690,
+   "endYear": 1690,
+   "dating": "approximate",
+   "place": "Lithuania",
+   "description": "King Charles XI sends Gustav Peringer to study their life and books.",
+   "detail": "Karaites follow the Hebrew Bible and not the Talmud. The king hoped that they might be close to Protestants.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Nevertheless King Charles XI felt extraordinary interest in the Jews, still more in the Karaites, who pretended to follow the simple word of God without the accretion of traditions, and were said to bear great resemblance to the Protestants."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Charles XI accordingly sent a professor of Upsala, learned in Hebrew literature, Gustavus Peringer of Lilienblad (about 1690), to Poland for the purpose of seeking out the Karaites, informing himself of their manner of life and their customs, and especially buying their writings without regard to cost."
+    }
+   ]
+  },
+  {
+   "id": "event:eisenmenger-book-stopped",
+   "tradition": "jewish",
+   "title": "The emperor stops a book against the Jews",
+   "startYear": 1700,
+   "endYear": 1700,
+   "dating": "approximate",
+   "place": "Vienna",
+   "description": "Samuel Oppenheimer has warned that it could lead to violence.",
+   "detail": "The book, by Johann Eisenmenger, used Jewish texts to attack Jews and was full of false charges. It was printed later, in Prussia, and has been used by antisemites since.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "A riotous assault was made upon his house, which was broken into, and everything there, including the money-chest, was plundered (July 17, 1700)."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Hence from personal motives and on public grounds Samuel Oppenheim exerted himself to prevent the 2,000 copies of Eisenmenger's work from seeing the light of day."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "An edict was therefore issued by the emperor forbidding its dissemination."
+    }
+   ]
+  },
+  {
+   "id": "event:prussia-orders-on-alenu",
+   "tradition": "jewish",
+   "title": "Prussia puts rules on the Alenu prayer",
+   "startYear": 1703,
+   "endYear": 1703,
+   "dating": "recorded",
+   "place": "Berlin",
+   "description": "The king orders that it be said aloud.",
+   "detail": "Some had falsely claimed that the prayer insulted Jesus, and rabbis swore that it did not. Officials were sent to listen in synagogues.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "The Jews everywhere solemnly declared on oath that they did not refer to Jesus in this prayer at the place where the lacuna was left in the prayer-books."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "As the king continued to suspect the Jews of reviling Jesus in thought, he issued orders characteristic of the time (1703)."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "But he commanded them on pain of punishment to refrain from those words, to utter the prayer \"Alenu\" aloud, and not to spit while so doing."
+    }
+   ]
+  },
+  {
+   "id": "event:surenhuis-latin-mishnah",
+   "tradition": "jewish",
+   "title": "A full Latin Mishnah is finished",
+   "startYear": 1703,
+   "endYear": 1703,
+   "dating": "recorded",
+   "place": "Amsterdam",
+   "description": "The Dutch scholar Willem Surenhuis has worked on it for years.",
+   "detail": "It let Christian scholars read the Mishnah with two of its main commentaries. He wrote that they should value this learning.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "William Surenhuysius, a young man of Amsterdam, in the course of many years translated the Mishna with two commentaries upon it into Latin (printed 1698-1703)."
+    }
+   ]
+  },
+  {
+   "id": "event:hayon-dispute-in-amsterdam",
+   "tradition": "jewish",
+   "title": "A dispute over Nehemiah Hayon divides Amsterdam",
+   "startYear": 1713,
+   "endYear": 1713,
+   "dating": "recorded",
+   "place": "Amsterdam",
+   "description": "The Portuguese community clears him of heresy.",
+   "detail": "The rabbi Zvi Ashkenazi had said that Hayon’s book taught Shabbetai Zvi’s ideas. He left the city soon after.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "It was officially made known in the synagogues (August 14, 1713) that Chayon was acquitted of the charge of heresy brought against him, and that he had been innocently persecuted."
+    }
+   ]
+  },
+  {
+   "id": "event:sabbatian-messenger-caught",
+   "tradition": "jewish",
+   "title": "Rabbis in Frankfurt expose a secret messenger",
+   "startYear": 1725,
+   "endYear": 1725,
+   "dating": "recorded",
+   "place": "Frankfurt",
+   "description": "Moses Meir Kamenker carries writings of Shabbetai Zvi’s followers.",
+   "detail": "Letters that he carried led to bans in several cities. They also drew the young Jonathan Eybeschütz into suspicion.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Their leaders secretly sent (1725) an emissary in the person of Moses Meïr Kamenker into Moravia, Bohemia, and Germany, to establish a connection with the Sabbatians of these countries, and perhaps also to beg for money for their undertaking."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Many heretical writings were found upon him as well as letters by Sabbatians, amongst them letters from and to Eibeschütz."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "An examination of witnesses was held by three rabbis (July, 1725)."
+    }
+   ]
+  },
+  {
+   "id": "event:luzzatto-writings-banned",
+   "tradition": "jewish",
+   "title": "Venice’s rabbis ban Moses Chaim Luzzatto’s writings",
+   "startYear": 1734,
+   "endYear": 1734,
+   "dating": "recorded",
+   "place": "Venice",
+   "description": "He had said that a heavenly voice taught him.",
+   "detail": "He was in his twenties and lived in Padua. He later wrote “The Path of the Upright”, which is still widely studied.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "They sent three inquisitors to Padua to examine him, search his house for writings, and make him declare on oath that he would publish nothing without first submitting it to the censorship of the Venetian council of rabbis."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "The Venetian rabbis then excommunicated him, and condemned his writings to the flames (December, 1734), taking care to give notice of their proceedings to all the communities in Germany, particularly to the \"big drum,\" Chages."
+    }
+   ]
+  },
+  {
+   "id": "event:jews-expelled-from-prague",
+   "tradition": "jewish",
+   "title": "Maria Theresa expels the Jews of Prague",
+   "startYear": 1744,
+   "endYear": 1744,
+   "dating": "recorded",
+   "place": "Prague",
+   "description": "More than twenty thousand people must leave in winter.",
+   "detail": "She accused them of helping her enemies in a war. England, Holland and others spoke up for them, and most were let back within a few years.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "The most Catholic empress, who was at once good-natured and hard-hearted, published a decree, December 18, 1744, for Bohemia, January 2, 1745, for Moravia, that all Jews in these royal provinces should, \"for several important reasons,\" within a brief period be banished; and that Jews found in these crown lands after the expiration of this period should be \"removed by force of arms.\""
+    },
+    {
+     "source": "graetz-1895",
+     "text": "The Jews of Prague, more than 20,630 souls, were obliged in the depth of winter hurriedly to leave the town and suffer in the villages; and the royal cities were forbidden to harbor them even temporarily."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "The clergy, too, spoke on their behalf, and the ambassadors of Holland and England interceded warmly and urgently for them."
+    }
+   ]
+  },
+  {
+   "id": "event:emden-and-eybeschutz",
+   "tradition": "jewish",
+   "title": "Jacob Emden and Jonathan Eybeschütz fall out over amulets",
+   "startYear": 1751,
+   "endYear": 1751,
+   "dating": "approximate",
+   "place": "Hamburg",
+   "description": "Emden says that they hold secret prayers to Shabbetai Zvi.",
+   "detail": "Eybeschütz was chief rabbi of Hamburg, Altona and Wandsbek, and denied it. Rabbis across Europe took sides, and scholars still debate the case.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Emden solemnly declared in his synagogue that he held the writer of the amulets to be a Sabbatian heretic who deserved to be excommunicated, that he did not charge the chief rabbi with their composition, but that the latter was in duty bound to clear himself from suspicion."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Letters had meantime been sent from Metz with other amulets (1751), which Eibeschütz had distributed there, and the genuineness of which he had himself admitted, clearly demonstrating that he revered Sabbataï Zevi as the Messiah and saviour."
+    }
+   ]
+  },
+  {
+   "id": "event:jewish-naturalisation-act",
+   "tradition": "jewish",
+   "title": "Britain passes and then drops a law for Jews",
+   "startYear": 1753,
+   "endYear": 1753,
+   "dating": "recorded",
+   "place": "London",
+   "description": "It would have let Jews born abroad become British.",
+   "detail": "Merchants and preachers spoke against it, and there were angry crowds. Parliament took it back within months.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Surprisingly enough, a bill was passed by the Upper House permitting Jews who had resided in England or Ireland for three consecutive years to be naturalized; but they were not to occupy any secular or clerical office, nor to receive the Parliamentary franchise."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "The majority of the Lower House also agreed to the bill, and George II ratified it (March, 1753)."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "This at once became doubtful: imprecations were immediately thundered from pulpits, guilds, and the taverns against the ministry which had urged the Naturalization Act for Jews."
+    }
+   ]
+  },
+  {
+   "id": "event:pinto-answers-voltaire",
+   "tradition": "jewish",
+   "title": "Isaac de Pinto answers Voltaire",
+   "startYear": 1762,
+   "endYear": 1762,
+   "dating": "recorded",
+   "place": "Amsterdam",
+   "description": "He tells him that no whole people should be judged at once.",
+   "detail": "Voltaire had written harshly about the Jews. De Pinto’s own reply set Portuguese Jews above others, and some Jews criticised it.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Pinto consented, or rather followed his own inclination, and prepared the \"Reflections\" upon Voltaire's defamation of Judaism (1762)."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "He told this reckless calumniator that the crime of libeling single individuals was increased when the false accusations affected a whole nation, and reached its highest degree when directed against a people insulted by all men, and when the responsibility for the misdeeds of a few is laid upon the whole body,"
+    }
+   ]
+  },
+  {
+   "id": "event:mendelssohn-wins-prize",
+   "tradition": "jewish",
+   "title": "Moses Mendelssohn wins the Berlin Academy’s prize",
+   "startYear": 1763,
+   "endYear": 1763,
+   "dating": "recorded",
+   "place": "Berlin",
+   "description": "Immanuel Kant’s essay is given a mention.",
+   "detail": "The question was whether truths in philosophy can be proved like mathematics. In the same year the king gave him the right to stay in Berlin.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "The Berlin Academy had offered a prize for an essay upon the subject, \"Are philosophical (metaphysical) truths susceptible of mathematical demonstration?\" Modestly Mendelssohn set to work to solve this problem."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Still his work gained the prize (June, 1763), not alone over Abt, but even over Kant, whose essay received only honorable mention."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "In the same year (October, 1763), he received a distinction from King Frederick, characteristic of the low condition of the Jews in Prussia."
+    }
+   ]
+  },
+  {
+   "id": "event:mendelssohn-answers-lavater",
+   "tradition": "jewish",
+   "title": "Mendelssohn answers a call to become a Christian",
+   "startYear": 1769,
+   "endYear": 1769,
+   "dating": "recorded",
+   "place": "Berlin",
+   "description": "The Swiss pastor Lavater had challenged him in public.",
+   "detail": "He wrote that Jews do not try to convert others, and that he was firm in his own faith. The dispute drew readers all over Europe.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "At the end of 1769, in a public letter addressed to Christendom and Lavater, its representative, Mendelssohn in the mildest form wrote most cutting truths, whose utterance in former times would inevitably have led to bloodshed or the stake."
+    }
+   ]
+  },
+  {
+   "id": "event:early-burial-dispute",
+   "tradition": "jewish",
+   "title": "A German duke forbids burial on the same day",
+   "startYear": 1772,
+   "endYear": 1772,
+   "dating": "recorded",
+   "place": "Schwerin",
+   "description": "He fears that people may be buried alive.",
+   "detail": "Jewish custom calls for quick burial. Jacob Emden defended it, while Mendelssohn told the community that waiting was allowed.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "The Duke of Mecklenburg-Schwerin, to avoid the dangers of premature interment, had in a mild, fatherly way (April, 1772) forbidden the Jews of his land to bury the dead at once, according to Jewish usage."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "The representatives of the congregations of Schwerin supplicated Jacob Emden, of Altona, the aged champion of orthodoxy, to demonstrate from Talmudic and Rabbinic laws, that prolonged exposure of a corpse was an important infringement of Jewish law."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "How astounded were they to learn, from a letter of Mendelssohn's (May, 1772), that he agreed with the ducal order, that the dead should not be buried before the third day; because, according to the experience of competent physicians, cases of apparent death were possible;"
+    }
+   ]
+  },
+  {
+   "id": "event:nathan-the-wise",
+   "tradition": "jewish",
+   "title": "Lessing publishes “Nathan the Wise”",
+   "startYear": 1779,
+   "endYear": 1779,
+   "dating": "recorded",
+   "place": "Germany",
+   "description": "A Jew is the hero of the play.",
+   "detail": "It asks Jews, Christians and Muslims to live as brothers. Lessing’s friend Moses Mendelssohn is thought to be the model for Nathan.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "As soon as it appeared (spring, 1779), intense wrath was felt against the poet, as if he had degraded Christianity."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "The \"Fragments\" and his polemics against Göze had not made him so many enemies as \"Nathan.\" Even his friends greeted him coldly, shunned him, excluded him from the social reunions he loved, and left him to the persecution of his adversaries."
+    }
+   ]
+  },
+  {
+   "id": "event:dohm-on-jewish-rights",
+   "tradition": "jewish",
+   "title": "Christian Wilhelm Dohm calls for Jewish rights",
+   "startYear": 1781,
+   "endYear": 1781,
+   "dating": "recorded",
+   "place": "Berlin",
+   "description": "His book asks rulers to give Jews equal treatment.",
+   "detail": "Jews of Alsace had asked Mendelssohn for help, and he turned to Dohm. The book was argued over for years.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Thus originated his never-to-be-forgotten work, \"Upon the Civil Amelioration of the Condition of the Jews\" (finished August, 1781), the first step towards removing the heavy yoke from the neck of the Jews."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Dohm's apology has no clerical tinge about it, but was addressed to sober, enlightened statesmen, and laid particular stress upon the political advantages."
+    }
+   ]
+  },
+  {
+   "id": "event:berlin-jewish-free-school",
+   "tradition": "jewish",
+   "title": "A Jewish Free School teaches in Berlin",
+   "startYear": 1781,
+   "endYear": 1791,
+   "dating": "approximate",
+   "place": "Berlin",
+   "description": "Its pupils study modern subjects.",
+   "detail": "More than five hundred pupils had finished by 1791. Other communities copied it, though it gave less and less time to Jewish learning.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "The Free School, conducted by David Friedländer and his brother-in-law, Itzig Daniel Itzig, was not managed according to Wessely's ideal plan."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "In ten years (1781-1791) over five hundred well-taught pupils were graduated from the school--apostles of the Berlin spirit, who spread its influence in all directions."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "It became a model school for German and other communities."
+    }
+   ]
+  },
+  {
+   "id": "event:wessely-words-of-peace",
+   "tradition": "jewish",
+   "title": "Naphtali Herz Wessely calls for new Jewish schools",
+   "startYear": 1782,
+   "endYear": 1782,
+   "dating": "recorded",
+   "place": "Berlin",
+   "description": "His Hebrew letter praises the emperor’s order to open schools.",
+   "detail": "He said that general learning should come before Talmud study. Several leading rabbis condemned the letter.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "As soon as he was informed that the rigidly orthodox party in Vienna regretted the order to establish schools as an interference with their liberty of conscience, he addressed a Hebrew letter (March, 1782), called \"Words of Peace and Truth,\" to the Austrian congregations, exhorting them to welcome it as a benefit, to rejoice in it, and at once execute it."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "He explained that it was a religious duty of the Jews, recommended even by the Talmud, to acquire general culture, that the latter must even precede a knowledge of religion, and that only by such means could they remove the disgrace which, owing to their ignorance, had weighed upon them for so long a time."
+    }
+   ]
+  },
+  {
+   "id": "event:mendelssohns-jerusalem",
+   "tradition": "jewish",
+   "title": "Mendelssohn publishes “Jerusalem”",
+   "startYear": 1783,
+   "endYear": 1783,
+   "dating": "recorded",
+   "place": "Berlin",
+   "description": "He writes that no state or faith should force belief.",
+   "detail": "He described Judaism as a law to live by and not a set of beliefs. The book is a landmark of modern Jewish thought.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "This he did in a work entitled \"Jerusalem,\" or \"Upon Ecclesiastical Power and Judaism\" (spring, 1783), whose purity of contents and form is a memorial of his lofty genius."
+    }
+   ]
+  },
+  {
+   "id": "event:ha-measef-journal",
+   "tradition": "jewish",
+   "title": "A new Hebrew journal, Ha-Me’assef, begins",
+   "startYear": 1783,
+   "endYear": 1783,
+   "dating": "approximate",
+   "place": "Königsberg",
+   "description": "Its name means “The Gatherer”.",
+   "detail": "Young writers wanted to make Hebrew a language of poems, science and news. The journal helped to spread the Jewish Enlightenment.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Fresh names appeared in the newly-established organ, and their owners, under the collective name of Measfim, contributors to \"The Gatherer\" (Meassef, first published in the autumn of 1783), mark a definite tendency, a _Sturm und Drang_ period of neo-Hebraic literature."
+    }
+   ]
+  },
+  {
+   "id": "event:mirabeau-on-jewish-rights",
+   "tradition": "jewish",
+   "title": "Mirabeau writes in favour of Jewish rights",
+   "startYear": 1787,
+   "endYear": 1787,
+   "dating": "recorded",
+   "place": "France",
+   "description": "He had met Mendelssohn’s friends in Berlin.",
+   "detail": "His book praised Mendelssohn and asked for reform. He soon became a leader of the French Revolution.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Count Mirabeau (born 1749; died 1791), who was always on the side of the oppressed against the oppressors, was first induced, by his intimacy with Mendelssohn's circle, to raise his voice of thunder on behalf of the Jews."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Filled with admiration for the grand personality of Mendelssohn, and inspired by the thought of accomplishing the deliverance of an enslaved race, Mirabeau wrote his important work \"Upon Mendelssohn and the Political Reform of the Jews\" (1787)."
+    }
+   ]
+  },
+  {
+   "id": "event:attacks-on-jews-in-alsace",
+   "tradition": "jewish",
+   "title": "Crowds attack the Jews of Alsace",
+   "startYear": 1789,
+   "endYear": 1789,
+   "dating": "recorded",
+   "place": "Alsace",
+   "description": "Houses are robbed as the Revolution spreads.",
+   "detail": "Many people fled to Basel in Switzerland. The city took them in, although Jews were not allowed to live there.",
+   "tags": [
+    "disasters & crisis",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "In Alsace the lower classes of the people at the same time made a fierce attack upon the Jews (beginning of August, 1789)--perhaps incited by secret Jew-haters--destroying their houses, plundering their property, and forcing them to flee half-naked."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "The Alsatian Jews mostly escaped to Basle, and although no Jew was allowed to live there, the fugitives were sheltered and sympathetically treated."
+    }
+   ]
+  },
+  {
+   "id": "event:portuguese-jews-french-citizens",
+   "tradition": "jewish",
+   "title": "France makes its Portuguese Jews citizens",
+   "startYear": 1790,
+   "endYear": 1790,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "The law covers the Jews of Bordeaux, Bayonne and Avignon.",
+   "detail": "The larger communities of Alsace and Lorraine had to wait. They became citizens the next year.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Nevertheless, the majority decided that those Jews in France who were called Portuguese, Spaniards, or Avignonese (of Bordeaux and Bayonne) should enjoy full privileges as active citizens, and the king at once approved of this law."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "It was the first legal recognition of the Jews as citizens, and, though only a partial recognition, it at least would serve as a precedent."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Next day (January 29, 1790), the Jews of Paris obtained a certificate, couched in most flattering terms, and testifying to their excellent reputation, from the inhabitants of the district of the Carmelites, where most Jews dwelt at this time."
+    }
+   ]
+  },
+  {
+   "id": "event:dutch-jews-gain-equal-rights",
+   "tradition": "jewish",
+   "title": "Dutch Jews gain equal rights",
+   "startYear": 1796,
+   "endYear": 1796,
+   "dating": "recorded",
+   "place": "The Hague",
+   "description": "The National Assembly votes for it after a long debate.",
+   "detail": "Some Jewish leaders had not wanted it, for fear of losing their own courts and customs. Two Jews were soon elected to the assembly.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "After a long debate, the complete equality of the Batavian Jews was finally decreed (September 2, 1796), with the addition, for those who wished to make use of it."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "They had no ambition to obtain state offices, and saw in citizenship only a burden and a danger to religion."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "The orthodox were also greatly flattered when two Jews, Bromet and De Lemon, were elected as deputies for Amsterdam."
+    }
+   ]
+  },
+  {
+   "id": "event:adath-jeshurun-amsterdam",
+   "tradition": "jewish",
+   "title": "A new congregation forms in Amsterdam",
+   "startYear": 1796,
+   "endYear": 1796,
+   "dating": "recorded",
+   "place": "Amsterdam",
+   "description": "Its members want change in the community’s rules.",
+   "detail": "Adath Jeshurun made small changes to the prayers and to burial. The older community forbade its members to marry into it.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Upon this the advanced left the existing synagogue, established their own congregation, and declared that they constituted the real community (Adath Jeshurun, formed at the end of 1796)."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "The conservative members of the old community thereupon passed a kind of interdict upon the separatists, forbade their own congregants to have any intercourse, or to intermarry with them."
+    }
+   ]
+  },
+  {
+   "id": "event:isaac-da-costa-atias",
+   "tradition": "jewish",
+   "title": "A Jew leads the Dutch National Assembly",
+   "startYear": 1798,
+   "endYear": 1798,
+   "dating": "recorded",
+   "place": "The Hague",
+   "description": "Isaac da Costa Atias is chosen as its president.",
+   "detail": "Jews had won equal rights there two years before. He had already served on Amsterdam’s city council.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "They were still more pleased with the idea of equalization when the Jewish deputy, Isaac da Costa Atias, was successively elected a member of the city council, of the National Assembly, and finally to the position of President of the same (1798)."
+    }
+   ]
+  },
+  {
+   "id": "event:napoleon-and-the-jews-of-palestine",
+   "tradition": "jewish",
+   "title": "Napoleon’s army enters Palestine",
+   "startYear": 1799,
+   "endYear": 1799,
+   "dating": "recorded",
+   "place": "Palestine",
+   "description": "He is said to have called on Jews to join him.",
+   "detail": "The Jews of Jerusalem helped to build up the city’s walls against him. Scholars doubt that he ever gave out such a call.",
+   "tags": [
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "El Arish and Gaza in the south-west of Palestine fell into the hands of the French army, which scarcely numbered 12,000 men (17th and 25th February, 1799)."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "At the command of the sub-pasha, or Motusallim, the inhabitants began to throw up ramparts, the Jews taking part in the work."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Bonaparte had issued a summons to the Asiatic and African Jews to march under his banners, promising to give them the Holy Land, and restore ancient Jerusalem to its pristine splendor."
+    }
+   ]
+  },
+  {
+   "id": "event:brunswick-ends-jewish-toll",
+   "tradition": "jewish",
+   "title": "Brunswick ends the body tax on Jews",
+   "startYear": 1803,
+   "endYear": 1803,
+   "dating": "recorded",
+   "place": "Brunswick, Germany",
+   "description": "Israel Jacobson has asked its duke to do so.",
+   "detail": "Jews had to pay the toll when they crossed a border, as was done for cattle. Other German states dropped it in these years.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "The former, court agent and finance counselor to the Prince of Brunswick, succeeded in procuring the abolition of the poll-tax in the territories of Brunswick-Lüneburg (April 23, 1803)."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "He therefore issued a summons to German and foreign Jews (September, 1803), asking them to subscribe to a fund, from which the cost of abolishing the poll-tax might be defrayed."
+    }
+   ]
+  },
+  {
+   "id": "event:assembly-of-jewish-notables",
+   "tradition": "jewish",
+   "title": "Napoleon calls an assembly of Jewish leaders",
+   "startYear": 1806,
+   "endYear": 1806,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "He puts twelve questions to them.",
+   "detail": "They were asked about marriage, lending and loyalty to France. The Great Sanhedrin met the next year to confirm the answers.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "The decree which announced this resolution (May 30, 1806) was couched in harsh terms."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "A summons from the minister, addressed to each member singly (July 23, 1806), enlightened them but little."
+    }
+   ]
+  },
+  {
+   "id": "event:westphalia-equal-rights",
+   "tradition": "jewish",
+   "title": "The kingdom of Westphalia makes Jews full citizens",
+   "startYear": 1808,
+   "endYear": 1808,
+   "dating": "recorded",
+   "place": "Kassel",
+   "description": "King Jerome, Napoleon’s brother, signs the order.",
+   "detail": "Special taxes on Jews ended there. The rights were lost when the kingdom fell in 1813.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Jerome, juster and more honest than his brother, issued an edict (January 12, 1808) declaring all Jews of his state without exception to be full citizens, abolishing Jew-taxes of every description,"
+    }
+   ]
+  },
+  {
+   "id": "event:napoleons-infamous-decree",
+   "tradition": "jewish",
+   "title": "Napoleon limits the trade and movement of Jews",
+   "startYear": 1808,
+   "endYear": 1808,
+   "dating": "recorded",
+   "place": "Paris",
+   "description": "French Jews call it the Infamous Decree.",
+   "detail": "It put limits on lending, trade and moving house for ten years. It was allowed to lapse in 1818.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "He expressed (March 17, 1808) his approval of the wretched consistorial organization which degraded the officials of the synagogue to the level of policemen, and regulated the civil position of the Jews, or rather made encroachments on their hitherto favorable condition, although he repeatedly assured them that their equalization would suffer no restrictions."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "The unjust Napoleonic law which had suspended the equality of the Jews of the German departments for ten years in respect of free migration and commerce was to fall into abeyance after the end of the respite (March 17, 1818), unless it was prolonged."
+    }
+   ]
+  },
+  {
+   "id": "event:frankfurt-jews-gain-rights",
+   "tradition": "jewish",
+   "title": "Frankfurt’s Jews buy equal rights",
+   "startYear": 1811,
+   "endYear": 1811,
+   "dating": "recorded",
+   "place": "Frankfurt",
+   "description": "The city’s ghetto rules end for a short time.",
+   "detail": "They agreed to pay a very large sum. The city took the rights back after Napoleon’s defeat.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "The law (published December 28, 1811) decreed, \"that all Jews living in Frankfort under protection, together with their children and descendants, should enjoy civil rights and privileges equally with other citizens.\" The Jews took the oath of citizenship, entered upon their privileges and duties, and Louis Baruch (Börne), a Jew, was employed in the ducal police."
+    }
+   ]
+  },
+  {
+   "id": "event:prussia-edict-of-1812",
+   "tradition": "jewish",
+   "title": "Prussia makes its Jews citizens",
+   "startYear": 1812,
+   "endYear": 1812,
+   "dating": "recorded",
+   "place": "Berlin",
+   "description": "They gain most rights but few government posts.",
+   "detail": "The king approved the law in March. It was not put into effect in the lands that Prussia gained in 1815.",
+   "tags": [
+    "political",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "At length--moved, it is said, by the interest taken by the Berlin Jews in commemorating the death of the much-suffering, lamented Queen Louise,--Frederick William gave his assent (March 11, 1812) to the equalization of all Jews at that time settled in Prussia."
+    }
+   ]
+  },
+  {
+   "id": "event:jewish-rights-at-vienna",
+   "tradition": "jewish",
+   "title": "Jews ask the Congress of Vienna to keep their rights",
+   "startYear": 1814,
+   "endYear": 1814,
+   "dating": "recorded",
+   "place": "Vienna",
+   "description": "Frankfurt’s community sends two men to speak for it.",
+   "detail": "Austria and Prussia supported them. The final wording let each German state take back rights that the French had given.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Together with his less known colleague, he presented a memorial (October, 1814) to the Congress, wherein the arguments in favor of the claim of the Frankfort Jews were clearly set forth."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "Hardenberg and Metternich in a letter on the subject expressed their disapproval of the oppressions to which the Jews in the Hanse Towns were subjected (January, 1815), and advised the Senate--advice which amounted to a command--to treat them in a humane, just spirit."
+    }
+   ]
+  },
+  {
+   "id": "event:lubeck-expels-jewish-families",
+   "tradition": "jewish",
+   "title": "Lübeck orders Jewish families to leave",
+   "startYear": 1815,
+   "endYear": 1815,
+   "dating": "recorded",
+   "place": "Lübeck",
+   "description": "They had moved there while the French ruled the city.",
+   "detail": "More than forty families were told to go. The city used a clause from the Congress of Vienna to do it.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Lübeck, protected by the unfair interpretation of a paragraph, ordered more than forty Jewish families to leave the town (September, 1815)."
+    }
+   ]
+  },
+  {
+   "id": "event:isaac-bernays-hamburg-rabbi",
+   "tradition": "jewish",
+   "title": "Isaac Bernays becomes rabbi in Hamburg",
+   "startYear": 1821,
+   "endYear": 1821,
+   "dating": "recorded",
+   "place": "Hamburg",
+   "description": "He knows both the Talmud and the university.",
+   "detail": "He kept to the traditional law and preached in German. Samson Raphael Hirsch was one of his pupils.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "The appointment of Bernays to the Hamburg rabbinate (November, 1821) created a stir: he was the first rabbi with a well-ordered secular education."
+    }
+   ]
+  },
+  {
+   "id": "event:heinrich-heine-baptised",
+   "tradition": "jewish",
+   "title": "The poet Heinrich Heine is baptised",
+   "startYear": 1825,
+   "endYear": 1825,
+   "dating": "recorded",
+   "place": "Germany",
+   "description": "He hopes that it will open a career to him.",
+   "detail": "Many posts in Germany were closed to Jews. He came to regret it, and Jewish themes stayed in his poems.",
+   "tags": [
+    "cultural & social",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "However, at the time when Heine was earnestly engaged in the study of Judaism, and became enthusiastic for its history, and hated Christianity most fiercely, he quietly passed over to the Christian fold (June 28, 1825), and assumed the baptismal name of Christian Johann Heinrich."
+    }
+   ]
+  },
+  {
+   "id": "event:gabriel-riesser-writes-for-equality",
+   "tradition": "jewish",
+   "title": "Gabriel Riesser writes for Jewish equality",
+   "startYear": 1831,
+   "endYear": 1831,
+   "dating": "recorded",
+   "place": "Hamburg",
+   "description": "He asks for equal rights without giving up Judaism.",
+   "detail": "He had been refused work as a lawyer because he was a Jew. He later became one of the first Jewish judges in Germany.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "In his first pamphlet (1831) he spoke with conscious pride, not alone against German rulers, but against the people, who refused permission to the Jews to ascend even the lowest rung on the ladder of distinction."
+    }
+   ]
+  },
+  {
+   "id": "event:nineteen-letters",
+   "tradition": "jewish",
+   "title": "Samson Raphael Hirsch publishes “Nineteen Letters”",
+   "startYear": 1836,
+   "endYear": 1836,
+   "dating": "recorded",
+   "place": "Oldenburg",
+   "description": "He uses the pen name Ben Uziel.",
+   "detail": "The book defends traditional Judaism in modern German. Hirsch became a founder of modern Orthodox Judaism.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "The \"Nineteen Letters on Judaism,\" by Ben Usiel, a disciple of Bernays (1836), were the first tones of a powerful opposition against the leveling of Judaism to a commonplace religion, to consist of sermons, German hymns, and confirmation, so forcing its generous proportions to adapt themselves to the narrow limits of the synagogue."
+    }
+   ]
+  },
+  {
+   "id": "event:hamburg-prayer-book-dispute",
+   "tradition": "jewish",
+   "title": "A new prayer book divides Hamburg’s Jews",
+   "startYear": 1841,
+   "endYear": 1841,
+   "dating": "recorded",
+   "place": "Hamburg",
+   "description": "The rabbi Isaac Bernays forbids its use.",
+   "detail": "The Hamburg Temple had changed prayers about the return to Zion. Rabbis across Germany gave their views.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "Chacham Bernays therefore renewed on a Sabbath, in the three synagogues (Marcheshvan 1, October 16, 1841), the proclamation against heretics which the three rabbis had issued on the foundation of the Temple, forbidding any Israelite to use this prayer-book."
+    }
+   ]
+  },
+  {
+   "id": "event:berlin-reform-association",
+   "tradition": "jewish",
+   "title": "A Reform association forms in Berlin",
+   "startYear": 1845,
+   "endYear": 1845,
+   "dating": "recorded",
+   "place": "Berlin",
+   "description": "About twenty men want a new form of Jewish worship.",
+   "detail": "It grew into a congregation that prayed mostly in German. It held its main service on Sundays.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1895",
+     "text": "At his suggestion, some twenty men, whose opinions upon these topics were in accord with his own, assembled for the purpose of establishing a sort of Church system of a peculiar type, called the Reform Association (April 2, 1845)."
+    },
+    {
+     "source": "graetz-1895",
+     "text": "They formed themselves into a congregation of about two hundred members, and celebrated a consecration (April 2, 1846), when Holdheim as high priest offered up clouds of incense."
+    }
+   ]
+  }
+ ]
+}

@@ -7,6 +7,54 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 ### One rule for every text you can translate
 Find & Replace and starting a project from your own translation now follow the same list of open texts as the editor, instead of naming the Tanakh and New Testament themselves. Those two are still the only texts open, and an edition whose license forbids changes still cannot be opened. Run migration `20270101031500_start_from_open_collections.sql` before the app (AUS-339, #502).
 
+### Keep word-card references focused on desktop (#351)
+Changing the book filter no longer switches the active word when a shorter result exposes scripture underneath the pointer. Explicit clicks, keyboard navigation, hover-only lookup and dismissal remain available. No database migration.
+
+### Word references by book (#351)
+The References tab of a word card says how often the word occurs in each book and can show one book at a time. Counts and matches stay inside the work the word came from, in passage order. On phones the last lines of a half-height word card can now be scrolled into view. Needs `20270101031900_word_reference_books.sql` before the code.
+
+### English verses beside the right Greek (#136)
+At Matthew 23:13–14 and Philippians 1:16–17 the World English Bible follows another order than the Greek text, so each English verse stood beside the wrong Greek one. They now match in the reader, guides, exports and offline copies. The Luther, Reina-Valera and Van Dyck texts had the same mismatch in Philippians and are fixed too. Wording, notes, links and project translations are unchanged. Needs `20270101031800_web_verses_beside_their_greek.sql`.
+
+### Choose once whether to publish your profile (#375)
+The first time you open a private Profile, DrashX asks whether to publish it and show it in search. The question lists exactly what would become public. Keep private, Close and Escape all keep it private, and it is not asked again. Anyone whose profile is or was public is never asked. Migration 20270101030000 adds the saved answer and an off switch: private.profile_publish_prompt_controls.enabled stays false until the release owner turns it on.
+
+### Timeline: the Reformation from 1517 to 1600 (#695)
+105 new events, from Luther before Cardinal Cajetan to Robert Browne: debates, church orders, Bibles and hymnbooks, and people put to death by Catholic and Protestant governments alike. Each has exact quotations from Schaff’s public-domain histories; views and counts that are his are attributed to him.
+
+### Church history from 1296 to 1545 on the timeline (#695)
+The timeline gains 120 events from church history, among them the end of the Templars, the popes at Avignon, three rival popes and the councils that replaced them, the Hussites heard at Basel, union attempts with the Greek, Armenian and Coptic churches, Savonarola’s Florence, the first bishops’ sees in the Americas and Thomas More’s Utopia. Dates that sources disagree on are marked approximate.
+
+### Jewish history from 118 to 1290 on the timeline (#695)
+The timeline gains 110 events from Jewish history, among them the end of Hadrian’s bans, Rome’s tax on the patriarch’s funds, the closing and reopening of Babylonia’s academies, the councils of Spain and France, crusader attacks and the communities that survived them, Maimonides’s letter to his translator and England’s Jews before their expulsion. Dates that sources disagree on are marked approximate.
+
+### Church history from 595 to 1282 on the timeline (#695)
+The timeline gains 91 events from church history, among them the exile of Pope Martin, the founding of Fulda and Corvey, the death of Cyril in Rome, Bishop Wazo's call for toleration, the first and only English pope, England's closed churches under King John and the letter to Prester John. Dates that sources disagree on are marked approximate.
+
+### Islamic history from 1499 to 1881 on the timeline (#695)
+The timeline gains 77 events from Ottoman, North African, Mughal and Persian history, among them the fall of Rhodes, Cervantes in Algiers, the explosion at the Parthenon, Nadir Shah in India, the blinding of Shah Alam II and Morocco's treaty with the United States. Dates that sources disagree on are marked approximate.
+
+### Jewish history from 1621 to 1845 on the timeline (#695)
+The timeline gains 62 events, among them the Whitehall meeting on letting Jews live in England, the death of Spinoza, the opening of Amsterdam's Portuguese synagogue, the expulsion from Prague, Mendelssohn's Jerusalem and the first laws that gave Jews equal rights. Dates that sources disagree on are marked approximate.
+
+### Islamic history from 717 to 1269 on the timeline (#695)
+The timeline gains 58 events, among them the Nilometer on Rawda island, the first Muslim landing in Sicily, the taking of the Black Stone from Mecca, the public lessons in Cairo, the castle of Alamut, the truce of Saladin and Richard I, and the repairs made in Jerusalem by Baybars. Dates that sources disagree on are marked approximate.
+
+### Jewish history from 640 to 1037 on the timeline (#695)
+The timeline gains 44 events, among them the move of the Kalonymos family to Mainz, Saadia's quarrel with the exilarch, the closing of the academy at Sura and the Khazar king's answer to Hasdai ibn Shaprut. Dates that sources disagree on are marked approximate.
+
+### Christian history from 1049 to 1514 on the timeline (#695)
+The timeline gains 74 events of medieval Christian history, among them the start of Cambridge University, the friars sent to the Mongols, the first archbishop of Beijing, the English law against the Lollards, the Compacts of Basel and the printing of the Complutensian New Testament. Each one quotes its source, and dates that sources disagree on are marked approximate.
+
+### Jewish history, 1140–1511, on the timeline
+Adds 51 sourced events to the timeline: scholars from Abraham ibn Ezra to Abravanel, charters and expulsions, the Paris disputation, the plague years, and the Reuchlin dispute over Hebrew books. Issue #695.
+
+### Christian history, 107–583, on the timeline
+Adds 46 sourced events to the timeline, from Ignatius of Antioch to Gregory of Tours: early writers and martyrs, church councils, monastic life, and the end of Roman rule in the West. Issue #695.
+
+### Christian history, 604–999, on the timeline
+Adds 42 sourced events to the timeline: the English mission from Bede's own history, the image and Eucharist debates, and Christianity among the Slavs and in Scandinavia. Issue #695.
+
 ### Private project tags (#262)
 Commentary and articles can be tagged from their editor options. Tags stay inside the project: they never appear while reading, in published pages or in exports. Choose Tag as the search type to find everything with a tag.
 

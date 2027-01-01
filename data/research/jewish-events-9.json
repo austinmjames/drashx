@@ -81,7 +81,7 @@
    "dating": "recorded",
    "place": "Sura, Babylonia",
    "description": "He had led the academy at Sura for 28 years.",
-   "detail": "His name was Abba Arikha. His debates with his friend Samuel fill many pages of the Babylonian Talmud.",
+   "detail": "His name was Abba Arikha. The Babylonian Talmud records many of his debates with his colleague Samuel.",
    "tags": [
     "religious",
     "death"
@@ -175,7 +175,7 @@
    "dating": "approximate",
    "place": "Pumbedita, Babylonia",
    "description": "He had founded the academy at Pumbedita.",
-   "detail": "The school lasted for more than seven hundred years. He was known for sharp questions and careful reading.",
+   "detail": "The school lasted for more than seven hundred years. He had studied with both Rav and Samuel.",
    "tags": [
     "religious",
     "death"
@@ -266,7 +266,7 @@
    "endYear": 339,
    "dating": "approximate",
    "place": "Constantinople",
-   "description": "Some marriages with Christian women bring the death penalty.",
+   "description": "It sets the death penalty for some marriages with Christian women.",
    "detail": "The surviving text is about women from the emperor’s weaving workshops. Another law stopped Jews from buying Christian slaves.",
    "tags": [
     "law",
@@ -318,7 +318,7 @@
    "dating": "approximate",
    "place": "Mahoza, Babylonia",
    "description": "He taught in a rich trading town on the Tigris.",
-   "detail": "Jewish law follows him in almost all of his debates with Abaye. He urged people to be honest in business.",
+   "detail": "The Talmud says that Jewish law follows him in all but six of his debates with Abaye. He led the academy after Abaye died.",
    "tags": [
     "religious",
     "death"
@@ -340,7 +340,7 @@
    "dating": "approximate",
    "place": "Babylonia",
    "description": "He led a new academy for nineteen years.",
-   "detail": "He brewed beer for a living. When teachers disagreed, he liked to accept both views.",
+   "detail": "The Talmud says that he brewed beer for a living. He often tried to satisfy both sides of a legal debate.",
    "tags": [
     "religious",
     "death"
@@ -436,7 +436,7 @@
    "dating": "recorded",
    "place": "Tiberias",
    "description": "Gamaliel VI had built new synagogues.",
-   "detail": "He was also accused of judging cases that involved Christians. He was the last patriarch.",
+   "detail": "The emperor also stopped him from judging cases that involved Christians. The office ended after his death.",
    "tags": [
     "religious",
     "political"
@@ -461,8 +461,8 @@
    "endYear": 456,
    "dating": "approximate",
    "place": "Babylonia",
-   "description": "King Yazdegerd II turns against his Jewish subjects.",
-   "detail": "Christians and others suffered as well. The king wanted all his people to follow the Zoroastrian faith.",
+   "description": "King Yazdegerd II limits Jewish religious life.",
+   "detail": "Christians were persecuted during his reign as well. Zoroastrianism was the religion of the Persian state.",
    "tags": [
     "religious",
     "political"
@@ -484,7 +484,7 @@
    "dating": "approximate",
    "place": "Babylonia",
    "description": "Two scholars die with Huna Mari.",
-   "detail": "King Peroz closed schools and took children from their homes. Jewish writers later called him the wicked.",
+   "detail": "The executions were part of a persecution under King Peroz. Jewish sources also report closed schools and forced conversions.",
    "tags": [
     "religious",
     "death",
@@ -507,7 +507,7 @@
    "dating": "recorded",
    "place": "Arles, France",
    "description": "The city is under siege by the Franks.",
-   "detail": "Some of the Christians there accused them of planning to open the gates. The city held out.",
+   "detail": "The Franks were fighting the Goths for control of southern Gaul. The city was not taken.",
    "tags": [
     "military & conflict"
    ],
@@ -528,7 +528,7 @@
    "dating": "approximate",
    "place": "Constantinople",
    "description": "Jews may not speak in court against Christians.",
-   "detail": "They could still be witnesses in cases between Jews. Justinian made many laws against people outside his church.",
+   "detail": "They could still be witnesses in cases between Jews. The law was one of several that limited the rights of religious minorities.",
    "tags": [
     "law",
     "political"
@@ -550,7 +550,7 @@
    "dating": "recorded",
    "place": "Naples, Italy",
    "description": "Justinian’s army captures the city.",
-   "detail": "They had lived in freedom under the Gothic kings. They fought on at the sea wall after others had given up.",
+   "detail": "The historian Procopius says that they supplied the city during the siege. He also says that they kept fighting at the sea wall after soldiers had entered.",
    "tags": [
     "military & conflict"
    ],
@@ -575,7 +575,7 @@
    "dating": "approximate",
    "place": "Caesarea",
    "description": "They kill the Roman governor.",
-   "detail": "Churches were burned as well. Justinian sent a judge who punished the rebels harshly.",
+   "detail": "Laws under Justinian had restricted the religious life of both groups. The government put down the revolt.",
    "tags": [
     "military & conflict"
    ],
@@ -590,13 +590,13 @@
   {
    "id": "event:clermont-baptisms",
    "tradition": "jewish",
-   "title": "Jews of Clermont are pushed into baptism",
+   "title": "Jews of Clermont are forced to choose baptism",
    "startYear": 576,
    "endYear": 576,
    "dating": "recorded",
    "place": "Clermont, France",
-   "description": "A mob has destroyed their synagogue.",
-   "detail": "About five hundred were baptized to save their lives. Others left for Marseille.",
+   "description": "It follows an attack on the community and its synagogue.",
+   "detail": "Graetz says that about five hundred people accepted baptism under threat of violence. Others left for Marseille.",
    "tags": [
     "religious",
     "military & conflict"
@@ -622,7 +622,7 @@
    "dating": "approximate",
    "place": "Mâcon, France",
    "description": "They may not be judges or tax collectors.",
-   "detail": "Bishops said that Christians should not be ruled by Jews. The same rule came back in many later laws.",
+   "detail": "The bishops did not want Jews to hold authority over Christians. Similar rules appear in later church and royal laws.",
    "tags": [
     "religious",
     "law"
@@ -814,7 +814,7 @@
    "dating": "approximate",
    "place": "Jerusalem",
    "description": "He has taken the city back from Persia.",
-   "detail": "He had promised them safety, but monks asked him to punish them. Muslim rule ended the ban a few years later.",
+   "detail": "The ban followed the war between Rome and Persia. Jews were able to live in the city again after the Muslim conquest.",
    "tags": [
     "religious",
     "political"
@@ -858,7 +858,7 @@
    "dating": "recorded",
    "place": "Toledo, Spain",
    "description": "But people already baptized may not go back.",
-   "detail": "Isidore of Seville led the meeting. The council also ordered that children be taken from converts who kept Jewish customs.",
+   "detail": "Isidore of Seville led the meeting. The council also limited the rights of converts and their families.",
    "tags": [
     "religious",
     "law"
@@ -880,7 +880,7 @@
    "dating": "recorded",
    "place": "Toledo, Spain",
    "description": "They promise to give up every Jewish custom.",
-   "detail": "They had been baptized by force or were the children of such people. They agreed that anyone who broke the oath should die.",
+   "detail": "Many of them or their parents had been baptized by force. The oath accepted severe penalties for anyone who broke it.",
    "tags": [
     "religious",
     "law"
@@ -896,13 +896,13 @@
   {
    "id": "event:erwig-laws-against-jews",
    "tradition": "jewish",
-   "title": "Spain’s king makes harsher laws against Jews",
+   "title": "King Erwig makes new laws against Jews",
    "startYear": 681,
    "endYear": 681,
    "dating": "recorded",
    "place": "Toledo, Spain",
    "description": "Keeping Jewish customs becomes a crime.",
-   "detail": "King Erwig had 28 laws read out to the Jews of the city. They covered food, holidays and travel.",
+   "detail": "The laws were read aloud to the Jews of the city. They restricted worship, festivals and travel.",
    "tags": [
     "law",
     "religious"
@@ -923,8 +923,8 @@
    "endYear": 694,
    "dating": "recorded",
    "place": "Toledo, Spain",
-   "description": "They are accused of a plot with people overseas.",
-   "detail": "Children over seven were to be raised as Christians. Muslim armies ended the kingdom seventeen years later.",
+   "description": "They are accused of a plot against the kingdom.",
+   "detail": "A church council approved the order. Historians are unsure how far it was carried out.",
    "tags": [
     "political",
     "cultural & social"
@@ -968,12 +968,12 @@
   {
    "id": "event:serene-messiah",
    "tradition": "jewish",
-   "title": "A Syrian claims to be the Messiah",
+   "title": "Serene leads a messianic movement",
    "startYear": 720,
    "endYear": 720,
    "dating": "approximate",
    "place": "Syria",
-   "description": "Many Jews follow a man named Serene.",
+   "description": "He gains Jewish followers in Syria.",
    "detail": "He promised to lead them back to their land and dropped some rabbinic laws. The caliph had him arrested.",
    "tags": [
     "religious"
@@ -994,8 +994,8 @@
    "endYear": 723,
    "dating": "approximate",
    "place": "Constantinople",
-   "description": "Many leave the empire.",
-   "detail": "Some went to the land of the Khazars. Others were baptized but kept their faith in secret.",
+   "description": "The order covers the whole Byzantine Empire.",
+   "detail": "Graetz says that some left the empire and others kept their faith in secret. The order also covered a Christian group called the Montanists.",
    "tags": [
     "religious",
     "political"
@@ -1017,7 +1017,7 @@
    "dating": "approximate",
    "place": "Nahavand, Persia",
    "description": "He writes a law book in Hebrew.",
-   "detail": "Karaites follow the Bible and do not accept the Talmud as law. He was the first to use their name, as far as is known.",
+   "detail": "Karaites follow the Bible and do not accept the Talmud as law. He is among the earliest Karaite writers whose work survives.",
    "tags": [
     "law",
     "religious"
@@ -1039,7 +1039,7 @@
    "dating": "approximate",
    "place": "Lyon, France",
    "description": "Bishop Agobard has preached against them.",
-   "detail": "Jewish traders were useful to the court. Agobard wrote angry letters, but the emperor did not change his mind.",
+   "detail": "The emperor’s officials defended the rights of Jewish residents. Agobard wrote several letters against this policy.",
    "tags": [
     "political"
    ],
@@ -1060,7 +1060,7 @@
    "dating": "approximate",
    "place": "Iraq",
    "description": "Al-Mutawakkil brings back old limits on them.",
-   "detail": "He also ordered new places of worship to be torn down. The rules were often forgotten under later caliphs.",
+   "detail": "Similar limits had existed under earlier rulers. How strictly they were applied changed over time.",
    "tags": [
     "law",
     "political"
@@ -1107,7 +1107,7 @@
    "dating": "approximate",
    "place": "Kairouan, Tunisia",
    "description": "He was a doctor and thinker from Egypt.",
-   "detail": "His books on fevers and food were used in Europe for centuries. He said that his books would keep his name alive better than children.",
+   "detail": "His books on fevers and food were used in Europe for centuries. They were translated into Hebrew and Latin.",
    "tags": [
     "science & tech",
     "death"
@@ -1158,8 +1158,8 @@
    "endYear": 946,
    "dating": "approximate",
    "place": "Italy",
-   "description": "He is one of the first Hebrew writers on science in Europe.",
-   "detail": "Raiders had captured him as a boy of twelve. He became a doctor and studied with teachers of many faiths.",
+   "description": "He is an early Hebrew writer on science in Europe.",
+   "detail": "Raiders had captured him as a boy of twelve. He became a doctor and also wrote on astronomy.",
    "tags": [
     "science & tech"
    ],
@@ -1248,7 +1248,7 @@
    "dating": "recorded",
    "place": "Cordoba, Spain",
    "description": "The ruler al-Mansur gives Jacob ibn Jau the post.",
-   "detail": "He could choose judges and set taxes. He lost the post and went to prison because he did not raise enough money.",
+   "detail": "He could choose judges and set taxes. He was later removed and jailed for a time.",
    "tags": [
     "political",
     "cultural & social"
@@ -1264,13 +1264,13 @@
   {
    "id": "event:al-hakim-rules-against-jews",
    "tradition": "jewish",
-   "title": "Al-Hakim turns on Christians and Jews",
+   "title": "Al-Hakim restricts Christians and Jews",
    "startYear": 1008,
    "endYear": 1008,
    "dating": "approximate",
    "place": "Egypt",
    "description": "The caliph orders special dress and later destroys churches and synagogues.",
-   "detail": "Some became Muslims, and others left. Near the end of his rule he let people return to their faith.",
+   "detail": "The measures applied to several religious communities. Al-Hakim eased them near the end of his reign.",
    "tags": [
     "religious",
     "political"
@@ -1362,7 +1362,7 @@
    "dating": "recorded",
    "place": "Troyes, France",
    "description": "His name was Solomon ben Isaac.",
-   "detail": "He studied in the Rhineland and came home to teach. His notes are printed beside nearly every Talmud.",
+   "detail": "He studied in the Rhineland and came home to teach. His commentary is printed beside the text in standard editions of the Talmud.",
    "tags": [
     "religious",
     "birth"
@@ -1383,7 +1383,7 @@
    "endYear": 1050,
    "dating": "approximate",
    "place": "Zaragoza, Spain",
-   "description": "He was the leading Hebrew scholar of his time.",
+   "description": "He was a major scholar of Hebrew grammar.",
    "detail": "He wrote a grammar and a dictionary in Arabic. He worked as a doctor.",
    "tags": [
     "cultural & social",
