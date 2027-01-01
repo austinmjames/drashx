@@ -35,7 +35,7 @@ race() { # name, change, undo, expected
 }
 race "switched off" "update private.work_like_controls set enabled=false" "update private.work_like_controls set enabled=true" "0 0 0 0"
 race "project unpublished" "update private.project_publications set published=false where title='Like race'" "update private.project_publications set published=true where title='Like race'" "0 0 0 0"
-race "work hidden" "update private.work_publications set status='hidden' where id='$ONE'" "update private.work_publications set status='published' where id='$ONE'" "0 0 0 0"
+race "work withdrawn" "update private.work_publications set status='withdrawn',published_at=null where id='$ONE'" "update private.work_publications set status='published',published_at=now() where id='$ONE'" "0 0 0 0"
 # A block says nothing to the reader: the like is kept for them and never counted.
 race "blocked" "insert into private.user_blocks(blocker_id,blocked_id) values('$AUTHOR','$READER')" "delete from private.user_blocks where blocker_id='$AUTHOR'" "1 0 1 1"
 clear; for _ in 1 2 3 4 5 6; do like "$ONE" >/dev/null & done; wait; expect "the same like six times at once" "1 1 1 1"
