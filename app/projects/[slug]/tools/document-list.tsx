@@ -12,11 +12,10 @@ import { showActionToast } from "@/app/components/action-toast";
 import { SelectMenu } from "@/app/components/select-menu";
 import { StatusNotice } from "@/app/components/status-notice";
 import { citationSearchKey } from "@/lib/citation-picker";
-import type { CitationStyle } from "@/lib/citation-formatting";
 import { CITATION_LIMITS, missingCitationFields, type CitationKind, type CitationRecord } from "@/lib/citation-records";
 import { GLOSSARY_NOTE_LIMIT, splitTags, type GlossaryEntry } from "@/lib/glossary-entries";
 import { languageName, normalizeDocument, TERM_LANGUAGES, textDirection, type DocumentBodies, type ProjectDocument } from "@/lib/project-tools";
-import { BIBLIOGRAPHY_STYLES, formatSources } from "@/lib/source-formatting";
+import { BIBLIOGRAPHY_STYLES, formatSources, type CitationStyle } from "@/lib/source-formatting";
 import type { StyleGuideEntry } from "@/lib/style-guide-entries";
 import { saveDocument } from "./actions";
 
@@ -164,7 +163,7 @@ export function DocumentList({ project, kind, initial }: { project: number; kind
         if (kind === "sources") {
           const row = formatted.find(item => item.source === saved.body[index])!, missing = missingCitationFields(row.source);
           return <li key={row.source.id} className="flex min-w-0 flex-wrap items-start gap-x-2 px-4 py-2">
-            <div className="min-w-0 flex-[1_1_14rem] py-2 wrap-anywhere"><p dir="auto">{row.reference}</p>
+            <div className="min-w-0 flex-[1_1_14rem] py-2 wrap-anywhere"><p dir="auto">{row.runs ? row.runs.map((run, i) => run.italic ? <em key={i}>{run.text}</em> : run.text) : row.reference}</p>
               {missing.length > 0 && <p className="text-sm text-fg-secondary">Missing: {missing.map(field => ({ authors: "author", publisher: "publisher", year: "year", containerTitle: "journal", url: "web address", accessed: "date accessed" } as Record<string, string>)[field] ?? field).join(", ")}</p>}
               {row.source.note && <p dir="auto" className="text-sm whitespace-pre-wrap text-fg-secondary">{row.source.note}</p>}</div>
             <div className="ms-auto flex shrink-0"><button type="button" className={actionButtonClass("quiet", true)} aria-label={`Copy citation for ${row.source.title}`} title="Copy citation" onClick={() => void copy(row.inText, "Citation copied.")}><Copy aria-hidden="true" className="size-4" /></button>{actions(index, row.source.title)}</div>

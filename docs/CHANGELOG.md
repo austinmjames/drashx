@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### SBL citation style
+Project sources can be printed as an SBL bibliography in PDF, Word and EPUB: italic titles, hanging lines, a dash for a repeated author, and a city only for books up to 1900. Cite a source in a footnote can write the full SBL note. Hebrew names with a comma now print in the right order in every bibliography style. Saved sources and written text are not changed. Linked to #156 and #332.
+
 ### Unused planning code removed
 Six early planners that finished features replaced, the retired verse of the day's data, and a few exports nothing used are gone. Old verse-of-the-day links still open Resources.
 

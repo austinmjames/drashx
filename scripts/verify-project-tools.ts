@@ -5,6 +5,7 @@ import { bibliographyNotice, citedSources, withBookApparatus } from "../lib/book
 import { defaultsForExport, parseExportOptions } from "../lib/project-export-options";
 import { applyLayout, layoutSettings, normalizeDocument, parseDocument, readingLanguage, textDirection, type DocumentKind } from "../lib/project-tools";
 import { bibliographySection, formatSources } from "../lib/source-formatting";
+import { runsText, shortPages, sblCitation } from "../lib/sbl-citations";
 import { revisionChanges } from "../lib/revision-changes";
 import { compareRevisions } from "../lib/revision-comparison";
 import { checkTerms } from "../lib/term-check";
@@ -81,6 +82,47 @@ assert.deepEqual(cited(page("<p>As he wrote (see Buber, 1923, p. 5; Reed &amp; L
 for (const text of ["Buber wrote in 1923.", "Buberman 1923", "Buber 19234", "Ich und Du", ""]) assert.deepEqual(cited(page(`<p>${text}</p>`)), [], text);
 assert.deepEqual(cited(page(`<div class="verse">Buber 1923</div>`)), [], "Scripture is not a citation");
 assert.deepEqual(cited(page(`<div class="verse">In the beginning</div>`, ["<p>(Buber 1923)</p>"])), ["Ich und Du"], "a translation footnote is");
+// SBL (#156). The expected lines are what the public citation style library's own SBL style prints for the same works.
+const sbl = normalizeCitations([
+  { kind: "book", title: "Reading John: A Literary Commentary", authors: ["Talbert, Charles H."], year: 1992, publisher: "Crossroad", place: "New York", edition: "2" },
+  { kind: "book", title: "Apple", authors: ["Talbert, Charles H."], year: 2001, publisher: "Q" },
+  { kind: "book", title: "Trajectories", authors: ["Robinson, James M.", "Koester, Helmut"], year: 1971, publisher: "Fortress" },
+  { kind: "book", title: "Solo", authors: ["Robinson, James M."], year: 1999, publisher: "Fortress" },
+  { kind: "book", title: "Five", authors: ["A", "B", "C", "D", "E"].map(x => `Zed${x}, ${x}.`), year: 1985, publisher: "P" },
+  { kind: "article", title: "John Chrysostom on the Gaze", authors: ["Leyerle, Blake"], containerTitle: "JECS", volume: "1", issue: "2", pages: "159-174", year: 1993 },
+  { kind: "article", title: "Who Is This?", authors: ["Truehart, Charles"], containerTitle: "JBL", volume: "12", pages: "101-109", doi: "10.1000/x1", year: 1996 },
+  { kind: "web", title: "Undated Page", authors: [], siteName: "Library", url: "https://example.org/u", accessed: "2026-03-01" },
+  { kind: "book", title: "Old Book", authors: ["Keil, Carl"], publisher: "Clark", place: "Edinburgh", year: 1866 },
+]).records;
+const printedSbl = bibliographySection(sbl, "sbl")!.blocks.slice(1).map(row => row.html);
+assert.deepEqual(printedSbl, [
+  "Keil, Carl. <em>Old Book</em>. Edinburgh: Clark, 1866.",
+  "Leyerle, Blake. “John Chrysostom on the Gaze.” <em>JECS</em> 1.2 (1993): 159–74.",
+  "Robinson, James M. <em>Solo</em>. Fortress, 1999.",
+  "Robinson, James M., and Helmut Koester. <em>Trajectories</em>. Fortress, 1971.",
+  "Talbert, Charles H. <em>Apple</em>. Q, 2001.",
+  "———. <em>Reading John: A Literary Commentary</em>. 2nd ed. Crossroad, 1992.",
+  "Truehart, Charles. “Who Is This?” <em>JBL</em> 12 (1996): 101–9. https://doi.org/10.1000/x1.",
+  "“Undated Page.” <em>Library</em>, n.d. https://example.org/u.",
+  "ZedA, A., B. ZedB, C. ZedC, D. ZedD, and E. ZedE. <em>Five</em>. P, 1985.",
+].map(row => `<p class="source">${row}</p>`));
+const sblNote = (title: string) => runsText(sblCitation(sbl.find(row => row.title === title)!).note);
+assert.equal(sblNote("Reading John: A Literary Commentary"), "Charles H. Talbert, Reading John: A Literary Commentary, 2nd ed. (Crossroad, 1992).");
+assert.equal(sblNote("Trajectories"), "James M. Robinson and Helmut Koester, Trajectories (Fortress, 1971).");
+assert.equal(sblNote("Five"), "A. ZedA et al., Five (P, 1985).");
+assert.equal(sblNote("Who Is This?"), "Charles Truehart, “Who Is This?,” JBL 12 (1996): 101–9, https://doi.org/10.1000/x1.");
+assert.deepEqual(["159-174", "1298-1305", "100-104", "71–2", "1113-15", "xii-xv", "12, 41-44", "174-159"].map(shortPages), ["159–74", "1298–1305", "100–104", "71–2", "1113–15", "xii-xv", "12, 41–44", "174–159"]);
+// What is missing is left out, without stray punctuation, and the names keep their own direction.
+assert.equal(runsText(sblCitation(normalizeCitations([{ kind: "article", title: "Bare", authors: [], containerTitle: "JBL" }]).records[0]).entry), "“Bare.” JBL (n.d.).");
+const hebrew = bibliographySection(shelf, "sbl")!.blocks.find(row => row.html.includes("עיונים"))!.html;
+assert.equal(hebrew, '<p class="source"><bdi lang="he" dir="rtl">כהן, דוד</bdi>. “<bdi lang="he" dir="rtl">עיונים</bdi>.” <bdi lang="he" dir="rtl">תרביץ</bdi> (1950).</p>', "upright, and each name in one piece");
+// Notes written in SBL style count as citations, beside ones written before the style was changed.
+for (const source of [...sbl, ...shelf]) {
+  const note = runsText(sblCitation(source).note).replace(/&/gu, "&amp;");
+  assert.deepEqual(citedSources(page("<p>A thought.</p>", [`<p>See ${note}</p>`]), [...sbl, ...shelf]).map(row => row.title), [source.title], `${source.title} in an SBL note`);
+}
+const sblOptions = parseExportOptions({ ...options, bibliography: "sbl" }, books);
+assert(typeof sblOptions !== "string" && sblOptions.bibliography === "sbl");
 const block = (html: string) => ({ html, notes: [] as string[] });
 assert.deepEqual(cited([{ ...chapter, facing: { rows: [{ left: block("<p>(Buber 1923)</p>") }, { right: block("<p>(Buber 1932)</p>") }] } }]), ["Ich und Du", "Later work"], "facing pages");
 assert.deepEqual(cited([{ ...chapter, studyFacing: { opener: { left: block("<p>(Ἰωάννης 1900)</p>") }, rows: [{ left: block("<p></p>"), right: block("<p></p>"), commentary: [block("<p>(Buber 1923)</p>")] }] } }]), ["Ich und Du", "Λόγος"], "study pages");
