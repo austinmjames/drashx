@@ -13,6 +13,15 @@ The timeline gains 106 sourced events, most from 1602 to 1799, and seven from 18
 ### 65 more early church events on the timeline (#695)
 The timeline gains 65 sourced events, most from 95 to 324, and a few on the later discovery of early Christian books and art. Uncertain dates and legends are marked as such. Needs migration 20270101032500.
 
+### Keep word-card references focused on desktop (#351)
+Changing the book filter no longer switches the active word when a shorter result exposes scripture underneath the pointer. Explicit clicks, keyboard navigation, hover-only lookup and dismissal remain available. No database migration.
+
+### Word references by book (#351)
+The References tab of a word card says how often the word occurs in each book and can show one book at a time. Counts and matches stay inside the work the word came from, in passage order. On phones the last lines of a half-height word card can now be scrolled into view. Needs `20270101031900_word_reference_books.sql` before the code.
+
+### English verses beside the right Greek (#136)
+At Matthew 23:13–14 and Philippians 1:16–17 the World English Bible follows another order than the Greek text, so each English verse stood beside the wrong Greek one. They now match in the reader, guides, exports and offline copies. The Luther, Reina-Valera and Van Dyck texts had the same mismatch in Philippians and are fixed too. Wording, notes, links and project translations are unchanged. Needs `20270101031800_web_verses_beside_their_greek.sql`.
+
 ### Choose once whether to publish your profile (#375)
 The first time you open a private Profile, DrashX asks whether to publish it and show it in search. The question lists exactly what would become public. Keep private, Close and Escape all keep it private, and it is not asked again. Anyone whose profile is or was public is never asked. Migration 20270101030000 adds the saved answer and an off switch: private.profile_publish_prompt_controls.enabled stays false until the release owner turns it on.
 
