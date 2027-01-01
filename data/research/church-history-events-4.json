@@ -1,0 +1,2321 @@
+{
+ "sources": {
+  "schaff-4": {
+   "title": "History of the Christian Church, Volume IV",
+   "author": "Philip Schaff",
+   "year": 1885,
+   "url": "https://www.ccel.org/ccel/schaff/hcc4",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  },
+  "schaff-5": {
+   "title": "History of the Christian Church, Volume V",
+   "author": "David S. Schaff",
+   "year": 1907,
+   "url": "https://www.ccel.org/ccel/schaff/hcc5",
+   "license": "Public domain in the United States",
+   "standpoint": "Protestant academic history"
+  }
+ },
+ "events": [
+  {
+   "id": "event:gregory-objects-to-title",
+   "tradition": "christian",
+   "title": "Gregory objects to a title used in Constantinople",
+   "startYear": 595,
+   "endYear": 595,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He says no bishop should be called bishop of all.",
+   "detail": "The patriarch of Constantinople used the words “ecumenical patriarch”. Gregory rejected the title for the patriarch and for himself.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "But a universal episcopate, including an authority of jurisdiction over the Eastern or Greek church, was not acknowledged, and, what is more remarkable, was not even claimed by him, but emphatically declined and denounced."
+    },
+    {
+     "source": "schaff-4",
+     "text": "The controversy began in 595, and lasted several years, but was not settled."
+    }
+   ]
+  },
+  {
+   "id": "event:columbanus-expelled",
+   "tradition": "christian",
+   "title": "The Irish monk Columbanus is expelled",
+   "startYear": 610,
+   "endYear": 610,
+   "dating": "recorded",
+   "place": "Besançon, France",
+   "description": "He has criticized the king and queen of Burgundy.",
+   "detail": "Columbanus had founded monasteries in eastern France. He went on to Switzerland and Italy.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "The conflict with the court of Burgundy is highly honorable to Columbanus, and resulted in his banishment."
+    },
+    {
+     "source": "schaff-4",
+     "text": "He could not be silenced by flattery and gifts, and was first sent as a prisoner to Besançon, and then expelled from the kingdom in 610."
+    }
+   ]
+  },
+  {
+   "id": "event:alexandria-one-energy",
+   "tradition": "christian",
+   "title": "Alexandria tries a new wording about Christ",
+   "startYear": 633,
+   "endYear": 633,
+   "dating": "recorded",
+   "place": "Alexandria",
+   "description": "It is meant to bring divided Christians together.",
+   "detail": "The wording said that Christ, both God and man, acted with one energy. The monk Sophronius said it gave too much away.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Cyrus, the orthodox patriarch of Alexandria, published the formula (633), and converted thousands of Monophysites."
+    },
+    {
+     "source": "schaff-4",
+     "text": "But Sophronius, a learned and venerable monk in Palestine, who happened to be in Alexandria at that time, protested against the compromise-formula as a cunning device of the Monophysites."
+    }
+   ]
+  },
+  {
+   "id": "event:maximus-debates-pyrrhus",
+   "tradition": "christian",
+   "title": "Maximus debates the former patriarch Pyrrhus",
+   "startYear": 645,
+   "endYear": 645,
+   "dating": "recorded",
+   "place": "North Africa",
+   "description": "They argue about whether Christ had one will or two.",
+   "detail": "Maximus, a monk, said that Christ had a human will and a divine will. Pyrrhus agreed with him for a time, then changed his mind.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "This disputation took place in July, 645, but we do not know in what city of Africa."
+    },
+    {
+     "source": "schaff-4",
+     "text": "It sounded all the depths of the controversy and ended with the temporary conversion of Pyrrhus to Dyotheletism."
+    }
+   ]
+  },
+  {
+   "id": "event:constans-forbids-debate",
+   "tradition": "christian",
+   "title": "An emperor forbids debate on the will of Christ",
+   "startYear": 648,
+   "endYear": 648,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Constans II orders silence from both sides.",
+   "detail": "His order was called the Typos. The next year Pope Martin and a council in Rome rejected it.",
+   "tags": [
+    "political",
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "In the year 648 the Emperor Constans II. (642-668) tried in vain to restore peace by means of a new edict called Typos or Type, which commanded silence on the subject under dispute without giving the preference to either view."
+    }
+   ]
+  },
+  {
+   "id": "event:pope-martin-arrested",
+   "tradition": "christian",
+   "title": "Pope Martin is arrested and taken from Rome",
+   "startYear": 653,
+   "endYear": 653,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He had rejected the emperor’s order on the will of Christ.",
+   "detail": "Martin was held in prison in Constantinople. He was then sent to Cherson on the Black Sea, where he died in 655.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "But the emperor, through his representative, Theodore Calliopa, the exarch of Ravenna, deposed the pope as a rebel and heretic, and removed him from Rome (June, 653)."
+    },
+    {
+     "source": "schaff-4",
+     "text": "He imprisoned him with common criminals in Constantinople, exposed him to cold, hunger, and all sorts of injuries, and at last sent him by ship to a cavern in Cherson on the Black Sea (March, 655)."
+    },
+    {
+     "source": "schaff-4",
+     "text": "Martin bore this cruel treatment with dignity, and died Sept. 16, 655, in exile, a martyr to his faith in the doctrine of two wills."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-maximus",
+   "tradition": "christian",
+   "title": "Death of Maximus the Confessor",
+   "startYear": 662,
+   "endYear": 662,
+   "dating": "recorded",
+   "place": "Lazica, Georgia",
+   "description": "He dies in exile after being cruelly punished.",
+   "detail": "Maximus would not accept the teaching that Christ had one will. A council in 680 taught that Christ had two.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "He was (with two of his disciples) confined in prison for several years, scourged, deprived of his tongue and right hand, and thus mutilated sent, in his old age, to Lazica in Colchis on the Pontus Euxinus, where he died of these injuries, Aug. 13, 662."
+    },
+    {
+     "source": "schaff-4",
+     "text": "The persecution of these martyrs prepared the way for the triumph of their doctrine."
+    }
+   ]
+  },
+  {
+   "id": "event:paulician-founder-stoned",
+   "tradition": "christian",
+   "title": "A Paulician leader is stoned to death",
+   "startYear": 684,
+   "endYear": 684,
+   "dating": "approximate",
+   "place": "Cibossa, Armenia",
+   "description": "Constantine-Silvanus had taught for twenty-seven years.",
+   "detail": "The Paulicians taught that a good God made the spiritual world and a bad one made the material world. The officer sent to arrest him later joined the group.",
+   "tags": [
+    "religious",
+    "death",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "he propagated under the name of Sylvanus dualistic doctrines in Kibossa in Armenia and in the regions of Pontus and Cappadocia, with great success for twenty-seven years, until the Emperor Constantine Pogonatus (668-685) sent an officer, Symeon, for his arrest and execution."
+    },
+    {
+     "source": "schaff-4",
+     "text": "He was stoned to death in 684, and his congregation scattered."
+    },
+    {
+     "source": "schaff-4",
+     "text": "But Symeon was struck and converted by the serene courage of Constantine-Sylvanus, revived the congregation, and ruled it under the name of Titus."
+    }
+   ]
+  },
+  {
+   "id": "event:images-ordered-removed",
+   "tradition": "christian",
+   "title": "Emperor Leo III orders all images removed",
+   "startYear": 730,
+   "endYear": 730,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "Painted church walls are to be whitewashed.",
+   "detail": "Patriarch Germanus lost his post, and a man who opposed images replaced him. An earlier order of 726 had not gone as far.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "But in a second edict (730), he commanded the removal or destruction of all the images."
+    },
+    {
+     "source": "schaff-4",
+     "text": "The pictured walls were to be whitewashed."
+    },
+    {
+     "source": "schaff-4",
+     "text": "He removed the aged Germanus, patriarch of Constantinople, and put the iconoclastic Anastasius in his place."
+    }
+   ]
+  },
+  {
+   "id": "event:fulda-abbey-founded",
+   "tradition": "christian",
+   "title": "The abbey of Fulda is founded",
+   "startYear": 744,
+   "endYear": 744,
+   "dating": "recorded",
+   "place": "Fulda, Germany",
+   "description": "Sturm, a pupil of Boniface, finds the place in the forest.",
+   "detail": "Fulda became a center of learning and missions in Germany. Boniface was later buried there.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "With his approval he passed with two companions through the dense beech forests of Hesse in pursuit of a proper place for a monastery."
+    },
+    {
+     "source": "schaff-4",
+     "text": "He found at last a suitable place, and took solemn possession of it in 744, after it was presented to him for a monastery by Karloman at the request of Boniface, who joined him there with a large number of monks"
+    }
+   ]
+  },
+  {
+   "id": "event:rome-condemns-aldebert",
+   "tradition": "christian",
+   "title": "Rome condemns two preachers in the Frankish lands",
+   "startYear": 745,
+   "endYear": 745,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Boniface had accused Aldebert and Clement.",
+   "detail": "Aldebert was said to deceive people with false miracles. Clement, from Ireland, did not accept that priests must stay unmarried.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "We know them only from the letters of Boniface, which represent them in a very, unfavorable light."
+    },
+    {
+     "source": "schaff-4",
+     "text": "He opposed ecclesiastical traditions and clerical celibacy, and had two sons."
+    },
+    {
+     "source": "schaff-4",
+     "text": "Aldebert and Clemens were condemned without a hearing, and excommunicated as heretics and seducers of the people, by a provincial Synod of Soissons, a.d. 744, and again in a Synod of Rome, 745, by Pope Zacharias, who confirmed the decision of Boniface."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-clovesho",
+   "tradition": "christian",
+   "title": "An English council limits what alms can replace",
+   "startYear": 747,
+   "endYear": 747,
+   "dating": "recorded",
+   "place": "Clovesho, England",
+   "description": "Money can no longer take the place of fasting.",
+   "detail": "Some people had been paying to avoid the acts of penance set for their sins. The place of the council is not certain.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "The Synod of Clove-ho (probably Abingdon), held under his successor, Cuthbert, for the reformation of abuses, in September 747, decreed in the 26th canon that alms were no longer to be given for diminishing or commuting the fastings and other works of satisfaction."
+    }
+   ]
+  },
+  {
+   "id": "event:chrodegang-rule",
+   "tradition": "christian",
+   "title": "Bishop Chrodegang has city clergy live together",
+   "startYear": 760,
+   "endYear": 760,
+   "dating": "approximate",
+   "place": "Metz, France",
+   "description": "They share meals and set times for prayer.",
+   "detail": "He wrote a rule for the clergy of Metz that was much like the life of monks. Other cathedrals later followed it.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Chrodegang, bishop of Metz (a.d. 760), reformed the clergy by introducing, or reviving, after the example of St. Augustin, the \"canonical\" or semi-monastic life."
+    }
+   ]
+  },
+  {
+   "id": "event:charlemagne-tithe-law",
+   "tradition": "christian",
+   "title": "Charlemagne makes the church tithe a law",
+   "startYear": 779,
+   "endYear": 779,
+   "dating": "recorded",
+   "place": "Frankish Empire",
+   "description": "Everyone must give a tenth of what they produce.",
+   "detail": "Pepin had earlier required it on the royal lands. The tithe paid for the clergy and the churches.",
+   "tags": [
+    "religious",
+    "law",
+    "economic & trade"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Pepin, by a decree of 764, imposed the payment of tithes upon all the royal possessions."
+    },
+    {
+     "source": "schaff-4",
+     "text": "Charlemagne extended it to all lands, and made the obligation general by a capitulary in 779."
+    }
+   ]
+  },
+  {
+   "id": "event:alcuin-meets-charlemagne",
+   "tradition": "christian",
+   "title": "Alcuin of York meets Charlemagne",
+   "startYear": 781,
+   "endYear": 781,
+   "dating": "recorded",
+   "place": "Parma, Italy",
+   "description": "The king invites him to teach at his court.",
+   "detail": "Alcuin became the leading scholar at the court school. He used pen names for the group from the Bible and from Latin poets.",
+   "tags": [
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "He called Alcuin, whom he first met in Italy (781), his own \"beloved teacher,\" and he was himself his most docile pupil."
+    },
+    {
+     "source": "schaff-4",
+     "text": "He invited the best scholars from Italy and England to his court,--Peter of Pisa, Paul Warnefrid, Paulinus of Aquileia, Theodulph of Orleans, Alcuin of York."
+    }
+   ]
+  },
+  {
+   "id": "event:hadrian-warns-spain",
+   "tradition": "christian",
+   "title": "The pope warns bishops in Spain about a teaching",
+   "startYear": 785,
+   "endYear": 785,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Elipandus of Toledo has called Christ an adopted son.",
+   "detail": "Elipandus said that Christ was God’s adopted son in his human nature. The pope’s letter did not end the dispute.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Pope Hadrian, being informed of these troubles, issued a letter in 785 to the orthodox bishops of Spain, warning them against the new doctrine as rank Nestorianism."
+    }
+   ]
+  },
+  {
+   "id": "event:charlemagne-bans-bell-baptism",
+   "tradition": "christian",
+   "title": "Charlemagne forbids the baptism of church bells",
+   "startYear": 789,
+   "endYear": 789,
+   "dating": "recorded",
+   "place": "Frankish Empire",
+   "description": "He calls it a misuse of the rite.",
+   "detail": "Large bells were becoming common in churches. Some had been washed, oiled and named as if they were people.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "They were sometimes even baptized; but Charlemagne, in a capitulary of 789, forbids this abuse."
+    }
+   ]
+  },
+  {
+   "id": "event:avars-become-christian",
+   "tradition": "christian",
+   "title": "The Avars are conquered and become Christian",
+   "startYear": 791,
+   "endYear": 796,
+   "dating": "approximate",
+   "place": "Pannonia, Hungary",
+   "description": "Charlemagne’s wars on the Avars last several years.",
+   "detail": "The Avars had come from the steppe and ruled much of central Europe. Missionaries from Salzburg worked in their land after the wars.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "The Avars penetrated to the Adriatic, but were thrown back in 640 by the Bulgarians; they then settled in Panonia, were subdued and converted by Charlemagne, 791-796, and disappeared altogether from history in the ninth century."
+    }
+   ]
+  },
+  {
+   "id": "event:pope-leo-attacked",
+   "tradition": "christian",
+   "title": "Pope Leo III is attacked in Rome",
+   "startYear": 799,
+   "endYear": 799,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "He flees north to ask Charlemagne for help.",
+   "detail": "The attackers accused Leo of crimes, but no one came to prove them. The next year Leo crowned Charlemagne emperor.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "A few years afterwards a terrible riot broke out in Rome in which the pope was assaulted and almost killed (799)."
+    },
+    {
+     "source": "schaff-4",
+     "text": "He fled for help to Charles, then at Paderborn in Westphalia, and was promised assistance."
+    },
+    {
+     "source": "schaff-4",
+     "text": "The next year Charles again crossed the Alps and declared his intention to investigate the charges of certain unknown crimes against Leo, but no witness appeared to prove them."
+    }
+   ]
+  },
+  {
+   "id": "event:felix-of-urgell-recants",
+   "tradition": "christian",
+   "title": "Felix of Urgell gives up his teaching on Christ",
+   "startYear": 799,
+   "endYear": 799,
+   "dating": "recorded",
+   "place": "Aachen, Germany",
+   "description": "He debates with Alcuin for six days.",
+   "detail": "Felix had taught that Christ was an adopted son in his human nature. He spent the rest of his life watched by the archbishop of Lyon.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Felix himself appeared, 799, at a Synod in Aix-la-Chapelle, and after a debate of six days with Alcuin, he recanted his Adoptionism a second time."
+    },
+    {
+     "source": "schaff-4",
+     "text": "He spent the rest of his life under the supervision of the Archbishop of Lyons, and died in 818."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-aachen-filioque",
+   "tradition": "christian",
+   "title": "A council at Aachen backs words added to the creed",
+   "startYear": 809,
+   "endYear": 809,
+   "dating": "recorded",
+   "place": "Aachen, Germany",
+   "description": "The words say the Spirit comes from the Father and the Son.",
+   "detail": "Pope Leo III agreed with the teaching but not with changing the creed. He had the old text put up on two tablets in Rome.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "He brought the matter before the Council of Aix-la-Chapelle in 809, which decided in favor of the double procession."
+    },
+    {
+     "source": "schaff-4",
+     "text": "The pope decided in favor of the doctrine of the double procession, but protested against the alteration of the creed, and caused the Nicene Creed, in its original Greek text and the Latin version, to be engraved on two tablets and suspended in the Basilica of St. Peter"
+    }
+   ]
+  },
+  {
+   "id": "event:sermons-in-local-speech",
+   "tradition": "christian",
+   "title": "Councils ask for sermons people can understand",
+   "startYear": 813,
+   "endYear": 813,
+   "dating": "recorded",
+   "place": "Tours, France",
+   "description": "Priests must put Latin sermons into local speech.",
+   "detail": "Councils at Reims, Tours, Chalon and Mainz met in the same year. The languages were early forms of French and German.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Several Synods held during his reign (813) at Rheims, Tours, Chalons, Mainz, ordered the clergy to keep a Homiliarium and to translate the Latin sermons clearly into rusticam Romanam linguam aut Theotiscam, so that all might understand them."
+    }
+   ]
+  },
+  {
+   "id": "event:corvey-abbey-founded",
+   "tradition": "christian",
+   "title": "Monks from Corbie found Corvey",
+   "startYear": 822,
+   "endYear": 822,
+   "dating": "recorded",
+   "place": "Corvey, Germany",
+   "description": "It is a new monastery among the Saxons.",
+   "detail": "Ansgar, later a missionary in Denmark and Sweden, taught there. Corvey became a base for missions to the north.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "In 822 a missionary colony was planted by Corbie in Westphalia, and the German monastery of Corwey or New Corwey was founded."
+    },
+    {
+     "source": "schaff-4",
+     "text": "New Corbie (Nova Corbeia) was a colony of the former, founded in 822, near Höxter on the Weser in Germany, and became the centre for the christianization of the Saxons."
+    }
+   ]
+  },
+  {
+   "id": "event:dionysius-reaches-the-west",
+   "tradition": "christian",
+   "title": "Louis the Pious receives the works of Dionysius",
+   "startYear": 827,
+   "endYear": 827,
+   "dating": "recorded",
+   "place": "Saint-Denis, France",
+   "description": "The Byzantine emperor sends a Greek copy.",
+   "detail": "The author wrote under the name of Dionysius, a man Paul met in Athens, but lived centuries later. His books shaped Christian writing on prayer and angels.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "The Emperor Michael II. the Stammerer, sent a copy to Louis the Pious, 827."
+    },
+    {
+     "source": "schaff-4",
+     "text": "In the ninth century, when the French became acquainted with his supposed writings, he was confounded with St. Denis"
+    }
+   ]
+  },
+  {
+   "id": "event:photius-becomes-patriarch",
+   "tradition": "christian",
+   "title": "Photius becomes patriarch of Constantinople",
+   "startYear": 858,
+   "endYear": 858,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "He was not a priest when he was chosen.",
+   "detail": "Ignatius had been removed after he criticized a powerful man at court. The pope later took the side of Ignatius.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "The deposition of Ignatius as patriarch of Constantinople, for rebuking the immorality of Caesar Bardas, and the election of Photius, then a mere layman, in his place (858), were arbitrary and uncanonical acts which created a temporary schism in the East, and prepared the way for a permanent schism between the East and the West."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-tusey",
+   "tradition": "christian",
+   "title": "Frankish bishops settle a dispute on predestination",
+   "startYear": 860,
+   "endYear": 860,
+   "dating": "recorded",
+   "place": "Toul, France",
+   "description": "The question is whether God chooses in advance who is saved.",
+   "detail": "The bishops said that God wants everyone to be saved. They also said that people keep free will, helped by grace.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "The two parties came to a sort of agreement at the National Synod of France held at Toucy, near Toul, in October, 860, in presence of the Emperor, Charles the Bald, King Lothaire II., and Charles of Provence, and the bishops of fourteen ecclesiastical provinces."
+    }
+   ]
+  },
+  {
+   "id": "event:cyril-visits-khazars",
+   "tradition": "christian",
+   "title": "Cyril visits the Khazars",
+   "startYear": 860,
+   "endYear": 860,
+   "dating": "recorded",
+   "place": "Khazaria",
+   "description": "He travels as a missionary to a people by the Black Sea.",
+   "detail": "Cyril and his brother Methodius later worked in Moravia. The Khazar rulers came to follow Judaism.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "In 860 he visited the Chazares, a Tartar tribe settled on the North-Eastern shore of the Black Sea, and planted a Christian church there."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-ansgar",
+   "tradition": "christian",
+   "title": "Death of Ansgar",
+   "startYear": 865,
+   "endYear": 865,
+   "dating": "recorded",
+   "place": "Bremen, Germany",
+   "description": "He had worked in Denmark and Sweden for much of his life.",
+   "detail": "Ansgar led the joint church district of Hamburg and Bremen. He is called the apostle of the North.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "The see of Hamburg was then united to that of Bremen, and to this new see, which Ansgar was called to fill, a papal bull of May 31, 864, gave archiepiscopal rank."
+    },
+    {
+     "source": "schaff-4",
+     "text": "He died at Bremen, Feb. 3, 865, and lies buried there in the church dedicated to him."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-cyril",
+   "tradition": "christian",
+   "title": "Death of Cyril in Rome",
+   "startYear": 869,
+   "endYear": 869,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "His brother Methodius returns to Moravia without him.",
+   "detail": "The brothers had gone to Rome to defend worship in Slavonic. Methodius was made archbishop of the region.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Cyrillus died in Rome, Feb. 14, 869, but Methodius returned to Moravia, having been consecrated archbishop of the Pannonian diocese."
+    }
+   ]
+  },
+  {
+   "id": "event:council-restores-photius",
+   "tradition": "christian",
+   "title": "A council in Constantinople supports Photius",
+   "startYear": 879,
+   "endYear": 880,
+   "dating": "approximate",
+   "place": "Constantinople",
+   "description": "It cancels the council that removed him ten years before.",
+   "detail": "It also spoke against adding words to the creed. The Catholic and Orthodox churches still count this council differently.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "He convened a council in November, 879, which lasted till March, 880, and is acknowledged by the Orientals as the Eighth Oecumenical Council,"
+    },
+    {
+     "source": "schaff-4",
+     "text": "It annulled the Council of 869 as a fraud; it readopted the Nicene Creed with an anathema against the Filioque, and all other changes by addition or omission, and it closed with a eulogy on the unrivalled virtues and learning of Photius."
+    }
+   ]
+  },
+  {
+   "id": "event:photius-removed-again",
+   "tradition": "christian",
+   "title": "Emperor Leo VI removes Photius",
+   "startYear": 886,
+   "endYear": 886,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "His own brother Stephen, aged sixteen, takes the post.",
+   "detail": "Photius was one of the most learned men of his time. He spent his last years in a monastery.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "But after the death of the Emperor Basilius (886), he was again deposed by Leo VI., miscalled the Wise or the Philosopher, to make room for his youngest brother Stephen, at that time only sixteen years of age."
+    },
+    {
+     "source": "schaff-4",
+     "text": "Photius spent the last five years of his life in a cloister, and died 891."
+    }
+   ]
+  },
+  {
+   "id": "event:fourth-marriage-ruled-out",
+   "tradition": "christian",
+   "title": "A council rules against a fourth marriage",
+   "startYear": 920,
+   "endYear": 920,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "It follows a long dispute over Emperor Leo VI.",
+   "detail": "Leo had married for a fourth time to have an heir. The patriarch who opposed him had lost his post for some years.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Leo on his death-bed restored the deposed patriarch (912)."
+    },
+    {
+     "source": "schaff-4",
+     "text": "A Synod of Constantinople in 920, at which Pope John X. was represented, declared a fourth marriage illegal, and made no concessions to Rome."
+    }
+   ]
+  },
+  {
+   "id": "event:john-xii-deposed",
+   "tradition": "christian",
+   "title": "A council in Rome removes Pope John XII",
+   "startYear": 963,
+   "endYear": 963,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Emperor Otto I calls the council.",
+   "detail": "John was accused of serious crimes but was not there to answer. A layman became pope in his place as Leo VIII.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "The emperor returned to Rome, convened a Synod of Italian and German bishops, which indignantly deposed John XII. in his absence, on the ground of most notorious crimes, yet without a regular trial (963)."
+    },
+    {
+     "source": "schaff-4",
+     "text": "He was hurriedly promoted through the orders of reader, subdeacon, deacon, priest and bishop, and consecrated as Leo VIII., but not recognized by the strictly hierarchical party, because he surrendered the freedom of the papacy to the empire."
+    }
+   ]
+  },
+  {
+   "id": "event:paulicians-moved-to-thrace",
+   "tradition": "christian",
+   "title": "Paulicians are moved to guard the Balkan border",
+   "startYear": 970,
+   "endYear": 970,
+   "dating": "approximate",
+   "place": "Plovdiv, Bulgaria",
+   "description": "They are allowed to keep their own beliefs there.",
+   "detail": "The Byzantine state had fought the Paulicians for a century. Their ideas may have influenced the Bogomils of Bulgaria.",
+   "tags": [
+    "religious",
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Many were transferred to Philippopolis in Thrace about 970, as guards of the frontier, and enjoyed toleration."
+    }
+   ]
+  },
+  {
+   "id": "event:wends-rise-983",
+   "tradition": "christian",
+   "title": "The Wends rise against German rule and the church",
+   "startYear": 983,
+   "endYear": 983,
+   "dating": "recorded",
+   "place": "Brandenburg, Germany",
+   "description": "They burn churches and drive out the priests.",
+   "detail": "The Wends were Slavs living east of the Elbe. Christian rule there was set back for more than a century.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "He had become a Christian himself; but, indignant at the suppression which was practiced in the name of the Christian religion, he returned to heathenism, assembled the tribes at Rethre, one of the chief centres of Wendish heathendom, and began, in 983, a war which spread devastation all over Northern Germany."
+    },
+    {
+     "source": "schaff-4",
+     "text": "The churches and monasteries were burnt, and the Christian priests were expelled."
+    }
+   ]
+  },
+  {
+   "id": "event:synod-removes-arnulf",
+   "tradition": "christian",
+   "title": "French bishops act without waiting for the pope",
+   "startYear": 991,
+   "endYear": 991,
+   "dating": "recorded",
+   "place": "Reims, France",
+   "description": "They remove Archbishop Arnulf of Reims.",
+   "detail": "He was accused of betraying King Hugh Capet. One bishop at the council spoke strongly against the popes of that time.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "A Gallican Synod deposed archbishop Arnulf of Rheims as a traitor to king Hugo Capet, without waiting for an answer from the pope, and without caring for the Pseudo-Isidorian Decretals (991)."
+    },
+    {
+     "source": "schaff-4",
+     "text": "The shocking immoralities of the popes called forth strong protests, though they did not shake the faith in the institution itself."
+    }
+   ]
+  },
+  {
+   "id": "event:robert-of-france-marriage",
+   "tradition": "christian",
+   "title": "A pope orders the king of France to leave his wife",
+   "startYear": 998,
+   "endYear": 998,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Robert II has married a cousin.",
+   "detail": "Church law did not allow marriage between cousins. Robert parted from Bertha and later married again.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "It is generally ascribed to King Robert of France (970-1031)"
+    },
+    {
+     "source": "schaff-4",
+     "text": "He was disciplined by the pope (998) for marrying a distant cousin, and obeyed by effecting a divorce."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-nilus",
+   "tradition": "christian",
+   "title": "Death of the monk Nilus",
+   "startYear": 1005,
+   "endYear": 1005,
+   "dating": "recorded",
+   "place": "Grottaferrata, Italy",
+   "description": "He was a Greek monk who lived in Italy.",
+   "detail": "Nilus had founded a small house near Rome. The abbey of Grottaferrata still follows Greek worship.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "In his old age he was driven from Calabria by invaders, and founded a little convent, Crypta Ferrata, near the famous Tusculum of Cicero."
+    },
+    {
+     "source": "schaff-4",
+     "text": "There he died peacefully when about ninety-six years old, in 1005."
+    }
+   ]
+  },
+  {
+   "id": "event:bamberg-bishopric",
+   "tradition": "christian",
+   "title": "Henry II founds a bishop’s seat at Bamberg",
+   "startYear": 1007,
+   "endYear": 1007,
+   "dating": "recorded",
+   "place": "Bamberg, Germany",
+   "description": "The king gives it much of his own land.",
+   "detail": "Henry was later crowned emperor. He is buried in the cathedral at Bamberg.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "He died after a reign of twenty-two years, and was buried at his favorite place, Bamberg in Bavaria, where he had founded a bishopric (1007)."
+    }
+   ]
+  },
+  {
+   "id": "event:heretics-burned-at-orleans",
+   "tradition": "christian",
+   "title": "Thirteen people are burned for heresy at Orléans",
+   "startYear": 1022,
+   "endYear": 1022,
+   "dating": "recorded",
+   "place": "Orléans, France",
+   "description": "Some of them are clergy of the cathedral.",
+   "detail": "They were called Manichaeans, but it is not certain what they believed. Similar trials took place elsewhere in Europe.",
+   "tags": [
+    "religious",
+    "law",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "Thirteen New Manichaeans were condemned to the stake at Orleans in 1022."
+    },
+    {
+     "source": "schaff-4",
+     "text": "Similar executions occurred in other places."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-limoges-peace",
+   "tradition": "christian",
+   "title": "A council at Limoges acts to stop private wars",
+   "startYear": 1031,
+   "endYear": 1031,
+   "dating": "recorded",
+   "place": "Limoges, France",
+   "description": "Churches will close where nobles keep fighting.",
+   "detail": "Bishops were trying to protect people from local feuds. This was part of the movement called the Peace of God.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "A Synod of Limoges in 1031 used even the more terrible punishment of the interdict against the bloody feuds."
+    },
+    {
+     "source": "schaff-4",
+     "text": "The synod of Limoges (Limoisin), in 1031, enforced the Peace of God by the interdict in these words which were read in the church"
+    }
+   ]
+  },
+  {
+   "id": "event:poland-revolt-against-church",
+   "tradition": "christian",
+   "title": "A revolt against the church spreads in Poland",
+   "startYear": 1034,
+   "endYear": 1034,
+   "dating": "approximate",
+   "place": "Poland",
+   "description": "It follows the death of King Mieszko II.",
+   "detail": "Poland had been officially Christian for about seventy years. Order returned slowly.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "under the political disturbances which occurred after the death of Mieczyslav II., 1034, a general outburst of heathenism took place throughout the Polish kingdom, and it took a long time before it was fully put down."
+    }
+   ]
+  },
+  {
+   "id": "event:vallombrosa-founded",
+   "tradition": "christian",
+   "title": "John Gualbert founds Vallombrosa",
+   "startYear": 1038,
+   "endYear": 1038,
+   "dating": "approximate",
+   "place": "Vallombrosa, Italy",
+   "description": "His monks want a stricter form of Benedict’s rule.",
+   "detail": "He had left a monastery in Florence whose abbot he said had paid for his post. The Vallombrosan order still exists.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "the Congregation of the Vallombrosa (Vallis umbrosa), eighteen miles from Florence, founded by St. John Gualbert in 1038"
+    }
+   ]
+  },
+  {
+   "id": "event:wazo-asks-for-toleration",
+   "tradition": "christian",
+   "title": "Bishop Wazo says heretics should not be killed",
+   "startYear": 1047,
+   "endYear": 1047,
+   "dating": "approximate",
+   "place": "Liège, Belgium",
+   "description": "Another bishop has asked him what to do with them.",
+   "detail": "He followed Martin of Tours, who had argued the same centuries before. Few church leaders of the time agreed.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "A few men rose above the persecuting spirit of the age, following the example of St."
+    },
+    {
+     "source": "schaff-4",
+     "text": "Martin of Tours, who had vigorously protested against the execution of the Priscillianists at Treves."
+    },
+    {
+     "source": "schaff-4",
+     "text": "Wazo, bishop of Liège, about 1047, raised his voice for toleration when he was asked for his opinion concerning the treatment of the heretics in the diocese of Châlons-sur-Marne."
+    }
+   ]
+  },
+  {
+   "id": "event:pope-allies-with-normans",
+   "tradition": "christian",
+   "title": "The pope makes an alliance with the Normans",
+   "startYear": 1059,
+   "endYear": 1059,
+   "dating": "recorded",
+   "place": "Melfi, Italy",
+   "description": "Robert Guiscard becomes duke and promises to defend the pope.",
+   "detail": "A few years earlier the Normans had captured Pope Leo IX. The agreement made southern Italy a fief of the pope.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The alliance which Nicolas entered into, 1059, with the Normans of Southern Italy, was the second act in the long and notable part which they played in the history of the papacy."
+    },
+    {
+     "source": "schaff-5",
+     "text": "Robert Guiscard, who had defeated the army of Leo IX., and held him a prisoner for nine months, was confirmed by Nicolas as duke of Apulia and Calabria."
+    },
+    {
+     "source": "schaff-5",
+     "text": "The duchy became a fief of Rome by an obligation to pay yearly twelve dinars for every yoke of oxen and to defend the Holy See against attacks upon its authority."
+    }
+   ]
+  },
+  {
+   "id": "event:schism-of-cadalus",
+   "tradition": "christian",
+   "title": "Two popes are chosen after Nicholas II dies",
+   "startYear": 1061,
+   "endYear": 1061,
+   "dating": "recorded",
+   "place": "Basel, Switzerland",
+   "description": "Cardinals choose Alexander II, and others choose Cadalus of Parma.",
+   "detail": "The German court supported Cadalus for a time. A council at Mantua settled the matter for Alexander in 1064.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The cardinals elected, in some unknown place outside of Rome, Anselm, bishop of Lucca, Sept. 30, 1061."
+    },
+    {
+     "source": "schaff-5",
+     "text": "He was consecrated Oct. 28, 1061, as Honorius II., and maintained a schism of ten years."
+    },
+    {
+     "source": "schaff-5",
+     "text": "Alexander held a council at Mantua, May 31, 1064, and was universally recognized as the legitimate pope; while Cadalus was anathematized and disappeared from history."
+    }
+   ]
+  },
+  {
+   "id": "event:great-german-pilgrimage",
+   "tradition": "christian",
+   "title": "Thousands of Germans set out for Jerusalem",
+   "startYear": 1064,
+   "endYear": 1064,
+   "dating": "recorded",
+   "place": "Mainz, Germany",
+   "description": "Four bishops lead the group.",
+   "detail": "The report gives the number as twelve thousand. The journey took place about thirty years before the First Crusade.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "In 1064 Siegfried, archbishop of Mainz, was accompanied by the bishops of Utrecht, Bamberg, and Regensburg and twelve thousand pilgrims."
+    }
+   ]
+  },
+  {
+   "id": "event:gottschalk-of-wends-killed",
+   "tradition": "christian",
+   "title": "The Christian ruler of the Wends is killed",
+   "startYear": 1066,
+   "endYear": 1066,
+   "dating": "recorded",
+   "place": "Lenzen, Germany",
+   "description": "A revolt against the church follows.",
+   "detail": "Gottschalk had founded churches and had the service put into the local language. He is not the monk of the same name.",
+   "tags": [
+    "religious",
+    "death",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-4",
+     "text": "A great warrior, he conquered Holstein and Pommerania, and formed a powerful Wendish empire; and on this solid political foundation, he attempted, with considerable success, to build up the Christian church."
+    },
+    {
+     "source": "schaff-4",
+     "text": "Gottschalk was murdered at Lentz, June 7, 1066, together with his old teacher, Abbot Uppo, and a general rising now took place."
+    }
+   ]
+  },
+  {
+   "id": "event:stigand-removed",
+   "tradition": "christian",
+   "title": "Archbishop Stigand of Canterbury is removed",
+   "startYear": 1070,
+   "endYear": 1070,
+   "dating": "recorded",
+   "place": "Winchester, England",
+   "description": "William the Conqueror is replacing English church leaders.",
+   "detail": "Lanfranc, an Italian who had lived in Normandy, became the next archbishop. In time only one English-born bishop kept his place.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "These changes were not begun till 1070, when Stigand was tried before the papal legates who had placed the crown on William's head."
+    },
+    {
+     "source": "schaff-5",
+     "text": "The main charges were simony and that he had received the pall from the usurping pope, Benedict X."
+    },
+    {
+     "source": "schaff-5",
+     "text": "William left only one Englishman, the simple-minded Wulfstan of Worcester, in possession of his see."
+    }
+   ]
+  },
+  {
+   "id": "event:gregory-bans-married-priests",
+   "tradition": "christian",
+   "title": "Gregory VII acts against married priests",
+   "startYear": 1074,
+   "endYear": 1074,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "People are told not to attend their services.",
+   "detail": "Many priests in Europe had wives and children. The decree also covered priests who had paid for their posts.",
+   "tags": [
+    "religious",
+    "law",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "A synod in Rome, March, 1074, opened the war."
+    },
+    {
+     "source": "schaff-5",
+     "text": "It deposed the priests who had bought their dignity or benefices, prohibited all future sacerdotal marriage, required married priests to dismiss their wives or cease to read mass, and commanded the laity not to attend their services."
+    }
+   ]
+  },
+  {
+   "id": "event:hirsau-customs",
+   "tradition": "christian",
+   "title": "Hirsau adopts the customs of Cluny",
+   "startYear": 1077,
+   "endYear": 1077,
+   "dating": "recorded",
+   "place": "Hirsau, Germany",
+   "description": "William of Hirsau writes them down for his monks.",
+   "detail": "Many German monasteries followed Hirsau’s example. The abbey sided with the pope against the emperor.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "With the rule of Cluny before him William, in 1077, drew up a similar code for Hirschau, known as the Constitutiones Hirsaugienses"
+    }
+   ]
+  },
+  {
+   "id": "event:brixen-rival-pope",
+   "tradition": "christian",
+   "title": "German and Italian bishops choose a rival pope",
+   "startYear": 1080,
+   "endYear": 1080,
+   "dating": "recorded",
+   "place": "Brixen, Italy",
+   "description": "They meet for Henry IV and reject Gregory VII.",
+   "detail": "Wibert of Ravenna took the name Clement III. He crowned Henry emperor in Rome four years later.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "A council of about thirty German and Italian bishops met at Brixen in the Tyrol, June 26, 1080, and deposed Gregory on the frivolous charges of ambition, avarice, simony, sorcery, and the Berengarian heresy."
+    },
+    {
+     "source": "schaff-5",
+     "text": "At the same time they elected the excommunicated Archbishop Wibert of Ravenna pope, under the name of Clement III."
+    }
+   ]
+  },
+  {
+   "id": "event:normans-plunder-rome",
+   "tradition": "christian",
+   "title": "A Norman army frees the pope and plunders Rome",
+   "startYear": 1084,
+   "endYear": 1084,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Robert Guiscard had been called to help Gregory VII.",
+   "detail": "Large parts of the city were ruined, and many people were sold as slaves. Gregory left with the army and did not return.",
+   "tags": [
+    "political",
+    "military & conflict",
+    "disasters & crisis"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "This bold adventurer approached from the south with a motley force of Normans, Lombards, Apulians, and Saracens, amounting to thirty thousand foot and six thousand horse, arrived in Rome, May 27, 1084, liberated the pope, and entered with him the Lateran."
+    },
+    {
+     "source": "schaff-5",
+     "text": "Half the city was reduced to ruins; many churches were demolished, others turned into forts; women and maidens, even nuns, were outraged, and several thousand citizens sold into slavery."
+    },
+    {
+     "source": "schaff-5",
+     "text": "The survivors cursed the pope and his deliverer."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-gregory-vii",
+   "tradition": "christian",
+   "title": "Death of Pope Gregory VII",
+   "startYear": 1085,
+   "endYear": 1085,
+   "dating": "recorded",
+   "place": "Salerno, Italy",
+   "description": "He dies in exile.",
+   "detail": "He had fought to end the control of kings over church posts. The dispute went on until 1122.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "May 25, 1085, with the words which best express the meaning of his public life and character: \"I have loved righteousness and hated iniquity; therefore I die in exile.\""
+    }
+   ]
+  },
+  {
+   "id": "event:hospital-brothers-of-anthony",
+   "tradition": "christian",
+   "title": "The Hospital Brothers of St. Anthony are approved",
+   "startYear": 1095,
+   "endYear": 1095,
+   "dating": "recorded",
+   "place": "Saint-Antoine-l’Abbaye, France",
+   "description": "They care for sick and poor people.",
+   "detail": "Many of the sick had a burning disease later linked to spoiled grain. The order spread to several countries.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The order was sanctioned by Urban II., 1095, and was intended to care for the sick and poor."
+    },
+    {
+     "source": "schaff-5",
+     "text": "They had houses in France, Germany, Hungary, and Italy."
+    }
+   ]
+  },
+  {
+   "id": "event:robert-of-arbrissel-preaches",
+   "tradition": "christian",
+   "title": "Robert of Arbrissel is sent out to preach",
+   "startYear": 1096,
+   "endYear": 1096,
+   "dating": "recorded",
+   "place": "Fontevraud, France",
+   "description": "Pope Urban II has heard him speak.",
+   "detail": "He later founded Fontevraud, where men and women lived in separate houses. A woman led the whole community.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The order was founded by Robert d' Abrissel (d. 1117), whom Urban II. heard preach, and commissioned as a preacher, 1096."
+    },
+    {
+     "source": "schaff-5",
+     "text": "He was a preacher of great popular power."
+    }
+   ]
+  },
+  {
+   "id": "event:henry-iv-dies-under-ban",
+   "tradition": "christian",
+   "title": "Henry IV dies while cut off from the church",
+   "startYear": 1106,
+   "endYear": 1106,
+   "dating": "recorded",
+   "place": "Liège, Belgium",
+   "description": "He cannot be buried in holy ground.",
+   "detail": "His son had rebelled against him with the pope’s support. The ban was lifted and he was buried at Speyer five years later.",
+   "tags": [
+    "religious",
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The unfortunate father died under the anathema in misery at Liège (Lüttich), Aug. 7, 1106."
+    },
+    {
+     "source": "schaff-5",
+     "text": "The people of the city which had remained faithful to him, lamented his death; but the papal agents commanded the bishop of Liège to remove his body from consecrated ground to an island in the Maas."
+    },
+    {
+     "source": "schaff-5",
+     "text": "At last the pope dissolved the ban, on the assurance of Henry V. that his father had professed sincere repentance, and his body was again deposited in the cathedral, Aug. 7, 1111."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-westminster-1107",
+   "tradition": "christian",
+   "title": "England settles who appoints bishops",
+   "startYear": 1107,
+   "endYear": 1107,
+   "dating": "recorded",
+   "place": "Westminster, England",
+   "description": "The king gives up the ring and staff but keeps his bishops’ oaths.",
+   "detail": "Archbishop Anselm had twice gone into exile over the dispute. The agreement came fifteen years before a similar one in Germany.",
+   "tags": [
+    "political",
+    "law",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "At a council held at Westminster in 1107,"
+    },
+    {
+     "source": "schaff-5",
+     "text": "the archbishop promised to tolerate the ceremony of homage (which Urban II. had condemned)"
+    }
+   ]
+  },
+  {
+   "id": "event:pope-paschal-imprisoned",
+   "tradition": "christian",
+   "title": "Henry V holds Pope Paschal II prisoner",
+   "startYear": 1111,
+   "endYear": 1111,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "The pope agrees to terms and crowns him emperor.",
+   "detail": "Henry wanted the right to give bishops their ring and staff. A council in Rome rejected the agreement the next year.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The pope was imprisoned and so hard pressed by Henry, that he resolved to buy the spiritual freedom of the Church by a sacrifice of its temporal possessions (except the patrimony of Peter)."
+    },
+    {
+     "source": "schaff-5",
+     "text": "A compact to this effect between him and the emperor was signed provisionally, April, 1111."
+    },
+    {
+     "source": "schaff-5",
+     "text": "But after his return to Germany, a Lateran synod rejected the compact, March, 1112."
+    }
+   ]
+  },
+  {
+   "id": "event:hospitallers-recognised",
+   "tradition": "christian",
+   "title": "The pope recognizes the Hospitallers",
+   "startYear": 1113,
+   "endYear": 1113,
+   "dating": "recorded",
+   "place": "Jerusalem",
+   "description": "They run a hospital for pilgrims.",
+   "detail": "They later became a military order as well. They held Rhodes, and after that Malta.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "Raymund systematized the rules of the brotherhood and gave it a compact organization and in 1113 it gained papal sanction through Pascal II."
+    }
+   ]
+  },
+  {
+   "id": "event:crusaders-take-tyre",
+   "tradition": "christian",
+   "title": "Crusaders take Tyre",
+   "startYear": 1124,
+   "endYear": 1124,
+   "dating": "recorded",
+   "place": "Tyre, Lebanon",
+   "description": "A Venetian fleet helps in the siege.",
+   "detail": "Tyre was one of the last large ports on the coast outside crusader control. Venice was given part of the city.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "Under Baldwin II., 1118-1131, the nephew of Baldwin I., Tyre was taken, 1124."
+    }
+   ]
+  },
+  {
+   "id": "event:innocent-ii-and-anacletus",
+   "tradition": "christian",
+   "title": "Two popes are elected on the same day",
+   "startYear": 1130,
+   "endYear": 1130,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Innocent II leaves for France, and Anacletus II holds Rome.",
+   "detail": "Bernard of Clairvaux won support for Innocent. Some attacked Anacletus because his family had once been Jewish.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "After his death a dangerous schism broke out between Innocent II., 1130-1143, and Anacletus II., 1130-1138, who represented two powerful Roman families"
+    },
+    {
+     "source": "schaff-5",
+     "text": "With the help of the Normans, he took possession of Rome, banished his opponent, deposed the hostile cardinals, and filled the college with his friends."
+    },
+    {
+     "source": "schaff-5",
+     "text": "Innocent was obliged to flee to France, and received there the powerful support of Peter of Cluny and Bernard of Clairvaux, the greatest monks and oracles of their age."
+    }
+   ]
+  },
+  {
+   "id": "event:english-pope-adrian-iv",
+   "tradition": "christian",
+   "title": "An Englishman becomes pope",
+   "startYear": 1154,
+   "endYear": 1154,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "Nicholas Breakspear takes the name Adrian IV.",
+   "detail": "He had come from a poor family. No other person from England has been pope.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "He occupied the papal chair as Adrian IV., from 1154 to 1159, with great ability and energy."
+    },
+    {
+     "source": "schaff-5",
+     "text": "The extremes of fortune met in this Englishman."
+    }
+   ]
+  },
+  {
+   "id": "event:order-of-calatrava",
+   "tradition": "christian",
+   "title": "The pope approves the Order of Calatrava",
+   "startYear": 1164,
+   "endYear": 1164,
+   "dating": "recorded",
+   "place": "Calatrava la Vieja, Spain",
+   "description": "Its members are both monks and soldiers.",
+   "detail": "It was linked to the Cistercians. The order fought in the wars between Christian and Muslim rulers in Spain.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The order of Calatrava received papal approval 1164, and took an active part in the struggle against the Moors."
+    }
+   ]
+  },
+  {
+   "id": "event:charlemagne-made-saint",
+   "tradition": "christian",
+   "title": "Charlemagne is declared a saint",
+   "startYear": 1165,
+   "endYear": 1165,
+   "dating": "recorded",
+   "place": "Aachen, Germany",
+   "description": "A rival pope does so for Emperor Frederick I.",
+   "detail": "The Roman church did not accept his election as pope. It did not forbid local honor for Charlemagne.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "Pascal III. was elected his successor without regard to the canonical rules."
+    },
+    {
+     "source": "schaff-5",
+     "text": "At the request of the emperor, he canonized Charles the Great (1165)."
+    },
+    {
+     "source": "schaff-4",
+     "text": "Baronius (Annal. ad ann. 814) says that the canonization was, not accepted by the Roman church, because Paschalis was no legitimate pope, but neither was it forbidden."
+    }
+   ]
+  },
+  {
+   "id": "event:becket-made-saint",
+   "tradition": "christian",
+   "title": "Thomas Becket is declared a saint",
+   "startYear": 1173,
+   "endYear": 1173,
+   "dating": "recorded",
+   "place": "Canterbury, England",
+   "description": "It is just over two years after he was killed.",
+   "detail": "Canterbury became one of the main places of pilgrimage in Europe. Chaucer’s tales are told by travelers on the way there.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "Two years after his death, Feb. 21, 1173, Becket was solemnly canonized by Alexander III., who had given him only a lukewarm support in his contest with the king."
+    }
+   ]
+  },
+  {
+   "id": "event:henry-ii-at-beckets-tomb",
+   "tradition": "christian",
+   "title": "Henry II does penance at Becket’s tomb",
+   "startYear": 1174,
+   "endYear": 1174,
+   "dating": "recorded",
+   "place": "Canterbury, England",
+   "description": "His own sons are in revolt against him.",
+   "detail": "Henry had already sworn that he did not order the killing. He walked to the tomb and was struck by the monks.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "Two years later, July 12, 1174, the king, depressed by disasters and the rebellion of his wife and his sons, even made a pilgrimage to the tomb of Becket."
+    },
+    {
+     "source": "schaff-5",
+     "text": "This penance was followed by a deepest humiliation at Canterbury."
+    }
+   ]
+  },
+  {
+   "id": "event:order-of-santiago",
+   "tradition": "christian",
+   "title": "The Order of Santiago is approved",
+   "startYear": 1175,
+   "endYear": 1175,
+   "dating": "recorded",
+   "place": "Santiago de Compostela, Spain",
+   "description": "Its knights protect pilgrims on the road.",
+   "detail": "People came from across Europe to a tomb said to be that of the apostle James. Members of the order could marry.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The order of Iago of Campostella received the papal sanction in 1175 and protected pilgrims to the shrine of Campostella."
+    }
+   ]
+  },
+  {
+   "id": "event:peace-of-venice",
+   "tradition": "christian",
+   "title": "Frederick I makes peace with Pope Alexander III",
+   "startYear": 1177,
+   "endYear": 1177,
+   "dating": "recorded",
+   "place": "Venice",
+   "description": "They meet in front of St. Mark’s.",
+   "detail": "The emperor had supported rival popes for eighteen years. His defeat by the cities of northern Italy led to the peace.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "after eighteen years of conflict, the emperor met the pope in front of St. Mark's, July 24, 1177."
+    },
+    {
+     "source": "schaff-5",
+     "text": "A vast multitude filled the public square."
+    }
+   ]
+  },
+  {
+   "id": "event:letter-to-prester-john",
+   "tradition": "christian",
+   "title": "The pope writes to a legendary Christian king",
+   "startYear": 1177,
+   "endYear": 1177,
+   "dating": "recorded",
+   "place": "Venice",
+   "description": "People believe that “Prester John” rules in the East.",
+   "detail": "Alexander III sent his doctor with the letter. No such king was found, and later travelers doubted the stories.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "In the twelfth century the brilliant delusion gained currency throughout Europe of the existence in Central Asia of a powerful Christian theocracy, ruled over by the Presbyter John, usually called Prester-John. [899] ."
+    },
+    {
+     "source": "schaff-5",
+     "text": "Alexander III., 1177, sent his physician Philip with commission to inform the king of the faith of Western Christendom."
+    },
+    {
+     "source": "schaff-5",
+     "text": "He also addressed him in a letter as his \"most dear son in Christ, John, king of the Indies and most holy of priests.\" The illusion abated as serious efforts to find the kingdom were made."
+    }
+   ]
+  },
+  {
+   "id": "event:waldensians-condemned",
+   "tradition": "christian",
+   "title": "A council at Verona condemns the Waldensians",
+   "startYear": 1184,
+   "endYear": 1184,
+   "dating": "recorded",
+   "place": "Verona, Italy",
+   "description": "They had kept preaching without permission.",
+   "detail": "The followers of Waldo were lay people who lived simply and shared the Bible in local speech. Their churches still exist in Italy.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The synod of Verona, 1184, designated them as \"Humiliati, or Poor Men of Lyons,\" and anathematized them, putting them into the same category with the Cathari and Patarines."
+    }
+   ]
+  },
+  {
+   "id": "event:innocent-iii-on-metz-bible-readers",
+   "tradition": "christian",
+   "title": "The pope writes about people reading the Bible in Metz",
+   "startYear": 1199,
+   "endYear": 1199,
+   "dating": "recorded",
+   "place": "Metz, France",
+   "description": "He praises their wish to understand it.",
+   "detail": "Innocent III did not approve of their secret meetings or of their preaching. The group used a French translation.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "Innocent III., writing, in 1199, of the heretics of Metz, declared their desire to understand the Scriptures a laudable one but their meeting in secret and usurping the function of the priesthood in preaching as only evil."
+    }
+   ]
+  },
+  {
+   "id": "event:port-royal-founded",
+   "tradition": "christian",
+   "title": "Port-Royal is founded for Cistercian nuns",
+   "startYear": 1204,
+   "endYear": 1204,
+   "dating": "recorded",
+   "place": "Port-Royal-des-Champs, France",
+   "description": "Mathilde de Garlande builds it in thanks for her husband’s return.",
+   "detail": "He had gone on the Fourth Crusade. Port-Royal became known for its scholars in the 1600s.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "Founded in 1204 by Mathilda de Garlande in commemoration of the safe return of her husband from the Fourth Crusade, it became in the seventeenth century a famous centre of piety and scholarship."
+    }
+   ]
+  },
+  {
+   "id": "event:england-under-interdict",
+   "tradition": "christian",
+   "title": "England’s churches close under a papal order",
+   "startYear": 1208,
+   "endYear": 1208,
+   "dating": "recorded",
+   "place": "England",
+   "description": "King John will not accept Stephen Langton as archbishop.",
+   "detail": "Bells were not rung and most services stopped. The order was lifted in 1214, after John gave in.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The sentence was published by the bishops of London, Ely, and Worcester, March 22, 1208."
+    },
+    {
+     "source": "schaff-5",
+     "text": "The church bells remained unrung."
+    },
+    {
+     "source": "schaff-5",
+     "text": "The interdict was revoked in 1214, after having been in force more than six years."
+    }
+   ]
+  },
+  {
+   "id": "event:franciscans-in-germany",
+   "tradition": "christian",
+   "title": "The Franciscans settle in Germany",
+   "startYear": 1221,
+   "endYear": 1221,
+   "dating": "recorded",
+   "place": "Augsburg, Germany",
+   "description": "Caesar of Speyer leads the second attempt.",
+   "detail": "The first group had known no German and was badly treated. Houses opened in many German towns within a few years.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The first successful attempt to establish branches in Germany was made, 1221, by Caesar of Spires, who had been converted by Elias of Cortona on his journey to Syria."
+    }
+   ]
+  },
+  {
+   "id": "event:francis-stigmata",
+   "tradition": "christian",
+   "title": "Francis is said to receive the wounds of Christ",
+   "startYear": 1224,
+   "endYear": 1224,
+   "dating": "traditional",
+   "place": "La Verna, Italy",
+   "description": "His followers report marks on his hands, feet and side.",
+   "detail": "Brother Elias wrote about the marks just after Francis died. People have disagreed since then about what happened.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "This occurred in 1224 on the Verna,"
+    },
+    {
+     "source": "schaff-5",
+     "text": "It was the day after Francis' death that Elias of Cortona, as vicar of the order, sent letters in all directions to the Franciscans, announcing the fact that he had seen the stigmata on Francis' body."
+    },
+    {
+     "source": "schaff-5",
+     "text": "The vision gone, Francis felt pains in his hands and side."
+    }
+   ]
+  },
+  {
+   "id": "event:teutonic-knights-to-prussia",
+   "tradition": "christian",
+   "title": "The Teutonic Order is asked to fight in Prussia",
+   "startYear": 1226,
+   "endYear": 1226,
+   "dating": "recorded",
+   "place": "Chełmno, Poland",
+   "description": "Konrad of Masovia wants help against the Prussians.",
+   "detail": "The Prussians were a Baltic people who were not Christian. The order conquered their land in about fifty years.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "Following the invitation of the monk Christian and of Konrad of Morovia, 1226, to come to their relief against the Prussians, he diverted the attention and activity of the order from the Orient to this new sphere."
+    },
+    {
+     "source": "schaff-5",
+     "text": "From 1230 to 1283 they carried on continual wars."
+    }
+   ]
+  },
+  {
+   "id": "event:francis-made-saint",
+   "tradition": "christian",
+   "title": "Francis of Assisi is declared a saint",
+   "startYear": 1228,
+   "endYear": 1228,
+   "dating": "recorded",
+   "place": "Assisi, Italy",
+   "description": "It is less than two years after his death.",
+   "detail": "Pope Gregory IX had known him well. He asked Thomas of Celano to write the first life of Francis.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "On the other hand, a very strong argument against their genuineness is the omission of all reference to them by Gregory IX. in his bull canonizing Francis, 1228."
+    },
+    {
+     "source": "schaff-5",
+     "text": "Thomas of Celano: Vita prima, written 1228 at the command of Gregory IX., to justify the canonization of Francis"
+    }
+   ]
+  },
+  {
+   "id": "event:house-of-converts-london",
+   "tradition": "christian",
+   "title": "A house for Jewish converts opens in London",
+   "startYear": 1233,
+   "endYear": 1233,
+   "dating": "recorded",
+   "place": "London",
+   "description": "The king pays to support those who become Christian.",
+   "detail": "Converts lost their property when they left the Jewish community. Pressure on Jews in England grew until they were expelled in 1290.",
+   "tags": [
+    "religious",
+    "cultural & social",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "In London there was an attempt to reach the Jews by a sort of university settlement, the domus conversorum, intended for the protection of Jewish proselytes."
+    },
+    {
+     "source": "schaff-5",
+     "text": "It was established in 1233, and an annual grant of seven hundred marks from the royal exchequer promised for its maintenance; but no reports have come down to us of its usefulness."
+    }
+   ]
+  },
+  {
+   "id": "event:dominic-made-saint",
+   "tradition": "christian",
+   "title": "Dominic is declared a saint",
+   "startYear": 1234,
+   "endYear": 1234,
+   "dating": "recorded",
+   "place": "Rieti, Italy",
+   "description": "It is thirteen years after his death.",
+   "detail": "His order had grown quickly and had houses across Europe. Its members were known for preaching and study.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "the canonization of the Spanish saint followed tardily, thirteen years after his death, July 13, 1234."
+    }
+   ]
+  },
+  {
+   "id": "event:sword-brothers-join-teutonic-order",
+   "tradition": "christian",
+   "title": "The Sword Brothers join the Teutonic Order",
+   "startYear": 1237,
+   "endYear": 1237,
+   "dating": "recorded",
+   "place": "Riga, Latvia",
+   "description": "They had fought to spread Christian rule on the Baltic.",
+   "detail": "Bishop Albert of Riga had founded the group. It had lost many men in a defeat the year before.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "In 1237 it absorbed the Brothers of the Sword."
+    },
+    {
+     "source": "schaff-5",
+     "text": "With the sanction of Innocent III., Albert founded the order of the Brothers of the Sword."
+    }
+   ]
+  },
+  {
+   "id": "event:frederick-ii-banned-again",
+   "tradition": "christian",
+   "title": "Gregory IX excommunicates Frederick II again",
+   "startYear": 1239,
+   "endYear": 1239,
+   "dating": "recorded",
+   "place": "Rome",
+   "description": "The pope and the emperor are fighting over Italy.",
+   "detail": "Both sides sent letters across Europe to defend themselves. The conflict lasted until Frederick died.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "And so for the fifth time, in 1239, Gregory pronounced upon the emperor the anathema."
+    }
+   ]
+  },
+  {
+   "id": "event:prelates-captured-at-sea",
+   "tradition": "christian",
+   "title": "Church leaders are captured on the way to a council",
+   "startYear": 1241,
+   "endYear": 1241,
+   "dating": "recorded",
+   "place": "Giglio, Italy",
+   "description": "Frederick II’s son Enzio takes their ships.",
+   "detail": "About a hundred were captured and held in southern Italy. The council could not meet, and the pope died that summer.",
+   "tags": [
+    "religious",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "Only one source of possible relief was left to Gregory, a council of the whole Church, and this he summoned to meet in Rome in 1241."
+    },
+    {
+     "source": "schaff-5",
+     "text": "The Genoese fleet conveying the prelates to Rome, most of them from France, Northern Italy, and Spain, was captured by Enzio, and the would-be councillors, numbering nearly one hundred and including Cardinal Otto, a papal legate, were taken to Naples and held in prison."
+    }
+   ]
+  },
+  {
+   "id": "event:prussia-divided-into-dioceses",
+   "tradition": "christian",
+   "title": "Prussia is divided into four church districts",
+   "startYear": 1243,
+   "endYear": 1243,
+   "dating": "recorded",
+   "place": "Prussia",
+   "description": "The Teutonic Order is still fighting for the land.",
+   "detail": "The four were Kulm, Pomesania, Samland and Ermland. Many German settlers came to live there.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "In 1243 Innocent IV. divided Prussia into four sees, Kulm, Pomesania, Sameland, and Ermeland."
+    },
+    {
+     "source": "schaff-5",
+     "text": "A stream of German colonists followed where they conquered."
+    }
+   ]
+  },
+  {
+   "id": "event:louis-ix-sets-out",
+   "tradition": "christian",
+   "title": "Louis IX of France leaves on crusade",
+   "startYear": 1248,
+   "endYear": 1248,
+   "dating": "recorded",
+   "place": "Aigues-Mortes, France",
+   "description": "He plans to attack Egypt first.",
+   "detail": "He took Damietta but was captured in 1250. He paid a large ransom and gave the city back.",
+   "tags": [
+    "political",
+    "military & conflict",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "On June 12, 1248, Louis received at St. Denis from the hand of the papal legate the oriflamme, and the pilgrim's wallet and staff."
+    },
+    {
+     "source": "schaff-5",
+     "text": "For the ransom of his troops, he agreed to pay 500,000 livres, and for his own freedom to give up Damietta and abandon Egypt."
+    }
+   ]
+  },
+  {
+   "id": "event:friars-told-to-learn-languages",
+   "tradition": "christian",
+   "title": "Franciscan missionaries are told to learn languages",
+   "startYear": 1255,
+   "endYear": 1255,
+   "dating": "recorded",
+   "place": "Italy",
+   "description": "Greek, Arabic and Hebrew are on the list.",
+   "detail": "The friars were working in the Middle East and North Africa. Ramon Llull later opened a school with the same aim.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "In 1255 an order called upon Franciscans, going out as missionaries, to study Greek, Arabic, Hebrew, and other languages."
+    }
+   ]
+  },
+  {
+   "id": "event:william-of-saint-amour-condemned",
+   "tradition": "christian",
+   "title": "The pope condemns a book against the friars",
+   "startYear": 1256,
+   "endYear": 1256,
+   "dating": "recorded",
+   "place": "Anagni, Italy",
+   "description": "William of Saint-Amour had taught in Paris.",
+   "detail": "He said that friars should not live by begging or hold university posts. Thomas Aquinas and Bonaventure answered him.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "Alexander IV. ordered William's treatise burnt, and in the bull, dated Oct. 5, 1256, declared it to be \"most dangerous and detestable,\" valde perniciosum et detestabilem."
+    }
+   ]
+  },
+  {
+   "id": "event:longest-papal-vacancy",
+   "tradition": "christian",
+   "title": "The church goes almost three years without a pope",
+   "startYear": 1268,
+   "endYear": 1271,
+   "dating": "approximate",
+   "place": "Viterbo, Italy",
+   "description": "The cardinals cannot agree on a new one.",
+   "detail": "In 1271 they chose Gregory X, who was away in Acre. He made rules to shut cardinals in until they had voted.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The death of Clement IV. was followed by the longest interregnum the papacy has known, lasting thirty-three months, Nov. 29, 1268, to Sept. 1, 1271."
+    }
+   ]
+  },
+  {
+   "id": "event:execution-of-conradin",
+   "tradition": "christian",
+   "title": "Conradin is executed in Naples",
+   "startYear": 1268,
+   "endYear": 1268,
+   "dating": "recorded",
+   "place": "Naples, Italy",
+   "description": "He is sixteen and the last of his ruling family.",
+   "detail": "He had tried to win back Sicily from Charles of Anjou, whom the pope supported. This ended the Hohenstaufen line.",
+   "tags": [
+    "political",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "The majority of the judges were against the death penalty, but the spirit of Charles knew no clemency, and at his instance Conradin was executed at Naples, Oct. 29, 1268."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-louis-ix",
+   "tradition": "christian",
+   "title": "Louis IX dies on his second crusade",
+   "startYear": 1270,
+   "endYear": 1270,
+   "dating": "recorded",
+   "place": "Tunis",
+   "description": "Disease spreads through his army near Tunis.",
+   "detail": "His son John Tristan also died there. Louis was declared a saint in 1297.",
+   "tags": [
+    "religious",
+    "death",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "In spite of bodily weakness and the protest of his nobles, Louis sailed in 1270."
+    },
+    {
+     "source": "schaff-5",
+     "text": "Among the victims was the king's son, John Tristan, born at Damietta, and the king himself."
+    },
+    {
+     "source": "schaff-5",
+     "text": "Louis died with a resignation accordant with the piety which had marked his life."
+    }
+   ]
+  },
+  {
+   "id": "event:sicilian-vespers",
+   "tradition": "christian",
+   "title": "Sicily rises against French rule",
+   "startYear": 1282,
+   "endYear": 1282,
+   "dating": "recorded",
+   "place": "Palermo, Italy",
+   "description": "Thousands of French people are killed.",
+   "detail": "The revolt began at the time of evening prayer in Easter week. The island then passed to the king of Aragon.",
+   "tags": [
+    "political",
+    "military & conflict"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "schaff-5",
+     "text": "In resentment at the hated French régime, the Sicilians rose up, during Easter week, 1282, and enacted the bloody massacre known as the Sicilian Vespers."
+    }
+   ]
+  }
+ ]
+}
