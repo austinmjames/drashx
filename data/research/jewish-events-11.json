@@ -1,0 +1,1079 @@
+{
+ "sources": {
+  "graetz-1894": {
+   "title": "History of the Jews, Volume 3",
+   "author": "Heinrich Graetz",
+   "year": 1894,
+   "url": "https://www.gutenberg.org/ebooks/43337",
+   "license": "Public domain in the United States",
+   "standpoint": "Jewish academic history told as a narrative"
+  }
+ },
+ "events": [
+  {
+   "id": "event:jews-of-khaybar-moved-to-kufa",
+   "tradition": "jewish",
+   "title": "Umar moves Jews of Arabia to land near Kufa",
+   "startYear": 640,
+   "endYear": 640,
+   "dating": "approximate",
+   "place": "Kufa",
+   "description": "They leave Khaybar and Wadi al-Qura.",
+   "detail": "Their farmland was given to Muslim soldiers. The caliph also moved the Christians of Najran.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "He drove them from their lands, as he did also the Christians of Najaran, in order that the holy ground of Arabia might not be desecrated by Jews and Christians. Omar assigned the landed property of the Jews to the Mahometan warriors, and a strip of land near the town of Kufa, on the Euphrates, was given them in return (about 640)."
+    }
+   ]
+  },
+  {
+   "id": "event:toledo-council-655-holy-days",
+   "tradition": "jewish",
+   "title": "Converts in Spain must keep holy days under watch",
+   "startYear": 655,
+   "endYear": 655,
+   "dating": "recorded",
+   "place": "Toledo, Spain",
+   "description": "A church council wants to stop them keeping Jewish festivals at home.",
+   "detail": "The order covered people who had been made to accept Christianity. They had to spend both Jewish and Christian holy days with the clergy.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Desirous of putting an end to such a state of things, the representatives of the Church issued a decree, which aimed at depriving this unfortunate people of their home life; they were henceforward compelled to spend the Jewish and Christian holy-days under the eyes of the clergy, in order that they might thereby be obliged to disregard the former and to observe the latter (655)."
+    }
+   ]
+  },
+  {
+   "id": "event:mar-isaac-meets-ali",
+   "tradition": "jewish",
+   "title": "Mar Isaac welcomes the caliph Ali",
+   "startYear": 658,
+   "endYear": 658,
+   "dating": "approximate",
+   "place": "Anbar",
+   "description": "Jews of Babylonia come out to honour the new ruler.",
+   "detail": "A later account gives a crowd of 90,000. The heads of the Sura academy may have begun to use the title Gaon after this.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "It is said that when Ali took the town of Firuz-Shabur or Anbar, 90,000 Jews, under Mar-Isaac, the head of a college, assembled to do homage to the Caliph, who was but indifferently supported by his own followers (658)."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "It is quite probable that from this time the head of the school of Sora was invested with a certain dignity, and took the title of Gaon."
+    }
+   ]
+  },
+  {
+   "id": "event:natronai-readmits-serenes-followers",
+   "tradition": "jewish",
+   "title": "Natronai lets Serene’s followers return",
+   "startYear": 719,
+   "endYear": 730,
+   "dating": "approximate",
+   "place": "Pumbedita, Babylonia",
+   "description": "They had left rabbinic law to follow a man who claimed to be the Messiah.",
+   "detail": "He asked them to show regret in the synagogue and accept a punishment. Of another group he wrote that it was better to take them in than to cast them out.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "They referred the matter, therefore, to Natronaï ben Nehemiah, surnamed Mar-Yanka, the principal of the college at Pumbeditha, and successor of Mar-Raba (719-730)."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "When some of these sought re-admission into the fold of Judaism, Natronaï was again asked for his opinion."
+    }
+   ]
+  },
+  {
+   "id": "event:exilarch-natronai-banished",
+   "tradition": "jewish",
+   "title": "A rival leader of Babylonia’s Jews is sent away",
+   "startYear": 773,
+   "endYear": 773,
+   "dating": "approximate",
+   "place": "Baghdad",
+   "description": "The heads of both academies act against Natronai.",
+   "detail": "He moved to Kairouan in North Africa. Zakkai was confirmed as exilarch, the head of the Jewish community.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The two heads of the schools at this period, Malka bar Acha, of Pumbeditha (771-773), and Chaninaï Kahana ben Huna, of Sora (765-775), united to bring about the overthrow of Natronaï, and succeeded in procuring, through the Caliph's attendants, his banishment from Babylonia. He emigrated to Maghreb (Kairuan), in which city there had existed ever since its foundation a numerous Jewish population."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Zaccaï was confirmed in the office of Exilarch."
+    }
+   ]
+  },
+  {
+   "id": "event:kalonymos-family-moves-to-mainz",
+   "tradition": "jewish",
+   "title": "The Kalonymos family moves to Mainz",
+   "startYear": 787,
+   "endYear": 787,
+   "dating": "approximate",
+   "place": "Mainz, Germany",
+   "description": "Charlemagne is said to have brought the scholars from Lucca in Italy.",
+   "detail": "He hoped to raise the level of Jewish learning in his lands. Other accounts place the move about a century later.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "With this intention he removed a learned family, consisting of Kalonymos, his son Moses, and his nephew, from Lucca to Mayence (787), hoping besides to make the Jews independent of the academies of the Levant."
+    }
+   ]
+  },
+  {
+   "id": "event:sahl-rabban-translates-ptolemy",
+   "tradition": "jewish",
+   "title": "Sahl Rabban puts Ptolemy’s astronomy into Arabic",
+   "startYear": 800,
+   "endYear": 800,
+   "dating": "approximate",
+   "place": "Tabaristan",
+   "description": "He is known as a doctor and mathematician.",
+   "detail": "The book was the Almagest, a guide to the stars used throughout the Middle Ages. His son wrote on medicine.",
+   "tags": [
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Sahal, surnamed Rabban (the Rabbanite, the authority on the Talmud), of Taberistan on the Caspian Sea (about the year 800), was celebrated as a physician and a mathematician. He translated into Arabic the Almagest of the Greek astronomer Ptolemy, the text-book of astronomy during the Middle Ages, and was the first to note the refraction of light."
+    }
+   ]
+  },
+  {
+   "id": "event:yudghan-of-hamadan",
+   "tradition": "jewish",
+   "title": "Yudghan teaches in Hamadan",
+   "startYear": 800,
+   "endYear": 800,
+   "dating": "approximate",
+   "place": "Hamadan",
+   "description": "He takes up ideas from Muslim philosophy.",
+   "detail": "Graetz calls him the first Jew known to have done this. The ideas came from the Mutazilites, who used reason to study religion.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The first person known to have imparted the Mutazilist tendency of Islamic theology to Judaism was Judah Judghan, the Persian, of the town of Hamadan (about 800)."
+    }
+   ]
+  },
+  {
+   "id": "event:harun-al-rashid-dress-rules",
+   "tradition": "jewish",
+   "title": "Harun al-Rashid makes rules on dress",
+   "startYear": 807,
+   "endYear": 807,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "Christians must wear blue, and Jews may have had to wear yellow.",
+   "detail": "The rules were based on older ones linked to the caliph Umar. Sources are less sure about how they applied to Jews.",
+   "tags": [
+    "law",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "It is possible that in re-enacting Omar's law against the Christians (807), Haroun also made it applicable to the Jews; for they were compelled to wear a distinctive badge of yellow on their dress, in the same way as the Christians were obliged to wear blue, and they had to use a rope instead of a girdle."
+    }
+   ]
+  },
+  {
+   "id": "event:civil-war-after-harun",
+   "tradition": "jewish",
+   "title": "A civil war brings hardship to Jews in Palestine",
+   "startYear": 809,
+   "endYear": 813,
+   "dating": "approximate",
+   "place": "Judea",
+   "description": "Two sons of Harun al-Rashid fight for power.",
+   "detail": "Christians suffered as well. One preacher took the hardship as a sign that the Messiah would soon come.",
+   "tags": [
+    "military & conflict",
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "When, after his death (809), his two sons, Mahomet Alemin and Abdallah Almamun, for whom their father had divided the Caliphate into two parts, engaged in a destructive civil war, throughout the whole extent of the great empire, the Jews, especially those in Palestine, experienced severe persecution. The Christians, however, were their companions in misfortune."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "During the four years (809-813) of this fratricidal struggle, robbery and massacre seem to have been the order of the day. The sufferings were so terrible, it seems, that a preacher of those times declared them to be a sign of the speedy coming of the Messiah."
+    }
+   ]
+  },
+  {
+   "id": "event:joseph-bar-abba-leads-pumbedita",
+   "tradition": "jewish",
+   "title": "Joseph bar Abba is chosen to lead Pumbedita",
+   "startYear": 814,
+   "endYear": 814,
+   "dating": "recorded",
+   "place": "Pumbedita, Babylonia",
+   "description": "He is known as a mystic.",
+   "detail": "His rival Aaron ben Samuel was thought to have more learning. People believed that the prophet Elijah visited Joseph.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "This became apparent on the occasion of the election of a principal of the Pumbeditha academy (814)."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Nevertheless, preference was given to the claim of a rival, the aged Joseph bar Abba, who was far inferior to him in learning; the reason of this preference being that the latter was an adept in mysticism, and was believed to be favored with the intimacy of the prophet Elijah."
+    }
+   ]
+  },
+  {
+   "id": "event:al-mamun-on-choosing-leaders",
+   "tradition": "jewish",
+   "title": "A caliph lets each group choose its own leader",
+   "startYear": 825,
+   "endYear": 825,
+   "dating": "recorded",
+   "place": "Baghdad",
+   "description": "Al-Ma’mun will not settle a dispute over the exilarch.",
+   "detail": "David ben Judah and Daniel both claimed the post. The ruling said that even ten people could choose a leader for themselves.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "In the year 825 there was to be the election of a new Prince of the Exile. For this office there were two candidates, David ben Judah and Daniel."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "He therefore declined to interfere in the internal affairs of the Jews and Christians, and decreed that in future each party should be empowered to elect its own religious chief. If ten Jews wished to elect an Exilarch, ten Christians an Archbishop, or ten Fire-worshipers a Chief Priest, they had the power to do so."
+    }
+   ]
+  },
+  {
+   "id": "event:bishops-of-lyon-write-against-jews",
+   "tradition": "jewish",
+   "title": "Bishops at Lyon write against the Jews",
+   "startYear": 829,
+   "endYear": 829,
+   "dating": "recorded",
+   "place": "Lyon, France",
+   "description": "They ask the emperor to take away Jewish rights.",
+   "detail": "Agobard of Lyon wrote the opening of the letter. Emperor Louis the Pious took no notice of it.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "It was resolved at the meeting that a letter should be handed to the emperor, setting forth the wickedness and the danger of favoring the Jews, and specifying the privileges which ought to be withdrawn (829)."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Fortunately, however, he took no notice of it."
+    }
+   ]
+  },
+  {
+   "id": "event:council-of-meaux-old-laws",
+   "tradition": "jewish",
+   "title": "A council at Meaux brings back old laws on Jews",
+   "startYear": 845,
+   "endYear": 845,
+   "dating": "recorded",
+   "place": "Meaux, France",
+   "description": "Bishops want Jews kept out of public office.",
+   "detail": "They asked King Charles the Bald to confirm the laws. He called them to a new meeting in Paris the next year.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "At a council held by these prelates at Meaux (not far from Paris) in 845, for the purpose of exalting the spiritual power at the expense of the royal authority, and of repressing the riotous living of many clergymen, it was resolved to re-enact the old canonical laws and anti-Jewish restrictions, and to have them confirmed by Charles."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Later on, however, he summoned the members again for a new session, under his own supervision, at Paris (14 Feb., 846)."
+    }
+   ]
+  },
+  {
+   "id": "event:natronai-ii-writes-to-lucena",
+   "tradition": "jewish",
+   "title": "Natronai answers questions from Spain",
+   "startYear": 859,
+   "endYear": 869,
+   "dating": "approximate",
+   "place": "Sura",
+   "description": "The Gaon writes to the Jews of Lucena.",
+   "detail": "He wrote to many distant communities in Arabic. Earlier heads of the academies had used Hebrew and Aramaic.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "A Gaon of Sora, Natronaï II, son of Hillaï (859-869), kept up a prolific correspondence with foreign communities in the Arabic language. His predecessors had employed a mixture of Hebrew and Chaldee as the medium of their communications. Natronaï II also corresponded with the Jewish-Spanish community at Lucena, whose members doubtless understood Arabic better than Hebrew."
+    }
+   ]
+  },
+  {
+   "id": "event:nahshon-calendar-cycle",
+   "tradition": "jewish",
+   "title": "Nahshon finds a pattern in the Jewish calendar",
+   "startYear": 881,
+   "endYear": 889,
+   "dating": "approximate",
+   "place": "Sura",
+   "description": "He sees that its years repeat after 247 years.",
+   "detail": "He also set out the possible forms of a year in 14 tables. The cycle is named after him.",
+   "tags": [
+    "religious",
+    "science & tech"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The second literary Gaon was Nachshon ben Zadok of Sora (881-889), Zemach's contemporary."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "He found that the order of the years and festivals repeat themselves after a cycle of two hundred and forty-seven years, and that the forms of the years can be arranged in fourteen tables. This key bears his name; it is known as the cycle of Rabbi Nachshon."
+    }
+   ]
+  },
+  {
+   "id": "event:jews-return-after-basil",
+   "tradition": "jewish",
+   "title": "Byzantine converts return to Judaism",
+   "startYear": 886,
+   "endYear": 886,
+   "dating": "recorded",
+   "place": "Constantinople",
+   "description": "They do so after the death of Emperor Basil I.",
+   "detail": "He had ordered debates between Jews and Christian clergy, and offered posts to those who converted. His son Leo VI made it a crime to return.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "He therefore arranged that religious discussions should take place between Jewish and Christian clergymen, and decreed that the Jews should either prove by irrefutable arguments that their religion was the true one, or confess that \"Jesus was the culmination of the Law and the Prophets.\""
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Scarcely was Basilius dead (886), when they threw off the mask as they had done in Spain, France, and in other countries where they had been oppressed, and returned to the religion to which in reality they had never for a moment been unfaithful."
+    }
+   ]
+  },
+  {
+   "id": "event:hai-ben-david-leads-pumbedita",
+   "tradition": "jewish",
+   "title": "Hai ben David leads Pumbedita",
+   "startYear": 890,
+   "endYear": 897,
+   "dating": "approximate",
+   "place": "Pumbedita, Babylonia",
+   "description": "He had been a judge in Baghdad for many years.",
+   "detail": "Members of the Baghdad community helped to choose him. The academy grew in influence while Sura declined.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "This influence was increased still more through the choice as Gaon of Pumbeditha of Haï ben David (890-897), who had hitherto held the post of rabbi and judge in the capital of the Caliphate."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "he was elected Gaon of Pumbeditha by the influential members. Their object was to make the school of Pumbeditha of greater importance, and the academy at Sora declined more and more."
+    }
+   ]
+  },
+  {
+   "id": "event:jews-hold-office-in-baghdad",
+   "tradition": "jewish",
+   "title": "Jews and Christians hold state posts in Baghdad",
+   "startYear": 892,
+   "endYear": 902,
+   "dating": "approximate",
+   "place": "Baghdad",
+   "description": "The caliph al-Mu’tadid’s chief minister appoints them.",
+   "detail": "His name was Ubayd Allah ibn Sulayman. The Jewish community of Baghdad gained the most from this.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "It was just at this time, at the end of the 9th century, that the Jews again enjoyed a high position in the Caliphate, under the Caliph Al-Mutadhid (892-902). His vizir and regent Ubaid-Allah Ibn-Suleiman appointed Jews and Christians alike to state offices. The community of Bagdad gained most through the favor shown to the Jews by the vizir."
+    }
+   ]
+  },
+  {
+   "id": "event:charles-the-simple-narbonne-land",
+   "tradition": "jewish",
+   "title": "Jewish land at Narbonne is given to the church",
+   "startYear": 899,
+   "endYear": 914,
+   "dating": "approximate",
+   "place": "Narbonne, France",
+   "description": "King Charles the Simple gives away fields and vineyards.",
+   "detail": "Jews had owned land in the area for a long time. The gifts were made between 899 and 914.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Charles the Simple granted all the lands and vineyards of the Jews in the Duchy of Narbonne to the Church, in order to show his great zeal for his religion (899-914)."
+    }
+   ]
+  },
+  {
+   "id": "event:great-laws-halakhot-gedolot",
+   "tradition": "jewish",
+   "title": "A book of Jewish law called the Great Laws",
+   "startYear": 900,
+   "endYear": 900,
+   "dating": "approximate",
+   "place": "Egypt",
+   "description": "Graetz names its author as Simon of Cairo.",
+   "detail": "It gathers the laws of daily life and worship. Other accounts name Simeon Kayyara of Babylonia and give an earlier date.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The third author of this time was Rabbi Simon of Cairo, or Misr, in Egypt, who, although not an official of the Babylonian school, was in a position to compose a code embracing all religious and ceremonial laws (about 900)."
+    }
+   ]
+  },
+  {
+   "id": "event:leo-vi-law-on-returning-jews",
+   "tradition": "jewish",
+   "title": "A Byzantine law threatens Jews who return to Judaism",
+   "startYear": 900,
+   "endYear": 900,
+   "dating": "approximate",
+   "place": "Constantinople",
+   "description": "Leo VI treats people who had been made Christians as having left their religion.",
+   "detail": "The punishment was death. Jews went on living in the empire after his reign.",
+   "tags": [
+    "religious",
+    "law"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "He decreed that those who had re-adopted the Jewish customs should be treated as apostates, that is, punished with death (about 900). Nevertheless, after the death of this emperor, the Jews returned to live in the Byzantine Empire, as they had done after the death of Leo the Isaurian."
+    }
+   ]
+  },
+  {
+   "id": "event:isaac-israeli-in-kairouan",
+   "tradition": "jewish",
+   "title": "Isaac Israeli becomes a court doctor",
+   "startYear": 904,
+   "endYear": 904,
+   "dating": "approximate",
+   "place": "Kairouan, Tunisia",
+   "description": "He moves from Egypt to North Africa.",
+   "detail": "He later served the first Fatimid caliph. His books on medicine were read in Europe for centuries.",
+   "tags": [
+    "science & tech",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "He was an Egyptian, and was called to Kairuan about the year 904 as physician to the last Aghlabite prince, Ziadeth-Allah."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "When the founder of the Fatimide dynasty, Ubaid-Allah, the Messianic Imam (Al-Mahdi, who is said to have been the son of a Jewess), conquered the Aghlabite prince, and founded a great kingdom in Africa (909-933), Isaac Israeli entered his service, and enjoyed his full favor."
+    }
+   ]
+  },
+  {
+   "id": "event:saadia-writes-against-anan",
+   "tradition": "jewish",
+   "title": "Saadia writes against the Karaites",
+   "startYear": 913,
+   "endYear": 913,
+   "dating": "recorded",
+   "place": "Egypt",
+   "description": "He is in his early twenties.",
+   "detail": "His book answered Anan ben David, whom Karaites look back to. It argued that tradition is needed as well as the Bible.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "In his twenty-third year (913) he made a fierce attack upon the Karaites, which was felt by them for centuries afterwards. He wrote a book \"In Refutation of Anan.\" The contents of this book are unknown, but it is probable that Saadiah attempted to prove in it the necessity of tradition, and also to expose Anan's inconsistencies."
+    }
+   ]
+  },
+  {
+   "id": "event:exilarch-ukba-restored",
+   "tradition": "jewish",
+   "title": "A poem helps Ukba return to office",
+   "startYear": 918,
+   "endYear": 919,
+   "dating": "approximate",
+   "place": "Baghdad",
+   "description": "The exilarch had been sent away after a dispute with the head of Pumbedita.",
+   "detail": "He greeted the young caliph with verses in Arabic. He soon lost his post again and moved to Kairouan.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "His verses pleased Al-Muktadir's secretary so well that he had them copied, and called to the attention of the Caliph the many changes rung by the Jewish poet upon the one simple theme, allegiance."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "He now returned, after a year's absence, to Bagdad, to the astonishment of his opponent, and re-assumed his high position (918)."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "The community of Kairuan treated him as the Exilarch, set up a raised place for him in the synagogue, and caused him to forget the troubles he had suffered in the land of his fathers (919)."
+    }
+   ]
+  },
+  {
+   "id": "event:peace-between-exilarch-and-gaon",
+   "tradition": "jewish",
+   "title": "Two leaders of Babylonia’s Jews make peace",
+   "startYear": 921,
+   "endYear": 921,
+   "dating": "recorded",
+   "place": "Sarsar, near Baghdad",
+   "description": "David ben Zakkai and Kohen Zedek end their quarrel.",
+   "detail": "A blind scholar named Nissi went to see Kohen Zedek at night to ask for peace. Kohen Zedek then accepted David as exilarch.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Nissi Naharvani, a blind man, who was respected by everybody for his piety, and who felt regret at this state of affairs, undertook to effect a reconciliation."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "David and Kohen-Zedek met, with their respective followers, in Sarsar (half-a-day's journey south of Bagdad), made peace, and Kohen-Zedek accompanied the Exilarch as far as Bagdad (Spring, 921)."
+    }
+   ]
+  },
+  {
+   "id": "event:raid-on-oria",
+   "tradition": "jewish",
+   "title": "Raiders take captives from Oria",
+   "startYear": 925,
+   "endYear": 925,
+   "dating": "recorded",
+   "place": "Oria, Italy",
+   "description": "Ten leading Jews of the town are killed.",
+   "detail": "Shabbetai Donnolo was 12 and was taken with his family. He was ransomed at Trani and became a doctor.",
+   "tags": [
+    "military & conflict",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Sabbataï Donnolo (913-970) of Oria was taken prisoner when the Mahometans of the Fatimide kingdom pressed forward across the straits of Sicily, invaded Apulia and Calabria, plundered the town of Oria, and either murdered the inhabitants or took them away as captives (9th of Tammuz--4th July, 925)."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Ten of the chief citizens were put to death, and Donnolo's parents and relations were transported to Palermo and Africa. He himself was ransomed in Trani."
+    }
+   ]
+  },
+  {
+   "id": "event:saadia-and-exilarch-quarrel",
+   "tradition": "jewish",
+   "title": "Saadia and the exilarch remove each other from office",
+   "startYear": 930,
+   "endYear": 933,
+   "dating": "approximate",
+   "place": "Baghdad",
+   "description": "Each man names someone else to take the other’s place.",
+   "detail": "Jews in Babylonia took sides, and both parties appealed to the caliph. Saadia lost his post in 933.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "He excommunicated him and appointed a young man, Joseph ben Jacob ben Satia, as his successor. Saadiah, however, was not the man to be terrified by force. He, in turn, declared David to be no longer Exilarch, and named Josiah Hassan as Prince of the Captivity (930). Two factions immediately arose in Babylonia, the one for Saadiah, the other for David."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Saadiah was soon forbidden by the Caliph to continue in office, perhaps also to stay in Sora (commencement of 933)."
+    }
+   ]
+  },
+  {
+   "id": "event:sura-academy-closes",
+   "tradition": "jewish",
+   "title": "The academy at Sura closes",
+   "startYear": 948,
+   "endYear": 948,
+   "dating": "approximate",
+   "place": "Sura",
+   "description": "Its head, Joseph ben Satia, moves to Basra.",
+   "detail": "Rav had founded the school about 700 years before. It had lost its income to Pumbedita, but it opened again later in the century.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "This decline and decay of the school induced its chief, Joseph ben Satia, to abandon it, and to emigrate to Bassora (about 948). The school that had been founded by Rab was now closed, after it had continued in existence for seven hundred years."
+    }
+   ]
+  },
+  {
+   "id": "event:hasdai-helps-translate-dioscorides",
+   "tradition": "jewish",
+   "title": "Hasdai helps to translate a Greek book on medicines",
+   "startYear": 949,
+   "endYear": 949,
+   "dating": "approximate",
+   "place": "Cordoba",
+   "description": "The Byzantine emperor had sent the book as a gift.",
+   "detail": "A monk named Nicholas put the Greek into Latin. Hasdai ibn Shaprut then put the Latin into Arabic.",
+   "tags": [
+    "science & tech",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "He therefore sent a magnificent embassy to Cordova (944-949) with rich presents, amongst which was a beautiful copy of a Greek medical work by Dioscorides on simple remedies, which the Caliph and his medical college greatly desired to obtain."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Nicholas translated the original Greek into Latin, and Chasdaï re-translated it into Arabic."
+    }
+   ]
+  },
+  {
+   "id": "event:hasdai-meets-john-of-gorze",
+   "tradition": "jewish",
+   "title": "Hasdai deals with a German envoy",
+   "startYear": 956,
+   "endYear": 959,
+   "dating": "approximate",
+   "place": "Cordoba",
+   "description": "John of Gorze has brought a letter that insults Islam.",
+   "detail": "Hasdai talked with him until a new letter could be sent. The visit ended in 959.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "He would have kept them waiting still longer, had not Chasdaï and the Mozarab Bishop of Cordova induced John of Gorze to procure a new and unobjectionable document from the emperor (956-959)."
+    }
+   ]
+  },
+  {
+   "id": "event:hasdai-khazar-letters",
+   "tradition": "jewish",
+   "title": "The Khazar king answers Hasdai",
+   "startYear": 960,
+   "endYear": 960,
+   "dating": "approximate",
+   "place": "Khazaria",
+   "description": "Hasdai ibn Shaprut had written from Spain to ask about his kingdom.",
+   "detail": "King Joseph’s reply names a line of Jewish kings. Scholars still discuss how much of the letters is original.",
+   "tags": [
+    "political",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Chasdaï's letter fortunately reached the hands of King Joseph, through the instrumentality of a man Jacob ben Eleazar from the land of Nemes (Germany). Joseph was the eleventh Jewish prince since the time of Obadiah, the founder of Judaism in that country."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "The country of the Chazars even at that time (960) still possessed great power, although it had already lost several districts or feudatory lands."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-dunash-ben-tamim",
+   "tradition": "jewish",
+   "title": "Death of Dunash ben Tamim",
+   "startYear": 960,
+   "endYear": 960,
+   "dating": "approximate",
+   "place": "Kairouan, Tunisia",
+   "description": "He was a doctor, astronomer and student of languages.",
+   "detail": "He had studied under Isaac Israeli. He dedicated a book on astronomy to the Fatimid caliph.",
+   "tags": [
+    "science & tech",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "This pupil, Abusahal Dunash ben Tamim (900-960), the head of Jewish science in the Fatimide dominions, was physician to the third Fatimide Caliph, Ishmael Almansur Ibnul' Kaim, perhaps also to his father. Dunash was held in such favor by this ruler that he dedicated to him one of his works on astronomy."
+    }
+   ]
+  },
+  {
+   "id": "event:hanokh-becomes-rabbi-of-cordoba",
+   "tradition": "jewish",
+   "title": "Hanokh ben Moses becomes rabbi of Cordoba",
+   "startYear": 965,
+   "endYear": 965,
+   "dating": "recorded",
+   "place": "Cordoba",
+   "description": "He follows his father, Moses ben Hanokh.",
+   "detail": "Some people preferred Joseph ibn Abitur, who was born in Spain. Hasdai ibn Shaprut gave his support to Hanokh.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "After Moses' death (965) the community of Cordova was threatened with a division on account of the succession."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "Meanwhile, before the strife had taken a serious turn, Chasdaï exerted his powerful influence in favor of Chanoch. The latter thus became rabbi of Cordova and the authority for the Jewish-Spanish communities."
+    }
+   ]
+  },
+  {
+   "id": "event:otto-i-magdeburg-jewish-taxes",
+   "tradition": "jewish",
+   "title": "A German emperor gives taxes from Jews to a church",
+   "startYear": 965,
+   "endYear": 965,
+   "dating": "recorded",
+   "place": "Magdeburg, Germany",
+   "description": "The money goes to the new church at Magdeburg.",
+   "detail": "Jews and other merchants there paid a fixed tax to the emperor. Otto II made a similar gift to the bishop of Merseburg in 981.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "When Otto the Great wished to grant a subsidy to the newly-built church at Magdeburg, he made it a present of the revenue he derived from \"the Jews and other merchants\" (965). Otto II likewise presented \"the Jews of Merseburg\" to the bishop of that town in 981."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-dunash-ben-labrat",
+   "tradition": "jewish",
+   "title": "Death of Dunash ben Labrat",
+   "startYear": 970,
+   "endYear": 970,
+   "dating": "approximate",
+   "place": "Cordoba",
+   "description": "He brought Arabic rhythm into Hebrew poetry.",
+   "detail": "He came from Baghdad and lived for a time in Fez. The year of his death is not certain.",
+   "tags": [
+    "cultural & social",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "the creator of the artistic form of Jewish poetry, Dunash Ibn-Labrat."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "This poet (also called Adonim) came from Bagdad, and was younger than Menachem (born 920, died 970). He afterwards lived in Fez, and was likewise invited to Cordova by Chasdaï."
+    }
+   ]
+  },
+  {
+   "id": "event:ibn-abitur-leaves-cordoba",
+   "tradition": "jewish",
+   "title": "Joseph ibn Abitur leaves Cordoba",
+   "startYear": 975,
+   "endYear": 975,
+   "dating": "recorded",
+   "place": "Cordoba",
+   "description": "He has lost a dispute over who should be the city’s rabbi.",
+   "detail": "He asked the caliph for help and was told to go. He then travelled through North Africa.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The Caliph addressed him in the words: \"If my subjects scorned me, as the community of Cordova scorns you, I would abdicate my kingdom. My only advice to you is to emigrate.\" The wish of the Caliph appeared to Ibn-Abitur a command, and he left Cordova (975)."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "When he saw that he could not gain any followers in Spain, he set sail for Africa"
+    }
+   ]
+  },
+  {
+   "id": "event:hugh-capet-rumour",
+   "tradition": "jewish",
+   "title": "A false rumour blames Jews for a king’s death",
+   "startYear": 996,
+   "endYear": 996,
+   "dating": "recorded",
+   "place": "France",
+   "description": "King Hugh Capet had been treated by a Jewish doctor.",
+   "detail": "He died of an illness. Writers of the time repeated the rumour as if it were true.",
+   "tags": [
+    "political",
+    "cultural & social",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "When the king, Hugh Capet, died of a dangerous illness (996), after having been treated by a Jewish physician, the people gave credence to the report that the Jews had murdered him. The chroniclers, too, looked upon this as a fact, and entered it upon their annals."
+    }
+   ]
+  },
+  {
+   "id": "event:sherira-and-hai-jailed",
+   "tradition": "jewish",
+   "title": "Sherira and Hai are put in prison",
+   "startYear": 997,
+   "endYear": 997,
+   "dating": "recorded",
+   "place": "Pumbedita, Babylonia",
+   "description": "Someone had made charges against them before the caliph.",
+   "detail": "They were later freed and given back their posts. Sherira soon handed the academy over to his son.",
+   "tags": [
+    "religious",
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Malicious persons had Sherira arraigned before the Caliph Alkadir on some unknown charge, probably growing out of the rigor of his administration (997)."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "In consequence of this, father and son were deprived of their liberty, all their property was confiscated, and there was not enough left to them for a bare livelihood. They were, however, liberated at the intercession of an influential man, and restored to their dignity."
+    }
+   ]
+  },
+  {
+   "id": "event:hai-becomes-gaon",
+   "tradition": "jewish",
+   "title": "Hai becomes Gaon of Pumbedita",
+   "startYear": 998,
+   "endYear": 998,
+   "dating": "recorded",
+   "place": "Pumbedita, Babylonia",
+   "description": "He takes over from his father, Sherira.",
+   "detail": "A special Bible reading was chosen for the day. It told how King David named the son who would rule after him.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Sherira soon after, on account of old age, abdicated in favor of his son (998), and died a few years later."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "instead of the usual prophetic lesson, the story of David anointing his successor was read"
+    }
+   ]
+  },
+  {
+   "id": "event:wecelin-converts",
+   "tradition": "jewish",
+   "title": "A duke’s chaplain becomes a Jew",
+   "startYear": 1005,
+   "endYear": 1005,
+   "dating": "recorded",
+   "place": "Germany",
+   "description": "His name is Wecelin.",
+   "detail": "He wrote against the faith he had left. Emperor Henry II had one of his clergy write an answer.",
+   "tags": [
+    "religious"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "The convert, whose name was Wecelinus, was chaplain to Duke Conrad, a relative of the emperor. After his conversion to Judaism (1005)"
+    },
+    {
+     "source": "graetz-1894",
+     "text": "The emperor Henry, however, was so angry at the conversion of the chaplain, that he commissioned one of his clergy to write a reply."
+    }
+   ]
+  },
+  {
+   "id": "event:hananel-and-nissim-in-kairouan",
+   "tradition": "jewish",
+   "title": "Hananel and Nissim teach in Kairouan",
+   "startYear": 1015,
+   "endYear": 1055,
+   "dating": "approximate",
+   "place": "Kairouan, Tunisia",
+   "description": "Students come to them to learn the Talmud.",
+   "detail": "Both were the sons of scholars. They were seen as rivals, though both led the school.",
+   "tags": [
+    "religious",
+    "cultural & social"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Its two great authorities were Chananel, the son of Chushiel, the immigrant, and Nissim bar Jacob Ibn-Shahin (1015-1055)."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "We are not even certain which of the two was the official rabbi of Kairuan; both of them, however, presided over the school."
+    }
+   ]
+  },
+  {
+   "id": "event:death-of-samuel-ben-hofni",
+   "tradition": "jewish",
+   "title": "Death of Samuel ben Hofni",
+   "startYear": 1034,
+   "endYear": 1034,
+   "dating": "recorded",
+   "place": "Sura",
+   "description": "He was the last known head of the Sura academy.",
+   "detail": "He explained some Bible miracles as dreams or natural events. His son-in-law was Hai Gaon.",
+   "tags": [
+    "religious",
+    "death"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "Samuel ben Chofni died four years before his son-in-law Haï (1034), and thus ended the line of the Geonim of Sora."
+    }
+   ]
+  },
+  {
+   "id": "event:samuel-ha-nagid-and-badis",
+   "tradition": "jewish",
+   "title": "Samuel ha-Nagid backs the next king of Granada",
+   "startYear": 1037,
+   "endYear": 1037,
+   "dating": "recorded",
+   "place": "Granada",
+   "description": "He supports Badis when two princes have rival followers.",
+   "detail": "Badis became king and kept him as chief minister. Other leading Jews had sided with the younger brother.",
+   "tags": [
+    "political"
+   ],
+   "refs": [],
+   "evidence": [
+    {
+     "source": "graetz-1894",
+     "text": "When King Habus died in 1037 there arose two parties in Granada, who rallied round two princes."
+    },
+    {
+     "source": "graetz-1894",
+     "text": "The influential party were ready to hail Balkin as king, when he abdicated in favor of his brother."
+    }
+   ]
+  }
+ ]
+}
