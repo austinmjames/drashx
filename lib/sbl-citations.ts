@@ -1,7 +1,7 @@
 // SBL notes and bibliography (#156), for the project's saved sources. Follows the SBL Handbook of Style, 2nd edition, with SBL
 // Press's 2025 change: a city of publication only for books up to 1900 (https://sblhs2.com/2025/12/05/publisher-locations/).
 // Access dates are left out, as the handbook advises. Nothing is guessed: what a source lacks is simply not printed.
-import type { CitationRecord } from "./citation-records";
+import { leadNames, type CitationRecord } from "./citation-records";
 
 export type CitationRun = { text: string; italic?: true };
 export type SblCitation = {
@@ -29,8 +29,8 @@ function parts(name: string) {
   return family && given ? { family, given } : null;
 }
 const inverted = (name: string) => isolate(name);
-const natural = (name: string) => { const split = parts(name); return isolate(split ? `${split.given} ${split.family}` : name); };
-const series = (names: string[], comma: boolean) => names.length < 2 ? names.join("") : names.length === 2
+export const naturalName = (name: string) => { const split = parts(name); return isolate(split ? `${split.given} ${split.family}` : name); };
+export const nameList = (names: string[], comma: boolean) => names.length < 2 ? names.join("") : names.length === 2
   ? `${names[0]}${comma ? "," : ""} and ${names[1]}` : `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}`;
 
 function ordinal(value: number) {
@@ -57,26 +57,40 @@ export function shortPages(text: string): string {
 }
 
 export function sblCitation(source: CitationRecord): SblCitation {
-  const names = source.authors.map(clean).filter(Boolean), title = isolate(clean(source.title)), many = names.length > 9;
+  const { names: leads, role } = leadNames(source), names = leads.map(clean).filter(Boolean), title = isolate(clean(source.title)), many = names.length > 9;
   const people = many ? names.slice(0, 9) : names;
-  const lead = many ? `${[inverted(people[0]), ...people.slice(1).map(natural)].join(", ")}, et al.`
-    : series(people.map((name, i) => i ? natural(name) : inverted(name)), Boolean(people[0] && parts(people[0])));
-  const by = names.length > 3 ? `${natural(names[0])} et al.` : series(names.map(natural), false);
+  const lead = many ? `${[inverted(people[0]), ...people.slice(1).map(naturalName)].join(", ")}, et al.`
+    : nameList(people.map((name, i) => i ? naturalName(name) : inverted(name)), Boolean(people[0] && parts(people[0])));
+  const by = names.length > 3 ? `${naturalName(names[0])} et al.` : nameList(names.map(naturalName), false);
+  const as = role && names.length ? `, ${role === "editor" ? "ed" : "trans"}${role === "editor" && names.length > 1 ? "s" : ""}.` : "";
+  // The people who helped, where they are not already who the entry opens with.
+  const help = ([["editor", "Edited", "ed."], ["translator", "Translated", "trans."]] as const).flatMap(([kind, full, short]) => {
+    const who = ((kind === "editor" ? source.editors : source.translators) ?? []).map(clean).filter(Boolean).map(naturalName);
+    return role === kind || !who.length ? [] : [{ full: `${full} by ${nameList(who, false)}`, short: `${short} ${who.length > 3 ? `${who[0]} et al.` : nameList(who, false)}` }];
+  });
   const year = source.year === undefined ? "n.d." : String(source.year);
   const entry: CitationRun[] = [], note: CitationRun[] = [];
   const add = (to: CitationRun[], text: string, italic = false) => { if (text) to.push(italic && slants(text) ? { text, italic: true } : { text }); };
   const stop = (to: CitationRun[]) => { const last = to.at(-1); if (last && !ended(last.text)) add(to, "."); };
-  if (lead) { add(entry, lead); stop(entry); add(entry, " "); }
-  if (by) add(note, `${by}, `);
+  if (lead) { add(entry, lead + as); stop(entry); add(entry, " "); }
+  if (by) add(note, `${by}${as}, `);
 
-  if (source.kind === "book") {
+  if (source.kind === "book" || source.kind === "chapter") {
     const printed = edition(clean(source.edition)), publisher = isolate(clean(source.publisher)), place = isolate(clean(source.place));
     const house = source.year !== undefined && source.year <= 1900 ? [place, publisher].filter(Boolean).join(": ") : publisher;
     const imprint = [house, year].filter(Boolean).join(", ");
-    add(entry, title, true); stop(entry);
+    const essay = source.kind === "chapter", book = essay ? isolate(clean(source.containerTitle)) : title, pages = essay ? shortPages(clean(source.pages)) : "";
+    const set = isolate(clean(source.series)), doi = essay && source.doi ? `https://doi.org/${clean(source.doi)}` : "";
+    if (essay) {
+      add(entry, `“${title}${ended(title) ? "" : "."}”`); add(note, `“${title},”`);
+      if (book) { add(entry, pages ? ` Pages ${pages} in ` : " In "); add(note, " in "); }
+    }
+    if (book) { add(entry, book, true); stop(entry); add(note, book, true); }
+    for (const { full, short } of help) { add(entry, ` ${full}`); stop(entry); add(note, `, ${short}`); }
     if (printed) { add(entry, ` ${isolate(printed)}`); stop(entry); }
-    add(entry, ` ${imprint}`); stop(entry);
-    add(note, title, true); add(note, `${printed ? `, ${isolate(printed)}` : ""} (${imprint}).`);
+    if (set) { add(entry, ` ${set}`); stop(entry); }
+    add(entry, ` ${imprint}`); stop(entry); if (doi) add(entry, ` ${doi}.`);
+    add(note, `${printed ? `, ${isolate(printed)}` : ""}${set ? `, ${set}` : ""} (${imprint})${pages ? `, ${pages}` : ""}${doi ? `, ${doi}` : ""}.`);
   } else {
     const web = source.kind === "web", container = isolate(clean(web ? source.siteName : source.containerTitle));
     add(entry, `“${title}${ended(title) ? "" : "."}”`); add(note, `“${title},”`);
@@ -91,7 +105,7 @@ export function sblCitation(source: CitationRecord): SblCitation {
     entry.push(...locator); stop(entry); if (link) add(entry, ` ${link}.`);
     note.push(...locator); add(note, link ? `, ${link}.` : ended(note.at(-1)?.text ?? "") ? "" : ".");
   }
-  return { entry: joined(entry), lead, note: joined(note), noteWork: `${by ? `${by}, ` : ""}${source.kind === "book" ? "" : "“"}${title}` };
+  return { entry: joined(entry), lead, note: joined(note), noteWork: `${by ? `${by}${as}, ` : ""}${source.kind === "book" ? "" : "“"}${title}` };
 }
 /** Neighbors of the same kind become one run. */
 function joined(runs: CitationRun[]): CitationRun[] {
@@ -107,7 +121,7 @@ const key = (text: string) => clean(text).normalize("NFD").replace(/\p{M}/gu, ""
 /** By author, one alone before the same one with others, then by title without its first article. */
 export function sblOrder(a: CitationRecord, b: CitationRecord): number {
   const title = (source: CitationRecord) => key(source.title).replace(/^(?:the|an|a) /u, "");
-  const sort = (source: CitationRecord) => { const names = source.authors.map(key).filter(Boolean); return [names.length ? names.join("\u0001") : title(source), title(source), String(source.year ?? 9999).padStart(4, "0"), source.id]; };
+  const sort = (source: CitationRecord) => { const names = leadNames(source).names.map(key).filter(Boolean); return [names.length ? names.join("\u0001") : title(source), title(source), String(source.year ?? 9999).padStart(4, "0"), source.id]; };
   const x = sort(a), y = sort(b), at = x.findIndex((value, i) => value !== y[i]);
   return at < 0 ? 0 : x[at] < y[at] ? -1 : 1;
 }

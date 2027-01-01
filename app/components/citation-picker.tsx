@@ -6,12 +6,12 @@ import { SearchField } from "./search-field";
 import { X } from "lucide-react";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { searchCitations, type CitationFilter } from "@/lib/citation-picker";
-import { missingCitationFields, type CitationKind, type CitationRecord } from "@/lib/citation-records";
+import { leadNames, missingCitationFields, type CitationKind, type CitationRecord } from "@/lib/citation-records";
 import { actionButtonClass } from "./action-button";
 import { dialogSurfaceClass } from "./dialog-surface";
 import { SelectMenu } from "./select-menu";
 
-const KINDS: Record<CitationKind, string> = { book: "Book", article: "Article", web: "Web page" };
+const KINDS: Record<CitationKind, string> = { book: "Book", chapter: "Essay in a book", article: "Article", web: "Web page" };
 const FIELDS: Record<string, string> = { authors: "author", publisher: "publisher", year: "year", containerTitle: "journal", url: "web address", accessed: "access date" };
 
 type Props = { records: readonly CitationRecord[]; selectedId?: string; manageHref?: string; /** A choice about how the source is written, beside the search. */ options?: ReactNode; onSelect: (id: string) => void; onCancel: () => void };
@@ -49,21 +49,21 @@ function CitationPickerDialog({ records, selectedId, manageHref, options, onSele
       <div className="flex min-w-0 flex-wrap gap-2">
         {/* Enter in the search box must not confirm a source. */}
         <SearchField live className="flex-[1_1_12rem]" ref={input} label="Search by title or author" placeholder="Title or author" value={query} maxLength={120} onChange={event => setQuery(event.target.value)} onKeyDown={event => { if (event.key === "Enter") event.preventDefault(); }} />
-        <SelectMenu quiet label="Source type" value={kind} onChange={setKind} options={[{ value: "all", label: "All types" }, { value: "book", label: "Books" }, { value: "article", label: "Articles" }, { value: "web", label: "Web pages" }]} />
+        <SelectMenu quiet label="Source type" value={kind} onChange={setKind} options={[{ value: "all", label: "All types" }, { value: "book", label: "Books" }, { value: "chapter", label: "Essays in books" }, { value: "article", label: "Articles" }, { value: "web", label: "Web pages" }]} />
         {options}
       </div>
       <p role="status" className="text-xs text-fg-secondary">{!records.length ? "No sources yet." : !results.length ? "No sources match." : `${results.length} ${results.length === 1 ? "source" : "sources"}`}</p>
       {!records.length && manageHref && <a href={manageHref} target="_blank" className={`${actionButtonClass("tonal")} w-fit`}>Add a source<span className="sr-only"> (opens in a new tab)</span></a>}
       <div role="radiogroup" aria-label="Sources" className="dx-scroll flex min-h-0 flex-1 flex-col gap-1 overflow-y-auto overscroll-contain">
         {results.map(record => {
-          const missing = missingCitationFields(record);
+          const missing = missingCitationFields(record), { names } = leadNames(record);
           return <label key={record.id} className="flex min-h-11 min-w-0 shrink-0 cursor-pointer items-start gap-3 rounded-xl p-2 hover:bg-md-surface-high has-checked:bg-md-surface-high has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-focus-ring">
             <input type="radio" name={`${id}-source`} value={record.id} checked={choice === record.id} onChange={() => setChoice(record.id)} className="mt-1 size-5 shrink-0" />
             <span className="grid min-w-0 flex-1 gap-0.5 wrap-anywhere">
               <span dir="auto" className="text-base font-medium">{record.title}</span>
-              {record.authors.length > 0 && <span dir="auto" className="text-sm text-fg-secondary">{record.authors.join("; ")}</span>}
+              {names.length > 0 && <span dir="auto" className="text-sm text-fg-secondary">{names.join("; ")}</span>}
               <span className="text-xs text-fg-secondary">{KINDS[record.kind]}{record.year !== undefined ? `, ${record.year}` : ""}</span>
-              {missing.length > 0 && <span className="text-xs font-medium">Incomplete: missing {missing.map(field => FIELDS[field] ?? field).join(", ")}</span>}
+              {missing.length > 0 && <span className="text-xs font-medium">Incomplete: missing {missing.map(field => (field === "containerTitle" && record.kind === "chapter" ? "book title" : FIELDS[field] ?? field)).join(", ")}</span>}
             </span>
           </label>;
         })}

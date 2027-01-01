@@ -121,6 +121,36 @@ for (const source of [...sbl, ...shelf]) {
   const note = runsText(sblCitation(source).note).replace(/&/gu, "&amp;");
   assert.deepEqual(citedSources(page("<p>A thought.</p>", [`<p>See ${note}</p>`]), [...sbl, ...shelf]).map(row => row.title), [source.title], `${source.title} in an SBL note`);
 }
+// Editors, translators, series and essays in books, as the same library prints them.
+const edited = normalizeCitations([
+  { kind: "chapter", title: "Jesus and the Law", authors: ["Attridge, Harold W."], containerTitle: "Hebrews in Context", editors: ["Gelardini, Gabriella", "Attridge, Harold W."], pages: "95-110", year: 2016, publisher: "Brill", series: "AJEC 91" },
+  { kind: "book", title: "Hebrew Bible and Its Interpreters", authors: [], editors: ["Propp, William H."], year: 1990, publisher: "Eisenbrauns", series: "BJSUCSD 1" },
+  { kind: "book", title: "Later", authors: ["Propp, William H."], year: 1995, publisher: "Eisenbrauns" },
+  { kind: "book", title: "Two Editors", authors: [], editors: ["Tigay, Jeffrey H.", "Aa, B"], year: 1985, publisher: "Penn" },
+  { kind: "book", title: "Both", authors: ["Blass, Friedrich"], editors: ["Ed, One"], translators: ["Funk, Robert W.", "Zz, Q"], year: 1961, publisher: "U", series: "AB 3", edition: "2" },
+  { kind: "book", title: "Trans Only", authors: [], translators: ["Tr, T"], year: 2000, publisher: "U" },
+]);
+assert.deepEqual([edited.issues, edited.incomplete], [[], []], "an editor or translator stands in for a book's author");
+assert.deepEqual(bibliographySection(edited.records, "sbl")!.blocks.slice(1).map(row => row.html), [
+  "Attridge, Harold W. “Jesus and the Law.” Pages 95–110 in <em>Hebrews in Context</em>. Edited by Gabriella Gelardini and Harold W. Attridge. AJEC 91. Brill, 2016.",
+  "Blass, Friedrich. <em>Both</em>. Edited by One Ed. Translated by Robert W. Funk and Q Zz. 2nd ed. AB 3. U, 1961.",
+  "Propp, William H., ed. <em>Hebrew Bible and Its Interpreters</em>. BJSUCSD 1. Eisenbrauns, 1990.",
+  "———. <em>Later</em>. Eisenbrauns, 1995.",
+  "Tigay, Jeffrey H., and B Aa, eds. <em>Two Editors</em>. Penn, 1985.",
+  "Tr, T, trans. <em>Trans Only</em>. U, 2000.",
+].map(row => `<p class="source">${row}</p>`));
+const editedNote = (title: string) => runsText(sblCitation(edited.records.find(row => row.title === title)!).note);
+assert.equal(editedNote("Jesus and the Law"), "Harold W. Attridge, “Jesus and the Law,” in Hebrews in Context, ed. Gabriella Gelardini and Harold W. Attridge, AJEC 91 (Brill, 2016), 95–110.");
+assert.equal(editedNote("Two Editors"), "Jeffrey H. Tigay and B Aa, eds., Two Editors (Penn, 1985).");
+assert.equal(editedNote("Both"), "Friedrich Blass, Both, ed. One Ed, trans. Robert W. Funk and Q Zz, 2nd ed., AB 3 (U, 1961).");
+const datedEdited = (title: string) => formatSources(edited.records, "author-date").find(row => row.source.title === title)!;
+assert.equal(datedEdited("Two Editors").reference, "Tigay, J. H., & Aa, B. (Eds.) (1985). Two Editors. Penn.");
+assert.equal(datedEdited("Two Editors").inText, "(Tigay & Aa 1985)");
+assert.equal(datedEdited("Jesus and the Law").reference, "Attridge, H. W. (2016). Jesus and the Law. In Gabriella Gelardini and Harold W. Attridge (Eds.), Hebrews in Context (pp. 95-110). AJEC 91. Brill.");
+for (const row of edited.records) for (const text of [runsText(sblCitation(row).note), datedEdited(row.title).inText, datedEdited(row.title).reference])
+  assert(citedSources(page(`<p>A thought. ${text.replace(/&/gu, "&amp;")}</p>`), edited.records).some(found => found.id === row.id), `${row.title} is found again`);
+assert.equal(normalizeCitations([{ kind: "article", title: "T", authors: [], editors: ["A"] }]).issues[0].code, "field-not-for-kind");
+assert.equal(normalizeCitations([{ kind: "article", title: "T", authors: [], editors: [] }]).issues.length, 0);
 const sblOptions = parseExportOptions({ ...options, bibliography: "sbl" }, books);
 assert(typeof sblOptions !== "string" && sblOptions.bibliography === "sbl");
 const block = (html: string) => ({ html, notes: [] as string[] });
