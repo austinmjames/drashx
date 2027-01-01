@@ -25,9 +25,9 @@ fi
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/auth_stub.sql"
 for migration in "$ROOT"/supabase/migrations/*.sql; do
   # AUS-300: notes written before notebooks had a table must all come through the change.
-  case "$migration" in *_notebook_containers.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/notebook_containers_before.sql" ;; esac
+  case "$migration" in *_notebook_containers.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/notebook_containers_before.sql" ;; *_article_end_placement.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/article_end_placement_before.sql" ;; esac
   "${PSQL[@]}" -d "$DB" -f - < "$migration"
-  case "$migration" in *_notebook_containers.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/notebook_containers_after.sql" ;; esac
+  case "$migration" in *_notebook_containers.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/notebook_containers_after.sql" ;; *_article_end_placement.sql) "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/article_end_placement_after.sql" ;; esac
 done
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/public_book_translation_availability.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/rls_smoke.sql"
@@ -97,6 +97,7 @@ bash "$ROOT/scripts/test-timeline-event-concurrency.sh"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_import_pro.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/project_import_replace.sql"
 "${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/translation_matches.sql"
+"${PSQL[@]}" -d "$DB" -f - < "$ROOT/supabase/tests/article_end_placement.sql"
 # The WEB verse-order migration, run twice over the real wording, then once over wording it does not know.
 ANCHORS="$ROOT/supabase/migrations/20270101031800_web_verses_beside_their_greek.sql"
 cat "$ROOT/supabase/tests/web_greek_anchors_setup.sql" "$ANCHORS" "$ANCHORS" "$ROOT/supabase/tests/web_greek_anchors.sql" | "${PSQL[@]}" -d "$DB" -f -

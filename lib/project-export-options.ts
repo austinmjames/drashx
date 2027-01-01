@@ -199,9 +199,10 @@ export function hasPrintableChapter(chapter: {
   chapterIntro?: unknown;
   chapterIntros?: readonly unknown[];
   parshahArticleGroups?: readonly unknown[];
+  endArticles?: readonly unknown[];
   verses: readonly {original: string; translation: string; notes: readonly unknown[]}[];
 }, options: Pick<ExportOptions, "commentary" | "original" | "translation">): boolean {
-  return Boolean(chapter.bookIntro || chapter.bookIntros?.length || chapter.chapterIntro || chapter.chapterIntros?.length || chapter.parshahArticleGroups?.length) ||
+  return Boolean(chapter.bookIntro || chapter.bookIntros?.length || chapter.chapterIntro || chapter.chapterIntros?.length || chapter.parshahArticleGroups?.length || chapter.endArticles?.length) ||
     chapter.verses.some(verse => Boolean(
       (options.original && verse.original) || (options.translation && verse.translation) || (options.commentary && verse.notes.length),
     ));
