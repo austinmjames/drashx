@@ -102,6 +102,35 @@ do $$ declare p bigint:=current_setting('drashx.share.project')::bigint;n bigint
  if t is null or t=current_setting('drashx.share.id')::uuid or public.read_link_share(t) is not null then raise exception 'new snapshot did not rotate opaque link';end if;
 end $$;
 reset role;
+-- The project's name: only for an author who agreed to it, and only while the project is public.
+set local role authenticated;
+select set_config('request.jwt.claim.sub','72aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa',true);
+do $$ declare p bigint:=current_setting('drashx.share.project')::bigint;a bigint:=current_setting('drashx.share.article')::bigint;s jsonb:=public.my_link_share(p,'article',a);t uuid;begin
+ if public.submit_link_share_with_project(p,'article',a,(s->>'revision')::bigint,s->>'source_hash',null,null,null,false) is not null
+ or public.submit_link_share_with_project(p,'article',a,(s->>'revision')::bigint+1,s->>'source_hash',null,null,null,true) is not null then raise exception 'named submission skipped a check';end if;
+ t:=public.submit_link_share_with_project(p,'article',a,(s->>'revision')::bigint,s->>'source_hash',null,null,null,true);
+ if t is null or public.read_link_share(t) is null or public.read_link_share(t) ? 'project' then raise exception 'private project named';end if;
+ perform set_config('drashx.share.article_link',t::text,true);
+end $$;
+reset role;
+insert into private.project_publications(project_id,published,consented_by,consented_at,title)
+values(current_setting('drashx.share.project')::bigint,true,'72aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa',now(),'Public name')
+on conflict(project_id) do update set published=true,consented_by=excluded.consented_by,consented_at=now(),title=excluded.title;
+set local role anon;
+select set_config('request.jwt.claim.sub','',true);
+do $$ declare r jsonb:=public.read_link_share(current_setting('drashx.share.article_link')::uuid);begin
+ if r->'project'->>'title' is distinct from 'Public name' or public.read_published_project((r->'project'->>'public_id')::uuid) is null or (select count(*) from jsonb_object_keys(r->'project'))<>2 or r::text like '%Private project identity%' then raise exception 'wrong project: %',r;end if;
+end $$;
+reset role;
+-- A share whose author agreed to the older wording is never named.
+update private.work_link_shares set project_named_for=author_consented_at-interval '1 second' where id=current_setting('drashx.share.article_link')::uuid;
+do $$ begin if public.read_link_share(current_setting('drashx.share.article_link')::uuid) ? 'project' then raise exception 'older consent named the project';end if;end $$;
+update private.work_link_shares set project_named_for=null where id=current_setting('drashx.share.article_link')::uuid;
+do $$ begin if public.read_link_share(current_setting('drashx.share.article_link')::uuid) ? 'project' then raise exception 'missing consent named the project';end if;end $$;
+update private.work_link_shares set project_named_for=author_consented_at where id=current_setting('drashx.share.article_link')::uuid;
+update private.project_publications set published=false where project_id=current_setting('drashx.share.project')::bigint;
+do $$ begin if public.read_link_share(current_setting('drashx.share.article_link')::uuid) ? 'project' then raise exception 'hidden project still named';end if;end $$;
+do $$ begin if has_function_privilege('anon','public.submit_link_share_with_project(bigint,text,bigint,bigint,text,text,text,text,boolean)','execute') then raise exception 'anonymous submission';end if;end $$;
 -- A later account suspension table, when present, must disable the link.
 create table if not exists private.account_suspensions(user_id uuid primary key,actor_id uuid,reason text);
 insert into private.account_suspensions(user_id,actor_id,reason) values('72aaaaaa-aaaa-4aaa-aaaa-aaaaaaaaaaaa','72cccccc-cccc-4ccc-cccc-cccccccccccc','Synthetic suspension');

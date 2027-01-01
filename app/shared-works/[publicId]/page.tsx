@@ -2,7 +2,9 @@ import {PublicWritingCTA} from "@/app/components/public-writing-cta";
 import { pageFrame } from "@/app/components/page-frame";
 import { unavailablePublicMetadata } from "@/lib/public-page-metadata";
 import type {Metadata} from "next";
+import Link from "next/link";
 import {notFound} from "next/navigation";
+import {publicProjectPath} from "@/lib/public-project-publication";
 import {Suspense} from "react";
 import {WorkReading} from "@/app/components/public-work-reading";
 import {PublishedWorkShareButton} from "@/app/components/published-work-share";
@@ -22,8 +24,9 @@ export async function generateMetadata({params}:Props):Promise<Metadata>{
 }
 async function Content({params}:Props){
  const work=await readLinkShare((await params).publicId);if(!work)notFound();
- const passage=publicWorkPassage(work),share=approvedLinkShareData(work,siteUrl());
+ const passage=publicWorkPassage(work),share=approvedLinkShareData(work,siteUrl()),projectPath=work.project&&publicProjectPath(work.project.id);
  return <main className={pageFrame()}>
+ {work.project&&projectPath&&<p className="text-sm text-fg-secondary">From <Link href={projectPath} prefetch={false} className="inline-flex min-h-11 max-w-full items-center rounded-lg text-md-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-focus-ring"><bdi className="min-w-0 wrap-anywhere">{work.project.title}</bdi></Link></p>}
  {passage&&<section aria-label="Referenced public Scripture" className="grid gap-3 rounded-2xl bg-md-surface-container p-4">
  <h2 className="text-sm font-semibold text-fg-secondary">{work.reference} · Scripture</h2>
  {passage.verses.map(verse=><div key={verse.osisId} className="grid gap-1 min-w-0"><span className="text-xs text-fg-secondary">{verse.number}</span>{verse.original&&<p lang={passage.book.languageCode} dir={passage.book.direction} className="break-words leading-relaxed text-lg">{verse.original}</p>}{verse.translation&&<p className="break-words leading-relaxed">{verse.translation}</p>}</div>)}
