@@ -4,11 +4,12 @@ const record=(v:unknown):Record<string,unknown>|null=>v!==null&&typeof v==="obje
 const tag=(v:unknown):v is string|null=>v===null||typeof v==="string"&&[...v].length<=40&&/^[\p{L}\p{N}\p{M}_]+$/u.test(v);
 export const linkSharePath=(id:string)=>"/shared-works/"+id;
 export const linkShareReviewPath=(slug:string,kind:WorkKind,id:number)=>"/projects/"+encodeURIComponent(slug)+"/link-share/"+kind+"/"+id;
-export type LinkShare=WorkSnapshot&{id:string;kind:WorkKind;book:string|null;chapter:number|null;sharedAt:string;projectTag:string|null;religionTag:string|null};
+export type LinkShare=WorkSnapshot&{id:string;kind:WorkKind;book:string|null;chapter:number|null;sharedAt:string;projectTag:string|null;religionTag:string|null;/** Only while the project is public and the author agreed to name it. */project:{id:string;title:string}|null};
 export function decodeLinkShare(v:unknown):LinkShare|null{
  const r=record(v),s=decodeSnapshot(v);
  if(!r||!s||!isPublicWorkId(r.id)||!isWorkKind(r.kind)||!tag(r.project_tag)||!tag(r.religion_tag)||!(r.book_slug===null||typeof r.book_slug==="string"&&/^[a-z0-9-]+$/.test(r.book_slug))||!(r.chapter_number===null||Number.isSafeInteger(r.chapter_number)&&Number(r.chapter_number)>0)||typeof r.shared_at!=="string"||!Number.isFinite(Date.parse(r.shared_at)))return null;
- return {...s,id:r.id,kind:r.kind,book:r.book_slug,chapter:r.chapter_number as number|null,sharedAt:r.shared_at,projectTag:r.project_tag,religionTag:r.religion_tag};
+ const from=record(r.project),project=from&&isPublicWorkId(from.public_id)&&typeof from.title==="string"&&from.title.trim()?{id:from.public_id,title:from.title}:null;
+ return {...s,project,id:r.id,kind:r.kind,book:r.book_slug,chapter:r.chapter_number as number|null,sharedAt:r.shared_at,projectTag:r.project_tag,religionTag:r.religion_tag};
 }
 export function approvedLinkShareData(work:LinkShare,origin:string):PublicShareData|null{
  if(!isPublicWorkId(work.id))return null;

@@ -4,6 +4,9 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### A shared page names its public project
+AUS-363, #72: a commentary or article shared by link shows the project it comes from, with a link to the project's public page, while that project is public. The form and the owner's approval say so. Links made before this are not changed, and a private project is never named. Migration 20270102090000. Open: Unlisted or Public choice, view counts, Read more and project likes.
+
 ### Simpler share form
 AUS-363, #72: sharing a commentary or article now asks for an Author name, filled in from the public profile, and has one Hashtags box with removable tags in place of separate project and religion boxes. A private profile's name and a private project's name are never filled in. The share sheet uses the same box. No migration. A share link keeps up to two hashtags for now. Open: Unlisted or Public choice, view counts, Read more and project likes, which need database changes.
 
