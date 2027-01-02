@@ -9,9 +9,11 @@ export type RevisionChanges = { changes: RevisionChange[]; /** Something other t
 const readable = (text: string) => text.replace(/\{\{fn:(\d+)\}\}/gu, "[$1]");
 const notesOf = (content: EntryContent) => new Map((studioFootnotes(JSON.stringify(content.notes ?? [])) ?? []).map(note => [note.sort_order, note.body]));
 // Key order differs between stored and rebuilt documents, so compare the normalized form.
-const shape = (content: EntryContent) => {
+const shape = (content: EntryContent, words: boolean) => {
   const document = content.document ? normalizeStudioDocument(JSON.stringify(content.document))?.document ?? content.document : null;
-  return JSON.stringify([document, content.style ?? null, content.end ?? null, content.edition ?? null]);
+  // When the words changed too, only the kinds of formatting used can be compared, not where each one falls.
+  const used = words ? document : [...new Set(JSON.stringify(document ?? null).match(/"type":"(?!text"|doc"|paragraph")[^"]+"|"dir":"[^"]+"/gu) ?? [])].sort();
+  return JSON.stringify([used, content.style ?? null, content.end ?? null, content.edition ?? null]);
 };
 
 /** What differs between an earlier version and the current one, in the order a person reads an entry. */
@@ -22,5 +24,6 @@ export function revisionChanges(before: EntryContent, after: EntryContent): Revi
   add("Text", readable(before.body ?? ""), readable(after.body ?? ""));
   const old = notesOf(before), now = notesOf(after);
   for (const number of [...new Set([...old.keys(), ...now.keys()])].sort((a, b) => a - b)) add(`Footnote ${number}`, old.get(number) ?? "", now.get(number) ?? "");
-  return { changes, formatting: shape(before) !== shape(after) };
+  const words = (before.body ?? "") === (after.body ?? "");
+  return { changes, formatting: shape(before, words) !== shape(after, words) };
 }

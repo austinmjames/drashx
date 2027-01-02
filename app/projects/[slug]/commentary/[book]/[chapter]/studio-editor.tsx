@@ -30,6 +30,7 @@ import type { TranslationFamilyEdition } from "@/lib/project-translation-familie
 type TranslationRevision={updatedAt:string|null;notes:StudioFootnote[];baseline:string};
 export type EditorProps = {/** The project whose earlier wording may be offered while translating. */ memoryProject?:string; sources?:ProjectSources; namedEdition?:NamedProjectTranslation; familyChoices?:TranslationFamilyEdition[]; proposedFamilyChoice?:TranslationFamilyEdition|null; suggestedTranslationName?:string; proposedTranslationName?:string; proposedTranslationMetadata?:NamedTranslationMetadata; translationDraftScope?:TranslationDraftScope;translationRevision?:TranslationRevision;draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: StudioAction; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
   entry?: number; document?: CommentaryNode; value?: string; style?: string; end?: number; endChoices?: {value: number; label: string}[];
+  /** Send the wording to the note’s author instead of saving it. `seen` identifies the wording it started from. */ suggestion?: { seen: string };
   footnotes: StudioFootnote[]; label: string; targetReference: string; open?: boolean; edited?: boolean; hideTrigger?: boolean; lockFullPanel?: boolean; placement?: CommentaryPlacement; positionNeedsChoice?: boolean; composerHeader?: ReactNode; onPositionConflict?: () => void; onDismiss?: (result?: StudioResult) => void };
 
 /** The rich-text editor is most of this page's code, and most readers never open it. */
@@ -114,7 +115,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
     {opened && (!translation || expanded) && <div ref={editorRegion} hidden={!expanded} data-verse-action
       data-studio-expanded-editor={fullPanel ? "" : undefined}
       role="region"
-      aria-label={translation ? "Translation editor" : props.entry == null ? "Add commentary editor" : fullPanel ? "Expanded commentary editor" : "Edit commentary editor"}
+      aria-label={translation ? "Translation editor" : props.suggestion ? "Suggest an edit editor" : props.entry == null ? "Add commentary editor" : fullPanel ? "Expanded commentary editor" : "Edit commentary editor"}
       aria-describedby={targetId}
       className={fullPanel ? "p-3 sm:p-4 [&>*]:mx-auto [&>*]:max-w-3xl" : undefined}
       onKeyDown={event => { if (fullPanel && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); if(props.lockFullPanel) event.currentTarget.querySelector<HTMLButtonElement>("[data-studio-cancel]")?.click(); else setFullPanel(false); } }}>

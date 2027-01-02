@@ -4,6 +4,25 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Read more under published work
+AUS-363: a published commentary or article ends with up to five pieces from other public projects that list their works: the same displayed byline first, then the same chapter, the same book and the newest. The ranking does not infer account identity across projects; only visible publications can affect the results. Migration 20270102090100. Open: order by views or likes, and match religion and hashtags.
+
+### A shared page names its public project
+AUS-363, #72: a commentary or article shared by link shows the project it comes from, with a link to the project's public page, while that project is public. Both the author and owner must approve the new wording for that exact link. Older links and cached older forms remain unnamed; a private project is never named. Migration 20270102090000. Open: Unlisted or Public choice, view counts, Read more and project likes.
+
+### A failed project save from a section is brought into view
+#332: when a project started from a section cannot be saved, the page now scrolls to the message and focuses it, as it already did for a project started from a passage. Found by the review of #925. No migration.
+
+### Footnotes in commentary no longer move the reader
+#332: choosing a footnote number in the commentary panel moves that panel only and highlights the note. Before, it also moved the reader, by about 370 pixels on desktop and 310 on tablet. Footnotes in the reader's own text work as before. No migration.
+
+### Suggested edits to commentary (#154) — switched off
+- A project member who can reply, but not change someone else's commentary, can choose **Suggest an edit** and send new wording with an optional reason. The author or a project admin sees the changes marked and accepts or declines them. The note never changes until then.
+- Accepting is refused if the note changed or its suggestion was resolved in between. Withdrawal only removes your still-waiting suggestion, never an ordinary reply or a settled edit. The replaced wording stays in version history.
+- A suggestion is accepted or declined as a whole, one waiting suggestion per person for each note. Articles and translations are not covered yet.
+- Version history no longer says formatting changed when only words did.
+- Needs `20270101223200_commentary_suggestions.sql`; follows the Project Tools switch.
+
 ### Leave a shared project
 AUS-240, #278: a collaborator can leave a project under People. A confirmation says that access ends and that their work stays with their name. Owners do not see it, and the database refuses them until ownership can be handed over (#236). Removing one's own work while leaving waits for the policy wording (#281). If the answer is lost, the page says it could not confirm, never that the person is still a member; trying again settles it. Leaving also clears the project as the active one and ends its notifications. Migration `20270101221500_leave_project.sql` (renumbered for chronological application). Open: migration, QA and release.
 

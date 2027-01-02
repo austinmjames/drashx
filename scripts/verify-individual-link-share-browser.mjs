@@ -17,8 +17,9 @@ const enc=v=>Buffer.from(JSON.stringify(v)).toString("base64url");
 const session=(who=owner)=>{const exp=Math.floor(Date.now()/1000)+3600;return "base64-"+enc({access_token:[enc({alg:"HS256"}),enc({sub:who,exp}),"fixture"].join("."),refresh_token:"fixture",expires_at:exp,user:{...user,id:who}});};
 const port=Number(process.env.DRASHX_TEST_PORT||4398),base="http://127.0.0.1:"+port;
 const note={id,kind:"commentary",title:"Selected commentary",body:"Only the selected private-project note.",reference:"Genesis 1:1",footnotes:[{number:1,body:"Approved footnote"}],byline:null,book_slug:"genesis",chapter_number:1,shared_at:"2026-12-22T17:00:00Z",project_tag:"SampleProject",religion_tag:"Judaism"};
-const article={...note,id:articleId,kind:"article",title:"Selected article",body:"Only the selected article.",reference:"Project article",footnotes:[],book_slug:null,chapter_number:null};
+const article={...note,id:articleId,kind:"article",title:"Selected article",body:"Only the selected article.",reference:"Project article",project:{public_id:articleId,title:"ספר Public project"},footnotes:[],book_slug:null,chapter_number:null};
 let publicName=true,discoverableName=true,effectivePublicName=true,submitted=null,indexedVisible=true,visible=true,state="none",revision=0,browser,next,sourceAuthor=owner,enabled=true,retainSnapshot=false,rejectWithdraw=false,withdrawCalls=0;
+const protocolCalls=[];let legacyOnly=false,articleProjectVisible=true;
 const fixture=createServer(async(req,res)=>{
  const url=new URL(req.url,"http://localhost"),name=url.pathname.split("/").at(-1);
  let raw="";for await(const part of req)raw+=part;let input={};if(raw)try{input=JSON.parse(raw);}catch{}
@@ -26,7 +27,7 @@ const fixture=createServer(async(req,res)=>{
  let who;try{who=JSON.parse(Buffer.from(req.headers.authorization.split(".")[1],"base64url")).sub;}catch{}
  const signed=[owner,author,viewer].includes(who);
  switch(name){
- case "read_link_share": return send(visible?(input.p_id===id?note:input.p_id===articleId?article:null):null);
+ case "read_link_share": return send(visible?(input.p_id===id?note:input.p_id===articleId?(articleProjectVisible?article:{...article,project:null}):null):null);
  case "read_published_work":return send(indexedVisible&&input.p_public_id===indexedId?{...article,id:indexedId,title:"Indexed published article",project_public_id:articleId,published_at:"2026-12-22T17:00:00Z"}:null);
  case "public_work_sitemap_count":return send(1);
  case "public_work_sitemap":return send([{id:indexedId,published_at:"2026-12-22T17:00:00Z"}]);
@@ -41,7 +42,15 @@ const fixture=createServer(async(req,res)=>{
  case "public_profile_drafts":return send(signed?[{user_id:who,public_name:"Fixture Author",published:publicName,handle:"fixture-author",search_discoverable:discoverableName}]:[]);
  case "read_public_profile":return send(effectivePublicName&&publicName&&input.p_handle==="fixture-author"?{handle:"fixture-author",public_name:"Fixture Author"}:null);
  case "project_browse_traditions":return send(signed?[{tradition:"judaism"}]:[]);
- case "submit_link_share":submitted=input;if(signed&&input.p_consent===true&&input.p_project_tag==="SampleProject"&&input.p_religion_tag==="Judaism"){state="shared";revision++;return send(id);}return send(null);
+ // The project is public for the article only; the commentary comes from a hidden one.
+ case "submit_link_share":
+ case "submit_link_share_with_project":
+  protocolCalls.push(name);if(legacyOnly&&name==="submit_link_share_with_project")return send({code:"PGRST202",message:"Missing function"},404);
+  submitted=input;if(signed&&input.p_consent===true&&input.p_project_tag==="SampleProject"&&input.p_religion_tag==="Judaism"&&input.p_revision===revision){state=who===owner?"shared":"pending";visible=who===owner;revision++;return send(id);}return send(null);
+ case "approve_link_share":
+ case "approve_link_share_with_project":
+  protocolCalls.push(name);if(legacyOnly&&name==="approve_link_share_with_project")return send({code:"PGRST202",message:"Missing function"},404);
+  if(signed&&who===owner&&state==="pending"&&input.p_consent===true&&input.p_id===id&&input.p_revision===revision){state="shared";revision++;visible=true;return send(true);}return send(false);
  case "withdraw_link_share":withdrawCalls++;if(!rejectWithdraw&&signed&&(who===owner||who===sourceAuthor)&&input.p_id===id&&input.p_revision===revision){state="withdrawn";revision++;visible=false;return send(true);}return send(false);
  case "my_link_shares":return send(signed&&who===sourceAuthor&&state!=="none"?[{...note,state,revision,visible:state==="shared"&&visible}]:[]);
  case "project_link_shares":return send(signed&&who===owner&&state!=="none"?[{...note,state,revision,visible:state==="shared"&&visible,source_id:1}]:[]);
@@ -149,7 +158,8 @@ try{
 
  await page.getByRole("button",{name:"Close share options"}).click();await popup.waitFor({state:"hidden"});await page.waitForFunction(()=>document.activeElement?.getAttribute("aria-label")==="Share commentary");
  if(width===1280){visible=false;await page.getByRole("button",{name:"Share commentary",exact:true}).click();await popup.getByText("This shared copy is no longer available.",{exact:true}).waitFor();assert.equal(await native.count(),0);assert.equal(await copy.count(),0);await page.getByRole("button",{name:"Close share options"}).click();visible=true;}
- await page.goto(base+"/shared-works/"+articleId);await page.getByRole("heading",{name:article.title}).waitFor();assert.equal(await page.getByRole("region",{name:"Referenced public Scripture"}).count(),0);assert.equal(await page.getByRole("link",{name:"Start a note for free",exact:true}).count(),0);assert(!await page.getByText(note.body,{exact:true}).count());assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ await page.goto(base+"/shared-works/"+articleId);await page.getByRole("heading",{name:article.title}).waitFor();{const from=page.getByRole("link",{name:article.project.title});assert.equal(await from.getAttribute("href"),"/published-projects/"+articleId);assert(await from.evaluate(el=>el.getBoundingClientRect().height>=44));if(process.env.DRASHX_SHARE_SHOTS&&width===390)await page.screenshot({path:process.env.DRASHX_SHARE_SHOTS+"/project-390.png"});}assert.equal(await page.getByRole("region",{name:"Referenced public Scripture"}).count(),0);assert.equal(await page.getByRole("link",{name:"Start a note for free",exact:true}).count(),0);assert(!await page.getByText(note.body,{exact:true}).count());assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ if(width===1280){articleProjectVisible=false;await page.reload();await page.getByRole("heading",{name:article.title}).waitFor();assert.equal(await page.getByRole("link",{name:article.project.title}).count(),0,"hidden public project no longer named");articleProjectVisible=true;}
  if(width===1280){await page.goto(base+"/published-works/"+indexedId);await page.getByRole("heading",{name:"Indexed published article"}).waitFor();await page.getByRole("button",{name:"Share article",exact:true}).click();const publicDialog=page.getByRole("dialog",{name:"Share public article",exact:true});await publicDialog.getByLabel("Public link",{exact:true}).waitFor();assert.equal(await publicDialog.getByLabel("Public link",{exact:true}).inputValue(),base+"/published-works/"+indexedId);await publicDialog.getByRole("button",{name:"Copy link",exact:true}).click();await publicDialog.getByText("Public link copied.",{exact:true}).waitFor();
  const indexedCopy=publicDialog.getByRole("button",{name:"Copy image + link",exact:true});
  await indexedCopy.click();await publicDialog.getByText(/Image and clean link copied/).waitFor();
@@ -189,6 +199,17 @@ try{
   assert(await btn("Create share link").isVisible());assert.equal(await page.getByLabel(/I have the right/).isChecked(),false);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   state="pending";visible=false;revision=4;sourceAuthor=author;await page.goto(detail);await btn("Cancel share request").waitFor();assert(await btn("Approve link").isVisible());assert.equal(await btn("Create share link").count(),0);
+  // The rendered consent version selects the correct RPC. Old cached form data cannot confer new consent.
+  for(const kind of ["new","legacy","fallback"]){
+   state="pending";visible=false;revision=4;sourceAuthor=author;legacyOnly=kind==="fallback";
+   await page.goto(detail);await btn("Approve link").waitFor();
+   const consent=page.getByLabel(/I approve this exact copy/);await consent.check();await page.waitForTimeout(200);
+   if(kind==="legacy")await page.locator('input[name="projectNameConsent"]').evaluate(el=>el.remove());
+   const at=protocolCalls.length;await btn("Approve link").click();await page.getByText("Status: Shared by link",{exact:true}).waitFor();
+   assert.deepEqual(protocolCalls.slice(at),kind==="new"?["approve_link_share_with_project"]:kind==="legacy"?["approve_link_share"]:["approve_link_share_with_project","approve_link_share"]);
+  }
+  legacyOnly=false;state="pending";visible=false;revision=4;sourceAuthor=author;await page.goto(detail);await btn("Cancel share request").waitFor();
+
   await c.addCookies([{name:"sb-127-auth-token",value:session(author),url:base}]);await page.goto(detail);await btn("Cancel share request").waitFor();assert.equal(await btn("Approve link").count(),0);assert.equal(await page.getByRole("link",{name:"Back to my share links",exact:true}).getAttribute("href"),"/profile/shares");
   await btn("Cancel share request").click();await page.getByText("Status: Withdrawn",{exact:true}).waitFor();assert.equal(withdrawCalls,3);assert.equal(await btn("Cancel share request").count(),0);
   state="shared";visible=false;enabled=false;revision=6;await page.goto(detail);await btn("Withdraw link").waitFor();assert.equal(await page.getByRole("link",{name:"View shared copy"}).count(),0);assert.equal(await btn("Request owner approval").count(),0);
@@ -209,6 +230,18 @@ try{
  assert(await tags.getByRole("button").evaluateAll(all=>all.every(el=>el.getBoundingClientRect().height>=44)));assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  if(process.env.DRASHX_SHARE_SHOTS)await tags.locator("xpath=ancestor::section").screenshot({path:process.env.DRASHX_SHARE_SHOTS+"/form-390.png"});
  await page.getByLabel(/I have the right/).check();await page.getByRole("button",{name:"Create share link"}).click();await page.getByRole("status").filter({hasText:"Share updated."}).waitFor();await page.getByRole("link",{name:"View shared copy"}).waitFor();assert.equal(submitted.p_byline,"Fixture Author");console.log("PASS consent and link creation");
+ assert.equal(protocolCalls.at(-1),"submit_link_share_with_project");
+ for(const kind of ["legacy","fallback"]){
+  state="none";visible=false;revision=0;sourceAuthor=owner;legacyOnly=kind==="fallback";
+  await page.goto(base+"/projects/hidden-fixture/link-share/commentary/1");await page.getByRole("heading",{name:"Share commentary"}).waitFor();
+  await field.fill("Sample Project");await field.press("Enter");
+  await page.getByLabel(/I have the right/).check();await page.waitForTimeout(200);
+  if(kind==="legacy")await page.locator('input[name="projectNameConsent"]').evaluate(el=>el.remove());
+  const at=protocolCalls.length;await page.getByRole("button",{name:"Create share link"}).click();await page.getByRole("status").filter({hasText:"Share updated."}).waitFor();
+  assert.deepEqual(protocolCalls.slice(at),kind==="legacy"?["submit_link_share"]:["submit_link_share_with_project","submit_link_share"]);
+ }
+ legacyOnly=false;console.log("PASS new/older cached form and missing migration submit consent protocol");
+
  await c.addCookies([{name:"sb-127-auth-token",value:session(),url:base}]);await page.goto(base+"/profile/shares");try{await page.getByRole("heading",{name:"My share links"}).waitFor({timeout:7000});}catch(e){console.log("Profile share page",page.url(),(await page.locator("body").innerText()).slice(0,2000));throw e;}await page.getByRole("button",{name:"Withdraw link"}).click();await page.getByRole("status").filter({hasText:"Link withdrawn."}).waitFor();assert.equal((await fetch(base+path+"/card.png")).status,404);assert.equal((await fetch(base+"/api/shared-works/"+id+"/share")).status,404);const withdrawn=await fetch(base+path,{headers:{"user-agent":"Discordbot/2.0"}});const withdrawnHtml=await withdrawn.text();assert(!withdrawnHtml.includes(note.body)&&!withdrawnHtml.includes(note.title));assert.match(withdrawn.headers.get("cache-control"),/no-store/);
  console.log("Individual link-only public verse/article views, 4 widths, OG image, consent, sharing, withdrawal, no-store and exclusion PASS");
  }
