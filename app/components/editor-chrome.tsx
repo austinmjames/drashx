@@ -33,7 +33,7 @@ export function EditorToolbar({ tools = [], disabled, children, className = "" }
 /** One row: options and details first, then cancel, then save at the end. */
 export function EditorFooter({ save, cancel, options, children }: {
   /** "Save commentary" */
-  save: { label: string; pending: boolean; disabled?: boolean; onClick?: () => void };
+  save: { /** For wording that goes to someone else. */ send?: boolean; label: string; pending: boolean; disabled?: boolean; onClick?: () => void };
   cancel?: { onClick: (event: MouseEvent<HTMLButtonElement>) => void; disabled?: boolean };
   options?: { label: string; open: boolean; controls: string; onToggle: () => void };
   children?: ReactNode;
@@ -42,6 +42,6 @@ export function EditorFooter({ save, cancel, options, children }: {
     {options && <button type="button" aria-label={options.label} title={options.label} aria-expanded={options.open} aria-controls={options.controls} onClick={options.onToggle} className={editorToolClass}><semanticIcons.readerOptions aria-hidden="true" className="size-5" /></button>}
     <div className="flex min-w-0 flex-1 flex-wrap items-center gap-x-3 px-2 text-xs text-fg-secondary">{children}</div>
     {cancel && <button type="button" data-studio-cancel aria-label="Cancel" title="Cancel" disabled={cancel.disabled} onClick={cancel.onClick} className={editorToolClass}><X aria-hidden="true" className="size-5" /></button>}
-    <IconAction action="save" type={save.onClick ? "button" : "submit"} label={save.label} pending={save.pending} disabled={save.disabled} onClick={save.onClick} />
+    <IconAction action={save.send ? "send" : "save"} type={save.onClick ? "button" : "submit"} label={save.label} pending={save.pending} disabled={save.disabled} onClick={save.onClick} />
   </div>;
 }
