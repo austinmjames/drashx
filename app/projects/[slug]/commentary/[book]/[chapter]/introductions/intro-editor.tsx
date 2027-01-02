@@ -14,6 +14,7 @@ import { Bold, Heading2, Heading3, Italic, List, ListOrdered, Underline } from "
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useTransition, type FormEvent } from "react";
 import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
+import { Field, inputClass } from "@/app/components/form-field";
 import { StatusNotice } from "@/app/components/status-notice";
 import { showActionToast } from "@/app/components/action-toast";
 import { WritingWordCount } from "@/app/components/writing-word-count";
@@ -41,10 +42,10 @@ const StyledNumbers = OrderedList.extend({
   },
 });
 const extensions = [StarterKit.configure({document:false, heading:{ levels:[2,3] }, orderedList:false, blockquote:false, code:false, codeBlock:false, link:false, strike:false, horizontalRule:false}), StyledNumbers, FootnoteReference, ArticleReferenceNode, ArticleTables, ParagraphDirection];
-type Result = { error?: string; href?: string; /** Saved, except for this. */ warning?: string };
+type Result = { error?: string; href?: string; /** A suggestion went to the project editors. */ sent?: true; /** Saved, except for this. */ warning?: string };
 export type SearchArticles = (query: string) => ReturnType<typeof findCommentaryArticles>;
 
-export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGACY_ARTICLE_LIMIT, savedCount=0, revision, entry, draftScope, sources, searchArticles, cancelHref, save, onCancel, onSaved }: { title: string; hideTitle?: boolean; document?: IntroNode;planLimit?:number;savedCount?:number;revision?:string;/** The saved article. A new one has none. */entry?:number;sources?:ProjectSources;searchArticles?:SearchArticles;draftScope?:ArticleDraftScope;cancelHref?:string; save: (d:FormData)=>Promise<Result>; onCancel?:()=>void; onSaved?:()=>void }) {
+export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGACY_ARTICLE_LIMIT, savedCount=0, revision, entry, draftScope, sources, searchArticles, cancelHref, suggestion = false, save, onCancel, onSaved }: { /** New wording for the editors to decide on, from a member who cannot change the article. */ suggestion?: boolean; title: string; hideTitle?: boolean; document?: IntroNode;planLimit?:number;savedCount?:number;revision?:string;/** The saved article. A new one has none. */entry?:number;sources?:ProjectSources;searchArticles?:SearchArticles;draftScope?:ArticleDraftScope;cancelHref?:string; save: (d:FormData)=>Promise<Result>; onCancel?:()=>void; onSaved?:()=>void }) {
   const router = useRouter();
   const label = useId();
   const [pending, transition] = useTransition();
@@ -145,13 +146,13 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
     transition(async()=>{
       try {
         const result = await save(data);
-        if (result.href) { closed.current=true;const storage=commentaryDraftStorage();if(localScope&&storage)discardArticleDraft(storage,localScope);if(result.warning)showActionToast(result.warning,"error");else showActionToast("Article saved."); router.push(result.href); router.refresh(); if(onSaved)onSaved();else onCancel?.(); }
+        if (result.href || result.sent) { closed.current=true;const storage=commentaryDraftStorage();if(localScope&&storage)discardArticleDraft(storage,localScope);if(result.warning)showActionToast(result.warning,"error");else showActionToast(result.sent?"Suggestion sent.":"Article saved."); if(result.href)router.push(result.href); router.refresh(); if(onSaved)onSaved();else onCancel?.(); }
         else {
-          const message=result.error??"The article could not be saved.";
+          const message=result.error??(suggestion?"The suggestion could not be sent.":"The article could not be saved.");
           if(newAttempt&&result.error&&!message.startsWith("The article could not be saved"))setMayHaveSaved(false);
           setError(message);
         }
-      } catch { setError("The article could not be saved."); }
+      } catch { setError(suggestion?"The suggestion could not be sent.":"The article could not be saved."); }
       finally{submitting.current=false;}
     });
   }
@@ -169,7 +170,7 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
       <div className="border-b border-border-subtle"><input name="title" aria-label="Title" placeholder="Title" dir="auto" required pattern={".*\\S.*"} spellCheck maxLength={200}
         className={editorTitleClass} value={draftTitle} onChange={event=>setDraftTitle(event.target.value)}/></div>
       <span id={label} className="sr-only">Article text</span>
-      <WritingScopeNotice kind="manuscript" id={label+"-scope"} className="px-3 pt-2"/>
+      <WritingScopeNotice kind={suggestion?"articleSuggestion":"manuscript"} id={label+"-scope"} className="px-3 pt-2"/>
       <EditorToolbar tools={tools} disabled={!editor||pending} className="sticky top-[var(--site-header-height,5rem)] z-10">
         {editor&&<ArticleTableMenu editor={editor} disabled={pending}/>}
         {button}
@@ -182,18 +183,19 @@ export function IntroEditor({ title, hideTitle = false, document, planLimit=LEGA
       {list&&<div className="px-3 pb-3">{list}</div>}
       <div className="sticky bottom-[calc(3.75rem+env(safe-area-inset-bottom))] z-20 rounded-b-2xl bg-surface xl:bottom-0">
         {error && <div className="border-t border-border-subtle p-2"><StatusNotice tone="error">{error}</StatusNotice></div>}
-        <EditorFooter options={{label:"Editor options",open:optionsOpen,controls:`${label}-options`,onToggle:()=>setOptionsOpen(open=>!open)}}
-          save={{label:"Save article",pending,disabled:!editor}} cancel={onCancel||cancelHref?{disabled:pending||blocked,onClick:event=>void cancelEditor(event.currentTarget)}:undefined}>
+        {suggestion&&<div className="border-t border-border-subtle p-3"><Field label="Reason (optional)"><textarea name="reason" rows={2} maxLength={1000} dir="auto" className={inputClass}/></Field></div>}
+        <EditorFooter options={suggestion?undefined:{label:"Editor options",open:optionsOpen,controls:`${label}-options`,onToggle:()=>setOptionsOpen(open=>!open)}}
+          save={{send:suggestion,label:suggestion?"Send suggestion":"Save article",pending,disabled:!editor}} cancel={onCancel||cancelHref?{disabled:pending||blocked,onClick:event=>void cancelEditor(event.currentTarget)}:undefined}>
           {editor&&<WritingWordCount count={wordCount}/>}
           {editor&&(count>allowed*0.8||savedCount>planLimit)&&<span aria-label="Article character count" className={count>allowed?"font-medium text-status-error":undefined}>{articleCountLabel(count)} / {articleCountLabel(allowed)} characters</span>}
         </EditorFooter>
-        <div id={`${label}-options`} hidden={!optionsOpen} className="border-t border-border-subtle px-3 py-1">
+        {!suggestion&&<div id={`${label}-options`} hidden={!optionsOpen} className="border-t border-border-subtle px-3 py-1">
           <label className="flex min-h-11 w-fit items-center gap-2 text-sm">
             <input type="checkbox" name="hideTitle" checked={draftHideTitle} onChange={event=>setDraftHideTitle(event.target.checked)} className="size-5" />
             Hide title in PDF
           </label>
           {optionsOpen&&<div className="max-w-xl pb-2"><EntryTags kind="article" entry={entry??null} value={tags} onChange={setTags}/></div>}
-        </div>
+        </div>}
       </div>
     </div>
     {savedCount>planLimit&&<p className="text-xs text-fg-secondary">Your limit is {articleCountLabel(planLimit)} characters. You can edit this article, but not make it longer.</p>}

@@ -4,6 +4,7 @@ export const writingScopeCopy={
  manuscript:"Visible to project members. May appear in selected book exports. Saving does not publish it online.",
  discussion:"Visible to project members. Never included in book exports or public shares.",
  suggestion:"The author can accept or decline it. Your reason is visible to project members.",
+ articleSuggestion:"A project editor can accept or decline it. Your reason is visible to project members.",
  export:"Selected commentary and articles can appear in the book. Project discussion notes and replies are excluded from PDF, Word and EPUB.",
 } as const;
 
