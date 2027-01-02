@@ -4,6 +4,15 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Suggested edits to translations (#154) — switched off
+People who can reply but not edit the translation can suggest new wording for a verse, with footnotes and a reason. Whoever can edit the translation compares and accepts or declines it. A verse that changed in the meantime is never overwritten. Lifting your finger after holding a verse on a phone no longer presses the menu that opens under it. Needs migration 20270102120000 and the project tools switch.
+
+### Suggested edits to articles (#154) — switched off
+- A project member who can reply, but not edit, can choose **Suggest an edit** on an article and send new wording with an optional reason. Any project editor sees only the changed paragraphs, title and footnotes, and accepts or declines. The article never changes until then.
+- Accepting is refused if the article changed in between. The replaced wording stays in version history. Each person has one waiting suggestion per article.
+- Editors are not notified yet: new discussion notes on articles do not send notifications today.
+- Needs `20270102110000_article_suggestions.sql`, after `20270101223200`; follows the Project Tools switch.
+
 ### Read more under published work
 AUS-363: a published commentary or article ends with up to five pieces from other public projects that list their works: the same displayed byline first, then the same chapter, the same book and the newest. The ranking does not infer account identity across projects; only visible publications can affect the results. Migration 20270102090100. Open: order by views or likes, and match religion and hashtags.
 

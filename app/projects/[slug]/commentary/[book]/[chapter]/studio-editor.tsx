@@ -30,7 +30,7 @@ import type { TranslationFamilyEdition } from "@/lib/project-translation-familie
 type TranslationRevision={updatedAt:string|null;notes:StudioFootnote[];baseline:string};
 export type EditorProps = {/** The project whose earlier wording may be offered while translating. */ memoryProject?:string; sources?:ProjectSources; namedEdition?:NamedProjectTranslation; familyChoices?:TranslationFamilyEdition[]; proposedFamilyChoice?:TranslationFamilyEdition|null; suggestedTranslationName?:string; proposedTranslationName?:string; proposedTranslationMetadata?:NamedTranslationMetadata; translationDraftScope?:TranslationDraftScope;translationRevision?:TranslationRevision;draftScope?: CommentaryDraftScope; draftBaseline?: string; adminEditConfirmed?: boolean; translationBase?: ProjectTranslationBase; firstEditEdition?: string; action: StudioAction; searchArticles?: (query:string) => ReturnType<typeof findCommentaryArticles>; verse: number; op: "translation" | "commentary"; title?: string;
   entry?: number; document?: CommentaryNode; value?: string; style?: string; end?: number; endChoices?: {value: number; label: string}[];
-  /** Send the wording to the note’s author instead of saving it. `seen` identifies the wording it started from. */ suggestion?: { seen: string };
+  /** Send the wording to whoever can change the entry instead of saving it. `seen` identifies the wording it started from. */ suggestion?: { seen: string };
   footnotes: StudioFootnote[]; label: string; targetReference: string; open?: boolean; edited?: boolean; hideTrigger?: boolean; lockFullPanel?: boolean; placement?: CommentaryPlacement; positionNeedsChoice?: boolean; composerHeader?: ReactNode; onPositionConflict?: () => void; onDismiss?: (result?: StudioResult) => void };
 
 /** The rich-text editor is most of this page's code, and most readers never open it. */
@@ -107,7 +107,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
     {confirmLock && requiresConfirmation && <TranslationLockDialog edition={props.firstEditEdition} naming={naming?{category:naming.workTitle,original:originalNamedTranslationLabel(naming),initial:proposedTranslationName??props.suggestedTranslationName??"My "+naming.workTitle+" translation",familyChoices:props.familyChoices,metadataAvailable:naming.metadataAvailable,initialMetadata:proposedTranslationMetadata}:undefined}
       onCancel={() => {setConfirmLock(false);requestAnimationFrame(() => trigger.current?.focus());}}
       onContinue={(name,choice,metadata) => {setProposedTranslationName(name);setProposedFamilyChoice(choice);setProposedTranslationMetadata(metadata);setConfirmLock(false);setState(undefined);setOpened(true);setExpanded(true);}} />}
-    {!props.hideTrigger && (translation ? !expanded && <TranslationEditAffordance label={props.label} onEdit={toggle} triggerRef={trigger}>{children}</TranslationEditAffordance> : <button type="button" aria-expanded={expanded} aria-label={props.label} title={props.label}
+    {!props.hideTrigger && (translation ? !expanded && <TranslationEditAffordance label={props.label} action={props.suggestion?"Suggest":undefined} onEdit={toggle} triggerRef={trigger}>{children}</TranslationEditAffordance> : <button type="button" aria-expanded={expanded} aria-label={props.label} title={props.label}
       className={`${accountSecondaryButtonClass} w-fit ${props.entry != null ? "min-w-11 px-0" : ""}`} onClick={toggle}>
       {props.entry != null ? <Pencil aria-hidden="true" className="size-4" /> : <><MessageSquare aria-hidden="true" className="size-4 shrink-0" />
         {props.label}<ChevronDown aria-hidden="true" className={`size-4 ${expanded ? "rotate-180" : ""}`} /></>}
@@ -115,7 +115,7 @@ export function StudioEditor({ children, ...props }: EditorProps & { children?: 
     {opened && (!translation || expanded) && <div ref={editorRegion} hidden={!expanded} data-verse-action
       data-studio-expanded-editor={fullPanel ? "" : undefined}
       role="region"
-      aria-label={translation ? "Translation editor" : props.suggestion ? "Suggest an edit editor" : props.entry == null ? "Add commentary editor" : fullPanel ? "Expanded commentary editor" : "Edit commentary editor"}
+      aria-label={props.suggestion ? "Suggest an edit editor" : translation ? "Translation editor" : props.entry == null ? "Add commentary editor" : fullPanel ? "Expanded commentary editor" : "Edit commentary editor"}
       aria-describedby={targetId}
       className={fullPanel ? "p-3 sm:p-4 [&>*]:mx-auto [&>*]:max-w-3xl" : undefined}
       onKeyDown={event => { if (fullPanel && event.key === "Escape") { event.preventDefault(); event.stopPropagation(); if(props.lockFullPanel) event.currentTarget.querySelector<HTMLButtonElement>("[data-studio-cancel]")?.click(); else setFullPanel(false); } }}>

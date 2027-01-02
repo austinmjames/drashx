@@ -72,6 +72,7 @@ import { writeCommentary } from "./actions";
 import { projectSources } from "@/lib/project-sources";
 import { projectToolsAvailable } from "@/lib/project-tools-server";
 import { StudioEditor } from "./studio-editor";
+import { parseTranslationSuggestions, translationChanges } from "@/lib/translation-suggestions";
 import { mutateStudio, type StudioResult } from "./studio-actions";
 import { commentaryReaderContext, type CommentaryRoute } from "./context";
 
@@ -232,7 +233,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const settingsRead=readProjectTranslationSettings(supabase,project.id);
   const [settings,loaded,translationDrafts,account,{value: numbering},namedTranslations,verseRead,sections]=await Promise.all([
     settingsRead,settingsRead.then(found=>loadChapter(catalog.osis, number, undefined, found !== null)),
-    access.allows("edit_translation")?translationDraftAvailable(supabase):false,loadAccountShell(),readProjectVerseNumbering(supabase,project.id),
+    access.allows("edit_translation")||access.allows("add_replies")?translationDraftAvailable(supabase):false,loadAccountShell(),readProjectVerseNumbering(supabase,project.id),
     book&&chapter?readNamedProjectTranslations(supabase,project.id,book.work_id):{state:"off" as const},
     chapter?supabase.from("verses").select("id,osis_id,number").eq("chapter_id", chapter.id):null,
     book&&chapter&&names.length ? supabase.from("sections").select("id,title").eq("work_id", book.work_id).eq("kind", "parashah").in("title", names) : null,
@@ -294,7 +295,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const result=await fetch(true);
     return {result:result.error&&["42703","PGRST204"].includes(result.error.code)?await fetch(false):result,threaded:false};
   }
-  const [articles,commentData,candidates, translations, translationsNotes, profiles, identities, avatars,publicationAvailable,linkShareAvailable,linkShareRows,publicationRows,shareRows,toolsAvailable,bulkMarks,unreadRows,suggestionRows] = await Promise.all([
+  const [articles,commentData,candidates, translations, translationsNotes, profiles, identities, avatars,publicationAvailable,linkShareAvailable,linkShareRows,publicationRows,shareRows,toolsAvailable,bulkMarks,unreadRows,suggestionRows,translationSuggestionRows] = await Promise.all([
     introList(supabase,project.id,tabs),loadComments(),supabase.rpc("review_mention_candidates",{p_project:project.id}),
     verseIds.length ? supabase.from("project_verse_translations").select("verse_id,body,is_edited,updated_at").eq("project_id", project.id).in("verse_id", verseIds) : null,
     verseIds.length ? supabase.from("project_verse_translation_footnotes").select("verse_id,sort_order,body").eq("project_id", project.id).in("verse_id", verseIds) : null,
@@ -306,6 +307,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     verseIds.length?supabase.rpc("project_bulk_translation_verses",{p_project:project.id,p_verses:verseIds}):null,
     verseIds.length?supabase.rpc("reader_chapter_commentary_unread",{p_project:project.id,p_chapter:chapter.id}):null,
     access.isMember?supabase.rpc("commentary_suggestions",{p_project:project.id,p_chapter:chapter.id}):null,
+    access.isMember&&catalog.work!=="quran"?supabase.rpc("translation_suggestions",{p_project:project.id,p_chapter:chapter.id}):null,
   ]);
   const fallback=legacyIntroFallback(articles.error?.code);
   const [projectIntro,bookIntro,chapterIntro,portions]=fallback ? await Promise.all([
@@ -324,6 +326,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const allEntries=(comments?.data??[]) as unknown as Entry[];
   // Null while suggested edits are switched off.
   const suggestions=suggestionRows&&!suggestionRows.error?parseCommentarySuggestions(suggestionRows.data):null;
+  const translationSuggestions=translationSuggestionRows&&!translationSuggestionRows.error?parseTranslationSuggestions(translationSuggestionRows.data):null;
   // Optional until the separately approved receipt migration exists. Fail
   // closed on unavailable/malformed metadata; coverage rails still work.
   const decodedUnread=unreadRows&&!unreadRows.error&&!comments?.error?decodeReaderUnreadRows(unreadRows.data):null;
@@ -483,15 +486,25 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const translationRevision=(translationDrafts||namedEdition)&&settings&&!translations?.error&&!translationsNotes?.error&&verseId&&(!projectEnglish||typeof projectEnglish.updated_at==="string")
       ? {updatedAt:projectEnglish?.updated_at??null,notes:snapshotNotes,baseline:createHash("sha256").update(JSON.stringify([base,projectEnglish?.updated_at??null,english,snapshotNotes])).digest("hex")}
       : undefined;
+    const wording={edition:base,body:edited??null,notes:snapshotNotes};
+    const canSuggestTranslation=translationSuggestions!==null&&verseId&&!access.allows("edit_translation")&&access.allows("add_replies")&&settings&&!translations?.error&&!translationsNotes?.error;
     englishNodes[verse.osisId] = <div className="grid min-w-0 gap-2">
       {catalog.work !== "quran" && access.allows("edit_translation") && verseId && !namedEditingBlocked && (!namedEdition||translationRevision) ? <StudioEditor key={`${user.id}:${project.id}:${verseId}`} action={studio} op="translation" memoryProject={route.slug} verse={verseId} namedEdition={namedEdition} familyChoices={familyChoices} suggestedTranslationName={namedEdition?project.title+" "+namedEdition.workTitle:undefined} translationDraftScope={translationDrafts&&translationRevision?{accountId:user.id,projectId:project.id,verseId}:undefined} translationRevision={translationRevision}
         value={english} translationBase={settings?.edition} firstEditEdition={settings && !settings.locked ? projectTranslationBaseLabel(settings.edition) : undefined} footnotes={notes} edited={projectEnglish?.is_edited}
         open={edit === String(verseId) || (edit === "first" && loaded.verses[0]?.osisId === verse.osisId)}
         targetReference={targetReference} label={`Edit translation for ${targetReference}`}>
         {translation}
+      </StudioEditor> : canSuggestTranslation ? <StudioEditor key={`${user.id}:${project.id}:${verseId}:suggest`} action={studio} op="translation" verse={verseId} suggestion={{seen:JSON.stringify(wording)}}
+        translationDraftScope={translationDrafts&&translationRevision?{accountId:user.id,projectId:project.id,verseId}:undefined} translationRevision={translationRevision}
+        value={english} footnotes={notes} targetReference={targetReference} label={`Suggest an edit to the translation for ${targetReference}`}>
+        {translation}
       </StudioEditor> : translation}
       {catalog.work !== "quran" && access.allows("edit_translation")&&(namedEditingBlocked||(namedEdition&&!translationRevision))&&<p className="text-xs text-fg-secondary">{translationEditingBlockedMessage(loaded.translationEditing,access.allows("add_commentary"))}</p>}
       <Footnotes notes={notes} anchor={verse.osisId} />
+      {verseId&&translationSuggestions?.filter(row=>row.verse===verseId).map(row=><SuggestionCard key={row.id} kind="translation" verse={verseId} action={studio} reason={row.reason} mine={row.author===user.id}
+        suggestion={{...translationChanges(row,wording,english),reply:row.id,entry:row.id,formatting:false,canDecide:access.allows("edit_translation"),seen:""}}
+        blocked={settings&&!settings.locked||namedEdition?.editionId===null?"Edit a verse first. That sets up this project’s translation, and then you can accept suggestions.":undefined}
+        from={row.author===user.id?"You":nameFor(row.author)??"Project collaborator"} waitingFor="someone who can edit the translation"/>)}
       {sourceDxt&&sourceDxt.notes.length>0&&<details className="min-w-0 text-sm text-fg-secondary">
         <DisclosureSummary>DXT 2026 source notes ({sourceDxt.notes.length})</DisclosureSummary>
         <ol className="grid min-w-0 gap-3 ps-4">{sourceDxt.notes.map(note=><li key={note.id} className="grid min-w-0 gap-1">

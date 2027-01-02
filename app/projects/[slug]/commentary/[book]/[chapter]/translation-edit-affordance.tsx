@@ -9,7 +9,7 @@ const interactive="a,button,input,select,textarea,label,summary,[role=button],[c
 type Press={pointerId:number;x:number;y:number;timer:ReturnType<typeof setTimeout>};
 
 /** Touch-only contextual editing; ordinary tapping and pan gestures still belong to the reader. */
-export function TranslationEditAffordance({children,label,onEdit,triggerRef}:{children:ReactNode;label:string;onEdit:()=>void;triggerRef:RefObject<HTMLButtonElement|null>}){
+export function TranslationEditAffordance({children,label,action="Edit",onEdit,triggerRef}:{children:ReactNode;/** What the touch menu calls it. */action?:string;label:string;onEdit:()=>void;triggerRef:RefObject<HTMLButtonElement|null>}){
   const root=useRef<HTMLDivElement>(null),text=useRef<HTMLDivElement>(null);
   const press=useRef<Press|null>(null),suppressClick=useRef(false),clearSuppression=useRef<ReturnType<typeof setTimeout>|null>(null);
   const [menu,setMenu]=useState(false);
@@ -66,9 +66,12 @@ export function TranslationEditAffordance({children,label,onEdit,triggerRef}:{ch
     <button ref={triggerRef} type="button" data-translation-edit-trigger aria-label={label} title={label}
       className={actionButtonClass("quiet", true)}
       onClick={()=>{setMenu(false);onEdit();}}><Pencil aria-hidden="true" className="size-4"/></button>
-    {menu&&<div role="group" aria-label="Translation actions" data-verse-action className="absolute end-0 top-0 z-20 flex items-center gap-1 rounded-xl border border-border-subtle bg-md-dialog p-1 shadow-lg">
+    {/* The menu opens under the finger that is still holding the verse: lifting it is not a choice. */}
+    {menu&&<div role="group" aria-label="Translation actions" data-verse-action onPointerDown={clearClick}
+      onClickCapture={event=>{if(suppressClick.current){event.preventDefault();event.stopPropagation();clearClick();}}}
+      className="absolute end-0 top-0 z-20 flex items-center gap-1 rounded-xl border border-border-subtle bg-md-dialog p-1 shadow-lg">
       <button type="button" className={actionButtonClass("quiet")}
-        onClick={()=>{setMenu(false);clearClick();onEdit();}}><Pencil aria-hidden="true" className="size-4"/>Edit</button>
+        onClick={()=>{setMenu(false);clearClick();onEdit();}}><Pencil aria-hidden="true" className="size-4"/>{action}</button>
       <button type="button" className={actionButtonClass("quiet")}
         onClick={()=>{setMenu(false);clearClick();}}><X aria-hidden="true" className="size-4"/>Cancel</button>
     </div>}
