@@ -10,8 +10,52 @@ import { refreshArticleReferences } from "@/lib/article-reference-check";
 import { submittedTags } from "@/lib/entry-tags";
 import { saveEntryTags } from "@/lib/entry-tags-server";
 import { inspectIntroDocument } from "@/lib/chapter-intro-document";
+import type { StudioResult } from "../studio-actions";
 import { commentaryContext, commentaryHref, type CommentaryRoute } from "../context";
 import { introHref, introsBack, getIntro, resolveIntroTabs, choicesFor, introList } from "./data";
+
+/** New wording from a member who cannot change the article (#154). The article stays as it is until an editor accepts. */
+export async function suggestIntro(route: CommentaryRoute, id: number, seen: string, input: FormData): Promise<{ error?: string; sent?: true }> {
+  const ctx = await commentaryContext(route);
+  if (ctx.canEdit || !ctx.access.allows("add_replies")) return { error: "You do not have access to suggest edits." };
+  const prior = await getIntro(ctx, id);
+  if (!prior) return { error: "This article is not available." };
+  const title = String(input.get("title") ?? "").trim(), reason = String(input.get("reason") ?? "").trim();
+  if (!title || title.length > 200) return { error: "Enter a title of 1–200 characters." };
+  if (reason.length > 1000) return { error: "Keep the reason under 1,000 characters." };
+  let parsed = inspectIntroDocument(String(input.get("document") ?? ""));
+  if (parsed.ok) {
+    const wrong = await refreshArticleReferences(ctx.supabase, ctx.project.id, parsed.document, "article");
+    if (wrong) return { error: wrong };
+    parsed = inspectIntroDocument(JSON.stringify(parsed.document));
+  }
+  const plan = await loadArticleLimit(ctx.supabase, ctx.project.id), oldCount = articleCharacterCount(prior.article.body);
+  if (!parsed.ok) return { error: parsed.reason === "length" ? articleLengthError(plan, oldCount) : parsed.reason === "empty" ? "Enter article text." : "Check the article formatting or footnotes. Your wording is still here." };
+  if (parsed.count > effectiveArticleLimit(plan, oldCount)) return { error: articleLengthError(plan, oldCount) };
+  const { error } = await ctx.supabase.rpc("suggest_article_edit", { p_project: ctx.project.id, p_article: id, p_seen: seen, p_reason: reason, p_title: title, p_body: parsed.body, p_document: parsed.document }).retry(false);
+  if (error?.code === "40001") return { error: "The article changed while you were writing. Copy your wording, then open it again." };
+  if (error?.message === "Nothing was changed") return { error: "Change the wording before sending it." };
+  if (error) return { error: "The suggestion could not be sent. Check your access and try again." };
+  revalidatePath(introHref(route, id));
+  return { sent: true };
+}
+
+export async function settleIntroSuggestion(route: CommentaryRoute, id: number, input: FormData): Promise<StudioResult> {
+  const failed = (message: string) => ({ ok: false, message });
+  const ctx = await commentaryContext(route), note = idOf(input.get("reply")), op = String(input.get("op") ?? "");
+  const choice = ({ "accept-suggestion": "accept", "decline-suggestion": "decline", "withdraw-suggestion": "withdraw" } as Record<string, string | undefined>)[op];
+  if (!choice || !note || !await getIntro(ctx, id)) return failed("That suggestion is no longer available.");
+  const { error } = await ctx.supabase.rpc("settle_article_suggestion", { p_project: ctx.project.id, p_article: id, p_note: note, p_choice: choice, p_seen: choice === "accept" ? String(input.get("seen") ?? "") : null }).retry(false);
+  if (error?.code === "40001") return failed("The article changed since this was shown. Reload to see it as it is now.");
+  if (error?.code === "55000") return failed("This suggestion was already decided or withdrawn. Reload to see the result.");
+  if (error?.code === "42501") return failed("Only a project editor can decide.");
+  if (error?.message === "Article character limit exceeded") return failed("This is longer than your article limit allows, so it cannot be accepted.");
+  if (error) return failed("The suggestion could not be updated. Try again.");
+  revalidatePath(introHref(route, id));
+  revalidatePath(commentaryHref(route));
+  revalidatePath(projectArticlesHref(route.slug));
+  return { ok: true, message: choice === "accept" ? "Edit accepted." : choice === "decline" ? "Suggestion declined." : "Suggestion withdrawn." };
+}
 
 const TAGS_NOT_SAVED = "Article saved, but its tags were not. Add them again.";
 

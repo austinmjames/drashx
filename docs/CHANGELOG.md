@@ -4,6 +4,12 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Suggested edits to articles (#154) — switched off
+- A project member who can reply, but not edit, can choose **Suggest an edit** on an article and send new wording with an optional reason. Any project editor sees only the changed paragraphs, title and footnotes, and accepts or declines. The article never changes until then.
+- Accepting is refused if the article changed in between. The replaced wording stays in version history. Each person has one waiting suggestion per article.
+- Editors are not notified yet: new discussion notes on articles do not send notifications today.
+- Needs `20270102110000_article_suggestions.sql`, after `20270101223200`; follows the Project Tools switch.
+
 ### Suggested edits to commentary (#154) — switched off
 - A project member who can reply, but not change someone else's commentary, can choose **Suggest an edit** and send new wording with an optional reason. The author or a project admin sees the changes marked and accepts or declines them. The note never changes until then.
 - Accepting is refused if the note changed or its suggestion was resolved in between. Withdrawal only removes your still-waiting suggestion, never an ordinary reply or a settled edit. The replaced wording stays in version history.
