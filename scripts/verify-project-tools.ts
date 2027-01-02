@@ -7,6 +7,7 @@ import { applyLayout, layoutSettings, normalizeDocument, parseDocument, readingL
 import { bibliographyHtml, bibliographySection, formatSources, noteHtml, stylesOffered } from "../lib/source-formatting";
 import { runsText, shortPages, sblCitation } from "../lib/sbl-citations";
 import { changedPassages, parseArticleSuggestions } from "../lib/article-suggestions";
+import { parseTranslationSuggestions, translationChanges } from "../lib/translation-suggestions";
 import { revisionChanges } from "../lib/revision-changes";
 import { compareRevisions } from "../lib/revision-comparison";
 import { checkTerms } from "../lib/term-check";
@@ -264,4 +265,15 @@ const art = (title: string, body: string, document: unknown) => ({ title, body, 
   assert.deepEqual(changedPassages("a\nb", "a\nb"), []);
   const many = Array.from({ length: 4000 }, (_, i) => `l${i}`).join("\n");
   assert.equal(changedPassages(many, many.replaceAll("l", "m")).length, 1);
+}
+
+// Suggested edits to translations (#154): compared with the verse as shown, and outdated as soon as anything it started from moved.
+{
+  const row = { id: 3, verse: 9, author: "a", reason: null, base: { edition: "standard", body: null, notes: [] }, body: "New words{{fn:1}}", notes: [{ sort_order: 1, body: "Why" }] };
+  const [read] = parseTranslationSuggestions([row])!;
+  assert.deepEqual(translationChanges(read, { edition: "standard", body: null, notes: [] }, "Old words"), { outdated: false, changes: [{ label: "Text", before: "Old words", after: "New words[1]" }, { label: "Footnote 1", before: "", after: "Why" }] });
+  for (const now of [{ edition: "asv-1901", body: null, notes: [] }, { edition: "standard", body: "Edited", notes: [] }, { edition: "standard", body: null, notes: [{ sort_order: 1, body: "x" }] }]) assert.equal(translationChanges(read, now, "Old words").outdated, true);
+  const notes = [{ sort_order: 2, body: "b" }, { sort_order: 1, body: "a" }];
+  assert.equal(translationChanges({ ...read, base: { edition: "standard", body: "x", notes } }, { edition: "standard", body: "x", notes: [...notes].reverse() }, "x").outdated, false);
+  for (const bad of [null, {}, [{ ...row, id: 0 }], [{ ...row, base: { edition: "standard", notes: [] } }], [{ ...row, notes: null }]]) assert.equal(parseTranslationSuggestions(bad), null);
 }
