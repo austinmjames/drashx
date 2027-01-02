@@ -177,7 +177,25 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
     if (outcome.error?.code === "40001") return error(form.has("translationRevision")?"The translation or source edition changed. Reopen the editor before resetting.":"The base translation changed. Reopen the editor and try again.");
     failed = Boolean(outcome.error);
     message = "Translation reset to base English.";
-  } else if (op === "translation" || op === "commentary") {
+  } else if (op === "accept-suggestion" || op === "decline-suggestion" || op === "withdraw-suggestion") {
+    const reply = Number(field("reply"));
+    if (!entry || !Number.isSafeInteger(reply) || reply < 1 || !(await commentaryOnVerse(entry)).data) return error("That suggestion is no longer available.");
+    if (op === "withdraw-suggestion") {
+      // One guarded database operation: refusal must still hold when the reply is locked.
+      const result = await supabase.rpc("withdraw_commentary_suggestion", { p_project: project.id, p_entry: entry, p_reply: reply }).retry(false);
+      if (result.error) return error("The suggestion could not be withdrawn. Try again.");
+      if (result.data !== true) return error("That suggestion is no longer available.");
+      message = "Suggestion withdrawn.";
+    } else {
+      const accept = op === "accept-suggestion";
+      const outcome = await supabase.rpc("decide_commentary_suggestion", { p_reply: reply, p_accept: accept, p_seen: accept ? field("seen") : null }).retry(false);
+      if (outcome.error?.code === "40001") return error("The commentary changed since this was shown. Reload to see it as it is now.");
+      if (outcome.error?.code === "55000") return error("This suggestion was already decided. Reload to see the result.");
+      if (outcome.error?.code === "42501") return error("Only the commentary author or an admin can decide.");
+      failed = Boolean(outcome.error);
+      message = accept ? "Edit accepted." : "Suggestion declined.";
+    }
+  } else if (op === "translation" || op === "commentary" || op === "suggest") {
     const footnotes = studioFootnotes(form.get("footnotes"));
     if (!footnotes) return error("Check the footnotes. Each needs a number and text.");
     if (op === "translation") {
@@ -189,7 +207,12 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
       failed = Boolean(outcome.error);
       message = "Translation saved.";
     } else {
-      if (entry) {
+      if (op === "suggest") {
+        if (!entry || !access.allows("add_replies")) return error("You do not have access to suggest edits.");
+        const { data: note } = await commentaryOnVerse(entry);
+        if (!note) return error("That commentary is no longer available.");
+        if (note.author_id === user.id) return error("This is your commentary. Edit it directly.");
+      } else if (entry) {
         const { data: note } = await commentaryOnVerse(entry);
         if (!note || !canEditVersePost(access, note.author_id, user.id)) {
           return error("Only the commentary author or an admin can edit it.");
@@ -218,6 +241,17 @@ export async function mutateStudio(route: CommentaryRoute, form: FormData): Prom
       }
       const args = { p_project: project.id, p_verse: verseId,
         p_style: style, p_title: title, p_body: value.body, p_document: value.document, p_end: end, p_notes: footnotes };
+      if (op === "suggest") {
+        const reason = field("reason");
+        if (reason.length > 1000) return error("Keep the reason under 1,000 characters.");
+        const outcome = await supabase.rpc("suggest_commentary_edit", { p_project: project.id, p_entry: entry, p_seen: field("seen"), p_reason: reason,
+          p_style: style, p_title: title, p_body: value.body, p_document: value.document, p_end: end, p_notes: footnotes }).retry(false);
+        if (outcome.error?.code === "40001") return error("The commentary changed while you were writing. Copy your wording, then open it again.");
+        if (outcome.error?.code === "55000") return error("The previous suggestion was resolved. Reopen it or reload before sending another.");
+        if (outcome.error?.message === "Nothing was changed") return error("Change the wording before sending it.");
+        if (outcome.error) return error("The suggestion could not be sent. Check your access and try again.");
+        return { ok: true, message: "Suggestion sent." };
+      }
       const placementRequested = form.has("placement");
       const placement = placementRequested && entry == null && field("placement") === "anchored" ? parseCommentaryPlacement(form) : null;
       if (placementRequested && !placement) return error("Choose a valid position for your commentary.");

@@ -229,6 +229,9 @@ assert.deepEqual(revisionChanges(older, { ...older, title: "אור", body: "Lamp
 assert.deepEqual(revisionChanges(older, structuredClone(older)), { changes: [], formatting: false });
 assert.deepEqual(revisionChanges(older, { ...older, document: text("Light", "bold") }), { changes: [], formatting: true });
 assert.deepEqual(revisionChanges(older, { ...older, style: "callout" }), { changes: [], formatting: true });
+// Only the words differ: nothing is said about formatting. New bold beside new words is still mentioned.
+assert.equal(revisionChanges(older, { ...older, body: "Dark", document: text("Dark") }).formatting, false);
+assert.equal(revisionChanges(older, { ...older, body: "Dark", document: text("Dark", "bold") }).formatting, true);
 // Outline sections can name the chapter they cover. Older sections are unchanged, and a broken link is refused.
 const planned = { id: "a", parentId: null, sortOrder: 0, title: "Part one" };
 assert.deepEqual(normalizeDocument("outline", [planned]).body, [planned]);
