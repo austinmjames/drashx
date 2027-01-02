@@ -109,7 +109,7 @@ export function StudioEditorForm({ suggestion, memoryProject, namedEdition, prop
   const [translationOlder,setTranslationOlder]=useState(false);
   const [translationStoreError,setTranslationStoreError]=useState(false);
   const [resetPending,setResetPending]=useState(false);
-  const [translationOriginal]=useState(()=>{if(!translationScope||!initialTranslation)return null;try{return packTranslationFootnotes(initialTranslation.document,initialTranslation.unlinked);}catch{return null;}});
+  const [translationOriginal]=useState(()=>{if((!translationScope&&!suggestion)||!initialTranslation)return null;try{return packTranslationFootnotes(initialTranslation.document,initialTranslation.unlinked);}catch{return null;}});
   const translationClosed=useRef(false);
   const {confirm:confirmDiscard,confirmationDialog}=useActionConfirmation();
   const translationBlocked=!translationReady||Boolean(translationRecovery);
@@ -152,7 +152,7 @@ export function StudioEditorForm({ suggestion, memoryProject, namedEdition, prop
     onCreate: ({editor})=>{if(!translation)setCommentaryOriginal(JSON.stringify({title:title??"",style:style??"lemma",end:endChoices ? (endChoices.some(choice=>choice.value===end)?String(end):"") : (end==null?"":String(end)),document:editor.getJSON(),notes}));},
     content: (initialTranslation?.document ?? initialDraft?.document) as JSONContent | undefined,
     // Delegate spelling suggestions to the browser and its selected dictionaries.
-    editorProps: { attributes: { role: "textbox", "aria-labelledby": commentaryLabel, ...(!translation?{"aria-describedby":commentaryLabel+"-scope"}:{}), "aria-multiline": "true", spellcheck: "true", dir: "auto", "data-editor-text": "",
+    editorProps: { attributes: { role: "textbox", "aria-labelledby": commentaryLabel, ...(!translation||suggestion?{"aria-describedby":commentaryLabel+"-scope"}:{}), "aria-multiline": "true", spellcheck: "true", dir: "auto", "data-editor-text": "",
       class: `${editorTextClass} min-h-32 ${translation ? "scripture-en whitespace-pre-wrap" : "[&_ul]:list-disc [&_ul]:ps-5 [&_p+p]:mt-2"}` } },
   }, [commentaryLabel, translation]);
   useEffect(() => {
@@ -405,7 +405,7 @@ export function StudioEditorForm({ suggestion, memoryProject, namedEdition, prop
     let submittedCommentary:CommentaryDraft|null=null;
     if (adminEditConfirmed) data.set("adminEditConfirmed", "1");
     if(submitting.current || positionNeedsChoice || recovered || (localDraftScope && !draftReady) || (translation&&(translationBlocked||resetPending))) return;
-    data.set("op", suggestion ? "suggest" : op);
+    data.set("op", suggestion ? translation ? "suggest-translation" : "suggest" : op);
     if (suggestion) data.set("seen", suggestion.seen);
     if (!translation && !suggestion && tags) data.set("tags", JSON.stringify(tags));
     if (placement && !translation && entry == null) {
@@ -424,6 +424,11 @@ export function StudioEditorForm({ suggestion, memoryProject, namedEdition, prop
         const packed = packTranslationFootnotes(editor.getJSON(), notes);
         if (!packed.body.replace(/\{\{fn:[1-9]\d{0,3}\}\}/g, "").trim() || packed.body.trim().length > translationBodyLimit) {
           setFootnoteError("Enter English text of up to 20,000 characters.");
+          editor.commands.focus();
+          return;
+        }
+        if (suggestion && translationOriginal && JSON.stringify(packed) === JSON.stringify(translationOriginal)) {
+          setFootnoteError("Change the wording before sending it.");
           editor.commands.focus();
           return;
         }
@@ -542,7 +547,7 @@ export function StudioEditorForm({ suggestion, memoryProject, namedEdition, prop
         <fieldset disabled={pending || resetPending || Boolean(recovered)||translationBlocked} inert={Boolean(recovered)||translationBlocked||(!translation&&pending)} className="grid min-w-0 gap-3">
           <div className={editorCardClass}>
           <span id={commentaryLabel} className="sr-only">{translation ? "English translation" : "Commentary"}</span>
-          {!translation&&<WritingScopeNotice kind={suggestion ? "suggestion" : "manuscript"} id={commentaryLabel+"-scope"} className="px-3 pt-2"/>}
+          {(!translation||suggestion)&&<WritingScopeNotice kind={suggestion ? translation ? "translationSuggestion" : "suggestion" : "manuscript"} id={commentaryLabel+"-scope"} className="px-3 pt-2"/>}
           {!translation && <div className="flex min-w-0 items-center border-b border-border-subtle">
             <input ref={titleBox} name="title" aria-label="Title" spellCheck dir="auto" maxLength={200} value={draftTitle} onChange={event=>setDraftTitle(event.currentTarget.value)} required={noteType === "callout"}
               placeholder={noteType === "callout" ? "Title" : "Title (optional)"} className={editorTitleClass} />
@@ -566,7 +571,7 @@ export function StudioEditorForm({ suggestion, memoryProject, namedEdition, prop
           {footnoteError && <div className="p-3"><StatusNotice tone="error">{footnoteError}</StatusNotice></div>}
           {suggestion && <div className="border-t border-border-subtle p-3"><Field label="Reason (optional)"><textarea name="reason" rows={2} maxLength={1000} dir="auto" className={inputClass} /></Field></div>}
           <EditorFooter options={translation ? undefined : { label: "Editor options", open: optionsOpen, controls: `${commentaryLabel}-options`, onToggle: toggleOptions }}
-            save={{ send: Boolean(suggestion), label: translation ? "Save translation" : suggestion ? "Send suggestion" : "Save commentary", pending, disabled: positionNeedsChoice || !editor || Boolean(localDraftScope && !draftReady) }}
+            save={{ send: Boolean(suggestion), label: suggestion ? "Send suggestion" : translation ? "Save translation" : "Save commentary", pending, disabled: positionNeedsChoice || !editor || Boolean(localDraftScope && !draftReady) }}
             cancel={onCancel && { onClick: async event => {
               if (submitting.current) return;
               if(translationScope&&translationDirty&&!await confirmDiscard({title:"Discard unsaved translation changes?",description:"The saved project translation is unchanged. This removes the unsaved draft from this tab.",action:"Discard draft",destructive:true},event.currentTarget))return;

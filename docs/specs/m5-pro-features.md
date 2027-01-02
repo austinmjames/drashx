@@ -111,7 +111,9 @@ These were not separate items in the previous roadmap. Each one is backlog.
 
 **Suggested edits (#154).** A suggestion rides on an ordinary reply, so notifications, blocking, resolving and deleting (withdrawing) work as they do for replies. The wording is kept in `private.commentary_suggestions` and shown only to its writer, the note’s author and project admins. Accepting names the version of the note that was shown, saves through `studio_save_commentary` and resolves the reply. Whole suggestions only.
 
-**Suggested edits to articles (#154).** Anyone who can reply but not edit can propose wording; any project editor decides. The suggestion rides on a discussion note, which is resolved, never deleted, once it is accepted, declined, withdrawn or replaced. `private.article_suggestions` holds waiting wording only. Accepting keeps the replaced wording in version history and uses the accepting editor’s article length limit. Translations are not covered yet.
+**Suggested edits to articles (#154).** Anyone who can reply but not edit can propose wording; any project editor decides. The suggestion rides on a discussion note, which is resolved, never deleted, once it is accepted, declined, withdrawn or replaced. `private.article_suggestions` holds waiting wording only. Accepting keeps the replaced wording in version history and uses the accepting editor’s article length limit.
+
+**Suggested edits to translations (#154).** Anyone who can reply but not edit the translation can propose a verse’s wording and footnotes, except in the Quran. Verses have no discussion, so `private.translation_suggestions` keeps the reason beside the wording, and only its writer and translation editors see it. Accepting goes through the ordinary checked save, so naming, editions and version history work as usual. A project with no named translation yet must edit one verse first. Editors get no notification yet.
 
 **Citing.** Cite a source in the commentary, article and footnote editors adds plain text at the cursor: author and date in the text, the full reference in a footnote. Changing a source later does not change text already written.
 
