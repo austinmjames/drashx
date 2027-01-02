@@ -4,6 +4,12 @@ Handoff for GrokBot (DrashX). Product priority and acceptance criteria live in [
 
 ## Not yet released
 
+### Read more under published work
+AUS-363: a published commentary or article ends with up to five pieces from other public projects that list their works: the same displayed byline first, then the same chapter, the same book and the newest. The ranking does not infer account identity across projects; only visible publications can affect the results. Migration 20270102090100. Open: order by views or likes, and match religion and hashtags.
+
+### A shared page names its public project
+AUS-363, #72: a commentary or article shared by link shows the project it comes from, with a link to the project's public page, while that project is public. Both the author and owner must approve the new wording for that exact link. Older links and cached older forms remain unnamed; a private project is never named. Migration 20270102090000. Open: Unlisted or Public choice, view counts, Read more and project likes.
+
 ### A failed project save from a section is brought into view
 #332: when a project started from a section cannot be saved, the page now scrolls to the message and focuses it, as it already did for a project started from a passage. Found by the review of #925. No migration.
 

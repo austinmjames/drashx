@@ -15,6 +15,8 @@ async function rpc(name:string,args:Record<string,unknown>={},maxWaitMs?:number)
 export const readPublishedProjectIdentity=cache(async(id:string)=>isPublicWorkId(id)?decodePublishedProject(await rpc("read_published_project",{p_public_id:id},1800)):null);
 export const readPublishedWork=cache(async(id:string)=>isPublicWorkId(id)?decodePublishedWork(await rpc("read_published_work",{p_public_id:id})):null);
 export const listPublicProjectWorks=cache(async(id:string)=>isPublicWorkId(id)?decodeWorkSummaries(await rpc("list_public_project_works",{p_public_id:id})):[]);
+/** From other public projects. Nothing, rather than a wait, when it is slow. */
+export const listRelatedPublicWorks=cache(async(id:string)=>isPublicWorkId(id)?decodeWorkSummaries(await rpc("list_related_public_works",{p_public_id:id},1800)):[]);
 export const listProjectPreviews=cache(async(id:string)=>isPublicWorkId(id)?decodeWorkPreviews(await rpc("list_project_previews",{p_public_id:id},1800)):[]);
 export async function publicWorkSitemapCount(){const count=await rpc("public_work_sitemap_count");return Number.isSafeInteger(count)&&Number(count)>=0?Number(count):0;}
 export async function publicWorkSitemap(page:number){

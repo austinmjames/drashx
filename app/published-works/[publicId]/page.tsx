@@ -9,12 +9,13 @@ import {ArrowLeft} from "lucide-react";
 import {PublicWorkSelector} from "@/app/components/public-work-selector";
 import {PublicProjectFollow} from "@/app/components/project-community";
 import {publicProjectPath} from "@/lib/public-project-publication";
+import {PublicWorkList} from "@/app/components/public-work-list";
 import {ProjectBadge} from "@/app/components/project-badge";
 import {WorkReading} from "@/app/components/public-work-reading";
 import {PublishedWorkShareButton} from "@/app/components/published-work-share";
 import {WorkLike} from "@/app/components/work-like";
 import {Skeleton} from "@/app/components/skeleton";
-import {readPublishedWork,readPublishedProjectIdentity,listPublicProjectWorks} from "@/lib/public-work-data";
+import {readPublishedWork,readPublishedProjectIdentity,listPublicProjectWorks,listRelatedPublicWorks} from "@/lib/public-work-data";
 import {publicWorkPath} from "@/lib/public-work-publication";
 import {publicWorkPassage} from "@/lib/public-work-passage";
 import {approvedWorkShareData,publicWorkExcerpt,publicWorkShareTitle} from "@/lib/public-work-sharing";
@@ -43,6 +44,8 @@ async function Content({params}:Props){
  <div className="grid min-w-0 gap-4 lg:col-start-1 lg:row-start-1">
  {passage&&<section aria-label="Referenced public Scripture" className="grid gap-3 rounded-2xl bg-md-surface-container p-4"><h2 className="text-sm font-semibold text-fg-secondary">{work.reference} · Scripture</h2>{passage.verses.map(verse=><div key={verse.osisId} className="grid gap-1 min-w-0"><span className="text-xs text-fg-secondary">{verse.number}</span>{verse.original&&<p lang={passage.book.languageCode} dir={passage.book.direction} className="break-words leading-relaxed text-lg">{verse.original}</p>}{verse.translation&&<p className="break-words leading-relaxed">{verse.translation}</p>}</div>)}<p className="text-xs text-fg-secondary">Public source translation: {passage.book.translationTitle}.{passage.truncated?" First 12 referenced verses shown.":""}</p><Link href={`/read/${passage.book.slug}/${passage.chapter}`} className="text-sm text-md-primary underline">Read Scripture</Link></section>}
  <WorkReading work={work}/>{passage&&<Suspense fallback={null}><PublicWritingCTA book={passage.book.slug} chapter={passage.chapter} verse={passage.start} end={passage.end}/></Suspense>}<p className="text-sm text-fg-secondary">Read-only published copy.</p>
- <div className="flex flex-wrap items-center gap-2">{share&&<PublishedWorkShareButton url={share.url} shareData={share}/>}<Suspense fallback={null}><WorkLike id={work.id}/></Suspense></div></div></div></main>;
+ <div className="flex flex-wrap items-center gap-2">{share&&<PublishedWorkShareButton url={share.url} shareData={share}/>}<Suspense fallback={null}><WorkLike id={work.id}/></Suspense></div>
+ <Suspense fallback={null}><ReadMore id={work.id}/></Suspense></div></div></main>;
 }
+async function ReadMore({id}:{id:string}){return <PublicWorkList title="Read more" works={await listRelatedPublicWorks(id)}/>;}
 export default function Page(props:Props){return <Suspense fallback={<main aria-busy="true" className={pageFrame()}><Skeleton className="h-48 w-full"/></main>}><Content {...props}/></Suspense>;}
