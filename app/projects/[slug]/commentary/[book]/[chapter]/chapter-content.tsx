@@ -3,6 +3,7 @@ import { nodeDirection } from "@/lib/prose-direction";
 import { IconAction } from "@/app/components/icon-action";
 import { translationEditingBlockedMessage } from "@/lib/project-translation-display";
 import { FootnoteText } from "@/app/components/footnote-text";
+import { FootnoteMarker } from "./footnote-marker";
 import {namedComparisonChoice,namedComparisonCells} from "@/lib/named-translation-comparison";
 import {readProjectTranslationFamilies} from "@/lib/project-translation-families-server";
 import {reuseChoices} from "@/lib/project-translation-families";
@@ -62,12 +63,16 @@ import { readCommentaryOrder } from "./order-read";
 import { CommentaryBody } from "./commentary-body";
 import { commentaryAuthorClass } from "@/app/components/commentary-card-frame";
 import { CommentaryCard } from "./commentary-card";
+import { SuggestionCard } from "./suggestion-card";
+import { startSuggestion } from "./suggestion-actions";
+import { parseCommentarySuggestions } from "@/lib/commentary-suggestions";
 import { readCommentaryPublicationMenu } from "../../../publication/actions";
 import { ReferencePreview } from "./reference-preview";
 import { writeCommentary } from "./actions";
 import { projectSources } from "@/lib/project-sources";
 import { projectToolsAvailable } from "@/lib/project-tools-server";
 import { StudioEditor } from "./studio-editor";
+import { parseTranslationSuggestions, translationChanges } from "@/lib/translation-suggestions";
 import { mutateStudio, type StudioResult } from "./studio-actions";
 import { commentaryReaderContext, type CommentaryRoute } from "./context";
 
@@ -180,11 +185,6 @@ function Intro({ intro, action, kind, label, section, canEdit, project }: { intr
   </div>;
 }
 
-function FootnoteMarker({ anchor, number }: { anchor: string; number: number }) {
-  return <a href={`#${anchor}-fn-${number}`} aria-label={`Footnote ${number}`}
-    className="mx-0.5 whitespace-nowrap rounded bg-surface-elevated px-1 font-mono text-sm font-semibold focus-visible:outline-2 focus-visible:outline-focus-ring">{`{${number}}`}</a>;
-}
-
 function Avatar({ id, me, initials, name, style, username }: { id: string; me: string; initials?: string; name?:string; style?:Avatar; username?:string }) {
   return <div className={`${commentaryAuthorClass} min-w-0`}>
     {style?<ProfileAvatar style={style}/>:initials ? <ProfileInitials initials={initials} /> :
@@ -212,7 +212,7 @@ function ReplyCard({ action, reply, commentary, verse, me, access, initials, nam
 function Footnotes({ notes, anchor }: { notes: Footnote[]; anchor: string }) {
   if (!notes.length) return null;
   return <ol aria-label="Footnotes" className="space-y-1 text-sm text-fg-secondary">{[...notes].sort(ascending).map((note) =>
-    <li key={note.sort_order} id={`${anchor}-fn-${note.sort_order}`} className="scroll-mt-24 whitespace-pre-wrap break-words"><span className="rounded bg-surface-elevated px-1 font-mono font-semibold">{`{${note.sort_order}}`}</span> <FootnoteText body={note.body}/></li>
+    <li key={note.sort_order} id={`${anchor}-fn-${note.sort_order}`} tabIndex={-1} className="scroll-mt-24 whitespace-pre-wrap break-words rounded outline-none focus:bg-md-surface-high"><span className="rounded bg-surface-elevated px-1 font-mono font-semibold">{`{${note.sort_order}}`}</span> <FootnoteText body={note.body}/></li>
   )}</ol>;
 }
 
@@ -233,7 +233,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const settingsRead=readProjectTranslationSettings(supabase,project.id);
   const [settings,loaded,translationDrafts,account,{value: numbering},namedTranslations,verseRead,sections]=await Promise.all([
     settingsRead,settingsRead.then(found=>loadChapter(catalog.osis, number, undefined, found !== null)),
-    access.allows("edit_translation")?translationDraftAvailable(supabase):false,loadAccountShell(),readProjectVerseNumbering(supabase,project.id),
+    access.allows("edit_translation")||access.allows("add_replies")?translationDraftAvailable(supabase):false,loadAccountShell(),readProjectVerseNumbering(supabase,project.id),
     book&&chapter?readNamedProjectTranslations(supabase,project.id,book.work_id):{state:"off" as const},
     chapter?supabase.from("verses").select("id,osis_id,number").eq("chapter_id", chapter.id):null,
     book&&chapter&&names.length ? supabase.from("sections").select("id,title").eq("work_id", book.work_id).eq("kind", "parashah").in("title", names) : null,
@@ -295,7 +295,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const result=await fetch(true);
     return {result:result.error&&["42703","PGRST204"].includes(result.error.code)?await fetch(false):result,threaded:false};
   }
-  const [articles,commentData,candidates, translations, translationsNotes, profiles, identities, avatars,publicationAvailable,linkShareAvailable,linkShareRows,publicationRows,shareRows,toolsAvailable,bulkMarks,unreadRows] = await Promise.all([
+  const [articles,commentData,candidates, translations, translationsNotes, profiles, identities, avatars,publicationAvailable,linkShareAvailable,linkShareRows,publicationRows,shareRows,toolsAvailable,bulkMarks,unreadRows,suggestionRows,translationSuggestionRows] = await Promise.all([
     introList(supabase,project.id,tabs),loadComments(),supabase.rpc("review_mention_candidates",{p_project:project.id}),
     verseIds.length ? supabase.from("project_verse_translations").select("verse_id,body,is_edited,updated_at").eq("project_id", project.id).in("verse_id", verseIds) : null,
     verseIds.length ? supabase.from("project_verse_translation_footnotes").select("verse_id,sort_order,body").eq("project_id", project.id).in("verse_id", verseIds) : null,
@@ -306,6 +306,8 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     searchArticles||canEdit?projectToolsAvailable(supabase,project.id):false,
     verseIds.length?supabase.rpc("project_bulk_translation_verses",{p_project:project.id,p_verses:verseIds}):null,
     verseIds.length?supabase.rpc("reader_chapter_commentary_unread",{p_project:project.id,p_chapter:chapter.id}):null,
+    access.isMember?supabase.rpc("commentary_suggestions",{p_project:project.id,p_chapter:chapter.id}):null,
+    access.isMember&&catalog.work!=="quran"?supabase.rpc("translation_suggestions",{p_project:project.id,p_chapter:chapter.id}):null,
   ]);
   const fallback=legacyIntroFallback(articles.error?.code);
   const [projectIntro,bookIntro,chapterIntro,portions]=fallback ? await Promise.all([
@@ -322,6 +324,9 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
   const linkShares=decodeManagedLinkShares(linkShareRows.error?null:linkShareRows.data);
   const shareUrls=decodePublishedCommentaryLinks(shareRows.error?null:shareRows.data,canonicalSiteUrl());
   const allEntries=(comments?.data??[]) as unknown as Entry[];
+  // Null while suggested edits are switched off.
+  const suggestions=suggestionRows&&!suggestionRows.error?parseCommentarySuggestions(suggestionRows.data):null;
+  const translationSuggestions=translationSuggestionRows&&!translationSuggestionRows.error?parseTranslationSuggestions(translationSuggestionRows.data):null;
   // Optional until the separately approved receipt migration exists. Fail
   // closed on unavailable/malformed metadata; coverage rails still work.
   const decodedUnread=unreadRows&&!unreadRows.error&&!comments?.error?decodeReaderUnreadRows(unreadRows.data):null;
@@ -388,7 +393,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
       // the same deterministic order used by the panel.
       entries.map(entry=>({...entry,commentary_footnotes:[...entry.commentary_footnotes].sort(ascending),
         project_commentary_discussions:[...(entry.project_commentary_discussions??[])].sort((a,b)=>a.id-b.id)})),
-      attention,
+      attention,entries.map(entry=>suggestions?.filter(row=>row.entry===entry.id)??null),
     ])).digest("hex");
     const endChoices = alternate ? loaded.verses.filter(row => row.number >= verse.number).map(row => ({value: row.number, label: verseLabel(row.number)})) : undefined;
     const targetReference = `${displayTitle} ${verseLabel(verse.number)}`;
@@ -417,6 +422,7 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
         const canDeleteNote = canDeleteProjectCommentary(access, entry.author_id, user.id, replies.map(reply => reply.author_id));
         const doc = entry.body_doc ?? commentaryDocument(entry.body);
         const anchor = `commentary-${entry.id}`;
+        const canSuggest=suggestions!==null&&!canEditNote&&access.allows("add_replies")&&replyAllowed(entry.author_id);
         return { id: entry.id, content: <CommentaryCard orderId={entry.id} id={anchor}
           avatar={<Avatar id={entry.author_id} me={user.id} initials={avatarIds.get(entry.author_id)} name={nameFor(entry.author_id)} style={styles.get(entry.author_id)} username={mentionCandidates.find(x=>x.user_id===entry.author_id)?.label} />}
           heading={entry.title?.trim() || entry.end_verse_id != null ? <div>
@@ -437,6 +443,12 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
           publishedShareUrl={shareUrls.get(entry.id)??(linkShares.find(s=>s.kind==="commentary"&&s.sourceId===entry.id&&s.visible)?canonicalSiteUrl()+linkSharePath(linkShares.find(s=>s.kind==="commentary"&&s.sourceId===entry.id&&s.visible)!.id):undefined)}
           linkShareHref={(access.isOwner||entry.author_id===user.id)&&(linkShareAvailable.data===true||linkShares.some(s=>s.kind==="commentary"&&s.sourceId===entry.id))?linkShareReviewPath(route.slug,"commentary",entry.id):undefined}
           publication={commentaryPublicationMenuCandidate(entry.author_id===user.id,access.isOwner,publicationAvailable.data===true,managedPublications.find(work=>work.kind==="commentary"&&work.sourceId===entry.id)?.state)?{href:workReviewPath(route.slug,"commentary",entry.id),load:readCommentaryPublicationMenu.bind(null,route.slug,entry.id)}:undefined}
+          suggest={canSuggest ? {
+            action: studio, op: "commentary", verse: verseId, targetReference, entry: entry.id, endChoices, footnotes: [], label: "Suggest an edit",
+            load: startSuggestion.bind(null, route, verseId, entry.id),
+          } : undefined}
+          suggestions={suggestions?.some(row=>row.entry===entry.id) ? suggestions.filter(row=>row.entry===entry.id).map(row=><SuggestionCard key={row.reply} suggestion={row} verse={verseId} action={studio} mine={row.author===user.id}
+            from={row.author===user.id?"You":nameFor(row.author)??"Project collaborator"} waitingFor={nameFor(entry.author_id)??"the author"}/>) : undefined}
           deleteAction={canDeleteNote ? { action: studio, verse: verseId } : undefined}
           replies={(replies.length > 0 || (access.allows("add_replies")&&replyAllowed(entry.author_id))) && <div data-commentary-thread className="border-t border-border-subtle pt-0.5"><ReplyThreadProvider enabled={threaded}>
             <ReplySections collapsible count={openCount} resolvedCount={replies.length-openCount} emptyLabel={access.allows("add_replies")?"Reply":undefined}
@@ -474,15 +486,25 @@ export async function loadProjectChapterContent(route:CommentaryRoute, query:Cha
     const translationRevision=(translationDrafts||namedEdition)&&settings&&!translations?.error&&!translationsNotes?.error&&verseId&&(!projectEnglish||typeof projectEnglish.updated_at==="string")
       ? {updatedAt:projectEnglish?.updated_at??null,notes:snapshotNotes,baseline:createHash("sha256").update(JSON.stringify([base,projectEnglish?.updated_at??null,english,snapshotNotes])).digest("hex")}
       : undefined;
+    const wording={edition:base,body:edited??null,notes:snapshotNotes};
+    const canSuggestTranslation=translationSuggestions!==null&&verseId&&!access.allows("edit_translation")&&access.allows("add_replies")&&settings&&!translations?.error&&!translationsNotes?.error;
     englishNodes[verse.osisId] = <div className="grid min-w-0 gap-2">
       {catalog.work !== "quran" && access.allows("edit_translation") && verseId && !namedEditingBlocked && (!namedEdition||translationRevision) ? <StudioEditor key={`${user.id}:${project.id}:${verseId}`} action={studio} op="translation" memoryProject={route.slug} verse={verseId} namedEdition={namedEdition} familyChoices={familyChoices} suggestedTranslationName={namedEdition?project.title+" "+namedEdition.workTitle:undefined} translationDraftScope={translationDrafts&&translationRevision?{accountId:user.id,projectId:project.id,verseId}:undefined} translationRevision={translationRevision}
         value={english} translationBase={settings?.edition} firstEditEdition={settings && !settings.locked ? projectTranslationBaseLabel(settings.edition) : undefined} footnotes={notes} edited={projectEnglish?.is_edited}
         open={edit === String(verseId) || (edit === "first" && loaded.verses[0]?.osisId === verse.osisId)}
         targetReference={targetReference} label={`Edit translation for ${targetReference}`}>
         {translation}
+      </StudioEditor> : canSuggestTranslation ? <StudioEditor key={`${user.id}:${project.id}:${verseId}:suggest`} action={studio} op="translation" verse={verseId} suggestion={{seen:JSON.stringify(wording)}}
+        translationDraftScope={translationDrafts&&translationRevision?{accountId:user.id,projectId:project.id,verseId}:undefined} translationRevision={translationRevision}
+        value={english} footnotes={notes} targetReference={targetReference} label={`Suggest an edit to the translation for ${targetReference}`}>
+        {translation}
       </StudioEditor> : translation}
       {catalog.work !== "quran" && access.allows("edit_translation")&&(namedEditingBlocked||(namedEdition&&!translationRevision))&&<p className="text-xs text-fg-secondary">{translationEditingBlockedMessage(loaded.translationEditing,access.allows("add_commentary"))}</p>}
       <Footnotes notes={notes} anchor={verse.osisId} />
+      {verseId&&translationSuggestions?.filter(row=>row.verse===verseId).map(row=><SuggestionCard key={row.id} kind="translation" verse={verseId} action={studio} reason={row.reason} mine={row.author===user.id}
+        suggestion={{...translationChanges(row,wording,english),reply:row.id,entry:row.id,formatting:false,canDecide:access.allows("edit_translation"),seen:""}}
+        blocked={settings&&!settings.locked||namedEdition?.editionId===null?"Edit a verse first. That sets up this project’s translation, and then you can accept suggestions.":undefined}
+        from={row.author===user.id?"You":nameFor(row.author)??"Project collaborator"} waitingFor="someone who can edit the translation"/>)}
       {sourceDxt&&sourceDxt.notes.length>0&&<details className="min-w-0 text-sm text-fg-secondary">
         <DisclosureSummary>DXT 2026 source notes ({sourceDxt.notes.length})</DisclosureSummary>
         <ol className="grid min-w-0 gap-3 ps-4">{sourceDxt.notes.map(note=><li key={note.id} className="grid min-w-0 gap-1">

@@ -6,6 +6,8 @@ import { defaultsForExport, parseExportOptions } from "../lib/project-export-opt
 import { applyLayout, layoutSettings, normalizeDocument, parseDocument, readingLanguage, textDirection, type DocumentKind } from "../lib/project-tools";
 import { bibliographyHtml, bibliographySection, formatSources, noteHtml, stylesOffered } from "../lib/source-formatting";
 import { runsText, shortPages, sblCitation } from "../lib/sbl-citations";
+import { changedPassages, parseArticleSuggestions } from "../lib/article-suggestions";
+import { parseTranslationSuggestions, translationChanges } from "../lib/translation-suggestions";
 import { revisionChanges } from "../lib/revision-changes";
 import { compareRevisions } from "../lib/revision-comparison";
 import { checkTerms } from "../lib/term-check";
@@ -229,9 +231,49 @@ assert.deepEqual(revisionChanges(older, { ...older, title: "אור", body: "Lamp
 assert.deepEqual(revisionChanges(older, structuredClone(older)), { changes: [], formatting: false });
 assert.deepEqual(revisionChanges(older, { ...older, document: text("Light", "bold") }), { changes: [], formatting: true });
 assert.deepEqual(revisionChanges(older, { ...older, style: "callout" }), { changes: [], formatting: true });
+// Only the words differ: nothing is said about formatting. New bold beside new words is still mentioned.
+assert.equal(revisionChanges(older, { ...older, body: "Dark", document: text("Dark") }).formatting, false);
+assert.equal(revisionChanges(older, { ...older, body: "Dark", document: text("Dark", "bold") }).formatting, true);
 // Outline sections can name the chapter they cover. Older sections are unchanged, and a broken link is refused.
 const planned = { id: "a", parentId: null, sortOrder: 0, title: "Part one" };
 assert.deepEqual(normalizeDocument("outline", [planned]).body, [planned]);
 assert.deepEqual(normalizeDocument("outline", [{ ...planned, book: "genesis", chapter: 1, extra: 1 }]).body, [{ ...planned, book: "genesis", chapter: 1 }]);
 for (const bad of [{ book: "genesis" }, { chapter: 1 }, { book: "../x", chapter: 1 }, { book: "genesis", chapter: 0 }, { book: "genesis", chapter: 1.5 }, { book: "genesis", chapter: "1" }]) assert(normalizeDocument("outline", [{ ...planned, ...bad }]).problem, JSON.stringify(bad));
 console.log("Project tools: documents, templates, bibliography, term checks and review rules passed.");
+
+// Suggested edits to articles (#154): only the paragraphs that differ, footnotes by number, and formatting never missed.
+const intro = (...content: unknown[]) => ({ type: "doc", content });
+const para = (value: string, ...more: unknown[]) => ({ type: "paragraph", content: [{ type: "text", text: value }, ...more] });
+const noted = (body: string) => ({ type: "footnoteReference", attrs: { number: 1, body } });
+const asked = (current: unknown, proposed: unknown, more = {}) => parseArticleSuggestions({ seen: "s", canSuggest: false, current, waiting: [{ note: 5, author: "a", outdated: false, canDecide: true, content: proposed, ...more }] });
+const art = (title: string, body: string, document: unknown) => ({ title, body, document });
+{
+  const now = art("Light", "One\nTwo בְּרֵאשִׁית\nThree", intro(para("One"), para("Two בְּרֵאשִׁית"), para("Three")));
+  const read = asked(now, art("Light", "One\nTwo changed\nThree\nFour", intro(para("One"), para("Two changed", noted("New note")), para("Three"), para("Four"))))!;
+  assert.deepEqual(read.waiting[0].changes, [{ label: "Text", before: "Two בְּרֵאשִׁית", after: "Two changed" }, { label: "Text", before: "", after: "Four" }, { label: "Footnote 1", before: "", after: "New note" }]);
+  assert.equal(read.waiting[0].formatting, false);
+  const heading = asked(now, art("Light", now.body, intro({ type: "heading", attrs: { level: 2 }, content: [{ type: "text", text: "One" }] }, para("Two בְּרֵאשִׁית"), para("Three"))))!.waiting[0];
+  assert.deepEqual(heading.changes, []);assert.equal(heading.formatting, true);
+  // An older article without a stored document opens with its own words and is compared fairly.
+  const plain = asked({ title: null, body: "Some **bold** words", document: null }, art("Named", "Some bold words", intro({ type: "paragraph", content: [{ type: "text", text: "Some " }, { type: "text", text: "bold", marks: [{ type: "bold" }] }, { type: "text", text: " words" }] })))!;
+  assert.deepEqual(plain.waiting[0].changes, [{ label: "Title", before: "", after: "Named" }]);assert.equal(plain.waiting[0].formatting, false);
+  const long = "x".repeat(9000), big = (last: string) => intro(...Array.from({ length: 40 }, (_, i) => para(`P${i}`, { type: "footnoteReference", attrs: { number: 1, body: i === 39 ? last : long } })));
+  const bigBody = Array.from({ length: 40 }, (_, i) => `P${i}`).join("\n");
+  assert.deepEqual(asked(art("T", bigBody, big("a")), art("T", bigBody, big("b")))!.waiting[0].changes, [{ label: "Footnote 40", before: "a", after: "b" }]);
+  for (const bad of [null, {}, { seen: 1 }]) assert.equal(parseArticleSuggestions(bad), null);
+  assert.equal(asked(now, now, { note: 0 }), null);assert.equal(asked(now, { title: "x", body: "x", document: { type: "script" } }), null);
+  assert.deepEqual(changedPassages("a\nb", "a\nb"), []);
+  const many = Array.from({ length: 4000 }, (_, i) => `l${i}`).join("\n");
+  assert.equal(changedPassages(many, many.replaceAll("l", "m")).length, 1);
+}
+
+// Suggested edits to translations (#154): compared with the verse as shown, and outdated as soon as anything it started from moved.
+{
+  const row = { id: 3, verse: 9, author: "a", reason: null, base: { edition: "standard", body: null, notes: [] }, body: "New words{{fn:1}}", notes: [{ sort_order: 1, body: "Why" }] };
+  const [read] = parseTranslationSuggestions([row])!;
+  assert.deepEqual(translationChanges(read, { edition: "standard", body: null, notes: [] }, "Old words"), { outdated: false, changes: [{ label: "Text", before: "Old words", after: "New words[1]" }, { label: "Footnote 1", before: "", after: "Why" }] });
+  for (const now of [{ edition: "asv-1901", body: null, notes: [] }, { edition: "standard", body: "Edited", notes: [] }, { edition: "standard", body: null, notes: [{ sort_order: 1, body: "x" }] }]) assert.equal(translationChanges(read, now, "Old words").outdated, true);
+  const notes = [{ sort_order: 2, body: "b" }, { sort_order: 1, body: "a" }];
+  assert.equal(translationChanges({ ...read, base: { edition: "standard", body: "x", notes } }, { edition: "standard", body: "x", notes: [...notes].reverse() }, "x").outdated, false);
+  for (const bad of [null, {}, [{ ...row, id: 0 }], [{ ...row, base: { edition: "standard", notes: [] } }], [{ ...row, notes: null }]]) assert.equal(parseTranslationSuggestions(bad), null);
+}

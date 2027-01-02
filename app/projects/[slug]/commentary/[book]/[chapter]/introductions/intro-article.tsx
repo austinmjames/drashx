@@ -10,7 +10,7 @@ import { PageBackLink, pageBackTitleRowClass } from "@/app/components/page-back-
 
 import { useEffect, useId, useRef, useState, useTransition, type FormEvent, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
-import { Check,MessageSquarePlus, Pencil, Reply, Trash2, X } from "lucide-react";
+import { Check,MessageSquarePlus, Pencil, PencilLine, Reply, Trash2, X } from "lucide-react";
 import { accountControlClass, accountSecondaryButtonClass } from "@/app/components/account-fields";
 import { useActionConfirmation } from "@/app/components/action-confirmation";
 import { StatusNotice } from "@/app/components/status-notice";
@@ -23,8 +23,9 @@ import type { ProjectSources } from "@/app/components/citation-insert";
 import { partitionReplyResolution } from "@/lib/reply-branch-resolution";
 import {parseMentionTargets,type MentionTarget} from "@/lib/personal-review";
 import type { Article, Note } from "./data";
+import type { IntroNode } from "@/lib/chapter-intro-document";
 
-type Result = {error?:string;href?:string};
+type Result = {error?:string;href?:string;sent?:true};
 type Save = (data:FormData)=>Promise<Result>;
 function NoteForm({save, parent, quote, done, targetLabel, onCancelTarget, onPendingChange,candidates,scopeId}: {save:Save; parent?:number; quote?:string; done?:()=>void;targetLabel?:string;onCancelTarget?:()=>void;onPendingChange?:(pending:boolean)=>void;candidates?:readonly MentionTarget[];scopeId:string}) {
   const router=useRouter();
@@ -59,12 +60,17 @@ function NoteForm({save, parent, quote, done, targetLabel, onCancelTarget, onPen
   </form>;
 }
 
-export function IntroArticle({article, projectId, children, notes, me, save, remove, addNote, initialEdit=false, backHref,backLabel="Back to articles",focusNote, manager=false,threaded=false,resolveNote,canResolveAny=false,canResolveOwn=false,articleMentions=false,replyAvailability=null,mentionAliases=[],planLimit=LEGACY_ARTICLE_LIMIT,sources,searchArticles}: {
+export function IntroArticle({article, projectId, children, notes, me, save, remove, addNote, initialEdit=false, backHref,backLabel="Back to articles",focusNote, manager=false,threaded=false,resolveNote,canResolveAny=false,canResolveOwn=false,articleMentions=false,replyAvailability=null,mentionAliases=[],planLimit=LEGACY_ARTICLE_LIMIT,sources,searchArticles,suggest,suggestions}: {
+  /** For a member who cannot change the article: the same editor, sent to its editors as a suggestion. */
+  suggest?:{title:string;document:IntroNode;save:Save};suggestions?:ReactNode;
   sources?:ProjectSources;searchArticles?:SearchArticles; projectId:number; planLimit?:number; initialEdit?:boolean; backHref?:string;backLabel?:string;focusNote?:number; manager?:boolean; threaded?:boolean;resolveNote?:Save;canResolveAny?:boolean;canResolveOwn?:boolean;articleMentions?:boolean;replyAvailability?:readonly string[]|null;mentionAliases?:readonly MentionTarget[];article: Article; children:ReactNode; notes:Note[]; me:string; save?:Save; remove?:()=>Promise<Result>; addNote?:Save;
 
 }) {
   const router=useRouter();
   const [edit,setEdit]=useState(initialEdit);
+  const [suggesting,setSuggesting]=useState<typeof suggest>();
+  const suggestTrigger=useRef<HTMLButtonElement>(null);
+  function closeSuggestion(){setSuggesting(undefined);requestAnimationFrame(()=>suggestTrigger.current?.focus({preventScroll:true}));}
   const [error,setError]=useState("");
   const [pending,start]=useTransition();
   const [quote,setQuote]=useState("");
@@ -114,6 +120,8 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
   if(edit && save)return <>{backHref && <div className={pageBackTitleRowClass}>
     <PageBackLink href={backHref} label={backLabel} guarded={manager}/><h1 className={pageTitleClass}>Edit article</h1>
   </div>}<IntroEditor sources={sources} searchArticles={searchArticles} draftScope={{accountId:me,projectId,entryId:article.id,newTarget:null}} title={article.title??""} hideTitle={article.hide_title} document={article.body_doc??undefined} planLimit={planLimit} savedCount={articleCharacterCount(article.body)} revision={article.updated_at} entry={article.id} save={save} onSaved={()=>setEdit(false)} onCancel={()=>{if(manager&&backHref)router.push(backHref);else setEdit(false);}}/></>;
+  if(suggesting)return <><h1 className={pageTitleClass}>Suggest an edit</h1>
+    <IntroEditor suggestion draftScope={{accountId:me,projectId,entryId:article.id,newTarget:null}} title={suggesting.title} document={suggesting.document} planLimit={planLimit} savedCount={articleCharacterCount(article.body)} revision={article.updated_at} entry={article.id} save={suggesting.save} onSaved={closeSuggestion} onCancel={closeSuggestion}/></>;
   const rows=notes.map(note=>({...note,discussionId:article.id,parentId:note.parent_id,rootId:note.thread_root_id??note.parent_id,createdAt:note.created_at,resolvedAt:note.resolved_at??null}));
   const {unresolved:groups,resolved}=partitionReplyResolution(article.id,rows);
   const settled=resolved.reduce((total,branch)=>total+1+branch.replies.length,0);
@@ -160,11 +168,13 @@ export function IntroArticle({article, projectId, children, notes, me, save, rem
           <h1 className={pageTitleClass}>{article.title || "Untitled article"}</h1>
         </div>
         <div className="flex gap-1">
+          {suggest && <button ref={suggestTrigger} type="button" className={accountSecondaryButtonClass} title="Suggest an edit" aria-label="Suggest an edit" onClick={()=>setSuggesting(suggest)}><PencilLine aria-hidden="true" className="size-4"/></button>}
           {save && <button type="button" className={accountSecondaryButtonClass} title="Edit article" aria-label="Edit article" onClick={()=>setEdit(true)}><Pencil aria-hidden="true" className="size-4"/></button>}
           {remove && <button type="button" className={`${accountSecondaryButtonClass} disabled:cursor-wait`} title="Delete article" aria-label="Delete article" disabled={pending||notePending} aria-busy={pending || undefined} onClick={e=>void erase(e.currentTarget)}><Trash2 aria-hidden="true" className="size-4"/></button>}
         </div>
       </header>
       {error && <StatusNotice tone="error">{error}</StatusNotice>}
+      {suggestions}
       <article ref={content} className="space-y-3 leading-relaxed [overflow-wrap:anywhere]">{children}</article>
     </div>
     <aside ref={notePane} aria-label="Project discussion" aria-describedby={scopeId} className="grid min-w-0 content-start gap-4 rounded-2xl bg-md-surface-container p-4">

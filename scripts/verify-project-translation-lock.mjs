@@ -68,7 +68,7 @@ const fixture = createServer(async (req, res) => {
   }
   if (entity === "project_progress") return send({ commentaries: 0, unresolvedReplies: 0, books: [] });
   if (entity === "project_translation_settings") return send(policy ? [policy] : []);
-  if (entity === "choose_project_translation" || entity === "studio_save_translation_exact") {
+  if (entity === "choose_project_translation" || entity === "studio_save_translation_exact" || entity === "studio_save_translation_checked") {
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
     const input = JSON.parse(Buffer.concat(chunks).toString("utf8"));
@@ -126,7 +126,7 @@ try {
     const picker = page.getByRole("combobox", { name: "Base edition" });
     await selectMenuValue(picker,"asv-1901");
     await page.getByRole("button", { name: "Save base translation" }).click();
-    await page.getByText("Base translation saved.", { exact: true }).waitFor();
+    await page.getByRole("status").filter({hasText:"Base translation saved."}).waitFor();
     assert.equal(policy.edition, "asv-1901");
     await page.goto(details + "/commentary/genesis/1");
     const verse = page.locator('[id="Gen.1.1"]');
@@ -167,8 +167,8 @@ try {
       assert.equal(await opacity(pencil), "1", "keyboard focus reveals edit");
       assert.equal(await opacity(neighborPencil), "0");
     } else {
-      assert((await pencil.boundingBox()).width<=1);
-      assert((await neighborPencil.boundingBox()).width<=1);
+      assert((await pencil.boundingBox()).width>=44);
+      assert((await neighborPencil.boundingBox()).width>=44);
       await target.scrollIntoViewIfNeeded();let box=await target.boundingBox();assert(box);let pt={x:box.x+20,y:box.y+10};
       await touch("touchStart",[pt]);await touch("touchMove",[{x:pt.x,y:pt.y+40}]);await page.waitForTimeout(650);await touch("touchCancel",[]);assert.equal(await actions.count(),0);
       await hold();await actions.getByRole("button",{name:"Cancel",exact:true}).tap();await actions.waitFor({state:"hidden"});assert.equal(await modal.count(),0);assert.equal(saves,0);

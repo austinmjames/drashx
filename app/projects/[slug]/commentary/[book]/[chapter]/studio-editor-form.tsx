@@ -17,6 +17,7 @@ import { accountButtonClass,accountControlClass,accountSecondaryButtonClass } fr
 import { actionButtonClass } from "@/app/components/action-button";
 import { Skeleton } from "@/app/components/skeleton";
 import { dialogSurfaceClass } from "@/app/components/dialog-surface";
+import { Field,inputClass } from "@/app/components/form-field";
 import { SelectMenu } from "@/app/components/select-menu";
 import { WritingWordCount } from "@/app/components/writing-word-count";
 import { commentaryWordCount } from "@/lib/writing-word-count";
@@ -58,7 +59,7 @@ const extensions = [StarterKit.configure({
 }), FootnoteReference, ArticleReferenceNode, ParagraphDirection];
 
 /** The writing form itself. It brings the rich-text editor with it, so `StudioEditor` loads it on demand. */
-export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslationName, proposedTranslationMetadata, proposedFamilyChoice, action, adminEditConfirmed, searchArticles, sources, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, translationDraftScope, translationRevision, toggleFullPanel, onResult, onCancel }:
+export function StudioEditorForm({ suggestion, memoryProject, namedEdition, proposedTranslationName, proposedTranslationMetadata, proposedFamilyChoice, action, adminEditConfirmed, searchArticles, sources, verse, op, title, entry, document, value, style, end, endChoices, footnotes, edited, hideTrigger, fullPanel, translationBase, lockFullPanel, positionNeedsChoice, placement, draftScope, draftBaseline, translationDraftScope, translationRevision, toggleFullPanel, onResult, onCancel }:
   EditorProps & { fullPanel: boolean; toggleFullPanel: () => void; onResult: (result: StudioResult) => void; onCancel?: () => void }) {
   const translation = op === "translation";
   const refreshCommentary = useCommentaryRefresh();
@@ -108,7 +109,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
   const [translationOlder,setTranslationOlder]=useState(false);
   const [translationStoreError,setTranslationStoreError]=useState(false);
   const [resetPending,setResetPending]=useState(false);
-  const [translationOriginal]=useState(()=>{if(!translationScope||!initialTranslation)return null;try{return packTranslationFootnotes(initialTranslation.document,initialTranslation.unlinked);}catch{return null;}});
+  const [translationOriginal]=useState(()=>{if((!translationScope&&!suggestion)||!initialTranslation)return null;try{return packTranslationFootnotes(initialTranslation.document,initialTranslation.unlinked);}catch{return null;}});
   const translationClosed=useRef(false);
   const {confirm:confirmDiscard,confirmationDialog}=useActionConfirmation();
   const translationBlocked=!translationReady||Boolean(translationRecovery);
@@ -151,7 +152,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
     onCreate: ({editor})=>{if(!translation)setCommentaryOriginal(JSON.stringify({title:title??"",style:style??"lemma",end:endChoices ? (endChoices.some(choice=>choice.value===end)?String(end):"") : (end==null?"":String(end)),document:editor.getJSON(),notes}));},
     content: (initialTranslation?.document ?? initialDraft?.document) as JSONContent | undefined,
     // Delegate spelling suggestions to the browser and its selected dictionaries.
-    editorProps: { attributes: { role: "textbox", "aria-labelledby": commentaryLabel, ...(!translation?{"aria-describedby":commentaryLabel+"-scope"}:{}), "aria-multiline": "true", spellcheck: "true", dir: "auto", "data-editor-text": "",
+    editorProps: { attributes: { role: "textbox", "aria-labelledby": commentaryLabel, ...(!translation||suggestion?{"aria-describedby":commentaryLabel+"-scope"}:{}), "aria-multiline": "true", spellcheck: "true", dir: "auto", "data-editor-text": "",
       class: `${editorTextClass} min-h-32 ${translation ? "scripture-en whitespace-pre-wrap" : "[&_ul]:list-disc [&_ul]:ps-5 [&_p+p]:mt-2"}` } },
   }, [commentaryLabel, translation]);
   useEffect(() => {
@@ -404,8 +405,9 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
     let submittedCommentary:CommentaryDraft|null=null;
     if (adminEditConfirmed) data.set("adminEditConfirmed", "1");
     if(submitting.current || positionNeedsChoice || recovered || (localDraftScope && !draftReady) || (translation&&(translationBlocked||resetPending))) return;
-    data.set("op", op);
-    if (!translation && tags) data.set("tags", JSON.stringify(tags));
+    data.set("op", suggestion ? translation ? "suggest-translation" : "suggest" : op);
+    if (suggestion) data.set("seen", suggestion.seen);
+    if (!translation && !suggestion && tags) data.set("tags", JSON.stringify(tags));
     if (placement && !translation && entry == null) {
       data.set("placement","anchored");
       data.set("previous",placement.previous?.toString() ?? "");
@@ -422,6 +424,11 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
         const packed = packTranslationFootnotes(editor.getJSON(), notes);
         if (!packed.body.replace(/\{\{fn:[1-9]\d{0,3}\}\}/g, "").trim() || packed.body.trim().length > translationBodyLimit) {
           setFootnoteError("Enter English text of up to 20,000 characters.");
+          editor.commands.focus();
+          return;
+        }
+        if (suggestion && translationOriginal && JSON.stringify(packed) === JSON.stringify(translationOriginal)) {
+          setFootnoteError("Change the wording before sending it.");
           editor.commands.focus();
           return;
         }
@@ -540,7 +547,7 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
         <fieldset disabled={pending || resetPending || Boolean(recovered)||translationBlocked} inert={Boolean(recovered)||translationBlocked||(!translation&&pending)} className="grid min-w-0 gap-3">
           <div className={editorCardClass}>
           <span id={commentaryLabel} className="sr-only">{translation ? "English translation" : "Commentary"}</span>
-          {!translation&&<WritingScopeNotice kind="manuscript" id={commentaryLabel+"-scope"} className="px-3 pt-2"/>}
+          {(!translation||suggestion)&&<WritingScopeNotice kind={suggestion ? translation ? "translationSuggestion" : "suggestion" : "manuscript"} id={commentaryLabel+"-scope"} className="px-3 pt-2"/>}
           {!translation && <div className="flex min-w-0 items-center border-b border-border-subtle">
             <input ref={titleBox} name="title" aria-label="Title" spellCheck dir="auto" maxLength={200} value={draftTitle} onChange={event=>setDraftTitle(event.currentTarget.value)} required={noteType === "callout"}
               placeholder={noteType === "callout" ? "Title" : "Title (optional)"} className={editorTitleClass} />
@@ -562,8 +569,9 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
           {editor ? <EditorContent editor={editor} className={`min-w-0 ${fullPanel && !translation ? "[&_.tiptap]:min-h-[44dvh]" : ""}`} /> : <Skeleton className="m-3 h-32" />}
           {list && <div className="px-3 pb-3">{list}</div>}
           {footnoteError && <div className="p-3"><StatusNotice tone="error">{footnoteError}</StatusNotice></div>}
+          {suggestion && <div className="border-t border-border-subtle p-3"><Field label="Reason (optional)"><textarea name="reason" rows={2} maxLength={1000} dir="auto" className={inputClass} /></Field></div>}
           <EditorFooter options={translation ? undefined : { label: "Editor options", open: optionsOpen, controls: `${commentaryLabel}-options`, onToggle: toggleOptions }}
-            save={{ label: translation ? "Save translation" : "Save commentary", pending, disabled: positionNeedsChoice || !editor || Boolean(localDraftScope && !draftReady) }}
+            save={{ send: Boolean(suggestion), label: suggestion ? "Send suggestion" : translation ? "Save translation" : "Save commentary", pending, disabled: positionNeedsChoice || !editor || Boolean(localDraftScope && !draftReady) }}
             cancel={onCancel && { onClick: async event => {
               if (submitting.current) return;
               if(translationScope&&translationDirty&&!await confirmDiscard({title:"Discard unsaved translation changes?",description:"The saved project translation is unchanged. This removes the unsaved draft from this tab.",action:"Discard draft",destructive:true},event.currentTarget))return;
@@ -589,13 +597,13 @@ export function StudioEditorForm({ memoryProject, namedEdition, proposedTranslat
               <input name="end" type="number" min={1} value={draftEnd} onChange={event=>setDraftEnd(event.currentTarget.value)} placeholder="Optional"
                 className={accountControlClass} onInvalid={() => setOptionsOpen(true)} />
             </label>}
-            {optionsOpen && <EntryTags kind="commentary" entry={entry ?? null} value={tags} onChange={next=>{setTags(next);touchDraft(v=>v+1);}} />}
+            {optionsOpen && !suggestion && <EntryTags kind="commentary" entry={entry ?? null} value={tags} onChange={next=>{setTags(next);touchDraft(v=>v+1);}} />}
           </div>}
           </div>
         </fieldset>
         {translation && memoryProject && <TranslationMemory project={memoryProject} verse={verse} disabled={!editor || pending || resetPending || translationBlocked} onUse={applyMemory} />}
       </form>
-      {!translation && pending && <p role="status" className="sr-only">Saving commentary…</p>}
+      {!translation && pending && <p role="status" className="sr-only">{suggestion ? "Sending suggestion…" : "Saving commentary…"}</p>}
       {translation && edited && !translationBlocked && !pending && <StudioActionForm action={action} confirm={translationDirty?"Reset this verse to the base English translation and discard unsaved changes?":"Reset this verse to the base English translation?"} className="mt-2" onPendingChange={setResetPending} onSaved={translationScope?()=>{translationClosed.current=true;clearTranslation();onCancel?.();}:undefined}>
         <input type="hidden" name="op" value="reset-translation" />
         {translationBase && <input type="hidden" name="translationBase" value={translationBase} /> }

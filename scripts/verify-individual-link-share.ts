@@ -14,6 +14,8 @@ assert(!("project_id" in share));assert(!("author_id" in share));assert.equal(pu
 const data=approvedLinkShareData(share,"https://www.drashx.com");assert(data);assert.equal(data.url,"https://www.drashx.com/shared-works/"+id);assert.equal(data.religionTag,"Judaism");
 assert.match(composePublicWorkShare(data,{tags:shareHashtags(data)}),/#Judaism #ApprovedProject #drashx/);
 assert.equal(decodeLinkShare({...raw,id:"1"}),null);assert.equal(decodeLinkShare({...raw,project_tag:"bad tag"}),null);
+assert.equal(share.project,null);assert.deepEqual(decodeLinkShare({...raw,project:{public_id:id,title:"Public project"}})?.project,{id,title:"Public project"});
+for(const project of [null,"x",{public_id:"1",title:"T"},{public_id:id,title:" "},{public_id:id}])assert.equal(decodeLinkShare({...raw,project})?.project,null);
 const article=decodeLinkShare({...raw,kind:"article",reference:"Project article",book_slug:null,chapter_number:null});assert(article);assert.equal(publicWorkPassage(article),null);
 assert.equal(analyticsPage("/shared-works/"+id),null);
 assert.equal(linkShareReviewPath("one","commentary",2),"/projects/one/link-share/commentary/2");
